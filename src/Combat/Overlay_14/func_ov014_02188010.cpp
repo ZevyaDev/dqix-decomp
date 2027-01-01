@@ -2,8 +2,6 @@
 #define R(j,u) (j)
 #define data_ov001_02164ca4 data_ov001_02166270
 #define data_ov028_021d9aa0 data_ov028_021da400
-#define func_ov014_0218854c func_ov014_0218942c
-#define func_ov014_021885bc func_ov014_0218948c
 #define func_ov015_02191f04 func_ov015_02192a48
 #else
 #define R(j,u) (u)
@@ -110,9 +108,9 @@ extern "C" void PlayNextMonsterAnimation_ov014_02184e3c(unsigned char*);
 extern "C" {
 void OpenDefeatedMonsterListHeaderWindow_ov014_02188330(Struct_ov014_02186bc8* defeatedMonsterList);
 void func_ov014_021884cc(Struct_ov014_02186bc8* arg0);
-void func_ov014_0218854c(Struct_ov014_02186bc8* arg0);
-void func_ov014_021885bc(Struct_ov014_02186bc8* arg0);
-Struct_ov014_02184f78* func_ov014_021873a0(Struct_ov014_02186bc8* arg0);
+void OpenDefeatedMonsterListSortWindow_ov014_0218854c(Struct_ov014_02186bc8* defeatedMonsterList);
+void ShowDefeatedMonsterNameListPage_ov014_021885bc(Struct_ov014_02186bc8* defeatedMonsterList);
+Struct_ov014_02184f78* SelectDefeatedMonsterListCursorItem_ov014_021873a0(Struct_ov014_02186bc8* defeatedMonsterList);
 void StartMonsterPageLoad_ov014_02184f78(Struct_ov014_02186bc8* monsterPage, Struct_ov014_02184f78* monsterListItem, Struct_020a95a4_5* monsterListEntry, bool isNewMonster);
 bool UpdateMonsterListSortToggle_ov014_02187074(Struct_ov014_02186bc8* defeatedMonsterList);
 void func_ov014_021872dc(Struct_ov014_02186bc8* arg0, int arg1);
@@ -141,16 +139,16 @@ extern "C" ARM void UpdateDefeatedMonsterNameList_ov014_02188010(Struct_ov014_02
         defeatedMonsterList->pPageFirstItem_bc_ = defeatedMonsterList->pFirstListItem_b8_;
         OpenDefeatedMonsterListHeaderWindow_ov014_02188330(defeatedMonsterList);
         func_ov014_021884cc(defeatedMonsterList);
-        func_ov014_0218854c(defeatedMonsterList);
+        OpenDefeatedMonsterListSortWindow_ov014_0218854c(defeatedMonsterList);
         defeatedMonsterList->activeWindowId_170_ = 5;
         defeatedMonsterList->nameCursorTextId_176_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(defeatedMonsterList->pMenuLayout_c0_, defeatedMonsterList->activeWindowId_170_);
-        func_ov014_021885bc(defeatedMonsterList);
+        ShowDefeatedMonsterNameListPage_ov014_021885bc(defeatedMonsterList);
         ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)defeatedMonsterList->keyRepeat_14c_);
         defeatedMonsterList->pCursorTextId_d0_ = NULL;
         defeatedMonsterList->stateStep_17b_++;
         defeatedMonsterList->pMonsterListItem_48_ = NULL;
         defeatedMonsterList->pPreviousMonsterListItem_4c_ = NULL;
-        Struct_ov014_02184f78* firstMonsterListItem = func_ov014_021873a0(defeatedMonsterList);
+        Struct_ov014_02184f78* firstMonsterListItem = SelectDefeatedMonsterListCursorItem_ov014_021873a0(defeatedMonsterList);
         StartMonsterPageLoad_ov014_02184f78(defeatedMonsterList, firstMonsterListItem, inline_ov014_02188010(defeatedMonsterList, firstMonsterListItem), true);
         defeatedMonsterList->isFirstMonsterLoading_82_3_ = true;
     }
@@ -161,7 +159,7 @@ extern "C" ARM void UpdateDefeatedMonsterNameList_ov014_02188010(Struct_ov014_02
         {
             if (defeatedMonsterList->previousCursorTextId_178_ < 0)
             {
-                Struct_ov014_02184f78* sortedMonsterListItem = func_ov014_021873a0(defeatedMonsterList);
+                Struct_ov014_02184f78* sortedMonsterListItem = SelectDefeatedMonsterListCursorItem_ov014_021873a0(defeatedMonsterList);
                 if (sortedMonsterListItem->isDefeated_13_1_)
                     inline_ov014_02188010_2(defeatedMonsterList, sortedMonsterListItem, inline_ov014_02188010(defeatedMonsterList, sortedMonsterListItem));
                 defeatedMonsterList->previousCursorTextId_178_ = *defeatedMonsterList->pCursorTextId_d0_;
@@ -174,15 +172,15 @@ extern "C" ARM void UpdateDefeatedMonsterNameList_ov014_02188010(Struct_ov014_02
                 func_ov014_021872dc(defeatedMonsterList, 1);
             else if (defeatedMonsterList->cursorResult_160_ & 0x20)
                 func_ov014_021872dc(defeatedMonsterList, -1);
-            func_ov014_021885bc(defeatedMonsterList);
-            Struct_ov014_02184f78* newMonsterListItem = func_ov014_021873a0(defeatedMonsterList);
+            ShowDefeatedMonsterNameListPage_ov014_021885bc(defeatedMonsterList);
+            Struct_ov014_02184f78* newMonsterListItem = SelectDefeatedMonsterListCursorItem_ov014_021873a0(defeatedMonsterList);
             inline_ov014_02188010_2(defeatedMonsterList, newMonsterListItem, inline_ov014_02188010(defeatedMonsterList, newMonsterListItem));
         }
         if (IsDefeatedMonsterListConfirmPressed_ov014_02186f10(defeatedMonsterList))
         {
             if (defeatedMonsterList->flags_17e_ & 0x40)
             {
-                Struct_ov014_02184f78* confirmedMonsterListItem = func_ov014_021873a0(defeatedMonsterList);
+                Struct_ov014_02184f78* confirmedMonsterListItem = SelectDefeatedMonsterListCursorItem_ov014_021873a0(defeatedMonsterList);
                 inline_ov014_02188010_2(defeatedMonsterList, confirmedMonsterListItem, inline_ov014_02188010(defeatedMonsterList, confirmedMonsterListItem));
             }
             else

@@ -12,7 +12,7 @@ struct Struct_ov017_0219931c;
 struct Struct_ov017_0219931c_2;
 
 extern "C" void ResetBookshelfTask_ov017_021ac2ec(Struct_ov017_0219931c* task);
-extern "C" void func_ov017_021aca14(Struct_ov017_0219931c_2* arg0, int arg1);
+extern "C" void SetBookshelfTaskShelf_ov017_021aca14(Struct_ov017_0219931c_2* task, int shelf);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 
 // USA: func_ov017_0219931c
@@ -23,6 +23,6 @@ extern "C" ARM void func_ov017_0219931c(char* arg0) {
 	char* var0 = arg0 + 0x3000;
 	Struct_ov017_0219931c* var1 = *(Struct_ov017_0219931c**)(var0 + Enum_ov017_0219931c_2840);
 	ResetBookshelfTask_ov017_021ac2ec(var1);
-	func_ov017_021aca14(*(Struct_ov017_0219931c_2**)(arg0 + 0x3000 + Enum_ov017_0219931c_2840), *(int*)(arg0 + 0x3000 + Enum_ov017_0219931c_1724));
+	SetBookshelfTaskShelf_ov017_021aca14(*(Struct_ov017_0219931c_2**)(arg0 + 0x3000 + Enum_ov017_0219931c_2840), *(int*)(arg0 + 0x3000 + Enum_ov017_0219931c_1724));
 	AppendToQueue_020469b4(*(Queue_0201bdac_2**)(arg0 + 0x3000 + Enum_ov017_0219931c_1788), *(QueueNode_0201bdac**)(arg0 + 0x3000 + Enum_ov017_0219931c_2840));
 }

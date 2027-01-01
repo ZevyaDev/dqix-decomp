@@ -72,7 +72,7 @@ struct KeyRepeat_02081f20_2;
 extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2*);
 extern "C" int GetMenuLayoutWindowFirstSelectableTextId_02080468(void *, int);
 extern "C" void SetGlobalFlags_020466e4(unsigned int *, unsigned int);
-extern "C" void func_ov003_02165bd8(Struct_ov003_02154af4_3 *);
+extern "C" void UpdatePattyMemberListPageWithOthers_ov003_02165bd8(Struct_ov003_02154af4_3 *);
 extern "C" void ShowPattyMenuMemberInfo_ov003_02161438(void*);
 extern "C" int IsPattyMenuConfirmPressed_ov003_02160854(Struct_ov003_02154af4_3 *);
 extern "C" int IsPattyMemberLimitReached_ov003_021614e8(int);
@@ -143,7 +143,7 @@ extern "C" ARM void UpdateCallUpFriendMenu_ov003_0216253c(Struct_ov003_02154af4_
     } else if (step == 5) {
         pattyMenu->pCursorTextId_470_ = &pattyMenu->callUpCursorTextId_48c_;
         pattyMenu->flags_464_ |= 1;
-        func_ov003_02165bd8(pattyMenu);
+        UpdatePattyMemberListPageWithOthers_ov003_02165bd8(pattyMenu);
         if (pattyMenu->flags_464_ & 0x1000000) {
             pattyMenu->flags_464_ |= 0x780000;
             if (pattyMenu->flags_464_ & 1) {

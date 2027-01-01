@@ -52,52 +52,52 @@ static inline short inline_ov000_02179f94(const struct TextWindow_0205d0e0* arg0
 static inline short inline_ov000_02179f94_2(const struct TextWindow_0205d0e0* arg0) { return arg0->tileX_ac_; }
 static inline short inline_ov000_02179f94_3(const struct TextWindow_0205d0e0* arg0) { return arg0->tileY_ae_; }
 
-// USA: func_ov000_02179f94
-extern "C" ARM void func_ov000_02179f94(struct Struct_ov000_02179f94* arg0, void* arg1, int arg2, int arg3) {
-    ShowCoOpDeGraceDescription_ov000_0217a19c(arg0, arg1);
-    ConfigureBattleMenuCursors_ov000_0217c638(arg0, arg2, arg3);
-    struct TextWindowManager_0205d81c* var0 = &arg0->windowManager_188_;
-    var0->unknown_a0_ = 0x16;
-    var0->unknown_a2_ = 6;
-    var0->unknown_a4_ = 5;
+// USA: OpenCoOpDeGraceMenu_ov000_02179f94
+extern "C" ARM void OpenCoOpDeGraceMenu_ov000_02179f94(struct Struct_ov000_02179f94* battleUI, void* panel, int panelCount, int enemyTargetCount) {
+    ShowCoOpDeGraceDescription_ov000_0217a19c(battleUI, panel);
+    ConfigureBattleMenuCursors_ov000_0217c638(battleUI, panelCount, enemyTargetCount);
+    struct TextWindowManager_0205d81c* windowManager = &battleUI->windowManager_188_;
+    windowManager->unknown_a0_ = 0x16;
+    windowManager->unknown_a2_ = 6;
+    windowManager->unknown_a4_ = 5;
 #if defined(jpn)
-    var0->unknown_a6_ = 6;
+    windowManager->unknown_a6_ = 6;
 #else
-    var0->unknown_a6_ = 5;
+    windowManager->unknown_a6_ = 5;
 #endif
-    var0->unknown_a8_ = 0xc;
+    windowManager->unknown_a8_ = 0xc;
 #if defined(jpn)
-    var0->unknown_aa_ = 0xa;
+    windowManager->unknown_aa_ = 0xa;
 #else
-    var0->unknown_aa_ = 8;
+    windowManager->unknown_aa_ = 8;
 #endif
-    var0->unknown_ac_ = 0xa;
-    var0->unknown_ae_ = 0xe;
-    var0->unknown_b1_ = 0x17;
+    windowManager->unknown_ac_ = 0xa;
+    windowManager->unknown_ae_ = 0xe;
+    windowManager->unknown_b1_ = 0x17;
 #if defined(jpn)
-    void* var1 = *(void**)(GetMessageWindow_020421a0() + 0x28);
-    memset(var1, 0, 0x800);
+    void* textBuffer = *(void**)(GetMessageWindow_020421a0() + 0x28);
+    memset(textBuffer, 0, 0x800);
 #else
-    void* var1 = *(void**)(GetMessageWindow_020421a0() + 0x5c);
-    memset(var1, 0, 0x960);
+    void* textBuffer = *(void**)(GetMessageWindow_020421a0() + 0x5c);
+    memset(textBuffer, 0, 0x960);
 #endif
-    BuildCoOpDeGraceMenuText_ov000_0217a2dc(arg0, arg1, var1);
+    BuildCoOpDeGraceMenuText_ov000_0217a2dc(battleUI, panel, textBuffer);
 #if defined(jpn)
-    OpenTextWindow_0205d304(var0, var1, 0, 1, 0, 1, 0);
+    OpenTextWindow_0205d304(windowManager, textBuffer, 0, 1, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(var0, var1, 0, 1, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(windowManager, textBuffer, 0, 1, 0, 1, 0, 0);
 #endif
-    struct TextWindow_0205d0e0* var2 = FindTextWindow_0205d81c(var0, 0x18);
-    if (var2 == 0) {
+    struct TextWindow_0205d0e0* attachedWindow = FindTextWindow_0205d81c(windowManager, 0x18);
+    if (attachedWindow == 0) {
         return;
     }
-    var2->palette_c2_ = 0;
-    const struct TextWindow_0205d0e0* var3 = FindTextWindow_0205d81c(var0, 0x17);
-    if (var3 == 0) {
+    attachedWindow->palette_c2_ = 0;
+    const struct TextWindow_0205d0e0* window = FindTextWindow_0205d81c(windowManager, 0x17);
+    if (window == 0) {
         return;
     }
-    short var4 = inline_ov000_02179f94_2(var3);
-    short var5 = inline_ov000_02179f94_3(var3) + inline_ov000_02179f94(var3);
-    var2->tileX_ac_ = var4;
-    var2->tileY_ae_ = var5;
+    short attachedTileX = inline_ov000_02179f94_2(window);
+    short attachedTileY = inline_ov000_02179f94_3(window) + inline_ov000_02179f94(window);
+    attachedWindow->tileX_ac_ = attachedTileX;
+    attachedWindow->tileY_ae_ = attachedTileY;
 }

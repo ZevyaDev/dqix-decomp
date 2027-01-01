@@ -9,13 +9,13 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void*);
 extern "C" void SendJoinLockCommand_ov017_021ced48(int, int);
 
-// USA: func_020e36f0
-extern "C" ARM void func_020e36f0(unsigned char* arg0) {
-    void* var0 = func_0202ae18();
-    if (!IsLocalWirelessOn_0202b7d8((int*)var0)) return;
-    if (IsNotLocalWirelessGuest_0202c508(var0)) {
+// USA: RequestOwnJoinLock_020e36f0
+extern "C" ARM void RequestOwnJoinLock_020e36f0(unsigned char* joinLock) {
+    void* wireless = func_0202ae18();
+    if (!IsLocalWirelessOn_0202b7d8((int*)wireless)) return;
+    if (IsNotLocalWirelessGuest_0202c508(wireless)) {
         if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18())) {
-            arg0[0] |= 1;
+            joinLock[0] |= 1;
         }
         return;
     }

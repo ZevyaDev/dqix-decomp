@@ -74,7 +74,7 @@ struct Struct_020d784c;
 extern "C" void func_020d784c(Struct_020d784c*);
 extern "C" int IsMessageDismissed_ov023_021f4fc8(void);
 struct Struct_02013fb4;
-extern "C" void func_020d7870(void*, void*, Struct_02013fb4*, int, unsigned char);
+extern "C" void LoadBattleQuestMessages_020d7870(void*, void*, Struct_02013fb4*, int, unsigned char);
 struct ItemTable_020deb08;
 extern "C" short GetItemTableSlotCount_020deb08(ItemTable_020deb08*);
 extern "C" void ClearItemTable_020de868(void* itemTable);
@@ -89,7 +89,7 @@ extern "C" void QueueQuestBattleScriptEntry_0209fe10(Struct_0209fe10*, int);
 struct Struct_0209fe18;
 extern "C" void UpdateQuestBattleScript_0209fe18(Struct_0209fe18*);
 struct Struct_020d794c;
-extern "C" char* func_020d794c(Struct_020d794c*, int);
+extern "C" char* FindBattleQuestMessageText_020d794c(Struct_020d794c*, int);
 struct Struct_ov023_021f2e6c_2;
 extern "C" int IsQuestBattleScriptIdle_ov023_021f3a8c(Struct_ov023_021f2e6c_2*);
 struct MessageWindow_020465c0;
@@ -283,7 +283,7 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
                     messageList->questIds_4_[messageList->questIdCount_14_++] = questId;
                 }
             }
-            func_020d7870(*(void**)(battleScene + Enum_ov023_021f2e6c_21908), battleScene + 0x30, (Struct_02013fb4*)messageFile, messageFileSize, 0);
+            LoadBattleQuestMessages_020d7870(*(void**)(battleScene + Enum_ov023_021f2e6c_21908), battleScene + 0x30, (Struct_02013fb4*)messageFile, messageFileSize, 0);
             backgroundLoader->RemoveTask(phaseState[2]);
             phaseState[2] = -1;
             phaseState[0] = 4;
@@ -384,7 +384,7 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
         int messageId = (*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->messageId_6c_;
         if (messageId > 0) {
             if (*(short*)(battleScene + Enum_ov023_021f2e6c_21948) == 2) {
-                messageText = func_020d794c((Struct_020d794c*)(*(Struct_ov023_021f2e6c_5**)(battleScene + Enum_ov023_021f2e6c_21908)), (short)messageId);
+                messageText = FindBattleQuestMessageText_020d794c((Struct_020d794c*)(*(Struct_ov023_021f2e6c_5**)(battleScene + Enum_ov023_021f2e6c_21908)), (short)messageId);
             } else {
                 phaseState[0] = 11;
                 return *(int*)(battleScene + Enum_ov023_021f2e6c_3756);
@@ -403,9 +403,9 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
                     SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, i, (*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->messageNumbers_70_[i]);
                 }
 #if defined(jpn)
-                StartMessage_0204500c(messageWindow, func_020d794c((Struct_020d794c*)(*(Struct_ov023_021f2e6c_5**)(battleScene + Enum_ov023_021f2e6c_21908)), (short)(*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->messageId_6c_), 1);
+                StartMessage_0204500c(messageWindow, FindBattleQuestMessageText_020d794c((Struct_020d794c*)(*(Struct_ov023_021f2e6c_5**)(battleScene + Enum_ov023_021f2e6c_21908)), (short)(*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->messageId_6c_), 1);
 #else
-                StartMessage_0204500c(messageWindow, func_020d794c((Struct_020d794c*)(*(Struct_ov023_021f2e6c_5**)(battleScene + Enum_ov023_021f2e6c_21908)), (short)(*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->messageId_6c_), 1, 0xe3);
+                StartMessage_0204500c(messageWindow, FindBattleQuestMessageText_020d794c((Struct_020d794c*)(*(Struct_ov023_021f2e6c_5**)(battleScene + Enum_ov023_021f2e6c_21908)), (short)(*(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904))->messageId_6c_), 1, 0xe3);
 #endif
 
                 messageWindow[Enum_ov023_021f2e6c_6578] = 0;

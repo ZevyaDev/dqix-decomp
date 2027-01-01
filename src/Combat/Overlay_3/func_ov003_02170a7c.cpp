@@ -26,33 +26,33 @@ extern Struct_ov003_0217f600 gKanaRomanizationTable_ov003_0217f600[];
 extern Struct_ov003_0217f600 data_ov003_0217f604[];
 extern Struct_ov003_0217f608 data_ov003_0217f608[];
 
-// USA: func_ov003_02170a7c
-extern "C" ARM void func_ov003_02170a7c(signed char* arg0, void* arg1) {
-    if (arg1 != 0 && arg0 != 0) {
-        char var0[16];
-        int var1 = func_020d2ff0((const char*)arg0) + 1;
-        unsigned char var2 = var1;
-        unsigned char var3 = 0;
-        __clear(var0, 0x10);
-        int var4 = var3;
-        while (gKanaRomanizationTable_ov003_0217f600[var3].pKana_0_ != 0 && var2 != 0) {
-            int var5 = 0;
-            if (StringStartsWith_020d857c(arg0, gKanaRomanizationTable_ov003_0217f600[var3].pKana_0_) != 0) {
-                var5 = 1;
-            } else if (StringStartsWith_020d857c(arg0, data_ov003_0217f604[var3].pKana_0_) != 0) {
-                var5 = 1;
+// USA: RomanizeKanaText_ov003_02170a7c
+extern "C" ARM void RomanizeKanaText_ov003_02170a7c(signed char* kanaText, void* outText) {
+    if (outText != 0 && kanaText != 0) {
+        char romanizedText[16];
+        int kanaSize = func_020d2ff0((const char*)kanaText) + 1;
+        unsigned char remainingSize = kanaSize;
+        unsigned char rowIndex = 0;
+        __clear(romanizedText, 0x10);
+        int romanizedLength = rowIndex;
+        while (gKanaRomanizationTable_ov003_0217f600[rowIndex].pKana_0_ != 0 && remainingSize != 0) {
+            int isMatch = 0;
+            if (StringStartsWith_020d857c(kanaText, gKanaRomanizationTable_ov003_0217f600[rowIndex].pKana_0_) != 0) {
+                isMatch = 1;
+            } else if (StringStartsWith_020d857c(kanaText, data_ov003_0217f604[rowIndex].pKana_0_) != 0) {
+                isMatch = 1;
             }
-            if (var5 == 0) {
-                var3 = var3 + 1;
+            if (isMatch == 0) {
+                rowIndex = rowIndex + 1;
                 continue;
             }
-            const char* var6 = *(const char* const*)((char*)data_ov003_0217f608 + (int)var3 * 12);
-            strcpy(var0 + var4, var6);
-            var4 += func_020d2ff0(var6);
-            var2 = var2 - 2;
-            arg0 += 2;
-            var3 = 0;
+            const char* romaji = *(const char* const*)((char*)data_ov003_0217f608 + (int)rowIndex * 12);
+            strcpy(romanizedText + romanizedLength, romaji);
+            romanizedLength += func_020d2ff0(romaji);
+            remainingSize = remainingSize - 2;
+            kanaText += 2;
+            rowIndex = 0;
         }
-        memcpy(arg1, var0, 8);
+        memcpy(outText, romanizedText, 8);
     }
 }

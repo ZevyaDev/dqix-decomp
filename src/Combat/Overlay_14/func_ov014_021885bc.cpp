@@ -1,6 +1,3 @@
-#if defined(jpn)
-#define func_ov014_021885bc func_ov014_0218948c
-#endif
 
 #include <globaldefs.h>
 #include "Resource/StringList.h"
@@ -36,37 +33,37 @@ struct Struct_ov014_021885bc {
     unsigned char isDefeated_13_1_ : 1;
 };
 
-// USA: func_ov014_021885bc
-extern "C" ARM void func_ov014_021885bc(void* arg0) {
-    void* var0 = *(void**)((char*)arg0 + 0xc0);
-    short var1 = *(short*)((char*)arg0 + 0x176);
-    *(short*)((char*)var0 + LOW_REGION(0x2a, 0x36)) = var1;
-    ShowMenuLayoutWindowTexts_02080bac(var0, 5);
-    SetMenuLayoutWindowTextsSelectable_0208065c(var0, 5);
+// USA: ShowDefeatedMonsterNameListPage_ov014_021885bc
+extern "C" ARM void ShowDefeatedMonsterNameListPage_ov014_021885bc(void* defeatedMonsterList) {
+    void* menuLayout = *(void**)((char*)defeatedMonsterList + 0xc0);
+    short cursorTextId = *(short*)((char*)defeatedMonsterList + 0x176);
+    *(short*)((char*)menuLayout + LOW_REGION(0x2a, 0x36)) = cursorTextId;
+    ShowMenuLayoutWindowTexts_02080bac(menuLayout, 5);
+    SetMenuLayoutWindowTextsSelectable_0208065c(menuLayout, 5);
 
-    struct Struct_ov014_021885bc* var2 = *(struct Struct_ov014_021885bc**)((char*)arg0 + 0xbc);
-    short var3 = 0x1b;
-    short var4 = 0;
-    for (; var4 < 0x10; var3++, var4++) {
-        if (var2 != NULL) {
-            int var5 = ((int)((StringList*)((struct Struct_0201099c_3*)((char*)arg0 + 0xe0)))->GetString(0x15));
-            SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c*)var0, var3, var5);
-            if (var2->isDefeated_13_1_) {
-                SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c*)*(void**)((char*)arg0 + 0xc0), var3, var2->pName_8_);
+    struct Struct_ov014_021885bc* monsterListItem = *(struct Struct_ov014_021885bc**)((char*)defeatedMonsterList + 0xbc);
+    short textId = 0x1b;
+    short i = 0;
+    for (; i < 0x10; textId++, i++) {
+        if (monsterListItem != NULL) {
+            int undefeatedNameText = ((int)((StringList*)((struct Struct_0201099c_3*)((char*)defeatedMonsterList + 0xe0)))->GetString(0x15));
+            SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c*)menuLayout, textId, undefeatedNameText);
+            if (monsterListItem->isDefeated_13_1_) {
+                SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c*)*(void**)((char*)defeatedMonsterList + 0xc0), textId, monsterListItem->pName_8_);
             }
-            var2 = var2->pNextItem_0_;
+            monsterListItem = monsterListItem->pNextItem_0_;
         } else {
-            SetMenuLayoutTextUnselectable_020806b0(var0, var3);
-            HideMenuLayoutText_02080b2c(var0, var3);
+            SetMenuLayoutTextUnselectable_020806b0(menuLayout, textId);
+            HideMenuLayoutText_02080b2c(menuLayout, textId);
         }
     }
 
-    short var6 = CountDefeatedMonsterListItems_ov014_021874f8((struct Struct_ov014_02186bc8_3*)arg0);
-    short var7 = (short)(GetDefeatedMonsterListPageIndex_ov014_02187520((struct Struct_ov014_021872dc*)arg0) + 1);
-    SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)var0, 0x2b, var7);
-    short var8 = (short)((var6 + 0xf) / 0x10);
-    SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)var0, 0x2d, var8);
-    int var9 = (var6 > 0x10) ? 1 : 0;
-    SetMenuLayoutWindowPageArrows_02081130(var0, 5, var9);
-    OpenMenuLayoutWindow_020813ec(var0, 5);
+    short itemCount = CountDefeatedMonsterListItems_ov014_021874f8((struct Struct_ov014_02186bc8_3*)defeatedMonsterList);
+    short pageNumber = (short)(GetDefeatedMonsterListPageIndex_ov014_02187520((struct Struct_ov014_021872dc*)defeatedMonsterList) + 1);
+    SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)menuLayout, 0x2b, pageNumber);
+    short pageCount = (short)((itemCount + 0xf) / 0x10);
+    SetMenuLayoutTextValue_02080fa8((struct MenuLayout_02080fa8*)menuLayout, 0x2d, pageCount);
+    int hasPageArrows = (itemCount > 0x10) ? 1 : 0;
+    SetMenuLayoutWindowPageArrows_02081130(menuLayout, 5, hasPageArrows);
+    OpenMenuLayoutWindow_020813ec(menuLayout, 5);
 }

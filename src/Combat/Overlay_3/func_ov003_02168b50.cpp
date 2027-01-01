@@ -73,7 +73,7 @@ extern "C" void StartMessage_0204500c(void*, char*, int);
 extern "C" void StartMessage_0204500c(void* window, char* text, int isDrawnOnBG, int arg3);
 #endif
 extern "C" void OpenBankGoldWindow_ov003_0216982c(struct Struct_ov003_02168b50_4* bank);
-extern "C" void func_ov003_0216997c(struct Struct_ov003_02168b50_4* arg0);
+extern "C" void OpenBankMenuWindow_ov003_0216997c(struct Struct_ov003_02168b50_4* bank);
 extern "C" void SetTextWindowPalette_0205deb4(struct TextWindowManager_0205d81c* windowManager, int windowId, int palette);
 
 // USA: UpdateBankGreeting_ov003_02168b50
@@ -108,7 +108,7 @@ extern "C" ARM void UpdateBankGreeting_ov003_02168b50(struct Struct_ov003_02168b
         bank->step_4e8_++;
     } else if (bank->step_4e8_ == 1 && bank->isFontLoading_5a4_ == 0 && messageWindow->messageState_9a0_ == 3) {
         OpenBankGoldWindow_ov003_0216982c(bank);
-        func_ov003_0216997c(bank);
+        OpenBankMenuWindow_ov003_0216997c(bank);
         SetTextWindowPalette_0205deb4((struct TextWindowManager_0205d81c*)bank->windowManager_e4_, 0, 0);
         bank->state_4ec_ = 2;
         bank->step_4e8_ = 0;

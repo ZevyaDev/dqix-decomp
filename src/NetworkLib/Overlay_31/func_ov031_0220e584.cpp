@@ -4,8 +4,8 @@
 extern "C" void SetAccessPointConnectionState_ov031_0220da1c(int state);
 extern "C" void ResetAccessPointWireless_ov031_0220db6c(void);
 extern "C" void ReportAccessPointRequestResult_ov031_0220d984(int result, void* accessPoint, int detailCode, int sourceLine);
-extern "C" void func_ov031_0220f394(int arg0);
-extern "C" void func_ov031_0220ef9c(char* arg0);
+extern "C" void RecordFrameSignalStrength_ov031_0220f394(int rawSignalStrength);
+extern "C" void PassFrameToReceiveCallback_ov031_0220ef9c(char* receiveBuffer);
 
 extern void* gAccessPointConnection_ov031_0224e53c;
 
@@ -38,9 +38,9 @@ extern "C" ARM void func_ov031_0220e584(Struct_ov031_0220e584* arg0) {
 		case 0xf: {
 			unsigned short var3 = *(unsigned short*)((unsigned char*)arg0->pReceiveBuffer_8_ + 0xe);
 			int var4 = var3;
-			func_ov031_0220f394((var4 >> 8) & 0xff);
+			RecordFrameSignalStrength_ov031_0220f394((var4 >> 8) & 0xff);
 			InvalidateDataCacheRange(arg0->pReceiveBuffer_8_, 0x620);
-			func_ov031_0220ef9c((char*)arg0->pReceiveBuffer_8_);
+			PassFrameToReceiveCallback_ov031_0220ef9c((char*)arg0->pReceiveBuffer_8_);
 			break;
 		}
 		default: {

@@ -15,16 +15,16 @@ extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0* win
 
 struct Struct_ov000_0217c908;
 extern "C" int CountShownLivingPartyMemberPanels_ov000_0217f910(struct Struct_ov000_0217c908* battleUI);
-extern "C" int func_ov000_0217f3e4(struct Struct_ov000_0217c908* arg0);
+extern "C" int ChangeBattleMenuPageByTouch_ov000_0217f3e4(struct Struct_ov000_0217c908* battleUI);
 extern "C" void UpdatePartyCommandMenu_ov000_0217cb5c(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void UpdateBattleMiscMenu_ov000_0217ce24(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void UpdateBattleTacticsMemberList_ov000_0217d324(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
-extern "C" void func_ov000_0217d438(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
+extern "C" void UpdateBattleTacticsMenu_ov000_0217d438(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void UpdateBattleEquipmentMemberList_ov000_0217d674(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void UpdateBattleWeaponTypeMenu_ov000_0217d87c(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void UpdateBattleEquipItemMenu_ov000_0217db4c(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
-extern "C" void func_ov000_0217dcf0(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
-extern "C" void func_ov000_0217de64(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
+extern "C" void UpdateBattleLineUpMenu_ov000_0217dcf0(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
+extern "C" void UpdateBattleCallToArms_ov000_0217de64(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void UpdateEnemyStatusMessage_ov000_0217df08(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void CancelFleeCommandOnInput_ov000_0217e46c(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void func_ov000_0217e558(struct Struct_ov000_0217c908* arg0, int arg1, int arg2);
@@ -62,7 +62,7 @@ extern "C" ARM void UpdateBattleMenu_ov000_0217c908(struct Struct_ov000_0217c908
         UpdateBattleTacticsMemberList_ov000_0217d324(battleUI, panelCount, enemyTargetCount);
         break;
     case 4:
-        func_ov000_0217d438(battleUI, panelCount, enemyTargetCount);
+        UpdateBattleTacticsMenu_ov000_0217d438(battleUI, panelCount, enemyTargetCount);
         break;
     case 5:
         UpdateBattleEquipmentMemberList_ov000_0217d674(battleUI, panelCount, enemyTargetCount);
@@ -74,10 +74,10 @@ extern "C" ARM void UpdateBattleMenu_ov000_0217c908(struct Struct_ov000_0217c908
         UpdateBattleEquipItemMenu_ov000_0217db4c(battleUI, panelCount, enemyTargetCount);
         break;
     case 8:
-        func_ov000_0217dcf0(battleUI, panelCount, enemyTargetCount);
+        UpdateBattleLineUpMenu_ov000_0217dcf0(battleUI, panelCount, enemyTargetCount);
         break;
     case 9:
-        func_ov000_0217de64(battleUI, panelCount, enemyTargetCount);
+        UpdateBattleCallToArms_ov000_0217de64(battleUI, panelCount, enemyTargetCount);
         break;
     case 10:
         UpdateEnemyStatusMessage_ov000_0217df08(battleUI, panelCount, enemyTargetCount);
@@ -102,7 +102,7 @@ extern "C" ARM void UpdateBattleMenu_ov000_0217c908(struct Struct_ov000_0217c908
         UpdateBattleMenuMessage_ov000_0217eb28(battleUI, panelCount, enemyTargetCount);
         break;
     }
-    if (func_ov000_0217f3e4(battleUI) != 0) {
+    if (ChangeBattleMenuPageByTouch_ov000_0217f3e4(battleUI) != 0) {
         battleUI->cursorChange_118_ = 1;
     }
     UpdateBattleMenuWindowText_ov000_02177038(battleUI, 0, battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_], panelCount, enemyTargetCount);

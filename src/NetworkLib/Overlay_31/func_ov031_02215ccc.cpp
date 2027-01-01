@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_02215ccc
-extern "C" ARM int func_ov031_02215ccc(int arg0) {
-	int var0 = arg0 >> 2;
-	if (!(arg0 & 2)) var0 += 0x19;
-	return var0 & 0xff;
+// USA: ConvertSignalStrength_ov031_02215ccc
+extern "C" ARM int ConvertSignalStrength_ov031_02215ccc(int rawSignalStrength) {
+	int signalStrength = rawSignalStrength >> 2;
+	if (!(rawSignalStrength & 2)) signalStrength += 0x19;
+	return signalStrength & 0xff;
 }

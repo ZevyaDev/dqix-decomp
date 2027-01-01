@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_020d9db8
-extern "C" ARM void func_020d9db8(unsigned char* arg0) {
-    arg0[1] = 1;
+// USA: EndQuestMessageTask_020d9db8
+extern "C" ARM void EndQuestMessageTask_020d9db8(unsigned char* task) {
+    task[1] = 1;
 }

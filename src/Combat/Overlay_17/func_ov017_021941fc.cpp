@@ -209,7 +209,7 @@ extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1
 extern "C" GameObject* GetPlayerByIndex_0200fee0(GameState* gameState, int index);
 extern "C" void CopyJoinRequestOfPlayer_ov017_02195494(void* gameResources, int joiningPlayerIndex, int destination);
 extern "C" int IsMemberObjectAbsentOnAllConsoles_0202bd68(struct LocalWireless_0202b2f0* wireless, int memberObjectIndex);
-extern "C" void func_ov003_02167240(void* arg0);
+extern "C" void SetPattyPavoMenuJoinAccepted_ov003_02167240(void* pattyMenu);
 extern "C" int abs(int arg0);
 extern "C" void ResetPlayerJoinTask_ov017_021af59c(void* task);
 extern "C" void PrependToQueue_020469f8(struct Queue_020469f8* queue, struct QueueNode_020469f8_2* node);
@@ -409,7 +409,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
         if (IsMemberObjectAbsentOnAllConsoles_0202bd68(wireless, (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052))[2]) != 0) {
             if ((*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052))[1] == 2) {
                 void* pattyMenu = *(void**)(*(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021941fc_2816) + 0x24);
-                if (pattyMenu != NULL) func_ov003_02167240(pattyMenu);
+                if (pattyMenu != NULL) SetPattyPavoMenuJoinAccepted_ov003_02167240(pattyMenu);
                 (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052))[0] = 2;
             } else {
                 if (IsNotLocalWirelessGuest_0202c508(wireless) != 0 && *(int*)((char*)wireless + 0xfc0) == 0) {

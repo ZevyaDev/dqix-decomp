@@ -155,7 +155,7 @@ extern "C" void StopLadderAction_02039d84(Struct_02039d84* object);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
 extern "C" void RemovePartyMember_ov017_02190264(void* gameResources, int memberIndex);
-extern "C" void func_ov017_021c32b0(Struct_ov017_021c37a4_2* arg0, int arg1);
+extern "C" void MovePartyMemberObjects_ov017_021c32b0(Struct_ov017_021c37a4_2* objectMoves, int moveCount);
 extern "C" void UpdateLocalWirelessPlayerCount_0202c288(void* wireless);
 extern "C" void SetProtagonistObjectIndex_020100a0(GameState* gameState, int protagonistObjectIndex);
 extern "C" void AddJoiningPattyMembers_020dcd40(void);
@@ -172,7 +172,7 @@ extern "C" int IsQuestUnlocked_0206e2dc(FlagManager_0205faf4_13* flagManager, in
 extern "C" void RestoreStateFromSave_020abd20(int arg0);
 extern "C" void UnlockQuest_0206e2a0(Struct_0206e2a0* flagManager, int questId);
 extern "C" void ResetQuestMessageTask_020d9ae8(Struct_02061c04_7* task, int stringIndex);
-extern "C" void func_020d9dc4(char* arg0, char* arg1);
+extern "C" void SetQuestMessageWorldOwnerName_020d9dc4(char* task, char* worldOwnerName);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 extern "C" void RemoveItemFromBagsOrHeldItems_02086d88(unsigned char* party, int itemId);
 extern "C" void ClearVoiceOfVocationFlags_ov017_0218d500(void* gameResources);
@@ -269,7 +269,7 @@ extern "C" ARM void EndLocalWirelessSession_ov017_021c37a4(void) {
     protagonistObjectMove.fromObjectIndex_0_ = GetProtagonistObjectIndex_020100a8(gameState);
     protagonistObjectMove.toObjectIndex_1_ = 0;
     if (protagonistObjectMove.fromObjectIndex_0_ != protagonistObjectMove.toObjectIndex_1_) {
-        func_ov017_021c32b0(&protagonistObjectMove, 1);
+        MovePartyMemberObjects_ov017_021c32b0(&protagonistObjectMove, 1);
     }
 
     for (int i = 3; i >= 0; i--) {
@@ -286,7 +286,7 @@ extern "C" ARM void EndLocalWirelessSession_ov017_021c37a4(void) {
                 emptySlotObjectMove.fromObjectIndex_0_ = i;
                 emptySlotObjectMove.toObjectIndex_1_ = emptyIndex;
                 if (emptySlotObjectMove.fromObjectIndex_0_ != emptySlotObjectMove.toObjectIndex_1_) {
-                    func_ov017_021c32b0(&emptySlotObjectMove, 1);
+                    MovePartyMemberObjects_ov017_021c32b0(&emptySlotObjectMove, 1);
                 }
             }
         }
@@ -359,7 +359,7 @@ extern "C" ARM void EndLocalWirelessSession_ov017_021c37a4(void) {
             void* node = gameResources->unknown_ptr_array_3afc[0x31];
             queue = gameResources->unknown_ptr_array_36fc[0];
             ResetQuestMessageTask_020d9ae8((Struct_02061c04_7*)node, 0);
-            func_020d9dc4((char*)node, nameBuffer);
+            SetQuestMessageWorldOwnerName_020d9dc4((char*)node, nameBuffer);
             AppendToQueue_020469b4((Queue_0201bdac_2*)queue, (QueueNode_0201bdac*)node);
         }
     }

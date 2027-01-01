@@ -6,10 +6,10 @@
 struct Struct_ov031_02212274
 {
     int accessPointInfoNumber_0_;
-    int unknown_4_;
-    char unknown_8_[10];
-    char unknown_12_[33];
-    unsigned char unknown_33_[6];
+    int infoTextFirstDigit_4_;
+    char infoTextRemainder_8_[10];
+    char ssid_12_[33];
+    unsigned char bssid_33_[6];
     char unknown_39_[3];
 };
 
@@ -24,57 +24,57 @@ static inline int inline_ov031_02212274(unsigned int arg0)
     return arg0 >= '0' && arg0 <= '9';
 }
 
-// USA: func_ov031_02212274
-extern "C" ARM int func_ov031_02212274(Struct_ov031_02212274* arg0)
+// USA: FillConnectedAccessPointRecord_ov031_02212274
+extern "C" ARM int FillConnectedAccessPointRecord_ov031_02212274(Struct_ov031_02212274* accessPointRecord)
 {
-    int var0;
-    unsigned char* var1;
-    unsigned short var2;
-    void* var3;
-    unsigned char var4[10];
+    int priorState;
+    unsigned char* bssid;
+    unsigned short ssidLength;
+    void* ssid;
+    unsigned char infoText[10];
 
-    VectorizedMemset(arg0, 0, sizeof(Struct_ov031_02212274));
-    arg0->unknown_4_ = 0xff;
+    VectorizedMemset(accessPointRecord, 0, sizeof(Struct_ov031_02212274));
+    accessPointRecord->infoTextFirstDigit_4_ = 0xff;
     if (UpdateNetworkConnectionState_ov031_02211f24() != 4) return 0;
 
-    arg0->accessPointInfoNumber_0_ = GetAccessPointInfoNumber_ov031_02213024();
-    if (arg0->accessPointInfoNumber_0_ == 0xff || arg0->accessPointInfoNumber_0_ > 99)
+    accessPointRecord->accessPointInfoNumber_0_ = GetAccessPointInfoNumber_ov031_02213024();
+    if (accessPointRecord->accessPointInfoNumber_0_ == 0xff || accessPointRecord->accessPointInfoNumber_0_ > 99)
     {
-        arg0->accessPointInfoNumber_0_ = 99;
+        accessPointRecord->accessPointInfoNumber_0_ = 99;
         return 0;
     }
 
-    var0 = DisableIRQInterrupts();
-    var1 = GetAccessPointBSSID_ov031_0220f040();
-    InvalidateDataCacheRange(var1, 6);
-    if (var1 == NULL)
+    priorState = DisableIRQInterrupts();
+    bssid = GetAccessPointBSSID_ov031_0220f040();
+    InvalidateDataCacheRange(bssid, 6);
+    if (bssid == NULL)
     {
-        SetIRQInterruptState(var0);
+        SetIRQInterruptState(priorState);
         return 0;
     }
-    VectorizedInvertedMemcpy(var1, arg0->unknown_33_, 6);
+    VectorizedInvertedMemcpy(bssid, accessPointRecord->bssid_33_, 6);
 
-    if (arg0->accessPointInfoNumber_0_ >= 0 && arg0->accessPointInfoNumber_0_ < 3)
+    if (accessPointRecord->accessPointInfoNumber_0_ >= 0 && accessPointRecord->accessPointInfoNumber_0_ < 3)
     {
-        var3 = GetAccessPointSSID_ov031_0220f084(&var2);
-        InvalidateDataCacheRange(var3, 32);
-        if (var3 == NULL)
+        ssid = GetAccessPointSSID_ov031_0220f084(&ssidLength);
+        InvalidateDataCacheRange(ssid, 32);
+        if (ssid == NULL)
         {
-            SetIRQInterruptState(var0);
+            SetIRQInterruptState(priorState);
             return 0;
         }
-        VectorizedInvertedMemcpy(var3, arg0->unknown_12_, var2);
+        VectorizedInvertedMemcpy(ssid, accessPointRecord->ssid_12_, ssidLength);
     }
-    SetIRQInterruptState(var0);
+    SetIRQInterruptState(priorState);
 
-    if (CopyAccessPointInfoText_ov031_02213054(var4))
+    if (CopyAccessPointInfoText_ov031_02213054(infoText))
     {
-        arg0->unknown_4_ = inline_ov031_02212274(var4[0]) ? var4[0] - '0' : 0xff;
-        VectorizedInvertedMemcpy(&var4[1], arg0->unknown_8_, 9);
+        accessPointRecord->infoTextFirstDigit_4_ = inline_ov031_02212274(infoText[0]) ? infoText[0] - '0' : 0xff;
+        VectorizedInvertedMemcpy(&infoText[1], accessPointRecord->infoTextRemainder_8_, 9);
     }
     else
     {
-        arg0->unknown_4_ = 0xff;
+        accessPointRecord->infoTextFirstDigit_4_ = 0xff;
     }
     return 1;
 }

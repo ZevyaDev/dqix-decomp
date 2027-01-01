@@ -11,22 +11,22 @@ struct Struct_ov003_02169674 {
     short* pEntryHeights_14_;
 };
 
-// USA: func_ov003_02169674
-extern "C" ARM int func_ov003_02169674(int arg0, int arg1, int arg2, Struct_ov003_02169674* arg3) {
-    int var0 = arg1 - arg3->originX_0_;
-    int var1 = arg2 - arg3->originY_2_;
-    short* var2 = arg3->pEntryXs_8_;
-    short* var3 = arg3->pEntryYs_c_;
-    short* var4 = arg3->pEntryWidths_10_;
-    short* var5 = arg3->pEntryHeights_14_;
-    int var6 = arg3->entryCount_4_;
-    for (int var7 = 0; var7 < var6; var7++) {
-        int var8 = var2[var7] + var4[var7];
-        int var9 = var3[var7] + var5[var7];
-        if (var0 < var2[var7]) continue;
-        if (var0 > var8) continue;
-        if (var1 < var3[var7]) continue;
-        if (var1 <= var9) return var7;
+// USA: FindTouchAreaEntryAtPoint_ov003_02169674
+extern "C" ARM int FindTouchAreaEntryAtPoint_ov003_02169674(int bank, int x, int y, Struct_ov003_02169674* touchArea) {
+    int relativeX = x - touchArea->originX_0_;
+    int relativeY = y - touchArea->originY_2_;
+    short* entryXs = touchArea->pEntryXs_8_;
+    short* entryYs = touchArea->pEntryYs_c_;
+    short* entryWidths = touchArea->pEntryWidths_10_;
+    short* entryHeights = touchArea->pEntryHeights_14_;
+    int entryCount = touchArea->entryCount_4_;
+    for (int i = 0; i < entryCount; i++) {
+        int right = entryXs[i] + entryWidths[i];
+        int bottom = entryYs[i] + entryHeights[i];
+        if (relativeX < entryXs[i]) continue;
+        if (relativeX > right) continue;
+        if (relativeY < entryYs[i]) continue;
+        if (relativeY <= bottom) return i;
     }
     return -1;
 }

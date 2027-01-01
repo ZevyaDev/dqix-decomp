@@ -16,7 +16,7 @@ enum { Enum_0201bdac_1788 = 0x6fc, Enum_0201bdac_1860 = 0x744, Enum_0201bdac_292
 
 extern "C" void ResetTreasureMapRewardTask_ov017_021a9bc4(void* task, int triggerConditionValue);
 extern "C" void GenerateTreasureMapReward_ov017_021a9a9c(void* task, int mapType, int qualityOrLegacyBossID, int seedOrLegacyBossLevel, int mapLocation);
-extern "C" void func_ov017_021aa4cc(void* arg0, int arg1);
+extern "C" void QueueDeadPartyMenuTask_ov017_021aa4cc(void* gameResources, int arg1);
 extern "C" void* func_0202ae18(void);
 extern "C" void ApplyEventFlagsToMap_020ae53c(int isSendAllowed);
 
@@ -77,7 +77,7 @@ extern "C" ARM void RunPendingZoneRequests_0201bdac(unsigned char* zone) {
 
     if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
         if (IsPartyDead_02086b98((Struct_0201bdac_4*)party) != 0 || (*(zone + 0x2000 + Enum_0201bdac_1860) & 8)) {
-            func_ov017_021aa4cc(gameResources, 1);
+            QueueDeadPartyMenuTask_ov017_021aa4cc(gameResources, 1);
         }
     }
     *(zone + 0x2000 + Enum_0201bdac_1860) = 0;

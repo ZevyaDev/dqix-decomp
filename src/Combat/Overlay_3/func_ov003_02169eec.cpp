@@ -26,8 +26,8 @@ struct SoundEffectManager_02108760;
 struct TextWindowManager_0205cf1c;
 
 extern "C" void ConfigureBankMenuCursors_ov003_02169594(void* bank);
-extern "C" void func_ov003_021696f4(void* arg0, int arg1);
-extern "C" int func_ov003_02169674(void* arg0, int arg1, int arg2, void* arg3);
+extern "C" void SetupBankDigitKeyCursor_ov003_021696f4(void* bank, int digitIndex);
+extern "C" int FindTouchAreaEntryAtPoint_ov003_02169674(void* bank, int x, int y, void* touchArea);
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 extern "C" int UpdateKeyMenuCursor_0205bf58(void* cursor, int ticks);
 
@@ -38,7 +38,7 @@ extern "C" void SetMenuCursorGrid_0205ba68(MenuCursor_0205ba68* cursor, int colu
 extern "C" void SetMenuCursorItemCount_0205bacc(MenuCursor_0205bacc* cursor, int itemCount);
 extern "C" void SetTouchMenuCursorIndex_0205bcdc(MenuCursor_0205bcdc* cursor, int index);
 extern "C" void func_0205bd58(Struct_0205bd58* arg0, int arg1, int arg2, int arg3, int arg4, int arg5);
-extern "C" void func_ov003_0216a85c(Struct_ov003_02169eec_2* arg0);
+extern "C" void ResetBankTouchArea_ov003_0216a85c(Struct_ov003_02169eec_2* touchArea);
 extern "C" unsigned char* GetCursorTextWindow_0205d8c4(TextWindowManager_0205d81c* windowManager);
 extern "C" void GetTextWindowEntryRectArrays_0204f138(unsigned char* textWindow, unsigned char** outXs, unsigned char** outYs, unsigned char** outWidths,
                               unsigned char** outHeights);
@@ -138,7 +138,7 @@ extern "C" ARM int RunBankAmountEntry_ov003_02169eec(Struct_ov003_02169eec* bank
         ConfigureBankMenuCursors_ov003_02169594(bank);
         EnableTouchMenuCursor_0205cef8(bank->windowManager_e4_);
         EnableKeyMenuCursor_0205cf04(bank->windowManager_e4_);
-        func_ov003_021696f4(bank, bank->digitCursorIndex_4ee_);
+        SetupBankDigitKeyCursor_ov003_021696f4(bank, bank->digitCursorIndex_4ee_);
         InitTouchMenuCursor_0205bbcc((Struct_0205bbcc*)bank->arrowTouchCursor_53c_);
         SetMenuCursorGrid_0205ba68((MenuCursor_0205ba68*)bank->arrowTouchCursor_53c_, 1, 2, 0);
         bank->arrowPageCount_540_ = 1;
@@ -154,13 +154,13 @@ extern "C" ARM int RunBankAmountEntry_ov003_02169eec(Struct_ov003_02169eec* bank
         bank->arrowRects_58c_[7] = 0x10;
         func_0205bd58((Struct_0205bd58*)bank->arrowTouchCursor_53c_, 2, (int)&bank->arrowRects_58c_[0], (int)&bank->arrowRects_58c_[2],
                           (int)&bank->arrowRects_58c_[4], (int)&bank->arrowRects_58c_[6]);
-        func_ov003_0216a85c((Struct_ov003_02169eec_2*)&bank->arrowTouchArea_5a8_);
+        ResetBankTouchArea_ov003_0216a85c((Struct_ov003_02169eec_2*)&bank->arrowTouchArea_5a8_);
         bank->arrowTouchArea_5a8_.entryCount_4_ = 2;
         bank->arrowTouchArea_5a8_.pEntryXs_8_ = &bank->arrowRects_58c_[Enum_ov003_02169eec_0];
         bank->arrowTouchArea_5a8_.pEntryYs_c_ = &bank->arrowRects_58c_[2];
         bank->arrowTouchArea_5a8_.pEntryWidths_10_ = &bank->arrowRects_58c_[4];
         bank->arrowTouchArea_5a8_.pEntryHeights_14_ = &bank->arrowRects_58c_[6];
-        func_ov003_0216a85c((Struct_ov003_02169eec_2*)&bank->digitTouchArea_5c0_);
+        ResetBankTouchArea_ov003_0216a85c((Struct_ov003_02169eec_2*)&bank->digitTouchArea_5c0_);
         unsigned char* cursorWindow = GetCursorTextWindow_0205d8c4((TextWindowManager_0205d81c*)bank->windowManager_e4_);
         short tileX = inline_ov003_02169eec_3(cursorWindow);
         short tileY = inline_ov003_02169eec_4(cursorWindow);
@@ -201,8 +201,8 @@ extern "C" ARM int RunBankAmountEntry_ov003_02169eec(Struct_ov003_02169eec* bank
                 bank->arrowCursorOriginY_576_ = arrowsY;
                 bank->arrowTouchArea_5a8_.originX_0_ = arrowsX;
                 bank->arrowTouchArea_5a8_.originY_2_ = arrowsY;
-                SetMenuCursorTouchedIndex_0205bc24(bank->arrowTouchCursor_53c_, func_ov003_02169674(bank, touchX, touchY, &bank->arrowTouchArea_5a8_));
-                if (func_ov003_02169674(bank, touchX, touchY, &bank->arrowTouchArea_5a8_) >= 0) {
+                SetMenuCursorTouchedIndex_0205bc24(bank->arrowTouchCursor_53c_, FindTouchAreaEntryAtPoint_ov003_02169674(bank, touchX, touchY, &bank->arrowTouchArea_5a8_));
+                if (FindTouchAreaEntryAtPoint_ov003_02169674(bank, touchX, touchY, &bank->arrowTouchArea_5a8_) >= 0) {
                     isArrowTouched = 1;
                     if (UpdateTouchMenuCursor_0205bc2c((Struct_0205bc2c*)bank->arrowTouchCursor_53c_, ticks) != 0) {
                         bank->isArrowHeld_59d_ = isArrowTouched;
@@ -271,11 +271,11 @@ extern "C" ARM int RunBankAmountEntry_ov003_02169eec(Struct_ov003_02169eec* bank
                 bank->isKeyMenuCursorEnabled_179_ = 1;
                 int touchCursorIndex = GetCursorIndex_0205d794((Struct_0205c570*)bank->windowManager_e4_);
                 if (previousTouchCursorIndex != touchCursorIndex) {
-                    func_ov003_021696f4(bank, touchCursorIndex);
+                    SetupBankDigitKeyCursor_ov003_021696f4(bank, touchCursorIndex);
                 }
             }
             if (hasFrame != 0 && g_touchInput.released_ != 0) {
-                if (func_ov003_02169674(bank, touchX, touchY, &bank->digitTouchArea_5c0_) < 0) {
+                if (FindTouchAreaEntryAtPoint_ov003_02169674(bank, touchX, touchY, &bank->digitTouchArea_5c0_) < 0) {
                     bank->cursorChange_4ea_ = 3;
                 }
             }
@@ -299,7 +299,7 @@ extern "C" ARM int RunBankAmountEntry_ov003_02169eec(Struct_ov003_02169eec* bank
                 UpdateBankWindows_ov003_021694b8(bank, ticks);
                 int keyCursorIndex = GetCursorIndex_0205d794((Struct_0205c570*)bank->windowManager_e4_);
                 if (previousKeyCursorIndex != keyCursorIndex) {
-                    func_ov003_021696f4(bank, keyCursorIndex);
+                    SetupBankDigitKeyCursor_ov003_021696f4(bank, keyCursorIndex);
                 }
                 if (g_keyManager.TestKeysPressed(0x10) && bank->digitCursorIndex_4ee_ == 3) {
                     for (int i = 0; i < 4; i++) {

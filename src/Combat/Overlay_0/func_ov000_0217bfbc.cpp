@@ -13,23 +13,23 @@ extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(int battleUI, void* p
 
 extern int data_ov000_02184294[3];
 
-// USA: func_ov000_0217bfbc
-extern "C" ARM int func_ov000_0217bfbc(void* arg0, int arg1, int arg2) {
-    char* var0 = (char*)arg0;
-    int var1 = g_keyManager.TestKeysPressed(0x601);
-    var1 |= g_keyManager.TestKeysPressed(0x802);
-    int var2 = (HitTestCursorWindowTouch_0205d97c(*(int*)(var0 + 0x38)) == 2) ? 1 : 0;
-    if ((var1 | var2) != 0) {
-        *(unsigned char*)(var0 + Enum_ov000_0217bfbc_1092) = 0;
-        ClosePanelMenuWindow_ov000_0217629c(var0);
-        signed char var3 = *(signed char*)(var0 + 0x18);
-        *(unsigned char*)(var0 + var3 + 0x10) = 0;
-        var3 = *(signed char*)(var0 + 0x18);
-        *(unsigned char*)(var0 + 0x18) = var3 - 1;
-        ConfigurePanelMenuCursors_ov000_0217ab8c(var0, arg1, arg2);
-        signed char var4 = *(signed char*)(var0 + 0x18);
-        signed char var5 = *(signed char*)(var0 + var4 + 0x10);
-        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294[Enum_ov000_0217bfbc_2], var0, var5, data_ov000_02184294[Enum_ov000_0217bfbc_1], data_ov000_02184294[Enum_ov000_0217bfbc_0], 0);
+// USA: UpdatePanelMenuMessage_ov000_0217bfbc
+extern "C" ARM int UpdatePanelMenuMessage_ov000_0217bfbc(void* panel, int panelCount, int enemyTargetCount) {
+    char* panelBytes = (char*)panel;
+    int isDismissKeyPressed = g_keyManager.TestKeysPressed(0x601);
+    isDismissKeyPressed |= g_keyManager.TestKeysPressed(0x802);
+    int isTouchedOutside = (HitTestCursorWindowTouch_0205d97c(*(int*)(panelBytes + 0x38)) == 2) ? 1 : 0;
+    if ((isDismissKeyPressed | isTouchedOutside) != 0) {
+        *(unsigned char*)(panelBytes + Enum_ov000_0217bfbc_1092) = 0;
+        ClosePanelMenuWindow_ov000_0217629c(panelBytes);
+        signed char windowStackTop = *(signed char*)(panelBytes + 0x18);
+        *(unsigned char*)(panelBytes + windowStackTop + 0x10) = 0;
+        windowStackTop = *(signed char*)(panelBytes + 0x18);
+        *(unsigned char*)(panelBytes + 0x18) = windowStackTop - 1;
+        ConfigurePanelMenuCursors_ov000_0217ab8c(panelBytes, panelCount, enemyTargetCount);
+        signed char newWindowStackTop = *(signed char*)(panelBytes + 0x18);
+        signed char windowId = *(signed char*)(panelBytes + newWindowStackTop + 0x10);
+        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294[Enum_ov000_0217bfbc_2], panelBytes, windowId, data_ov000_02184294[Enum_ov000_0217bfbc_1], data_ov000_02184294[Enum_ov000_0217bfbc_0], 0);
     }
     return -1;
 }

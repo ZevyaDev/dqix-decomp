@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_020d771c
-extern "C" ARM void func_020d771c(unsigned char* arg0) {
-    unsigned short* var0 = (unsigned short*)(arg0 + 0xa24);
-    unsigned short* var1 = (unsigned short*)(arg0 + 0xa26);
-    *var1 |= (unsigned short)(*var0 & 0xff0);
+// USA: MarkUsedEnemySlotsVisible_020d771c
+extern "C" ARM void MarkUsedEnemySlotsVisible_020d771c(unsigned char* combatantSlots) {
+    unsigned short* usedMask = (unsigned short*)(combatantSlots + 0xa24);
+    unsigned short* visibleMask = (unsigned short*)(combatantSlots + 0xa26);
+    *visibleMask |= (unsigned short)(*usedMask & 0xff0);
 }

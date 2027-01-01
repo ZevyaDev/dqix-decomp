@@ -19,12 +19,12 @@ struct Struct_ov017_021b8bb0 {
     int scriptedBattleId_8_;
     unsigned char unknown_c_;
     unsigned char unknown_d_;
-    unsigned char unknown_e_;
+    unsigned char isShipEncounter_e_;
     unsigned char surpriseSide_f_;
     short encounterGroupId_10_;
     unsigned char timeOfDayIndex_12_;
     unsigned char unknown_13_;
-    int unknown_14_;
+    int isJoiningLate_14_;
 };
 
 // USA: func_ov017_021b8bb0
@@ -49,10 +49,10 @@ extern "C" ARM void func_ov017_021b8bb0(int arg0) {
     var4.scriptedBattleId_8_ = -1;
     var4.unknown_c_ = 0;
     var4.unknown_d_ = 0;
-    var4.unknown_e_ = 0;
+    var4.isShipEncounter_e_ = 0;
     var4.encounterGroupId_10_ = -1;
     var4.surpriseSide_f_ = 0;
-    var4.unknown_14_ = 0;
+    var4.isJoiningLate_14_ = 0;
 
     var4.protagonistObjectIndex_1_ = GetProtagonistObjectIndex_020100a8(var0);
     var4.monsterIndex_2_ = 0xffff;

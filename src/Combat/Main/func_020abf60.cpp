@@ -30,7 +30,7 @@ extern "C" Struct_02097430* FindMonsterListItem_02097430(Struct_02097430_2* mons
 
 struct Struct_020abf60 {
     unsigned char unknown_0_[0x8c];
-    unsigned char unknown_8c_[0x234];
+    unsigned char flags_8c_[0x234];
 };
 
 struct Struct_020abe84_2 {
@@ -40,26 +40,26 @@ struct Struct_020abe84_2 {
 
 extern short gStoryBossMonsterIds_020e90d4[21];
 
-// USA: func_020abf60
+// USA: MarkStoryBossesFullyRecordedOnce_020abf60
 
-extern "C" ARM int func_020abf60(void* arg0) {
-    if (arg0 == 0) {
+extern "C" ARM int MarkStoryBossesFullyRecordedOnce_020abf60(void* monsterList) {
+    if (monsterList == 0) {
         return 0;
     }
-    Struct_020abf60* var0 = static_cast<Struct_020abf60*>(func_0205ec34());
-    if (func_0206dfb0((int)var0, var0->unknown_8c_, 0x796) == 0 ||
-        func_0206dfb0((int)var0, var0->unknown_8c_, 0x1143) != 0) {
+    Struct_020abf60* flagManager = static_cast<Struct_020abf60*>(func_0205ec34());
+    if (func_0206dfb0((int)flagManager, flagManager->flags_8c_, 0x796) == 0 ||
+        func_0206dfb0((int)flagManager, flagManager->flags_8c_, 0x1143) != 0) {
         return 0;
     }
-    SetFlag_0206df6c(var0, var0->unknown_8c_, 0x1143, 1);
-    unsigned int* var1 = reinterpret_cast<Struct_020abe84_2*>(GameState::GetInstance())->unknown_75f0_;
-    short* var2 = gStoryBossMonsterIds_020e90d4;
-    int var3;
-    for (var3 = 0; var3 < 0x15; var3++) {
-        short var4 = *var2;
-        var2++;
-        short var5 = FindMonsterListItem_02097430(static_cast<Struct_02097430_2*>(arg0), var4)->unknown_1a_ - 1;
-        var1[var5] |= 0x400;
+    SetFlag_0206df6c(flagManager, flagManager->flags_8c_, 0x1143, 1);
+    unsigned int* monsterListEntries = reinterpret_cast<Struct_020abe84_2*>(GameState::GetInstance())->unknown_75f0_;
+    short* storyBossMonsterId = gStoryBossMonsterIds_020e90d4;
+    int i;
+    for (i = 0; i < 0x15; i++) {
+        short monsterId = *storyBossMonsterId;
+        storyBossMonsterId++;
+        short entryIndex = FindMonsterListItem_02097430(static_cast<Struct_02097430_2*>(monsterList), monsterId)->unknown_1a_ - 1;
+        monsterListEntries[entryIndex] |= 0x400;
     }
     return 1;
 }

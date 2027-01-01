@@ -63,7 +63,7 @@ struct Struct_ov000_0215ab88 {
 extern "C" void BuildPanelCommandMenuText_ov000_02176500(struct Struct_ov000_0215ab88* panel, void* textBuffer, int hasFrame);
 
 // USA: OpenPanelCommandMenuWindow_ov000_0217636c
-extern "C" ARM void OpenPanelCommandMenuWindow_ov000_0217636c(struct Struct_ov000_0215ab88* panel, int arg1) {
+extern "C" ARM void OpenPanelCommandMenuWindow_ov000_0217636c(struct Struct_ov000_0215ab88* panel, int hasFrame) {
     struct Struct_ov000_0217636c* windowManager = panel->unknown_38_;
     if (windowManager != 0) {
         int panelX = panel->unknown_44_;
@@ -93,7 +93,7 @@ extern "C" ARM void OpenPanelCommandMenuWindow_ov000_0217636c(struct Struct_ov00
 #else
         memset(textBuffer, 0, 0x960);
 #endif
-        BuildPanelCommandMenuText_ov000_02176500(panel, textBuffer, arg1);
+        BuildPanelCommandMenuText_ov000_02176500(panel, textBuffer, hasFrame);
 #if defined(jpn)
         OpenTextWindow_0205d304(panel->unknown_38_, textBuffer, 0, 1, 0, 1, 0);
 #else

@@ -28,7 +28,7 @@ struct Struct_ov017_021b11d8_2 {
     unsigned char isFinished_1_;
     unsigned char unknown_2_[6];
     unsigned char step_8_;
-    unsigned char ownProtagonistObjectIndex_9_;
+    unsigned char protagonistObjectIndex_9_;
     unsigned char remainingPlayerMask_a_;
     unsigned char unknown_b_;
     unsigned short elapsedTime_c_;
@@ -56,10 +56,10 @@ extern "C" ARM void UpdatePlayerLeaveTask_ov017_021b11d8(void* task, void* queue
     LocalWireless_0202b2f0* wireless = (LocalWireless_0202b2f0*)func_0202ae18();
     unsigned char step = leaveTask->step_8_;
     if (step == 0) {
-        leaveTask->ownProtagonistObjectIndex_9_ = (unsigned char)GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless);
+        leaveTask->protagonistObjectIndex_9_ = (unsigned char)GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless);
         leaveTask->remainingPlayerMask_a_ = 0;
         for (int i = 0; i < 4; i++) {
-            if (i != leaveTask->ownProtagonistObjectIndex_9_) {
+            if (i != leaveTask->protagonistObjectIndex_9_) {
                 if (IsLocalWirelessPlayerJoined_0202c1c0(wireless, i) != 0) {
                     leaveTask->remainingPlayerMask_a_ |= (1 << i);
                 }
@@ -124,7 +124,7 @@ extern "C" ARM void UpdatePlayerLeaveTask_ov017_021b11d8(void* task, void* queue
             if (playerRecord == 0) {
                 continue;
             }
-            int ownObjectBit = 1 << leaveTask->ownProtagonistObjectIndex_9_;
+            int ownObjectBit = 1 << leaveTask->protagonistObjectIndex_9_;
             unsigned short memberObjectMask = playerRecord->memberObjectMask_2_1_;
             if ((memberObjectMask & ownObjectBit) != 0) {
                 return;

@@ -6,7 +6,7 @@ extern "C" void SendHostSyncOrRequest_ov017_021d0490(int recipientIndex);
 extern "C" void SendPartyPositions_ov017_021c3e18(int isMoveInstant);
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
-extern "C" void func_ov017_021bd2f0(void* arg0, void* arg1);
+extern "C" void StoreHostSync_ov017_021bd2f0(void* eventTask, void* hostSync);
 
 struct Struct_ov017_021d069c {
     unsigned char unknown_0_[4];
@@ -16,7 +16,7 @@ struct Struct_ov017_021d069c {
     unsigned char recipientIndex_7_0_ : 2;
     unsigned char unknown_7_2_ : 1;
     unsigned char hostSyncType_7_3_ : 2;
-    unsigned char unknown_7_5_ : 1;
+    unsigned char isSentToGuests_7_5_ : 1;
     unsigned char unknown_7_6_ : 2;
     unsigned short hostZoneId_8_;
     unsigned short alternateZoneId_a_;
@@ -33,7 +33,7 @@ struct Struct_ov017_021d069c_2 {
     unsigned char storySubStep_3_;
     unsigned short hostZoneId_4_;
     unsigned short alternateZoneId_6_;
-    unsigned char unknown_8_;
+    unsigned char isSentToGuests_8_;
     unsigned char unknown_9_;
     unsigned short eventOrBattleId_a_;
     unsigned short doneFlagOffsetOrBattleZoneId_c_;
@@ -70,7 +70,7 @@ extern "C" ARM void func_ov017_021d069c(int arg0, struct Struct_ov017_021d069c* 
     var1.storySubStep_3_ = arg1->storySubStep_6_;
     var1.hostZoneId_4_ = arg1->hostZoneId_8_;
     var1.alternateZoneId_6_ = arg1->alternateZoneId_a_;
-    var1.unknown_8_ = arg1->unknown_7_5_;
+    var1.isSentToGuests_8_ = arg1->isSentToGuests_7_5_;
 
     var2 = var2 & 0xff;
     if (var2 == 0) {
@@ -83,5 +83,5 @@ extern "C" ARM void func_ov017_021d069c(int arg0, struct Struct_ov017_021d069c* 
         var1.hostSyncEventId_10_ = arg1->hostSyncEventId_12_;
     }
 
-    func_ov017_021bd2f0(var0, &var1);
+    StoreHostSync_ov017_021bd2f0(var0, &var1);
 }

@@ -16,7 +16,7 @@ extern "C" void* func_ov017_021b8468(void* battleManager);
 extern "C" void UpdatePartyMemberAnimationLoads_ov000_021682ec(void* battleScene);
 extern "C" void SendJoinLeaveProgress_ov017_021d0b30(int progressCode, int joiningPlayerIndex, int joiningPlayerName);
 extern "C" void FinishLocalWirelessJoin_ov017_021b0bc0(void* joinTask);
-extern "C" int func_ov017_021b0b4c(void*);
+extern "C" int QueueExistingPartyMemberModelLoads_ov017_021b0b4c(void*);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 
 struct Struct_ov017_021b08f4 {
@@ -48,7 +48,7 @@ extern "C" ARM unsigned char func_ov017_021b08f4(Struct_ov017_021b08f4* arg0) {
     if (arg0->joinRole_9_ == 0) {
         if (arg0->finishStep_26_ == 0) {
             SendJoinLeaveProgress_ov017_021d0b30(5, 0, 0);
-            if (func_ov017_021b0b4c(arg0) != 0) {
+            if (QueueExistingPartyMemberModelLoads_ov017_021b0b4c(arg0) != 0) {
                 arg0->finishStep_26_ = arg0->finishStep_26_ + 1;
             } else {
                 arg0->finishStep_26_ = 2;
@@ -67,7 +67,7 @@ extern "C" ARM unsigned char func_ov017_021b08f4(Struct_ov017_021b08f4* arg0) {
     } else {
         if (arg0->finishStep_26_ == 0) {
             if (arg0->hasHostStartedFinish_34_ != 0) {
-                if (func_ov017_021b0b4c(arg0) != 0) {
+                if (QueueExistingPartyMemberModelLoads_ov017_021b0b4c(arg0) != 0) {
                     arg0->finishStep_26_ = arg0->finishStep_26_ + 1;
                 } else {
                     SendJoinLeaveProgress_ov017_021d0b30(6, 0, 0);

@@ -102,7 +102,7 @@ extern "C" void SetMusicVolume_0209c2e0(void* manager, int volume, int fadeDurat
 extern "C" void EndEventTask_ov017_021bb27c(void* eventTask);
 extern "C" void ResetQuestDisplay_0208b9a0(void* display, unsigned char arg1);
 extern "C" char* GetMessageWindow_020421a0(void);
-extern "C" void AllocateQuestDisplay_0208b8c4(QuestDisplay_0208b8c4* display, SafeAllocator* allocator);
+extern "C" void AllocateQuestDisplayBuffers_0208b8c4(QuestDisplay_0208b8c4* display, SafeAllocator* allocator);
 extern "C" void* GetNPCManager_0203cf4c(void);
 extern "C" void* GetNPCSpriteCache_0203d004(void* npcManager);
 extern "C" void InitNPCSpriteCache_020401fc(NPCSpriteCache_0203d028_6* spriteCache, unsigned int slotCount, SafeAllocator* allocator);
@@ -198,7 +198,7 @@ extern "C" ARM int UpdateEventSetupState_ov001_021552a8(Struct_ov001_021552a8* e
         char* messageWindow = GetMessageWindow_020421a0();
         eventTask->questDisplayAllocator_124_.CreateTypeA(eventTask->eventAllocator_7c_.Allocate(0xa000), 0xa000);
         eventTask->questDisplayAllocator_124_.Reset();
-        AllocateQuestDisplay_0208b8c4((QuestDisplay_0208b8c4*)eventTask->pQuestDisplay_120_, &eventTask->questDisplayAllocator_124_);
+        AllocateQuestDisplayBuffers_0208b8c4((QuestDisplay_0208b8c4*)eventTask->pQuestDisplay_120_, &eventTask->questDisplayAllocator_124_);
 #if defined(jpn)
         *(void**)(messageWindow + 0x4c) = eventTask->pQuestDisplay_120_;
 #else

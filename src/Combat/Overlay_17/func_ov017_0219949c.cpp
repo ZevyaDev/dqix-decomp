@@ -18,36 +18,36 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireles
 struct Struct_02039df4;
 extern "C" void SendTriggerAreaQueryOrReply_ov017_021d0860(int recipientIndex, int isReply, int areaIdOrAcceptance);
 
-// USA: func_ov017_0219949c
-extern "C" ARM void func_ov017_0219949c(void* arg0, int arg1, int arg2, unsigned char arg3, signed char arg4) {
-    struct LocalWireless_0202c1a4* var0 = (struct LocalWireless_0202c1a4*)func_0202ae18();
-    signed char var1 = GetOwnProtagonistObjectIndex_0202c1a4(var0);
+// USA: AnswerTriggerAreaQuery_ov017_0219949c
+extern "C" ARM void AnswerTriggerAreaQuery_ov017_0219949c(void* gameResources, int senderIndex, int targetObjectIndex, unsigned char senderObjectIndex, signed char areaId) {
+    struct LocalWireless_0202c1a4* wireless = (struct LocalWireless_0202c1a4*)func_0202ae18();
+    signed char protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4(wireless);
 
-    if (arg2 != var1 && arg2 != 4) {
+    if (targetObjectIndex != protagonistObjectIndex && targetObjectIndex != 4) {
         return;
     }
 
-    GameState* var2 = GameState::GetInstance();
-    GameObject* var3 = var2->GetGameObjectByIndex(arg1);
-    GameObject* var4 = var2->GetUnknownGameObject();
-    unsigned short var5 = ((Object3D*)((struct Struct_02039df4*)var3))->GetField06();
-    unsigned short var6 = ((Object3D*)((struct Struct_02039df4*)var4))->GetField06();
+    GameState* gameState = GameState::GetInstance();
+    GameObject* senderObject = gameState->GetGameObjectByIndex(senderIndex);
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    unsigned short senderZoneId = ((Object3D*)((struct Struct_02039df4*)senderObject))->GetField06();
+    unsigned short leaderZoneId = ((Object3D*)((struct Struct_02039df4*)currentLeader))->GetField06();
 
-    if (var5 != var6) {
-        SendTriggerAreaQueryOrReply_ov017_021d0860(arg3, 1, 1);
+    if (senderZoneId != leaderZoneId) {
+        SendTriggerAreaQueryOrReply_ov017_021d0860(senderObjectIndex, 1, 1);
         return;
     }
 
-    if (arg4 != *(signed char*)((char*)arg0 + Enum_ov017_0219949c_17479)) {
+    if (areaId != *(signed char*)((char*)gameResources + Enum_ov017_0219949c_17479)) {
         GetGameResources();
-        SendTriggerAreaQueryOrReply_ov017_021d0860(arg3, 1, 1);
+        SendTriggerAreaQueryOrReply_ov017_021d0860(senderObjectIndex, 1, 1);
         return;
     }
 
-    unsigned char var7 = (unsigned char)GetOwnProtagonistObjectIndex_0202c1a4(var0);
-    if (arg3 < var7) {
-        SendTriggerAreaQueryOrReply_ov017_021d0860(arg3, 1, 1);
+    unsigned char ownProtagonistObjectIndex = (unsigned char)GetOwnProtagonistObjectIndex_0202c1a4(wireless);
+    if (senderObjectIndex < ownProtagonistObjectIndex) {
+        SendTriggerAreaQueryOrReply_ov017_021d0860(senderObjectIndex, 1, 1);
         return;
     }
-    SendTriggerAreaQueryOrReply_ov017_021d0860(arg3, 1, 0);
+    SendTriggerAreaQueryOrReply_ov017_021d0860(senderObjectIndex, 1, 0);
 }

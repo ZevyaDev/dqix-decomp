@@ -116,7 +116,7 @@ extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState*, int);
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void*, int);
 extern "C" void func_ov023_021d8a40(Struct_ov023_021f03a0_2*);
-extern "C" void func_ov023_021d8cb4(void*, void*);
+extern "C" void SetResultPanelTextResources_ov023_021d8cb4(void*, void*);
 extern "C" void SetResultPanelPartyOrder_ov023_021d9988(Struct_ov023_021d9988*, void*, unsigned int);
 extern "C" void ClearMessageParams_02046380(Struct_02092e0c*);
 extern "C" void SetResultPanelExperienceGains_ov023_021d8ddc(Struct_ov023_021f03a0_2*, int*);
@@ -195,7 +195,7 @@ extern "C" ARM int UpdateBattleEndExperiencePhase_ov023_021f03a0(BattleScene_ov0
         battleScene->unknown_30_.Reset();
         battleScene->pResultPanel_5588_ = (Struct_ov023_021f03a0_2*)battleScene->unknown_30_.Allocate(0x12c);
         func_ov023_021d8a40(battleScene->pResultPanel_5588_);
-        func_ov023_021d8cb4(battleScene->pResultPanel_5588_, battleScene->unknown_3760_);
+        SetResultPanelTextResources_ov023_021d8cb4(battleScene->pResultPanel_5588_, battleScene->unknown_3760_);
         Struct_ov023_021eeaac_2* recordPhaseState = _ZZ21inline_ov023_021f4c04vE1s;
         unsigned char memberRecordCount = recordPhaseState->memberRecordCount_2788_;
         Struct_ov023_021f03a0_2* resultPanel = battleScene->pResultPanel_5588_;

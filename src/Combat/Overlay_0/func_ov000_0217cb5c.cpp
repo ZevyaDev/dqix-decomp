@@ -52,7 +52,7 @@ void GetZone3D_02012fe4();
 int IsBattleMenuConfirmPressed_ov000_0217c594(void*, int);
 void CopyPartyCommandMenuOrder_ov000_02174da4(void*, void*);
 void UpdateBattleMenuWindowText_ov000_02177038(void*, int, int, int, int);
-int func_ov000_0217f990(void*);
+int SelectFirstCommandMember_ov000_0217f990(void*);
 Struct_ov000_0215ab88* FindPartyMemberPanel_ov000_02161318(void*, int);
 void OpenPanelMenu_ov000_02176634(void*, void*, int, int, int);
 void RebuildBattleMenuWindowText_ov000_02176e3c(void*, int, int, int, int, int);
@@ -78,7 +78,7 @@ extern "C" ARM void UpdatePartyCommandMenu_ov000_0217cb5c(Struct_ov000_0215767c_
             battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_] = 13;
             CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)battleUI->windowManager_188_, 1);
             battleUI->flags_1d72_ |= 4;
-            if (func_ov000_0217f990(battleUI) == 0) {
+            if (SelectFirstCommandMember_ov000_0217f990(battleUI) == 0) {
                 battleUI->flags_1d72_ &= ~4;
                 battleUI->selectedMemberIndex_17c_ = -1;
                 GameState* gameState = GameState::GetInstance();

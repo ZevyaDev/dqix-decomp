@@ -12,7 +12,7 @@ struct WirelessLock_0208ab34_2 {
     unsigned char ownerObjectIndex_0_;
     unsigned char lockId_1_;
     unsigned char state_2_;
-    unsigned char unknown_3_;
+    unsigned char waitCount_3_;
 };
 
 struct Struct_020e30f0 {
@@ -24,45 +24,45 @@ extern "C" WirelessLock_0208ab34_2* FindWirelessLock_020e3054(WirelessLock_0208a
 extern "C" void ReleaseWirelessLock_020e3428(void* lockTable, int lockId);
 extern "C" void RequestOwnWirelessLock_020e3328(void* lockTable, int lockId);
 
-// USA: func_020e30f0
-extern "C" ARM void func_020e30f0(WirelessLock_0208ab34_2* arg0) {
-    void* var0 = func_0202ae18();
-    if (!IsLocalWirelessOn_0202b7d8((int*)var0)) return;
+// USA: UpdateWirelessLockTable_020e30f0
+extern "C" ARM void UpdateWirelessLockTable_020e30f0(WirelessLock_0208ab34_2* lockTable) {
+    void* wireless = func_0202ae18();
+    if (!IsLocalWirelessOn_0202b7d8((int*)wireless)) return;
 
-    WirelessLock_0208ab34_2* var1 = arg0;
-    int var2;
-    for (var2 = 0; var2 < 8; var2++, var1++) {
-        if (var1->state_2_ == 2 && ((Struct_020e30f0*)var0)->isRecordShareFailed_fc0_ == 0) {
-            if (var1->unknown_3_ <= 0x1e) {
-                var1->unknown_3_ = var1->unknown_3_ + 1;
+    WirelessLock_0208ab34_2* lock = lockTable;
+    int i;
+    for (i = 0; i < 8; i++, lock++) {
+        if (lock->state_2_ == 2 && ((Struct_020e30f0*)wireless)->isRecordShareFailed_fc0_ == 0) {
+            if (lock->waitCount_3_ <= 0x1e) {
+                lock->waitCount_3_ = lock->waitCount_3_ + 1;
             } else {
-                unsigned char var3 = var1->ownerObjectIndex_0_;
-                unsigned char var4 = var1->lockId_1_;
-                ReleaseWirelessLock_020e3428(arg0, var4);
-                var1->lockId_1_ = var4;
-                var1->ownerObjectIndex_0_ = var3;
-                var1->state_2_ = 4;
+                unsigned char ownerObjectIndex = lock->ownerObjectIndex_0_;
+                unsigned char lockId = lock->lockId_1_;
+                ReleaseWirelessLock_020e3428(lockTable, lockId);
+                lock->lockId_1_ = lockId;
+                lock->ownerObjectIndex_0_ = ownerObjectIndex;
+                lock->state_2_ = 4;
             }
         }
     }
 
-    unsigned char* var5 = (unsigned char*)arg0 + 0x20;
-    int var6;
-    for (var6 = 0; var6 < 8; var6++, var5++) {
-        int var7 = *var5;
-        if (var7 == 0) continue;
-        WirelessLock_0208ab34_2* var8 = FindWirelessLock_020e3054(arg0, var7);
-        if (var8 != NULL) {
-            unsigned char var9 = var8->state_2_;
-            int var10 = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var0);
-            if (var8->ownerObjectIndex_0_ != var10 && var9 == 1) var9 = 3;
-            if (var9 == 1 || var9 == 4 || var9 == 5) {
-                *var5 = 0;
-            } else if (var9 != 2) {
-                RequestOwnWirelessLock_020e3328(arg0, var7);
+    unsigned char* requestSlot = (unsigned char*)lockTable + 0x20;
+    int j;
+    for (j = 0; j < 8; j++, requestSlot++) {
+        int requestedLockId = *requestSlot;
+        if (requestedLockId == 0) continue;
+        WirelessLock_0208ab34_2* requestedLock = FindWirelessLock_020e3054(lockTable, requestedLockId);
+        if (requestedLock != NULL) {
+            unsigned char status = requestedLock->state_2_;
+            int protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless);
+            if (requestedLock->ownerObjectIndex_0_ != protagonistObjectIndex && status == 1) status = 3;
+            if (status == 1 || status == 4 || status == 5) {
+                *requestSlot = 0;
+            } else if (status != 2) {
+                RequestOwnWirelessLock_020e3328(lockTable, requestedLockId);
             }
         } else {
-            RequestOwnWirelessLock_020e3328(arg0, var7);
+            RequestOwnWirelessLock_020e3328(lockTable, requestedLockId);
         }
     }
 }

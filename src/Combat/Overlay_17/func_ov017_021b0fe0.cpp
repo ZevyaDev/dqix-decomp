@@ -12,21 +12,21 @@ enum { Enum_ov017_021b0fe0_1788 = 0x4ec, Enum_ov017_021b0fe0_1816 = 0x508, Enum_
 enum { Enum_ov017_021b0fe0_1788 = 0x6fc, Enum_ov017_021b0fe0_1816 = 0x718, Enum_ov017_021b0fe0_1096 = 0x448 };
 #endif
 
-extern "C" void func_ov017_021c45b4(int arg0);
-extern "C" void func_ov017_021cc97c(int arg0);
+extern "C" void SendPartyMemberName_ov017_021c45b4(int memberIndex);
+extern "C" void SendPartyMemberTakenVocationsAndRevocationCounts_ov017_021cc97c(int memberIndex);
 extern "C" void SendObjectPosition_ov017_021cee78(int objectIndex, unsigned char isFacingInstant);
-extern "C" void func_ov017_021ce32c(int arg0);
+extern "C" void SendCompanionFollowAndOrderIndices_ov017_021ce32c(int memberIndex);
 
-extern "C" void func_ov017_021c41fc(int arg0, int arg1);
+extern "C" void SendPartyMemberZone_ov017_021c41fc(int memberIndex, int recipientIndex);
 extern "C" void SendPartyMemberBodyAppearance_ov017_021c4418(int memberIndex, int recipientIndex);
 extern "C" void SendPartyMemberEquippedItems_ov017_021c3fb4(int memberIndex, int requestModelLoad);
 extern "C" void QueuePartyMemberLevelStatsPacket_ov017_021ce704(int memberIndex);
 extern "C" void QueuePartyMemberSeedBonusesPacket_ov017_021cf078(int memberIndex, unsigned char vocation, int recalculateStats);
 extern "C" void QueuePartyMemberVocationProgressPacket_ov017_021cc730(int memberIndex, int isLevelApplied, int isAppliedImmediately, int isFullRestore);
-extern "C" void func_ov017_021cca5c(int arg0, int arg1);
-extern "C" void func_ov017_021ccb58(int arg0, int arg1);
+extern "C" void SendPartyMemberVocationLevels_ov017_021cca5c(int memberIndex, int isSecondHalf);
+extern "C" void SendPartyMemberVocationExperience_ov017_021ccb58(int memberIndex, int firstVocation);
 extern "C" void QueuePartyMemberSkillPointsPackets_ov017_021ccc34(int memberIndex);
-extern "C" void func_ov017_021ccdac(int arg0);
+extern "C" void SendPartyMemberLearnedSpells_ov017_021ccdac(int memberIndex);
 extern "C" void QueuePartyMemberLearnedSkillEntriesPackets_ov017_021ccfd0(int memberIndex);
 extern "C" void SendPartyMemberHeldItems_ov017_021cff8c(int memberIndex, int isForced);
 extern "C" void SendPartyMemberColor_ov017_021d0e00(int memberIndex);
@@ -45,8 +45,8 @@ extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
 
 // USA: SendPartyMemberDetails_ov017_021b0fe0
 extern "C" ARM void SendPartyMemberDetails_ov017_021b0fe0(int memberIndex) {
-	func_ov017_021c41fc(memberIndex, -1);
-	func_ov017_021c45b4(memberIndex);
+	SendPartyMemberZone_ov017_021c41fc(memberIndex, -1);
+	SendPartyMemberName_ov017_021c45b4(memberIndex);
 	SendPartyMemberBodyAppearance_ov017_021c4418(memberIndex, -1);
 	SendPartyMemberEquippedItems_ov017_021c3fb4(memberIndex, 0);
 	QueuePartyMemberLevelStatsPacket_ov017_021ce704(memberIndex);
@@ -56,18 +56,18 @@ extern "C" ARM void SendPartyMemberDetails_ov017_021b0fe0(int memberIndex) {
 	}
 
 	QueuePartyMemberVocationProgressPacket_ov017_021cc730(memberIndex, 1, 1, 1);
-	func_ov017_021cc97c(memberIndex);
-	func_ov017_021cca5c(memberIndex, 0);
-	func_ov017_021cca5c(memberIndex, 1);
-	func_ov017_021ccb58(memberIndex, 1);
-	func_ov017_021ccb58(memberIndex, 4);
-	func_ov017_021ccb58(memberIndex, 7);
-	func_ov017_021ccb58(memberIndex, 0xa);
+	SendPartyMemberTakenVocationsAndRevocationCounts_ov017_021cc97c(memberIndex);
+	SendPartyMemberVocationLevels_ov017_021cca5c(memberIndex, 0);
+	SendPartyMemberVocationLevels_ov017_021cca5c(memberIndex, 1);
+	SendPartyMemberVocationExperience_ov017_021ccb58(memberIndex, 1);
+	SendPartyMemberVocationExperience_ov017_021ccb58(memberIndex, 4);
+	SendPartyMemberVocationExperience_ov017_021ccb58(memberIndex, 7);
+	SendPartyMemberVocationExperience_ov017_021ccb58(memberIndex, 0xa);
 	QueuePartyMemberSkillPointsPackets_ov017_021ccc34(memberIndex);
-	func_ov017_021ccdac(memberIndex);
+	SendPartyMemberLearnedSpells_ov017_021ccdac(memberIndex);
 	QueuePartyMemberLearnedSkillEntriesPackets_ov017_021ccfd0(memberIndex);
 	SendPartyMemberHeldItems_ov017_021cff8c(memberIndex, 1);
-	func_ov017_021ce32c(memberIndex);
+	SendCompanionFollowAndOrderIndices_ov017_021ce32c(memberIndex);
 	SendObjectPosition_ov017_021cee78(memberIndex, 0);
 	SendPartyMemberColor_ov017_021d0e00(memberIndex);
 	QueuePartyMemberStatusPacket_ov017_021c9e00(memberIndex, 1, 0, 1);

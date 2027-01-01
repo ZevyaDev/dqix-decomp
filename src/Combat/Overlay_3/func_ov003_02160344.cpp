@@ -2,36 +2,36 @@
 #include "std_library_functions.h"
 #include "Resource/GameResources.h"
 
-// USA: func_ov003_02160344
+// USA: RestoreStoredMemberNames_ov003_02160344
 #if defined(jpn)
-extern "C" ARM void func_ov003_02160344(char* arg0) {
-    char* var0 = (char*)GetGameResources() + 0x13c;
-    int var1 = 0;
-    var0 = var0 + 0x4000;
-    for (; var1 < 4; var1++) {
-        int* var2 = *(int**)(arg0 + 0x27c);
-        if (var2 == 0) return;
-        int var3 = var2[var1];
-        if (var3 == 0) continue;
-        char* var4 = var0 + var1 * 0xc;
-        if (var4 != 0) {
-            memcpy(var4, (const void*)var3, 0xc);
+extern "C" ARM void RestoreStoredMemberNames_ov003_02160344(char* pattyMenu) {
+    char* storedNames = (char*)GetGameResources() + 0x13c;
+    int i = 0;
+    storedNames = storedNames + 0x4000;
+    for (; i < 4; i++) {
+        int* memberNames = *(int**)(pattyMenu + 0x27c);
+        if (memberNames == 0) return;
+        int memberName = memberNames[i];
+        if (memberName == 0) continue;
+        char* storedName = storedNames + i * 0xc;
+        if (storedName != 0) {
+            memcpy(storedName, (const void*)memberName, 0xc);
         }
     }
 }
 #else
-extern "C" ARM void func_ov003_02160344(char* arg0) {
-    char* var5 = (char*)GetGameResources() + 0x35c;
-    int var6 = 0;
-    var5 = var5 + 0x4000;
-    for (; var6 < 4; var6++) {
-        int* var7 = *(int**)(arg0 + 0x394);
-        if (var7 == 0) return;
-        int var8 = var7[var6];
-        if (var8 == 0) continue;
-        char* var9 = var5 + var6 * 0x30;
-        if (var9 != 0) {
-            sprintf(var9, (const char*)var8);
+extern "C" ARM void RestoreStoredMemberNames_ov003_02160344(char* pattyMenu) {
+    char* storedNames = (char*)GetGameResources() + 0x35c;
+    int i = 0;
+    storedNames = storedNames + 0x4000;
+    for (; i < 4; i++) {
+        int* memberNames = *(int**)(pattyMenu + 0x394);
+        if (memberNames == 0) return;
+        int memberName = memberNames[i];
+        if (memberName == 0) continue;
+        char* storedName = storedNames + i * 0x30;
+        if (storedName != 0) {
+            sprintf(storedName, (const char*)memberName);
         }
     }
 }

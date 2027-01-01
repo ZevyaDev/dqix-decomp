@@ -5,7 +5,7 @@ extern "C" void SendEncounterEnemyGroups_ov017_021c6378(void* battle);
 extern "C" void SendEncounterMonsterKinds_ov017_021c66e8(char* battle);
 extern "C" void func_ov017_021ca2f8(unsigned char arg0);
 extern "C" void func_ov017_021ca3c4(void* arg0);
-extern "C" void func_ov017_021ca534(void* arg0);
+extern "C" void SendEnemyStatusFieldsAndStats_ov017_021ca534(void* encounter);
 extern "C" void func_ov017_021ca81c(void* arg0);
 extern "C" void func_ov017_021ca9bc(void* arg0);
 extern "C" void func_ov017_021caea8(void* arg0);
@@ -25,7 +25,7 @@ extern "C" ARM void SendBattleState_ov017_021cdf80(char* battle, unsigned char i
     SendEncounterMonsterKinds_ov017_021c66e8(battle);
     func_ov017_021ca2f8(isLateJoin);
     func_ov017_021ca3c4(battle + 0x1b0 + 0x8000);
-    func_ov017_021ca534(battle + 0x1b0 + 0x8000);
+    SendEnemyStatusFieldsAndStats_ov017_021ca534(battle + 0x1b0 + 0x8000);
     func_ov017_021ca81c(battle + 0x1b0 + 0x8000);
     func_ov017_021ca9bc(battle + 0x1b0 + 0x8000);
     func_ov017_021caea8(battle + 0x1b0 + 0x8000);

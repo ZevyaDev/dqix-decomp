@@ -96,7 +96,7 @@ extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" void ApplyPlayerControlRequest_02039830(void*);
 extern "C" int IsGuestZoneReloadNeeded_ov017_0219bddc(unsigned char* isQuestersRestLevelApplied);
 extern "C" void RequestGuestZoneReload_ov017_0219bf04(int isQuestersRestLevelApplied, int isNoticeImmediate);
-extern "C" void func_ov017_021c178c(unsigned char* arg0);
+extern "C" void EndFieldObjectReloadTask_ov017_021c178c(unsigned char* task);
 extern "C" void func_ov017_021b8bb0(unsigned short arg0);
 extern "C" void InitZoneEntry_02070378(char*);
 extern "C" void RequestBMDJEntryVisibilityRestore_02017d68(void* zone);
@@ -168,11 +168,11 @@ struct Struct_ov017_021bc77c_3 {
     unsigned char hostSyncType_13c_;
     unsigned char unknown_13d_[3];
     unsigned short hostZoneId_140_;
-    unsigned short unknown_142_;
-    unsigned char unknown_144_;
+    unsigned short alternateZoneId_142_;
+    unsigned char isSentToGuests_144_;
     unsigned char unknown_145_;
-    unsigned short unknown_146_;
-    unsigned short unknown_148_;
+    unsigned short eventOrBattleId_146_;
+    unsigned short doneFlagOffsetOrBattleZoneId_148_;
     unsigned char unknown_14a_[2];
     unsigned short hostSyncEventId_14c_;
     unsigned short scriptedBattleId_14e_;
@@ -242,12 +242,12 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
     GameResources* resources;
     unsigned char* guestFlagManager;
     unsigned char* talkTask;
-    unsigned char* fieldReloadTask;
+    unsigned char* guestFieldObjectReloadTask;
     unsigned short* zone = GetZone3D_02012fe4();
     unsigned char* flagManager = func_0205ec34();
     talkTask = RES_PTR(gameResources, 710);
     unsigned char* battleManager = RES_PTR(gameResources, 718);
-    fieldReloadTask = RES_PTR(gameResources, b58);
+    guestFieldObjectReloadTask = RES_PTR(gameResources, b58);
     func_020d6c00();
     {
         Struct_ov017_021bc77c eventEntry = eventTask->eventEntry_c_;
@@ -330,8 +330,8 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
             if (eventTask->hostSyncType_13c_ == 2) {
                 if (battleManager[2]) isBattleCancelled = 1;
             } else if (eventTask->hostSyncType_13c_ == 1) {
-                if (battleManager[2] && !func_0206dfb0((int)flagManager, flagManager + 0x8c, eventTask->unknown_148_ + 0x38e)) {
-                    if (eventTask->unknown_148_ == 0xffff) {
+                if (battleManager[2] && !func_0206dfb0((int)flagManager, flagManager + 0x8c, eventTask->doneFlagOffsetOrBattleZoneId_148_ + 0x38e)) {
+                    if (eventTask->doneFlagOffsetOrBattleZoneId_148_ == 0xffff) {
                         if (eventTask->hostSyncEventId_14c_ != *(unsigned short*)((unsigned char*)eventTask + 0x18)) isBattleCancelled = 1;
                     } else {
                         isBattleCancelled = 1;
@@ -340,7 +340,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
             } else if (eventTask->hostSyncType_13c_ == 0) {
                 if (battleManager[2]) {
                     int scriptedBattleId = *(int*)(func_ov017_021b8478(battleManager) + 0xc);
-                    if (scriptedBattleId != (short)eventTask->unknown_146_) isBattleCancelled = 1;
+                    if (scriptedBattleId != (short)eventTask->eventOrBattleId_146_) isBattleCancelled = 1;
                 }
             }
             if (isBattleCancelled) {
@@ -422,10 +422,10 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
             unsigned short zoneId = *zone;
             if (!IsLocalWirelessGuest_0202c540(wireless)) { isReceivedEventStarted = 0; goto checked; }
             if (eventTask->hostSyncType_13c_ != 1) { isReceivedEventStarted = 0; goto checked; }
-            if (eventTask->hostZoneId_140_ != zoneId && eventTask->unknown_142_ != zoneId) { isReceivedEventStarted = 0; goto checked; }
-            if (!eventTask->unknown_144_) { isReceivedEventStarted = 0; goto checked; }
-            if (func_0206dfb0((int)guestFlagManager, guestFlagManager + 0x8c, eventTask->unknown_148_ + 0x38e)) { isReceivedEventStarted = 0; goto checked; }
-            unsigned short receivedEventId = eventTask->unknown_146_;
+            if (eventTask->hostZoneId_140_ != zoneId && eventTask->alternateZoneId_142_ != zoneId) { isReceivedEventStarted = 0; goto checked; }
+            if (!eventTask->isSentToGuests_144_) { isReceivedEventStarted = 0; goto checked; }
+            if (func_0206dfb0((int)guestFlagManager, guestFlagManager + 0x8c, eventTask->doneFlagOffsetOrBattleZoneId_148_ + 0x38e)) { isReceivedEventStarted = 0; goto checked; }
+            unsigned short receivedEventId = eventTask->eventOrBattleId_146_;
             if (receivedEventId == eventId) { isReceivedEventStarted = 0; goto checked; }
             if (eventId == 0x733c || eventId == 0x733f || eventId == 0x7342 || eventId == 0x7345 || eventId == 0x7348) {
                 if (receivedEventId == 0x733d || receivedEventId == 0x7340 || receivedEventId == 0x7343 || receivedEventId == 0x7346 || receivedEventId == 0x7349 || receivedEventId == 0x721a ||
@@ -439,17 +439,17 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
                 RequestGuestZoneReload_ov017_0219bf04(0, 1);
                 eventTaskBytes[Enum_ov017_021bc77c_268] = 1;
             }
-            unsigned char* fieldReloadTask = RES_PTR(resources, b58);
-            if (fieldReloadTask[2]) {
+            unsigned char* guestFieldObjectReloadTask = RES_PTR(resources, b58);
+            if (guestFieldObjectReloadTask[2]) {
                 if (isReloadNeeded) {
-                    func_ov017_021c178c(fieldReloadTask);
+                    EndFieldObjectReloadTask_ov017_021c178c(guestFieldObjectReloadTask);
                     isReceivedEventStarted = 0;
                     goto checked;
                 }
                 if (eventTask->hostSyncEventId_14c_) {
                     *(unsigned short*)(eventTaskBytes + Enum_ov017_021bc77c_276) = eventTask->hostSyncEventId_14c_;
                 } else {
-                    *(unsigned short*)(eventTaskBytes + Enum_ov017_021bc77c_276) = eventTask->unknown_146_;
+                    *(unsigned short*)(eventTaskBytes + Enum_ov017_021bc77c_276) = eventTask->eventOrBattleId_146_;
                 }
                 isReceivedEventStarted = 0;
                 goto checked;
@@ -464,13 +464,13 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         if (eventTask->hostSyncEventId_14c_) {
             eventTask->eventId_8_ = eventTask->hostSyncEventId_14c_;
         } else {
-            eventTask->eventId_8_ = eventTask->unknown_146_;
+            eventTask->eventId_8_ = eventTask->eventOrBattleId_146_;
         }
         ResetEventTaskForNextEvent_ov017_021bb0c4((unsigned char*)eventTask);
         return 0;
     } else if (IsLocalWirelessOn_0202b7d8((int*)wireless) && IsLocalWirelessGuest_0202c540(wireless) && firstPartyMember && (currentZoneId = *zone, currentZoneId == firstPartyMember->obj3D_.GetField06()) &&
-               eventTask->hostSyncType_13c_ == 0 && (short)eventTask->unknown_146_ >= 0) {
-        func_ov017_021b8bb0((short)eventTask->unknown_146_);
+               eventTask->hostSyncType_13c_ == 0 && (short)eventTask->eventOrBattleId_146_ >= 0) {
+        func_ov017_021b8bb0((short)eventTask->eventOrBattleId_146_);
     } else if (eventTask->isZoneEntryEvent_9c_ && eventTask->zoneEntryEventZoneId_a2_ != *zone) {
         InitZoneEntry_02070378((char*)zoneEntry);
         zoneEntry[2] = 1;
@@ -500,7 +500,7 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
         PlayMusic_0209c3b4((Struct_0209c3b4_2*)gMusicManager_02109bf4, GetZoneMusicIndex_0209cd50(*zone));
         PlacePartyAfterEvent_ov017_021bd704(&eventTask->eventEntry_c_);
         RequestGuestReloadCheck_ov017_021a01bc((unsigned char*)gameResources);
-        if (fieldReloadTask[2]) {
+        if (guestFieldObjectReloadTask[2]) {
             SetBrightness(gameResources, -16, 0);
         } else if (!eventTask->isFadeInSkipped_10b_) {
             SetMainBrightness(gameResources, 0, 0x28);
@@ -516,8 +516,8 @@ extern "C" ARM int UpdateEventEndState_ov017_021bc77c(Struct_ov017_021bc77c_3* e
             LightingManager* lightingManager = LightingManager::GetInstance();
             int timeOfDay = gameState->GetTimeOfDay();
             if (timeOfDay != lightingManager->timeOfDayIndex_) {
-                if (fieldReloadTask[2]) {
-                    fieldReloadTask[9] = 1;
+                if (guestFieldObjectReloadTask[2]) {
+                    guestFieldObjectReloadTask[9] = 1;
                 }
                 SetBrightness(gameResources, -16, 0);
                 SetZoneEntryToCurrentPlace_ov017_0219bcac(0);

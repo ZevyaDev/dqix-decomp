@@ -1,10 +1,10 @@
 	.section .text
 	.arm
 
-	.global func_ov016_0218f6b8
+	.global ConvertMovieFrameColors_ov016_0218f6b8
 
-// USA: func_ov016_0218f6b8
-func_ov016_0218f6b8:
+// USA: ConvertMovieFrameColors_ov016_0218f6b8
+ConvertMovieFrameColors_ov016_0218f6b8:
 	stmdb sp!, {r4, r5, r6, r7, r8, sb, sl, fp, ip, lr}
 	ldr r8, [r0, #0xc]
 	ldr sb, [r0, #0x10]

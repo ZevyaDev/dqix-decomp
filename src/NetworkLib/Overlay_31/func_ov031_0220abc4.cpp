@@ -4,7 +4,7 @@ struct Struct_ov031_0220abc4 {
 	unsigned int hashWords_0_[4];
 };
 
-extern "C" ARM void func_ov031_0220abac(void* arg0, const void* arg1, unsigned int arg2);
+extern "C" ARM void ReadWordsLowestByteFirst_ov031_0220abac(void* words, const void* bytes, unsigned int length);
 
 extern unsigned char data_ov031_02249764[];
 extern unsigned int data_ov031_022497e4[];
@@ -28,7 +28,7 @@ extern "C" ARM void func_ov031_0220abc4(Struct_ov031_0220abc4* arg0, const void*
 	int var5;
 	int var6;
 
-	func_ov031_0220abac(var4, arg1, 0x40);
+	ReadWordsLowestByteFirst_ov031_0220abac(var4, arg1, 0x40);
 	var5 = 0;
 
 	var6 = 0;

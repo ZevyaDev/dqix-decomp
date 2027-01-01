@@ -69,7 +69,7 @@ extern "C" void* GetTextMenuEntryText_02029560(void* entry);
 extern "C" Struct_ov015_0219050c* GetViewerAnimationRecord_ov015_0218f39c(Struct_ov015_0218c03c_2* model, void* animationName);
 extern "C" float GetViewerAnimationTime_ov015_0218f3c4(Struct_ov015_0218f3c4_2* model);
 extern "C" float GetViewerNormalizedAnimationTime_ov015_0218f408(Struct_ov015_0218f408_2* model);
-extern "C" void func_ov015_0218f794(Struct_ov015_0218c03c_2* arg0);
+extern "C" void DrawViewerMemoryUsage_ov015_0218f794(Struct_ov015_0218c03c_2* model);
 
 extern const char data_ov015_02194256[];
 extern const char gTriangleCountFormat_ov015_02194261[];
@@ -157,5 +157,5 @@ extern "C" ARM void DrawViewerInfoText_ov015_0219050c(Struct_ov015_0219050c_2* s
         DRAW_LINE(0xa0, 0xb4, 0x7fff);
     }
     if (scene->isMemoryViewEnabled_1a0_ && scene->pCurrentModel_30_ != NULL)
-        func_ov015_0218f794(scene->pCurrentModel_30_);
+        DrawViewerMemoryUsage_ov015_0218f794(scene->pCurrentModel_30_);
 }

@@ -48,7 +48,7 @@ extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* w
 extern "C" {
 void GetZone3D_02012fe4();
 void* GetListedEnemyCount_ov000_02174504(Struct_ov000_0217ab8c_2*);
-int func_ov000_0217c2a0(void*);int FindSavedActionIndex_ov000_0217aa78(void*,int,int);
+int CanSkipPanelAttackTargetMenu_ov000_0217c2a0(void*);int FindSavedActionIndex_ov000_0217aa78(void*,int,int);
 void UpdatePanelUsableAbilities_ov000_0217c32c(void*);void RefreshPanelEquippedItems_ov000_02171c04(void*);
 }
 
@@ -74,7 +74,7 @@ extern "C" ARM int UpdatePanelCommandMenu_ov000_0217ae90(Struct_ov000_021682ec_5
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760,1,0);
             commandState->windowStackTop_10_++;commandState->windowStack_8_[commandState->windowStackTop_10_]=14;
             commandState->enemyTargetSlot_15_=0;commandState->allyTargetRow_19_=-1;commandState->targetMemberIndex_26_=-1;commandState->actionId_1e_=1;
-            if(func_ov000_0217c2a0(panel)){
+            if(CanSkipPanelAttackTargetMenu_ov000_0217c2a0(panel)){
                 commandState->windowStack_8_[commandState->windowStackTop_10_]=100;
                 SetSpriteText_0203c108((Struct_0203c108_3*)panel->unknown_50_,(char*)((int)((StringList*)(panel->pStringList_4_))->GetString(0x7534)));
             }

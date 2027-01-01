@@ -110,7 +110,7 @@ extern "C" int GetCurrentVocationExperience_ov023_021eea98(Struct_ov023_021edf54
 extern "C" void CloseAndRedrawTextWindows_ov023_021d8b6c(void*);
 extern "C" void CloseResultPanel_ov023_021d8af8(Struct_ov023_021f03a0_2*);
 extern "C" void func_ov023_021d8a40(Struct_ov023_021f03a0_2*);
-extern "C" void func_ov023_021d8cb4(void*, void*);
+extern "C" void SetResultPanelTextResources_ov023_021d8cb4(void*, void*);
 extern "C" void SetResultPanelPartyOrder_ov023_021d9988(Struct_ov023_021d9988*, void*, unsigned int);
 extern "C" void SetResultPanelLevelUp_ov023_021d8e4c(Struct_ov023_021f03a0_2*, int, Struct_ov023_021f0a5c_2*, Struct_ov023_021f0a5c_2*);
 struct MessageWindow_020465c0;
@@ -223,7 +223,7 @@ extern "C" ARM int UpdateBattleEndLevelUpPhase_ov023_021f0a5c(BattleScene_ov000_
         } else {
             battleScene->pResultPanel_5588_ = (Struct_ov023_021f03a0_2*)battleScene->unknown_30_.Allocate(0x12c);
             func_ov023_021d8a40(battleScene->pResultPanel_5588_);
-            func_ov023_021d8cb4(battleScene->pResultPanel_5588_, battleScene->unknown_3760_);
+            SetResultPanelTextResources_ov023_021d8cb4(battleScene->pResultPanel_5588_, battleScene->unknown_3760_);
             Struct_ov023_021f0a5c* recordPhaseState = _ZZ21inline_ov023_021f4c04vE1s;
             unsigned char memberRecordCount = recordPhaseState->memberRecordCount_2788_;
             Struct_ov023_021f03a0_2* resultPanel = battleScene->pResultPanel_5588_;

@@ -17,7 +17,7 @@ extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
 extern "C" void SendItemTransferMessage_ov017_021d0198(int messageKind, int giverMemberIndex, int receiverMemberIndex, int itemId);
-extern "C" void func_ov017_021a7d78(struct Struct_ov017_021a7c94* arg0);
+extern "C" void ResetItemTransferReceiveTask_ov017_021a7d78(struct Struct_ov017_021a7c94* task);
 extern "C" int IsPartyMemberReachable_020dc920(int, int, int, int);
 
 // USA: AnswerItemTransferOffer_ov017_021a7c94
@@ -32,7 +32,7 @@ extern "C" ARM void AnswerItemTransferOffer_ov017_021a7c94(unsigned char* gameRe
     if (IsPartyMemberReachable_020dc920(giverMemberIndex & 0xff, 1, 1, 0) == 0) isAvailable = 0;
     int protagonistObjectIndex = GetProtagonistObjectIndex_020100a8(gameState);
     if (isAvailable) {
-        func_ov017_021a7d78(*(struct Struct_ov017_021a7c94**)(gameResources + 0x3000 + Enum_ov017_021a7c94_2972));
+        ResetItemTransferReceiveTask_ov017_021a7d78(*(struct Struct_ov017_021a7c94**)(gameResources + 0x3000 + Enum_ov017_021a7c94_2972));
         (*(struct Struct_ov017_021a7c94**)(gameResources + 0x3000 + Enum_ov017_021a7c94_2972))->partyMemberIndex_34_ = giverMemberIndex;
         (*(struct Struct_ov017_021a7c94**)(gameResources + 0x3000 + Enum_ov017_021a7c94_2972))->itemId_30_ = (short)itemId;
         AppendToQueue_020469b4(*(struct Queue_0201bdac_2**)(gameResources + 0x3000 + Enum_ov017_021a7c94_1788), (struct QueueNode_0201bdac*)*(struct Struct_ov017_021a7c94**)(gameResources + 0x3000 + Enum_ov017_021a7c94_2972));

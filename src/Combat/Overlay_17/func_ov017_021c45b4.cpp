@@ -15,24 +15,24 @@ struct Struct_ov017_021c45b4 {
     unsigned char kind_0_;
     unsigned char unknown_1_[3];
     unsigned char memberIndex_4_;
-    char unknown_5_[15];
+    char name_5_[15];
 };
 
-// USA: func_ov017_021c45b4
-extern "C" ARM void func_ov017_021c45b4(int arg0) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = func_0202ae24();
-    GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg0);
-    if (!var2) return;
+// USA: SendPartyMemberName_ov017_021c45b4
+extern "C" ARM void SendPartyMemberName_ov017_021c45b4(int memberIndex) {
+    GameState* gameState = GameState::GetInstance();
+    void* packetQueue = func_0202ae24();
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (!partyMember) return;
 
-    struct Struct_ov017_021c45b4 var3;
-    var3.kind_0_ = 3;
-    var3.memberIndex_4_ = (unsigned char)arg0;
+    struct Struct_ov017_021c45b4 packet;
+    packet.kind_0_ = 3;
+    packet.memberIndex_4_ = (unsigned char)memberIndex;
 #if defined(jpn)
-    char* var4 = *(char**)((char*)var2 + 0x134);
+    char* memberName = *(char**)((char*)partyMember + 0x134);
 #else
-    char* var4 = (char*)ConvertMemberNameToGlyphIndices_02052a10((char*)var2);
+    char* memberName = (char*)ConvertMemberNameToGlyphIndices_02052a10((char*)partyMember);
 #endif
-    strcpy(var3.unknown_5_, var4);
-    QueueOutgoingPacket_0205e330(var1, &var3, 0);
+    strcpy(packet.name_5_, memberName);
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

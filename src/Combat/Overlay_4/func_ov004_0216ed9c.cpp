@@ -89,7 +89,7 @@ enum { Enum_ov004_0216ed9c_2456 = 0x998, Enum_ov004_0216ed9c_2464 = 0x9a0, Enum_
 #endif
 extern "C" unsigned char IsUserInfoErased_ov017_021b204c(Struct_ov004_0215883c_3* wirelessTask);
 extern "C" unsigned char GetWirelessResultFlags_ov017_021b1fe8(Struct_ov004_021583a8* wirelessTask);
-extern "C" void* func_ov017_021b1fc0(void* arg0);
+extern "C" void* GetWirelessDownloadFileEntries_ov017_021b1fc0(void* wirelessTask);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 extern "C" int WriteWifiSaveBlock_020ac7b4(int isSecondCopy);
 extern "C" int GetWirelessErrorCode_ov017_021b1ffc(Struct_ov004_021583a8_2* wirelessTask);
@@ -198,7 +198,7 @@ spawned:
             const char* userInfoErasedText = (const char*)FindStringInList_02072a68(stringList, 0x71);
             memcpy(messageText, userInfoErasedText, strlen(userInfoErasedText));
         } else if (GetWirelessResultFlags_ov017_021b1fe8((Struct_ov004_021583a8*)wirelessTask) & 2) {
-            func_ov017_021b1fc0(wirelessTask);
+            GetWirelessDownloadFileEntries_ov017_021b1fc0(wirelessTask);
             gAdventureLogUpload_ov004_02171048.pScreen_4_->uploadState_2e_[1] = 1;
             const char* successText = (const char*)FindStringInList_02072a68(stringList, 0xca);
             int successLength = strlen(successText);

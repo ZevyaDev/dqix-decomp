@@ -37,7 +37,7 @@ struct Struct_ov015_0218b810
 };
 
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
-extern "C" void func_ov015_0218b810(Struct_ov015_0218b810* arg0);
+extern "C" void ClearViewerMenuTables_ov015_0218b810(Struct_ov015_0218b810* menuTables);
 
 extern AllocatorUnion gMainHeap_02114e20;
 
@@ -87,5 +87,5 @@ extern "C" ARM void FreeViewerMenuTables_ov015_0218b828(Struct_ov015_0218b810* m
         func_02012da4(&gMainHeap_02114e20, menuTables->pPresets_4_);
         menuTables->pPresets_4_ = NULL;
     }
-    func_ov015_0218b810(menuTables);
+    ClearViewerMenuTables_ov015_0218b810(menuTables);
 }

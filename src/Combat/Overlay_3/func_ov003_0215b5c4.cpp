@@ -38,7 +38,7 @@ struct Struct_ov003_0215b5c4 {
     char unknown_1a4_;
     unsigned char nextWindowId_1a5_;
     char unknown_1a6_[3];
-    unsigned char unknown_1a9_;
+    unsigned char isNextWindowTransparent_1a9_;
     char unknown_1aa_[0x584 - 0x1aa];
     unsigned char serviceCursor_584_;
     char unknown_585_[0x589 - 0x585];
@@ -71,7 +71,7 @@ extern "C" ARM void OpenChurchServiceMenu_ov003_0215b5c4(Struct_ov003_0215b5c4* 
     church->characterAdvance_1a0_ = 0xa;
     church->lineHeight_1a2_ = 0xe;
     church->nextWindowId_1a5_ = 1;
-    church->unknown_1a9_ = 1;
+    church->isNextWindowTransparent_1a9_ = 1;
     church->serviceCursor_584_ = 0;
     memset(church->pTextBuffer_7c_, 0, Enum_ov003_0215b5c4_2400);
     BuildChurchServiceMenuText_ov003_0215b6f0((char*)church, church->pTextBuffer_7c_, 0);

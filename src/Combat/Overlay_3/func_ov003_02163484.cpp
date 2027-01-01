@@ -73,8 +73,8 @@ extern "C" void OpenPattyMenuYesNoWindow_ov003_021612c0(Struct_ov003_02154af4_3 
 extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(Struct_ov003_02154af4_3 *);
 extern "C" void SetPattyMenuWindowCursorMark_ov003_02166f80(void*, int, int);
 extern "C" void OpenPattyMemberListWindow_ov003_02166220(Struct_ov003_02154af4_3 *);
-extern "C" void func_ov003_02166184(Struct_ov003_02154af4_3 *);
-extern "C" void func_ov003_021668fc(Struct_ov003_02154af4_3 *);
+extern "C" void UpdatePattyMemberListPage_ov003_02166184(Struct_ov003_02154af4_3 *);
+extern "C" void PartWithSelectedPattyMember_ov003_021668fc(Struct_ov003_02154af4_3 *);
 
 // USA: UpdatePartWithFriendMenu_ov003_02163484
 extern "C" ARM void UpdatePartWithFriendMenu_ov003_02163484(Struct_ov003_02154af4_3 *pattyMenu) {
@@ -104,7 +104,7 @@ extern "C" ARM void UpdatePartWithFriendMenu_ov003_02163484(Struct_ov003_02154af
     } else if (step == 1) {
         pattyMenu->pCursorTextId_470_ = &pattyMenu->partWithCursorTextId_494_;
         pattyMenu->flags_464_ |= 1;
-        func_ov003_02166184(pattyMenu);
+        UpdatePattyMemberListPage_ov003_02166184(pattyMenu);
         if (pattyMenu->flags_464_ & 0x1000000) {
             pattyMenu->flags_464_ |= 0x780000;
             if (pattyMenu->flags_464_ & 1) {
@@ -175,7 +175,7 @@ extern "C" ARM void UpdatePartWithFriendMenu_ov003_02163484(Struct_ov003_02154af
         pattyMenu->messageId_484_  = 2;
         pattyMenu->state_4a3_  = 1;
         pattyMenu->step_4a4_ = 0;
-        func_ov003_021668fc(pattyMenu);
+        PartWithSelectedPattyMember_ov003_021668fc(pattyMenu);
     } else if (step == 5) {
         CloseMenuLayoutWindows_0207fe44((MenuLayout_0207fe44*)menuLayout);
         pattyMenu->flags_464_ |= 0x80000;

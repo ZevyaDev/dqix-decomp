@@ -22,24 +22,24 @@ struct Struct_ov017_021ccb58 {
 	unsigned char firstVocation_12_;
 };
 
-// USA: func_ov017_021ccb58
-extern "C" ARM void func_ov017_021ccb58(int arg0, int arg1) {
-	GameState* var0 = GameState::GetInstance();
-	GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg0);
-	if (!var1) return;
-	unsigned char* var2 = (unsigned char*)func_02053c6c((unsigned char*)var1);
-	if (!var2) return;
+// USA: SendPartyMemberVocationExperience_ov017_021ccb58
+extern "C" ARM void SendPartyMemberVocationExperience_ov017_021ccb58(int memberIndex, int firstVocation) {
+	GameState* gameState = GameState::GetInstance();
+	GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+	if (!partyMember) return;
+	unsigned char* memberData = (unsigned char*)func_02053c6c((unsigned char*)partyMember);
+	if (!memberData) return;
 
-	void* var3 = func_0202ae24();
-	Struct_ov017_021ccb58 var4;
-	var4.kind_0_ = 0xd;
-	var4.memberIndex_10_ = (unsigned short)arg0;
-	var4.firstVocation_12_ = (unsigned char)arg1;
-	unsigned char var5 = 0;
-	while (var5 < 3) {
-		unsigned int var6 = *(unsigned int*)(var2 + (var5 + arg1) * 4 + 0x138);
-		var4.experience_4_[var5] = var6;
-		var5++;
+	void* packetQueue = func_0202ae24();
+	Struct_ov017_021ccb58 packet;
+	packet.kind_0_ = 0xd;
+	packet.memberIndex_10_ = (unsigned short)memberIndex;
+	packet.firstVocation_12_ = (unsigned char)firstVocation;
+	unsigned char vocationOffset = 0;
+	while (vocationOffset < 3) {
+		unsigned int experience = *(unsigned int*)(memberData + (vocationOffset + firstVocation) * 4 + 0x138);
+		packet.experience_4_[vocationOffset] = experience;
+		vocationOffset++;
 	}
-	QueueOutgoingPacket_0205e330(var3, &var4, 0);
+	QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

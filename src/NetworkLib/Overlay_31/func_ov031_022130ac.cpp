@@ -3,7 +3,7 @@
 extern "C" int GetWifiConnectionStep_ov031_022134b0(void);
 extern "C" void FreeWifiConnectionBuffers_ov031_022132d4(void);
 extern "C" int AdvanceWifiConnectionClosing_ov031_022141d4(void*);
-extern "C" void func_ov031_02213450(int);
+extern "C" void SetWifiConnectionStepAndRecordProgress_ov031_02213450(int);
 
 // USA: CloseWifiConnection_ov031_022130ac
 extern "C" ARM int CloseWifiConnection_ov031_022130ac(void) {
@@ -13,6 +13,6 @@ extern "C" ARM int CloseWifiConnection_ov031_022130ac(void) {
 		return 1;
 	}
 	AdvanceWifiConnectionClosing_ov031_022141d4(&connectionStep);
-	func_ov031_02213450(connectionStep);
+	SetWifiConnectionStepAndRecordProgress_ov031_02213450(connectionStep);
 	return 0;
 }

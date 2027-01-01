@@ -10,7 +10,7 @@ struct Struct_0201099c_3;
 extern "C" const char** FindNounInTable_020e5294(void* nounTable, int nounId);
 extern "C" void ExpandInflectionTags_020e4864(const char*, char*, int, int, int, int);
 #endif
-extern "C" void func_ov023_021dceac(char*, int, int, unsigned char, unsigned char, unsigned char);
+extern "C" void SetItemInfoPanelIngredient_ov023_021dceac(char*, int, int, unsigned char, unsigned char, unsigned char);
 extern "C" void SetItemInfoPanelQuantity_ov023_021dced4(Struct_02000c9c*, unsigned char);
 extern "C" void DrawKrakPotIngredients_ov006_021571cc(Struct_ov006_021553bc*);
 
@@ -28,7 +28,7 @@ extern "C" ARM void ShowKrakPotChosenIngredients_ov006_021553bc(Struct_ov006_021
                 ingredientNames[i] = krakPotMainScreen->unknown_0_[i];
             }
 #endif
-            func_ov023_021dceac((char*)&krakPotMainScreen->itemInfoPanel_ae4_, i, (int)ingredientNames[i], ingredientCounts[i], ingredientCounts[i], 0);
+            SetItemInfoPanelIngredient_ov023_021dceac((char*)&krakPotMainScreen->itemInfoPanel_ae4_, i, (int)ingredientNames[i], ingredientCounts[i], ingredientCounts[i], 0);
         }
     }
     SetItemInfoPanelQuantity_ov023_021dced4(&krakPotMainScreen->itemInfoPanel_ae4_, 1);

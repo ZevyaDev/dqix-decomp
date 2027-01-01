@@ -22,11 +22,11 @@ struct Struct_020e1780_2 {
     unsigned int attributes_0_;
     unsigned short tileAttributes_4_;
 };
-extern "C" void func_020e197c(struct Struct_020e1780_2* arg0, int arg1, int arg2, int arg3,
-        int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);
+extern "C" void WriteOAMEntry_020e197c(struct Struct_020e1780_2* oamEntry, int x, int y, int priority,
+        int objMode, int isMosaicEnabled, int transformFlags, int oamShapeSize, int is256Color, int characterIndex, int paletteIndex, int rotScaleDataIndex);
 
 struct CanvasRectDefinition_020e1780_3 {
-    unsigned int oamSizeBits_0_;
+    unsigned int oamShapeSize_0_;
     unsigned int characterOffset_4_;
     unsigned char x_8_;
     unsigned char y_9_;
@@ -38,7 +38,7 @@ struct CanvasLayout_020e1780_4 {
     char unknown_0_[8];
     struct CanvasRectDefinition_020e1780_3* pRectDefinitions_8_;
     char unknown_c_[0x24 - 0xc];
-    unsigned int insetRectOAMSizeBits_24_;
+    unsigned int insetRectOAMShapeSize_24_;
     char unknown_28_[0x2e - 0x28];
     unsigned char insetRectWidth_2e_;
     unsigned char insetRectHeight_2f_;
@@ -99,7 +99,7 @@ extern "C" ARM void DrawCanvasWindowSprites_020e1780(struct CanvasWindow_020e178
         struct CanvasRectDefinition_020e1780_3* rectDefinition = &rectDefinitions[i];
         unsigned int characterIndex = characterDataOffset + rectDefinition->characterOffset_4_;
         characterIndex >>= charBoundaryShift;
-        func_020e197c(oamEntry, x + rectDefinition->x_8_, y + rectDefinition->y_9_, 0, 0, 0, 0, rectDefinition->oamSizeBits_0_, 0,
+        WriteOAMEntry_020e197c(oamEntry, x + rectDefinition->x_8_, y + rectDefinition->y_9_, 0, 0, 0, 0, rectDefinition->oamShapeSize_0_, 0,
                 characterIndex, 0xe, 0);
         oamEntry++;
     }
@@ -113,7 +113,7 @@ extern "C" ARM void DrawCanvasWindowSprites_020e1780(struct CanvasWindow_020e178
         if (insetHeight < offsetY + layout->insetRectHeight_2f_) offsetY = insetHeight - layout->insetRectHeight_2f_;
         for (; i < insetWidth; i += layout->insetRectWidth_2e_) {
             if (insetWidth < i + layout->insetRectWidth_2e_) i = insetWidth - layout->insetRectWidth_2e_;
-            func_020e197c(oamEntry, x + i + 2, y + offsetY + 2, 0, 1, 0, 0, layout->insetRectOAMSizeBits_24_, 0, insetCharacterIndex, 0xe, 0);
+            WriteOAMEntry_020e197c(oamEntry, x + i + 2, y + offsetY + 2, 0, 1, 0, 0, layout->insetRectOAMShapeSize_24_, 0, insetCharacterIndex, 0xe, 0);
             oamEntry++;
         }
         i = 0;

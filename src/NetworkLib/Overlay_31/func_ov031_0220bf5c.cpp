@@ -2,7 +2,7 @@
 #include "NitroSDK/Memory.h"
 
 extern "C" int GetSignificantWordCount_ov031_0220bb24(unsigned short*, int);
-extern "C" void func_ov031_0220be04(unsigned short*, int, int, int);
+extern "C" void AddIntegerToBigNumberAtWord_ov031_0220be04(unsigned short*, int, int, int);
 
 // USA: SquareBigNumber_ov031_0220bf5c
 extern "C" ARM void SquareBigNumber_ov031_0220bf5c(unsigned short* square, unsigned short* words, int wordCount) {
@@ -26,10 +26,10 @@ extern "C" ARM void SquareBigNumber_ov031_0220bf5c(unsigned short* square, unsig
         for (k = j + 1; k < significantWordCount && (resultWordIndex = j + k) < wordCount; k++) {
             wordProduct = words[k] * words[j];
             if (wordProduct <= 0x7fff8000u) {
-                func_ov031_0220be04(square, wordProduct * 2, resultWordIndex, wordCount);
+                AddIntegerToBigNumberAtWord_ov031_0220be04(square, wordProduct * 2, resultWordIndex, wordCount);
             } else {
-                func_ov031_0220be04(square, wordProduct, resultWordIndex, wordCount);
-                func_ov031_0220be04(square, wordProduct, resultWordIndex, wordCount);
+                AddIntegerToBigNumberAtWord_ov031_0220be04(square, wordProduct, resultWordIndex, wordCount);
+                AddIntegerToBigNumberAtWord_ov031_0220be04(square, wordProduct, resultWordIndex, wordCount);
             }
         }
     }

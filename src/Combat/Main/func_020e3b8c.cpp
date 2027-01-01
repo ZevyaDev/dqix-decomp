@@ -20,7 +20,7 @@ struct Struct_020e3b8c {
     char unknown_0_[0x14];
     int loadTaskIds_14_[2];
 };
-extern "C" void func_020e3ed8(struct Struct_020e3b8c* arg0);
+extern "C" void RemoveVocationLevelLoadTasks_020e3ed8(struct Struct_020e3b8c* task);
 
 struct VocationLevelTask_020e3b8c_2 {
     unsigned char type_0_;
@@ -57,7 +57,7 @@ extern "C" ARM void QueueVocationLevelTask_020e3b8c(char* gameResources, int mem
     struct VocationLevelTask_020e3b8c_2* task = (struct VocationLevelTask_020e3b8c_2*)(gameResources + Enum_020e3b8c_15364 + memberIndex * (int)sizeof(struct VocationLevelTask_020e3b8c_2));
 
     if (IsNodeInQueue_02046b38(*(struct Queue_02046b38**)(gameResources + Enum_020e3b8c_14084), (struct QueueNode_02046b38_2*)task)) {
-        func_020e3ed8((struct Struct_020e3b8c*)task);
+        RemoveVocationLevelLoadTasks_020e3ed8((struct Struct_020e3b8c*)task);
         RemoveFromQueue_02046a8c(*(void**)(gameResources + Enum_020e3b8c_14084), task);
     }
 

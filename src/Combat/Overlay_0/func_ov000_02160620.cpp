@@ -41,7 +41,7 @@ struct Struct_ov000_02160620_2 {
     unsigned short slowMotionTimeLeft_6e46_;
     unsigned short slowMotionDelayLeft_6e48_;
     unsigned char unknown_6e4a_[0x1b2];
-    unsigned char hitsBanner_6ffc_[0x714];
+    unsigned char chainDisplay_6ffc_[0x714];
     signed char extraSoundSetTimer_7710_;
     unsigned char isExtraSoundSetLoaded_7711_;
     unsigned char unknown_7712_[0xbe];
@@ -106,7 +106,7 @@ extern "C" ARM void UpdateBattleScene_ov000_02160620(Struct_ov000_02160620_2* ba
                 ((Struct_ov000_02160620*)GetMessageWindow_020421a0())->isOpen_998_ == 0)
             UpdateBattleUI_ov000_021735d0(battleScene->battleUI_3760_, gameState->GetTickCount());
         UpdateBattleNumberPopups_02039fec(GetBattleNumberPopups_02039e70());
-        CountDownChainDisplayTimers_ov000_021824d8(battleScene->hitsBanner_6ffc_);
+        CountDownChainDisplayTimers_ov000_021824d8(battleScene->chainDisplay_6ffc_);
         if (battleScene->state_ea8_ == 8 && GetCurrentSubOverlay_020a1fa8() == 4)
             func_ov025_021df794(battleScene->targetArrows_5ab0_);
         GameObject* gameObject = gameState->GetGameObjectByIndex(0xc8);

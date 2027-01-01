@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_0220db38
-extern "C" ARM asm unsigned int func_ov031_0220db38(unsigned int value)
+// USA: CountSetBits_ov031_0220db38
+extern "C" ARM asm unsigned int CountSetBits_ov031_0220db38(unsigned int value)
 {
     mov r1, r0
     mov r0, #0x0

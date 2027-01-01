@@ -93,8 +93,8 @@ extern "C" void SetPrintMode_02028d68(int);
 extern "C" void InitScreenBitmapBG_02028dec(int);
 extern "C" void func_ov015_02192600(struct Struct_ov015_02192600_3*);
 extern "C" void Set3DClearColorAndDepth_020c5588(int, int, int, int, int);
-extern "C" void func_ov015_0218b810(struct Struct_ov015_0218b810*);
-extern "C" void func_ov015_0218ba44(void*, int);
+extern "C" void ClearViewerMenuTables_ov015_0218b810(struct Struct_ov015_0218b810*);
+extern "C" void LoadViewerMenuTables_ov015_0218ba44(void*, int);
 extern "C" void* memset(void*, int, unsigned int);
 extern "C" void func_020de848(void*);
 extern "C" void LoadItemTableByCategories_020dea64(void*, SafeAllocator*, void*, unsigned int, const void*, int);
@@ -220,8 +220,8 @@ extern "C" ARM void RunCharaViewer_ov015_021934f8(Struct_ov015_021934f8_3* scene
     InitializeTexturePaletteVRAMAllocation((unsigned int)((void*)0x8000), 1);
     func_ov015_02192600((struct Struct_ov015_02192600_3*)scene);
     Set3DClearColorAndDepth_020c5588(0x594a, 0x10, 0x7fff, 0, 0);
-    func_ov015_0218b810((struct Struct_ov015_0218b810*)&scene->menuTables_3c_);
-    func_ov015_0218ba44(&scene->menuTables_3c_, 0);
+    ClearViewerMenuTables_ov015_0218b810((struct Struct_ov015_0218b810*)&scene->menuTables_3c_);
+    LoadViewerMenuTables_ov015_0218ba44(&scene->menuTables_3c_, 0);
     memset(scene->pageCursorRows_268_, 0, 0x52);
 
     scene->itemTableAllocator_88_.ResetAllocatorPointer();

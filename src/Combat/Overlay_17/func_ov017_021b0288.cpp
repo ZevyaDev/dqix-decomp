@@ -36,7 +36,7 @@ extern "C" LocalWireless_0202c1a4* func_0202ae18(void);
 extern "C" unsigned char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" void SetLeaderObjectIndex_020546a0(void* companion, int leaderObjectIndex);
-extern "C" void func_ov017_021c32b0(Struct_ov017_021b0288* arg0, int arg1);
+extern "C" void MovePartyMemberObjects_ov017_021c32b0(Struct_ov017_021b0288* objectMoves, int moveCount);
 extern "C" void SetProtagonistObjectIndex_020100a0(GameState* gameState, int protagonistObjectIndex);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(void* gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
 extern "C" void CreateJoinedPartyMembers_ov017_021b0a7c(Struct_ov017_021b0288_2* joinTask);
@@ -79,7 +79,7 @@ extern "C" ARM int ApplyJoinPlayerStates_ov017_021b0288(Struct_ov017_021b0288_2*
                     }
                 }
             }
-            func_ov017_021c32b0(objectMoves, moveCount);
+            MovePartyMemberObjects_ov017_021c32b0(objectMoves, moveCount);
             joinTask->movedObjectCount_47_ = moveCount;
             for (int i = 0; i < moveCount; i++) {
                 joinTask->movedObjectIndices_43_[i] = objectMoves[i].toObjectIndex_1_;

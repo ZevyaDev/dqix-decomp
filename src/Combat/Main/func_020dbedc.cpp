@@ -13,14 +13,14 @@ struct Struct_020dbebc {
     int loadState_10_;
 };
 
-// USA: func_020dbedc
-extern "C" ARM void func_020dbedc(struct Struct_020dbebc* arg0) {
-    int var0 = arg0->loadState_10_;
-    if (var0 == 1) {
-        RemoveEffectLoadTask_020dbf70((struct Struct_020dbdc0*)arg0);
+// USA: UnloadEffectLoaderEffect_020dbedc
+extern "C" ARM void UnloadEffectLoaderEffect_020dbedc(struct Struct_020dbebc* effectLoader) {
+    int loadState = effectLoader->loadState_10_;
+    if (loadState == 1) {
+        RemoveEffectLoadTask_020dbf70((struct Struct_020dbdc0*)effectLoader);
         return;
     }
-    if (var0 != 2) return;
-    RemoveEffectResource_02057f00(GetEffectManager_02057924(), arg0->effectId_8_);
-    arg0->loadState_10_ = 0;
+    if (loadState != 2) return;
+    RemoveEffectResource_02057f00(GetEffectManager_02057924(), effectLoader->effectId_8_);
+    effectLoader->loadState_10_ = 0;
 }

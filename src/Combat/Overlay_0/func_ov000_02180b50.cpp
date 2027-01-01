@@ -12,26 +12,26 @@
 struct Struct_ov000_021735d0_5 {
     char unknown_0_[0x930];
     int metatileSlideX_930_;
-    int unknown_934_;
+    int metatileSlideStep_934_;
     int unknown_938_;
     char unknown_93c_[0x94c - 0x93c];
-    int unknown_94c_;
+    int ticks_94c_;
 };
 
-// USA: func_ov000_02180b50
-extern "C" ARM void func_ov000_02180b50(struct Struct_ov000_021735d0_5* arg0) {
-    if (arg0->unknown_934_ == 0) {
-        arg0->metatileSlideX_930_ = 0x180;
-        arg0->unknown_938_ = 0;
-        arg0->unknown_934_ = 1;
+// USA: SlideCoOpDeGracePrompt_ov000_02180b50
+extern "C" ARM void SlideCoOpDeGracePrompt_ov000_02180b50(struct Struct_ov000_021735d0_5* battleUI) {
+    if (battleUI->metatileSlideStep_934_ == 0) {
+        battleUI->metatileSlideX_930_ = 0x180;
+        battleUI->unknown_938_ = 0;
+        battleUI->metatileSlideStep_934_ = 1;
         return;
     }
-    if (arg0->unknown_934_ != 1) return;
-    int var0 = arg0->metatileSlideX_930_ - arg0->unknown_94c_ * 3;
-    arg0->metatileSlideX_930_ = var0;
-    if (var0 <= REGION_OFFSET_0) {
-        var0 = REGION_OFFSET_0;
-        arg0->metatileSlideX_930_ = var0;
-        arg0->unknown_934_ = var0 - REGION_OFFSET_1;
+    if (battleUI->metatileSlideStep_934_ != 1) return;
+    int slideX = battleUI->metatileSlideX_930_ - battleUI->ticks_94c_ * 3;
+    battleUI->metatileSlideX_930_ = slideX;
+    if (slideX <= REGION_OFFSET_0) {
+        slideX = REGION_OFFSET_0;
+        battleUI->metatileSlideX_930_ = slideX;
+        battleUI->metatileSlideStep_934_ = slideX - REGION_OFFSET_1;
     }
 }

@@ -4,7 +4,7 @@
 
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
 extern "C" int TintPartyMemberPalettes_ov017_0218fcf8(int gameResources, int memberIndex, int color);
-extern "C" int func_ov017_0218f92c(int arg0, int arg1, int arg2);
+extern "C" int TintGameObjectPaletteIfAllowed_ov017_0218f92c(int gameResources, int objectIndex, int color);
 
 struct Struct_ov001_02165880_15 { int unknown_0_; unsigned char* unknown_4_; };
 extern Struct_ov001_02165880_15 data_ov001_02165880;
@@ -35,7 +35,7 @@ extern "C" ARM int func_ov001_0215cf98(void* arg0, int arg1) {
             if (var10) {
                 TintPartyMemberPalettes_ov017_0218fcf8(var0, var4, var8);
             } else {
-                func_ov017_0218f92c(var0, var4, var8);
+                TintGameObjectPaletteIfAllowed_ov017_0218f92c(var0, var4, var8);
             }
         }
     }

@@ -53,7 +53,7 @@ extern "C" ARM void LoadViewerPCAnimations_ov015_0218c538(Struct_ov015_0218bcb0*
         outputBuffer += fileSize;
         outputCapacity -= fileSize;
 
-        func_ov015_0218c274(model, animationBaseName, 0);
+        FormatViewerAnimationBaseName_ov015_0218c274(model, animationBaseName, 0);
         sprintf(filePath, gCharacterAnimationFileNameFormat_ov015_0219403b, animationBaseName);
         if (DecompressFileFromGPCByName(&gpcReadPair.pGPCFile, &gpcReadPair.machine, outputBuffer, &fileSize, outputCapacity, filePath)) {
             ObjectArchiveLoadInfo loadInfo;
@@ -94,7 +94,7 @@ magicLoadInfo.allocator = &animationAllocator;
             }
         }
 
-        func_ov015_0218c274(model, animationBaseName, 1);
+        FormatViewerAnimationBaseName_ov015_0218c274(model, animationBaseName, 1);
         if (model->isBattleMotionSet_48_ == 0) {
             sprintf(filePath, gViewerAttackAnimationFileNameFormat_ov015_02194042, animationBaseName);
         } else {

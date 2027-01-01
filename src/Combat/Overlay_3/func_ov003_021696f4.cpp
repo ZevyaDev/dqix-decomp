@@ -28,42 +28,42 @@ struct Struct_ov003_021696f4 {
 
 struct Struct_ov003_021696f4_2 {
     char unknown_0_[Enum_ov003_021696f4_1263];
-    signed char unknown_4ef_[4];
-    signed char unknown_4f3_[4];
+    signed char digits_4ef_[4];
+    signed char maxDigits_4f3_[4];
     char unknown_4f7_[Enum_ov003_021696f4_1276 - Enum_ov003_021696f4_1271];
     struct Struct_ov003_021696f4 digitKeyCursor_4fc_;
 };
 
-// USA: func_ov003_021696f4
-extern "C" ARM void func_ov003_021696f4(struct Struct_ov003_021696f4_2* arg0, int arg1) {
-    int var0 = arg0->unknown_4ef_[arg1];
-    int var1 = 0;
-    for (int var2 = 0; var2 < arg1; var2++) {
-        if (arg0->unknown_4ef_[var2] < arg0->unknown_4f3_[var2]) break;
-        if (var2 == arg1 - 1) var1 = 1;
+// USA: SetupBankDigitKeyCursor_ov003_021696f4
+extern "C" ARM void SetupBankDigitKeyCursor_ov003_021696f4(struct Struct_ov003_021696f4_2* bank, int digitIndex) {
+    int digit = bank->digits_4ef_[digitIndex];
+    int isLimitedByMaxDigit = 0;
+    for (int i = 0; i < digitIndex; i++) {
+        if (bank->digits_4ef_[i] < bank->maxDigits_4f3_[i]) break;
+        if (i == digitIndex - 1) isLimitedByMaxDigit = 1;
     }
-    if (arg1 == 0) var1 = 1;
+    if (digitIndex == 0) isLimitedByMaxDigit = 1;
 
-    int var3 = 3;
-    for (int var4 = 0; var4 < 4; var4++) {
-        if (arg0->unknown_4f3_[var4] > 0) {
-            var3 = var4;
+    int firstNonzeroMaxIndex = 3;
+    for (int i = 0; i < 4; i++) {
+        if (bank->maxDigits_4f3_[i] > 0) {
+            firstNonzeroMaxIndex = i;
             break;
         }
     }
-    if (arg1 <= var3) var1 = 0;
+    if (digitIndex <= firstNonzeroMaxIndex) isLimitedByMaxDigit = 0;
 
-    InitKeyMenuCursor_0205bef8((struct KeyMenuCursor_0205bef8*)&arg0->digitKeyCursor_4fc_);
-    if (var1) {
-        int var5 = arg0->unknown_4f3_[arg1];
-        SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)&arg0->digitKeyCursor_4fc_, 1, var5 + 1, 0);
-        arg0->digitKeyCursor_4fc_.pageCount_4_ = 1;
-        SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)&arg0->digitKeyCursor_4fc_, var5 + 1);
-        SetMenuCursorIndex_0205bb04(&arg0->digitKeyCursor_4fc_, var5 - var0);
+    InitKeyMenuCursor_0205bef8((struct KeyMenuCursor_0205bef8*)&bank->digitKeyCursor_4fc_);
+    if (isLimitedByMaxDigit) {
+        int maxDigit = bank->maxDigits_4f3_[digitIndex];
+        SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)&bank->digitKeyCursor_4fc_, 1, maxDigit + 1, 0);
+        bank->digitKeyCursor_4fc_.pageCount_4_ = 1;
+        SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)&bank->digitKeyCursor_4fc_, maxDigit + 1);
+        SetMenuCursorIndex_0205bb04(&bank->digitKeyCursor_4fc_, maxDigit - digit);
     } else {
-        SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)&arg0->digitKeyCursor_4fc_, 1, 10, 0);
-        arg0->digitKeyCursor_4fc_.pageCount_4_ = 1;
-        SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)&arg0->digitKeyCursor_4fc_, 10);
-        SetMenuCursorIndex_0205bb04(&arg0->digitKeyCursor_4fc_, 9 - var0);
+        SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)&bank->digitKeyCursor_4fc_, 1, 10, 0);
+        bank->digitKeyCursor_4fc_.pageCount_4_ = 1;
+        SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)&bank->digitKeyCursor_4fc_, 10);
+        SetMenuCursorIndex_0205bb04(&bank->digitKeyCursor_4fc_, 9 - digit);
     }
 }

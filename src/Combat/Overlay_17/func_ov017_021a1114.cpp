@@ -9,8 +9,8 @@ extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern AllocatorUnion gMainHeap_02114e20;
 extern int gReleasedAllocatorIndices_ov017_021d6680[];
 
-// USA: FreeLayoutAllocators_ov017_021a1114
-extern "C" ARM void FreeLayoutAllocators_ov017_021a1114(char* gameResources) {
+// USA: DestroyReleasedAllocators_ov017_021a1114
+extern "C" ARM void DestroyReleasedAllocators_ov017_021a1114(char* gameResources) {
 	for (int i = 0; gReleasedAllocatorIndices_ov017_021d6680[i] > -1; i++) {
 		int allocatorOffset = gReleasedAllocatorIndices_ov017_021d6680[i] * 0x14;
 		void* block = ((SafeAllocator*)(gameResources + 0x38 + allocatorOffset))->GetSignedAllocator();

@@ -6,7 +6,7 @@ enum { Enum_ov000_02167c28_668 = 0x29c };
 #endif
 #include "GameState/GameState.h"
 
-extern "C" int func_ov000_02167bb4(unsigned char* arg0, int arg1);
+extern "C" int GetEnemyLineupSlotFreeRadius_ov000_02167bb4(unsigned char* battleScene, int slotIndex);
 
 // USA: PlaceEnemyInLineup_ov000_02167c28
 extern "C" ARM int PlaceEnemyInLineup_ov000_02167c28(unsigned char* battleScene, int combatantIndex) {
@@ -25,7 +25,7 @@ extern "C" ARM int PlaceEnemyInLineup_ov000_02167c28(unsigned char* battleScene,
 
     int radius = ((Object3D*)((unsigned char*)combatant))->GetRadius();
     for (int i = 0; i < 8; i++) {
-        if (func_ov000_02167bb4(battleScene, i) < radius) continue;
+        if (GetEnemyLineupSlotFreeRadius_ov000_02167bb4(battleScene, i) < radius) continue;
         *(int*)((char*)*(void**)(battleScene + Enum_ov000_02167c28_668) + i * 4 + 0x8000 + 0xde0) = combatantIndex;
         return i;
     }

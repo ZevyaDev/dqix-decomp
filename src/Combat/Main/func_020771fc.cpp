@@ -62,7 +62,7 @@ extern "C" int GetWallNormalFacingDot_020322c0(void* wallTriangle, int* facing);
 extern "C" void SendFieldMonsterIdleState_020794f8(Struct_020771fc_2* monster, int hasReachedOrLostTarget, int isStoppedByWall);
 extern "C" Struct_020771fc_3* GetZone3D_02012fe4(void);
 extern "C" int GetGroundHeight_02018fbc(Struct_020771fc_3* zone, Vector3i* position);
-extern "C" void func_ov017_021c9400(int arg0, int arg1, int arg2, Vector3i arg3, Vector3i arg4, int arg5);
+extern "C" void SendFieldMonsterStopPosition_ov017_021c9400(int zoneId, int slotIndex, int monsterId, Vector3i position, Vector3i rotation, int targetObjectIndex);
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4(void);
@@ -170,6 +170,6 @@ extern "C" ARM void UpdateFieldMonsterWalkState_020771fc(Struct_020771fc_2* mons
     Vector3i* rotation = &monster->rotation_50_;
     int slotIndex = relativeIndex % 0xc;
     if (slotIndex >= 0 && slotIndex < 0xc) {
-        func_ov017_021c9400(zoneId, slotIndex, monsterId, *position, *rotation, -1);
+        SendFieldMonsterStopPosition_ov017_021c9400(zoneId, slotIndex, monsterId, *position, *rotation, -1);
     }
 }

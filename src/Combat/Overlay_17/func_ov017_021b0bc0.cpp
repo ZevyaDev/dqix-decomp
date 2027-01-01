@@ -61,7 +61,7 @@ extern "C" void RecordObtainedItem_0207cc18(void*, void*);
 extern "C" void* GetParty_02010828(GameState*);
 struct ItemBag_0207cf30_4;
 extern "C" void AddItemToBag_020a095c(ItemBag_0207cf30_4*, int, int);
-extern "C" void func_020dbc5c(char*, int);
+extern "C" void QueueGuestRecordsSendTask_020dbc5c(char*, int);
 extern "C" int GetOwnPartyLeaderObjectIndex_020100b0(GameState*);
 extern "C" void SendObjectPosition_ov017_021cee78(int, unsigned char);
 extern "C" void RebuildPartyOrders_ov017_02191234(GameResources*);
@@ -280,7 +280,7 @@ extern "C" ARM void FinishLocalWirelessJoin_ov017_021b0bc0(Struct_ov017_021b0bc0
         RecordObtainedItem_0207cc18(&itemContext, &item);
         AddItemToBag_020a095c((ItemBag_0207cf30_4*)GetParty_02010828(gameState), 0x5612, 1);
     } else if (joinTask->joinRole_9_ == 0) {
-        func_020dbc5c((char*)gameResources, joinTask->joiningPlayerIndex_c_);
+        QueueGuestRecordsSendTask_020dbc5c((char*)gameResources, joinTask->joiningPlayerIndex_c_);
         unsigned char* memberObjectIndices = (unsigned char*)GetParty_02010828(gameState) + 0xf78;
         for (int i = 0; i < 4; i++, memberObjectIndices++) {
             unsigned char memberObjectIndex = *memberObjectIndices;

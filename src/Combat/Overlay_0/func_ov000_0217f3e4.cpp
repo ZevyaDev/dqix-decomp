@@ -33,7 +33,7 @@ struct Struct_ov000_0217f3e4_3 {
     char unknown_0_[0x188];
     Struct_0205bacc_2 windowManager_188_;
     char unknown_22c_[REGION_OFFSET_0 - 0x22c];
-    signed char unknown_1d60_[8];
+    signed char windowStack_1d60_[8];
     signed char windowStackTop_1d68_;
     char unknown_1d69_[REGION_OFFSET_1 - REGION_OFFSET_2];
     unsigned char weaponTypeRow_1d6e_;
@@ -46,23 +46,23 @@ struct Struct_ov000_0217f3e4 {
     Struct_ov000_0217f3e4_2* inline_ov000_0217f3e4(int arg0) { return &unknown_13c_[arg0]; }
 };
 
-// USA: func_ov000_0217f3e4
-extern "C" ARM int func_ov000_0217f3e4(struct Struct_ov000_0217f3e4_3* arg0) {
-    int var0 = GetTouchedTextWindowPageStep_0205dd08((struct Struct_0205dd08*)&arg0->windowManager_188_);
-    if (var0 == 0) {
+// USA: ChangeBattleMenuPageByTouch_ov000_0217f3e4
+extern "C" ARM int ChangeBattleMenuPageByTouch_ov000_0217f3e4(struct Struct_ov000_0217f3e4_3* battleUI) {
+    int pageStep = GetTouchedTextWindowPageStep_0205dd08((struct Struct_0205dd08*)&battleUI->windowManager_188_);
+    if (pageStep == 0) {
         return 0;
     }
-    Struct_ov000_0217f3e4_2* var1 = ((Struct_ov000_0217f3e4*)arg0)->inline_ov000_0217f3e4(2);
-    Struct_ov000_0217f3e4_2* var2 = ((Struct_ov000_0217f3e4*)arg0)->inline_ov000_0217f3e4(1);
-    ChangeMenuCursorPage_0205c4a8((struct MenuCursor_0205c4a8*)var1, var0);
-    int var3 = GetMenuCursorIndex_0205bb84((struct MenuCursor_0205bb84*)var1);
-    SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)var2, var3);
-    switch (arg0->unknown_1d60_[arg0->windowStackTop_1d68_]) {
+    Struct_ov000_0217f3e4_2* keyCursor = ((Struct_ov000_0217f3e4*)battleUI)->inline_ov000_0217f3e4(2);
+    Struct_ov000_0217f3e4_2* touchCursor = ((Struct_ov000_0217f3e4*)battleUI)->inline_ov000_0217f3e4(1);
+    ChangeMenuCursorPage_0205c4a8((struct MenuCursor_0205c4a8*)keyCursor, pageStep);
+    int cursorIndex = GetMenuCursorIndex_0205bb84((struct MenuCursor_0205bb84*)keyCursor);
+    SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)touchCursor, cursorIndex);
+    switch (battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_]) {
     case 6:
-        arg0->weaponTypeRow_1d6e_ = var3;
+        battleUI->weaponTypeRow_1d6e_ = cursorIndex;
         break;
     case 7:
-        arg0->weaponListRow_1d6f_ = var3;
+        battleUI->weaponListRow_1d6f_ = cursorIndex;
         break;
     }
     return 1;

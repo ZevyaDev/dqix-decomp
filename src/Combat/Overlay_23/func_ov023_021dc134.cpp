@@ -5,7 +5,7 @@
 #include "Resource/StringList.h"
 
 struct StringTable_0201099c_14;
-extern "C" void* func_020df828(void* arg0);
+extern "C" void* ClearGroupedTextTable_020df828(void* table);
 extern "C" void ResetLayout_ov023_021e20c0(void* layout);
 struct Metatile_02043368_2;
 extern "C" void ResetItemInfoStarAnimation_ov023_021db0d4(void* starAnimation, int hasFiveStars);
@@ -72,8 +72,8 @@ extern "C" ARM void InitItemInfoPanel_ov023_021dc134(void* panel, short itemId, 
     *(int*)(panelBytes + 0x50) = 0;
     ((StringList*)((struct StringTable_0201099c_14*)(panelBytes + 0x54)))->Reset();
 
-    func_020df828(panelBytes + 0x6c);
-    func_020df828(panelBytes + 0x7c);
+    ClearGroupedTextTable_020df828(panelBytes + 0x6c);
+    ClearGroupedTextTable_020df828(panelBytes + 0x7c);
 
     ((StringList*)((struct StringTable_0201099c_14*)(panelBytes + 0x8c)))->Reset();
     ((StringList*)((struct StringTable_0201099c_14*)(panelBytes + 0xa4)))->Reset();

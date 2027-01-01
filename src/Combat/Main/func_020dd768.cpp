@@ -6,23 +6,23 @@ struct Struct_020dd768 {
     unsigned int discardType_9_6_ : 2;
 };
 
-// USA: func_020dd768
-extern "C" ARM int func_020dd768(struct Struct_020dd768* arg0) {
-    int var0;
-    if (arg0 == NULL) {
+// USA: GetItemDiscardTypeBit_020dd768
+extern "C" ARM int GetItemDiscardTypeBit_020dd768(struct Struct_020dd768* item) {
+    int discardTypeBit;
+    if (item == NULL) {
         return 0;
     }
-    var0 = 0;
-    switch (arg0->discardType_9_6_) {
+    discardTypeBit = 0;
+    switch (item->discardType_9_6_) {
     case 0:
-        var0 |= 4;
+        discardTypeBit |= 4;
         break;
     case 1:
-        var0 |= 1;
+        discardTypeBit |= 1;
         break;
     case 2:
-        var0 |= 2;
+        discardTypeBit |= 2;
         break;
     }
-    return var0;
+    return discardTypeBit;
 }

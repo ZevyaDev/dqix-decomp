@@ -48,7 +48,7 @@ struct Struct_ov017_021af2f8 {
     unsigned char step_8_;
     unsigned char unknown_9_[6];
     signed char joinResult_f_;
-    signed char ownProtagonistObjectIndex_10_;
+    signed char protagonistObjectIndex_10_;
 };
 
 // USA: WaitForJoinReply_ov017_021af2f8
@@ -87,7 +87,7 @@ extern "C" ARM unsigned char WaitForJoinReply_ov017_021af2f8(Struct_ov017_021af2
                 break;
             }
         }
-        if (task->ownProtagonistObjectIndex_10_ != GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless)) {
+        if (task->protagonistObjectIndex_10_ != GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless)) {
             task->joinResult_f_ = 0;
         }
     }

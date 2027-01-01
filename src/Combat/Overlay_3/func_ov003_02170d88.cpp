@@ -176,7 +176,7 @@ extern "C" int GetAlchenomiconCompletion_020a090c(BattleRecords_02061c04*);
 extern "C" Struct_ov003_02170d88_7* func_02053c6c(unsigned char*);
 extern "C" unsigned char func_0200fb08(Struct_02000c9c_8*);
 extern "C" unsigned char GetCanvassMapAndChoosingFlag_020119f8(char*, void*);
-extern "C" void func_ov003_02171f80(Struct_ov003_02170d88_13*);
+extern "C" void PruneRecentTagModePlayers_ov003_02171f80(Struct_ov003_02170d88_13*);
 extern "C" void ResetWirelessTask_ov017_021b1d44(void*, int, int);
 extern const char* gLanguageNamesInJapanese_ov003_021805e4[5];
 extern const char* gGuestGreetingsInJapanese_ov003_021805d0[5];
@@ -317,7 +317,7 @@ extern "C" ARM void StartTagMode_ov003_02170d88(Struct_ov003_02170d88_4* tagMode
         memcpy(japaneseCanvassMap->ClearedBy, languageName, 10);
     }
 #endif
-    func_ov003_02171f80((Struct_ov003_02170d88_13*)tagMode);
+    PruneRecentTagModePlayers_ov003_02171f80((Struct_ov003_02170d88_13*)tagMode);
     tagMode->guestCount_718_ = 0;
     tagMode->suiteGuestBits_738_ = 0;
     tagMode->exchangeTime_72c_ = 0;

@@ -22,7 +22,7 @@ extern "C" void* func_0205ec34(void);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 struct Struct_020ad4c4;
-extern "C" int func_020ad4c4(struct Struct_020ad4c4* arg0);
+extern "C" int IsStoppedStarflightSceneryStale_020ad4c4(struct Struct_020ad4c4* zone);
 extern "C" int IsQuestersRestZoneStale_02098080(void* questersRest);
 struct Struct_02039df4;
 extern "C" int ApplyPendingFlagManagerChanges_0206e558(void* flagManager);
@@ -49,7 +49,7 @@ extern "C" ARM int IsGuestZoneReloadNeeded_ov017_0219bddc(unsigned char* isQuest
     }
 
     int isReloadNeeded = 0;
-    if (func_020ad4c4((struct Struct_020ad4c4*)zone) != 0) {
+    if (IsStoppedStarflightSceneryStale_020ad4c4((struct Struct_020ad4c4*)zone) != 0) {
         isReloadNeeded = 1;
         goto end;
     }

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_02211484(int arg0, unsigned int arg1);
+extern "C" int CanQueueDataTransferRequest_ov031_02211484(int isWideRange, unsigned int arg1);
 extern "C" void VectorizedMemset(void* dst, int value, unsigned int size);
 extern "C" void* QueueDataTransferRequest_ov031_0220f518(void* request);
 
@@ -21,7 +21,7 @@ extern Struct_ov031_02211310* gDataTransferSession_ov031_0224e590;
 
 // USA: func_ov031_02211310
 extern "C" ARM int func_ov031_02211310(int arg0, int arg1, int arg2, int arg3, int arg4) {
-	if (!func_ov031_02211484(0, (unsigned int)arg0)) {
+	if (!CanQueueDataTransferRequest_ov031_02211484(0, (unsigned int)arg0)) {
 		return 0;
 	}
 	Struct_ov031_02211310* var0 = gDataTransferSession_ov031_0224e590;

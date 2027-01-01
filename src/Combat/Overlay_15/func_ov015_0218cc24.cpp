@@ -43,7 +43,7 @@ extern "C" void InitGPCReadPair_02079a3c(void*);
 struct TextureVRAMArea_0203d028;
 struct ItemTable_0201099c_10;
 extern "C" void* FindItemData_020dedd0(ItemTable_0201099c_10*, int);
-extern "C" int func_ov015_0218c03c(void* arg0, char* arg1, int arg2, int arg3);
+extern "C" int FormatViewerPartFileName_ov015_0218c03c(void* model, char* fileName, int partIndex, int isPCModel);
 extern "C" void LoadViewerPCAnimations_ov015_0218c538(void* model, int motionFileName);
 extern "C" void ApplyViewerPartSkinColor_ov015_0218c3a4(void* model, int partIndex);
 extern "C" void ApplyCharacterModelColors_02099e18(void* model, int skinColor, int hairColor, int eyeColor);
@@ -117,7 +117,7 @@ extern "C" ARM int LoadViewerPCModel_ov015_0218cc24(Struct_ov015_0218cc24_2* mod
             if (item == 0) {
                 continue;
             }
-            if (func_ov015_0218c03c(model, filename, i, 1) == 0) {
+            if (FormatViewerPartFileName_ov015_0218c03c(model, filename, i, 1) == 0) {
                 continue;
             }
             model->pModelObjects_24_[i].Destroy();

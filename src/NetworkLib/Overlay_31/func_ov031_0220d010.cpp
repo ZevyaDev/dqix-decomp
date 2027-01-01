@@ -4,7 +4,7 @@
 
 extern "C" int func_020d6ad4(int arg0, int arg1, int arg2, int arg3, unsigned short arg4);
 extern "C" void SetAccessPointConnectionState_ov031_0220da1c(int);
-extern "C" int func_ov031_0220d570(int);
+extern "C" int MergeAccessPointOptionFlags_ov031_0220d570(int);
 extern "C" void func_ov031_0220dc40(void);
 extern int gAccessPointConnection_ov031_0224e53c;
 
@@ -44,7 +44,7 @@ extern "C" ARM int ConnectToAccessPoint_ov031_0220d010(void* accessPoint, unsign
 
 		VectorizedInvertedMemcpy(accessPoint, (char*)gAccessPointConnection_ov031_0224e53c + 0x2140, 0xc0);
 		*(unsigned short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2170) = *(unsigned short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x216e) | 3;
-		func_ov031_0220d570(optionFlags);
+		MergeAccessPointOptionFlags_ov031_0220d570(optionFlags);
 		break;
 	}
 	case 8:

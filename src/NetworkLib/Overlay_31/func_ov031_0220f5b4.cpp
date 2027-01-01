@@ -4,10 +4,10 @@
 extern void* gDataTransferWorker_ov031_0224e580;
 
 extern "C" void WaitForDataTransferRequest_ov031_0220f68c(void);
-extern "C" void func_ov031_0220f6e0(void);
+extern "C" void DequeueFinishedDataTransferRequest_ov031_0220f6e0(void);
 extern "C" int func_ov031_02210250(void);
 
-extern "C" void func_ov031_0220f728(void);
+extern "C" void RunConnectOnlyDataTransferRequest_ov031_0220f728(void);
 extern "C" void func_ov031_0220f814(void);
 extern "C" void func_ov031_0220f8a8(void);
 extern "C" void func_ov031_0220faac(void);
@@ -24,12 +24,12 @@ extern "C" ARM void func_ov031_0220f5b4(void) {
         WaitForDataTransferRequest_ov031_0220f68c();
         void* var0 = *(void**)((char*)gDataTransferWorker_ov031_0224e580 + 0x24);
         if (var0 == NULL) {
-            func_ov031_0220f6e0();
+            DequeueFinishedDataTransferRequest_ov031_0220f6e0();
             break;
         }
         int var1 = *(int*)var0;
         switch (var1) {
-        case 1: func_ov031_0220f728(); break;
+        case 1: RunConnectOnlyDataTransferRequest_ov031_0220f728(); break;
         case 2: func_ov031_0220f814(); break;
         case 3: func_ov031_0220f8a8(); break;
         case 4: func_ov031_0220faac(); break;
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov031_0220f5b4(void) {
         case 8: func_ov031_0220fc80(); break;
         case 9: func_ov031_0220fcfc(); break;
         }
-        func_ov031_0220f6e0();
+        DequeueFinishedDataTransferRequest_ov031_0220f6e0();
     }
     while (func_ov031_02210250() == 0) {
         SleepCurrentContext(100);

@@ -5,16 +5,16 @@ struct Struct_020daa20 {
     int loadTaskId_8_;
 };
 
-// USA: func_020daa20
-extern "C" ARM struct Struct_020daa20* func_020daa20(unsigned char* arg0) {
-    struct Struct_020daa20* var0 = (struct Struct_020daa20*)(arg0 + 0x14);
-    unsigned char var1 = 0;
-    while (var1 < 4) {
-        if (var0->loadTaskId_8_ == -1) {
-            return var0;
+// USA: FindFreeVehicleEffectLoad_020daa20
+extern "C" ARM struct Struct_020daa20* FindFreeVehicleEffectLoad_020daa20(unsigned char* vehicleEffects) {
+    struct Struct_020daa20* effectLoad = (struct Struct_020daa20*)(vehicleEffects + 0x14);
+    unsigned char i = 0;
+    while (i < 4) {
+        if (effectLoad->loadTaskId_8_ == -1) {
+            return effectLoad;
         }
-        var1++;
-        var0++;
+        i++;
+        effectLoad++;
     }
     return NULL;
 }

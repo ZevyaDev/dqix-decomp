@@ -242,7 +242,7 @@ void RollBattleDrops_ov023_021f454c(Struct_ov023_021edf54_16* battleScene);
 void QueueBattleResultPacket_ov017_021cd218(unsigned short fieldMonsterId, unsigned short totalGold, unsigned short turnCount, unsigned short livingMemberMask, unsigned short resultMessageKind, unsigned short resultMonsterId);
 void QueueBattleExperiencePacket_ov017_021cd590(unsigned short fieldMonsterId, int* experienceGains, int isExperienceGiven, int arg3);
 void QueueBattleDropPackets_ov017_021cd35c(unsigned short fieldMonsterId, char* drops, unsigned char dropCount, signed char dropRecipientMask);
-void func_ov017_021cd4c8(unsigned short arg0, unsigned short arg1, signed char arg2);
+void SendDroppedTreasureMap_ov017_021cd4c8(unsigned short fieldMonsterId, unsigned short treasureMapItemId, signed char dropRecipientMask);
 int IsLocalWirelessGuest_0202c540(void* wireless);
 int SetDefeatedMonsterListEntries_020abe84(void* arg0, short* monsterIds, Struct_ov023_021ed7e0* entries, int count);
 int AddBattleExperienceAndGold_ov023_021f5150(Struct_ov023_021edf54_16* battleScene, Struct_ov023_021edf54_15* battleSetup, int* experienceGains, int* goldEarned, int isExperienceGiven);
@@ -398,7 +398,7 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
             QueueBattleExperiencePacket_ov017_021cd590(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->experienceGains_5758_, 0, 0);
             QueueBattleDropPackets_ov017_021cd35c(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->drops_58d0_, battleScene->dropCount_5900_, battleScene->dropRecipientMask_5901_);
             if (battleScene->isTreasureMapDropped_6e24_ != 0)
-                func_ov017_021cd4c8(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->treasureMapItemId_6e28_, battleScene->dropRecipientMask_5901_);
+                SendDroppedTreasureMap_ov017_021cd4c8(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->treasureMapItemId_6e28_, battleScene->dropRecipientMask_5901_);
             if (battleScene->pBattle_29c_->metalExperience_8e34_ != 0) {
                 unsigned int metalExperience = inline_ov023_021edf54_4(battleScene->pBattle_29c_->experienceMultiplier_8e3c_, battleScene->pBattle_29c_->metalExperience_8e34_);
                 GameState* gameState = GameState::GetInstance();

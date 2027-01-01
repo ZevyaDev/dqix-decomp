@@ -38,7 +38,7 @@ extern const char gComboTwoInvertedExclamationsSpriteSuffix_ov000_02184209[];
 extern const char gComboSpriteFileNameFormat_ov000_0218420e[];
 
 struct Struct_ov000_0218214c {
-    const char* unknown_0_;
+    const char* pFileNameSuffix_0_;
     Struct_02012fa4* pSprite_4_;
 };
 
@@ -59,100 +59,100 @@ extern const char gComboMultiplierTwoSpriteSuffix_ov000_jpn_021852e2[];
 extern const char gComboSpriteFileNameFormat_ov000_jpn_021852fc[];
 #endif
 
-// USA: func_ov000_0218214c
+// USA: LoadChainDisplaySprites_ov000_0218214c
 
-extern "C" ARM void func_ov000_0218214c(Struct_02012fa4* arg0, SafeAllocator* arg1, const void* arg2) {
+extern "C" ARM void LoadChainDisplaySprites_ov000_0218214c(Struct_02012fa4* chainDisplay, SafeAllocator* allocator, const void* narcBuffer) {
 #if defined(jpn)
-    char var0[0x28];
-    Struct_ov000_0218214c var1[13] = {
-        {data_ov000_021852d2, &arg0[0]},
-        {data_ov000_021852d0, &arg0[1]},
-        {data_ov000_021852d4, &arg0[2]},
-        {gComboLetterHSpriteSuffix_ov000_jpn_021852e5, &arg0[3]},
-        {gComboLetterISpriteSuffix_ov000_jpn_021852d9, &arg0[4]},
-        {gComboLetterTSpriteSuffix_ov000_jpn_021852d6, &arg0[5]},
-        {gComboExclamationSpriteSuffix_ov000_jpn_021852df, &arg0[6]},
-        {gComboLineSpriteSuffix_ov000_jpn_021852f0, &arg0[7]},
-        {gComboDamageSpriteSuffix_ov000_jpn_021852f6, &arg0[8]},
-        {gComboTimesSignSpriteSuffix_ov000_jpn_021852dc, &arg0[9]},
-        {gComboMultiplierOnePointTwoSpriteSuffix_ov000_jpn_021852e8, &arg0[10]},
-        {gComboMultiplierOnePointFiveSpriteSuffix_ov000_jpn_021852ec, &arg0[11]},
-        {gComboMultiplierTwoSpriteSuffix_ov000_jpn_021852e2, &arg0[12]}
+    char fileName[0x28];
+    Struct_ov000_0218214c spriteEntries[13] = {
+        {data_ov000_021852d2, &chainDisplay[0]},
+        {data_ov000_021852d0, &chainDisplay[1]},
+        {data_ov000_021852d4, &chainDisplay[2]},
+        {gComboLetterHSpriteSuffix_ov000_jpn_021852e5, &chainDisplay[3]},
+        {gComboLetterISpriteSuffix_ov000_jpn_021852d9, &chainDisplay[4]},
+        {gComboLetterTSpriteSuffix_ov000_jpn_021852d6, &chainDisplay[5]},
+        {gComboExclamationSpriteSuffix_ov000_jpn_021852df, &chainDisplay[6]},
+        {gComboLineSpriteSuffix_ov000_jpn_021852f0, &chainDisplay[7]},
+        {gComboDamageSpriteSuffix_ov000_jpn_021852f6, &chainDisplay[8]},
+        {gComboTimesSignSpriteSuffix_ov000_jpn_021852dc, &chainDisplay[9]},
+        {gComboMultiplierOnePointTwoSpriteSuffix_ov000_jpn_021852e8, &chainDisplay[10]},
+        {gComboMultiplierOnePointFiveSpriteSuffix_ov000_jpn_021852ec, &chainDisplay[11]},
+        {gComboMultiplierTwoSpriteSuffix_ov000_jpn_021852e2, &chainDisplay[12]}
     };
-    for (int var2 = 0; var2 < 13; ++var2) {
-        sprintf(var0, gComboSpriteFileNameFormat_ov000_jpn_021852fc, var1[var2].unknown_0_);
-        unsigned int var3 = 0;
-        const void* var4 = 0;
-        GetFileInNarc(arg2, var0, &var4, &var3, 0);
-        ((SPRSprite*)(var1[var2].pSprite_4_))->LoadFromSPR((const void*)(var4), (SafeAllocator*)(arg1));
+    for (int i = 0; i < 13; ++i) {
+        sprintf(fileName, gComboSpriteFileNameFormat_ov000_jpn_021852fc, spriteEntries[i].pFileNameSuffix_0_);
+        unsigned int fileSize = 0;
+        const void* fileData = 0;
+        GetFileInNarc(narcBuffer, fileName, &fileData, &fileSize, 0);
+        ((SPRSprite*)(spriteEntries[i].pSprite_4_))->LoadFromSPR((const void*)(fileData), (SafeAllocator*)(allocator));
     }
-    var1[0].pSprite_4_->unknown_0_ = 0x3e;
-    var1[1].pSprite_4_->unknown_0_ = 0x3e;
-    var1[2].pSprite_4_->unknown_0_ = 0x3e;
+    spriteEntries[0].pSprite_4_->polygonID_0_ = 0x3e;
+    spriteEntries[1].pSprite_4_->polygonID_0_ = 0x3e;
+    spriteEntries[2].pSprite_4_->polygonID_0_ = 0x3e;
 #else
-    char var5[0x28];
-    Struct_ov000_0218214c var6[13];
-    int var7;
-    int var8;
-    int var9;
-    int var10 = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance());
-    int var11;
+    char fileName[0x28];
+    Struct_ov000_0218214c spriteEntries[13];
+    int entryIndex;
+    int i;
+    int skippedSpriteCount;
+    int language = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance());
+    int spriteCount;
 
-    var9 = 2;
-    var6[0].unknown_0_ = data_ov000_02184184;
-    var6[1].unknown_0_ = gComboChainLevelTwoSpriteSuffix_ov000_02184186;
-    var6[2].unknown_0_ = gComboChainLevelThreeSpriteSuffix_ov000_02184188;
-    var6[3].unknown_0_ = gComboLineSpriteSuffix_ov000_0218418a;
-    var6[4].unknown_0_ = gComboTimesSignSpriteSuffix_ov000_02184190;
-    if (var10 == 1) {
-        var6[5].unknown_0_ = gComboMultiplierOnePointTwoSpriteSuffix_ov000_02184193;
-        var6[6].unknown_0_ = gComboMultiplierOnePointFiveSpriteSuffix_ov000_02184197;
+    skippedSpriteCount = 2;
+    spriteEntries[0].pFileNameSuffix_0_ = data_ov000_02184184;
+    spriteEntries[1].pFileNameSuffix_0_ = gComboChainLevelTwoSpriteSuffix_ov000_02184186;
+    spriteEntries[2].pFileNameSuffix_0_ = gComboChainLevelThreeSpriteSuffix_ov000_02184188;
+    spriteEntries[3].pFileNameSuffix_0_ = gComboLineSpriteSuffix_ov000_0218418a;
+    spriteEntries[4].pFileNameSuffix_0_ = gComboTimesSignSpriteSuffix_ov000_02184190;
+    if (language == 1) {
+        spriteEntries[5].pFileNameSuffix_0_ = gComboMultiplierOnePointTwoSpriteSuffix_ov000_02184193;
+        spriteEntries[6].pFileNameSuffix_0_ = gComboMultiplierOnePointFiveSpriteSuffix_ov000_02184197;
     } else {
-        var6[5].unknown_0_ = gComboMultiplierOneCommaTwoSpriteSuffix_ov000_0218419b;
-        var6[6].unknown_0_ = gComboMultiplierOneCommaFiveSpriteSuffix_ov000_021841a0;
+        spriteEntries[5].pFileNameSuffix_0_ = gComboMultiplierOneCommaTwoSpriteSuffix_ov000_0218419b;
+        spriteEntries[6].pFileNameSuffix_0_ = gComboMultiplierOneCommaFiveSpriteSuffix_ov000_021841a0;
     }
-    var6[7].unknown_0_ = gComboMultiplierTwoSpriteSuffix_ov000_021841a5;
+    spriteEntries[7].pFileNameSuffix_0_ = gComboMultiplierTwoSpriteSuffix_ov000_021841a5;
 
-    if (var10 == 1) {
-        var6[8].unknown_0_ = gComboDamageSpriteSuffix_ov000_021841a8;
-        var6[9].unknown_0_ = gComboEnglishHitsOneExclamationSpriteSuffix_ov000_021841ae;
-        var6[10].unknown_0_ = gComboEnglishHitsTwoExclamationsSpriteSuffix_ov000_021841b3;
-    } else if (var10 == 2) {
-        var6[8].unknown_0_ = gComboFrenchDamageSpriteSuffix_ov000_021841b8;
-        var6[9].unknown_0_ = gComboFrenchHitsOneExclamationSpriteSuffix_ov000_021841c1;
-        var6[10].unknown_0_ = gComboFrenchHitsTwoExclamationsSpriteSuffix_ov000_021841c6;
-    } else if (var10 == 3) {
-        var6[8].unknown_0_ = gComboGermanDamageSpriteSuffix_ov000_021841cb;
-        var6[9].unknown_0_ = gComboGermanHitsOneExclamationSpriteSuffix_ov000_021841d4;
-        var6[10].unknown_0_ = gComboGermanHitsTwoExclamationsSpriteSuffix_ov000_021841d9;
-    } else if (var10 == 4) {
-        var6[8].unknown_0_ = gComboItalianDamageSpriteSuffix_ov000_021841de;
-        var6[9].unknown_0_ = gComboItalianHitsOneExclamationSpriteSuffix_ov000_021841e7;
-        var6[10].unknown_0_ = gComboItalianHitsTwoExclamationsSpriteSuffix_ov000_021841ec;
-    } else if (var10 == 5) {
-        var6[8].unknown_0_ = gComboSpanishDamageSpriteSuffix_ov000_021841f1;
-        var6[9].unknown_0_ = gComboSpanishHitsOneExclamationSpriteSuffix_ov000_021841fa;
-        var6[10].unknown_0_ = gComboSpanishHitsTwoExclamationsSpriteSuffix_ov000_021841ff;
-        var6[11].unknown_0_ = gComboInvertedExclamationSpriteSuffix_ov000_02184204;
-        var6[12].unknown_0_ = gComboTwoInvertedExclamationsSpriteSuffix_ov000_02184209;
-        var9 = 0;
+    if (language == 1) {
+        spriteEntries[8].pFileNameSuffix_0_ = gComboDamageSpriteSuffix_ov000_021841a8;
+        spriteEntries[9].pFileNameSuffix_0_ = gComboEnglishHitsOneExclamationSpriteSuffix_ov000_021841ae;
+        spriteEntries[10].pFileNameSuffix_0_ = gComboEnglishHitsTwoExclamationsSpriteSuffix_ov000_021841b3;
+    } else if (language == 2) {
+        spriteEntries[8].pFileNameSuffix_0_ = gComboFrenchDamageSpriteSuffix_ov000_021841b8;
+        spriteEntries[9].pFileNameSuffix_0_ = gComboFrenchHitsOneExclamationSpriteSuffix_ov000_021841c1;
+        spriteEntries[10].pFileNameSuffix_0_ = gComboFrenchHitsTwoExclamationsSpriteSuffix_ov000_021841c6;
+    } else if (language == 3) {
+        spriteEntries[8].pFileNameSuffix_0_ = gComboGermanDamageSpriteSuffix_ov000_021841cb;
+        spriteEntries[9].pFileNameSuffix_0_ = gComboGermanHitsOneExclamationSpriteSuffix_ov000_021841d4;
+        spriteEntries[10].pFileNameSuffix_0_ = gComboGermanHitsTwoExclamationsSpriteSuffix_ov000_021841d9;
+    } else if (language == 4) {
+        spriteEntries[8].pFileNameSuffix_0_ = gComboItalianDamageSpriteSuffix_ov000_021841de;
+        spriteEntries[9].pFileNameSuffix_0_ = gComboItalianHitsOneExclamationSpriteSuffix_ov000_021841e7;
+        spriteEntries[10].pFileNameSuffix_0_ = gComboItalianHitsTwoExclamationsSpriteSuffix_ov000_021841ec;
+    } else if (language == 5) {
+        spriteEntries[8].pFileNameSuffix_0_ = gComboSpanishDamageSpriteSuffix_ov000_021841f1;
+        spriteEntries[9].pFileNameSuffix_0_ = gComboSpanishHitsOneExclamationSpriteSuffix_ov000_021841fa;
+        spriteEntries[10].pFileNameSuffix_0_ = gComboSpanishHitsTwoExclamationsSpriteSuffix_ov000_021841ff;
+        spriteEntries[11].pFileNameSuffix_0_ = gComboInvertedExclamationSpriteSuffix_ov000_02184204;
+        spriteEntries[12].pFileNameSuffix_0_ = gComboTwoInvertedExclamationsSpriteSuffix_ov000_02184209;
+        skippedSpriteCount = 0;
     }
-    var11 = 13 - var9;
+    spriteCount = 13 - skippedSpriteCount;
 
-    for (var7 = 0; var7 < var11; var7++) {
-        var6[var7].pSprite_4_ = &arg0[var7];
-    }
-
-    for (var8 = 0; var8 < var11; var8++) {
-        sprintf(var5, gComboSpriteFileNameFormat_ov000_0218420e, var6[var8].unknown_0_);
-        unsigned int var12 = 0;
-        const void* var13 = 0;
-        GetFileInNarc(arg2, var5, &var13, &var12, 0);
-        ((SPRSprite*)(var6[var8].pSprite_4_))->LoadFromSPR((const void*)(var13), (SafeAllocator*)(arg1));
+    for (entryIndex = 0; entryIndex < spriteCount; entryIndex++) {
+        spriteEntries[entryIndex].pSprite_4_ = &chainDisplay[entryIndex];
     }
 
-    var6[0].pSprite_4_->unknown_0_ = 0x3e;
-    var6[1].pSprite_4_->unknown_0_ = 0x3e;
-    var6[2].pSprite_4_->unknown_0_ = 0x3e;
+    for (i = 0; i < spriteCount; i++) {
+        sprintf(fileName, gComboSpriteFileNameFormat_ov000_0218420e, spriteEntries[i].pFileNameSuffix_0_);
+        unsigned int fileSize = 0;
+        const void* fileData = 0;
+        GetFileInNarc(narcBuffer, fileName, &fileData, &fileSize, 0);
+        ((SPRSprite*)(spriteEntries[i].pSprite_4_))->LoadFromSPR((const void*)(fileData), (SafeAllocator*)(allocator));
+    }
+
+    spriteEntries[0].pSprite_4_->polygonID_0_ = 0x3e;
+    spriteEntries[1].pSprite_4_->polygonID_0_ = 0x3e;
+    spriteEntries[2].pSprite_4_->polygonID_0_ = 0x3e;
 #endif
 }

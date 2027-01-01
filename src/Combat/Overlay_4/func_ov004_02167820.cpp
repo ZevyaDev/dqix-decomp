@@ -11,7 +11,7 @@ extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" void ResetQuestDisplay_0208b9a0(void*, int);
 
 struct QuestDisplay_0208b8c4;
-extern "C" void AllocateQuestDisplay_0208b8c4(struct QuestDisplay_0208b8c4* display, SafeAllocator* allocator);
+extern "C" void AllocateQuestDisplayBuffers_0208b8c4(struct QuestDisplay_0208b8c4* display, SafeAllocator* allocator);
 
 struct Struct_ov004_02167820 {
     char unknown_0_[4];
@@ -43,7 +43,7 @@ extern "C" ARM int func_ov004_02167820(Struct_ov004_02167820* arg0, void* arg1, 
     arg0->allocator_20_.CreateTypeA(var1, 0x2800);
 
     ResetQuestDisplay_0208b9a0((char*)arg0 + 0x34, 1);
-    AllocateQuestDisplay_0208b8c4((struct QuestDisplay_0208b8c4*)((char*)arg0 + 0x34), &arg0->allocator_20_);
+    AllocateQuestDisplayBuffers_0208b8c4((struct QuestDisplay_0208b8c4*)((char*)arg0 + 0x34), &arg0->allocator_20_);
 
     arg0->unknown_106_ = 0x270f;
     return 1;

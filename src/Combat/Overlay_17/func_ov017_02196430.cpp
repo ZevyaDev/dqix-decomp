@@ -104,7 +104,7 @@ struct Struct_ov017_02196430_5 {
     unsigned short unknown_10_;
     unsigned char timeOfDayIndex_12_;
     unsigned char unknown_13_;
-    int isJoiningBattle_14_;
+    int isJoiningLate_14_;
 };
 
 struct Struct_ov017_02196430_6 {
@@ -128,7 +128,7 @@ extern "C" int GetFieldMonsterSize_02077a20(Struct_02077788_2* monster);
 extern "C" void ResetInteractionPrompt_ov017_0219a674(unsigned char* prompt);
 extern "C" short GetAbsoluteAngleToTarget_ov017_021a4754(Vector3fix* position, int facing, Vector3fix* targetPosition);
 extern "C" void SubmitInteractionPrompt_ov017_0219b33c(Struct_ov017_02196430_8* gameResources, Struct_ov017_02196430_4* candidate);
-extern "C" int func_ov017_0219735c(unsigned char* arg0, unsigned short arg1);
+extern "C" int IsRecentBattleId_ov017_0219735c(unsigned char* gameResources, unsigned short battleId);
 extern "C" int GetFieldMonsterSummonerIndex_020795cc(unsigned char* monster);
 extern "C" int IsInParty_02086ef0(Party_02048150* party, int objectIndex);
 extern "C" int AreObjectsTouching_ov017_02196fc8(GameObject* object, GameObject* other, int margin);
@@ -211,7 +211,7 @@ extern "C" ARM int TryStartFieldBattle_ov017_02196430(GameResources* gameResourc
     int isBattleStarting = 0;
     isShipEncounter = 0;
     int isInCooldown = 0;
-    int isJoiningBattle = 0;
+    int isJoiningLate = 0;
     surpriseSide = 0;
     activeZoneId = activeZone->zoneId_0_;
     if (currentLeader->inline_ov017_02196430() > 0 && isSpawningMonster == 0) {
@@ -221,7 +221,7 @@ extern "C" ARM int TryStartFieldBattle_ov017_02196430(GameResources* gameResourc
     monsterIndex = -1;
     if (isInCooldown == 0) {
         for (i = 0; i < 12; i++) {
-            isJoiningBattle = 0;
+            isJoiningLate = 0;
             monsterIndex = i + (activeZone->monsterSlotGroup_2_0_ * 12 + 0x70);
             Struct_ov017_02196430* monster = (Struct_ov017_02196430*)gameState->GetMaybeFieldMonsterByIndex(monsterIndex);
             if (monster == NULL) {
@@ -264,7 +264,7 @@ extern "C" ARM int TryStartFieldBattle_ov017_02196430(GameResources* gameResourc
                     continue;
                 }
 #if !defined(jpn)
-                if (func_ov017_0219735c((unsigned char*)resourcesView, monster->id_16a_)) {
+                if (IsRecentBattleId_ov017_0219735c((unsigned char*)resourcesView, monster->id_16a_)) {
                     continue;
                 }
 #endif
@@ -293,7 +293,7 @@ extern "C" ARM int TryStartFieldBattle_ov017_02196430(GameResources* gameResourc
                 if (IsPerformingGesture_020535c8((signed char*)currentLeader)) {
                     continue;
                 }
-                isJoiningBattle = 1;
+                isJoiningLate = 1;
             }
             if (monster->obj3D_0_.GetInheritedAlpha() != 0x1f) {
                 continue;
@@ -307,7 +307,7 @@ extern "C" ARM int TryStartFieldBattle_ov017_02196430(GameResources* gameResourc
             if (activeZoneId != monster->obj3D_0_.GetField06()) {
                 continue;
             }
-            if (isJoiningBattle == 0 && (monster->monsterFlags_17d_ & 8)) {
+            if (isJoiningLate == 0 && (monster->monsterFlags_17d_ & 8)) {
                 if (!IsInParty_02086ef0(party, GetFieldMonsterSummonerIndex_020795cc((unsigned char*)monster))) {
                     continue;
                 }
@@ -341,7 +341,7 @@ extern "C" ARM int TryStartFieldBattle_ov017_02196430(GameResources* gameResourc
     if (!IsPerformingGesture_020535c8((signed char*)currentLeader) &&
         (g_keyManager.TestKeysPressed(1) != 0 || resourcesView->isJoinPromptAccepted_42e6_ != 0) && memberBattleId != 0) {
         isBattleStarting = 1;
-        isJoiningBattle = 1;
+        isJoiningLate = 1;
         battleId = memberBattleId;
         if ((unsigned int)(zone->currentZoneID_0_ - 0x170c) <= 3) {
             isShipEncounter = 1;
@@ -352,7 +352,7 @@ extern "C" ARM int TryStartFieldBattle_ov017_02196430(GameResources* gameResourc
             isBattleStarting = 0;
         }
     }
-    if (isBattleStarting && isJoiningBattle && IsNotLocalWirelessGuest_0202c508(wireless)) {
+    if (isBattleStarting && isJoiningLate && IsNotLocalWirelessGuest_0202c508(wireless)) {
         Struct_ov017_02196430_6* joinRecord = FindBattleJoinRecord_0207d9bc(GetBattleJoinTable_0207d78c(), battleId);
         if (joinRecord != NULL && joinRecord->ownerObjectIndex_4_ < 0) {
             isBattleStarting = 0;
@@ -363,7 +363,7 @@ extern "C" ARM int TryStartFieldBattle_ov017_02196430(GameResources* gameResourc
         resourcesView->pendingBattleId_44ae_ = 0;
         resourcesView->pendingScriptedBattleId_44b0_ = 0;
         isBattleStarting = 1;
-        isJoiningBattle = 1;
+        isJoiningLate = 1;
         monsterIndex = -1;
     }
     if (isBattleStarting) {
@@ -377,7 +377,7 @@ extern "C" ARM int TryStartFieldBattle_ov017_02196430(GameResources* gameResourc
         request.battleId_4_ = battleId;
         request.monsterIndex_2_ = monsterIndex;
         SetTreasureMapBossFlags_ov017_021b6e70(&request, monsterIndex);
-        if (isJoiningBattle) {
+        if (isJoiningLate) {
             request.surpriseSide_f_ = 0;
         } else {
             request.surpriseSide_f_ = RollSurpriseSide_ov017_021970a0(surpriseSide);
@@ -393,7 +393,7 @@ extern "C" ARM int TryStartFieldBattle_ov017_02196430(GameResources* gameResourc
                 }
             }
         }
-        request.isJoiningBattle_14_ = isJoiningBattle;
+        request.isJoiningLate_14_ = isJoiningLate;
         request.timeOfDayIndex_12_ = lightingManager->timeOfDayIndex_;
         ApplyBattleRequest_ov017_021b7104(resourcesView->pBattleManager_3718_, &request);
         AppendToQueue_020469b4((Queue_0201bdac_2*)resourcesView->pTaskQueue_36fc_, (QueueNode_0201bdac*)resourcesView->pBattleManager_3718_);

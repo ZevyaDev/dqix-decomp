@@ -115,7 +115,7 @@ struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 struct MenuLayout_0207fe44;
 extern "C" void CloseMenuLayoutWindows_0207fe44(MenuLayout_0207fe44*);
-extern "C" int func_ov003_02155ffc(void* arg0, int arg1);
+extern "C" int IsAbbeyMemberBelowLevel99_ov003_02155ffc(void* abbey, int memberIndex);
 extern "C" int IsAbbeyMemberCursed_ov003_02155f88(void* abbey, int memberIndex);
 extern "C" void ResetAbbeyEffect_ov003_0215873c(void* abbey);
 extern "C" void StartAbbeyEffect_ov003_02158a50(unsigned char*);
@@ -132,11 +132,11 @@ extern "C" void ClearAccoladeTable_020a13c4(Struct_020a13c4*);
 extern "C" void LoadAccoladeTable_020a13e4(void* table, void* allocator, int idFilter, unsigned short idFilterCount, unsigned char categoryMask);
 struct Struct_020a1180;
 extern "C" void ClearAccoladeEntry_020a1380(Struct_020a1180*);
-extern "C" void func_ov003_021580a0(Struct_ov003_021575dc*);
+extern "C" void InitAccoladeEntry_ov003_021580a0(Struct_ov003_021575dc*);
 struct AccoladeTable_020a15bc;
 extern "C" void* FindAccolade_020a15bc(AccoladeTable_020a15bc*, int);
 struct Struct_ov003_021575dc_2;
-extern "C" void func_ov003_02158140(Struct_ov003_021575dc_2*, int);
+extern "C" void SetAccoladeEntryName_ov003_02158140(Struct_ov003_021575dc_2*, int);
 
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
@@ -161,7 +161,7 @@ extern "C" int IsAbbeyMemberDead_ov003_02155fc0(void* abbey, int memberIndex);
 extern "C" void OpenAbbeyYesNoWindow_ov003_02155580(void* abbey, int cursorIndex);
 extern "C" int UpdateAbbeyYesNoChoice_ov003_02155618(void* abbey);
 extern "C" void ApplyAbbeyRevocation_ov003_02155e38(void* abbeyAddress);
-extern "C" void func_ov003_021580d8(void* arg0, void* arg1);
+extern "C" void CopyAccoladeEntry_ov003_021580d8(void* entry, void* source);
 extern "C" int UpdateAbbeyEffectLoad_ov003_02158754(void* abbey);
 extern "C" int AwardAccolades_ov023_021ed724(void* table, void* accoladeIds, int idCount);
 extern "C" void InitAccoladeDisplay_ov023_021eb138(void* display, int kind);
@@ -227,7 +227,7 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
         }
     } else if (step == 2) {
         signed char memberIndex = abbeyView->memberIndex_1f7_;
-        if (func_ov003_02155ffc(abbey, memberIndex) != 0) {
+        if (IsAbbeyMemberBelowLevel99_ov003_02155ffc(abbey, memberIndex) != 0) {
             messageIds[0] = 0x10;
             abbeyView->state_1f8_ = 7;
             return;
@@ -400,7 +400,7 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
             Struct_ov003_021575dc* entry = entries;
             do {
                 ClearAccoladeEntry_020a1380((Struct_020a1180*)entry);
-                func_ov003_021580a0(entry);
+                InitAccoladeEntry_ov003_021580a0(entry);
                 entry++;
             } while (entry < entries + 12);
 
@@ -411,8 +411,8 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
                 short accoladeId = idFilter[i];
                 void* accolade = FindAccolade_020a15bc((AccoladeTable_020a15bc*)table, accoladeId);
                 if (accolade != 0) {
-                    func_ov003_021580a0(&entries[idCount]);
-                    func_ov003_021580d8(&entries[idCount], accolade);
+                    InitAccoladeEntry_ov003_021580a0(&entries[idCount]);
+                    CopyAccoladeEntry_ov003_021580d8(&entries[idCount], accolade);
                     char buffer[0x38];
                     __clear(buffer, 0x38);
 #if defined(jpn)
@@ -434,7 +434,7 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
                     }
                     BackgroundLoader::RemoveLockGlobal();
 #endif
-                    func_ov003_02158140((Struct_ov003_021575dc_2*)&entries[idCount], (int)buffer);
+                    SetAccoladeEntryName_ov003_02158140((Struct_ov003_021575dc_2*)&entries[idCount], (int)buffer);
                     accoladeIds[idCount++] = idFilter[i];
                 }
             }
@@ -446,9 +446,9 @@ extern "C" ARM void UpdateAbbeyRevocation_ov003_021575dc(void* abbey) {
                 for (int i = 0; i < idCount; i++) {
                     Struct_ov003_021575dc* sourceEntry = &entries[i];
                     Struct_ov003_021575dc* displayEntry = &abbeyView->pAccoladeEntries_200_[i];
-                    func_ov003_021580a0(displayEntry);
-                    func_ov003_021580d8(displayEntry, sourceEntry);
-                    func_ov003_02158140((Struct_ov003_021575dc_2*)displayEntry, (int)((char*)sourceEntry + 0xc));
+                    InitAccoladeEntry_ov003_021580a0(displayEntry);
+                    CopyAccoladeEntry_ov003_021580d8(displayEntry, sourceEntry);
+                    SetAccoladeEntryName_ov003_02158140((Struct_ov003_021575dc_2*)displayEntry, (int)((char*)sourceEntry + 0xc));
                 }
                 void* display = ((SafeAllocator*)((char*)allocators + 0x64))->Allocate(1100);
                 abbeyView->pAccoladeDisplay_204_ = display;

@@ -19,7 +19,7 @@ struct Struct_ov003_021580d8 {
     char* pText_4_;
     int pNext_8_;
     char unknown_c_[0x38];
-    char unknown_44_[0x200];
+    char textBuffer_44_[0x200];
 };
 
 struct Struct_ov003_021580d8_2 {
@@ -28,20 +28,20 @@ struct Struct_ov003_021580d8_2 {
     int pNext_8_;
 };
 
-// USA: func_ov003_021580d8
-extern "C" ARM void func_ov003_021580d8(struct Struct_ov003_021580d8* arg0, struct Struct_ov003_021580d8_2* arg1) {
-    char* var0;
-    if (arg1 == 0) {
+// USA: CopyAccoladeEntry_ov003_021580d8
+extern "C" ARM void CopyAccoladeEntry_ov003_021580d8(struct Struct_ov003_021580d8* entry, struct Struct_ov003_021580d8_2* source) {
+    char* text;
+    if (source == 0) {
         return;
     }
-    arg0->unknown_0_ = arg1->unknown_0_;
-    arg0->pText_4_ = arg1->pText_4_;
-    arg0->pNext_8_ = arg1->pNext_8_;
-    arg0->pText_4_ = arg0->unknown_44_;
-    var0 = arg1->pText_4_;
-    if (var0 == 0) {
+    entry->unknown_0_ = source->unknown_0_;
+    entry->pText_4_ = source->pText_4_;
+    entry->pNext_8_ = source->pNext_8_;
+    entry->pText_4_ = entry->textBuffer_44_;
+    text = source->pText_4_;
+    if (text == 0) {
         return;
     }
-    memset(arg0->unknown_44_, 0, Enum_ov003_021580d8_512);
-    sprintf(arg0->unknown_44_ + func_020d2ff0(arg0->unknown_44_), &gStringFormat_ov003_0217fce0, var0);
+    memset(entry->textBuffer_44_, 0, Enum_ov003_021580d8_512);
+    sprintf(entry->textBuffer_44_ + func_020d2ff0(entry->textBuffer_44_), &gStringFormat_ov003_0217fce0, text);
 }

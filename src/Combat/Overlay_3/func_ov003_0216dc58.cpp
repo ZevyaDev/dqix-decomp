@@ -23,22 +23,22 @@ extern "C" int AppendText_02042058(char* buffer, const char* text);
 struct TextWindowManager_0205d5d0;
 #if defined(jpn)
 #endif
-// USA: func_ov003_0216dc58
-extern "C" ARM void func_ov003_0216dc58(char* arg0) {
-	char var0[0x100];
+// USA: RebuildInnReceptionMenuText_ov003_0216dc58
+extern "C" ARM void RebuildInnReceptionMenuText_ov003_0216dc58(char* reception) {
+	char menuText[0x100];
 	char var1[0x40];
-	int var2;
-	__clear(var0, 0x100);
+	int entriesText;
+	__clear(menuText, 0x100);
 	__clear(var1, 0x40);
-	if (*(int*)(arg0 + 0x10) == 2) {
-		int var3 = GetCursorIndex_0205d794(*(struct Struct_0205c570**)(arg0 + Enum_ov003_0216dc58_4800));
-		AppendFrameTag_02041c08(var0, var3, 8, 5, 5, 5);
+	if (*(int*)(reception + 0x10) == 2) {
+		int cursorIndex = GetCursorIndex_0205d794(*(struct Struct_0205c570**)(reception + Enum_ov003_0216dc58_4800));
+		AppendFrameTag_02041c08(menuText, cursorIndex, 8, 5, 5, 5);
 	}
-	var2 = ((int)((StringList*)((struct Struct_0201099c_3*)(arg0 + Enum_ov003_0216dc58_4900)))->GetString(0x5c));
-	AppendText_02042058(var0, (const char*)var2);
+	entriesText = ((int)((StringList*)((struct Struct_0201099c_3*)(reception + Enum_ov003_0216dc58_4900)))->GetString(0x5c));
+	AppendText_02042058(menuText, (const char*)entriesText);
 #if defined(jpn)
-	SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)(*(void**)(arg0 + Enum_ov003_0216dc58_4800)), 0, (int)var0, 1);
+	SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)(*(void**)(reception + Enum_ov003_0216dc58_4800)), 0, (int)menuText, 1);
 #else
-	SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)(*(void**)(arg0 + Enum_ov003_0216dc58_4800)), 0, (int)var0, 1, 0);
+	SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)(*(void**)(reception + Enum_ov003_0216dc58_4800)), 0, (int)menuText, 1, 0);
 #endif
 }

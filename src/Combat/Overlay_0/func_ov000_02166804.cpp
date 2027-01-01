@@ -33,21 +33,21 @@ static inline struct TextureVRAMArea_0203d028* inline_ov000_02166804_2(struct St
     return &arg0->textureArenas_154_[arg1];
 }
 
-// USA: func_ov000_02166804
-extern "C" ARM void func_ov000_02166804(struct Struct_ov000_02166804* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    short var1;
-    for (var1 = 0xc0; var1 <= 0xc7; var1++) {
-        GameObject* var2 = var0->GetGameObjectByIndex(var1);
-        if (var2 != NULL) {
-            var2->obj3D_.Destroy();
+// USA: UnloadBattleMonsters_ov000_02166804
+extern "C" ARM void UnloadBattleMonsters_ov000_02166804(struct Struct_ov000_02166804* battleScene) {
+    GameState* gameState = GameState::GetInstance();
+    short i;
+    for (i = 0xc0; i <= 0xc7; i++) {
+        GameObject* enemy = gameState->GetGameObjectByIndex(i);
+        if (enemy != NULL) {
+            enemy->obj3D_.Destroy();
         }
     }
-    for (int var3 = 0; var3 < 4; var3++) {
-        arg0->pEnemyModels_eb8_[var3] = NULL;
+    for (int j = 0; j < 4; j++) {
+        battleScene->pEnemyModels_eb8_[j] = NULL;
     }
-    SafeAllocator* var4 = inline_ov000_02166804(arg0, 1);
-    struct TextureVRAMArea_0203d028* var5 = inline_ov000_02166804_2(arg0, 1);
-    var4->Reset();
-    ((TextureArena*)(var5))->Reset();
+    SafeAllocator* enemyAllocator = inline_ov000_02166804(battleScene, 1);
+    struct TextureVRAMArea_0203d028* enemyTextureArena = inline_ov000_02166804_2(battleScene, 1);
+    enemyAllocator->Reset();
+    ((TextureArena*)(enemyTextureArena))->Reset();
 }

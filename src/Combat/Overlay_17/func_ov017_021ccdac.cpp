@@ -21,42 +21,42 @@ struct Struct_ov017_021ccdac {
     unsigned char memberIndex_4_0_ : 3;
     unsigned char spellCount_4_3_ : 4;
     unsigned char unknown_4_7_ : 1;
-    unsigned char unknown_5_[15];
+    unsigned char spellIds_5_[15];
 };
 
-// USA: func_ov017_021ccdac
-extern "C" ARM void func_ov017_021ccdac(int arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg0);
-    if (!var1) return;
-    int var2 = func_02053c6c((unsigned char*)var1);
-    if (!var2) return;
+// USA: SendPartyMemberLearnedSpells_ov017_021ccdac
+extern "C" ARM void SendPartyMemberLearnedSpells_ov017_021ccdac(int memberIndex) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (!partyMember) return;
+    int memberData = func_02053c6c((unsigned char*)partyMember);
+    if (!memberData) return;
 
-    unsigned char var3[0x44];
-    void* var4;
-    int var5;
-    int var6;
-    int var7;
+    unsigned char learnedSpellIds[0x44];
+    void* packetQueue;
+    int sentCount;
+    int packetIndex;
+    int learnedSpellCount;
 
-    var7 = CollectLearnedSpellIds_020839dc((struct PartyMemberData_020839dc*)var2, var3, 0x42);
-    var7 = var7 & 0xff;
+    learnedSpellCount = CollectLearnedSpellIds_020839dc((struct PartyMemberData_020839dc*)memberData, learnedSpellIds, 0x42);
+    learnedSpellCount = learnedSpellCount & 0xff;
 
-    var4 = func_0202ae24();
-    struct Struct_ov017_021ccdac var8;
-    var8.kind_0_ = 0xf;
-    var8.memberIndex_4_0_ = arg0;
+    packetQueue = func_0202ae24();
+    struct Struct_ov017_021ccdac packet;
+    packet.kind_0_ = 0xf;
+    packet.memberIndex_4_0_ = memberIndex;
 
-    var5 = 0;
-    var6 = 0;
-    while (var5 < var7) {
-        int var9;
-        for (var9 = 0; var9 < 0xf; var9++) {
-            if (var7 <= var5 + var9) break;
-            var8.unknown_5_[var9] = var3[var6 * 15 + var9];
+    sentCount = 0;
+    packetIndex = 0;
+    while (sentCount < learnedSpellCount) {
+        int i;
+        for (i = 0; i < 0xf; i++) {
+            if (learnedSpellCount <= sentCount + i) break;
+            packet.spellIds_5_[i] = learnedSpellIds[packetIndex * 15 + i];
         }
-        var8.spellCount_4_3_ = var9;
-        QueueOutgoingPacket_0205e330(var4, &var8, 0);
-        var5 += var8.spellCount_4_3_;
-        var6++;
+        packet.spellCount_4_3_ = i;
+        QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
+        sentCount += packet.spellCount_4_3_;
+        packetIndex++;
     }
 }

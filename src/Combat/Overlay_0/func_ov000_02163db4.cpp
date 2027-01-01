@@ -59,7 +59,7 @@ extern "C" void SetBattleSceneState_ov000_02160d80(void*, int);
 extern unsigned char gSoundEffectManager_02108760;
 struct Struct_ov000_02163db4 {
     char unknown_0_[8]; unsigned short fieldMonsterId_8_; char unknown_a_[2]; int scriptedBattleId_c_;
-    char unknown_10_[0x2a - 0x10]; signed char ownerObjectIndex_2a_; char unknown_2b_; int unknown_2c_;
+    char unknown_10_[0x2a - 0x10]; signed char ownerObjectIndex_2a_; char unknown_2b_; int isJoiningLate_2c_;
     char unknown_30_[0x40 - 0x30];
 };
 struct Struct_ov000_02163db4_2 {
@@ -140,7 +140,7 @@ extern "C" ARM void SetUpBattleScene_ov000_02163db4(Struct_ov000_02163db4_2* bat
     LoadSoundEffectSet_0205ea20(&gSoundEffectManager_02108760, 0x65);
     REG_DISPLAY_CONTROL = (REG_DISPLAY_CONTROL & ~0x1f00) | 0x1100;
     REG_BLEND_CONTROL = 0;
-    if (battleScene->pBattleSetup_2a0_->unknown_2c_) {
+    if (battleScene->pBattleSetup_2a0_->isJoiningLate_2c_) {
         SendCombatantCellsOrRequest_ov017_021c812c((unsigned char)battleScene->pBattleSetup_2a0_->ownerObjectIndex_2a_, 1);
         func_ov017_021c8398((unsigned char)battleScene->pBattleSetup_2a0_->ownerObjectIndex_2a_, 1);
         func_ov017_021c839c((unsigned char)battleScene->pBattleSetup_2a0_->ownerObjectIndex_2a_, 1);

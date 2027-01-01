@@ -9,7 +9,7 @@ extern "C" struct BattleJoinRecord_0207d7f4* FindBattleJoinRecord_0207d9bc(struc
 
 extern "C" void func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void);
-extern "C" void func_ov017_021c9b90(int arg0, int arg1);
+extern "C" void SendBattleOwnerChange_ov017_021c9b90(int fieldMonsterId, int memberIndex);
 
 // USA: SetBattleOwnerIfNone_0207db58
 extern "C" ARM int SetBattleOwnerIfNone_0207db58(struct BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId, char ownerObjectIndex) {
@@ -19,7 +19,7 @@ extern "C" ARM int SetBattleOwnerIfNone_0207db58(struct BattleJoinRecord_0207d7f
         record[4] = ownerObjectIndex;
         func_0202ae18();
         if (IsNotLocalWirelessGuest_0202c508()) {
-            func_ov017_021c9b90(battleId, record[4]);
+            SendBattleOwnerChange_ov017_021c9b90(battleId, record[4]);
         }
     }
     return record[4];

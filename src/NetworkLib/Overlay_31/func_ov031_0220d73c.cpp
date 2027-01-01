@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_0220d570(int arg0);
+extern "C" int MergeAccessPointOptionFlags_ov031_0220d570(int optionFlags);
 extern "C" int FindNextSearchChannel_ov031_0220d8f4(int previousChannel);
 extern "C" unsigned short func_020d4be8(void);
 extern "C" void* VectorizedInvertedMemcpy(void* p0, void* p1, int n);
@@ -11,7 +11,7 @@ extern int gDefaultAccessPointSSID_ov031_02245fb8;
 
 // USA: SetAccessPointSearchSettings_ov031_0220d73c
 extern "C" ARM void SetAccessPointSearchSettings_ov031_0220d73c(void* accessPointAddress, char* ssid, int searchFlags) {
-    func_ov031_0220d570(searchFlags);
+    MergeAccessPointOptionFlags_ov031_0220d570(searchFlags);
 
     *(int*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2000 + 0x288) = (int)((char*)gAccessPointConnection_ov031_0224e53c + 0x1500);
     *(unsigned short*)((char*)gAccessPointConnection_ov031_0224e53c + 0x2200 + 0x8c) = 0x400;

@@ -21,7 +21,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void CopyEnemyAttributeSusceptibilities_ov000_0215f03c(struct Struct_02000c9c_33* battle);
 extern "C" void SpawnBattleEnemies_ov000_021663a0(struct Struct_ov000_021640dc_4* battleScene);
 extern "C" void SetUpCombatants_ov000_02164d74(struct Struct_ov000_021640dc_4* battleScene);
-extern "C" void func_ov000_021674f4(unsigned char* arg0, int arg1);
+extern "C" void EndHidingOfBattleMembers_ov000_021674f4(unsigned char* battleScene, int isEveryMemberIncluded);
 extern "C" unsigned char* func_0208a9b4(void);
 extern "C" void EndSafePassage_0208b4c0(unsigned char* walkingEffects);
 extern "C" void SetBattleSceneState_ov000_02160d80(void* battleScene, int state);
@@ -119,7 +119,7 @@ extern "C" ARM void FinishBattleSetup_ov000_021640dc(struct Struct_ov000_021640d
     SpawnBattleEnemies_ov000_021663a0(battleScene);
     SetUpCombatants_ov000_02164d74(battleScene);
     battleScene->pBattleSetup_2a0_->isLateJoinPending_30_ = 0;
-    func_ov000_021674f4((unsigned char*)battleScene, battleScene->pBattleSetup_2a0_->isJoiningLate_2c_ == 0);
+    EndHidingOfBattleMembers_ov000_021674f4((unsigned char*)battleScene, battleScene->pBattleSetup_2a0_->isJoiningLate_2c_ == 0);
     EndSafePassage_0208b4c0(func_0208a9b4());
     SetBattleSceneState_ov000_02160d80(battleScene, 7);
     SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x10000);

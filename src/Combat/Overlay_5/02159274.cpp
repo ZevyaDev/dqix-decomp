@@ -78,7 +78,7 @@ struct YesNoWindow_020e25e8;
 extern "C" void CloseYesNoWindow_020e25e8(YesNoWindow_020e25e8*);
 extern "C" int IsYesNoWindowCancelPressed_020e2984(struct YesNoWindow_020e28dc* yesNoWindow);
 extern "C" void* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
-extern "C" int func_020dd768(Struct_020dd768* arg0);
+extern "C" int GetItemDiscardTypeBit_020dd768(Struct_020dd768* item);
 extern "C" void func_ov005_02157b74(void* arg0, int arg1, int arg2);
 struct EquipmentBag_0207c484;
 extern "C" void RemoveEquipmentFromBag_0207c484(EquipmentBag_0207c484*, int, int, int);
@@ -112,12 +112,12 @@ extern "C" ARM void UpdateEquipMenuItemDiscard_ov005_02159274(Struct_ov005_02159
         if (choice == 0) {
             void* item;
             int isItemGone;
-            int discardType;
+            int discardTypeBit;
             item = FindItemData_020dedd0(
                 equipMenuUI->pItemTable_df4_,
                 equipMenuUI->itemSlots_2d90_[equipMenuUI->selectionIndex_3dbb_].itemId_0_);
-            discardType = func_020dd768((Struct_020dd768*)item);
-            if (discardType == 1) {
+            discardTypeBit = GetItemDiscardTypeBit_020dd768((Struct_020dd768*)item);
+            if (discardTypeBit == 1) {
                 equipMenuUI->messageCode_3dd1_ = 0xa;
                 memset(equipMenuUI->pTextBuffer_e10_, 0, Enum_ov005_02159274_2400);
                 BuildEquipMenuMessage_ov005_02158b3c(equipMenuUI, equipMenuUI->pTextBuffer_e10_);
@@ -162,7 +162,7 @@ extern "C" ARM void UpdateEquipMenuItemDiscard_ov005_02159274(Struct_ov005_02159
                             , 0
 #endif
                         );
-            } else if (discardType == 2) {
+            } else if (discardTypeBit == 2) {
                 equipMenuUI->messageCode_3dd1_ = 9;
                 memset(equipMenuUI->pTextBuffer_e10_, 0, Enum_ov005_02159274_2400);
                 BuildEquipMenuMessage_ov005_02158b3c(equipMenuUI, equipMenuUI->pTextBuffer_e10_);
@@ -174,7 +174,7 @@ extern "C" ARM void UpdateEquipMenuItemDiscard_ov005_02159274(Struct_ov005_02159
                         );
                 equipMenuUI->commandStep_3ddc_++;
                 return;
-            } else if (discardType == 4) {
+            } else if (discardTypeBit == 4) {
                 equipMenuUI->messageCode_3dd1_ = 0xb;
                 memset(equipMenuUI->pTextBuffer_e10_, 0, Enum_ov005_02159274_2400);
                 BuildEquipMenuMessage_ov005_02158b3c(equipMenuUI, equipMenuUI->pTextBuffer_e10_);

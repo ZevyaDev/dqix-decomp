@@ -1,24 +1,24 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_0220bc18
-extern "C" ARM void func_ov031_0220bc18(unsigned short* arg0, unsigned short* arg1, unsigned int arg2, int arg3) {
-    int var0 = 0;
-    if (arg3 > 0) {
+// USA: AddIntegerToBigNumber_ov031_0220bc18
+extern "C" ARM void AddIntegerToBigNumber_ov031_0220bc18(unsigned short* sum, unsigned short* words, unsigned int addend, int wordCount) {
+    int i = 0;
+    if (wordCount > 0) {
         do {
-            arg2 = arg2 + arg1[var0];
-            arg0[var0] = (unsigned short)arg2;
-            arg2 = arg2 >> 0x10;
-            if (arg2 == 0) break;
-            var0++;
-        } while (var0 < arg3);
+            addend = addend + words[i];
+            sum[i] = (unsigned short)addend;
+            addend = addend >> 0x10;
+            if (addend == 0) break;
+            i++;
+        } while (i < wordCount);
     }
-    if (arg0 != arg1) {
-        var0++;
-        if (var0 < arg3) {
+    if (sum != words) {
+        i++;
+        if (i < wordCount) {
             do {
-                arg0[var0] = arg1[var0];
-                var0++;
-            } while (var0 < arg3);
+                sum[i] = words[i];
+                i++;
+            } while (i < wordCount);
         }
     }
 }

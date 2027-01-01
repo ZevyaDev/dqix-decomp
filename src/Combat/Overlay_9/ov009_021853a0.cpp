@@ -730,7 +730,7 @@ extern "C" void DrawCharacterModel_ov023_021e5628(void*, void*);
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(TextWindowManager_0205d2bc*);
 extern "C" void BuildCompanionCreationStepBG_ov009_02184e58(Struct_ov009_02184e58_2* menu);
 extern "C" void RefreshCompanionCreationSummaryText_ov023_021d9a6c(char*);
-extern "C" void func_ov023_021d9d34(char*);
+extern "C" void ClearCompanionCreationStepWindowText_ov023_021d9d34(char*);
 extern "C" void func_ov023_021d9e60(char*);
 extern "C" void func_ov023_021da1dc(unsigned char*);
 extern "C" int func_0200fb08(Struct_02000c9c_8* gameState);
@@ -918,8 +918,8 @@ extern "C" ARM void func_ov009_021842a0(void* arg0, SafeAllocator* arg1) {
     var0->unknown_7d8_ = (SpriteSet_0205ac40*)arg1->Allocate(0x54);
     var0->unknown_7dc_ = (Metatile_0205ac40_2*)arg1->Allocate(0xf0);
     var0->unknown_7e0_ = (SpriteList_0205a254*)arg1->Allocate(8);
-    var0->unknown_7e4_ = (SpriteSet_0205ac40*)arg1->Allocate(0x54);
-    var0->unknown_7e8_ = (Metatile_0205ac40_2*)arg1->Allocate(0x3e8);
+    var0->pSubSpriteSet_7e4_ = (SpriteSet_0205ac40*)arg1->Allocate(0x54);
+    var0->pSubMetatiles_7e8_ = (Metatile_0205ac40_2*)arg1->Allocate(0x3e8);
     var0->unknown_7ec_ = (SpriteList_0205a254*)arg1->Allocate(8);
     if (var0->isCompanion_d95_ != 0) return;
     var0->unknown_b4_ = (SafeAllocator*)arg1->Allocate(0x14);
@@ -1295,7 +1295,7 @@ extern "C" ARM void CopyCompanionCreationMenuToVRAM_ov009_02184ca4(unsigned char
         companionCreationMenu->flags_d9c_ &= ~0x2000;
     }
     RefreshCompanionCreationSummaryText_ov023_021d9a6c((char*)menu);
-    func_ov023_021d9d34((char*)menu);
+    ClearCompanionCreationStepWindowText_ov023_021d9d34((char*)menu);
     func_ov023_021d9e60((char*)menu);
     func_ov023_021da1dc(menu);
 }
@@ -1489,7 +1489,7 @@ extern "C" ARM void BuildCompanionCreationStepBG_ov009_02184e58(Struct_ov009_021
     ((BGLayer*)((BGLayer_02020cb8_2*)&menu->bgLayers_fc_[3]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
     ((BGLayer*)((BGLayer_02020cb8_2*)&menu->bgLayers_fc_[4]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
     menu->flags_d60_ |= 0x4000;
-    func_ov023_021d9d34((char*)menu);
+    ClearCompanionCreationStepWindowText_ov023_021d9d34((char*)menu);
     menu->flags_d60_ &= ~0x4000;
     menu->flags_d60_ |= 0x8000;
     func_ov023_021d9e60((char*)menu);

@@ -15,7 +15,7 @@ extern "C" int IsNotLocalWirelessGuest_0202c508(void);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void SetVector3iComponents_ov017_0218f574(int* vec, int x, int y, int z);
 struct Struct_ov017_021913d0;
-extern "C" void func_ov017_021c1e40(struct Struct_ov017_021913d0* arg0);
+extern "C" void ResetNPCCompanionLoadTask_ov017_021c1e40(struct Struct_ov017_021913d0* task);
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
@@ -35,7 +35,7 @@ extern "C" ARM void QueueNPCCompanionLoad_ov017_021913d0(unsigned char* gameReso
                 int* companionPosition = (int*)((char*)gameState + Enum_ov017_021913d0_3936 + Enum_ov017_021913d0_28672);
                 SetVector3iComponents_ov017_0218f574(companionPosition, firstMemberPosition.x_0_, firstMemberPosition.y_4_, firstMemberPosition.z_8_);
             }
-            func_ov017_021c1e40((struct Struct_ov017_021913d0*)companionLoadTask);
+            ResetNPCCompanionLoadTask_ov017_021c1e40((struct Struct_ov017_021913d0*)companionLoadTask);
             companionLoadTask[0xb] = (unsigned char)npcCompanionKind;
             struct Queue_0201bdac_2* queue = *(struct Queue_0201bdac_2**)(gameResources + 0x3000 + Enum_ov017_021913d0_1792);
             AppendToQueue_020469b4(queue, (struct QueueNode_0201bdac*)companionLoadTask);

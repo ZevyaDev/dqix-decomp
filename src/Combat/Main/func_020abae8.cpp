@@ -10,14 +10,14 @@ struct Struct_020abae8 {
     char unknown_4_[0x50];
 };
 
-// USA: func_020abae8
-extern "C" ARM int func_020abae8(int arg0) {
-    int var0;
-    if (!ReadSaveMemory_02075910(0, &var0, 1, 0)) return 0;
+// USA: ClearWifiSaveBlock_020abae8
+extern "C" ARM int ClearWifiSaveBlock_020abae8(int isSecondCopy) {
+    int testByte;
+    if (!ReadSaveMemory_02075910(0, &testByte, 1, 0)) return 0;
 
-    struct Struct_020abae8 var1;
-    memset(&var1, 0, 0x54);
-    var1.checksum_0_ = ComputeCRC32_01ff85b8((char*)&var1 + 4, 0x50);
-    WriteSaveMemory_02075acc(arg0 ? 0x8024 : 0x24, &var1, 0x54, 0);
+    struct Struct_020abae8 saveBlock;
+    memset(&saveBlock, 0, 0x54);
+    saveBlock.checksum_0_ = ComputeCRC32_01ff85b8((char*)&saveBlock + 4, 0x50);
+    WriteSaveMemory_02075acc(isSecondCopy ? 0x8024 : 0x24, &saveBlock, 0x54, 0);
     return 1;
 }

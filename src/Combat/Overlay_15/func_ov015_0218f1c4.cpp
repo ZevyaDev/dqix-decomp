@@ -6,10 +6,10 @@
 #include <globaldefs.h>
 
 struct Struct_ov015_0218e498;
-extern "C" ARM void func_ov015_0218e498(struct Struct_ov015_0218e498* arg0);
-extern "C" ARM void func_ov015_0218e4f8(void* arg0);
+extern "C" ARM void UpdateViewerPCModel_ov015_0218e498(struct Struct_ov015_0218e498* model);
+extern "C" ARM void UpdateViewerDollModel_ov015_0218e4f8(void* model);
 struct Struct_ov015_0218e574;
-extern "C" ARM void func_ov015_0218e574(struct Struct_ov015_0218e574* arg0);
+extern "C" ARM void UpdateViewerMonsterModel_ov015_0218e574(struct Struct_ov015_0218e574* model);
 struct Struct_ov015_0218e5c0;
 extern "C" ARM void UpdateViewerNPCModel_ov015_0218e5c0(struct Struct_ov015_0218e5c0* model);
 struct Struct_ov015_0218e60c_2;
@@ -25,13 +25,13 @@ struct Struct_ov015_0218f1c4 {
 extern "C" ARM void UpdateViewerModel_ov015_0218f1c4(struct Struct_ov015_0218f1c4* viewerModel) {
     switch (viewerModel->modelType_1c_) {
     case 0:
-        func_ov015_0218e498((struct Struct_ov015_0218e498*)viewerModel);
+        UpdateViewerPCModel_ov015_0218e498((struct Struct_ov015_0218e498*)viewerModel);
         break;
     case 1:
-        func_ov015_0218e4f8(viewerModel);
+        UpdateViewerDollModel_ov015_0218e4f8(viewerModel);
         break;
     case 3:
-        func_ov015_0218e574((struct Struct_ov015_0218e574*)viewerModel);
+        UpdateViewerMonsterModel_ov015_0218e574((struct Struct_ov015_0218e574*)viewerModel);
         break;
     case 2:
         UpdateViewerNPCModel_ov015_0218e5c0((struct Struct_ov015_0218e5c0*)viewerModel);

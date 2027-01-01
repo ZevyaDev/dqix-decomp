@@ -25,16 +25,16 @@ extern "C" ARM int GetShopQuantityTouchChoice_ov003_021782a0(struct MenuLayout_0
     return 0;
 #else
     struct MenuLayout_0207fdcc_2* menuLayout = *(struct MenuLayout_0207fdcc_2**)((char*)shop + 0x89c);
-    struct TextWindow_0207fdcc* quantityWindow = FindMenuLayoutWindow_02081da8(menuLayout, 10);
-    if (!quantityWindow)
+    struct TextWindow_0207fdcc* totalPriceWindow = FindMenuLayoutWindow_02081da8(menuLayout, 10);
+    if (!totalPriceWindow)
         return 0;
-    if (!IsTextWindowReady_0204c7cc((unsigned char*)quantityWindow))
+    if (!IsTextWindowReady_0204c7cc((unsigned char*)totalPriceWindow))
         return 0;
 
     char confirmX, cancelX, confirmWidth, cancelWidth;
     GetConfirmCancelButtonSpans_ov003_02173f08(&confirmX, &cancelX, &confirmWidth, &cancelWidth);
 
-    short tileX = *(short*)((char*)quantityWindow + 0xac);
+    short tileX = *(short*)((char*)totalPriceWindow + 0xac);
     short confirmLeft = confirmX + (short)(tileX << 3);
     short cancelLeft = cancelX + (short)(tileX << 3);
     short confirmRight = confirmWidth + confirmLeft;

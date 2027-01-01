@@ -5,7 +5,7 @@ struct Struct_020a2be8;
 
 struct Vector3i;
 
-struct Struct_020d7534 { int unknown_0_; int unknown_4_; int unknown_8_; };
+struct Struct_020d7534 { int unknown_0_; int y_4_; int unknown_8_; };
 extern "C" void SetCombatantEffectSlotPosition_020d74a4(void* combatantSlots, int slotIndex, struct Struct_020d7534 position);
 
 extern "C" void UpdateCombatantEffectSlot_0205a020(unsigned char* slot, int ticks);
@@ -18,35 +18,35 @@ struct Struct_020d7534_2 {
     char unknown_d4_[4];
 };
 
-// USA: func_020d7534
-extern "C" ARM void func_020d7534(struct Struct_020d7534_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    unsigned int var1 = var0->GetTickCount();
-    int var2;
-    for (var2 = 0; var2 < 0xc; var2++) {
-        unsigned short var3 = *(unsigned short*)((char*)arg0 + 0xa24);
-        if (var3 & (1 << var2)) {
-            int var4 = var2;
-            if (var2 > 3) {
-                var4 = var2 + 0xbc;
+// USA: UpdateCombatantEffectSlots_020d7534
+extern "C" ARM void UpdateCombatantEffectSlots_020d7534(struct Struct_020d7534_2* combatantSlots) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned int ticks = gameState->GetTickCount();
+    int i;
+    for (i = 0; i < 0xc; i++) {
+        unsigned short usedMask = *(unsigned short*)((char*)combatantSlots + 0xa24);
+        if (usedMask & (1 << i)) {
+            int objectIndex = i;
+            if (i > 3) {
+                objectIndex = i + 0xbc;
             }
-            GameObject* var5 = var0->GetGameObjectByIndex(var4);
-            if (var5 != 0) {
-                struct Struct_020d7534 var6 = *(struct Struct_020d7534*)((char*)var5 + 0x84);
-                var6.unknown_4_ = ((Object3D*)((struct Struct_020a2be8*)var5))->GetHeight();
-                SetCombatantEffectSlotPosition_020d74a4(arg0, var2, var6);
+            GameObject* combatant = gameState->GetGameObjectByIndex(objectIndex);
+            if (combatant != 0) {
+                struct Struct_020d7534 position = *(struct Struct_020d7534*)((char*)combatant + 0x84);
+                position.y_4_ = ((Object3D*)((struct Struct_020a2be8*)combatant))->GetHeight();
+                SetCombatantEffectSlotPosition_020d74a4(combatantSlots, i, position);
 
-                if (arg0[var2].effectId_d0_ == 4) {
-                    struct Struct_020d7534_2* var7 = &arg0[var2];
-                    int var8 = 0x6488;
-                    struct Struct_020d7534 var9 = var7->rotation_50_;
-                    var9.unknown_4_ = var9.unknown_4_ + 0x66 + 0x200;
-                    if (var9.unknown_4_ > var8) {
-                        var9.unknown_4_ = var9.unknown_4_ - var8;
+                if (combatantSlots[i].effectId_d0_ == 4) {
+                    struct Struct_020d7534_2* slot = &combatantSlots[i];
+                    int fullTurn = 0x6488;
+                    struct Struct_020d7534 rotation = slot->rotation_50_;
+                    rotation.y_4_ = rotation.y_4_ + 0x66 + 0x200;
+                    if (rotation.y_4_ > fullTurn) {
+                        rotation.y_4_ = rotation.y_4_ - fullTurn;
                     }
-                    *(Vector3i*)((int*)&var7->rotation_50_) = *(Vector3i const*)((int*)&var9);
+                    *(Vector3i*)((int*)&slot->rotation_50_) = *(Vector3i const*)((int*)&rotation);
                 }
-                UpdateCombatantEffectSlot_0205a020((unsigned char*)&arg0[var2], var1);
+                UpdateCombatantEffectSlot_0205a020((unsigned char*)&combatantSlots[i], ticks);
             }
         }
     }

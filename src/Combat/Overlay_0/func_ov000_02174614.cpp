@@ -4,7 +4,7 @@ extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 
 struct Struct_ov000_02174614 {
     char unknown_0_[0x38];
-    int unknown_38_;
+    int pWindowManager_38_;
     char unknown_3c_[0x4c - 0x3c];
     int memberIndex_4c_;
 #if defined(jpn)
@@ -22,49 +22,49 @@ struct Struct_ov000_02174614 {
 
 struct Struct_ov000_02174614_2 {
     char unknown_0_[0x6c];
-    signed char unknown_6c_[4];
+    signed char panelOrder_6c_[4];
     char unknown_70_[0x958 - 0x70];
-    Struct_ov000_02174614 unknown_958_[4];
+    Struct_ov000_02174614 panels_958_[4];
 #if defined(jpn)
     char unknown_1b78_[0x1f98 - 0x1b78];
 #else
     char unknown_1a78_[0x1d60 - 0x1a78];
 #endif
-    unsigned char unknown_1d60_[8];
-    signed char unknown_1d68_;
+    unsigned char windowStack_1d60_[8];
+    signed char windowStackTop_1d68_;
 };
 
 extern "C" int IsPanelMemberIncapacitated_ov000_021719f8(int* panel);
 extern "C" void ClearPanelCommand_ov000_0217f518(Struct_ov000_02174614* panel);
-extern "C" void OpenPanelCommandMenuWindow_ov000_0217636c(Struct_ov000_02174614* panel, int arg1);
+extern "C" void OpenPanelCommandMenuWindow_ov000_0217636c(Struct_ov000_02174614* panel, int hasFrame);
 
-// USA: func_ov000_02174614
-extern "C" ARM void func_ov000_02174614(Struct_ov000_02174614_2* arg0, int arg1)
+// USA: ResetAndOpenPartyMemberPanelCommandMenus_ov000_02174614
+extern "C" ARM void ResetAndOpenPartyMemberPanelCommandMenus_ov000_02174614(Struct_ov000_02174614_2* battleUI, int memberIndex)
 {
-    Struct_ov000_02174614* var0;
-    if (arg1 < 0) {
-        int var1;
-        memset(arg0->unknown_1d60_, 0, sizeof(arg0->unknown_1d60_));
-        arg0->unknown_1d68_ = 0;
-        arg0->unknown_1d60_[arg0->unknown_1d68_] = 1;
-        for (var1 = 0; var1 < 4; var1++) {
-            var0 = &arg0->unknown_958_[arg0->unknown_6c_[var1]];
-            if (var0->memberIndex_4c_ >= 0 && var0->isInParty_87_ != 0 && !IsPanelMemberIncapacitated_ov000_021719f8((int*)var0)) {
-                ClearPanelCommand_ov000_0217f518(var0);
-                if (var0->unknown_38_ != 0) {
-                    OpenPanelCommandMenuWindow_ov000_0217636c(var0, 0);
+    Struct_ov000_02174614* panel;
+    if (memberIndex < 0) {
+        int i;
+        memset(battleUI->windowStack_1d60_, 0, sizeof(battleUI->windowStack_1d60_));
+        battleUI->windowStackTop_1d68_ = 0;
+        battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_] = 1;
+        for (i = 0; i < 4; i++) {
+            panel = &battleUI->panels_958_[battleUI->panelOrder_6c_[i]];
+            if (panel->memberIndex_4c_ >= 0 && panel->isInParty_87_ != 0 && !IsPanelMemberIncapacitated_ov000_021719f8((int*)panel)) {
+                ClearPanelCommand_ov000_0217f518(panel);
+                if (panel->pWindowManager_38_ != 0) {
+                    OpenPanelCommandMenuWindow_ov000_0217636c(panel, 0);
                 }
             }
         }
         return;
     }
-    int var2;
-    for (var2 = 0; var2 < 4; var2++) {
-        var0 = &arg0->unknown_958_[arg0->unknown_6c_[var2]];
-        if (arg1 == var0->memberIndex_4c_) {
-            ClearPanelCommand_ov000_0217f518(var0);
-            if (var0->unknown_38_ != 0) {
-                OpenPanelCommandMenuWindow_ov000_0217636c(var0, 0);
+    int j;
+    for (j = 0; j < 4; j++) {
+        panel = &battleUI->panels_958_[battleUI->panelOrder_6c_[j]];
+        if (memberIndex == panel->memberIndex_4c_) {
+            ClearPanelCommand_ov000_0217f518(panel);
+            if (panel->pWindowManager_38_ != 0) {
+                OpenPanelCommandMenuWindow_ov000_0217636c(panel, 0);
             }
             return;
         }

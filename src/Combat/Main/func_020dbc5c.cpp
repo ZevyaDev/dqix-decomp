@@ -18,10 +18,10 @@ struct Struct_020dbc5c_2 {
     char unknown_9_[11];
 };
 
-// USA: func_020dbc5c
-extern "C" ARM void func_020dbc5c(char* arg0, int arg1) {
-    struct Struct_020dbc5c_2* var0 = (struct Struct_020dbc5c_2*)(arg0 + Enum_020dbc5c_15304 + (arg1 - 1) * 0x14);
-    ResetGuestRecordsSendTask_020dbc9c((struct Struct_020dbc5c*)var0);
-    var0->joiningPlayerIndex_8_ = (signed char)arg1;
-    AppendToQueue_020469b4(*(struct Queue_0201bdac_2**)(arg0 + Enum_020dbc5c_14084), (struct QueueNode_0201bdac*)var0);
+// USA: QueueGuestRecordsSendTask_020dbc5c
+extern "C" ARM void QueueGuestRecordsSendTask_020dbc5c(char* gameResources, int joiningPlayerIndex) {
+    struct Struct_020dbc5c_2* task = (struct Struct_020dbc5c_2*)(gameResources + Enum_020dbc5c_15304 + (joiningPlayerIndex - 1) * 0x14);
+    ResetGuestRecordsSendTask_020dbc9c((struct Struct_020dbc5c*)task);
+    task->joiningPlayerIndex_8_ = (signed char)joiningPlayerIndex;
+    AppendToQueue_020469b4(*(struct Queue_0201bdac_2**)(gameResources + Enum_020dbc5c_14084), (struct QueueNode_0201bdac*)task);
 }

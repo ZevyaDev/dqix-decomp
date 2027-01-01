@@ -4,8 +4,6 @@
 #define data_ov015_02193d2c data_ov015_0219485c
 #define data_ov015_02193d38 data_ov015_02194868
 #define data_ov027_021dd8e0 data_ov027_021de1a0
-#define func_ov014_0218854c func_ov014_0218942c
-#define func_ov014_021885bc func_ov014_0218948c
 #else
 #define R(j,u) (u)
 #endif
@@ -34,20 +32,20 @@ extern "C" void InitTextWindowManager_0205cfd4(TextWindowManager_0205cfd4* windo
 extern "C" void ResetSaveProgress_020a9ea4(SaveProgress_020a9ea4* progress);
 
 struct Struct_ov003_02158bb8 {
-    SafeAllocator unknown_0_;
+    SafeAllocator stringAllocator_0_;
     SafeAllocator bgAllocator_14_;
     SafeAllocator characterDataAllocator_28_;
     SafeAllocator spriteAllocator_3c_;
     SafeAllocator unknown_50_;
-    char unknown_64_[0x80 - 0x64];
+    char stringList_64_[0x80 - 0x64];
     Struct_ov003_02158bb8_2 bgControlSave_80_;
     int savedMainScreenLayers_94_;
-    char unknown_98_[0xec - 0x98];
+    char spriteSet_98_[0xec - 0x98];
     void* pMetatiles_ec_;
     void* pSpriteList_f0_;
-    char unknown_f4_[0x1b0 - 0xf4];
-    char unknown_1b0_[2][0x20];
-    char unknown_1f0_[4][0xe0];
+    char windowManager_f4_[0x1b0 - 0xf4];
+    char bgLayers_1b0_[2][0x20];
+    char textWindows_1f0_[4][0xe0];
     void* pYesNoWindow_570_;
     char unknown_574_[0x580 - 0x574];
     unsigned char step_580_;
@@ -60,16 +58,16 @@ struct Struct_ov003_02158bb8 {
     unsigned char visitType_587_;
     unsigned char state_588_;
     unsigned char optionCount_589_;
-    signed char unknown_58a_[6];
+    signed char options_58a_[6];
     unsigned char memberCount_590_;
-    unsigned char unknown_591_[4];
+    unsigned char partyOrder_591_[4];
     char unknown_595_[0x598 - 0x595];
-    int unknown_598_;
-    unsigned char unknown_59c_;
+    int waitTicks_598_;
+    unsigned char hasSavedGame_59c_;
     unsigned char isFontLoading_59d_;
     unsigned char fontLoadStep_59e_;
     unsigned char flags_59f_;
-    unsigned char unknown_5a0_;
+    unsigned char stringFileIndex_5a0_;
     signed char selectedMemberCursor_5a1_;
     char unknown_5a2_[2];
     int pMemberName_5a4_;
@@ -77,68 +75,68 @@ struct Struct_ov003_02158bb8 {
     int servicePrice_5ac_;
     unsigned char unknown_5b0_;
     unsigned char textSoundType_5b1_;
-    unsigned char unknown_5b2_;
-    unsigned char unknown_5b3_;
-    unsigned char unknown_5b4_;
+    unsigned char hasTextSound_5b2_;
+    unsigned char previousMessageState_5b3_;
+    unsigned char isAdventureLogTable_5b4_;
     char unknown_5b5_[3];
-    char unknown_5b8_[4];
+    char saveProgress_5b8_[4];
 };
 
-// USA: func_ov003_02158bb8
-extern "C" ARM void func_ov003_02158bb8(Struct_ov003_02158bb8* arg0)
+// USA: ResetChurch_ov003_02158bb8
+extern "C" ARM void ResetChurch_ov003_02158bb8(Struct_ov003_02158bb8* church)
 {
-    arg0->bgControlSave_80_.isMainSaved_10_ = 0;
-    arg0->bgControlSave_80_.isSubSaved_11_ = 0;
-    SaveMainBGControl_02074af4(&arg0->bgControlSave_80_);
-    arg0->savedMainScreenLayers_94_ = (DISPCNT & 0x1f00) >> 8;
+    church->bgControlSave_80_.isMainSaved_10_ = 0;
+    church->bgControlSave_80_.isSubSaved_11_ = 0;
+    SaveMainBGControl_02074af4(&church->bgControlSave_80_);
+    church->savedMainScreenLayers_94_ = (DISPCNT & 0x1f00) >> 8;
     DISPCNT = (DISPCNT & ~0x1f00) | 0x100;
-    ((OBJSpriteSet*)(arg0->unknown_98_))->Reset();
-    arg0->pMetatiles_ec_ = NULL;
-    arg0->pSpriteList_f0_ = NULL;
-    arg0->spriteAllocator_3c_.ResetAllocatorPointer();
-    arg0->characterDataAllocator_28_.ResetAllocatorPointer();
-    arg0->bgAllocator_14_.ResetAllocatorPointer();
-    arg0->unknown_0_.ResetAllocatorPointer();
-    InitTextWindowManager_0205cfd4((TextWindowManager_0205cfd4*)arg0->unknown_f4_);
-    for (int var0 = 0; var0 < 2; var0++) {
-        ((BGLayer*)((BGLayer_02020cb8*)arg0->unknown_1b0_[var0]))->Reset();
+    ((OBJSpriteSet*)(church->spriteSet_98_))->Reset();
+    church->pMetatiles_ec_ = NULL;
+    church->pSpriteList_f0_ = NULL;
+    church->spriteAllocator_3c_.ResetAllocatorPointer();
+    church->characterDataAllocator_28_.ResetAllocatorPointer();
+    church->bgAllocator_14_.ResetAllocatorPointer();
+    church->stringAllocator_0_.ResetAllocatorPointer();
+    InitTextWindowManager_0205cfd4((TextWindowManager_0205cfd4*)church->windowManager_f4_);
+    for (int i = 0; i < 2; i++) {
+        ((BGLayer*)((BGLayer_02020cb8*)church->bgLayers_1b0_[i]))->Reset();
     }
-    for (int var1 = 0; var1 < 4; var1++) {
-        InitTextWindow_0204c684(arg0->unknown_1f0_[var1]);
+    for (int i = 0; i < 4; i++) {
+        InitTextWindow_0204c684(church->textWindows_1f0_[i]);
     }
-    ((StringList*)((StringTable_0201099c_14*)arg0->unknown_64_))->Reset();
-    arg0->visitType_587_ = 0;
-    arg0->state_588_ = 0;
-    arg0->step_580_ = 0;
-    arg0->menuStep_581_ = 0;
-    arg0->optionCount_589_ = 0;
-    for (int var2 = 0; var2 < 6; var2++) {
-        arg0->unknown_58a_[var2] = -1;
+    ((StringList*)((StringTable_0201099c_14*)church->stringList_64_))->Reset();
+    church->visitType_587_ = 0;
+    church->state_588_ = 0;
+    church->step_580_ = 0;
+    church->menuStep_581_ = 0;
+    church->optionCount_589_ = 0;
+    for (int i = 0; i < 6; i++) {
+        church->options_58a_[i] = -1;
     }
-    arg0->memberCount_590_ = 0;
-    for (int var3 = 0; var3 < 4; var3++) {
-        arg0->unknown_591_[var3] = 0xff;
+    church->memberCount_590_ = 0;
+    for (int i = 0; i < 4; i++) {
+        church->partyOrder_591_[i] = 0xff;
     }
-    arg0->serviceCursor_584_ = 0;
-    arg0->memberCursor_585_ = -1;
-    arg0->yesNoCursor_586_ = 0;
-    arg0->selectedMemberCursor_5a1_ = -1;
-    arg0->pMemberName_5a4_ = 0;
-    arg0->memberStatusFlags_5a8_ = 0;
-    arg0->servicePrice_5ac_ = 0;
-    arg0->unknown_59c_ = 0;
-    arg0->cursorChange_582_ = 0;
-    arg0->isGoldTextStale_583_ = 0;
-    arg0->isFontLoading_59d_ = 0;
-    arg0->fontLoadStep_59e_ = 0;
-    arg0->pYesNoWindow_570_ = NULL;
-    arg0->flags_59f_ = 0;
-    arg0->unknown_5a0_ = 0;
-    arg0->unknown_5b0_ = 0;
-    arg0->textSoundType_5b1_ = 0;
-    arg0->unknown_5b2_ = 1;
-    arg0->unknown_5b3_ = 0;
-    arg0->unknown_5b4_ = 0;
-    ResetSaveProgress_020a9ea4((SaveProgress_020a9ea4*)arg0->unknown_5b8_);
-    arg0->unknown_598_ = 0;
+    church->serviceCursor_584_ = 0;
+    church->memberCursor_585_ = -1;
+    church->yesNoCursor_586_ = 0;
+    church->selectedMemberCursor_5a1_ = -1;
+    church->pMemberName_5a4_ = 0;
+    church->memberStatusFlags_5a8_ = 0;
+    church->servicePrice_5ac_ = 0;
+    church->hasSavedGame_59c_ = 0;
+    church->cursorChange_582_ = 0;
+    church->isGoldTextStale_583_ = 0;
+    church->isFontLoading_59d_ = 0;
+    church->fontLoadStep_59e_ = 0;
+    church->pYesNoWindow_570_ = NULL;
+    church->flags_59f_ = 0;
+    church->stringFileIndex_5a0_ = 0;
+    church->unknown_5b0_ = 0;
+    church->textSoundType_5b1_ = 0;
+    church->hasTextSound_5b2_ = 1;
+    church->previousMessageState_5b3_ = 0;
+    church->isAdventureLogTable_5b4_ = 0;
+    ResetSaveProgress_020a9ea4((SaveProgress_020a9ea4*)church->saveProgress_5b8_);
+    church->waitTicks_598_ = 0;
 }

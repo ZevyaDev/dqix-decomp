@@ -49,7 +49,7 @@ struct Struct_ov017_021af098 {
     unsigned char step_8_;
     unsigned char unknown_9_[6];
     signed char joinResult_f_;
-    signed char ownProtagonistObjectIndex_10_;
+    signed char protagonistObjectIndex_10_;
     unsigned char unknown_11_;
     unsigned short waitTime_12_;
 };
@@ -107,7 +107,7 @@ extern "C" ARM unsigned char WaitForPlayerIndexFromHost_ov017_021af098(Struct_ov
         return task->step_8_;
     }
 
-    task->ownProtagonistObjectIndex_10_ = GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless);
+    task->protagonistObjectIndex_10_ = GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless);
     SetLocalWirelessPlayerJoined_0202c1e8(wireless, GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless));
     ClearFlags00((GameResources*)gameResources, 2);
     StopAcceptingAllPacketKinds_0205e870((Struct_0205e870*)packetQueue);

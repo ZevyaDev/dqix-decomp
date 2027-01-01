@@ -6,7 +6,7 @@ struct Struct_021e12cc {
     short itemId_8_;
     unsigned short typeSortIndex_a_;
     unsigned short nameSortIndex_c_;
-    unsigned char unknown_e_0_ : 1;
+    unsigned char isListed_e_0_ : 1;
     unsigned char isCollected_e_1_ : 1;
     unsigned char category_e_2_ : 6;
     unsigned char subcategory_f_;
@@ -28,7 +28,7 @@ extern "C" ARM struct Struct_021e12cc* func_ov023_021e19ec(struct Struct_ov023_0
     short var5 = arg0->unknown_8_;
     for (short var6 = 0; var6 < var5; var6++) {
         var2 = &var4[var6];
-        if (var2->unknown_e_0_) {
+        if (var2->isListed_e_0_) {
             continue;
         }
         if (var0 < var2->nameSortIndex_c_) {
@@ -65,7 +65,7 @@ extern "C" ARM struct Struct_021e12cc* func_ov023_021e19ec(struct Struct_ov023_0
         var3 = var2;
     }
     if (var3 != 0) {
-        var3->unknown_e_0_ = 1;
+        var3->isListed_e_0_ = 1;
     }
     return var3;
 }

@@ -29,31 +29,31 @@ struct Metatile_02043368_2;
 
 struct SpriteList_02043368;
 
-// USA: func_ov003_021726f8
-extern "C" ARM void func_ov003_021726f8(char* arg0, SafeAllocator* arg1) {
-    int var0;
+// USA: AllocateCanvassingScreenBuffers_ov003_021726f8
+extern "C" ARM void AllocateCanvassingScreenBuffers_ov003_021726f8(char* canvassingScreen, SafeAllocator* allocator) {
+    int i;
 
-    if (arg1 == 0) return;
+    if (allocator == 0) return;
 
-    *(SafeAllocator**)(arg0 + Enum_ov003_021726f8_448) = arg1;
-    *(void**)(arg0 + Enum_ov003_021726f8_296) = arg1->Allocate(Enum_ov003_021726f8_520);
-    *(void**)(arg0 + Enum_ov003_021726f8_300) = (*(SafeAllocator**)(arg0 + Enum_ov003_021726f8_448))->Allocate(8);
+    *(SafeAllocator**)(canvassingScreen + Enum_ov003_021726f8_448) = allocator;
+    *(void**)(canvassingScreen + Enum_ov003_021726f8_296) = allocator->Allocate(Enum_ov003_021726f8_520);
+    *(void**)(canvassingScreen + Enum_ov003_021726f8_300) = (*(SafeAllocator**)(canvassingScreen + Enum_ov003_021726f8_448))->Allocate(8);
 
-    for (var0 = 0; var0 < Enum_ov003_021726f8_13; var0++) {
-        ((OBJSpriteSet::Metatile*)((struct Metatile_02043368_2*)(*(char**)(arg0 + Enum_ov003_021726f8_296) + var0 * 0x28)))->Reset();
+    for (i = 0; i < Enum_ov003_021726f8_13; i++) {
+        ((OBJSpriteSet::Metatile*)((struct Metatile_02043368_2*)(*(char**)(canvassingScreen + Enum_ov003_021726f8_296) + i * 0x28)))->Reset();
     }
 
-    ((OBJSpriteSet::List*)((struct SpriteList_02043368*)*(void**)(arg0 + Enum_ov003_021726f8_300)))->Reset();
+    ((OBJSpriteSet::List*)((struct SpriteList_02043368*)*(void**)(canvassingScreen + Enum_ov003_021726f8_300)))->Reset();
 
-    void* var1 = (*(SafeAllocator**)(arg0 + Enum_ov003_021726f8_448))->Allocate(0x1000);
-    ((SafeAllocator*)(arg0 + Enum_ov003_021726f8_428))->CreateTypeA(var1, 0x1000);
-    ((SafeAllocator*)(arg0 + Enum_ov003_021726f8_428))->Reset();
+    void* spriteBlock = (*(SafeAllocator**)(canvassingScreen + Enum_ov003_021726f8_448))->Allocate(0x1000);
+    ((SafeAllocator*)(canvassingScreen + Enum_ov003_021726f8_428))->CreateTypeA(spriteBlock, 0x1000);
+    ((SafeAllocator*)(canvassingScreen + Enum_ov003_021726f8_428))->Reset();
 
-    void* var2 = (*(SafeAllocator**)(arg0 + Enum_ov003_021726f8_448))->Allocate(Enum_ov003_021726f8_10240);
-    ((SafeAllocator*)(arg0 + Enum_ov003_021726f8_388))->CreateTypeA(var2, Enum_ov003_021726f8_10240);
-    ((SafeAllocator*)(arg0 + Enum_ov003_021726f8_388))->Reset();
+    void* titleStringBlock = (*(SafeAllocator**)(canvassingScreen + Enum_ov003_021726f8_448))->Allocate(Enum_ov003_021726f8_10240);
+    ((SafeAllocator*)(canvassingScreen + Enum_ov003_021726f8_388))->CreateTypeA(titleStringBlock, Enum_ov003_021726f8_10240);
+    ((SafeAllocator*)(canvassingScreen + Enum_ov003_021726f8_388))->Reset();
 
-    void* var3 = (*(SafeAllocator**)(arg0 + Enum_ov003_021726f8_448))->Allocate(0x400);
-    ((SafeAllocator*)(arg0 + Enum_ov003_021726f8_408))->CreateTypeA(var3, 0x400);
-    ((SafeAllocator*)(arg0 + Enum_ov003_021726f8_408))->Reset();
+    void* stringBlock = (*(SafeAllocator**)(canvassingScreen + Enum_ov003_021726f8_448))->Allocate(0x400);
+    ((SafeAllocator*)(canvassingScreen + Enum_ov003_021726f8_408))->CreateTypeA(stringBlock, 0x400);
+    ((SafeAllocator*)(canvassingScreen + Enum_ov003_021726f8_408))->Reset();
 }

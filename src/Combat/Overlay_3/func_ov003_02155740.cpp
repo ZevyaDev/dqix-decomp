@@ -24,37 +24,37 @@ extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 
-// USA: func_ov003_02155740
-extern "C" ARM void func_ov003_02155740(char* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    signed char var1 = *(signed char*)(arg0 + Enum_ov003_02155740_503);
-    GameObject* var2 = var0->GetPartyMemberByIndex(var1);
-    if (var2 == 0) {
+// USA: SetHPAndMPAfterVocationChange_ov003_02155740
+extern "C" ARM void SetHPAndMPAfterVocationChange_ov003_02155740(char* abbey) {
+    GameState* gameState = GameState::GetInstance();
+    signed char memberIndex = *(signed char*)(abbey + Enum_ov003_02155740_503);
+    GameObject* partyMember = gameState->GetPartyMemberByIndex(memberIndex);
+    if (partyMember == 0) {
         return;
     }
 
-    if (*(int*)(arg0 + Enum_ov003_02155740_508) & 1) {
-        unsigned short* var3 = *(unsigned short**)((char*)var2 + 0x134);
-        unsigned short var4 = var3[0x30 / 2];
-        int var5 = _ffix(_fmul(*(float*)(arg0 + Enum_ov003_02155740_816), _fflt(var4)));
-        unsigned short var6 = var3[0x32 / 2];
-        int var7 = _ffix(_fmul(*(float*)(arg0 + Enum_ov003_02155740_820), _fflt(var6)));
+    if (*(int*)(abbey + Enum_ov003_02155740_508) & 1) {
+        unsigned short* baseStats = *(unsigned short**)((char*)partyMember + 0x134);
+        unsigned short maxHP = baseStats[0x30 / 2];
+        int currHP = _ffix(_fmul(*(float*)(abbey + Enum_ov003_02155740_816), _fflt(maxHP)));
+        unsigned short maxMP = baseStats[0x32 / 2];
+        int currMP = _ffix(_fmul(*(float*)(abbey + Enum_ov003_02155740_820), _fflt(maxMP)));
 
-        if (var5 <= 0) var5 = 1;
-        if (var7 <= 0) var7 = 0;
-        if (var4 < var5) var5 = var4;
-        *(unsigned short*)(*(char**)((char*)var2 + 0x130) + 4) = (unsigned short)var5;
-        if (var6 < var7) var7 = var6;
-        *(unsigned short*)(*(char**)((char*)var2 + 0x130) + 6) = (unsigned short)var7;
+        if (currHP <= 0) currHP = 1;
+        if (currMP <= 0) currMP = 0;
+        if (maxHP < currHP) currHP = maxHP;
+        *(unsigned short*)(*(char**)((char*)partyMember + 0x130) + 4) = (unsigned short)currHP;
+        if (maxMP < currMP) currMP = maxMP;
+        *(unsigned short*)(*(char**)((char*)partyMember + 0x130) + 6) = (unsigned short)currMP;
     } else {
-        *(unsigned short*)(*(char**)((char*)var2 + 0x130) + 4) = *(unsigned short*)(*(char**)((char*)var2 + 0x134) + 0x30);
-        *(unsigned short*)(*(char**)((char*)var2 + 0x130) + 6) = *(unsigned short*)(*(char**)((char*)var2 + 0x134) + 0x32);
+        *(unsigned short*)(*(char**)((char*)partyMember + 0x130) + 4) = *(unsigned short*)(*(char**)((char*)partyMember + 0x134) + 0x30);
+        *(unsigned short*)(*(char**)((char*)partyMember + 0x130) + 6) = *(unsigned short*)(*(char**)((char*)partyMember + 0x134) + 0x32);
     }
 
-    void* var8 = func_0202ae18();
-    if (IsLocalWirelessOn_0202b7d8((int*)var8) == 0) {
+    void* wireless = func_0202ae18();
+    if (IsLocalWirelessOn_0202b7d8((int*)wireless) == 0) {
         return;
     }
-    signed char var9 = *(signed char*)(arg0 + Enum_ov003_02155740_503);
-    QueuePartyMemberStatusPacket_ov017_021c9e00(var9, 1, 0, 1);
+    signed char packetMemberIndex = *(signed char*)(abbey + Enum_ov003_02155740_503);
+    QueuePartyMemberStatusPacket_ov017_021c9e00(packetMemberIndex, 1, 0, 1);
 }

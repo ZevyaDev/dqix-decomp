@@ -4,7 +4,7 @@
 	.global data_ov016_02191d78
 	.global data_ov016_02193e78
 	.global gMovieFrameDecodeCode_ov016_02195f78
-	.global func_ov016_0219c514
+	.global SmoothMovieFrameBlockEdges_ov016_0219c514
 	.global data_ov016_0219ca60
 	.global data_ov016_0219cbe0
 
@@ -3013,7 +3013,7 @@ gMovieFrameDecodeCode_ov016_02195f78:
 	.word 0xe08330a9, 0xe1a030a3, 0xe0877003, 0xe4c17100
 	.word 0xe2522001, 0x1affffed, 0xe1a0f00e
 
-func_ov016_0219c514:
+SmoothMovieFrameBlockEdges_ov016_0219c514:
 	.word 0xe92d43f0, 0xe24dd018, 0xe1a04000, 0xe5945018
 	.word 0xe28f60c0, 0xe7d66005, 0xe28f70dd, 0xe7d77005
 	.word 0xe1866407, 0xe58d6010, 0xe5945000, 0xe5946008

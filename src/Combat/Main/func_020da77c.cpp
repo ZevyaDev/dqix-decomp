@@ -29,7 +29,7 @@ struct Struct_020da77c_2 {
 };
 
 extern "C" void RemoveVehicleEffectResources_020dabd0(void*);
-extern "C" Struct_020da1ac* func_020daa20(unsigned char*);
+extern "C" Struct_020da1ac* FindFreeVehicleEffectLoad_020daa20(unsigned char*);
 extern "C" void ResetVehicleEffectLoad_020da22c(Struct_020da1ac*);
 
 // USA: StartVehicleEffectLoad_020da77c
@@ -50,7 +50,7 @@ extern "C" ARM int StartVehicleEffectLoad_020da77c(Struct_020da77c_2* vehicleEff
     allocator->Reset();
     vehicleEffects->flags_d_ = 0;
     vehicleEffects->effectKind_e_ = effectKind;
-    effectLoad = func_020daa20((unsigned char*)vehicleEffects);
+    effectLoad = FindFreeVehicleEffectLoad_020daa20((unsigned char*)vehicleEffects);
     if (!effectLoad) return 0;
     effectLoad->parentObjectIndex_0_ = effectParams->parentObjectIndex_0_;
     effectLoad->unknown_4_ = effectParams->unknown_4_;

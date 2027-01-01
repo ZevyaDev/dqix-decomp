@@ -7,10 +7,10 @@ struct Struct_020dae68 {
     void* pRoomSelectMenu_c_;
 };
 
-// USA: func_020dae68
-extern "C" ARM void func_020dae68(Struct_020dae68* arg0) {
-    void* var0 = arg0->pRoomSelectMenu_c_;
-    if (var0 != NULL) {
-        DrawRoomSelectMenu_ov003_0217da48(var0);
+// USA: DrawRoomSelectTask2D_020dae68
+extern "C" ARM void DrawRoomSelectTask2D_020dae68(Struct_020dae68* task) {
+    void* roomSelectMenu = task->pRoomSelectMenu_c_;
+    if (roomSelectMenu != NULL) {
+        DrawRoomSelectMenu_ov003_0217da48(roomSelectMenu);
     }
 }

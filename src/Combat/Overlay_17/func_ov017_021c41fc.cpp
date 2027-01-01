@@ -17,7 +17,7 @@ struct Struct_02039df4;
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021c41fc {
-    unsigned char unknown_0_;
+    unsigned char flags_0_;
     unsigned char memberIndex_1_0_ : 4;
     unsigned char recipientIndex_1_4_ : 4;
     unsigned short zoneId_2_;
@@ -25,58 +25,58 @@ struct Struct_ov017_021c41fc {
 };
 
 struct Struct_ov017_021c41fc_2 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    struct Struct_ov017_021c41fc unknown_4_;
+    struct Struct_ov017_021c41fc body_4_;
     unsigned char unknown_a_[0xa];
 };
 
-// USA: func_ov017_021c41fc
-extern "C" ARM void func_ov017_021c41fc(int arg0, int arg1) {
-    GameState* var0 = GameState::GetInstance();
+// USA: SendPartyMemberZone_ov017_021c41fc
+extern "C" ARM void SendPartyMemberZone_ov017_021c41fc(int memberIndex, int recipientIndex) {
+    GameState* gameState = GameState::GetInstance();
     ((int)GetGameResources());
-    GameObject* var1 = var0->GetPartyMemberByIndex(arg0);
-    if (var1 == NULL) return;
+    GameObject* partyMember = gameState->GetPartyMemberByIndex(memberIndex);
+    if (partyMember == NULL) return;
 
-    void* var2 = func_0202ae24();
+    void* packetQueue = func_0202ae24();
 
-    struct Struct_ov017_021c41fc_2 var3;
-    struct Struct_ov017_021c41fc* var4 = &var3.unknown_4_;
-    var3.unknown_0_ = 0;
-    var4->memberIndex_1_0_ = arg0;
-    var4->zoneId_2_ = ((Object3D*)((struct Struct_02039df4*)var1))->GetField06();
-    var4->unknown_0_ = 0;
-    if (arg1 >= 0) {
-        var4->recipientIndex_1_4_ = arg1;
-        var4->unknown_0_ |= 1;
+    struct Struct_ov017_021c41fc_2 packet;
+    struct Struct_ov017_021c41fc* body = &packet.body_4_;
+    packet.kind_0_ = 0;
+    body->memberIndex_1_0_ = memberIndex;
+    body->zoneId_2_ = ((Object3D*)((struct Struct_02039df4*)partyMember))->GetField06();
+    body->flags_0_ = 0;
+    if (recipientIndex >= 0) {
+        body->recipientIndex_1_4_ = recipientIndex;
+        body->flags_0_ |= 1;
     } else {
-        var4->recipientIndex_1_4_ = 0;
+        body->recipientIndex_1_4_ = 0;
     }
 
-    int var5 = *(int*)((char*)var1 + Enum_ov017_021c41fc_348);
-    if (var5 < 0) {
-        var4->savedZoneId_4_ = 0;
+    int savedZoneId = *(int*)((char*)partyMember + Enum_ov017_021c41fc_348);
+    if (savedZoneId < 0) {
+        body->savedZoneId_4_ = 0;
     } else {
-        var4->savedZoneId_4_ = (unsigned short)var5;
-        var4->unknown_0_ |= 2;
+        body->savedZoneId_4_ = (unsigned short)savedZoneId;
+        body->flags_0_ |= 2;
     }
 
-    GameObject* var6 = var0->GetUnknownGameObject();
-    if (var6 != NULL && arg0 == var6->obj3D_.unknown_4_) {
-        if (var4->zoneId_2_ == 0x2710) {
-            var4->zoneId_2_ = 0x170c;
-        } else if (var4->zoneId_2_ == 0x2710 + 0x64) {
-            var4->zoneId_2_ = 0x1901;
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    if (currentLeader != NULL && memberIndex == currentLeader->obj3D_.unknown_4_) {
+        if (body->zoneId_2_ == 0x2710) {
+            body->zoneId_2_ = 0x170c;
+        } else if (body->zoneId_2_ == 0x2710 + 0x64) {
+            body->zoneId_2_ = 0x1901;
         }
 
-        if (var4->savedZoneId_4_ != 0) {
-            if (var4->savedZoneId_4_ == 0x2710) {
-                var4->savedZoneId_4_ = 0x170c;
-            } else if (var4->savedZoneId_4_ == 0x2710 + 0x64) {
-                var4->savedZoneId_4_ = 0x1901;
+        if (body->savedZoneId_4_ != 0) {
+            if (body->savedZoneId_4_ == 0x2710) {
+                body->savedZoneId_4_ = 0x170c;
+            } else if (body->savedZoneId_4_ == 0x2710 + 0x64) {
+                body->savedZoneId_4_ = 0x1901;
             }
         }
     }
 
-    QueueOutgoingPacket_0205e330(var2, &var3, 0);
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

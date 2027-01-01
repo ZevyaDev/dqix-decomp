@@ -23,11 +23,11 @@ extern "C" ARM void DrawWirelessSignalIcon_02094654(Struct_02094654* noticeQueue
     int charBoundaryShift = GetOBJCharBoundaryShift_0209378c(noticeQueue->isSubScreen_3c8_7_);
     unsigned int objVRAMSize = GetOBJVRAMSize_020937f0(noticeQueue->isSubScreen_3c8_7_);
     if (objVRAMSize) {
-        unsigned int tileIndex = (objVRAMSize - 0xa00) >> charBoundaryShift;
+        unsigned int characterIndex = (objVRAMSize - 0xa00) >> charBoundaryShift;
         int tilesPerFrame = 0x80 >> charBoundaryShift;
         int signalStrength = GetWirelessSignalStrength_020d4ac8();
         Struct_02094654_2* oamEntry = GetScreenOAMBuffer_02093704(noticeQueue->isSubScreen_3c8_7_);
-        tileIndex += signalStrength * tilesPerFrame;
-        WriteOAMEntry_020946f8(oamEntry, 0, 0, 0, 0, 0, 0, 0x40000000, 0, tileIndex, 15, 0);
+        characterIndex += signalStrength * tilesPerFrame;
+        WriteOAMEntry_020946f8(oamEntry, 0, 0, 0, 0, 0, 0, 0x40000000, 0, characterIndex, 15, 0);
     }
 }

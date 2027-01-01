@@ -45,7 +45,7 @@ struct Struct_020d9b34 {
     char unknown_0_[REGION_VALUE(0x24, 0x58)];
     SafeAllocator allocator_58_;
 };
-extern "C" void func_020d9d60(struct Struct_020d9b34* arg0);
+extern "C" void ReleaseQuestMessageTask_020d9d60(struct Struct_020d9b34* task);
 
 struct Struct_020d9b34_2 {
     unsigned char unknown_0_[0x1];
@@ -84,7 +84,7 @@ extern "C" ARM void UpdateQuestMessageTask_020d9b34(struct Struct_020d9b34_2* ta
         if (loader->GetDetailedTaskStatus(task->loadTaskId_c_) != 2) {
             loader->RemoveTask(task->loadTaskId_c_);
             task->loadTaskId_c_ = -1;
-            func_020d9d60((struct Struct_020d9b34*)task);
+            ReleaseQuestMessageTask_020d9d60((struct Struct_020d9b34*)task);
             task->isFinished_1_ = 1;
         } else {
             void* fileData;
@@ -119,7 +119,7 @@ extern "C" ARM void UpdateQuestMessageTask_020d9b34(struct Struct_020d9b34_2* ta
         task->step_9_++;
     } else if (task->step_9_ == 4) {
         if (*(int*)((char*)GetMessageWindow_020421a0() + REGION_VALUE(0x868, 0x998)) == 0) {
-            func_020d9d60((struct Struct_020d9b34*)task);
+            ReleaseQuestMessageTask_020d9d60((struct Struct_020d9b34*)task);
             task->isFinished_1_ = 1;
         }
     }

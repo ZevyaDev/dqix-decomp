@@ -17,18 +17,18 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireles
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" int func_02053c6c(unsigned char* gameObject);
 
-extern "C" void func_ov017_021c41fc(int arg0, signed char arg1);
+extern "C" void SendPartyMemberZone_ov017_021c41fc(int memberIndex, signed char recipientIndex);
 extern "C" ARM void SendPartyMemberBodyAppearance_ov017_021c4418(int memberIndex, signed char recipientIndex);
-extern "C" ARM void func_ov017_021c45b4(int arg0);
+extern "C" ARM void SendPartyMemberName_ov017_021c45b4(int memberIndex);
 extern "C" void QueuePartyMemberLevelStatsPacket_ov017_021ce704(int memberIndex);
 extern "C" ARM void QueuePartyMemberSeedBonusesPacket_ov017_021cf078(int memberIndex, unsigned short vocation, unsigned char recalculateStats);
 extern "C" void SendPartyMemberEquippedItems_ov017_021c3fb4(int memberIndex, int requestModelLoad);
 extern "C" void QueuePartyMemberVocationProgressPacket_ov017_021cc730(int memberIndex, int isLevelApplied, int isAppliedImmediately, int isFullRestore);
 extern "C" ARM void QueuePartyMemberSkillPointsPackets_ov017_021ccc34(int memberIndex);
 extern "C" void func_ov017_021ce524(short arg0);
-extern "C" void func_ov017_021ccdac(int arg0);
+extern "C" void SendPartyMemberLearnedSpells_ov017_021ccdac(int memberIndex);
 extern "C" void QueuePartyMemberLearnedSkillEntriesPackets_ov017_021ccfd0(int memberIndex);
-extern "C" ARM void func_ov017_021ce32c(int arg0);
+extern "C" ARM void SendCompanionFollowAndOrderIndices_ov017_021ce32c(int memberIndex);
 extern "C" ARM void SendObjectPosition_ov017_021cee78(int objectIndex, unsigned char isFacingInstant);
 extern "C" void SendPartyMemberHeldItems_ov017_021cff8c(int memberIndex, int isForced);
 extern "C" ARM void func_ov017_021cfed0(unsigned char arg0, unsigned char arg1);
@@ -52,11 +52,11 @@ extern "C" ARM void HandleMemberDetailsRequestPacket_ov017_021cc4f8(signed char 
     unsigned int requestedDetails = packet->requestedDetails_8_;
 
     if (requestedDetails & 0x2) {
-        func_ov017_021c41fc(memberIndex, senderIndex);
+        SendPartyMemberZone_ov017_021c41fc(memberIndex, senderIndex);
         SendPartyMemberBodyAppearance_ov017_021c4418(memberIndex, senderIndex);
     }
     if (requestedDetails & 0x4) {
-        func_ov017_021c45b4(memberIndex);
+        SendPartyMemberName_ov017_021c45b4(memberIndex);
     }
     if (requestedDetails & 0x8) {
         QueuePartyMemberLevelStatsPacket_ov017_021ce704(memberIndex);
@@ -78,14 +78,14 @@ extern "C" ARM void HandleMemberDetailsRequestPacket_ov017_021cc4f8(signed char 
         func_ov017_021ce524((short)memberIndex);
     }
     if (requestedDetails & 0x40) {
-        func_ov017_021ccdac(memberIndex);
+        SendPartyMemberLearnedSpells_ov017_021ccdac(memberIndex);
     }
     if (requestedDetails & 0x20) {
         QueuePartyMemberLearnedSkillEntriesPackets_ov017_021ccfd0(memberIndex);
         isStatusPacketNeeded = 1;
     }
     if (requestedDetails & 0x80) {
-        func_ov017_021ce32c(memberIndex);
+        SendCompanionFollowAndOrderIndices_ov017_021ce32c(memberIndex);
     }
     if (requestedDetails & 0x100) {
         SendObjectPosition_ov017_021cee78(memberIndex, 0);

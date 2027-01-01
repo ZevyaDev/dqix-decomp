@@ -17,68 +17,68 @@ struct Struct_020adda4 {
 struct Vector3i;
 ARM void Vector3fixMultiplyScalar(const Vector3fix* in, fix32_t scale, Vector3fix* out);
 
-// USA: func_020adda4
-extern "C" ARM void func_020adda4(Struct_020adda4* arg0) {
-    Vector3fix var0 = arg0->position_44_;
-    Vector3fix var1;
-    Vector3fix var2;
-    Vector3fix var3;
-    Vector3fix var4;
-    Vector3fix var5;
-    Vector3fix var6;
-    short var7 = arg0->targetFacing_ae_;
-    int var8;
-    int var9;
+// USA: UpdateStarflightTrailingCars_020adda4
+extern "C" ARM void UpdateStarflightTrailingCars_020adda4(Struct_020adda4* starflight) {
+    Vector3fix frontPosition = starflight->position_44_;
+    Vector3fix carOffset;
+    Vector3fix frontDirection;
+    Vector3fix middleDirection;
+    Vector3fix rearDirection;
+    Vector3fix frontCarEnd;
+    Vector3fix middleCarEnd;
+    short frontFacing = starflight->targetFacing_ae_;
+    int cosine;
+    int sine;
 
-    var8 = fix32cos(var7);
-    var9 = fix32sin(var7);
-    var2.y = 0;
-    var2.z = var8;
-    var2.x = var9;
+    cosine = fix32cos(frontFacing);
+    sine = fix32sin(frontFacing);
+    frontDirection.y = 0;
+    frontDirection.z = cosine;
+    frontDirection.x = sine;
 
-    var8 = fix32cos(arg0->middleFacing_170_);
-    var9 = fix32sin(arg0->middleFacing_170_);
-    var3.y = 0;
-    var3.z = var8;
-    var3.x = var9;
+    cosine = fix32cos(starflight->middleFacing_170_);
+    sine = fix32sin(starflight->middleFacing_170_);
+    middleDirection.y = 0;
+    middleDirection.z = cosine;
+    middleDirection.x = sine;
 
-    var8 = fix32cos(arg0->rearFacing_180_);
-    var9 = fix32sin(arg0->rearFacing_180_);
-    var4.y = 0;
-    var4.z = var8;
-    var4.x = var9;
+    cosine = fix32cos(starflight->rearFacing_180_);
+    sine = fix32sin(starflight->rearFacing_180_);
+    rearDirection.y = 0;
+    rearDirection.z = cosine;
+    rearDirection.x = sine;
 
-    Vector3fix_Normalize(&var2, &var2);
-    Vector3fix_Normalize(&var3, &var3);
-    Vector3fix_Normalize(&var4, &var4);
+    Vector3fix_Normalize(&frontDirection, &frontDirection);
+    Vector3fix_Normalize(&middleDirection, &middleDirection);
+    Vector3fix_Normalize(&rearDirection, &rearDirection);
 
-    *(Vector3i*)((int*)&var1) = *(Vector3i const*)((int*)&var2);
-    Vector3fixMultiplyScalar(&var1, 0xe66, &var1);
-    Vector3fix_Subtract(&var0, &var1, &var5);
-    Vector3fix_Subtract(&var5, &arg0->middlePosition_164_, &var3);
-    Vector3fix_Normalize(&var3, &var3);
+    *(Vector3i*)((int*)&carOffset) = *(Vector3i const*)((int*)&frontDirection);
+    Vector3fixMultiplyScalar(&carOffset, 0xe66, &carOffset);
+    Vector3fix_Subtract(&frontPosition, &carOffset, &frontCarEnd);
+    Vector3fix_Subtract(&frontCarEnd, &starflight->middlePosition_164_, &middleDirection);
+    Vector3fix_Normalize(&middleDirection, &middleDirection);
 
-    var1.x = -var3.x;
-    var1.y = -var3.y;
-    var1.z = -var3.z;
-    Vector3fixMultiplyScalar(&var1, 0xe66, &var1);
-    Vector3fix_Add(&var5, &var1, &arg0->middlePosition_164_);
+    carOffset.x = -middleDirection.x;
+    carOffset.y = -middleDirection.y;
+    carOffset.z = -middleDirection.z;
+    Vector3fixMultiplyScalar(&carOffset, 0xe66, &carOffset);
+    Vector3fix_Add(&frontCarEnd, &carOffset, &starflight->middlePosition_164_);
 
-    arg0->middleFacing_170_ = fix32_Atan2(var3.x, var3.z);
-    arg0->middleFacing_170_ = fix32ReduceAngle0To2Pi(arg0->middleFacing_170_);
+    starflight->middleFacing_170_ = fix32_Atan2(middleDirection.x, middleDirection.z);
+    starflight->middleFacing_170_ = fix32ReduceAngle0To2Pi(starflight->middleFacing_170_);
 
-    *(Vector3i*)((int*)&var1) = *(Vector3i const*)((int*)&var3);
-    Vector3fixMultiplyScalar(&var1, 0xe66, &var1);
-    Vector3fix_Subtract(&arg0->middlePosition_164_, &var1, &var6);
-    Vector3fix_Subtract(&var6, &arg0->rearPosition_174_, &var4);
-    Vector3fix_Normalize(&var4, &var4);
+    *(Vector3i*)((int*)&carOffset) = *(Vector3i const*)((int*)&middleDirection);
+    Vector3fixMultiplyScalar(&carOffset, 0xe66, &carOffset);
+    Vector3fix_Subtract(&starflight->middlePosition_164_, &carOffset, &middleCarEnd);
+    Vector3fix_Subtract(&middleCarEnd, &starflight->rearPosition_174_, &rearDirection);
+    Vector3fix_Normalize(&rearDirection, &rearDirection);
 
-    var1.x = -var4.x;
-    var1.y = -var4.y;
-    var1.z = -var4.z;
-    Vector3fixMultiplyScalar(&var1, 0xe66, &var1);
-    Vector3fix_Add(&var6, &var1, &arg0->rearPosition_174_);
+    carOffset.x = -rearDirection.x;
+    carOffset.y = -rearDirection.y;
+    carOffset.z = -rearDirection.z;
+    Vector3fixMultiplyScalar(&carOffset, 0xe66, &carOffset);
+    Vector3fix_Add(&middleCarEnd, &carOffset, &starflight->rearPosition_174_);
 
-    arg0->rearFacing_180_ = fix32_Atan2(var4.x, var4.z);
-    arg0->rearFacing_180_ = fix32ReduceAngle0To2Pi(arg0->rearFacing_180_);
+    starflight->rearFacing_180_ = fix32_Atan2(rearDirection.x, rearDirection.z);
+    starflight->rearFacing_180_ = fix32ReduceAngle0To2Pi(starflight->rearFacing_180_);
 }

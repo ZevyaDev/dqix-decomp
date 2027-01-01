@@ -10,14 +10,14 @@ extern "C" void* GetMessageWindow_020421a0();
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c*, int, int);
 extern "C" int AppendText_02042058(char*, const char*);
 extern "C" void AppendBankBalanceText_ov003_0216abd8(void*, char*);
-extern "C" void func_ov003_02169c3c(void*);
+extern "C" void OpenBankAmountWindow_ov003_02169c3c(void*);
 extern "C" int RunBankAmountEntry_ov003_02169eec(void*, void*);
 extern "C" void ClearMessageParams_02046380(void*);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0*, int, int);
 extern "C" void SetMessageNumberWidth_020465f0(unsigned char*, int, unsigned char);
 extern "C" void CloseTopTextWindows_0205d6e4(TextWindowManager_0205d81c*, int);
 extern "C" void* FindTextWindow_0205d81c(TextWindowManager_0205d81c*, int);
-extern "C" int func_ov003_02169938(int, int);
+extern "C" int TryAddPartyGold_ov003_02169938(int, int);
 #if defined(jpn)
 extern "C" void StartMessage_0204500c(void*, int, int);
 extern "C" void func_020474a8(void*, int, int, char*);
@@ -131,7 +131,7 @@ extern "C" ARM void UpdateBankTransaction_ov003_02168d3c(Struct_ov003_02168d3c* 
         bank->step_4e8_++;
     } else if(bank->step_4e8_==1) {
         if(messageWindow->messageState_9a0_==3) {
-            func_ov003_02169c3c(bank);
+            OpenBankAmountWindow_ov003_02169c3c(bank);
             SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)bank->windowManager_e4_,0,0);
             SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)bank->windowManager_e4_,2,0);
             bank->step_4e8_++;
@@ -161,7 +161,7 @@ extern "C" ARM void UpdateBankTransaction_ov003_02168d3c(Struct_ov003_02168d3c* 
             if(party->depositedGold_f68_+bank->goldAmount_5a0_>0x3b9ac618) {
                 isOverLimit=true;
                 resultMessageId=(short)(resultMessageId+4);
-            } else if(func_ov003_02169938((int)bank,-bank->goldAmount_5a0_)) {
+            } else if(TryAddPartyGold_ov003_02169938((int)bank,-bank->goldAmount_5a0_)) {
                 isCompleted=true;
                 party->depositedGold_f68_+=bank->goldAmount_5a0_;
             }
@@ -172,7 +172,7 @@ extern "C" ARM void UpdateBankTransaction_ov003_02168d3c(Struct_ov003_02168d3c* 
                     resultMessageId=(short)(resultMessageId+4);
                 } else {
                     party->depositedGold_f68_-=bank->goldAmount_5a0_;
-                    func_ov003_02169938((int)bank,bank->goldAmount_5a0_);
+                    TryAddPartyGold_ov003_02169938((int)bank,bank->goldAmount_5a0_);
                     isCompleted=true;
                 }
             }

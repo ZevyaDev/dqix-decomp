@@ -12,9 +12,9 @@ struct Struct_0201c1c8 { int unknown_0_; union { int unknown_0_; float unknown1_
 extern "C" int func_020d2ff0(const char* string);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 
-struct Struct_ov015_0218b6e4 { int unknown_0_; int unknown_4_; };
+struct Struct_ov015_0218b6e4 { int pName_0_; int pFirstEntry_4_; };
 struct Struct_ov015_0218ba1c { void* unknown_0_; Struct_ov015_0218b6e4* pPresets_4_; void* unknown_8_; int presetCount_c_; };
-extern "C" void func_ov015_0218ba1c(struct Struct_ov015_0218ba1c* arg0, struct Struct_ov015_0218b6e4* arg1);
+extern "C" void AppendViewerPreset_ov015_0218ba1c(struct Struct_ov015_0218ba1c* menuTables, struct Struct_ov015_0218b6e4* preset);
 
 struct Struct_ov015_0218b6e4_2 {
     char* pFileName_0_;
@@ -32,12 +32,12 @@ extern "C" ARM int func_ov015_0218b6e4(char* arg0, int arg1) {
     arg0 = arg0 + 8;
     char* var1 = (char*)(void*)((Script::Parameter*)((struct Struct_0201c3a4*)var0))->ToString();
     struct Struct_ov015_0218b6e4 var2;
-    var2.unknown_0_ = 0;
-    var2.unknown_4_ = 0;
+    var2.pName_0_ = 0;
+    var2.pFirstEntry_4_ = 0;
     if (var1 != 0) {
         int var3 = func_020d2ff0(var1);
         char* var4 = (char*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var3 + 1);
-        var2.unknown_0_ = (int)var4;
+        var2.pName_0_ = (int)var4;
         if (var4 != 0) {
             strcpy(var4, var1);
         }
@@ -68,7 +68,7 @@ extern "C" ARM int func_ov015_0218b6e4(char* arg0, int arg1) {
         var6->entryId_4_ = (unsigned short)var8;
         var6->entryKind_6_ = (unsigned char)var10;
 
-        struct Struct_ov015_0218b6e4_2** var13 = (struct Struct_ov015_0218b6e4_2**)&var2.unknown_4_;
+        struct Struct_ov015_0218b6e4_2** var13 = (struct Struct_ov015_0218b6e4_2**)&var2.pFirstEntry_4_;
         while (*var13 != 0) {
             var13 = &(*var13)->pNext_8_;
         }
@@ -77,6 +77,6 @@ extern "C" ARM int func_ov015_0218b6e4(char* arg0, int arg1) {
         var5 += 3;
     }
 
-    func_ov015_0218ba1c(gCharacterViewerMenuTables_ov015_02194560, &var2);
+    AppendViewerPreset_ov015_0218ba1c(gCharacterViewerMenuTables_ov015_02194560, &var2);
     return 1;
 }

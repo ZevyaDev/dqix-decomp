@@ -14,23 +14,23 @@ extern "C" void AddItemUseCount_020a0504(struct Struct_020a0504* records, unsign
 
 extern "C" int SetBattleRecords_020ac494(void* records);
 
-// USA: func_020dddcc
-extern "C" ARM int func_020dddcc(void* arg0) {
-    char var0[0xb0];
-    if (!IsConsumableItem_020ddb20((unsigned int*)arg0)) {
+// USA: ConsumeBagItem_020dddcc
+extern "C" ARM int ConsumeBagItem_020dddcc(void* item) {
+    char records[0xb0];
+    if (!IsConsumableItem_020ddb20((unsigned int*)item)) {
         return 0;
     }
-    GameState* var1 = GameState::GetInstance();
-    void* var2 = GetParty_02010828(var1);
-    short var3 = *(short*)((char*)arg0 + 0x18);
-    if (!RemoveItemFromBag_020a0a08((struct ItemBag_02061c04_23*)var2, var3, 1)) {
+    GameState* gameState = GameState::GetInstance();
+    void* bag = GetParty_02010828(gameState);
+    short itemId = *(short*)((char*)item + 0x18);
+    if (!RemoveItemFromBag_020a0a08((struct ItemBag_02061c04_23*)bag, itemId, 1)) {
         return 0;
     }
-    int var4 = *(int*)((char*)arg0 + 0x8);
-    if ((unsigned int)var4 >> 31) {
-        GetBattleRecords_020ac4c0(var0);
-        AddItemUseCount_020a0504((struct Struct_020a0504*)var0, 1);
-        SetBattleRecords_020ac494(var0);
+    int itemFields = *(int*)((char*)item + 0x8);
+    if ((unsigned int)itemFields >> 31) {
+        GetBattleRecords_020ac4c0(records);
+        AddItemUseCount_020a0504((struct Struct_020a0504*)records, 1);
+        SetBattleRecords_020ac494(records);
     }
     return 1;
 }

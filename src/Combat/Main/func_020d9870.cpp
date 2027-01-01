@@ -18,7 +18,7 @@ extern "C" void* GetMessageWindow_020421a0(void);
 extern "C" void* func_0202ae18(void);
 extern "C" char* GetFollowCamera_020100f8(char*);
 extern "C" unsigned short* GetZone3D_02012fe4(void);
-extern "C" void func_020d9a58(void* arg0);
+extern "C" void CancelEvacAndEndOfferTask_020d9a58(void* task);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void SendGrottoInfo_ov017_021cf730(int recipientIndex, int areChestsMarkedOpened);
@@ -63,7 +63,7 @@ extern "C" ARM void UpdateEvacOfferTask_020d9870(struct Struct_020d9870* task) {
     unsigned short* zone = GetZone3D_02012fe4();
 
     if (IsLocalWirelessHostDisconnected_ov017_021959b4() != 0) {
-        func_020d9a58(task);
+        CancelEvacAndEndOfferTask_020d9a58(task);
         return;
     }
 

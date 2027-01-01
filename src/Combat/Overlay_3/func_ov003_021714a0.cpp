@@ -25,14 +25,14 @@ extern "C" void* func_0202ae24(void);
 extern "C" int GetLocalWirelessState_0202ba00(int* wireless);
 extern "C" void ResetLocalWirelessLink_0202dd28(void);
 
-// USA: func_ov003_021714a0
-extern "C" ARM int func_ov003_021714a0(Struct_ov003_0216c00c* arg0) {
-    void* var0 = func_0202ae18();
+// USA: UpdateTagMode_ov003_021714a0
+extern "C" ARM int UpdateTagMode_ov003_021714a0(Struct_ov003_0216c00c* tagMode) {
+    void* wireless = func_0202ae18();
     HandleReceivedPackets_ov017_021d48f0(func_0202ae24());
 
-    if (GetLocalWirelessState_0202ba00((int*)var0) == -1) {
+    if (GetLocalWirelessState_0202ba00((int*)wireless) == -1) {
         ResetLocalWirelessLink_0202dd28();
-        StopLocalWireless_0202b0f4(var0);
+        StopLocalWireless_0202b0f4(wireless);
         return 0;
     }
 
@@ -41,7 +41,7 @@ extern "C" ARM int func_ov003_021714a0(Struct_ov003_0216c00c* arg0) {
         gIsTagModeStateHandlersInitialized_ov003_02180cc4 |= 1;
     }
 
-    unsigned char var1 = *(unsigned char*)arg0;
-    (arg0->*gTagModeStateHandlers_ov003_0218070c[var1])();
+    unsigned char state = *(unsigned char*)tagMode;
+    (tagMode->*gTagModeStateHandlers_ov003_0218070c[state])();
     return 1;
 }

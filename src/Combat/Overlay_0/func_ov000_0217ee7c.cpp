@@ -3,53 +3,53 @@
 
 extern "C" void* GetParty_02010828(GameState*);
 
-extern "C" ARM void func_ov000_0217ee7c(signed char* arg0, signed char* arg1,
-                                     int arg2, int arg3)
+extern "C" ARM void FilterAllyTargetIndices_ov000_0217ee7c(signed char* allyTargetIndices, signed char* allyTargetCount,
+                                     int excludedMemberIndex, int filterMode)
 {
-    unsigned char* var0 = static_cast<unsigned char*>(GetParty_02010828(GameState::GetInstance()));
-    signed char var1 = *arg1;
-    switch (arg3) {
+    unsigned char* party = static_cast<unsigned char*>(GetParty_02010828(GameState::GetInstance()));
+    signed char remainingCount = *allyTargetCount;
+    switch (filterMode) {
     case 0:
         break;
     case 1:
-        for (signed char var2 = 0; var2 < *arg1; ++var2) {
-            signed char var3 = arg0[var2];
-            int var4 = 0;
-            for (signed char var5 = 0; var5 < var0[0xf7c]; ++var5) {
-                if (var3 == (var0 + var5)[0xf78]) {
-                    var4 = true;
+        for (signed char i = 0; i < *allyTargetCount; ++i) {
+            signed char memberIndex = allyTargetIndices[i];
+            int isInParty = 0;
+            for (signed char j = 0; j < party[0xf7c]; ++j) {
+                if (memberIndex == (party + j)[0xf78]) {
+                    isInParty = true;
                     break;
                 }
             }
-            if (!var4) {
-                --var1;
-                arg0[var2] = -1;
+            if (!isInParty) {
+                --remainingCount;
+                allyTargetIndices[i] = -1;
             }
         }
         break;
     case 2:
-        int var6 = arg2 >= 0 && arg2 <= 3;
-        if (var6) {
-            for (signed char var7 = 0; var7 < var1; ++var7) {
-                if (arg2 == arg0[var7]) {
-                    --var1;
-                    arg0[var7] = -1;
+        int isPartyMemberIndex = excludedMemberIndex >= 0 && excludedMemberIndex <= 3;
+        if (isPartyMemberIndex) {
+            for (signed char i = 0; i < remainingCount; ++i) {
+                if (excludedMemberIndex == allyTargetIndices[i]) {
+                    --remainingCount;
+                    allyTargetIndices[i] = -1;
                     break;
                 }
             }
         }
         break;
     }
-    for (signed char var8 = 0; var8 < *arg1 - 1; ++var8) {
-        if (arg0[var8] < 0) {
-            for (signed char var9 = var8 + 1; var9 < *arg1; ++var9) {
-                if (arg0[var9] >= 0) {
-                    arg0[var8] = arg0[var9];
-                    arg0[var9] = -1;
+    for (signed char i = 0; i < *allyTargetCount - 1; ++i) {
+        if (allyTargetIndices[i] < 0) {
+            for (signed char j = i + 1; j < *allyTargetCount; ++j) {
+                if (allyTargetIndices[j] >= 0) {
+                    allyTargetIndices[i] = allyTargetIndices[j];
+                    allyTargetIndices[j] = -1;
                     break;
                 }
             }
         }
     }
-    *arg1 = var1;
+    *allyTargetCount = remainingCount;
 }

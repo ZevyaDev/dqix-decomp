@@ -24,7 +24,7 @@ extern "C" void SyncServerTimeFromHTTPDate_ov031_0221a218(void);
 extern "C" int ParseDecimal_02005a94(const char*);
 extern "C" int ParseIntegerInBase_020059cc(const char*, char**, int);
 extern "C" int DecodeHTTPResponseValue_ov031_02218e84(void*, int, char*, int);
-extern "C" int func_ov031_02218ed8(void*, void*, char*, int);
+extern "C" int CopyHTTPResponseValue_ov031_02218ed8(void*, void*, char*, int);
 
 // USA: func_ov031_0221712c
 extern "C" ARM int func_ov031_0221712c() {
@@ -68,7 +68,7 @@ extern "C" ARM int func_ov031_0221712c() {
                               gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_117f_, 9);
     DecodeHTTPResponseValue_ov031_02218e84(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_, (int)gDateTimeKey_ov031_02249c30,
                               gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1010_, 0xf);
-    func_ov031_02218ed8(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_, gSetCookieHeader_ov031_02249c3c,
+    CopyHTTPResponseValue_ov031_02218ed8(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_, gSetCookieHeader_ov031_02249c3c,
                         gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1188_, 0x41);
     gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1188_[0x2b] = 0;
     if (var1 != 40) gAccountRequest_ov031_0224e5e8.unknown_0_ = 1;

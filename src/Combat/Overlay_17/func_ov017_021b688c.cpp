@@ -56,7 +56,7 @@ extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
 extern AllocatorUnion gMainHeap_02114e20;
 extern "C" void LoadFileTables_020a0c0c();
 extern "C" void func_020a1df8(int);
-extern "C" void func_ov003_0215f9c0(Struct_ov017_021b688c*, int);
+extern "C" void InitPattyPavoMenu_ov003_0215f9c0(Struct_ov017_021b688c*, int);
 extern "C" void CreatePattyPavoMenuAllocators_ov003_0215f8cc(Struct_ov017_021b688c*, SafeAllocator*);
 extern "C" void DisableCameraTurning_020a27b8(unsigned char*);
 extern "C" int UpdatePattyPavoMenu_ov003_0215fce8(Struct_ov017_021b688c*, unsigned int);
@@ -96,7 +96,7 @@ extern "C" ARM void UpdatePattyMenuTask_ov017_021b688c(Struct_ov017_021b688c_2* 
             return;
         }
         func_020a1df8(3);
-        func_ov003_0215f9c0(task->pPattyMenu_24_, task->isPavo_1c_);
+        InitPattyPavoMenu_ov003_0215f9c0(task->pPattyMenu_24_, task->isPavo_1c_);
         task->pPattyMenu_24_->entryKind_4a1_ = task->entryKind_1f_;
         task->pPattyMenu_24_->selectedMemberId_480_ = task->selectedMemberId_20_;
         CreatePattyPavoMenuAllocators_ov003_0215f8cc(task->pPattyMenu_24_, &task->allocator_8_);

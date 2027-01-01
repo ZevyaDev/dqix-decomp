@@ -48,7 +48,7 @@ void QueuePartyMemberSeedBonusesPacket_ov017_021cf078(int, int, int);
 void QueuePartyMemberSkillPointsPackets_ov017_021ccc34(int);
 void QueuePartyMemberVocationProgressPacket_ov017_021cc730(int, int, int, int);
 void CalculatePartyMemberStats_02083e28(void *, int);
-void func_ov003_02155740(void *);
+void SetHPAndMPAfterVocationChange_ov003_02155740(void *);
 void *GetQuestManager_02094d6c(void);
 int UpdateAbbeyEffectLoad_ov003_02158754(void *);
 }
@@ -271,7 +271,7 @@ extern "C" ARM void UpdateAbbeyVocationChange_ov003_0215704c(struct Struct_ov003
         if (partyMemberBase != 0) {
             CalculatePartyMemberStats_02083e28(*(void **) ((char *) partyMemberBase + JPN_OFS(0x144, 0x150)), 0);
         }
-        func_ov003_02155740(abbey);
+        SetHPAndMPAfterVocationChange_ov003_02155740(abbey);
         struct Struct_ov003_0215704c_4 *questManager = (struct Struct_ov003_0215704c_4 *) GetQuestManager_02094d6c();
         struct Struct_ov003_0215704c_3 *acceptedQuest = questManager->acceptedQuests_4_;
         unsigned char acceptedQuestCount      = questManager->acceptedQuestCount_0_;

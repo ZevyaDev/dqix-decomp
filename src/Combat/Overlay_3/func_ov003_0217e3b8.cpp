@@ -36,13 +36,13 @@ extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int neededSize);
 extern "C" void LoadFileTables_020a0c0c(void);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void func_020a1df8(int overlayEntry);
-extern "C" void func_ov003_021681c8(void* arg0);
-extern "C" void func_ov003_021680d4(void* arg0, SafeAllocator* arg1);
+extern "C" void ResetBank_ov003_021681c8(void* bank);
+extern "C" void AllocateBankBuffers_ov003_021680d4(void* bank, SafeAllocator* allocator);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
-extern "C" void func_ov003_021685cc(void* arg0);
+extern "C" void SetBankHostDisconnected_ov003_021685cc(void* bank);
 extern "C" int UpdateBank_ov003_02168438(void* bank, int ticks);
 extern "C" void CloseBank_ov003_02168324(void* bank);
-extern "C" int func_ov003_021685c4(void* arg0);
+extern "C" int GetBankSavedScreenLayers_ov003_021685c4(void* bank);
 extern "C" void FreeBankTask_ov003_0217e36c(Struct_ov003_0217e3b8* task);
 
 extern AllocatorUnion gMainHeap_02114e20;
@@ -81,14 +81,14 @@ extern "C" ARM void UpdateBankTask_ov003_0217e3b8(Struct_ov003_0217e3b8* task)
             return;
         }
         func_020a1df8(3);
-        func_ov003_021681c8(task->pBank_20_);
-        func_ov003_021680d4(task->pBank_20_, &task->allocator_c_);
+        ResetBank_ov003_021681c8(task->pBank_20_);
+        AllocateBankBuffers_ov003_021680d4(task->pBank_20_, &task->allocator_c_);
         task->state_8_++;
     }
     else if (task->state_8_ == 1)
     {
         if (IsLocalWirelessHostDisconnected_ov017_021959b4())
-            func_ov003_021685cc(task->pBank_20_);
+            SetBankHostDisconnected_ov003_021685cc(task->pBank_20_);
         if (UpdateBank_ov003_02168438(task->pBank_20_, ticks))
             task->state_8_++;
     }
@@ -99,7 +99,7 @@ extern "C" ARM void UpdateBankTask_ov003_0217e3b8(Struct_ov003_0217e3b8* task)
     }
     else if (task->state_8_ == 3)
     {
-        DISPCNT = (DISPCNT & ~0x1f00) | (func_ov003_021685c4(task->pBank_20_) << 8);
+        DISPCNT = (DISPCNT & ~0x1f00) | (GetBankSavedScreenLayers_ov003_021685c4(task->pBank_20_) << 8);
         FreeBankTask_ov003_0217e36c(task);
         ClearFlags04((GameResources*)gameResources, 0xc0);
         EnablePlayerControl_020397c0(currentLeader);

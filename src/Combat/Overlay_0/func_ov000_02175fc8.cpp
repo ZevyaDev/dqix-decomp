@@ -18,23 +18,23 @@ extern "C" void* FindPartyMemberPanel_ov000_02161318(void* battleUI, int memberI
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" int func_02053c6c(unsigned char* gameObject);
 
-// USA: func_ov000_02175fc8
-extern "C" ARM void func_ov000_02175fc8(void* arg0) {
-    char* var0;
-    int var1;
-    for (var1 = 0; var1 < 4; var1++) {
-        var0 = (char*)FindPartyMemberPanel_ov000_02161318(arg0, var1);
-        if (var0 == NULL) continue;
-        GameState* var2 = GameState::GetInstance();
-        GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(var2, *(int*)(var0 + 0x4c));
-        if (var3 == NULL) continue;
-        int* var4 = *(int**)((char*)var3 + 0x130);
-        if (*var4 & 4) {
-            *(int*)(var0 + 0x28) |= 4;
+// USA: UpdatePartyMemberPanelCurseAndTactic_ov000_02175fc8
+extern "C" ARM void UpdatePartyMemberPanelCurseAndTactic_ov000_02175fc8(void* battleUI) {
+    char* panel;
+    int i;
+    for (i = 0; i < 4; i++) {
+        panel = (char*)FindPartyMemberPanel_ov000_02161318(battleUI, i);
+        if (panel == NULL) continue;
+        GameState* gameState = GameState::GetInstance();
+        GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, *(int*)(panel + 0x4c));
+        if (member == NULL) continue;
+        int* status = *(int**)((char*)member + 0x130);
+        if (*status & 4) {
+            *(int*)(panel + 0x28) |= 4;
         }
-        int var5 = func_02053c6c((unsigned char*)var3);
-        if (var5 != 0) {
-            *(unsigned char*)(var0 + REGION_OFFSET_1) = (unsigned char)*(int*)(var5 + REGION_OFFSET_0);
+        int memberData = func_02053c6c((unsigned char*)member);
+        if (memberData != 0) {
+            *(unsigned char*)(panel + REGION_OFFSET_1) = (unsigned char)*(int*)(memberData + REGION_OFFSET_0);
         }
     }
 }

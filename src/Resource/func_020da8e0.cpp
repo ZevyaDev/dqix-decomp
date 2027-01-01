@@ -16,8 +16,8 @@ struct Struct_020da8e0 {
     Struct_020da8e0_2 effectLoads_14_[4];
 };
 extern "C" {
-void func_020daa58(void*, void*, int, int);
-void func_020dab68(void*, void*, unsigned int);
+void AddShipOrLinerEffectResources_020daa58(void*, void*, int, int);
+void AddStarflightHornEffectResource_020dab68(void*, void*, unsigned int);
 void ResetEffectLoad_020da2e4(void*);
 }
 
@@ -40,13 +40,13 @@ extern "C" ARM int UpdateVehicleEffectLoad_020da8e0(void* vehicleEffectsAddress)
                 loader->GetLoadedFileByID(loadTaskId, &fileData, &fileSize);
                 switch (vehicleEffects->effectKind_e_) {
                 case 1:
-                    func_020daa58(vehicleEffects, fileData, 3100, 3110);
+                    AddShipOrLinerEffectResources_020daa58(vehicleEffects, fileData, 3100, 3110);
                     break;
                 case 2:
-                    func_020daa58(vehicleEffects, fileData, 3200, 3210);
+                    AddShipOrLinerEffectResources_020daa58(vehicleEffects, fileData, 3200, 3210);
                     break;
                 case 3:
-                    func_020dab68(vehicleEffects, fileData, fileSize);
+                    AddStarflightHornEffectResource_020dab68(vehicleEffects, fileData, fileSize);
                     break;
                 }
                 vehicleEffects->parentObjectIndex_8_ = effectLoad->parentObjectIndex_0_;

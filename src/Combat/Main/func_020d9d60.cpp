@@ -29,13 +29,13 @@ struct Struct_020d9b34 {
     SafeAllocator allocator_58_;
 };
 
-// USA: func_020d9d60
-extern "C" ARM void func_020d9d60(struct Struct_020d9b34* arg0) {
+// USA: ReleaseQuestMessageTask_020d9d60
+extern "C" ARM void ReleaseQuestMessageTask_020d9d60(struct Struct_020d9b34* task) {
     EnablePlayerControl_020397c0((void*)GameState::GetInstance()->GetUnknownGameObject());
     ClearFlags00(GetGameResources(), 0x10);
     ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)func_020d6c00(), 0xe);
-    void* var0 = arg0->allocator_58_.GetSignedAllocator();
-    if (var0 == NULL) return;
-    arg0->allocator_58_.Destroy();
-    func_02012da4(&gMainHeap_02114e20, var0);
+    void* block = task->allocator_58_.GetSignedAllocator();
+    if (block == NULL) return;
+    task->allocator_58_.Destroy();
+    func_02012da4(&gMainHeap_02114e20, block);
 }

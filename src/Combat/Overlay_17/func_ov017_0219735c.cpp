@@ -11,12 +11,12 @@ struct Struct_ov017_021972f8 {
     unsigned char nextSlot_8_;
 };
 
-// USA: func_ov017_0219735c
-extern "C" ARM int func_ov017_0219735c(unsigned char* arg0, unsigned short arg1) {
-	Struct_ov017_021972f8* var0 = (Struct_ov017_021972f8*)(arg0 + Enum_ov017_0219735c_17592);
-	unsigned short* var1 = var0->recentBattleIds_0_;
-	for (int var2 = 0; var2 < 4; var2++, var1++) {
-		if (*var1 == arg1) {
+// USA: IsRecentBattleId_ov017_0219735c
+extern "C" ARM int IsRecentBattleId_ov017_0219735c(unsigned char* gameResources, unsigned short battleId) {
+	Struct_ov017_021972f8* recentBattleList = (Struct_ov017_021972f8*)(gameResources + Enum_ov017_0219735c_17592);
+	unsigned short* recentBattleId = recentBattleList->recentBattleIds_0_;
+	for (int i = 0; i < 4; i++, recentBattleId++) {
+		if (*recentBattleId == battleId) {
 			return 1;
 		}
 	}

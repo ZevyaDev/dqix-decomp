@@ -63,7 +63,7 @@ extern "C" void UpdateMenuLayoutWindows_0207fc6c(struct MenuLayout_0207fc6c *men
 struct Struct_ov003_0215fce8;
 extern "C" void DrawPattyPavoMenuIcons_ov003_021604d0(struct Struct_ov003_0215fce8 *pattyMenu);
 struct Struct_ov003_0215fce8_2;
-extern "C" void func_ov003_02160b2c(struct Struct_ov003_0215fce8_2 *arg0);
+extern "C" void ResetPattyPavoMenuNextPageMarker_ov003_02160b2c(struct Struct_ov003_0215fce8_2 *pattyMenu);
 extern "C" int UpdateMemberInfoPanelTransition_ov003_02160cc0(char *pattyMenu);
 extern "C" void UpdateMemberInfoPanel_ov003_02167494(void *memberInfoPanel, int ticks);
 extern "C" void UpdatePattyMenuFontLoad_ov003_02160ec4(void *pattyMenu);
@@ -143,7 +143,7 @@ extern "C" ARM int UpdatePattyPavoMenu_ov003_0215fce8(unsigned char *pattyMenu, 
         UpdatePattyMenuMessage_ov003_02160f4c(pattyMenu);
         return 0;
     }
-    func_ov003_02160b2c((struct Struct_ov003_0215fce8_2 *) pattyMenu);
+    ResetPattyPavoMenuNextPageMarker_ov003_02160b2c((struct Struct_ov003_0215fce8_2 *) pattyMenu);
     pattyMenu[SO(0x4a6)] = 0;
     *(unsigned int *) (pattyMenu + SO(0x464)) &= ~0x4000u;
     struct YesNoWindow_020e28dc *yesNoWindow;

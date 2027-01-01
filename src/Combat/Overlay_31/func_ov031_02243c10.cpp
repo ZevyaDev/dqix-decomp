@@ -8,7 +8,7 @@ extern "C" void SetWirelessSessionState_ov031_02245528(struct Struct_02245528* w
 extern "C" int PrepareWifiSettingsAndCredentials_ov031_02212cbc(void* workBuffer);
 extern "C" void func_ov031_022434b4(void);
 extern "C" void func_ov031_022434e8(void* arg0, void* arg1);
-extern "C" void func_ov031_02211b40(void* arg0, void* arg1);
+extern "C" void SetNetworkAllocatorProcs_ov031_02211b40(void* allocate, void* freeMemory);
 
 struct Struct_ov031_02243c10 {
 	unsigned char unknown_0_[0x35];
@@ -55,7 +55,7 @@ extern "C" ARM void func_ov031_02243c10(Struct_ov031_02243c10* arg0) {
 		}
 		break;
 	case 6:
-		func_ov031_02211b40((void*)func_ov031_022434b4, (void*)func_ov031_022434e8);
+		SetNetworkAllocatorProcs_ov031_02211b40((void*)func_ov031_022434b4, (void*)func_ov031_022434e8);
 		SetWirelessSessionState_ov031_02245528((struct Struct_02245528*)arg0, 2);
 		break;
 	case 7:

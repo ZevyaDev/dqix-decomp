@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_ov031_02215af4(unsigned int);
+extern "C" int DecodeBase64Character_ov031_02215af4(unsigned int);
 
 // USA: func_ov031_02215b64
 extern "C" ARM int func_ov031_02215b64(const unsigned char* arg0, unsigned char* arg1, unsigned int arg2, unsigned int arg3) {
@@ -22,7 +22,7 @@ extern "C" ARM int func_ov031_02215b64(const unsigned char* arg0, unsigned char*
     for (var4 = 0; var4 < var6; var4 += 4) {
         var3 = 0;
         for (var8 = 0; var8 < 4; var8++) {
-            var3 |= func_ov031_02215af4(arg0[var4 + var8]) << ((3 - var8) * 6);
+            var3 |= DecodeBase64Character_ov031_02215af4(arg0[var4 + var8]) << ((3 - var8) * 6);
         }
         var0 = var3;
         for (var2 = 0; var2 < 3; var2++) {
@@ -33,7 +33,7 @@ extern "C" ARM int func_ov031_02215b64(const unsigned char* arg0, unsigned char*
         var1 = 0;
         var3 = 0;
         for (var8 = 0; var8 < var5; var8++) {
-            var3 |= func_ov031_02215af4(arg0[var6 + var8]) << ((3 - var8) * 6);
+            var3 |= DecodeBase64Character_ov031_02215af4(arg0[var6 + var8]) << ((3 - var8) * 6);
             var1 |= var3;
         }
         for (var2 = 0; var2 < var5; var2++) {

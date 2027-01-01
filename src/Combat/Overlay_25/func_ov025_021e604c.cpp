@@ -17,7 +17,7 @@ extern "C" void GetCombatantLineupPosition_02049b54(struct Struct_ov009_0218aa28
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
 extern "C" void SetCombatantLineupFacing_02049bac(unsigned char* combatant, int* rotation);
 extern "C" void RebuildEnemyAsNextMonster_ov000_02161c0c(void* battleScene, int combatantIndex);
-extern "C" void func_ov000_02167fb0(void* arg0, GameObject* arg1);
+extern "C" void AssignFreeCellToCombatant_ov000_02167fb0(void* battleScene, GameObject* combatant);
 extern "C" void ArrangeEnemyLineup_ov000_021677fc(void* battleScene);
 extern "C" void* GetBattleCamera_ov000_02160f14(void* battleScene);
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(void* battle, short* indices, int maxCount, int filterFlags);
@@ -55,7 +55,7 @@ extern "C" ARM int RunBACTPlaceCalledEnemiesCommand_ov025_021e604c(void* command
         if (calledEnemy != NULL) {
             RebuildEnemyAsNextMonster_ov000_02161c0c(battleScene, calledEnemyIndices[i]);
             SetCombatantOnBattlefield_02049f28((unsigned char*)calledEnemy);
-            func_ov000_02167fb0(battleScene, calledEnemy);
+            AssignFreeCellToCombatant_ov000_02167fb0(battleScene, calledEnemy);
             calledEnemy->obj3D_.MaybeSetRegularAnimation(gAppearAnimationName_ov025_021ef802, 1);
         }
     }

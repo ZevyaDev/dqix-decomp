@@ -107,8 +107,6 @@ extern "C" ARM int IsDQVCSaleEquipmentBagShown_ov004_021571d8(int menu) {
 #define data_ov015_02193d2c data_ov015_0219485c
 #define data_ov015_02193d38 data_ov015_02194868
 #define data_ov027_021dd8e0 data_ov027_021de1a0
-#define func_ov014_0218854c func_ov014_0218942c
-#define func_ov014_021885bc func_ov014_0218948c
 #endif
 
 extern "C" int rand(void);
@@ -179,8 +177,6 @@ extern "C" ARM void DropDQVCProgressSlimes_ov004_021571f4(void* menu, int connec
 #undef data_ov015_02193d38
 #undef data_ov027_021dd8e0
 #undef UpdateChurchMenuLoad_ov003_021594c4
-#undef func_ov014_0218854c
-#undef func_ov014_021885bc
 
 struct StringListEntry_02072a68 { short id_0_; void* pText_4_; };
 struct StringList_02072a68_2 { struct StringListEntry_02072a68* unknown_0_; short capacity_4_; };
@@ -876,7 +872,7 @@ extern "C" void ShowWirelessSignalStrength_ov004_0215781c(void*);
 struct Struct_ov004_021583a8_2;
 extern "C" int GetWirelessErrorCode_ov017_021b1ffc(Struct_ov004_021583a8_2*);
 struct Struct_ov004_021583a8_3;
-extern "C" unsigned char func_ov017_021b2010(struct Struct_ov004_021583a8_3*);
+extern "C" unsigned char GetWirelessErrorKind_ov017_021b2010(struct Struct_ov004_021583a8_3*);
 extern "C" int GetWirelessConnectionProgress_ov017_021b1fd4(void*);
 struct Struct_ov004_021583a8_4;
 extern "C" unsigned char GetWirelessSessionState_ov017_021b2024(struct Struct_ov004_021583a8_4*);
@@ -914,7 +910,7 @@ extern "C" ARM int UpdateDQVCConnection_ov004_021583a8(void* menu) {
     if (connectionStep == 2) {
         ShowWirelessSignalStrength_ov004_0215781c(menu);
         errorCode = GetWirelessErrorCode_ov017_021b1ffc((Struct_ov004_021583a8_2*)wirelessTask);
-        int errorKind = ((int)func_ov017_021b2010((Struct_ov004_021583a8_3*)wirelessTask));
+        int errorKind = ((int)GetWirelessErrorKind_ov017_021b2010((Struct_ov004_021583a8_3*)wirelessTask));
         if (errorCode > 0 && sShown4 == 0) {
             if (sShown3 == 0) {
                 errorText = messageWindow->pTextBuffer_5c_;
@@ -1023,7 +1019,7 @@ extern "C" ARM int UpdateDQVCConnection_ov004_021583a8(void* menu) {
 #endif
             if (sShown4 == 0) {
                 int reportedErrorCode = GetWirelessErrorCode_ov017_021b1ffc((Struct_ov004_021583a8_2*)wirelessTask);
-                int reportedErrorKind = ((int)func_ov017_021b2010((Struct_ov004_021583a8_3*)wirelessTask));
+                int reportedErrorKind = ((int)GetWirelessErrorKind_ov017_021b2010((Struct_ov004_021583a8_3*)wirelessTask));
                 WriteWirelessErrorText_ov004_02157374(menu, reportedErrorCode, reportedErrorKind, messageText, (int)0);
                 messageText += strlen(messageText);
             }
@@ -2251,8 +2247,8 @@ extern "C" ARM int TryEquipPurchasedDQVCItem_ov004_02159fcc(void* menu) {
         }
     }
     if (category == 7 && GetEquippedItem_02052df8((Struct_02052df8*)member, 9) == 0x4680) {
-        int hasCrossGenderEquipment;
-        if (!member) hasCrossGenderEquipment = 0;
+        int hasOtherGenderEquipment;
+        if (!member) hasOtherGenderEquipment = 0;
         else {
             Struct_ov004_0216fb18 recordIndices = data_ov004_0216fb18;
             unsigned char isEquippableByGender[2];
@@ -2269,16 +2265,16 @@ extern "C" ARM int TryEquipPurchasedDQVCItem_ov004_02159fcc(void* menu) {
                         isEquippableByGender[0] = isEquippableByMale;
                         isEquippableByGender[1] = equipData->unknown_4_.isEquippableByFemale_3_4_ ? 1 : 0;
                         if (!isEquippableByGender[memberData->gender_49c_0_]) {
-                            hasCrossGenderEquipment = 1;
+                            hasOtherGenderEquipment = 1;
                             goto checked;
                         }
                     }
                 }
             }
-            hasCrossGenderEquipment = 0;
+            hasOtherGenderEquipment = 0;
         }
     checked:
-        if (hasCrossGenderEquipment) {
+        if (hasOtherGenderEquipment) {
             QueueMenuScriptEntry_ov011_021848a0(menu, 0x23b5);
             return 0;
         }
@@ -3502,7 +3498,7 @@ extern "C" ARM int UpdateDQVCSaleConnection_ov004_0215bc9c(void* menu) {
             memcpy(messageText, reasonText, reasonLength);
 
             int errorCode = GetWirelessErrorCode_ov017_021b1ffc((Struct_ov004_021583a8_2*)wirelessTask);
-            int errorKind = func_ov017_021b2010((Struct_ov004_021583a8_3*)wirelessTask);
+            int errorKind = GetWirelessErrorKind_ov017_021b2010((Struct_ov004_021583a8_3*)wirelessTask);
             WriteWirelessErrorText_ov004_02157374(menu, errorCode, errorKind, messageText + reasonLength, 0);
             strlen(messageText + reasonLength);
             QueueMenuScriptEntry_ov011_021848a0(menu, 0x242d);
@@ -4138,7 +4134,7 @@ extern "C" ARM int func_ov004_0215c95c(void* arg0) {
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" int UpdateSaveProgress_020aad1c(void* progress, void* scratchBuffer, int saveOptions, int isQuickSave);
 extern "C" int PutDQVCItemUpForSale_ov004_0215b1d4(void* menu);
-extern "C" void* func_ov017_021b1fc0(void* arg0);
+extern "C" void* GetWirelessDownloadFileEntries_ov017_021b1fc0(void* wirelessTask);
 struct Struct_ov004_0215c974;
 extern "C" void func_ov011_02184534(struct Struct_ov004_0215c974* arg0, int arg1, int arg2);
 #if defined(jpn)
@@ -4165,7 +4161,7 @@ extern "C" ARM int SaveAfterDQVCConnection_ov004_0215c974(void* menu) {
     struct StringList_02072a68_2* stringList;
     const char* savedText;
     int savedTextLength;
-    char* fileRecord;
+    char* fileEntry;
     char* fileData;
     int i;
 
@@ -4211,16 +4207,16 @@ extern "C" ARM int SaveAfterDQVCConnection_ov004_0215c974(void* menu) {
     } else if (data_ov004_021707e0[0x14] != 0) {
         void* gameResources = GetGameResources();
         void* wirelessTask = *(void**)((char*)gameResources + Enum_ov004_0215c974_15176);
-        fileRecord = (char*)func_ov017_021b1fc0(wirelessTask);
+        fileEntry = (char*)GetWirelessDownloadFileEntries_ov017_021b1fc0(wirelessTask);
         fileData = *(char**)((char*)wirelessTask + 0x34);
 
         for (i = 0; i < 4; i++) {
-            if (strstr((char*)fileRecord + 0x88, "info")) {
-                func_ov011_02184534((struct Struct_ov004_0215c974*)menu, (int)fileData, *(int*)((char*)fileRecord + 0xac));
+            if (strstr((char*)fileEntry + 0x88, "info")) {
+                func_ov011_02184534((struct Struct_ov004_0215c974*)menu, (int)fileData, *(int*)((char*)fileEntry + 0xac));
                 break;
             }
-            fileData += *(int*)((char*)fileRecord + 0xac);
-            fileRecord += 0xb0;
+            fileData += *(int*)((char*)fileEntry + 0xac);
+            fileEntry += 0xb0;
         }
 
         if (i != 4) {

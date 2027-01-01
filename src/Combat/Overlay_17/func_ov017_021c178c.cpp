@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_ov017_021c178c
-extern "C" ARM void func_ov017_021c178c(unsigned char* arg0) {
-	arg0[1] = 1;
+// USA: EndFieldObjectReloadTask_ov017_021c178c
+extern "C" ARM void EndFieldObjectReloadTask_ov017_021c178c(unsigned char* task) {
+	task[1] = 1;
 }

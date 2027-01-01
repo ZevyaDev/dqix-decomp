@@ -65,7 +65,7 @@ void ClearCombatantAppearanceFlags_ov017_02191b40(GameResources* gameResources, 
 int* func_0202ae18();
 int IsNotLocalWirelessGuest_0202c508(int*);
 void RemovePartyMemberPanel_ov000_02174a50(Struct_ov026_021d8ba0_4*, int);
-void func_ov017_021c9b90(unsigned short, int);
+void SendBattleOwnerChange_ov017_021c9b90(unsigned short, int);
 void RemovePendingBattleJoin_ov000_0215fb04(Struct_ov000_02161e30*, int);
 void RestartBattleCommandInput_ov026_021dbf04(BattleScene_ov000_02160da0*);
 }
@@ -94,7 +94,7 @@ extern "C" ARM void RemoveMemberFromBattle_ov026_021dbd1c(BattleScene_ov000_0216
         if (IsNotLocalWirelessGuest_0202c508(wireless)) {
             ChangeBattleOwner_ov000_0216377c((Struct_ov000_0216377c*)battleScene, SetBattleOwnerIfNone_0207db58((BattleJoinRecord_0207d7f4*)battleJoinTable, battleSetup->fieldMonsterId_8_, GetProtagonistObjectIndex_020100a8(gameState)));
         } else {
-            func_ov017_021c9b90(battleSetup->fieldMonsterId_8_, memberIndex);
+            SendBattleOwnerChange_ov017_021c9b90(battleSetup->fieldMonsterId_8_, memberIndex);
         }
     }
     RemovePendingBattleJoin_ov000_0215fb04(battle, memberIndex);

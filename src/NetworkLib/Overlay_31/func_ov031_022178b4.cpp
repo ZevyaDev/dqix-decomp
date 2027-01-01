@@ -22,7 +22,7 @@ struct Struct_ov031_02217604_5 {
 
 extern "C" int FormatToSizedBuffer_020c7170(char* buffer, unsigned long bufferSize, const char* format, ...);
 extern "C" int AddFormFieldToRequest_ov031_02218604(void* request, const char* fieldKey, void* fieldValue, int valueLength);
-extern "C" int func_ov031_02218528(void* arg0, const char* arg1, const char* arg2);
+extern "C" int AddHeaderToRequest_ov031_02218528(void* request, const char* headerName, const char* headerValue);
 extern "C" int GetWideStringLength_02005aa8(void* string);
 
 extern const char gSDKVersionFormat_ov031_02249cd4[];
@@ -65,6 +65,6 @@ extern "C" ARM int AddLoginInfoToRequest_ov031_022178b4(void* request, Struct_ov
         if (AddFormFieldToRequest_ov031_02218604(request, gSSIDKey_ov031_02249d48, loginInfo->ssid_4e_, strlen(loginInfo->ssid_4e_)) != 0) return 0;
     }
     FormatToSizedBuffer_020c7170(versionText, 0x21, gUserAgentFormat_ov031_02249d50, 0x3, 1);
-    if (func_ov031_02218528(request, gUserAgentHeader_ov031_02249d68, versionText) != 0) return 0;
-    return func_ov031_02218528(request, gGameCodeHeader_ov031_02249d74, loginInfo->gameCode_15_) == 0;
+    if (AddHeaderToRequest_ov031_02218528(request, gUserAgentHeader_ov031_02249d68, versionText) != 0) return 0;
+    return AddHeaderToRequest_ov031_02218528(request, gGameCodeHeader_ov031_02249d74, loginInfo->gameCode_15_) == 0;
 }

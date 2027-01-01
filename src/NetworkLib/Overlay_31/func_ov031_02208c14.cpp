@@ -15,7 +15,7 @@ struct Struct_ov031_02208c14 {
 };
 
 extern "C" void ConvertBytesToBigNumber_ov031_0220c8d0(unsigned short* words, unsigned char* bytes, int byteCount, int wordCount);
-extern "C" void func_ov031_0220c92c(unsigned char* arg0, unsigned short* arg1, int arg2, int arg3);
+extern "C" void ConvertBigNumberToBytes_ov031_0220c92c(unsigned char* bytes, unsigned short* words, int byteCount, int wordCount);
 extern "C" unsigned int ApplySSLCalculationPriority_ov031_02207cf0();
 extern "C" void RestoreContextPriority_ov031_02207d3c(unsigned int priorPriority);
 extern "C" int GetBigNumberSign_ov031_0220bb4c(unsigned short* words, int wordCount);
@@ -77,6 +77,6 @@ extern "C" ARM void DecryptPreMasterSecret_ov031_02208c14(unsigned char* preMast
     } else {
         DivideBigNumber_ov031_0220c0dc(0, sumWords, keyWords, remainder, wordCount, workWords);
     }
-    func_ov031_0220c92c(preMasterSecret, remainder, 0x30, wordCount);
+    ConvertBigNumberToBytes_ov031_0220c92c(preMasterSecret, remainder, 0x30, wordCount);
     gIPStackFreeFunction_ov031_0224c9c0(valueWords);
 }

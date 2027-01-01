@@ -12,18 +12,18 @@ struct Struct_020ded1c {
     void* pItems_c_;
 };
 
-// USA: func_020ded1c
-extern "C" ARM int func_020ded1c(struct Struct_020ded1c* arg0, int arg1, int arg2, int arg3) {
-    void* var0 = 0;
-    int var1;
-    char* var2;
-    int var3;
-    GetItemGraphicNumberFilter_020de524(arg2, arg3, &var0);
-    if (var0 == NULL) return 0;
-    var1 = arg0->count_0_;
-    var2 = (char*)arg0->pItems_c_;
-    for (var3 = 0; var3 < var1; var3++, var2 += 0x20) {
-        if (((Type_020ded1c)var0)(var2, arg1, arg2, arg3) != 0) return (int)var2;
+// USA: FindItemByGraphicNumbers_020ded1c
+extern "C" ARM int FindItemByGraphicNumbers_020ded1c(struct Struct_020ded1c* itemTable, int fileNameLetter, int maleGraphicNumber, int femaleGraphicNumber) {
+    void* itemFilter = 0;
+    int itemCount;
+    char* item;
+    int i;
+    GetItemGraphicNumberFilter_020de524(maleGraphicNumber, femaleGraphicNumber, &itemFilter);
+    if (itemFilter == NULL) return 0;
+    itemCount = itemTable->count_0_;
+    item = (char*)itemTable->pItems_c_;
+    for (i = 0; i < itemCount; i++, item += 0x20) {
+        if (((Type_020ded1c)itemFilter)(item, fileNameLetter, maleGraphicNumber, femaleGraphicNumber) != 0) return (int)item;
     }
     return 0;
 }

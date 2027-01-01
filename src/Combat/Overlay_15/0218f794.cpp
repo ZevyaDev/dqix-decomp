@@ -17,7 +17,7 @@ struct Struct_ov015_0218f794
 #else
     char unknown_0_[0x19b0];
 #endif
-    unsigned char unknown_19b0_;
+    unsigned char isTextDrawEnabled_19b0_;
 };
 
 extern "C" Struct_ov015_0218f794* GetMessageWindow_020421a0();
@@ -44,92 +44,92 @@ extern const char gMemoryUsageFormat_ov015_02194242[];
 #define PRINT_HEAP(fmt, allocator)                                                \
     {                                                                             \
         unsigned int used = (allocator).GetSizeWithLargestBlockRemoved();         \
-        sprintf(var0, fmt, used, (allocator).GetSize());                          \
+        sprintf(text, fmt, used, (allocator).GetSize());                          \
     }
 #else
 #define PRINT_HEAP(fmt, allocator)                                                \
     {                                                                             \
         unsigned int used = (allocator).GetSizeWithLargestBlockRemoved();         \
         unsigned int size = (allocator).GetSize();                                \
-        sprintf(var0, fmt, used, size);                                           \
+        sprintf(text, fmt, used, size);                                           \
     }
 #endif
 
 #if defined(jpn)
 #define PREPARE_TEXT()                                                            \
     {                                                                             \
-        memset(var1, 0, sizeof(var1));                                            \
+        memset(glyphCodes, 0, sizeof(glyphCodes));                                            \
         Struct_ov015_0218f794* system = GetMessageWindow_020421a0();        \
         char converted[0x40];                                                     \
         __clear(converted, sizeof(converted));                                    \
-        func_02069fec(system, var0, converted);                                   \
-        ConvertTextToMessageGlyphs_02045d14(system, converted, var1, 8);                                \
+        func_02069fec(system, text, converted);                                   \
+        ConvertTextToMessageGlyphs_02045d14(system, converted, glyphCodes, 8);                                \
     }
 
 #define DRAW_LINE(y)                                                              \
     {                                                                             \
-        var2->unknown_19b0_ = 1;                                                   \
-        func_02045f3c(var2, &var1[1], 0, y, 0x7fff, 8, 0x14, 0);     \
+        messageWindow->isTextDrawEnabled_19b0_ = 1;                                                   \
+        func_02045f3c(messageWindow, &glyphCodes[1], 0, y, 0x7fff, 8, 0x14, 0);     \
     }
 #else
 #define PREPARE_TEXT()                                                            \
     {                                                                             \
-        memset(var1, 0, sizeof(var1));                                            \
+        memset(glyphCodes, 0, sizeof(glyphCodes));                                            \
         Struct_ov015_0218f794* system = GetMessageWindow_020421a0();        \
         char converted[0x40];                                                     \
         __clear(converted, sizeof(converted));                                    \
-        func_02069fec(system, var0, converted);                                   \
-        ConvertTextToMessageGlyphs_02045d14(system, converted, var1, 0);                                \
+        func_02069fec(system, text, converted);                                   \
+        ConvertTextToMessageGlyphs_02045d14(system, converted, glyphCodes, 0);                                \
     }
 
 #define DRAW_LINE(y)                                                              \
     {                                                                             \
-        var2->unknown_19b0_ = 1;                                                   \
-        func_02045f3c(var2, &var1[1], 0, y, 0x7fff, 8, 0x14, 0, 1, 0x11);     \
+        messageWindow->isTextDrawEnabled_19b0_ = 1;                                                   \
+        func_02045f3c(messageWindow, &glyphCodes[1], 0, y, 0x7fff, 8, 0x14, 0, 1, 0x11);     \
     }
 #endif
 
-// USA: func_ov015_0218f794
-extern "C" ARM void func_ov015_0218f794(Struct_ov015_0218bcb0* arg0)
+// USA: DrawViewerMemoryUsage_ov015_0218f794
+extern "C" ARM void DrawViewerMemoryUsage_ov015_0218f794(Struct_ov015_0218bcb0* model)
 {
-    char var0[0x20];
-    unsigned short var1[0x20];
+    char text[0x20];
+    unsigned short glyphCodes[0x20];
 
-    Struct_ov015_0218f794* var2 = GetMessageWindow_020421a0();
-    if (arg0->modelType_1c_ == 0 || arg0->modelType_1c_ == 1)
+    Struct_ov015_0218f794* messageWindow = GetMessageWindow_020421a0();
+    if (model->modelType_1c_ == 0 || model->modelType_1c_ == 1)
     {
-        PRINT_HEAP(gFaceMemoryUsageFormat_ov015_0219417c, arg0->pModelAllocators_8_[2]);
+        PRINT_HEAP(gFaceMemoryUsageFormat_ov015_0219417c, model->pModelAllocators_8_[2]);
         PREPARE_TEXT();
         DRAW_LINE(0);
-        PRINT_HEAP(gHairMemoryUsageFormat_ov015_02194192, arg0->pModelAllocators_8_[3]);
+        PRINT_HEAP(gHairMemoryUsageFormat_ov015_02194192, model->pModelAllocators_8_[3]);
         PREPARE_TEXT();
         DRAW_LINE(0xa);
-        PRINT_HEAP(gHelmetMemoryUsageFormat_ov015_021941a8, arg0->pModelAllocators_8_[7]);
+        PRINT_HEAP(gHelmetMemoryUsageFormat_ov015_021941a8, model->pModelAllocators_8_[7]);
         PREPARE_TEXT();
-        var2->unknown_19b0_ = 1;
+        messageWindow->isTextDrawEnabled_19b0_ = 1;
         DRAW_LINE(0x14);
-        PRINT_HEAP(gClothesMemoryUsageFormat_ov015_021941be, arg0->pModelAllocators_8_[0]);
+        PRINT_HEAP(gClothesMemoryUsageFormat_ov015_021941be, model->pModelAllocators_8_[0]);
         PREPARE_TEXT();
         DRAW_LINE(0x1e);
-        PRINT_HEAP(gArmMemoryUsageFormat_ov015_021941d4, arg0->pModelAllocators_8_[5]);
+        PRINT_HEAP(gArmMemoryUsageFormat_ov015_021941d4, model->pModelAllocators_8_[5]);
         PREPARE_TEXT();
         DRAW_LINE(0x28);
-        PRINT_HEAP(gTrousersMemoryUsageFormat_ov015_021941ea, arg0->pModelAllocators_8_[1]);
+        PRINT_HEAP(gTrousersMemoryUsageFormat_ov015_021941ea, model->pModelAllocators_8_[1]);
         PREPARE_TEXT();
         DRAW_LINE(0x32);
-        PRINT_HEAP(gShoesMemoryUsageFormat_ov015_02194200, arg0->pModelAllocators_8_[6]);
+        PRINT_HEAP(gShoesMemoryUsageFormat_ov015_02194200, model->pModelAllocators_8_[6]);
         PREPARE_TEXT();
         DRAW_LINE(0x3c);
-        PRINT_HEAP(gWeaponMemoryUsageFormat_ov015_02194216, arg0->pModelAllocators_8_[8]);
+        PRINT_HEAP(gWeaponMemoryUsageFormat_ov015_02194216, model->pModelAllocators_8_[8]);
         PREPARE_TEXT();
         DRAW_LINE(0x46);
-        PRINT_HEAP(gShieldMemoryUsageFormat_ov015_0219422c, arg0->pModelAllocators_8_[9]);
+        PRINT_HEAP(gShieldMemoryUsageFormat_ov015_0219422c, model->pModelAllocators_8_[9]);
         PREPARE_TEXT();
         DRAW_LINE(0x50);
     }
     else
     {
-        PRINT_HEAP(gMemoryUsageFormat_ov015_02194242, arg0->pModelAllocators_8_[0]);
+        PRINT_HEAP(gMemoryUsageFormat_ov015_02194242, model->pModelAllocators_8_[0]);
         PREPARE_TEXT();
         DRAW_LINE(0);
     }

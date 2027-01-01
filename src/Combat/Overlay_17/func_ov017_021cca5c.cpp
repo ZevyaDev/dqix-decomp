@@ -23,32 +23,32 @@ struct Struct_ov017_021cca5c {
 	unsigned char unknown_13_;
 };
 
-// USA: func_ov017_021cca5c
-extern "C" ARM void func_ov017_021cca5c(int arg0, int arg1) {
-	GameState* var0 = GameState::GetInstance();
-	GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg0);
-	if (!var1) return;
+// USA: SendPartyMemberVocationLevels_ov017_021cca5c
+extern "C" ARM void SendPartyMemberVocationLevels_ov017_021cca5c(int memberIndex, int isSecondHalf) {
+	GameState* gameState = GameState::GetInstance();
+	GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+	if (!partyMember) return;
 
-	unsigned char* var2 = (unsigned char*)func_02053c6c((unsigned char*)var1);
-	if (!var2) return;
+	unsigned char* memberData = (unsigned char*)func_02053c6c((unsigned char*)partyMember);
+	if (!memberData) return;
 
-	void* var3 = func_0202ae24();
+	void* packetQueue = func_0202ae24();
 
-	Struct_ov017_021cca5c var4;
-	var4.kind_0_ = 0xc;
-	var4.memberIndex_10_ = (unsigned short)arg0;
-	unsigned char var5;
-	if (arg1 == 0) {
-		var5 = 1;
-		var4.firstVocation_12_ = var5;
+	Struct_ov017_021cca5c packet;
+	packet.kind_0_ = 0xc;
+	packet.memberIndex_10_ = (unsigned short)memberIndex;
+	unsigned char firstVocation;
+	if (isSecondHalf == 0) {
+		firstVocation = 1;
+		packet.firstVocation_12_ = firstVocation;
 	} else {
-		var5 = 7;
-		var4.firstVocation_12_ = var5;
+		firstVocation = 7;
+		packet.firstVocation_12_ = firstVocation;
 	}
 
-	for (unsigned char var6 = 0; var6 < 6; var6++) {
-		var4.levels_4_[var6] = *(unsigned short*)(var2 + (var6 + var5) * 2 + 0x100 + 0x6c);
+	for (unsigned char i = 0; i < 6; i++) {
+		packet.levels_4_[i] = *(unsigned short*)(memberData + (i + firstVocation) * 2 + 0x100 + 0x6c);
 	}
 
-	QueueOutgoingPacket_0205e330(var3, &var4, 0);
+	QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

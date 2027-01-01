@@ -23,44 +23,44 @@ extern "C" void SendTalkNPCQueryOrReply_ov017_021d079c(unsigned char recipientIn
 
 struct Struct_ov017_021b996c { char unknown_0_[0x12c]; int npcId_12c_; };
 
-// USA: func_ov017_021b996c
-extern "C" ARM void func_ov017_021b996c(struct Struct_ov017_021b996c* arg0, int arg1, int arg2, unsigned char arg3, unsigned short arg4) {
-    void* var0 = func_0202ae18(arg0);
-    signed char var1 = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var0);
-    if (arg2 != var1 && arg2 != 4) return;
+// USA: AnswerTalkNPCQuery_ov017_021b996c
+extern "C" ARM void AnswerTalkNPCQuery_ov017_021b996c(struct Struct_ov017_021b996c* talkTask, int senderIndex, int targetObjectIndex, unsigned char senderObjectIndex, unsigned short npcId) {
+    void* wireless = func_0202ae18(talkTask);
+    signed char protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless);
+    if (targetObjectIndex != protagonistObjectIndex && targetObjectIndex != 4) return;
 
-    GameState* var2 = GameState::GetInstance();
-    GameObject* var3 = var2->GetGameObjectByIndex(arg1);
-    GameObject* var4 = var2->GetUnknownGameObject();
-    unsigned short var5 = ((Object3D*)((struct Struct_02039df4*)var3))->GetField06();
-    unsigned short var6 = ((Object3D*)((struct Struct_02039df4*)var4))->GetField06();
-    if (var5 != var6) {
-        SendTalkNPCQueryOrReply_ov017_021d079c(arg3, 1, 1);
+    GameState* gameState = GameState::GetInstance();
+    GameObject* senderObject = gameState->GetGameObjectByIndex(senderIndex);
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    unsigned short senderZoneId = ((Object3D*)((struct Struct_02039df4*)senderObject))->GetField06();
+    unsigned short leaderZoneId = ((Object3D*)((struct Struct_02039df4*)currentLeader))->GetField06();
+    if (senderZoneId != leaderZoneId) {
+        SendTalkNPCQueryOrReply_ov017_021d079c(senderObjectIndex, 1, 1);
         return;
     }
 
-    int var7;
-    if (arg0->npcId_12c_ != arg4 && (var7 = *(int*)((char*)var2 + Enum_ov017_021b996c_22308)) != arg4) {
-        void* var8 = GetGameResources();
-        struct Queue_02038598_5* var9 = *(struct Queue_02038598_5**)((char*)var8 + 0x3000 + Enum_ov017_021b996c_1788);
-        if (IsTypeInQueue_02046b60(var9, 4)) {
-            SendTalkNPCQueryOrReply_ov017_021d079c(arg3, 1, 0);
+    int talkTargetNPCId;
+    if (talkTask->npcId_12c_ != npcId && (talkTargetNPCId = *(int*)((char*)gameState + Enum_ov017_021b996c_22308)) != npcId) {
+        void* gameResources = GetGameResources();
+        struct Queue_02038598_5* taskQueue = *(struct Queue_02038598_5**)((char*)gameResources + 0x3000 + Enum_ov017_021b996c_1788);
+        if (IsTypeInQueue_02046b60(taskQueue, 4)) {
+            SendTalkNPCQueryOrReply_ov017_021d079c(senderObjectIndex, 1, 0);
         } else {
-            SendTalkNPCQueryOrReply_ov017_021d079c(arg3, 1, 1);
+            SendTalkNPCQueryOrReply_ov017_021d079c(senderObjectIndex, 1, 1);
         }
         return;
     }
 
-    int var10 = GetMessageWindow_020421a0();
-    if (*(int*)(var10 + Enum_ov017_021b996c_2456) != 0) {
-        SendTalkNPCQueryOrReply_ov017_021d079c(arg3, 1, 0);
+    int messageWindow = GetMessageWindow_020421a0();
+    if (*(int*)(messageWindow + Enum_ov017_021b996c_2456) != 0) {
+        SendTalkNPCQueryOrReply_ov017_021d079c(senderObjectIndex, 1, 0);
         return;
     }
 
-    unsigned char var11 = (unsigned char)GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)var0);
-    if (arg3 < var11) {
-        SendTalkNPCQueryOrReply_ov017_021d079c(arg3, 1, 1);
+    unsigned char ownProtagonistObjectIndex = (unsigned char)GetOwnProtagonistObjectIndex_0202c1a4((struct LocalWireless_0202c1a4*)wireless);
+    if (senderObjectIndex < ownProtagonistObjectIndex) {
+        SendTalkNPCQueryOrReply_ov017_021d079c(senderObjectIndex, 1, 1);
     } else {
-        SendTalkNPCQueryOrReply_ov017_021d079c(arg3, 1, 0);
+        SendTalkNPCQueryOrReply_ov017_021d079c(senderObjectIndex, 1, 0);
     }
 }

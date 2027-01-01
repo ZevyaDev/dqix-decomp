@@ -13,7 +13,7 @@ struct QueueNode_0204693c;
 extern "C" void ResetQueueNode_0204693c(struct QueueNode_0204693c* node);
 
 struct Struct_ov017_021baedc;
-extern "C" void func_ov017_021bb088(struct Struct_ov017_021baedc* arg0);
+extern "C" void ResetEventSetup_ov017_021bb088(struct Struct_ov017_021baedc* eventSetup);
 
 struct Struct_ov017_021baedc_2 { unsigned char unknown_0_0_:1; unsigned char unknown_0_1_:7; };
 
@@ -57,7 +57,7 @@ extern "C" ARM void ResetEventTask_ov017_021baedc(void* node, int isRestart) {
 	}
 	memset(eventTask + 0xc, 0, 0x68);
 	*(unsigned short*)(eventTask + 0x114 + Enum_ov017_021baedc_0) = 0;
-	func_ov017_021bb088((struct Struct_ov017_021baedc*)(eventTask + 0xd0 + Enum_ov017_021baedc_0));
+	ResetEventSetup_ov017_021bb088((struct Struct_ov017_021baedc*)(eventTask + 0xd0 + Enum_ov017_021baedc_0));
 	if (TestFlags00(GetGameResources(), 0x1000) == 0) {
 		((SafeAllocator*)(eventTask + 0x7c + Enum_ov017_021baedc_0))->ResetAllocatorPointer();
 	}

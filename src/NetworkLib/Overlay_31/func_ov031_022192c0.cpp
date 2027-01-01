@@ -77,8 +77,8 @@ extern "C" int AddFormFieldToRequest_ov031_02218604(Struct_ov031_022192c0_3* req
 extern "C" void UnpackWifiCredentials_ov031_0221ae00(Struct_ov031_022192c0* credentials);
 extern "C" int CreateAndStartAccountRequest_ov031_022167c8(Struct_ov031_0224e640* accountParameters, Struct_ov031_022192c0_3* request);
 extern "C" void func_ov031_02216a84();
-extern "C" int func_ov031_02216ab4();
-extern "C" void func_ov031_02216b00(int* arg0);
+extern "C" int GetAccountRequestStatus_ov031_02216ab4();
+extern "C" void CopyAndNormalizeAccountResult_ov031_02216b00(int* accountResult);
 extern "C" void ReleaseAccountRequest_ov031_02216a2c();
 extern "C" int DecodeHTTPResponseValue_ov031_02218e84(void* request, int label, char* decodedText, int bufferSize);
 extern "C" int func_ov031_02218710(Struct_ov031_022192c0_3* arg0, char* arg1);
@@ -236,12 +236,12 @@ extern "C" ARM void RunConnectionTest_ov031_022192c0(void) {
                 goto done;
             }
             func_ov031_02216a84();
-            if (func_ov031_02216ab4() != 0x15) {
-                if (func_ov031_02216ab4() == 9) {
+            if (GetAccountRequestStatus_ov031_02216ab4() != 0x15) {
+                if (GetAccountRequestStatus_ov031_02216ab4() == 9) {
                     G.pTestState_0_->errorCode_1004_ = -1;
                 } else {
-                    func_ov031_02216b00(accountResult);
-                    if (G.unknown_c_ == 1 && (accountResult[0] == (int)0xffffa4fa || func_ov031_02216ab4() == 0xb)) {
+                    CopyAndNormalizeAccountResult_ov031_02216b00(accountResult);
+                    if (G.unknown_c_ == 1 && (accountResult[0] == (int)0xffffa4fa || GetAccountRequestStatus_ov031_02216ab4() == 0xb)) {
                         G.pTestState_0_->errorCode_1004_ = 0;
                         ReleaseAccountRequest_ov031_02216a2c();
                         func_ov031_0221a1d4(0xb);

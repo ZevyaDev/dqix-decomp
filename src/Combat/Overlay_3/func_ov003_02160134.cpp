@@ -28,12 +28,12 @@ extern "C" void DrawMenuLayoutWindows_0207fd00(struct MenuLayout_0207fd00* menuL
 extern "C" void FillBGUnderMenuLayoutWindows_0207fe80(void* menuLayout, int fillBGIndex, int windowBGIndex, int screenEntry);
 struct MenuLayout_0207fd44_2;
 extern "C" void FlushMenuLayoutBGScreenData_0207fd44(struct MenuLayout_0207fd44_2* menuLayout);
-extern "C" void func_ov003_02166fc4(void* arg0);
+extern "C" void DrawPattyPavoMenuBG_ov003_02166fc4(void* pattyMenu);
 struct YesNoWindow_020e28dc;
 extern "C" int IsYesNoWindowOpen_020e28dc(struct YesNoWindow_020e28dc* yesNoWindow);
 struct YesNoWindow_020e2794_2;
 extern "C" void DrawYesNoWindow_020e2794(struct YesNoWindow_020e2794_2* yesNoWindow, void* spriteSet);
-extern "C" void func_ov003_0216039c(void* arg0);
+extern "C" void DrawPattyPavoMenuCursor_ov003_0216039c(void* pattyMenu);
 struct Struct_ov003_02160134;
 extern "C" void DrawMemberInfoPanel_ov003_02167548(struct Struct_ov003_02160134* memberInfoPanel);
 struct SpriteList_0205a254;
@@ -52,12 +52,12 @@ extern "C" ARM void DrawPattyPavoMenu_ov003_02160134(char* pattyMenu) {
         FillBGUnderMenuLayoutWindows_0207fe80(menuLayout, 1, 2, 1);
         FlushMenuLayoutBGScreenData_0207fd44((struct MenuLayout_0207fd44_2*)menuLayout);
     }
-    func_ov003_02166fc4(pattyMenu);
+    DrawPattyPavoMenuBG_ov003_02166fc4(pattyMenu);
 
     if (*(void**)(pattyMenu + Enum_ov003_02160134_912) != 0 && IsYesNoWindowOpen_020e28dc((struct YesNoWindow_020e28dc*)*(void**)(pattyMenu + Enum_ov003_02160134_912)) != 0) {
         DrawYesNoWindow_020e2794((struct YesNoWindow_020e2794_2*)*(void**)(pattyMenu + Enum_ov003_02160134_912), pattyMenu + Enum_ov003_02160134_820);
     }
-    func_ov003_0216039c(pattyMenu);
+    DrawPattyPavoMenuCursor_ov003_0216039c(pattyMenu);
 
     if (*(struct Struct_ov003_02160134**)(pattyMenu + Enum_ov003_02160134_792) != 0) {
         DrawMemberInfoPanel_ov003_02167548(*(struct Struct_ov003_02160134**)(pattyMenu + Enum_ov003_02160134_792));

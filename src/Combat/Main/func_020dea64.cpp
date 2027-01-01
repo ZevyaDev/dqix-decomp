@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 
 extern "C" int LoadItemFileTable_020de6c8(void* fileTable, void* fileData, void* fileSize);
-extern "C" int func_020df374(void* arg0, void* arg1, void* arg2, void* arg3, int arg4, int arg5, int arg6);
+extern "C" int FillItemTableByCategoriesAndSubcategories_020df374(void* allocator, void* itemTable, void* fileTable, void* categories, int categoryCount, int subcategories, int subcategoryCount);
 
 struct ItemTable_020dea64 {
     unsigned short count_0_;
@@ -18,7 +18,7 @@ extern "C" ARM int LoadItemTableByCategories_020dea64(ItemTable_020dea64* itemTa
     }
     char fileTable[0x14];
     LoadItemFileTable_020de6c8(fileTable, fileData, fileSize);
-    int isLoaded = func_020df374(allocator, itemTable, fileTable, categories, categoryCount, 0, 0);
+    int isLoaded = FillItemTableByCategoriesAndSubcategories_020df374(allocator, itemTable, fileTable, categories, categoryCount, 0, 0);
     unsigned char isSorted;
     if (isLoaded != 0 && itemTable->count_0_ > 1) {
         isSorted = 1;

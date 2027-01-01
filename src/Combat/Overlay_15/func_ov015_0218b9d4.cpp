@@ -3,26 +3,26 @@
 struct Struct_ov015_0218b5c8 {
 	int pLabel_0_;
 	int pFileName_4_;
-	unsigned short unknown_8_;
-	unsigned char unknown_a_;
-	unsigned char unknown_b_;
+	unsigned short entryId_8_;
+	unsigned char menuPage_a_;
+	unsigned char nextMenuPage_b_;
 };
 
 struct Struct_ov015_0218b9d4 {
-	Struct_ov015_0218b5c8* unknown_0_;
+	Struct_ov015_0218b5c8* pEntries_0_;
 	int unknown_4_;
-	int unknown_8_;
+	int entryCount_8_;
 };
 
-// USA: func_ov015_0218b9d4
-extern "C" ARM void func_ov015_0218b9d4(struct Struct_ov015_0218b9d4* arg0, struct Struct_ov015_0218b5c8* arg1) {
-	int var0 = arg0->unknown_8_;
-	Struct_ov015_0218b5c8* var1;
-	arg0->unknown_8_ = var0 + 1;
-	var1 = arg0->unknown_0_ + var0;
-	var1->pLabel_0_ = arg1->pLabel_0_;
-	var1->pFileName_4_ = arg1->pFileName_4_;
-	var1->unknown_8_ = arg1->unknown_8_;
-	var1->unknown_a_ = arg1->unknown_a_;
-	var1->unknown_b_ = arg1->unknown_b_;
+// USA: AppendViewerMenuEntry_ov015_0218b9d4
+extern "C" ARM void AppendViewerMenuEntry_ov015_0218b9d4(struct Struct_ov015_0218b9d4* menuTables, struct Struct_ov015_0218b5c8* menuEntry) {
+	int entryIndex = menuTables->entryCount_8_;
+	Struct_ov015_0218b5c8* newEntry;
+	menuTables->entryCount_8_ = entryIndex + 1;
+	newEntry = menuTables->pEntries_0_ + entryIndex;
+	newEntry->pLabel_0_ = menuEntry->pLabel_0_;
+	newEntry->pFileName_4_ = menuEntry->pFileName_4_;
+	newEntry->entryId_8_ = menuEntry->entryId_8_;
+	newEntry->menuPage_a_ = menuEntry->menuPage_a_;
+	newEntry->nextMenuPage_b_ = menuEntry->nextMenuPage_b_;
 }

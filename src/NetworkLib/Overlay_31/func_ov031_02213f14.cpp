@@ -34,7 +34,7 @@ struct Struct_ov031_02213f14_2 {
 };
 
 extern "C" int GetKeyedSSIDIndex_ov031_02213800(Struct_ov031_02213f14* accessPoint);
-extern "C" int func_ov031_022145b4(Struct_ov031_02213f14* arg0);
+extern "C" int GetFreeSpotSSIDIndex_ov031_022145b4(Struct_ov031_02213f14* accessPoint);
 extern "C" int strncmp(const void*, const void*, unsigned int);
 
 // USA: func_ov031_02213f14
@@ -60,7 +60,7 @@ extern "C" ARM unsigned char func_ov031_02213f14(Struct_ov031_02213f14_2* arg0) 
 				var1 = 0;
 			}
 		} else if (var0->unknown_a_ == 8) {
-			var1 = func_ov031_022145b4(var0);
+			var1 = GetFreeSpotSSIDIndex_ov031_022145b4(var0);
 			if (var1 != 0) {
 				var3++;
 			} else {

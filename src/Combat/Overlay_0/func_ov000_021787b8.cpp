@@ -34,7 +34,7 @@ struct Struct_ov000_021787b8_3 {
 struct Struct_ov000_021787b8_4 {
     char unknown_0_[0x188];
     Struct_ov000_021787b8_2 windowManager_188_;
-    Struct_ov000_021787b8_3 unknown_244_;
+    Struct_ov000_021787b8_3 keyMenuCursor_244_;
 };
 
 extern "C" Struct_ov000_02178074_4* GetMessageWindow_020421a0();
@@ -59,48 +59,48 @@ struct Struct_ov000_021787b8 {
     int y_48_;
 };
 
-// USA: func_ov000_021787b8
-extern "C" ARM void func_ov000_021787b8(Struct_ov000_021787b8_4* arg0, struct Struct_ov000_021787b8* arg1, int arg2, int arg3) {
-    if (arg1 == 0) {
+// USA: OpenPanelEnemyTargetMenu_ov000_021787b8
+extern "C" ARM void OpenPanelEnemyTargetMenu_ov000_021787b8(Struct_ov000_021787b8_4* battleUI, struct Struct_ov000_021787b8* panel, int panelCount, int enemyTargetCount) {
+    if (panel == 0) {
         return;
     }
-    int var0 = arg1->x_44_;
-    int var1 = arg1->y_48_;
-    int var2 = CountListedEnemyGroups_ov000_0217538c(arg0);
-    int var3 = GetListedEnemyGroupRow_ov000_021753d8(arg0, arg1->enemyTargetSlot_1d_);
-    ConfigurePanelMenuCursors_ov000_0217ab8c(arg1, arg2, arg3);
-    Struct_ov000_021787b8_2* var4 = &arg0->windowManager_188_;
+    int panelX = panel->x_44_;
+    int panelY = panel->y_48_;
+    int groupCount = CountListedEnemyGroups_ov000_0217538c(battleUI);
+    int groupRow = GetListedEnemyGroupRow_ov000_021753d8(battleUI, panel->enemyTargetSlot_1d_);
+    ConfigurePanelMenuCursors_ov000_0217ab8c(panel, panelCount, enemyTargetCount);
+    Struct_ov000_021787b8_2* windowManager = &battleUI->windowManager_188_;
 #if defined(jpn)
-    var4->nextWidth_a0_ = 1;
+    windowManager->nextWidth_a0_ = 1;
 #else
-    var4->nextWidth_a0_ = 0x10;
+    windowManager->nextWidth_a0_ = 0x10;
 #endif
-    var4->nextHeight_a2_ = 1;
-    var4->nextX_a4_ = (var0 >> 3) + 0xe;
+    windowManager->nextHeight_a2_ = 1;
+    windowManager->nextX_a4_ = (panelX >> 3) + 0xe;
 #if defined(jpn)
-    var4->nextY_a6_ = (var1 >> 3) + 1;
+    windowManager->nextY_a6_ = (panelY >> 3) + 1;
 #else
-    var4->nextY_a6_ = var1 >> 3;
+    windowManager->nextY_a6_ = panelY >> 3;
 #endif
-    var4->nextTextX_a8_ = 0xc;
-    var4->nextTextY_aa_ = 6;
-    var4->nextCharacterAdvance_ac_ = 0xa;
-    var4->nextLineHeight_ae_ = 0x10;
-    var4->nextWindowId_b1_ = 0xe;
-    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)&arg0->unknown_244_, 1, var2, 0);
-    arg0->unknown_244_.pageCount_4_ = 1;
-    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)&arg0->unknown_244_, var2);
-    SetMenuCursorIndex_0205bb04(&arg0->unknown_244_, var3);
-    char* var5 = GetMessageWindow_020421a0()->pTextBuffer_5c_;
+    windowManager->nextTextX_a8_ = 0xc;
+    windowManager->nextTextY_aa_ = 6;
+    windowManager->nextCharacterAdvance_ac_ = 0xa;
+    windowManager->nextLineHeight_ae_ = 0x10;
+    windowManager->nextWindowId_b1_ = 0xe;
+    SetMenuCursorGrid_0205ba68((struct MenuCursor_0205ba68*)&battleUI->keyMenuCursor_244_, 1, groupCount, 0);
+    battleUI->keyMenuCursor_244_.pageCount_4_ = 1;
+    SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)&battleUI->keyMenuCursor_244_, groupCount);
+    SetMenuCursorIndex_0205bb04(&battleUI->keyMenuCursor_244_, groupRow);
+    char* textBuffer = GetMessageWindow_020421a0()->pTextBuffer_5c_;
 #if defined(jpn)
-    memset(var5, 0, 0x800);
+    memset(textBuffer, 0, 0x800);
 #else
-    memset(var5, 0, 0x960);
+    memset(textBuffer, 0, 0x960);
 #endif
-    BuildPanelEnemyTargetListText_ov000_02178938(arg0, arg1, arg3, var5);
+    BuildPanelEnemyTargetListText_ov000_02178938(battleUI, panel, enemyTargetCount, textBuffer);
 #if defined(jpn)
-    OpenTextWindow_0205d304(var4, var5, 0, 1, 0, 1, 0);
+    OpenTextWindow_0205d304(windowManager, textBuffer, 0, 1, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(var4, var5, 0, 1, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(windowManager, textBuffer, 0, 1, 0, 1, 0, 0);
 #endif
 }

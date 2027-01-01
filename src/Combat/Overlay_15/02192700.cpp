@@ -34,7 +34,7 @@ struct Struct_ov015_02192700_4 {
 };
 
 struct Struct_ov015_0218bb14 { char* pName_0_; int pFirstEntry_4_; };
-struct Struct_ov015_0218bb14_2 { void* unknown_0_; struct Struct_ov015_0218bb14* unknown_4_; void* unknown_8_; int presetCount_c_; };
+struct Struct_ov015_0218bb14_2 { void* unknown_0_; struct Struct_ov015_0218bb14* pPresets_4_; void* unknown_8_; int presetCount_c_; };
 
 struct Struct_ov015_02192700_5 {
     char* pLabel_0_;
@@ -97,7 +97,7 @@ extern "C" void InitTextMenuEntry_0202949c(char*);
 struct Struct_0202a944_2;
 struct Struct_0202a944;
 extern "C" void AddTextMenuEntry_0202a944(Struct_0202a944_2*, Struct_0202a944*);
-extern "C" struct Struct_ov015_0218bb14* func_ov015_0218bb14(struct Struct_ov015_0218bb14_2* arg0, int arg1);
+extern "C" struct Struct_ov015_0218bb14* GetViewerPreset_ov015_0218bb14(struct Struct_ov015_0218bb14_2* menuTables, int presetIndex);
 extern "C" struct Struct_ov015_02192700_5* FindViewerMenuEntry_ov015_02193160(struct Struct_ov015_02192700_8* scene, int menuPage, int* entryIndex);
 struct Struct_0206f01c_2;
 extern "C" struct Struct_ov015_02192700_6* FindMonsterData_0206f4f0(Struct_0206f01c_2*, int);
@@ -342,7 +342,7 @@ extern "C" ARM void BuildViewerMenu_ov015_02192700(struct Struct_ov015_02192700_
         } else if (scene->menuPage_1a4_ == 40) {
             scene->pMenuEntries_344_ = (struct Struct_ov015_02192700*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, scene->menuTables_3c_.presetCount_c_ * sizeof(struct Struct_ov015_02192700));
             for (; i < scene->menuTables_3c_.presetCount_c_; i++) {
-                struct Struct_ov015_0218bb14* preset = func_ov015_0218bb14(&scene->menuTables_3c_, i);
+                struct Struct_ov015_0218bb14* preset = GetViewerPreset_ov015_0218bb14(&scene->menuTables_3c_, i);
                 InitTextMenuEntry_0202949c((char*)&scene->pMenuEntries_344_[i]);
                 SetTextMenuEntryText_020294cc(&scene->pMenuEntries_344_[i], preset->pName_0_);
                 AddTextMenuEntry_0202a944((Struct_0202a944_2*)&scene->textMenu_2c4_, (Struct_0202a944*)&scene->pMenuEntries_344_[i]);

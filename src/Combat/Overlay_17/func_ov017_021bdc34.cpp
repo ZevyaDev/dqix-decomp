@@ -36,8 +36,8 @@ struct Struct_ov017_021bdc34_3 {
     unsigned char step_10_;
     unsigned char appearanceMode_11_;
 };
-extern "C" Struct_ov017_021bdc34* func_ov017_021a11b4(Struct_ov017_0218f064_6*);
-extern "C" void func_ov017_021bdb78(int);
+extern "C" Struct_ov017_021bdc34* FindFreePartyMemberSlot_ov017_021a11b4(Struct_ov017_0218f064_6*);
+extern "C" void ApplyWingsAndHaloTint_ov017_021bdb78(int);
 extern "C" void TintPartyMemberPalettes_ov017_0218fcf8(int, int, int);
 extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(void*, int, int, int, int);
 #if defined(jpn)
@@ -56,7 +56,7 @@ extern "C" ARM void UpdateWingsAndHaloTask_ov017_021bdc34(Struct_ov017_021bdc34_
     BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
     Struct_020236dc_2* partyMemberBase = (Struct_020236dc_2*)GetPartyMemberBaseByIndex_0200ff1c(gameState, 0);
     if (partyMemberBase == 0) return;
-    Struct_ov017_021bdc34* freeSlot = func_ov017_021a11b4((Struct_ov017_0218f064_6*)gameResources);
+    Struct_ov017_021bdc34* freeSlot = FindFreePartyMemberSlot_ov017_021a11b4((Struct_ov017_0218f064_6*)gameResources);
     if (freeSlot == 0) {
         task->isFinished_1_ = 1;
         return;
@@ -144,7 +144,7 @@ extern "C" ARM void UpdateWingsAndHaloTask_ov017_021bdc34(Struct_ov017_021bdc34_
         }
         if (!isLoading) task->step_10_ = 2;
     } else if (task->step_10_ == 2) {
-        if (task->appearanceMode_11_ == 1) func_ov017_021bdb78(0);
+        if (task->appearanceMode_11_ == 1) ApplyWingsAndHaloTint_ov017_021bdb78(0);
         else {
             partyMemberBase->obj3D_.unknown_9c_ = 0;
             TintPartyMemberPalettes_ov017_0218fcf8((int)gameResources, 0, 0);

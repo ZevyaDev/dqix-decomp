@@ -1,14 +1,14 @@
 #include <globaldefs.h>
 
-extern "C" void* func_ov023_021e1ca8(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void* TakeNextItemSortListEntryByName_ov023_021e1ca8(void* sortList, int categoryGroup, int category, int subcategory);
 
 // USA: func_ov023_021e1b5c
 extern "C" ARM void func_ov023_021e1b5c(void* arg0, int arg1, int arg2, int arg3) {
-	void* var0 = func_ov023_021e1ca8(arg0, arg1, arg2, arg3);
+	void* var0 = TakeNextItemSortListEntryByName_ov023_021e1ca8(arg0, arg1, arg2, arg3);
 	if (var0 == 0) return;
 	*(void**)arg0 = var0;
 	while (var0 != 0) {
-		void* var1 = func_ov023_021e1ca8(arg0, arg1, arg2, arg3);
+		void* var1 = TakeNextItemSortListEntryByName_ov023_021e1ca8(arg0, arg1, arg2, arg3);
 		*(void**)var0 = var1;
 		var0 = var1;
 	}

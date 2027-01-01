@@ -12,12 +12,12 @@ struct Struct_ov003_0215e824 {
 	short keyCount_6_;               // 0x6
 };
 
-// USA: func_ov003_0215e824
-extern "C" ARM struct Struct_ov003_0215e824_2* func_ov003_0215e824(struct Struct_ov003_0215e824* arg0, int arg1) {
-	struct Struct_ov003_0215e824_2* var0 = arg0->pKeys_0_;
-	int var1 = arg0->keyCount_6_;
-	for (int var2 = 0; var2 < var1; var2++, var0++) {
-		if (var0->keyId_10_ == arg1) return var0;
+// USA: FindKeyById_ov003_0215e824
+extern "C" ARM struct Struct_ov003_0215e824_2* FindKeyById_ov003_0215e824(struct Struct_ov003_0215e824* keyList, int keyId) {
+	struct Struct_ov003_0215e824_2* key = keyList->pKeys_0_;
+	int keyCount = keyList->keyCount_6_;
+	for (int i = 0; i < keyCount; i++, key++) {
+		if (key->keyId_10_ == keyId) return key;
 	}
 	return NULL;
 }

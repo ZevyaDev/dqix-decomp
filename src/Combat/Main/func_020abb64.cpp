@@ -14,7 +14,7 @@ struct Struct_020abb64_4 { char unknown_0_[IS_JPN ? 0x543c : 0x569c]; Struct_020
 extern "C" char* GetPartyMemberDataByIndex_020108d8(char*, int);
 extern "C" void InitPartyMemberData_02082828(char*);
 extern "C" int ClearSaveHeader_020aba5c(int);
-extern "C" int func_020abae8(int);
+extern "C" int ClearWifiSaveBlock_020abae8(int);
 extern "C" void InitParty_0208660c(char*);
 // USA: ClearSaveData_020abb64
 extern "C" ARM int ClearSaveData_020abb64() {
@@ -22,8 +22,8 @@ extern "C" ARM int ClearSaveData_020abb64() {
     for (int i = 0;i < 4;i++) { char* memberData = GetPartyMemberDataByIndex_020108d8((char*)gameState, i); if (memberData) InitPartyMemberData_02082828(memberData); }
     if (!ClearSaveHeader_020aba5c(0)) return 0;
     if (!ClearSaveHeader_020aba5c(1)) return 0;
-    if (!func_020abae8(0)) return 0;
-    if (!func_020abae8(1)) return 0;
+    if (!ClearWifiSaveBlock_020abae8(0)) return 0;
+    if (!ClearWifiSaveBlock_020abae8(1)) return 0;
     Struct_020abb64_4* gameStateView = (Struct_020abb64_4*)gameState;
     gameStateView->profile_569c_.unknown_0_.birthYear_0_0_ = 2000;
     gameStateView->profile_569c_.unknown_0_.birthMonth_1_4_ = 1;

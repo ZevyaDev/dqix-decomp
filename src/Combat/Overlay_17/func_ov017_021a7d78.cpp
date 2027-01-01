@@ -25,25 +25,25 @@ struct Struct_ov017_021a7c94 {
 	int pItemPluralText_4c_;
 };
 
-// USA: func_ov017_021a7d78
-extern "C" ARM void func_ov017_021a7d78(Struct_ov017_021a7c94* arg0) {
-	ResetQueueNode_0204693c((QueueNode_0204693c*)arg0);
-	arg0->unknown_0_ = 0x41;
-	arg0->unknown_8_.ResetAllocatorPointer();
-	arg0->unknown_1c_ = 0;
-	arg0->unknown_20_ = 0;
-	arg0->unknown_24_ = 0;
-	arg0->unknown_28_ = -1;
-	arg0->unknown_2c_ = 0;
-	arg0->itemId_30_ = -1;
-	arg0->partyMemberIndex_34_ = -1;
-	arg0->waitTime_38_ = 0;
-	arg0->unknown_3a_ = 0;
+// USA: ResetItemTransferReceiveTask_ov017_021a7d78
+extern "C" ARM void ResetItemTransferReceiveTask_ov017_021a7d78(Struct_ov017_021a7c94* task) {
+	ResetQueueNode_0204693c((QueueNode_0204693c*)task);
+	task->unknown_0_ = 0x41;
+	task->unknown_8_.ResetAllocatorPointer();
+	task->unknown_1c_ = 0;
+	task->unknown_20_ = 0;
+	task->unknown_24_ = 0;
+	task->unknown_28_ = -1;
+	task->unknown_2c_ = 0;
+	task->itemId_30_ = -1;
+	task->partyMemberIndex_34_ = -1;
+	task->waitTime_38_ = 0;
+	task->unknown_3a_ = 0;
 #if !defined(jpn)
-	arg0->pItemNoun_3c_ = 0;
-	arg0->pMemberNoun_40_ = 0;
-	arg0->pVocationNoun_44_ = 0;
-	arg0->pItemSingularText_48_ = 0;
-	arg0->pItemPluralText_4c_ = 0;
+	task->pItemNoun_3c_ = 0;
+	task->pMemberNoun_40_ = 0;
+	task->pVocationNoun_44_ = 0;
+	task->pItemSingularText_48_ = 0;
+	task->pItemPluralText_4c_ = 0;
 #endif
 }

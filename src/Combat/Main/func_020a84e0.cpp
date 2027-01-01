@@ -46,7 +46,7 @@ struct Struct_020a84e0 {
 };
 extern "C" void StopOccupyingZoneFeature_020a8874(struct Struct_020a84e0* mechanism);
 extern "C" void SwapZoneFeatureEntriesByOccupancy_020a88e8(void* mechanism);
-extern "C" void func_020aeb34(void);
+extern "C" void UpdateGortressCirclingNPCs_020aeb34(void);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 
 // USA: UpdateZoneMechanisms_020a84e0
@@ -117,5 +117,5 @@ extern "C" ARM void UpdateZoneMechanisms_020a84e0() {
     if (func_0206dfb0(flagManager, (unsigned char*)flagManager + 0x8c, 0x384) == 0) {
         return;
     }
-    func_020aeb34();
+    UpdateGortressCirclingNPCs_020aeb34();
 }

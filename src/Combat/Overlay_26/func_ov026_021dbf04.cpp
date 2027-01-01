@@ -77,7 +77,7 @@ extern "C" int func_ov000_02160fd4(void* battleScene, int flags);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 extern "C" void* func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
-extern "C" void func_ov000_02176038(Struct_ov000_02176038* arg0);
+extern "C" void ReleaseBattleUICallToArms_ov000_02176038(Struct_ov000_02176038* battleUI);
 
 extern "C" {
 void* memset(void*, int, unsigned int);
@@ -119,5 +119,5 @@ extern "C" ARM void RestartBattleCommandInput_ov026_021dbf04(BattleScene_ov000_0
         SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x2000000);
     }
     SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), battleScene->unknown_7738_);
-    func_ov000_02176038((Struct_ov000_02176038*)&battleScene->unknown_3760_);
+    ReleaseBattleUICallToArms_ov000_02176038((Struct_ov000_02176038*)&battleScene->unknown_3760_);
 }

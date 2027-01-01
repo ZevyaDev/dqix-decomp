@@ -16,33 +16,33 @@ extern "C" void DrawGameObject_02032fdc(Struct_020ae074*, int, int);
 extern "C" void SetObject3DRotation_0203db34(unsigned char*, int, int, int);
 extern "C" void DrawStarflightShadow_020ae20c(void*, Struct_02040774_2*, int*, int);
 
-// USA: func_020ae074
-extern "C" ARM void func_020ae074(Struct_020ae074* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    Vector3fix var1 = arg0->position_;
-    var1.y += arg0->swayOffset_150_;
-    arg0->position_ = var1;
-    DrawGameObject_02032fdc(arg0, 1, 0);
-    GameObject* var2 = var0->GetGameObjectByIndex(0xcb);
-    if (var2) {
-        arg0->middlePosition_164_.y += arg0->swayOffset_150_;
-        var2->obj3D_.position_ = arg0->middlePosition_164_;
-        SetObject3DRotation_0203db34((unsigned char*)var2, 0, arg0->middleFacing_170_, 0);
-        var2->obj3D_.Draw(true);
-        arg0->middlePosition_164_.y -= arg0->swayOffset_150_;
-        arg0->rearPosition_174_.y += arg0->swayOffset_150_;
-        var2->obj3D_.position_ = arg0->rearPosition_174_;
-        SetObject3DRotation_0203db34((unsigned char*)var2, 0, arg0->rearFacing_180_, 0);
-        var2->obj3D_.Draw(true);
-        arg0->rearPosition_174_.y -= arg0->swayOffset_150_;
+// USA: DrawStarflightCarsAndShadows_020ae074
+extern "C" ARM void DrawStarflightCarsAndShadows_020ae074(Struct_020ae074* starflight) {
+    GameState* gameState = GameState::GetInstance();
+    Vector3fix position = starflight->position_;
+    position.y += starflight->swayOffset_150_;
+    starflight->position_ = position;
+    DrawGameObject_02032fdc(starflight, 1, 0);
+    GameObject* trailingCar = gameState->GetGameObjectByIndex(0xcb);
+    if (trailingCar) {
+        starflight->middlePosition_164_.y += starflight->swayOffset_150_;
+        trailingCar->obj3D_.position_ = starflight->middlePosition_164_;
+        SetObject3DRotation_0203db34((unsigned char*)trailingCar, 0, starflight->middleFacing_170_, 0);
+        trailingCar->obj3D_.Draw(true);
+        starflight->middlePosition_164_.y -= starflight->swayOffset_150_;
+        starflight->rearPosition_174_.y += starflight->swayOffset_150_;
+        trailingCar->obj3D_.position_ = starflight->rearPosition_174_;
+        SetObject3DRotation_0203db34((unsigned char*)trailingCar, 0, starflight->rearFacing_180_, 0);
+        trailingCar->obj3D_.Draw(true);
+        starflight->rearPosition_174_.y -= starflight->swayOffset_150_;
     }
-    GameObject* var3 = var0->GetGameObjectByIndex(0xcc);
-    Vector3fix var4 = arg0->position_;
-    DrawStarflightShadow_020ae20c(arg0, (Struct_02040774_2*)var3, &var4.x, arg0->targetFacing_ae_);
-    GameObject* var5 = var0->GetGameObjectByIndex(0xcd);
-    DrawStarflightShadow_020ae20c(arg0, (Struct_02040774_2*)var5, &arg0->middlePosition_164_.x, arg0->middleFacing_170_);
-    DrawStarflightShadow_020ae20c(arg0, (Struct_02040774_2*)var5, &arg0->rearPosition_174_.x, arg0->rearFacing_180_);
-    var1 = arg0->position_;
-    var1.y -= arg0->swayOffset_150_;
-    arg0->position_ = var1;
+    GameObject* frontCarShadow = gameState->GetGameObjectByIndex(0xcc);
+    Vector3fix shadowPosition = starflight->position_;
+    DrawStarflightShadow_020ae20c(starflight, (Struct_02040774_2*)frontCarShadow, &shadowPosition.x, starflight->targetFacing_ae_);
+    GameObject* trailingCarShadow = gameState->GetGameObjectByIndex(0xcd);
+    DrawStarflightShadow_020ae20c(starflight, (Struct_02040774_2*)trailingCarShadow, &starflight->middlePosition_164_.x, starflight->middleFacing_170_);
+    DrawStarflightShadow_020ae20c(starflight, (Struct_02040774_2*)trailingCarShadow, &starflight->rearPosition_174_.x, starflight->rearFacing_180_);
+    position = starflight->position_;
+    position.y -= starflight->swayOffset_150_;
+    starflight->position_ = position;
 }

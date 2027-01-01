@@ -32,7 +32,7 @@ struct Struct_ov017_021a3b40;
 extern "C" void func_ov017_021a9998(Struct_ov017_021a3b40* arg0);
 extern "C" void DrawStarflightPromptTask2D_ov017_021a7998(void* task);
 struct Struct_020dae68;
-extern "C" void func_020dae68(Struct_020dae68* arg0);
+extern "C" void DrawRoomSelectTask2D_020dae68(Struct_020dae68* task);
 
 // USA: func_ov017_021a3b40
 extern "C" ARM void func_ov017_021a3b40(void* arg0, void* arg1) {
@@ -122,7 +122,7 @@ extern "C" ARM void func_ov017_021a3b40(void* arg0, void* arg1) {
 		DrawStarflightPromptTask2D_ov017_021a7998(arg1);
 		break;
 	case 0x4b:
-		func_020dae68((Struct_020dae68*)arg1);
+		DrawRoomSelectTask2D_020dae68((Struct_020dae68*)arg1);
 		break;
 	}
 }

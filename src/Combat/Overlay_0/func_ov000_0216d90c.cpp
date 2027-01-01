@@ -9,44 +9,44 @@ extern "C" void SetBattleCameraAnchor_ov000_0216d530(void* camera, int objectInd
 
 extern int gBattleCameraYawTable_ov000_021832a4[8];
 
-// USA: func_ov000_0216d90c
-extern "C" ARM void func_ov000_0216d90c(unsigned char* arg0, int arg1) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = var0->GetGameObjectByIndex(arg1);
-    if (var1 == NULL) {
+// USA: AimBattleCameraAtActor_ov000_0216d90c
+extern "C" ARM void AimBattleCameraAtActor_ov000_0216d90c(unsigned char* camera, int actorIndex) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* actor = gameState->GetGameObjectByIndex(actorIndex);
+    if (actor == NULL) {
         return;
     }
-    GameObject* var2 = var0->GetGameObjectByIndex(arg0[0x263]);
-    if (var2 == NULL) {
+    GameObject* target = gameState->GetGameObjectByIndex(camera[0x263]);
+    if (target == NULL) {
         return;
     }
-    fix32_t var3 = var1->obj3D_.GetHeight();
-    fix32_t var4 = var2->obj3D_.GetHeight();
-    int var5;
-    if (var4 < var3 && 2.0f <= var3) {
-        var5 = 1;
+    fix32_t actorHeight = actor->obj3D_.GetHeight();
+    fix32_t targetHeight = target->obj3D_.GetHeight();
+    int isActorTaller;
+    if (targetHeight < actorHeight && 2.0f <= actorHeight) {
+        isActorTaller = 1;
     } else {
-        var5 = 0;
+        isActorTaller = 0;
     }
-    ResetBattleCamera_ov000_0216d370(arg0, 1, 1, 1);
-    SetCameraTarget_0202e5c8(arg0, 0, 0x1000, 0x1000);
-    int var6 = NextRandomMax(*(struct Random**)(arg0 + 0x21c), 8);
-    if (var5) {
-        if (var6 == 2) {
-            var6 = 7;
-        } else if (var6 == 3) {
-            var6 = 6;
-        } else if (var6 == 4) {
-            var6 = 1;
-        } else if (var6 == 5) {
-            var6 = 0;
+    ResetBattleCamera_ov000_0216d370(camera, 1, 1, 1);
+    SetCameraTarget_0202e5c8(camera, 0, 0x1000, 0x1000);
+    int yawIndex = NextRandomMax(*(struct Random**)(camera + 0x21c), 8);
+    if (isActorTaller) {
+        if (yawIndex == 2) {
+            yawIndex = 7;
+        } else if (yawIndex == 3) {
+            yawIndex = 6;
+        } else if (yawIndex == 4) {
+            yawIndex = 1;
+        } else if (yawIndex == 5) {
+            yawIndex = 0;
         }
     }
-    int var7[3];
-    var7[0] = gBattleCameraYawTable_ov000_021832a4[var6];
-    var7[1] = 0x3000;
-    var7[2] = 0x8000;
-    SetCameraOrbitFromArray_0202e694(arg0, var7);
-    SetBattleCameraAnchor_ov000_0216d530(arg0, arg1);
-    *(int*)(arg0 + 0x23c) = -20;
+    int orbit[3];
+    orbit[0] = gBattleCameraYawTable_ov000_021832a4[yawIndex];
+    orbit[1] = 0x3000;
+    orbit[2] = 0x8000;
+    SetCameraOrbitFromArray_0202e694(camera, orbit);
+    SetBattleCameraAnchor_ov000_0216d530(camera, actorIndex);
+    *(int*)(camera + 0x23c) = -20;
 }

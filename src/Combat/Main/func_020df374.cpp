@@ -12,11 +12,11 @@ struct Struct_020def98 {
 };
 
 struct Struct_020df374 {
-    unsigned short unknown_0_;
+    unsigned short count_0_;
     unsigned short equipRecordCount_2_0_ : 15;
-    unsigned short unknown_3_7_ : 1;
-    unsigned short unknown_4_;
-    unsigned short unknown_6_;
+    unsigned short hasCategoryCounts_3_7_ : 1;
+    unsigned short slotCount_4_;
+    unsigned short equipRecordSlotCount_6_;
     int unknown_8_;
     Struct_020def98* pItems_c_;
 };
@@ -24,64 +24,64 @@ struct Struct_020df374 {
 extern "C" void __clear(void*, unsigned int);
 extern "C" int CopyItemDataToTable_020df618(SafeAllocator*, void*, Struct_020def98*, void**, int, Struct_020def98*);
 
-// USA: func_020df374
-extern "C" ARM int func_020df374(SafeAllocator* arg0, Struct_020df374* arg1,
-    Struct_020df374* arg2, const unsigned char* arg3, short arg4,
-    const unsigned char* arg5, short arg6) {
-    if (!arg0 || !arg1 || !arg2 || ((!arg3 || !arg4) && (!arg5 || !arg6))) return 0;
-    Struct_020def98* var0 = arg1->pItems_c_;
-    Struct_020def98* var1 = arg2->pItems_c_;
-    if (!var1) return 0;
-    unsigned int var2 = 0;
-    unsigned int var3[2];
-    __clear(var3, 8);
-    if (!arg3) var2 = -1;
+// USA: FillItemTableByCategoriesAndSubcategories_020df374
+extern "C" ARM int FillItemTableByCategoriesAndSubcategories_020df374(SafeAllocator* allocator, Struct_020df374* itemTable,
+    Struct_020df374* fileTable, const unsigned char* categories, short categoryCount,
+    const unsigned char* subcategories, short subcategoryCount) {
+    if (!allocator || !itemTable || !fileTable || ((!categories || !categoryCount) && (!subcategories || !subcategoryCount))) return 0;
+    Struct_020def98* item = itemTable->pItems_c_;
+    Struct_020def98* fileItem = fileTable->pItems_c_;
+    if (!fileItem) return 0;
+    unsigned int categoryMask = 0;
+    unsigned int subcategoryMasks[2];
+    __clear(subcategoryMasks, 8);
+    if (!categories) categoryMask = -1;
     else {
-        const unsigned char* var4 = arg3;
-        for (int var5 = 0; var5 < arg4; var5++) var2 |= 1 << *var4++;
+        const unsigned char* categoryCursor = categories;
+        for (int i = 0; i < categoryCount; i++) categoryMask |= 1 << *categoryCursor++;
     }
-    int var6;
-    arg3 = arg5;
-    if (!arg3) { var3[0] = -1; var3[1] = -1; }
-    else for (var6 = 0; var6 < arg6; var6++) var3[var6 >> 5] |= 1 << (*arg3++ & 31);
-    int var7 = arg2->unknown_0_;
-    int var8;
-    if (arg0 && !var0) {
-        int var9;
-        int var10;
-        var8 = 0;
-        var10 = 0;
-        for (var9 = 0; var9 < var7; var9++, var1++) {
-            if ((var2 & (1 << var1->unknown_8_0_)) && ((1 << (var1->unknown_8_4_ & 31)) & var3[0])) {
-                var8++;
-                if (var1->pEquipData_0_) var10++;
+    int j;
+    categories = subcategories;
+    if (!categories) { subcategoryMasks[0] = -1; subcategoryMasks[1] = -1; }
+    else for (j = 0; j < subcategoryCount; j++) subcategoryMasks[j >> 5] |= 1 << (*categories++ & 31);
+    int fileItemCount = fileTable->count_0_;
+    int slotCount;
+    if (allocator && !item) {
+        int i;
+        int foundEquipCount;
+        slotCount = 0;
+        foundEquipCount = 0;
+        for (i = 0; i < fileItemCount; i++, fileItem++) {
+            if ((categoryMask & (1 << fileItem->unknown_8_0_)) && ((1 << (fileItem->unknown_8_4_ & 31)) & subcategoryMasks[0])) {
+                slotCount++;
+                if (fileItem->pEquipData_0_) foundEquipCount++;
             }
         }
-        var1 = arg2->pItems_c_;
-        var0 = (Struct_020def98*)arg0->Allocate((var8 + var10) * 32);
-        arg1->unknown_0_ = var8;
-        arg1->equipRecordCount_2_0_ = (unsigned short)var10;
-        arg1->pItems_c_ = var0;
+        fileItem = fileTable->pItems_c_;
+        item = (Struct_020def98*)allocator->Allocate((slotCount + foundEquipCount) * 32);
+        itemTable->count_0_ = slotCount;
+        itemTable->equipRecordCount_2_0_ = (unsigned short)foundEquipCount;
+        itemTable->pItems_c_ = item;
     }
-    if (!var0) return 0;
-    int var11;
-    int var12;
-    var8 = arg1->unknown_0_;
-    arg1->unknown_4_ = var8;
-    arg1->unknown_6_ = arg1->equipRecordCount_2_0_;
-    void* var13 = arg0 ? var0 + var8 : NULL;
-    arg1->equipRecordCount_2_0_ = 0;
-    var12 = 0;
-    var11 = 0;
-    for (; var11 < var7; var11++, var1++) {
-        if ((var2 & (1 << var1->unknown_8_0_)) && ((1 << (var1->unknown_8_4_ & 31)) & var3[0])) {
-            CopyItemDataToTable_020df618(arg0, arg1, var0, &var13, (int)arg2, var1);
-            if (var12 >= var8) break;
-            var0++;
-            var12++;
+    if (!item) return 0;
+    int k;
+    int filledCount;
+    slotCount = itemTable->count_0_;
+    itemTable->slotCount_4_ = slotCount;
+    itemTable->equipRecordSlotCount_6_ = itemTable->equipRecordCount_2_0_;
+    void* nextEquipRecord = allocator ? item + slotCount : NULL;
+    itemTable->equipRecordCount_2_0_ = 0;
+    filledCount = 0;
+    k = 0;
+    for (; k < fileItemCount; k++, fileItem++) {
+        if ((categoryMask & (1 << fileItem->unknown_8_0_)) && ((1 << (fileItem->unknown_8_4_ & 31)) & subcategoryMasks[0])) {
+            CopyItemDataToTable_020df618(allocator, itemTable, item, &nextEquipRecord, (int)fileTable, fileItem);
+            if (filledCount >= slotCount) break;
+            item++;
+            filledCount++;
         }
     }
-    arg1->unknown_0_ = var12;
-    arg1->unknown_3_7_ = 0;
+    itemTable->count_0_ = filledCount;
+    itemTable->hasCategoryCounts_3_7_ = 0;
     return 1;
 }

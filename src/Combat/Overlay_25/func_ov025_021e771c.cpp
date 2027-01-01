@@ -29,7 +29,7 @@ struct Struct_ov025_021e771c_3 {
 
 extern "C" Struct_ov025_021e771c_2* func_ov017_021b8478(void* battleManager);
 extern "C" Struct_ov025_021e771c_3* GetBattleScene_ov000_02160130(void);
-extern "C" void func_ov000_02166804(Struct_ov025_021e771c_3* arg0);
+extern "C" void UnloadBattleMonsters_ov000_02166804(Struct_ov025_021e771c_3* battleScene);
 void* LoadFileIntoMemory(const char* path, void* dst, unsigned int* outSize);
 extern "C" void* ClearMonsterBattleDataTable_020709d8(void* table);
 extern "C" void* ClearMonsterTable_0206efc4(void* monsterTable);
@@ -42,7 +42,7 @@ extern "C" void func_0206f230(void* arg0, void* arg1, void* arg2, unsigned int a
 
 extern "C" unsigned int LoadEnemyModelArchiveHeader_ov000_02166008(void* battleScene, GPCReadPair* reader, int isLoaderLockTaken);
 extern "C" void LoadEnemyModel_ov000_02166070(Struct_ov025_021e771c_3* battleScene, GPCReadPair* reader, int modelIndex, int monsterId, int isLockReleasedOnFailure, unsigned int bufferOffset);
-extern "C" void func_ov000_0216638c(void* arg0, GPCReadPair* arg1, int arg2);
+extern "C" void CloseEnemyModelArchiveAndReleaseLock_ov000_0216638c(void* battleScene, GPCReadPair* reader, int arg2);
 
 #if defined(jpn)
 extern char gMonsterBattleDataPath_ov025_jpn_021efb1e[];
@@ -58,7 +58,7 @@ extern "C" ARM int ReloadBattleMonsters_ov025_021e771c(short* modelMonsterIds, i
     GameState::GetInstance();
     Struct_ov025_021e771c_2* battleSetup = func_ov017_021b8478(gameResources->unknown_ptr_3718);
     Struct_ov025_021e771c_3* battleScene = GetBattleScene_ov000_02160130();
-    func_ov000_02166804(battleScene);
+    UnloadBattleMonsters_ov000_02166804(battleScene);
     Struct_ov025_021e771c* monsterTable = &battleSetup->monsterTable_678_;
     Struct_ov025_021e771c* monsterBattleDataTable = &battleSetup->monsterBattleDataTable_684_;
     SafeAllocator* enemyAllocator = battleScene->inline_ov025_021e771c(1);
@@ -96,7 +96,7 @@ extern "C" ARM int ReloadBattleMonsters_ov025_021e771c(short* modelMonsterIds, i
             for (int i = 0; i < modelMonsterCount; i++) {
                 LoadEnemyModel_ov000_02166070(battleScene, &reader, i, modelMonsterIds[i], 0, bufferOffset);
             }
-            func_ov000_0216638c(battleScene, &reader, 0);
+            CloseEnemyModelArchiveAndReleaseLock_ov000_0216638c(battleScene, &reader, 0);
             reader.Reset();
             ZeroDestroyGPCPointer(&reader.pGPCFile);
         }

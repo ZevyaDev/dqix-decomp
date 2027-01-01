@@ -9,9 +9,9 @@ struct Struct_ov031_0224e540_3 {
 };
 extern Struct_ov031_0224e540_3 gIsWirelessSendInitialized_ov031_0224e540;
 
-// USA: func_ov031_0220f0e4
-extern "C" ARM void func_ov031_0220f0e4(int arg0) {
-	unsigned int var0 = DisableIRQInterrupts();
-	gIsWirelessSendInitialized_ov031_0224e540.pReceiveCallback_28_ = arg0;
-	SetIRQInterruptState(var0);
+// USA: SetFrameReceiveCallback_ov031_0220f0e4
+extern "C" ARM void SetFrameReceiveCallback_ov031_0220f0e4(int receiveCallback) {
+	unsigned int priorState = DisableIRQInterrupts();
+	gIsWirelessSendInitialized_ov031_0224e540.pReceiveCallback_28_ = receiveCallback;
+	SetIRQInterruptState(priorState);
 }

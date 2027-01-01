@@ -45,7 +45,7 @@ extern "C" char* func_020424ac(char* arg0);
 extern "C" int StringStartsWith_020d857c(signed char* string, signed char* prefix);
 extern "C" int func_020d2ff0(const char* string);
 extern "C" int ParseDecimal_02005a94(void* string);
-extern "C" char* func_020e4958(char** arg0, void* arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" char* AppendInflectedNoun_020e4958(char** outputPosition, void* noun, int isIndefinite, int hasArticle, int isPlural, int grammaticalCase);
 
 typedef void (*Type_02000c9c_14)(char* tag, char** dst, Struct_02069234* sb, int index);
 
@@ -157,7 +157,7 @@ extern "C" ARM void func_02069234(Struct_02069234* arg0, char* arg1, char* arg2,
             }
 
             if (var13 != 0) {
-                var0 = func_020e4958(&var0, var13, var9, var10, var11, var12);
+                var0 = AppendInflectedNoun_020e4958(&var0, var13, var9, var10, var11, var12);
             }
             if (!var3) {
                 goto copy_char;

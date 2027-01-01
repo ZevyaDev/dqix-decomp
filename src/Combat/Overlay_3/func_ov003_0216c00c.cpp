@@ -57,9 +57,9 @@ extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigne
 extern "C" void func_02012da4(AllocatorUnion*, void*);
 extern "C" void StopCanvassingWireless_ov003_02170d38(char*);
 class Struct_ov003_0216c00c;
-extern "C" int func_ov003_021714a0(Struct_ov003_0216c00c* arg0);
+extern "C" int UpdateTagMode_ov003_021714a0(Struct_ov003_0216c00c* tagMode);
 extern "C" void ResetCanvassingScreen_ov003_02173c40(char* canvassingScreen);
-extern "C" void func_ov003_021726f8(char* arg0, SafeAllocator* arg1);
+extern "C" void AllocateCanvassingScreenBuffers_ov003_021726f8(char* canvassingScreen, SafeAllocator* allocator);
 extern "C" void VectorizedMemset(void*, int, int);
 extern "C" void VectorizedInvertedMemcpy(void* dst, void* src, int size);
 extern "C" int UpdateSaveProgress_020aad1c(int progress, int scratchBuffer, int saveOptions, int isQuickSave);
@@ -96,7 +96,7 @@ extern "C" void SetObject3DPositionFromVector_02059f38(Struct_02059cfc_2*, Struc
 struct Struct_02033834;
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 struct TextureVRAMArea_0203d028;
-extern "C" int func_ov017_021b1fa8(void* arg0);
+extern "C" int GetWirelessLegacyBossID_ov017_021b1fa8(void* wirelessTask);
 extern "C" int func_ov017_021b1fb0(void* arg0);
 extern "C" void* func_ov017_021b1fb8(void* arg0);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
@@ -338,7 +338,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         void* var16 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x13800);
         ((SafeAllocator*)(reception + 0x164 + 0x1000))->CreateTypeA(var16, 0x13800);
         ResetCanvassingScreen_ov003_02173c40(reception + 0xda0);
-        func_ov003_021726f8(reception + 0xda0, (SafeAllocator*)(reception + 0x164 + 0x1000));
+        AllocateCanvassingScreenBuffers_ov003_021726f8(reception + 0xda0, (SafeAllocator*)(reception + 0x164 + 0x1000));
         Struct_ov003_0216c00c* var17 = (Struct_ov003_0216c00c*)(reception + 0x368 + 0x400);
         if (var17 != 0) {
             *(Struct_ov003_0216c00c**)(reception + 0xe6c) = var17;
@@ -358,7 +358,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
             *(int*)(reception + 0x1000 + 0x280) -= 1;
         }
         if (inline_ov003_0216c00c_10(reception) == 0 && *(int*)(reception + 0x1000 + 0x280) == 0) {
-            var18 = func_ov003_021714a0((Struct_ov003_0216c00c*)(reception + 0x368 + 0x400));
+            var18 = UpdateTagMode_ov003_021714a0((Struct_ov003_0216c00c*)(reception + 0x368 + 0x400));
             *(unsigned char*)(reception + 0x1000 + 0x27b) = (unsigned char)var18;
             if ((var18 & 0xff) == 0) {
                 *(int*)(reception + 0x1000 + 0x280) = 0xb4;
@@ -556,7 +556,7 @@ phase2:;
         *(unsigned char*)(reception + 0x1000 + 0x278) = 0;
         void* var42 = *(void**)((char*)var1 + 0x3928);
         SetMessageNumber_020465c0((MessageWindow_020465c0*)var2, 1, func_ov017_021b1fb0(var42));
-        short var43 = func_ov017_021b1fa8(var42) + 0x64;
+        short var43 = GetWirelessLegacyBossID_ov017_021b1fa8(var42) + 0x64;
         SetMessageString_02046574((Struct_02046574_2*)var2, 5, ((char*)((StringList*)((Struct_0201099c_3*)(reception + 0x1b4 + 0x1000)))->GetString(var43)));
         *(int*)(var2 + 0x868) = 1;
         func_ov003_0216d8d4(reception, 0x4f);
@@ -609,7 +609,7 @@ phase2:;
             } var54;
             GetTreasureMaps_020ac760(&var54);
             VectorizedMemset(&var54.unknown_2_[var54.unknown_0_], 0, sizeof(struct TreasureMapMetadata));
-            int var55 = func_ov017_021b1fa8(var53);
+            int var55 = GetWirelessLegacyBossID_ov017_021b1fa8(var53);
             int var56 = func_ov017_021b1fb0(var53);
             var54.unknown_2_[var54.unknown_0_].InitialiseAsLegacyBossMap(var55, var56);
             void* var57 = func_ov017_021b1fb8(var53);
@@ -637,7 +637,7 @@ phase2:;
         var62[6] = 0;
         *(int*)(var62 + 0x20) = -1;
         var62[0] = 2;
-        var62[1] = (char)func_ov017_021b1fa8(var61);
+        var62[1] = (char)GetWirelessLegacyBossID_ov017_021b1fa8(var61);
         var62[2] = (char)func_ov017_021b1fb0(var61);
         *(short*)(var62 + 4) = 0;
         var62[6] = 1;
@@ -648,7 +648,7 @@ phase2:;
         char var65[0x20];
         sprintf(var65, data_ov003_0217e9b8, var64);
         ClearPendingMapName_02011ab8((char*)var0);
-        SetTreasureMapRequestName_02011a74((char*)var0, 0, ((char*)((StringList*)((Struct_0201099c_3*)(reception + 0x1b4 + 0x1000)))->GetString((short)(func_ov017_021b1fa8(var61) + 0x64))));
+        SetTreasureMapRequestName_02011a74((char*)var0, 0, ((char*)((StringList*)((Struct_0201099c_3*)(reception + 0x1b4 + 0x1000)))->GetString((short)(GetWirelessLegacyBossID_ov017_021b1fa8(var61) + 0x64))));
         SetTreasureMapRequestName_02011a74((char*)var0, 1, ((char*)((StringList*)((Struct_0201099c_3*)(reception + 0x1b4 + 0x1000)))->GetString(0x64)));
         SetTreasureMapRequestName_02011a74((char*)var0, 3, var65);
         QueueTreasureMapMenu_ov017_021a9ff0(1);
@@ -849,7 +849,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
         void* block = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x13800);
         ((SafeAllocator*)(reception + 0x2d4 + 0x1000))->CreateTypeA(block, 0x13800);
         ResetCanvassingScreen_ov003_02173c40(reception + 0x31c + 0xc00);
-        func_ov003_021726f8(reception + 0x31c + 0xc00, (SafeAllocator*)(reception + 0x2d4 + 0x1000));
+        AllocateCanvassingScreenBuffers_ov003_021726f8(reception + 0x31c + 0xc00, (SafeAllocator*)(reception + 0x2d4 + 0x1000));
         Struct_ov003_0216c00c* tagMode = (Struct_ov003_0216c00c*)(reception + 0x7e0);
         if (tagMode != 0) {
             *(Struct_ov003_0216c00c**)(reception + 0xfec) = tagMode;
@@ -869,7 +869,7 @@ extern "C" ARM void UpdateInnReceptionCanvassing_ov003_0216c00c(char* reception)
             *(int*)(reception + 0x1000 + 0x3f0) -= 1;
         }
         if (inline_ov003_0216c00c_3(reception) == 0 && *(int*)(reception + 0x1000 + 0x3f0) == 0) {
-            isTagModeRunning = func_ov003_021714a0((Struct_ov003_0216c00c*)(reception + 0x7e0));
+            isTagModeRunning = UpdateTagMode_ov003_021714a0((Struct_ov003_0216c00c*)(reception + 0x7e0));
             *(unsigned char*)(reception + 0x1000 + 0x3eb) = (unsigned char)isTagModeRunning;
             if ((isTagModeRunning & 0xff) == 0) {
                 *(int*)(reception + 0x1000 + 0x3f0) = 0xb4;
@@ -1069,7 +1069,7 @@ phase2:;
         *(unsigned char*)(reception + 0x1000 + 0x3e8) = 0;
         void* legacyBossGift = *(void**)((char*)gameResources + 0x3b48);
         *(int*)(messageWindow + 0x998) = 1;
-        int bossID = func_ov017_021b1fa8(legacyBossGift);
+        int bossID = GetWirelessLegacyBossID_ov017_021b1fa8(legacyBossGift);
         int level = func_ov017_021b1fb0(legacyBossGift);
         func_ov003_0216d8d4(reception, 0x4f, bossID + 0x64, level, -1);
         *(short*)(reception + 6) = 0x10;
@@ -1123,7 +1123,7 @@ phase2:;
             unsigned char mapCount = treasureMaps.unknown_0_;
             struct TreasureMapMetadata* newMap = &treasureMaps.unknown_2_[mapCount];
             VectorizedMemset(newMap, 0, sizeof(struct TreasureMapMetadata));
-            int bossID = func_ov017_021b1fa8(legacyBossGift);
+            int bossID = GetWirelessLegacyBossID_ov017_021b1fa8(legacyBossGift);
             int level = func_ov017_021b1fb0(legacyBossGift);
             newMap->InitialiseAsLegacyBossMap(bossID, level);
             void* discoveredBy = func_ov017_021b1fb8(legacyBossGift);
@@ -1151,7 +1151,7 @@ phase2:;
         mapView[6] = 0;
         *(int*)(mapView + 0x20) = -1;
         mapView[0] = 2;
-        mapView[1] = (char)func_ov017_021b1fa8(legacyBossGift);
+        mapView[1] = (char)GetWirelessLegacyBossID_ov017_021b1fa8(legacyBossGift);
         mapView[2] = (char)func_ov017_021b1fb0(legacyBossGift);
         *(short*)(mapView + 4) = 0;
         mapView[6] = 1;
@@ -1163,7 +1163,7 @@ phase2:;
         char levelText[0x20];
         sprintf(levelText, gLevelTextFormat_ov003_021801fc, lvText, level);
         ClearPendingMapName_02011ab8((char*)gameState);
-        short id = (short)(func_ov017_021b1fa8(legacyBossGift) + 0x45);
+        short id = (short)(GetWirelessLegacyBossID_ov017_021b1fa8(legacyBossGift) + 0x45);
         const char* var140 = GetGameString((eGameString)(id));
         char buffer[0x40];
         sprintf(buffer, gLegacyBossMapNameFormat_ov003_02180201, var140, levelText);

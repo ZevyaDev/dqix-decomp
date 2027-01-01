@@ -106,7 +106,7 @@ struct Struct_ov017_021b790c_4 {
     char unknown_40_[0x46 - 0x40];
     unsigned char ownerObjectIndex_46_;
     char unknown_47_;
-    int unknown_48_;
+    int isJoiningLate_48_;
     char unknown_4c_[0x6ac - 0x4c];
     void* pBattleScene_6ac_;
     Struct_ov017_021b790c* pBattle_6b0_;
@@ -134,7 +134,7 @@ struct Struct_ov017_021b790c_7 {
     char unknown_0_[0xc];
     unsigned char unknown_c_0_ : 5;
     unsigned char cameraPreset_c_5_ : 2;
-    unsigned char unknown_c_7_ : 1;
+    unsigned char isCameraTurningAllowed_c_7_ : 1;
 };
 
 struct Struct_02064a08 {
@@ -180,7 +180,7 @@ extern "C" void ApplyDeferredPartyMemberDeathState_02054248(void* partyMember);
 extern "C" unsigned char IsPartyWipedOut_02010750(char* gameState);
 extern "C" void SetPartyWipedOut_0201075c(char* gameState, unsigned char isWipedOut);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
-extern "C" void func_ov017_021aa4cc(void* arg0, int arg1);
+extern "C" void QueueDeadPartyMenuTask_ov017_021aa4cc(void* gameResources, int arg1);
 extern "C" int GetBattleRecords_020ac4c0(void* records);
 extern "C" void AddPartyWipeCount_020a0810(Struct_020a0810* records, unsigned int count);
 extern "C" void AddPartyWipeCountToSecondRecords_020a01ec(Struct_020a01ec* secondRecords, unsigned int count);
@@ -304,7 +304,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
                 }
             }
             if (IsPartyWipedOut_02010750((char*)gameState) == 0) {
-                func_ov017_021aa4cc(gameResources, 1);
+                QueueDeadPartyMenuTask_ov017_021aa4cc(gameResources, 1);
             }
         }
         int isPartyDead = 1;
@@ -520,7 +520,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
             CloseMessageWindow_02043124(messageWindow);
             unsigned char ownerObjectIndex;
             unsigned char var44;
-            var44 = battleManager->unknown_48_;
+            var44 = battleManager->isJoiningLate_48_;
             ownerObjectIndex = battleManager->ownerObjectIndex_46_;
 #if defined(jpn)
             char var45[0x64];

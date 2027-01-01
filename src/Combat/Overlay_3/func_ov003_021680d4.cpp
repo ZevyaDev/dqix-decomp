@@ -33,34 +33,34 @@ struct Struct_ov003_021680d4 {
     void* pSpriteList_4d8_;
 };
 
-// USA: func_ov003_021680d4
-extern "C" ARM void func_ov003_021680d4(struct Struct_ov003_021680d4* arg0, SafeAllocator* arg1) {
-    if (arg1 == 0) return;
-    void* var0 = arg1->Allocate(0x4000);
-    arg0->stringAllocator_0_.CreateTypeA(var0, 0x4000);
-    void* var1 = arg1->Allocate(0x8000);
-    arg0->bgAllocator_14_.CreateTypeA(var1, 0x8000);
-    void* var2 = arg1->Allocate(Enum_ov003_021680d4_28672);
-    arg0->characterDataAllocator_28_.CreateTypeA(var2, Enum_ov003_021680d4_28672);
-    void* var3 = arg1->Allocate(Enum_ov003_021680d4_4096);
-    arg0->spriteAllocator_3c_.CreateTypeA(var3, Enum_ov003_021680d4_4096);
-    void* var4 = arg1->Allocate(0x400);
-    arg0->unknown_50_.CreateTypeA(var4, 0x400);
-    void* var5 = arg1->Allocate(Enum_ov003_021680d4_640);
-    arg0->pMetatiles_4d4_ = var5;
+// USA: AllocateBankBuffers_ov003_021680d4
+extern "C" ARM void AllocateBankBuffers_ov003_021680d4(struct Struct_ov003_021680d4* bank, SafeAllocator* allocator) {
+    if (allocator == 0) return;
+    void* stringBuffer = allocator->Allocate(0x4000);
+    bank->stringAllocator_0_.CreateTypeA(stringBuffer, 0x4000);
+    void* bgBuffer = allocator->Allocate(0x8000);
+    bank->bgAllocator_14_.CreateTypeA(bgBuffer, 0x8000);
+    void* characterDataBuffer = allocator->Allocate(Enum_ov003_021680d4_28672);
+    bank->characterDataAllocator_28_.CreateTypeA(characterDataBuffer, Enum_ov003_021680d4_28672);
+    void* spriteBuffer = allocator->Allocate(Enum_ov003_021680d4_4096);
+    bank->spriteAllocator_3c_.CreateTypeA(spriteBuffer, Enum_ov003_021680d4_4096);
+    void* var4 = allocator->Allocate(0x400);
+    bank->unknown_50_.CreateTypeA(var4, 0x400);
+    void* metatiles = allocator->Allocate(Enum_ov003_021680d4_640);
+    bank->pMetatiles_4d4_ = metatiles;
 
-    int var6;
+    int i;
 #if defined(jpn)
-    for (var6 = 0; var6 < 8; var6++) {
+    for (i = 0; i < 8; i++) {
 #else
-    for (var6 = 0; var6 < 0x10; var6++) {
+    for (i = 0; i < 0x10; i++) {
 #endif
-        ((OBJSpriteSet::Metatile*)((Metatile_02043368_2*)((char*)arg0->pMetatiles_4d4_ + var6 * 0x28)))->Reset();
+        ((OBJSpriteSet::Metatile*)((Metatile_02043368_2*)((char*)bank->pMetatiles_4d4_ + i * 0x28)))->Reset();
     }
 
-    void* var7 = arg1->Allocate(8);
-    arg0->pSpriteList_4d8_ = var7;
-    ((OBJSpriteSet::List*)((SpriteList_02043368*)var7))->Reset();
+    void* spriteList = allocator->Allocate(8);
+    bank->pSpriteList_4d8_ = spriteList;
+    ((OBJSpriteSet::List*)((SpriteList_02043368*)spriteList))->Reset();
 
-    arg0->pTextBuffer_7c_ = *(int*)(GetMessageWindow_020421a0() + Enum_ov003_021680d4_92);
+    bank->pTextBuffer_7c_ = *(int*)(GetMessageWindow_020421a0() + Enum_ov003_021680d4_92);
 }

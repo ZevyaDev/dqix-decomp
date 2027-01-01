@@ -6,10 +6,10 @@ extern "C" int GetAccessPointConnectionState_ov031_0220d540(void);
 extern "C" int func_ov031_02215358(char*);
 extern "C" int func_ov031_022153bc(char*);
 extern "C" int func_ov031_0221544c(void);
-extern "C" int func_ov031_02215478(char*);
+extern "C" int FinishConnectionTestIfDone_ov031_02215478(char*);
 extern "C" int func_ov031_022154e4(void*);
 extern "C" int func_ov031_022154f8(void);
-extern "C" void func_ov031_02219178(void);
+extern "C" void StopConnectionTest_ov031_02219178(void);
 extern "C" void ReleaseConnectionTest_ov031_02219080(void);
 
 // USA: AdvanceIPStartupAndConnectionTest_ov031_0221525c
@@ -31,7 +31,7 @@ extern "C" ARM int AdvanceIPStartupAndConnectionTest_ov031_0221525c(void) {
 				connectionStep = func_ov031_0221544c();
 				break;
 			case 4:
-				connectionStep = func_ov031_02215478(connectionData);
+				connectionStep = FinishConnectionTestIfDone_ov031_02215478(connectionData);
 				break;
 			case 5:
 				connectionStep = func_ov031_022154e4(connectionData);
@@ -53,7 +53,7 @@ handle_b:
 	connectionStep = func_ov031_022154f8();
 	goto done;
 handle_e:
-	func_ov031_02219178();
+	StopConnectionTest_ov031_02219178();
 	ReleaseConnectionTest_ov031_02219080();
 common:
 	{

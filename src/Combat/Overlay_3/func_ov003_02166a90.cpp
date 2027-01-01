@@ -97,9 +97,9 @@ extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" void func_ov017_021cc340(int, int, int);
 extern "C" void QueuePartyMemberSeedBonusesPacket_ov017_021cf078(int, unsigned short, unsigned char);
-extern "C" void func_ov017_021cc97c(int);
-extern "C" void func_ov017_021cca5c(int, int);
-extern "C" void func_ov017_021ccb58(int, int);
+extern "C" void SendPartyMemberTakenVocationsAndRevocationCounts_ov017_021cc97c(int);
+extern "C" void SendPartyMemberVocationLevels_ov017_021cca5c(int, int);
+extern "C" void SendPartyMemberVocationExperience_ov017_021ccb58(int, int);
 extern "C" void* func_0205ec34(void);
 extern "C" void RecordEquippedWardrobeItems_0206e424(void*, int);
 extern "C" void SetFlag_0206df6c(void*, unsigned char*, int, int);
@@ -112,8 +112,8 @@ extern "C" void SendPartyMemberColors_ov017_021d0dbc(void);
 extern "C" void SendObjectPosition_ov017_021cee78(int, unsigned char);
 
 // USA: UpdateJoinPattyMember_ov003_02166a90
-extern "C" ARM int UpdateJoinPattyMember_ov003_02166a90(Struct_ov003_02166a90_5* menu, int id) {
-    Struct_ov003_02166a90_6* pattyMember = FindPattyMemberById_ov003_02160bf8(menu, id);
+extern "C" ARM int UpdateJoinPattyMember_ov003_02166a90(Struct_ov003_02166a90_5* pattyMenu, int id) {
+    Struct_ov003_02166a90_6* pattyMember = FindPattyMemberById_ov003_02160bf8(pattyMenu, id);
     if (pattyMember == 0) {
         return 0;
     }
@@ -124,7 +124,7 @@ extern "C" ARM int UpdateJoinPattyMember_ov003_02166a90(Struct_ov003_02166a90_5*
     GameState* gameState = GameState::GetInstance();
     GameResources* gameResources = (GameResources*)GetResources_0200fb8c((int*)gameState);
     unsigned short* zone = (unsigned short*)GetZone3D_02012fe4();
-    if (menu->step_4bc_ == 0) {
+    if (pattyMenu->step_4bc_ == 0) {
         int freeIndex = -1;
         for (int i = 3; i >= 0; i--) {
             if (gameState->GetGameObjectByIndex(i) == 0) {
@@ -133,35 +133,35 @@ extern "C" ARM int UpdateJoinPattyMember_ov003_02166a90(Struct_ov003_02166a90_5*
             }
         }
         if (freeIndex >= 0) {
-            menu->memberIndex_4a2_ = freeIndex;
+            pattyMenu->memberIndex_4a2_ = freeIndex;
             SetSubBrightness(gameResources, -16, 20);
-            menu->step_4bc_++;
+            pattyMenu->step_4bc_++;
         } else {
-            menu->step_4bc_ = 0;
+            pattyMenu->step_4bc_ = 0;
             return -1;
         }
     }
-    if (menu->step_4bc_ == 1) {
+    if (pattyMenu->step_4bc_ == 1) {
         if (IsSubBrightnessTransitionActive(gameResources) != 0) {
             return 0;
         }
-        Struct_ov003_02166a90_7* memberData = (Struct_ov003_02166a90_7*)FindPartyMemberDataByIndex_020108f0(gameState, menu->memberIndex_4a2_);
+        Struct_ov003_02166a90_7* memberData = (Struct_ov003_02166a90_7*)FindPartyMemberDataByIndex_020108f0(gameState, pattyMenu->memberIndex_4a2_);
         if (memberData == 0) {
             memberData = (Struct_ov003_02166a90_7*)FindFreePartyMemberData_02010954((char*)gameState);
         }
-        memberData->objectIndex_568_ = menu->memberIndex_4a2_;
+        memberData->objectIndex_568_ = pattyMenu->memberIndex_4a2_;
         ResetSavedMenuSelections_02086380((unsigned char*)memberData);
         BuildPartyMemberData_02082d6c((PartyMemberData_02082d6c*)memberData, (PattyMember_02082d6c_2*)pattyMember);
-        CreatePartyMemberObject_ov017_0218f064(gameResources, menu->memberIndex_4a2_, 0x1000, 1, 0);
-        GameObject* companion = GetCompanionByIndex_0200ff58(gameState, menu->memberIndex_4a2_);
+        CreatePartyMemberObject_ov017_0218f064(gameResources, pattyMenu->memberIndex_4a2_, 0x1000, 1, 0);
+        GameObject* companion = GetCompanionByIndex_0200ff58(gameState, pattyMenu->memberIndex_4a2_);
         if (companion == 0) {
             return 0;
         }
         companion->obj3D_.SetField06(*zone);
         gameState->GetProtagonist();
-        companion->obj3D_.position_ = gPartyMemberSpawnPositions_ov003_0217f4b8[menu->memberIndex_4a2_ - 1];
+        companion->obj3D_.position_ = gPartyMemberSpawnPositions_ov003_0217f4b8[pattyMenu->memberIndex_4a2_ - 1];
         SetFacingInstantly_02033874((Struct_02033834*)companion, 0x323d);
-        Struct_ov003_02166a90_3* modelLoadTask = (Struct_ov003_02166a90_3*)GetPartyMemberModelLoadTask_ov017_021a4658((unsigned char*)gameResources, menu->memberIndex_4a2_);
+        Struct_ov003_02166a90_3* modelLoadTask = (Struct_ov003_02166a90_3*)GetPartyMemberModelLoadTask_ov017_021a4658((unsigned char*)gameResources, pattyMenu->memberIndex_4a2_);
         if (isInnStaff == 0) {
             modelLoadTask->loadFlags_b_ |= 8;
         }
@@ -170,7 +170,7 @@ extern "C" ARM int UpdateJoinPattyMember_ov003_02166a90(Struct_ov003_02166a90_5*
         int followerIndex = 0;
         for (int i = 0; i < 4; i++) {
             GameObject* otherCompanion = GetCompanionByIndex_0200ff58(gameState, i);
-            if (otherCompanion != 0 && i != menu->memberIndex_4a2_) {
+            if (otherCompanion != 0 && i != pattyMenu->memberIndex_4a2_) {
                 if (leaderObjectIndex == GetLeaderObjectIndex_020546a8(otherCompanion)) {
                     followerIndex++;
                 }
@@ -189,34 +189,34 @@ extern "C" ARM int UpdateJoinPattyMember_ov003_02166a90(Struct_ov003_02166a90_5*
         int vocation = GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)pattyMember);
         attachedMemberData->levels_16c_[vocation] = pattyMember->levels_2_[GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)pattyMember)];
         SetVocation_02083ca0((unsigned char*)attachedMemberData, GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)pattyMember));
-        menu->step_4bc_++;
+        pattyMenu->step_4bc_++;
     }
-    if (menu->step_4bc_ == 2) {
+    if (pattyMenu->step_4bc_ == 2) {
         QueueNode_02015438** queue = (QueueNode_02015438**)gameResources->unknown_ptr_array_36fc[1];
         SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), 0x41);
         if (GetQueueHeadType_02046b24(queue) != 0x13) {
-            menu->step_4bc_++;
+            pattyMenu->step_4bc_++;
         }
     }
-    if (menu->step_4bc_ == 3) {
+    if (pattyMenu->step_4bc_ == 3) {
         if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18()) != 0) {
-            func_ov017_021cc340(menu->memberIndex_4a2_, 1, -1);
+            func_ov017_021cc340(pattyMenu->memberIndex_4a2_, 1, -1);
             for (int i = 0; i < 13; i++) {
-                QueuePartyMemberSeedBonusesPacket_ov017_021cf078(menu->memberIndex_4a2_, (unsigned char)i, 0);
+                QueuePartyMemberSeedBonusesPacket_ov017_021cf078(pattyMenu->memberIndex_4a2_, (unsigned char)i, 0);
             }
-            func_ov017_021cc97c(menu->memberIndex_4a2_);
-            func_ov017_021cca5c(menu->memberIndex_4a2_, 0);
-            func_ov017_021cca5c(menu->memberIndex_4a2_, 1);
-            func_ov017_021ccb58(menu->memberIndex_4a2_, 1);
-            func_ov017_021ccb58(menu->memberIndex_4a2_, 4);
-            func_ov017_021ccb58(menu->memberIndex_4a2_, 7);
-            func_ov017_021ccb58(menu->memberIndex_4a2_, 10);
+            SendPartyMemberTakenVocationsAndRevocationCounts_ov017_021cc97c(pattyMenu->memberIndex_4a2_);
+            SendPartyMemberVocationLevels_ov017_021cca5c(pattyMenu->memberIndex_4a2_, 0);
+            SendPartyMemberVocationLevels_ov017_021cca5c(pattyMenu->memberIndex_4a2_, 1);
+            SendPartyMemberVocationExperience_ov017_021ccb58(pattyMenu->memberIndex_4a2_, 1);
+            SendPartyMemberVocationExperience_ov017_021ccb58(pattyMenu->memberIndex_4a2_, 4);
+            SendPartyMemberVocationExperience_ov017_021ccb58(pattyMenu->memberIndex_4a2_, 7);
+            SendPartyMemberVocationExperience_ov017_021ccb58(pattyMenu->memberIndex_4a2_, 10);
         }
-        RecordEquippedWardrobeItems_0206e424(func_0205ec34(), menu->memberIndex_4a2_);
-        gameState->GetPartyMemberByIndex(menu->memberIndex_4a2_);
+        RecordEquippedWardrobeItems_0206e424(func_0205ec34(), pattyMenu->memberIndex_4a2_);
+        gameState->GetPartyMemberByIndex(pattyMenu->memberIndex_4a2_);
         Struct_ov003_02166a90_4* flagManager = (Struct_ov003_02166a90_4*)func_0205ec34();
         SetFlag_0206df6c(flagManager, flagManager->flags_8c_, 0x784, 1);
-        menu->step_4bc_ = 0;
+        pattyMenu->step_4bc_ = 0;
         ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)func_020d6c00(), 0x41);
         RebuildPartyOrders_ov017_02191234((unsigned char*)gameResources);
         if (isInnStaff != 0) {
@@ -230,7 +230,7 @@ extern "C" ARM int UpdateJoinPattyMember_ov003_02166a90(Struct_ov003_02166a90_5*
             SendPartyMemberColors_ov017_021d0dbc();
         }
         if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18()) != 0) {
-            SendObjectPosition_ov017_021cee78(menu->memberIndex_4a2_, 1);
+            SendObjectPosition_ov017_021cee78(pattyMenu->memberIndex_4a2_, 1);
         }
         return 1;
     }

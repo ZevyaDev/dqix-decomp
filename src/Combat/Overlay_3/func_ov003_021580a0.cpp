@@ -17,10 +17,10 @@ struct Struct_ov003_021575dc {
 	char unknown_44_[Enum_ov003_021580a0_512];
 };
 
-// USA: func_ov003_021580a0
-extern "C" ARM void func_ov003_021580a0(struct Struct_ov003_021575dc* arg0) {
-	ClearAccoladeEntry_020a1380((struct Struct_020a1180*)arg0);
-	memset(arg0->unknown_c_, 0, sizeof(arg0->unknown_c_));
-	memset(arg0->unknown_44_, 0, sizeof(arg0->unknown_44_));
-	arg0->unknown_4_ = arg0->unknown_44_;
+// USA: InitAccoladeEntry_ov003_021580a0
+extern "C" ARM void InitAccoladeEntry_ov003_021580a0(struct Struct_ov003_021575dc* entry) {
+	ClearAccoladeEntry_020a1380((struct Struct_020a1180*)entry);
+	memset(entry->unknown_c_, 0, sizeof(entry->unknown_c_));
+	memset(entry->unknown_44_, 0, sizeof(entry->unknown_44_));
+	entry->unknown_4_ = entry->unknown_44_;
 }

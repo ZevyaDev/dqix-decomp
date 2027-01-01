@@ -133,7 +133,7 @@ extern "C" void SetBattleSceneState_ov000_02160d80(void*, int);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void*, int);
 extern "C" void ClearBattleSceneFlags_ov000_02160fbc(void*, int);
 extern "C" int func_ov000_02160fd4(void*, int);
-extern "C" void func_ov000_0218173c(void*);
+extern "C" void HidePartyMemberPanelCommands_ov000_0218173c(void*);
 extern "C" int IsPartyLineupSceneRequested_02012060(void*);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" int IsProtagonistBattleOwner_020a36a8(BattleSetup_020a36a8*);
@@ -144,8 +144,8 @@ extern "C" void ClearSpellTable_0209a804(int*);
 extern "C" void BuildSpellTable_0209a8b4(SpellTable_02086f24_6*, SafeAllocator*, Struct_02013fb4*, int);
 extern "C" void UnloadExtraSoundSet_0205eb80(void*);
 extern "C" int GetGlobalFlags_0204671c(Struct_0204671c*);
-extern "C" void func_ov000_02180b3c(void*);
-extern "C" Struct_ov026_021d8ba0_8* func_ov000_0216f208(void*);
+extern "C" void ResetCoOpDeGracePromptSlide_ov000_02180b3c(void*);
+extern "C" Struct_ov026_021d8ba0_8* GetCameraOrbitEasing_ov000_0216f208(void*);
 extern "C" void HidePartyAndAimCameraAtEnemies_ov000_0216118c(void*, int);
 extern "C" void RestoreBattleZoneModelVisibility_ov000_02163710(void*, int);
 extern "C" void MoveAllCombatantsToLineupPositions_ov000_02167e6c(unsigned char*);
@@ -164,7 +164,7 @@ extern "C" int IsDead_02010088(Struct_02010088*);
 extern "C" int HasLeftBattle_ov026_021dd3c4(Struct_ov026_021d8ba0_10*);
 extern "C" void SetSpriteText_0203c108(Struct_0203c108_3*, char*);
 extern "C" void SetListedEnemyCount_ov000_021744f4(int, void*);
-extern "C" void func_ov000_02176054(void*);
+extern "C" void UnlockPartyMemberPanelCommands_ov000_02176054(void*);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char*, unsigned char);
 extern "C" void* GetBattleCommand_02053dc0(Struct_02053dc0*);
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
@@ -187,11 +187,11 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int*, unsigned int);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4*, unsigned int);
 extern "C" int IsJoinLockGranted_020e37e8(unsigned char*);
 extern "C" void ReleaseOwnJoinLock_020e3798(unsigned char*);
-extern "C" void func_020e36f0(unsigned char*);
+extern "C" void RequestOwnJoinLock_020e36f0(unsigned char*);
 extern "C" int IsAnyPartyMemberCommandPending_ov000_0217fb98(void*);
 extern "C" void SetMemberInputDone_ov000_02162c90(char*, int, int);
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(LocalWireless_0202b2f0*, int);
-extern "C" int func_ov000_02168720(char*);
+extern "C" int GetPartyMemberAnimationLoadEntryCount_ov000_02168720(char*);
 extern "C" void CollapsePartyMemberPanels_ov000_021813d4(void*);
 extern "C" void LoadExtraSoundSet_0205eb54(void*, int, int);
 extern "C" void PlayExtraSoundEffect_0205eb90(void*, int, int);
@@ -215,7 +215,7 @@ int CollectEnemyCombatantIndices_ov000_0215eb1c(Struct_ov000_02161e30*, short*, 
 Struct_ov026_021d8ba0_2 GetCellPosition_ov000_0216f74c(int* cell);
 void CloseMessageWindow_02043124(Struct_ov023_021f4c04*);
 void TurnEnemiesTowardCamera_ov026_021daec8(Struct_ov000_02161e30*, void*, int);
-void func_ov000_02174614(void*, int);
+void ResetAndOpenPartyMemberPanelCommandMenus_ov000_02174614(void*, int);
 void ExpandInflectionTags_020e4864(void*, char*, int, int, int, int);
 void __clear(void*, int);
 void func_02046608(Struct_ov023_021f4c04*, int, char*, char*, int, int, int);
@@ -551,7 +551,7 @@ extern "C" ARM void UpdateBattleCommandState_ov026_021d8ba0(BattleScene_ov000_02
 
     if (battleScene->step_eac_ == 0) {
         ClearCommandAndEnemyNameTexts_ov000_02181608(battleScene->unknown_3760_);
-        func_ov000_0218173c(battleScene->unknown_3760_);
+        HidePartyMemberPanelCommands_ov000_0218173c(battleScene->unknown_3760_);
         battleScene->unknown_774a_ = 0;
         if (IsPartyLineupSceneRequested_02012060(gameState) != 0) {
             Struct_ov000_0217e870_2* battleSetup = battleScene->unknown_2a0_;
@@ -608,7 +608,7 @@ state1:
         SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x80000);
         ClearFlags00(gameResources, 0x10);
         ResetBattleCommandWindows_ov000_0218048c(battleScene->unknown_3760_);
-        func_ov000_02180b3c(battleScene->unknown_3760_);
+        ResetCoOpDeGracePromptSlide_ov000_02180b3c(battleScene->unknown_3760_);
         battleScene->isCommandInputDone_54e0_ = 0;
         battleScene->unknown_54e1_ = 0;
         battleScene->unknown_7712_ = 0;
@@ -628,7 +628,7 @@ state1:
             var49 = 0;
         }
         ClearFlags00(gameResources, 0x800);
-        if (func_ov000_0216f208(battleScene->unknown_c18_)->easingDamping_c_ <= 0) {
+        if (GetCameraOrbitEasing_ov000_0216f208(battleScene->unknown_c18_)->easingDamping_c_ <= 0) {
             battleScene->unknown_e39_ = 1;
             ClearFlags04(gameResources, 0x400);
             HidePartyAndAimCameraAtEnemies_ov000_0216118c(battleScene, 1);
@@ -723,7 +723,7 @@ state1:
             enemyNames = battleScene->unknown_53bc_;
             groups = groupBattle->unknown_81b0_;
             listedEnemyCount = 0;
-            func_ov000_02174614(battleScene->unknown_3760_, -1);
+            ResetAndOpenPartyMemberPanelCommandMenus_ov000_02174614(battleScene->unknown_3760_, -1);
             ClearBattleUISpriteText_ov000_02174dc0(battleScene->unknown_3760_);
             for (i = 0; i < groups->unknown_1_4_; i++) {
                 for (j = 0; j < groups[i].unknown_e_0_; j++) {
@@ -747,7 +747,7 @@ state1:
             groups = groupBattle->unknown_81b0_;
             nameWindow = GetMessageWindow_020421a0();
             listedEnemyCount = 0;
-            func_ov000_02174614(battleScene->unknown_3760_, -1);
+            ResetAndOpenPartyMemberPanelCommandMenus_ov000_02174614(battleScene->unknown_3760_, -1);
             ClearBattleUISpriteText_ov000_02174dc0(battleScene->unknown_3760_);
             groupNameCount = 0;
             for (i = 0; i < groups->unknown_1_4_; i++) {
@@ -799,7 +799,7 @@ state1:
         }
         GetPartyMemberCommand_ov000_02162c14(battleScene, GetProtagonistObjectIndex_020100a8(gameState), &battleScene->sentCommand_54e4_);
         RestartPartyCommandInput_ov000_0217fa60(battleScene->unknown_3760_);
-        func_ov000_02176054(battleScene->unknown_3760_);
+        UnlockPartyMemberPanelCommands_ov000_02176054(battleScene->unknown_3760_);
         ExpandSelectedMemberPanel_ov000_02175258(battleScene->unknown_3760_);
         ResetToPartyCommandMenu_ov000_02174c14(battleScene->unknown_3760_);
         ShowIncapacitatedPanelStatusText_ov000_021814bc(battleScene->unknown_3760_);
@@ -1062,7 +1062,7 @@ state1:
             if (isCommandInputDone) {
                 DeactivatePartyMemberPanelMenus_ov000_0217fcc4(battleScene->unknown_3760_, -1);
             }
-            if (func_ov000_02168720((char*)battleScene) > 0 || messageWindow->unknown_998_ != 0) {
+            if (GetPartyMemberAnimationLoadEntryCount_ov000_02168720((char*)battleScene) > 0 || messageWindow->unknown_998_ != 0) {
                 isCommandInputDone = 0;
             }
             if (isCommandInputDone && IsLocalWirelessOn_0202b7d8(wireless) && IsProtagonistBattleOwner_020a36a8((BattleSetup_020a36a8*)battleScene->unknown_2a0_)) {
@@ -1174,7 +1174,7 @@ state1:
                         SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x800000);
                     }
                     if (func_02046708((GlobalFlags_02012de8*)globalFlags, 0x200)) {
-                        func_020e36f0(var26);
+                        RequestOwnJoinLock_020e36f0(var26);
                     }
                     battleScene->step_eac_ = 0x12;
                     SendCombatantCells_ov017_021c894c(battleScene->unknown_2a0_->fieldMonsterId_8_);

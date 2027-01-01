@@ -33,7 +33,7 @@ struct Struct_02033834;
 struct Struct_02033fdc;
 
 extern "C" void* GetStarflight_0200ffd0(struct Struct_0200ffd0* gameState);
-extern "C" void func_020ad59c(void* arg0);
+extern "C" void InitStarflight_020ad59c(void* starflight);
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(struct ObjectArchiveLoadInfo_0203d028_11* loadInfo);
 extern "C" void GetZone3D_02012fe4();
 extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int angle);
@@ -72,7 +72,7 @@ extern "C" ARM void LoadStarflight_020aca88(GameResources* gameResources, int zo
         if (starflight == NULL) {
             return;
         }
-        func_020ad59c(starflight);
+        InitStarflight_020ad59c(starflight);
         ClearObjectArchiveLoadInfo_0203dafc((struct ObjectArchiveLoadInfo_0203d028_11*)&loadInfo);
         ((TextureArena*)(textureArena))->Restore();
         loadInfo.unk_8 = chrFileSize;

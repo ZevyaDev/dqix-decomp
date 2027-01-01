@@ -5,32 +5,32 @@
 #include "Resource/CharacterCreationUI.h"
 #include "Graphics/SpriteAffineTransform.h"
 
-extern "C" void func_ov023_021dab5c(CompanionCreationMenu_ov009_021842a0*, int, int, int, int);
+extern "C" void DrawCompanionCreationCursorCorners_ov023_021dab5c(CompanionCreationMenu_ov009_021842a0*, int, int, int, int);
 
 extern "C" ARM void func_ov023_021da770(CompanionCreationMenu_ov009_021842a0* arg0) {
     if (!(arg0->flags_d9c_ & 0x1000000)) {
         if ((arg0->step_c58_ != 9 || arg0->subStep_c59_ < 1) && arg0->step_c58_ != 11 &&
             !(arg0->flags_d9c_ & 0x400000)) {
-            fix32_t* var0 = arg0->unknown_7e8_[7].position_14_;
+            fix32_t* var0 = arg0->pSubMetatiles_7e8_[7].position_14_;
             var0[0] = 0xe000;
             var0[1] = 0xa9000;
-            ((OBJSpriteSet*)(arg0->unknown_7e4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&arg0->unknown_7e8_[7]));
-            var0 = arg0->unknown_7e8_[6].position_14_;
+            ((OBJSpriteSet*)(arg0->pSubSpriteSet_7e4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&arg0->pSubMetatiles_7e8_[7]));
+            var0 = arg0->pSubMetatiles_7e8_[6].position_14_;
             var0[0] = 0x19000;
             var0[1] = 0xa9000;
-            ((OBJSpriteSet*)(arg0->unknown_7e4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&arg0->unknown_7e8_[6]));
-            var0 = arg0->unknown_7e8_[8].position_14_;
+            ((OBJSpriteSet*)(arg0->pSubSpriteSet_7e4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&arg0->pSubMetatiles_7e8_[6]));
+            var0 = arg0->pSubMetatiles_7e8_[8].position_14_;
             var0[0] = 0x3b000;
             var0[1] = 0xa9000;
-            ((OBJSpriteSet*)(arg0->unknown_7e4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&arg0->unknown_7e8_[8]));
-            var0 = arg0->unknown_7e8_[9].position_14_;
+            ((OBJSpriteSet*)(arg0->pSubSpriteSet_7e4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&arg0->pSubMetatiles_7e8_[8]));
+            var0 = arg0->pSubMetatiles_7e8_[9].position_14_;
             var0[0] = 0x98000;
             var0[1] = 0xa9000;
-            ((OBJSpriteSet*)(arg0->unknown_7e4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&arg0->unknown_7e8_[9]));
-            var0 = arg0->unknown_7e8_[10].position_14_;
+            ((OBJSpriteSet*)(arg0->pSubSpriteSet_7e4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&arg0->pSubMetatiles_7e8_[9]));
+            var0 = arg0->pSubMetatiles_7e8_[10].position_14_;
             var0[0] = 0xd2000;
             var0[1] = 0xa9000;
-            ((OBJSpriteSet*)(arg0->unknown_7e4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&arg0->unknown_7e8_[10]));
+            ((OBJSpriteSet*)(arg0->pSubSpriteSet_7e4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&arg0->pSubMetatiles_7e8_[10]));
         }
     }
     for (int var1 = 0; var1 < 8; ++var1) {
@@ -38,18 +38,18 @@ extern "C" ARM void func_ov023_021da770(CompanionCreationMenu_ov009_021842a0* ar
         int var2 = (var1 * 16 + 0x78) << 12;
         if (arg0->step_c58_ == 9) {
             if (arg0->subStep_c59_ >= 1 && arg0->subStep_c59_ != 0xff)
-                arg0->unknown_7e8_[var1 + 11].paletteOverride_25_ = 11;
+                arg0->pSubMetatiles_7e8_[var1 + 11].paletteOverride_25_ = 11;
         } else if (arg0->step_c58_ == 11) {
-            arg0->unknown_7e8_[var1 + 11].paletteOverride_25_ = 11;
+            arg0->pSubMetatiles_7e8_[var1 + 11].paletteOverride_25_ = 11;
         } else if (var1 == arg0->step_c58_ - 1) {
-            arg0->unknown_7e8_[var1 + 11].paletteOverride_25_ = 9;
+            arg0->pSubMetatiles_7e8_[var1 + 11].paletteOverride_25_ = 9;
         } else {
-            arg0->unknown_7e8_[var1 + 11].paletteOverride_25_ = 10;
+            arg0->pSubMetatiles_7e8_[var1 + 11].paletteOverride_25_ = 10;
         }
-        fix32_t* var3 = arg0->unknown_7e8_[var1 + 11].position_14_;
+        fix32_t* var3 = arg0->pSubMetatiles_7e8_[var1 + 11].position_14_;
         var3[0] = var2;
         var3[1] = 0x8000;
-        ((OBJSpriteSet*)(arg0->unknown_7e4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&arg0->unknown_7e8_[var1 + 11]));
+        ((OBJSpriteSet*)(arg0->pSubSpriteSet_7e4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&arg0->pSubMetatiles_7e8_[var1 + 11]));
     }
     if (arg0->loadState_d94_ == 1) return;
     int var4 = -1;
@@ -65,17 +65,17 @@ extern "C" ARM void func_ov023_021da770(CompanionCreationMenu_ov009_021842a0* ar
     if (var4 >= 0) {
         short var6 = arg0->pickX_c54_;
         short var7 = arg0->pickY_c56_;
-        fix32_t* var8 = arg0->unknown_7e8_[var4].position_14_;
+        fix32_t* var8 = arg0->pSubMetatiles_7e8_[var4].position_14_;
         var8[0] = var6 << 12;
         var8[1] = var7 << 12;
-        ((OBJSpriteSet*)(arg0->unknown_7e4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&arg0->unknown_7e8_[var4]));
+        ((OBJSpriteSet*)(arg0->pSubSpriteSet_7e4_))->DrawMetatile((OBJSpriteSet::Metatile*)(&arg0->pSubMetatiles_7e8_[var4]));
     }
     if (!var5 || (arg0->flags_d9c_ & 0x400000)) return;
-    func_ov023_021dab5c(arg0, arg0->cursorX_c4c_, arg0->cursorY_c4e_,
+    DrawCompanionCreationCursorCorners_ov023_021dab5c(arg0, arg0->cursorX_c4c_, arg0->cursorY_c4e_,
                       arg0->cursorWidth_c50_, arg0->cursorHeight_c52_);
 }
 #else
-extern "C" void func_ov023_021dab5c(void*, int, int, int, int);
+extern "C" void DrawCompanionCreationCursorCorners_ov023_021dab5c(void*, int, int, int, int);
 
 // USA: func_ov023_021da770
 extern "C" ARM void func_ov023_021da770(void* arg0) {
@@ -172,6 +172,6 @@ extern "C" ARM void func_ov023_021da770(void* arg0) {
     short var31 = *(short*)(var9 + 0xc00 + 0x4c);
     short var32 = *(short*)(var9 + 0xc00 + 0x4e);
     short var33 = *(short*)(var9 + 0xc00 + 0x50);
-    func_ov023_021dab5c(arg0, var31, var32, var33, var30);
+    DrawCompanionCreationCursorCorners_ov023_021dab5c(arg0, var31, var32, var33, var30);
 }
 #endif

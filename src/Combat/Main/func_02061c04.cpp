@@ -158,7 +158,7 @@ extern struct Struct_02109bf4 {
     unsigned char unknown_c8_0_ : 2;
     unsigned char unknown_c8_2_ : 1;
 } gMusicManager_02109bf4;
-extern "C" void func_020dac40(void);
+extern "C" void QueueRoomSelectTask_020dac40(void);
 extern "C" void * func_02053c6c(unsigned char*);
 struct PartyMemberData_02061c04_22;
 extern "C" void RemoveHeldItemByIndex_0208386c(PartyMemberData_02061c04_22*, int);
@@ -1370,7 +1370,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
     case 0xe3: {
         void *var202 = GetGameResources();
         (void)var202;
-        func_020dac40();
+        QueueRoomSelectTask_020dac40();
         return 1;
     }
     case 0xe4: {

@@ -33,7 +33,7 @@ extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
 extern "C" void ResetInn_ov003_0215c650(void* inn);
 extern "C" void CreateInnAllocators_ov003_0215c568(void* inn, void* allocator);
 extern "C" void SetInnHostDisconnected_ov003_0215caa4(void* inn);
-extern "C" int UpdateInn_ov003_0215c924(void* inn, int ticks);
+extern "C" int UpdateInn_ov003_0215c924(void* inn, int tickCount);
 extern "C" void CloseInn_ov003_0215c800(void* inn);
 
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);

@@ -6,11 +6,11 @@
 struct Struct_ov000_021820fc { unsigned char chainLevel_0_; unsigned char previousChainLevel_1_; short appearTimer_2_; short hideTimer_4_; };
 extern "C" void ClearChainDisplayState_ov000_021820fc(struct Struct_ov000_021820fc* displayState);
 
-// USA: ReleaseHitsBanner_ov000_021823a4
-extern "C" ARM void ReleaseHitsBanner_ov000_021823a4(char* hitsBanner) {
+// USA: ReleaseChainDisplay_ov000_021823a4
+extern "C" ARM void ReleaseChainDisplay_ov000_021823a4(char* chainDisplay) {
     int i;
     for (i = 0; i < 13; i++) {
-        ((SPRSprite*)((struct Struct_02012fa4*)(hitsBanner + i * 0x88)))->Release();
+        ((SPRSprite*)((struct Struct_02012fa4*)(chainDisplay + i * 0x88)))->Release();
     }
-    ClearChainDisplayState_ov000_021820fc((struct Struct_ov000_021820fc*)(hitsBanner + 0x6e8));
+    ClearChainDisplayState_ov000_021820fc((struct Struct_ov000_021820fc*)(chainDisplay + 0x6e8));
 }

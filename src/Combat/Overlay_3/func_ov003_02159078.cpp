@@ -7,8 +7,8 @@ extern "C" void DrawTextWindows_0205d228(struct TextWindowManager_0205d228* wind
 extern "C" void FillBGUnderTextWindows_0205da88(void* windowManager, int fillBGIndex, int windowBGIndex, int screenEntry);
 struct TextWindowManager_0205d274;
 extern "C" void FlushTextWindowManagerBGScreenData_0205d274(struct TextWindowManager_0205d274* windowManager);
-extern "C" void func_ov003_0215c32c(void* arg0);
-extern "C" void func_ov003_0215c464(void* arg0);
+extern "C" void DrawChurchMenuCursorSprite_ov003_0215c32c(void* church);
+extern "C" void DrawChurchSaveIcon_ov003_0215c464(void* church);
 struct YesNoWindow_020e28dc;
 extern "C" int IsYesNoWindowOpen_020e28dc(struct YesNoWindow_020e28dc* yesNoWindow);
 struct YesNoWindow_020e2794_2;
@@ -23,8 +23,8 @@ extern "C" ARM void DrawChurchWindows_ov003_02159078(void* church) {
     DrawTextWindows_0205d228((struct TextWindowManager_0205d228*)(churchBytes + 0xf4));
     FillBGUnderTextWindows_0205da88(churchBytes + 0xf4, 1, 2, 1);
     FlushTextWindowManagerBGScreenData_0205d274((struct TextWindowManager_0205d274*)(churchBytes + 0xf4));
-    func_ov003_0215c32c(churchBytes);
-    func_ov003_0215c464(churchBytes);
+    DrawChurchMenuCursorSprite_ov003_0215c32c(churchBytes);
+    DrawChurchSaveIcon_ov003_0215c464(churchBytes);
     if (*(void**)(churchBytes + 0x570) == NULL) return;
     if (!IsYesNoWindowOpen_020e28dc((struct YesNoWindow_020e28dc*)*(void**)(churchBytes + 0x570))) return;
     DrawYesNoWindow_020e2794((struct YesNoWindow_020e2794_2*)*(void**)(churchBytes + 0x570), churchBytes + 0x98);

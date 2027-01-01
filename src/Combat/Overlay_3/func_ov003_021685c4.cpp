@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 
-// USA: func_ov003_021685c4
-extern "C" ARM int func_ov003_021685c4(void* arg0) {
+// USA: GetBankSavedScreenLayers_ov003_021685c4
+extern "C" ARM int GetBankSavedScreenLayers_ov003_021685c4(void* bank) {
 #if defined(jpn)
-    return *(int*)((char*)arg0 + 0xdc);
+    return *(int*)((char*)bank + 0xdc);
 #else
-    return *(int*)((char*)arg0 + 0xe0);
+    return *(int*)((char*)bank + 0xe0);
 #endif
 }

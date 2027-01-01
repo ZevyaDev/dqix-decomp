@@ -21,8 +21,8 @@ extern "C" ARM void SetSpriteDisplayMode_ov031_0223bab4(void* sprite, int entryI
             unsigned int entryAttributes = oamEntries[entryIndex].attributes_0_ & keptBitMask;
             oamEntries[entryIndex].attributes_0_ = entryAttributes | displayMode;
         } else {
-            unsigned int affineEntryAttributes = oamEntries[entryIndex].attributes_0_ & keptBitMask;
-            oamEntries[entryIndex].attributes_0_ = (affineEntryAttributes | displayMode) | (rotScaleDataIndex << 0x19);
+            unsigned int rotScaleEntryAttributes = oamEntries[entryIndex].attributes_0_ & keptBitMask;
+            oamEntries[entryIndex].attributes_0_ = (rotScaleEntryAttributes | displayMode) | (rotScaleDataIndex << 0x19);
         }
         return;
     }
@@ -31,8 +31,8 @@ extern "C" ARM void SetSpriteDisplayMode_ov031_0223bab4(void* sprite, int entryI
             unsigned int loopAttributes = oamEntries[entryIndex].attributes_0_ & keptBitMask;
             oamEntries[entryIndex].attributes_0_ = loopAttributes | displayMode;
         } else {
-            unsigned int affineLoopAttributes = oamEntries[entryIndex].attributes_0_ & keptBitMask;
-            oamEntries[entryIndex].attributes_0_ = (affineLoopAttributes | displayMode) | (rotScaleDataIndex << 0x19);
+            unsigned int rotScaleLoopAttributes = oamEntries[entryIndex].attributes_0_ & keptBitMask;
+            oamEntries[entryIndex].attributes_0_ = (rotScaleLoopAttributes | displayMode) | (rotScaleDataIndex << 0x19);
         }
     }
 }

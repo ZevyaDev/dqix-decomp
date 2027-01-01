@@ -26,33 +26,33 @@ struct Struct_ov003_0215c924_2 {
     unsigned char isFontLoading_3ec_;
 };
 
-// USA: func_ov003_0215e3fc
-extern "C" ARM void func_ov003_0215e3fc(struct Struct_ov003_0215c924_2* arg0) {
+// USA: CloseInnOnHostDisconnect_ov003_0215e3fc
+extern "C" ARM void CloseInnOnHostDisconnect_ov003_0215e3fc(struct Struct_ov003_0215c924_2* inn) {
     if (IsJinglePlaying_0209ca2c(&gMusicManager_02109bf4) != 0) {
         return;
     }
-    if (arg0->isFontLoading_3ec_ != 0) {
+    if (inn->isFontLoading_3ec_ != 0) {
         return;
     }
 
     SetSoundEffectVolume_0205e944(&gSoundEffectManager_02108760, 0x7f);
     GetWirelessLockTable_020e2ff8();
 
-    if (arg0->pLoadTaskIds_3b4_ != NULL) {
-        int var0 = (int)BackgroundLoader::GetInstance();
-        ((BackgroundLoader*)(var0))->MaybeFreeAllocations();
-        int var1;
+    if (inn->pLoadTaskIds_3b4_ != NULL) {
+        int backgroundLoader = (int)BackgroundLoader::GetInstance();
+        ((BackgroundLoader*)(backgroundLoader))->MaybeFreeAllocations();
+        int i;
 #if defined(jpn)
-        for (var1 = 0; var1 < 4; var1++) {
+        for (i = 0; i < 4; i++) {
 #else
-        for (var1 = 0; var1 < 3; var1++) {
+        for (i = 0; i < 3; i++) {
 #endif
-            ((BackgroundLoader*)(var0))->RemoveTask((int)(arg0->pLoadTaskIds_3b4_[var1]));
-            arg0->pLoadTaskIds_3b4_[var1] = -1;
+            ((BackgroundLoader*)(backgroundLoader))->RemoveTask((int)(inn->pLoadTaskIds_3b4_[i]));
+            inn->pLoadTaskIds_3b4_[i] = -1;
         }
     }
 
-    CloseInn_ov003_0215c800(arg0);
-    arg0->state_3bc_ = 5;
-    arg0->step_3b8_ = 0;
+    CloseInn_ov003_0215c800(inn);
+    inn->state_3bc_ = 5;
+    inn->step_3b8_ = 0;
 }

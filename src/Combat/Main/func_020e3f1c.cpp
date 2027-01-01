@@ -112,7 +112,7 @@ extern "C" struct Struct_020e3f1c_3* GetMessageWindow_020421a0();
 extern "C" struct Struct_020e3f1c_5* GetZone3D_02012fe4();
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4();
-extern "C" void func_020e4524(char* arg0);
+extern "C" void AbortGrottoBossIntro_020e4524(char* task);
 extern "C" void EndGrottoBossIntroTask_ov004_0216fa48(void* task);
 extern "C" void UpdateFieldMonster_02076b58(struct FieldMonster_02076a8c_2* monster);
 extern "C" void* func_020d6c00();
@@ -181,7 +181,7 @@ extern "C" ARM void UpdateGrottoBossIntro_020e3f1c(struct Struct_020e3f1c_4* tas
     GameResources* resources = GetGameResources();
 
     if (IsLocalWirelessHostDisconnected_ov017_021959b4()) {
-        func_020e4524((char*)task);
+        AbortGrottoBossIntro_020e4524((char*)task);
         return;
     }
 

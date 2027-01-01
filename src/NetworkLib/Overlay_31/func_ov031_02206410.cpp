@@ -25,11 +25,11 @@ struct Struct_ov031_02206410_2 {
     unsigned char unknown_0_[0xd];
     unsigned char flags_d_;
     unsigned char unknown_e_[2];
-    void* pFirstSegment_10_;
-    int firstSegmentLength_14_;
-    void* pSecondSegment_18_;
-    int secondSegmentLength_1c_;
-    unsigned short endOffset_20_;
+    void* pChunk_10_;
+    int chunkSize_14_;
+    void* pWrappedChunk_18_;
+    int wrappedChunkSize_1c_;
+    unsigned short bufferEndOffset_20_;
     unsigned char unknown_22_[2];
     unsigned short localPort_24_;
     unsigned short remotePort_26_;
@@ -51,23 +51,23 @@ extern "C" ARM int QueueSocketSendCommand_ov031_02206410(Struct_ov031_02206410* 
     int sendBufferSize = sendWorker->sendBufferSize_f8_;
     int unwrappedEndOffset = writeOffset + length;
     if (unwrappedEndOffset < sendBufferSize) {
-        command->pFirstSegment_10_ = sendBuffer + writeOffset;
-        command->firstSegmentLength_14_ = length;
-        command->pSecondSegment_18_ = 0;
+        command->pChunk_10_ = sendBuffer + writeOffset;
+        command->chunkSize_14_ = length;
+        command->pWrappedChunk_18_ = 0;
         writeOffset = unwrappedEndOffset;
-        command->secondSegmentLength_1c_ = 0;
+        command->wrappedChunkSize_1c_ = 0;
     } else {
-        command->pFirstSegment_10_ = sendBuffer + writeOffset;
-        command->firstSegmentLength_14_ = sendBufferSize - writeOffset;
-        command->pSecondSegment_18_ = sendBuffer;
-        writeOffset = length - command->firstSegmentLength_14_;
-        command->secondSegmentLength_1c_ = writeOffset;
-        VectorizedInvertedMemcpy(bytes + command->firstSegmentLength_14_, command->pSecondSegment_18_, writeOffset);
+        command->pChunk_10_ = sendBuffer + writeOffset;
+        command->chunkSize_14_ = sendBufferSize - writeOffset;
+        command->pWrappedChunk_18_ = sendBuffer;
+        writeOffset = length - command->chunkSize_14_;
+        command->wrappedChunkSize_1c_ = writeOffset;
+        VectorizedInvertedMemcpy(bytes + command->chunkSize_14_, command->pWrappedChunk_18_, writeOffset);
     }
-    VectorizedInvertedMemcpy(bytes, command->pFirstSegment_10_, command->firstSegmentLength_14_);
+    VectorizedInvertedMemcpy(bytes, command->pChunk_10_, command->chunkSize_14_);
     unsigned short priorWriteOffset = sendWorker->writeOffset_100_;
-    command->endOffset_20_ = writeOffset;
-    sendWorker->writeOffset_100_ = command->endOffset_20_;
+    command->bufferEndOffset_20_ = writeOffset;
+    sendWorker->writeOffset_100_ = command->bufferEndOffset_20_;
     if (socket->socketType_73_ == 1) {
         if (socket->localPort_74_ == 0) {
             socket->localPort_74_ = ChooseUnusedLocalPort_ov031_02203078();

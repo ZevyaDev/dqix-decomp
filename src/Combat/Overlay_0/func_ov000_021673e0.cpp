@@ -12,13 +12,13 @@ struct Struct_ov000_02161c0c_3 {
     int unknown_5e04_[1];
 };
 
-// USA: func_ov000_021673e0
-extern "C" ARM int func_ov000_021673e0(struct Struct_ov000_02161c0c_3* arg0) {
-    int var0;
-    for (var0 = 0; var0 < arg0->unknown_5e00_; var0++) {
-        if (!(arg0->unknown_5e01_ & (1 << var0))) {
-            arg0->unknown_5e01_ |= (1 << var0);
-            return arg0->unknown_5e04_[var0];
+// USA: AcquireEnemyPaletteSlot_ov000_021673e0
+extern "C" ARM int AcquireEnemyPaletteSlot_ov000_021673e0(struct Struct_ov000_02161c0c_3* battleScene) {
+    int i;
+    for (i = 0; i < battleScene->unknown_5e00_; i++) {
+        if (!(battleScene->unknown_5e01_ & (1 << i))) {
+            battleScene->unknown_5e01_ |= (1 << i);
+            return battleScene->unknown_5e04_[i];
         }
     }
     return 0;

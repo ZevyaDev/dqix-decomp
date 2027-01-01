@@ -27,11 +27,11 @@ extern "C" void LoadFileTables_020a0c0c();
 extern "C" void func_020a1df8(int);
 extern "C" Struct_0206f7f4* GetFacilityTags_0206f504();
 extern "C" short GetFacilityTagValue_0206f7f4(Struct_0206f7f4*, int);
-extern "C" void func_ov003_02158bb8(Struct_ov017_021ba998*);
+extern "C" void ResetChurch_ov003_02158bb8(Struct_ov017_021ba998*);
 extern "C" void SetChurchVisitType_ov003_02159174(void*, unsigned char);
 extern "C" void AllocateChurchBuffers_ov003_02158a84(Struct_ov017_021ba998*, SafeAllocator*);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4();
-extern "C" void func_ov003_02159240(void*);
+extern "C" void SetChurchHostDisconnected_ov003_02159240(void*);
 extern "C" int UpdateChurch_ov003_02158e94(Struct_ov017_021ba998*, int);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(void*, int, int, int, int);
 extern "C" void CloseChurch_ov003_02158d4c(Struct_ov017_021ba998*);
@@ -72,13 +72,13 @@ extern "C" ARM void UpdateChurchTask_ov017_021ba998(Struct_ov017_021ba998_2* chu
         else stringFileIndex = GetFacilityTagValue_0206f7f4(GetFacilityTags_0206f504(), 0) - 1;
         if (stringFileIndex < 0) stringFileIndex = 0;
         churchTask->stringFileIndex_21_ = stringFileIndex;
-        func_ov003_02158bb8(churchTask->pChurch_1c_);
+        ResetChurch_ov003_02158bb8(churchTask->pChurch_1c_);
         SetChurchVisitType_ov003_02159174(churchTask->pChurch_1c_, churchTask->visitType_20_);
         churchTask->pChurch_1c_->stringFileIndex_5a0_ = churchTask->stringFileIndex_21_;
         AllocateChurchBuffers_ov003_02158a84(churchTask->pChurch_1c_, &churchTask->allocator_8_);
         ++churchTask->step_22_;
     } else if (churchTask->step_22_ == 1) {
-        if (IsLocalWirelessHostDisconnected_ov017_021959b4()) func_ov003_02159240(churchTask->pChurch_1c_);
+        if (IsLocalWirelessHostDisconnected_ov017_021959b4()) SetChurchHostDisconnected_ov003_02159240(churchTask->pChurch_1c_);
         if (UpdateChurch_ov003_02158e94(churchTask->pChurch_1c_, tickCount)) ++churchTask->step_22_;
     } else if (churchTask->step_22_ == 2) {
         RebuildFieldPartyOrder_ov017_02191108(GetGameResources(), 1, 1, 1, 1);

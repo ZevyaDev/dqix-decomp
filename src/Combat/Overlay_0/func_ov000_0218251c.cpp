@@ -13,15 +13,15 @@ struct Struct_ov000_0218251c {
 };
 
 struct Struct_ov000_0218251c_2 {
-    Struct_ov000_0218251c unknown_0_[13];
+    Struct_ov000_0218251c sprites_0_[13];
     unsigned char chainLevel_6e8_;
-    unsigned char unknown_6e9_;
+    unsigned char previousChainLevel_6e9_;
     short appearTimer_6ea_;
     short hideTimer_6ec_;
 };
 
 struct Struct_ov000_021836d0 {
-    unsigned char unknown_0_[5];
+    unsigned char baseIndices_0_[5];
 };
 
 extern "C" int func_0200fb08(Struct_02000c9c_8* gameState);
@@ -41,229 +41,229 @@ static inline void inline_ov000_0218251c(Struct_ov000_0218251c* arg0) {
 extern const int data_ov000_02184788[][2];
 extern const int data_ov000_0218478c[][2];
 
-// JPN: func_ov000_0218251c (no phase badge; the gauge letters are drawn in a loop)
-extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
-    int var0 = arg0->chainLevel_6e8_;
-    int var1 = arg0->unknown_6e9_;
-    if (var0 <= 0) {
+// JPN: DrawChainDisplay_ov000_0218251c (no phase badge; the gauge letters are drawn in a loop)
+extern "C" ARM void DrawChainDisplay_ov000_0218251c(Struct_ov000_0218251c_2* chainDisplay) {
+    int chainLevel = chainDisplay->chainLevel_6e8_;
+    int previousChainLevel = chainDisplay->previousChainLevel_6e9_;
+    if (chainLevel <= 0) {
         return;
     }
-    int var2 = 30 - arg0->appearTimer_6ea_;
+    int elapsedFrames = 30 - chainDisplay->appearTimer_6ea_;
 
-    if (var0 > 1 || var2 >= 0) {
-        int var3 = 0;
-        int var4 = 15;
-        if (var2 < 6) {
-            float var5 = (6 - var2) / 6.0f;
-            var3 = (int)(-64.0f * (var5 * var5));
+    if (chainLevel > 1 || elapsedFrames >= 0) {
+        int hitsOffsetX = 0;
+        int spriteZ = 15;
+        if (elapsedFrames < 6) {
+            float slideInRatio = (6 - elapsedFrames) / 6.0f;
+            hitsOffsetX = (int)(-64.0f * (slideInRatio * slideInRatio));
         }
-        int var6 = var3;
-        if (var0 >= 2) {
-            var3 = 0;
-            var6 /= 4;
+        int hitCountOffsetX = hitsOffsetX;
+        if (chainLevel >= 2) {
+            hitsOffsetX = 0;
+            hitCountOffsetX /= 4;
         }
-        int var7 = arg0->hideTimer_6ec_;
-        if (var7 > 0 && var7 < 5) {
-            float var8 = (5 - var7) / 5.0f;
-            int var9 = (int)(64.0f * (var8 * var8));
-            var3 -= var9;
-            var6 -= var9;
+        int hideTimer = chainDisplay->hideTimer_6ec_;
+        if (hideTimer > 0 && hideTimer < 5) {
+            float slideOutRatio = (5 - hideTimer) / 5.0f;
+            int slideOutOffsetX = (int)(64.0f * (slideOutRatio * slideOutRatio));
+            hitsOffsetX -= slideOutOffsetX;
+            hitCountOffsetX -= slideOutOffsetX;
         }
 
-        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[7], (var3 + 2) << 12, 0x1f000, var4-- << 12);
-        arg0->unknown_0_[7].alpha_82_ = 0x1f;
-        inline_ov000_0218251c(&arg0->unknown_0_[7]);
+        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&chainDisplay->sprites_0_[7], (hitsOffsetX + 2) << 12, 0x1f000, spriteZ-- << 12);
+        chainDisplay->sprites_0_[7].alpha_82_ = 0x1f;
+        inline_ov000_0218251c(&chainDisplay->sprites_0_[7]);
 
-        int var10 = var0 - 1;
+        int hitCountSpriteIndex = chainLevel - 1;
 
-        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var10], (var6 + 11) << 12, 0x8000, var4-- << 12);
-        arg0->unknown_0_[var10].alpha_82_ = 0x1f;
-        inline_ov000_0218251c(&arg0->unknown_0_[var10]);
+        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&chainDisplay->sprites_0_[hitCountSpriteIndex], (hitCountOffsetX + 11) << 12, 0x8000, spriteZ-- << 12);
+        chainDisplay->sprites_0_[hitCountSpriteIndex].alpha_82_ = 0x1f;
+        inline_ov000_0218251c(&chainDisplay->sprites_0_[hitCountSpriteIndex]);
 
-        if (var0 >= 2 && var2 < 6) {
-            SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var1 - 1], (var3 + 11) << 12, 0x8000, var4-- << 12);
-            arg0->unknown_0_[var1 - 1].alpha_82_ = (6 - var2) * 31 / 6;
-            if (arg0->unknown_0_[var1 - 1].alpha_82_ > 0x1f) {
-                arg0->unknown_0_[var1 - 1].alpha_82_ = 0x1f;
+        if (chainLevel >= 2 && elapsedFrames < 6) {
+            SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&chainDisplay->sprites_0_[previousChainLevel - 1], (hitsOffsetX + 11) << 12, 0x8000, spriteZ-- << 12);
+            chainDisplay->sprites_0_[previousChainLevel - 1].alpha_82_ = (6 - elapsedFrames) * 31 / 6;
+            if (chainDisplay->sprites_0_[previousChainLevel - 1].alpha_82_ > 0x1f) {
+                chainDisplay->sprites_0_[previousChainLevel - 1].alpha_82_ = 0x1f;
             }
-            inline_ov000_0218251c(&arg0->unknown_0_[var1 - 1]);
+            inline_ov000_0218251c(&chainDisplay->sprites_0_[previousChainLevel - 1]);
         }
 
-        int var11 = 4;
-        if ((var0 == 3 && var2 >= 6) || var1 == 3) {
-            var11 = 5;
+        int characterCount = 4;
+        if ((chainLevel == 3 && elapsedFrames >= 6) || previousChainLevel == 3) {
+            characterCount = 5;
         }
-        int var12 = var2 - 2;
-        for (int var13 = 0; var13 < var11; var12--, var13++) {
-            int var14 = var13 + 3;
-            if (var13 == 4) {
-                if (var12 < 0 && var1 < 3) {
+        int bounceFrame = elapsedFrames - 2;
+        for (int i = 0; i < characterCount; bounceFrame--, i++) {
+            int spriteIndex = i + 3;
+            if (i == 4) {
+                if (bounceFrame < 0 && previousChainLevel < 3) {
                     break;
                 }
-                var14 = 6;
+                spriteIndex = 6;
             }
-            int var15 = 0;
-            if (var12 > 0 && var12 < 6) {
-                if (var12 <= 3) {
-                    var15 = -var12;
+            int bounceOffsetY = 0;
+            if (bounceFrame > 0 && bounceFrame < 6) {
+                if (bounceFrame <= 3) {
+                    bounceOffsetY = -bounceFrame;
                 } else {
-                    var15 = var12 - 6;
+                    bounceOffsetY = bounceFrame - 6;
                 }
             }
-            SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var14], (var3 + data_ov000_02184788[var13 + 1][0]) << 12,
-                          (var15 + data_ov000_0218478c[var13 + 1][0]) << 12, var4-- << 12);
-            arg0->unknown_0_[var14].alpha_82_ = 0x1f;
-            inline_ov000_0218251c(&arg0->unknown_0_[var14]);
+            SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&chainDisplay->sprites_0_[spriteIndex], (hitsOffsetX + data_ov000_02184788[i + 1][0]) << 12,
+                          (bounceOffsetY + data_ov000_0218478c[i + 1][0]) << 12, spriteZ-- << 12);
+            chainDisplay->sprites_0_[spriteIndex].alpha_82_ = 0x1f;
+            inline_ov000_0218251c(&chainDisplay->sprites_0_[spriteIndex]);
         }
     }
 
-    int var16 = var2 - 5;
-    if (var0 > 1 || var16 > 0) {
-        int var17 = 0;
-        if (var16 < 6) {
-            float var18 = (6 - var16) / 6.0f;
-            var17 = (int)(-64.0f * (var18 * var18));
+    int multiplierElapsedFrames = elapsedFrames - 5;
+    if (chainLevel > 1 || multiplierElapsedFrames > 0) {
+        int multiplierOffsetX = 0;
+        if (multiplierElapsedFrames < 6) {
+            float slideInRatio = (6 - multiplierElapsedFrames) / 6.0f;
+            multiplierOffsetX = (int)(-64.0f * (slideInRatio * slideInRatio));
         }
-        int var19 = arg0->hideTimer_6ec_;
-        if (var19 > 0 && var19 < 5) {
-            float var20 = (5 - var19) / 5.0f;
-            var17 -= (int)(64.0f * (var20 * var20));
+        int hideTimer = chainDisplay->hideTimer_6ec_;
+        if (hideTimer > 0 && hideTimer < 5) {
+            float slideOutRatio = (5 - hideTimer) / 5.0f;
+            multiplierOffsetX -= (int)(64.0f * (slideOutRatio * slideOutRatio));
         }
 
-        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[8], (var17 + 3) << 12, 0x21000, 0x1000);
-        arg0->unknown_0_[8].alpha_82_ = 0x1f;
-        inline_ov000_0218251c(&arg0->unknown_0_[8]);
+        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&chainDisplay->sprites_0_[8], (multiplierOffsetX + 3) << 12, 0x21000, 0x1000);
+        chainDisplay->sprites_0_[8].alpha_82_ = 0x1f;
+        inline_ov000_0218251c(&chainDisplay->sprites_0_[8]);
 
-        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[9], (var17 + 36) << 12, 0x22000, 0);
-        arg0->unknown_0_[9].alpha_82_ = 0x1f;
-        inline_ov000_0218251c(&arg0->unknown_0_[9]);
+        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&chainDisplay->sprites_0_[9], (multiplierOffsetX + 36) << 12, 0x22000, 0);
+        chainDisplay->sprites_0_[9].alpha_82_ = 0x1f;
+        inline_ov000_0218251c(&chainDisplay->sprites_0_[9]);
 
-        int var21 = var0 + 9;
-        int var22 = 9;
-        if (var0 == 3) {
-            var22 = 10;
+        int multiplierSpriteIndex = chainLevel + 9;
+        int multiplierPositionIndex = 9;
+        if (chainLevel == 3) {
+            multiplierPositionIndex = 10;
         }
-        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var21], (var17 + data_ov000_02184788[var22][0]) << 12,
-                      data_ov000_0218478c[var22][0] << 12, -0x1000);
-        arg0->unknown_0_[var21].alpha_82_ = 0x1f;
-        inline_ov000_0218251c(&arg0->unknown_0_[var21]);
+        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&chainDisplay->sprites_0_[multiplierSpriteIndex], (multiplierOffsetX + data_ov000_02184788[multiplierPositionIndex][0]) << 12,
+                      data_ov000_0218478c[multiplierPositionIndex][0] << 12, -0x1000);
+        chainDisplay->sprites_0_[multiplierSpriteIndex].alpha_82_ = 0x1f;
+        inline_ov000_0218251c(&chainDisplay->sprites_0_[multiplierSpriteIndex]);
     }
 }
 #else
-// USA: func_ov000_0218251c
-extern "C" ARM void func_ov000_0218251c(Struct_ov000_0218251c_2* arg0) {
-    int var23 = arg0->chainLevel_6e8_;
-    int var24 = arg0->unknown_6e9_;
-    if (var23 <= 0) {
+// USA: DrawChainDisplay_ov000_0218251c
+extern "C" ARM void DrawChainDisplay_ov000_0218251c(Struct_ov000_0218251c_2* chainDisplay) {
+    int chainLevel = chainDisplay->chainLevel_6e8_;
+    int previousChainLevel = chainDisplay->previousChainLevel_6e9_;
+    if (chainLevel <= 0) {
         return;
     }
-    int var25 = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance()) - 1;
-    Struct_ov000_021836d0 var26 = gSpritePositionBaseIndicesByLanguage_ov000_021836d0;
-    int var27 = 30 - arg0->appearTimer_6ea_;
+    int languageIndex = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance()) - 1;
+    Struct_ov000_021836d0 positionBaseIndices = gSpritePositionBaseIndicesByLanguage_ov000_021836d0;
+    int elapsedFrames = 30 - chainDisplay->appearTimer_6ea_;
 
-    if (var23 > 1 || var27 >= 0) {
-        int var28 = 0;
-        int var29 = 15;
-        if (var27 < 6) {
-            float var30 = (6 - var27) / 6.0f;
-            var28 = (int)(-64.0f * (var30 * var30));
+    if (chainLevel > 1 || elapsedFrames >= 0) {
+        int hitsOffsetX = 0;
+        int spriteZ = 15;
+        if (elapsedFrames < 6) {
+            float slideInRatio = (6 - elapsedFrames) / 6.0f;
+            hitsOffsetX = (int)(-64.0f * (slideInRatio * slideInRatio));
         }
-        int var31 = var28;
-        if (var23 >= 2) {
-            var28 = 0;
-            var31 /= 4;
+        int hitCountOffsetX = hitsOffsetX;
+        if (chainLevel >= 2) {
+            hitsOffsetX = 0;
+            hitCountOffsetX /= 4;
         }
-        int var32 = arg0->hideTimer_6ec_;
-        if (var32 > 0 && var32 < 5) {
-            float var33 = (5 - var32) / 5.0f;
-            int var34 = (int)(64.0f * (var33 * var33));
-            var28 -= var34;
-            var31 -= var34;
+        int hideTimer = chainDisplay->hideTimer_6ec_;
+        if (hideTimer > 0 && hideTimer < 5) {
+            float slideOutRatio = (5 - hideTimer) / 5.0f;
+            int slideOutOffsetX = (int)(64.0f * (slideOutRatio * slideOutRatio));
+            hitsOffsetX -= slideOutOffsetX;
+            hitCountOffsetX -= slideOutOffsetX;
         }
 
-        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[3], (var28 + 2) << 12, 0x1f000, var29-- << 12);
-        arg0->unknown_0_[3].alpha_82_ = 0x1f;
-        inline_ov000_0218251c(&arg0->unknown_0_[3]);
+        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&chainDisplay->sprites_0_[3], (hitsOffsetX + 2) << 12, 0x1f000, spriteZ-- << 12);
+        chainDisplay->sprites_0_[3].alpha_82_ = 0x1f;
+        inline_ov000_0218251c(&chainDisplay->sprites_0_[3]);
 
-        int var35 = var23 - 1;
+        int hitCountSpriteIndex = chainLevel - 1;
 
-        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var35], (var31 + 11) << 12, 0x8000, var29-- << 12);
-        arg0->unknown_0_[var35].alpha_82_ = 0x1f;
-        inline_ov000_0218251c(&arg0->unknown_0_[var35]);
+        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&chainDisplay->sprites_0_[hitCountSpriteIndex], (hitCountOffsetX + 11) << 12, 0x8000, spriteZ-- << 12);
+        chainDisplay->sprites_0_[hitCountSpriteIndex].alpha_82_ = 0x1f;
+        inline_ov000_0218251c(&chainDisplay->sprites_0_[hitCountSpriteIndex]);
 
-        if (var23 >= 2 && var27 < 6) {
-            SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var24 - 1], (var28 + 11) << 12, 0x8000, var29-- << 12);
-            arg0->unknown_0_[var24 - 1].alpha_82_ = (6 - var27) * 31 / 6;
-            if (arg0->unknown_0_[var24 - 1].alpha_82_ > 0x1f) {
-                arg0->unknown_0_[var24 - 1].alpha_82_ = 0x1f;
+        if (chainLevel >= 2 && elapsedFrames < 6) {
+            SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&chainDisplay->sprites_0_[previousChainLevel - 1], (hitsOffsetX + 11) << 12, 0x8000, spriteZ-- << 12);
+            chainDisplay->sprites_0_[previousChainLevel - 1].alpha_82_ = (6 - elapsedFrames) * 31 / 6;
+            if (chainDisplay->sprites_0_[previousChainLevel - 1].alpha_82_ > 0x1f) {
+                chainDisplay->sprites_0_[previousChainLevel - 1].alpha_82_ = 0x1f;
             }
-            inline_ov000_0218251c(&arg0->unknown_0_[var24 - 1]);
+            inline_ov000_0218251c(&chainDisplay->sprites_0_[previousChainLevel - 1]);
         }
 
-        int var36 = var27 - 2;
-        int var37 = 9;
-        if ((var23 == 3 && var27 >= 6) || var24 == 3) {
-            var37 = 10;
+        int bounceFrame = elapsedFrames - 2;
+        int hitsSpriteIndex = 9;
+        if ((chainLevel == 3 && elapsedFrames >= 6) || previousChainLevel == 3) {
+            hitsSpriteIndex = 10;
         }
-        int var38 = 0;
-        if (var36 > 0 && var36 < 6) {
-            if (var36 <= 3) {
-                var38 = -var36;
+        int bounceOffsetY = 0;
+        if (bounceFrame > 0 && bounceFrame < 6) {
+            if (bounceFrame <= 3) {
+                bounceOffsetY = -bounceFrame;
             } else {
-                var38 = var36 - 6;
+                bounceOffsetY = bounceFrame - 6;
             }
         }
-        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var37], (var28 + 28) << 12, (var38 + 20) << 12, var29 << 12);
-        arg0->unknown_0_[var37].alpha_82_ = 0x1f;
-        inline_ov000_0218251c(&arg0->unknown_0_[var37]);
+        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&chainDisplay->sprites_0_[hitsSpriteIndex], (hitsOffsetX + 28) << 12, (bounceOffsetY + 20) << 12, spriteZ << 12);
+        chainDisplay->sprites_0_[hitsSpriteIndex].alpha_82_ = 0x1f;
+        inline_ov000_0218251c(&chainDisplay->sprites_0_[hitsSpriteIndex]);
 
-        if (var25 == 4) {
-            int var39 = 0x1b;
-            int var40 = 11;
-            if (var37 == 10) {
-                var39 = 0x1c;
-                var40 = 12;
+        if (languageIndex == 4) {
+            int invertedExclamationPositionIndex = 0x1b;
+            int invertedExclamationSpriteIndex = 11;
+            if (hitsSpriteIndex == 10) {
+                invertedExclamationPositionIndex = 0x1c;
+                invertedExclamationSpriteIndex = 12;
             }
-            SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var40], (var28 + gChainDisplaySpritePositions_ov000_021836d5[var39][0]) << 12,
-                          (var38 + data_ov000_021836d6[var39][0]) << 12, (var29 - 1) << 12);
-            arg0->unknown_0_[var40].alpha_82_ = 0x1f;
-            inline_ov000_0218251c(&arg0->unknown_0_[var40]);
+            SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&chainDisplay->sprites_0_[invertedExclamationSpriteIndex], (hitsOffsetX + gChainDisplaySpritePositions_ov000_021836d5[invertedExclamationPositionIndex][0]) << 12,
+                          (bounceOffsetY + data_ov000_021836d6[invertedExclamationPositionIndex][0]) << 12, (spriteZ - 1) << 12);
+            chainDisplay->sprites_0_[invertedExclamationSpriteIndex].alpha_82_ = 0x1f;
+            inline_ov000_0218251c(&chainDisplay->sprites_0_[invertedExclamationSpriteIndex]);
         }
     }
 
-    int var41 = var27 - 5;
-    if (var23 > 1 || var41 > 0) {
-        int var42 = 0;
-        if (var41 < 6) {
-            float var43 = (6 - var41) / 6.0f;
-            var42 = (int)(-64.0f * (var43 * var43));
+    int multiplierElapsedFrames = elapsedFrames - 5;
+    if (chainLevel > 1 || multiplierElapsedFrames > 0) {
+        int multiplierOffsetX = 0;
+        if (multiplierElapsedFrames < 6) {
+            float slideInRatio = (6 - multiplierElapsedFrames) / 6.0f;
+            multiplierOffsetX = (int)(-64.0f * (slideInRatio * slideInRatio));
         }
-        int var44 = arg0->hideTimer_6ec_;
-        if (var44 > 0 && var44 < 5) {
-            float var45 = (5 - var44) / 5.0f;
-            var42 -= (int)(64.0f * (var45 * var45));
+        int hideTimer = chainDisplay->hideTimer_6ec_;
+        if (hideTimer > 0 && hideTimer < 5) {
+            float slideOutRatio = (5 - hideTimer) / 5.0f;
+            multiplierOffsetX -= (int)(64.0f * (slideOutRatio * slideOutRatio));
         }
 
-        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[8], (var42 + 3) << 12, 0x21000, 0x1000);
-        arg0->unknown_0_[8].alpha_82_ = 0x1f;
-        inline_ov000_0218251c(&arg0->unknown_0_[8]);
+        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&chainDisplay->sprites_0_[8], (multiplierOffsetX + 3) << 12, 0x21000, 0x1000);
+        chainDisplay->sprites_0_[8].alpha_82_ = 0x1f;
+        inline_ov000_0218251c(&chainDisplay->sprites_0_[8]);
 
-        int var46 = var26.unknown_0_[var25];
-        unsigned char var47 = var46 + 4;
-        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[4], (var42 + gChainDisplaySpritePositions_ov000_021836d5[var47][0]) << 12,
-                      data_ov000_021836d6[var47][0] << 12, 0);
-        arg0->unknown_0_[4].alpha_82_ = 0x1f;
-        inline_ov000_0218251c(&arg0->unknown_0_[4]);
+        int positionBaseIndex = positionBaseIndices.baseIndices_0_[languageIndex];
+        unsigned char timesSignPositionIndex = positionBaseIndex + 4;
+        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&chainDisplay->sprites_0_[4], (multiplierOffsetX + gChainDisplaySpritePositions_ov000_021836d5[timesSignPositionIndex][0]) << 12,
+                      data_ov000_021836d6[timesSignPositionIndex][0] << 12, 0);
+        chainDisplay->sprites_0_[4].alpha_82_ = 0x1f;
+        inline_ov000_0218251c(&chainDisplay->sprites_0_[4]);
 
-        int var48 = var23 + 4;
-        int var49 = var46 + 5;
-        if (var23 == 3) {
-            var49++;
+        int multiplierSpriteIndex = chainLevel + 4;
+        int multiplierPositionIndex = positionBaseIndex + 5;
+        if (chainLevel == 3) {
+            multiplierPositionIndex++;
         }
-        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&arg0->unknown_0_[var48], (var42 + gChainDisplaySpritePositions_ov000_021836d5[var49][0]) << 12,
-                      data_ov000_021836d6[var49][0] << 12, -0x1000);
-        arg0->unknown_0_[var48].alpha_82_ = 0x1f;
-        inline_ov000_0218251c(&arg0->unknown_0_[var48]);
+        SetSPRSpritePosition_0203a46c((SPRSprite_0203a46c*)&chainDisplay->sprites_0_[multiplierSpriteIndex], (multiplierOffsetX + gChainDisplaySpritePositions_ov000_021836d5[multiplierPositionIndex][0]) << 12,
+                      data_ov000_021836d6[multiplierPositionIndex][0] << 12, -0x1000);
+        chainDisplay->sprites_0_[multiplierSpriteIndex].alpha_82_ = 0x1f;
+        inline_ov000_0218251c(&chainDisplay->sprites_0_[multiplierSpriteIndex]);
     }
 }
 #endif

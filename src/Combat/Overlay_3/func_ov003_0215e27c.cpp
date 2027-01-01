@@ -9,9 +9,9 @@ struct Struct_ov003_0215c924 { char unknown_0_[Enum_ov003_0215e27c_1000]; int ji
 
 // USA: UpdateInnJingleWait_ov003_0215e27c
 #pragma optimize_for_size off
-extern "C" ARM int UpdateInnJingleWait_ov003_0215e27c(struct Struct_ov003_0215c924* inn, int ticks) {
-    if (inn->jingleWaitTicks_3e8_ > ticks) {
-        inn->jingleWaitTicks_3e8_ -= ticks;
+extern "C" ARM int UpdateInnJingleWait_ov003_0215e27c(struct Struct_ov003_0215c924* inn, int tickCount) {
+    if (inn->jingleWaitTicks_3e8_ > tickCount) {
+        inn->jingleWaitTicks_3e8_ -= tickCount;
     } else {
         inn->jingleWaitTicks_3e8_ = 0;
         return 0;

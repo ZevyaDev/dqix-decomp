@@ -10,7 +10,7 @@ extern "C" void* __clear(void* arg0, int arg1);
 struct Struct_ov015_0218c274 {
     unsigned int unknown_0_;
     unsigned int unknown_4_0_ : 12;
-    unsigned int unknown_5_4_ : 8;
+    unsigned int animationType_5_4_ : 8;
     unsigned int unknown_6_4_ : 12;
 };
 
@@ -19,43 +19,43 @@ extern char gPCAnimationPrefix_ov015_0219400d[3];
 extern char gFemalePCAnimationPrefix_ov015_02194010[3];
 extern char gModelAnimationNameFormat_ov015_02194013[13];
 
-// USA: func_ov015_0218c274
-extern "C" ARM void func_ov015_0218c274(struct Struct_ov015_0218bcb0* arg0, char* arg1, int arg2) {
-    short var0 = (short)arg0->pItemIds_20_[8];
-    struct ItemData_0201099c_9* var1 = FindItemData_020dedd0((struct ItemTable_0201099c_10*)((char*)arg0->pScene_0_ + 0x4c), var0);
-    short var2 = (short)arg0->pItemIds_20_[0];
-    struct ItemData_0201099c_9* var3 = FindItemData_020dedd0((struct ItemTable_0201099c_10*)((char*)arg0->pScene_0_ + 0x4c), var2);
+// USA: FormatViewerAnimationBaseName_ov015_0218c274
+extern "C" ARM void FormatViewerAnimationBaseName_ov015_0218c274(struct Struct_ov015_0218bcb0* model, char* animationBaseName, int isStandRunSet) {
+    short weaponItemId = (short)model->pItemIds_20_[8];
+    struct ItemData_0201099c_9* weaponItemData = FindItemData_020dedd0((struct ItemTable_0201099c_10*)((char*)model->pScene_0_ + 0x4c), weaponItemId);
+    short bodyItemId = (short)model->pItemIds_20_[0];
+    struct ItemData_0201099c_9* bodyItemData = FindItemData_020dedd0((struct ItemTable_0201099c_10*)((char*)model->pScene_0_ + 0x4c), bodyItemId);
 
-    int var4 = 0;
-    int var5 = var4;
-    if (var3 != 0) {
-        struct Struct_ov015_0218c274* var6 = *(struct Struct_ov015_0218c274**)var3;
-        var4 = var6->unknown_5_4_;
+    int bodyAnimationType = 0;
+    int weaponAnimationType = bodyAnimationType;
+    if (bodyItemData != 0) {
+        struct Struct_ov015_0218c274* bodyEquipData = *(struct Struct_ov015_0218c274**)bodyItemData;
+        bodyAnimationType = bodyEquipData->animationType_5_4_;
     }
-    if (var1 != 0) {
-        struct Struct_ov015_0218c274* var7 = *(struct Struct_ov015_0218c274**)var1;
-        var5 = var7->unknown_5_4_;
+    if (weaponItemData != 0) {
+        struct Struct_ov015_0218c274* weaponEquipData = *(struct Struct_ov015_0218c274**)weaponItemData;
+        weaponAnimationType = weaponEquipData->animationType_5_4_;
     }
 
-    char var8[4];
-    __clear(var8, 4);
+    char prefix[4];
+    __clear(prefix, 4);
 
-    char var9;
-    if (arg0->modelType_1c_ == 1) {
-        strcpy(var8, gDollAnimationPrefix_ov015_0219400a);
-        var9 = (arg0->gender_3b_ == 0) ? 'm' : 'w';
+    char suffixLetter;
+    if (model->modelType_1c_ == 1) {
+        strcpy(prefix, gDollAnimationPrefix_ov015_0219400a);
+        suffixLetter = (model->gender_3b_ == 0) ? 'm' : 'w';
     } else {
-        strcpy(var8, gPCAnimationPrefix_ov015_0219400d);
-        var9 = (arg0->isBattleMotionSet_48_ == 0) ? 'n' : 'b';
-        if (arg2 != 0) {
-            var9 = 'f';
+        strcpy(prefix, gPCAnimationPrefix_ov015_0219400d);
+        suffixLetter = (model->isBattleMotionSet_48_ == 0) ? 'n' : 'b';
+        if (isStandRunSet != 0) {
+            suffixLetter = 'f';
         }
     }
-    if (var9 == 'n' || var9 == 'f') {
-        if (arg0->gender_3b_ == 1) {
-            strcpy(var8, gFemalePCAnimationPrefix_ov015_02194010);
+    if (suffixLetter == 'n' || suffixLetter == 'f') {
+        if (model->gender_3b_ == 1) {
+            strcpy(prefix, gFemalePCAnimationPrefix_ov015_02194010);
         }
     }
 
-    sprintf(arg1, gModelAnimationNameFormat_ov015_02194013, var8, var4, var5, var9);
+    sprintf(animationBaseName, gModelAnimationNameFormat_ov015_02194013, prefix, bodyAnimationType, weaponAnimationType, suffixLetter);
 }

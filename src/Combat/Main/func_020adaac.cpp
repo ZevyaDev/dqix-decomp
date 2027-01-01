@@ -21,10 +21,10 @@ struct Struct_020adaac {
     char unknown_50_[4];
     int rotationY_54_;
     char unknown_58_[0x5a];
-    short unknown_b2_;
-    short unknown_b4_;
+    short moveSpeed_b2_;
+    short maxMoveSpeed_b4_;
     char unknown_b6_[0x7e];
-    int unknown_134_;
+    int inputSource_134_;
     char unknown_138_[0xc];
     int moveSpeed_144_;
     int turnSpeed_148_;
@@ -33,7 +33,7 @@ struct Struct_020adaac {
     char unknown_170_[4];
     Vector3i rearPosition_174_;
     char unknown_180_[0x1c];
-    unsigned char unknown_19c_;
+    unsigned char isControllable_19c_;
     char unknown_19d_[3];
     unsigned char keyDirection_1a0_;
 };
@@ -49,74 +49,74 @@ extern "C" int IsTouchDragged_020968d0(Struct_020968d0*, int*);
 extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern const int gDPadHeadingTable_020e9118[8];
 
-// USA: func_020adaac
-extern "C" ARM void func_020adaac(Struct_020adaac* arg0) {
-    void* var0 = func_020100bc(GameState::GetInstance());
-    void* var1 = GetGameResources();
-    int var2;
+// USA: UpdateStarflightMovementFromInput_020adaac
+extern "C" ARM void UpdateStarflightMovementFromInput_020adaac(Struct_020adaac* starflight) {
+    void* camera = func_020100bc(GameState::GetInstance());
+    void* gameResources = GetGameResources();
+    int targetAngle;
     GetZone3D_02012fe4();
-    SetObject3DPosition_020407b4((Struct_02040774_2*)arg0, arg0->position_44_.x, 0xa000, arg0->position_44_.z);
-    Vector3i var3 = arg0->middlePosition_164_;
-    var3.y = 0xa000;
-    arg0->middlePosition_164_ = var3;
-    Vector3i var4 = arg0->rearPosition_174_;
-    var4.y = 0xa000;
-    arg0->rearPosition_174_ = var4;
-    arg0->unknown_134_ = 0;
+    SetObject3DPosition_020407b4((Struct_02040774_2*)starflight, starflight->position_44_.x, 0xa000, starflight->position_44_.z);
+    Vector3i middlePosition = starflight->middlePosition_164_;
+    middlePosition.y = 0xa000;
+    starflight->middlePosition_164_ = middlePosition;
+    Vector3i rearPosition = starflight->rearPosition_174_;
+    rearPosition.y = 0xa000;
+    starflight->rearPosition_174_ = rearPosition;
+    starflight->inputSource_134_ = 0;
     if (g_keyManager.IsUpHeld() && g_keyManager.IsLeftHeld()) {
-        arg0->unknown_134_ = 1;
-        arg0->keyDirection_1a0_ = 12;
+        starflight->inputSource_134_ = 1;
+        starflight->keyDirection_1a0_ = 12;
     } else if (g_keyManager.IsUpHeld() && g_keyManager.IsRightHeld()) {
-        arg0->unknown_134_ = 1;
-        arg0->keyDirection_1a0_ = 13;
+        starflight->inputSource_134_ = 1;
+        starflight->keyDirection_1a0_ = 13;
     } else if (g_keyManager.IsDownHeld() && g_keyManager.IsLeftHeld()) {
-        arg0->unknown_134_ = 1;
-        arg0->keyDirection_1a0_ = 14;
+        starflight->inputSource_134_ = 1;
+        starflight->keyDirection_1a0_ = 14;
     } else if (g_keyManager.IsDownHeld() && g_keyManager.IsRightHeld()) {
-        arg0->unknown_134_ = 1;
-        arg0->keyDirection_1a0_ = 15;
+        starflight->inputSource_134_ = 1;
+        starflight->keyDirection_1a0_ = 15;
     } else if (g_keyManager.IsUpHeld()) {
-        arg0->unknown_134_ = 1;
-        arg0->keyDirection_1a0_ = 8;
+        starflight->inputSource_134_ = 1;
+        starflight->keyDirection_1a0_ = 8;
     } else if (g_keyManager.IsDownHeld()) {
-        arg0->unknown_134_ = 1;
-        arg0->keyDirection_1a0_ = 9;
+        starflight->inputSource_134_ = 1;
+        starflight->keyDirection_1a0_ = 9;
     } else if (g_keyManager.IsLeftHeld()) {
-        arg0->unknown_134_ = 1;
-        arg0->keyDirection_1a0_ = 10;
+        starflight->inputSource_134_ = 1;
+        starflight->keyDirection_1a0_ = 10;
     } else if (g_keyManager.IsRightHeld()) {
-        arg0->unknown_134_ = 1;
-        arg0->keyDirection_1a0_ = 11;
+        starflight->inputSource_134_ = 1;
+        starflight->keyDirection_1a0_ = 11;
     }
-    if (g_touchInput.timeHeld_ > 5) arg0->unknown_134_ = 2;
-    if (!arg0->unknown_19c_) {
-        arg0->unknown_134_ = 0;
+    if (g_touchInput.timeHeld_ > 5) starflight->inputSource_134_ = 2;
+    if (!starflight->isControllable_19c_) {
+        starflight->inputSource_134_ = 0;
         return;
     }
-    if (arg0->unknown_134_ == 1 || arg0->unknown_134_ == 2) {
-        Struct_020968d0* var5 = (Struct_020968d0*)GetArrowSprites_ov017_0218d268(var1);
-        if (arg0->unknown_134_ == 1) {
-            int var6 = gDPadHeadingTable_020e9118[arg0->keyDirection_1a0_ - 8];
-            var2 = var6 + GetCameraYaw_0202e7f0(var0);
-        } else if (var5->isTouchActive_224_) {
-            var2 = GetTouchDragDirectionAngle_020968c4((Struct_02038138*)var5);
+    if (starflight->inputSource_134_ == 1 || starflight->inputSource_134_ == 2) {
+        Struct_020968d0* arrowSprites = (Struct_020968d0*)GetArrowSprites_ov017_0218d268(gameResources);
+        if (starflight->inputSource_134_ == 1) {
+            int directionAngle = gDPadHeadingTable_020e9118[starflight->keyDirection_1a0_ - 8];
+            targetAngle = directionAngle + GetCameraYaw_0202e7f0(camera);
+        } else if (arrowSprites->isTouchActive_224_) {
+            targetAngle = GetTouchDragDirectionAngle_020968c4((Struct_02038138*)arrowSprites);
         }
-        int var7 = arg0->rotationY_54_;
-        var2 = fix32ReduceAngle0To2Pi(var2);
-        var7 = fix32ReduceAngle0To2Pi(var7);
-        int var8 = arg0->turnSpeed_148_;
-        int var9 = fix32SignedAngleDistance(var7, var2);
-        if (var9 > 0) {
-            if (var9 < var8) var7 = var2;
-            else var7 += var8;
-        } else if (var9 < 0) {
-            if (-var9 < var8) var7 = var2;
-            else var7 -= var8;
+        int facing = starflight->rotationY_54_;
+        targetAngle = fix32ReduceAngle0To2Pi(targetAngle);
+        facing = fix32ReduceAngle0To2Pi(facing);
+        int turnSpeed = starflight->turnSpeed_148_;
+        int angleDistance = fix32SignedAngleDistance(facing, targetAngle);
+        if (angleDistance > 0) {
+            if (angleDistance < turnSpeed) facing = targetAngle;
+            else facing += turnSpeed;
+        } else if (angleDistance < 0) {
+            if (-angleDistance < turnSpeed) facing = targetAngle;
+            else facing -= turnSpeed;
         }
-        var7 = fix32ReduceAngle0To2Pi(var7);
-        if (IsTouchDragged_020968d0(var5, 0) || !var5->isTouchActive_224_)
-            SetFacingInstantly_02033874((Struct_02033834*)arg0, var7);
+        facing = fix32ReduceAngle0To2Pi(facing);
+        if (IsTouchDragged_020968d0(arrowSprites, 0) || !arrowSprites->isTouchActive_224_)
+            SetFacingInstantly_02033874((Struct_02033834*)starflight, facing);
     }
-    arg0->unknown_b2_ = arg0->moveSpeed_144_;
-    arg0->unknown_b4_ = arg0->moveSpeed_144_;
+    starflight->moveSpeed_b2_ = starflight->moveSpeed_144_;
+    starflight->maxMoveSpeed_b4_ = starflight->moveSpeed_144_;
 }

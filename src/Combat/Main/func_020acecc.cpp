@@ -83,7 +83,7 @@ struct Struct_020acecc_6
     unsigned char unknown_4_;
 };
 
-extern "C" void func_020ad1f8(Struct_020acecc_2* arg0, int arg1, int arg2);
+extern "C" void UpdateStoppedStarflightScenery_020ad1f8(Struct_020acecc_2* zone, int zoneId, int previousZoneId);
 extern "C" Struct_020acecc_3* FindNearestStarflightLandingFeature_0201b78c(Struct_020acecc_2* zone, Vector3i* starflightPosition);
 extern "C" void PlaceStarflightCarsInLine_020adfa8(Struct_020acecc_5* starflight);
 
@@ -101,7 +101,7 @@ extern "C" ARM void PlaceStarflightOnZoneEntry_020acecc(unsigned int* gameResour
     Struct_020acecc_4* zoneEntry = (Struct_020acecc_4*)GetZoneEntry_0200fd0c(gameState);
     GameObject* currentLeader = gameState->GetUnknownGameObject();
     gameState->GetPartyMemberByIndex(0);
-    func_020ad1f8(zone, zoneId, previousZoneId);
+    UpdateStoppedStarflightScenery_020ad1f8(zone, zoneId, previousZoneId);
 
     if (zoneEntry->isStarflightArrival_61_ != 0) {
         Struct_020acecc_3* landingFeature = FindNearestStarflightLandingFeature_0201b78c(zone, &zone->starflightState_27b4_.starflightPosition_4_);

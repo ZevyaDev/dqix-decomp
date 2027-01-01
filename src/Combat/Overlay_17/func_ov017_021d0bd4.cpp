@@ -3,7 +3,7 @@
 
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void func_02042764(char* arg0, void* arg1, int arg2);
-extern "C" void func_ov017_0219558c(unsigned char* arg0, int arg1);
+extern "C" void RemoveLeavingPlayerOrMarkHostLost_ov017_0219558c(unsigned char* gameResources, int leavingPlayerIndex);
 
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
@@ -91,7 +91,7 @@ extern "C" ARM void HandleJoinLeaveProgressPacket_ov017_021d0bd4(int senderIndex
         func_ov017_021afb84(joinTask, 1);
         break;
     case 9:
-        func_ov017_0219558c(gameResources, senderIndex);
+        RemoveLeavingPlayerOrMarkHostLost_ov017_0219558c(gameResources, senderIndex);
         break;
     }
 }

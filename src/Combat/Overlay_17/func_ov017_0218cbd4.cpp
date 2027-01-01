@@ -52,7 +52,7 @@ extern "C" void UpdateMenuIconTouch_ov017_0219a6b8(GameResources*);
 extern "C" void UpdateTouchDrag_020966e0(void*);
 extern "C" void UpdateTaskQueue_ov017_021a3498(Queue_0203d028_4*);
 extern "C" void UpdateShipAndLanding_020a654c(GameResources*);
-extern "C" void func_020ac9ac(GameResources*);
+extern "C" void UpdateStarflightAndGroundAttributes_020ac9ac(GameResources*);
 extern "C" void UpdatePalSharedTimes_02011b68(GameState*);
 extern "C" int GetCameraClassFlags_0202e09c(int);
 extern "C" void UpdateFollowCamera_020a20d8(void*);
@@ -76,20 +76,20 @@ extern "C" void* func_0208a9b4();
 extern "C" void UpdateWalkingEffects_0208b088(Struct_0208b088*);
 extern "C" void UpdateNPCs_0203dd20(Struct_0203dd20_2*);
 extern "C" void UpdateFieldMembersMonstersAndEventObjects_ov017_0218d06c(GameResources*);
-extern "C" void func_020da2fc(Struct_ov017_021d82fc_6*);
+extern "C" void UpdateVehicleEffectLoadOrEffects_020da2fc(Struct_ov017_021d82fc_6*);
 extern "C" void UpdateEffects_020579b4(EffectManager_020579b4*, int);
 extern "C" void UpdateMemberContactsAndMonsterCollision_ov017_02192700(GameResources*);
 extern "C" void UpdateTimedMessageQueue_020d7b04(Struct_0214e34c*);
 extern "C" void func_ov028_021d9734();
 extern "C" void UpdateZoneExits_ov017_0219ca88(GameResources*);
-extern "C" void func_ov017_02191bdc(unsigned char*, int);
+extern "C" void RevivePendingPartyMembers_ov017_02191bdc(unsigned char*, int);
 extern "C" void UpdateGestureMenu_ov017_02199f08(GameResources*);
 extern "C" void UpdateInteractionPrompt_ov017_0219aa7c(GameResources*);
 extern "C" int* GetNoticeQueue_020936f8();
 extern "C" void UpdateNoticeQueue_02093b90(int*, unsigned int);
 extern "C" void DecrementInputCooldown_ov017_021a4e48(unsigned char*);
 void UpdateBrightnessTransitions(GameResources*);
-extern "C" void func_020e30f0(void*);
+extern "C" void UpdateWirelessLockTable_020e30f0(void*);
 extern "C" void UpdateFieldRecoveryRequest_ov017_0218d818(unsigned char*);
 extern Struct_ov017_021d82fc_6 data_ov017_021d82fc;
 
@@ -134,7 +134,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
     UpdateTouchDrag_020966e0(gameResources->unknown_ptr_4328);
     UpdateTaskQueue_ov017_021a3498((Queue_0203d028_4*)gameResources->unknown_ptr_array_36fc[0]);
     UpdateShipAndLanding_020a654c(gameResources);
-    func_020ac9ac(gameResources);
+    UpdateStarflightAndGroundAttributes_020ac9ac(gameResources);
     UpdatePalSharedTimes_02011b68(gameState);
     void* camera = func_020100bc(gameState);
     if (camera) {
@@ -168,7 +168,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
         if (hasExtraSleeps) SleepOrCycleCurrentContext_020d9834(0);
         UpdateFieldMembersMonstersAndEventObjects_ov017_0218d06c(gameResources);
         if (hasExtraSleeps) SleepOrCycleCurrentContext_020d9834(0);
-        if (data_ov017_021d82fc.effectKind_e_) func_020da2fc(&data_ov017_021d82fc);
+        if (data_ov017_021d82fc.effectKind_e_) UpdateVehicleEffectLoadOrEffects_020da2fc(&data_ov017_021d82fc);
         UpdateEffects_020579b4(effectManager, ticks);
         if (!zone->unknown_424_) UpdateMemberContactsAndMonsterCollision_ov017_02192700(gameResources);
         if (!TestFlags00(gameResources, 16))
@@ -180,7 +180,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
         if (hasExtraSleeps) SleepOrCycleCurrentContext_020d9834(1);
     }
     UpdateZoneExits_ov017_0219ca88(gameResources);
-    func_ov017_02191bdc((unsigned char*)gameResources, 0);
+    RevivePendingPartyMembers_ov017_02191bdc((unsigned char*)gameResources, 0);
     if (!isTitleScreen) {
         UpdateGestureMenu_ov017_02199f08(gameResources);
         UpdateInteractionPrompt_ov017_0219aa7c(gameResources);
@@ -190,7 +190,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
     DecrementInputCooldown_ov017_021a4e48((unsigned char*)gameResources);
     UpdateBrightnessTransitions(gameResources);
     if (hasExtraSleeps) SleepOrCycleCurrentContext_020d9834(0);
-    func_020e30f0(lockTable);
+    UpdateWirelessLockTable_020e30f0(lockTable);
     UpdateFieldRecoveryRequest_ov017_0218d818((unsigned char*)gameResources);
 }
 

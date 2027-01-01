@@ -42,7 +42,7 @@ extern struct Struct_ov003_0217f578 gInnReceptionStateHandlers_ov003_0217f578;
 
 extern AllocatorUnion gMainHeap_02114e20;
 
-extern "C" int UpdateInn_ov003_0215c924(void* inn, int ticks);
+extern "C" int UpdateInn_ov003_0215c924(void* inn, int tickCount);
 extern "C" void CloseInn_ov003_0215c800(void* inn);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void CloseInnReception_ov003_0216d818(char* reception);

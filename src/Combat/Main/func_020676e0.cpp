@@ -63,7 +63,7 @@ extern "C" ARM void UpdateMessageWindowChoice_020676e0(Struct_020676e0_4* window
     }
     int isTouchAccepted = 1;
     bool isConfirmPressed = g_keyManager.TestKeysPressed(0x401) != 0;
-    bool isCancelPressed = g_keyManager.TestKeysPressed(2) != 0;
+    bool isCancelKeyPressed = g_keyManager.TestKeysPressed(2) != 0;
     GameState* gameState;
     unsigned char* gameResources;
     int choiceKind = window->choiceKind_98c_;
@@ -82,18 +82,18 @@ extern "C" ARM void UpdateMessageWindowChoice_020676e0(Struct_020676e0_4* window
     if (((Struct_020676e0_3*)gameState)->errorType_5cc8_ == 2) isInputAlwaysAccepted = 1;
     if (!isInputAlwaysAccepted && gameResources && !IsInputCooldownOver_ov017_021a4e70(gameResources)) {
         isConfirmPressed = 0;
-        isCancelPressed = 0;
+        isCancelKeyPressed = 0;
         isTouchAccepted = 0;
     }
     if (!isInputAlwaysAccepted && window->pQuestDisplay_8c_ && (window->pQuestDisplay_8c_->displayFlags_da_ & 0x20)) {
         isConfirmPressed = 0;
-        isCancelPressed = 0;
+        isCancelKeyPressed = 0;
         isTouchAccepted = 0;
     }
     int choice = -1;
     if (isTouchAccepted) choice = GetChoiceListEntryTouchedAgain_0205cecc(window->choiceList_90_);
     if (isConfirmPressed) choice = GetChoiceListCursorIndex_0205cb64(window->choiceList_90_);
-    else if (isCancelPressed) choice = -2;
+    else if (isCancelKeyPressed) choice = -2;
     window->choice_954_ = choice;
     (window->*data_020f08b8[choiceKind])(choice);
 }

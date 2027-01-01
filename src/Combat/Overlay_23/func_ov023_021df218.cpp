@@ -162,7 +162,7 @@ extern "C" void DrawLayoutElements_ov023_021e257c(void* layout);
 extern "C" void* SetLayoutGroupPosition_ov023_021db544(void* layout, void* groupId, int x, int y);
 extern "C" void* FindLayoutGroup_ov023_021db4e4(void* layout, int groupId);
 extern "C" int LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(void* textWindow, int characterDataOffset, unsigned short paletteIndex, int isMainBG1);
-extern "C" unsigned short* func_ov023_021db2b8(signed char arg0, int arg1);
+extern "C" unsigned short* GetItemInfoPanelBGScreenBase_ov023_021db2b8(signed char isSubScreen, int isMainBG1);
 extern "C" void GetLayoutGroupFirstElementPosition_ov023_021e2bdc(void* layout, int groupId, short* outX, short* outY);
 
 struct Struct_ov023_021ff9e0_12 {
@@ -299,7 +299,7 @@ extern "C" ARM void DrawItemInfoPanelVocations_ov023_021df218(Struct_ov023_021df
 
     if (&panel->layout_cc_ != (Struct_ov023_021df218_2*)0)
     {
-        var10 = func_ov023_021db2b8(*(signed char*)((char*)data_ov023_021ff9e0.pItemInfoPanel_20_ + 0x77c), 0);
+        var10 = GetItemInfoPanelBGScreenBase_ov023_021db2b8(*(signed char*)((char*)data_ov023_021ff9e0.pItemInfoPanel_20_ + 0x77c), 0);
         if (var10 != NULL)
         {
             int tileY;

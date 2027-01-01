@@ -33,7 +33,7 @@ struct Struct_ov000_02166a94_3 {
     Object3D targetArrows_5ab0_[2];
     char unknown_5c08_[0x6ffc - 0x5c08];
 #endif
-    char hitsBanner_6ffc_[4];
+    char chainDisplay_6ffc_[4];
 };
 struct Struct_ov000_02166a94_4 {
     char unknown_0_[0x230];
@@ -50,15 +50,15 @@ extern "C" EffectManager_02057de0_2* GetEffectManager_02057924();
 extern "C" void func_020c9be0();
 extern "C" void LoadEffectResource_02057de0(EffectManager_02057de0_2*, int, SafeAllocator*, int, int);
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(ObjectArchiveLoadInfo_0203d028_11*);
-extern "C" void ResetHitsBanner_ov000_02182114(char*);
-extern "C" void func_ov000_0218214c(void*, SafeAllocator*, const void*);
+extern "C" void ResetChainDisplay_ov000_02182114(char*);
+extern "C" void LoadChainDisplaySprites_ov000_0218214c(void*, SafeAllocator*, const void*);
 extern "C" char* GetBattleNumberPopups_02039e70();
 extern "C" void ResetBattleNumberPopups_02039e7c(void*);
 extern "C" void LoadBattleNumberPopupSprites_02039f04(char*, int, const void*);
 extern "C" void InitCombatantSlots_020d6d18(Struct_020d6d18_2*);
-extern "C" void func_020d6d90(Struct_020d6d90_3*, const void*, SafeAllocator*, char*);
+extern "C" void LoadCombatantStatusEffects_020d6d90(Struct_020d6d90_3*, const void*, SafeAllocator*, char*);
 extern "C" void func_020d76fc(Struct_020d76fc*);
-extern "C" void func_020d771c(unsigned char*);
+extern "C" void MarkUsedEnemySlotsVisible_020d771c(unsigned char*);
 extern "C" void InitCombatantSlotsAllocator_020d6ec8(Struct_020d6ec8*, SafeAllocator*);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void*, int);
 extern const char gBattleArchivePath_ov000_02183a5a[], gMonsterDeathEffectFileName_ov000_02183a6f[], gTargetArrowModelFileNameFormat_ov000_02183a7a[], gBattleCursorSpriteFileName_ov000_02183a85[], gOtherMemberBattleCursorSpriteFileName_ov000_02183a93[];
@@ -148,18 +148,18 @@ extern "C" ARM void LoadCommonBattleGraphics_ov000_02166a94(Struct_ov000_02166a9
         ((SPRSprite*)(&battleScene->cursorSprites_5600_[1]))->LoadFromSPR((const void*)((int)fileData), fileSize, (SafeAllocator*)((int)sixthAllocator));
         battleScene->cursorSprites_5600_[1].polygonID_0_ = 0x3e;
     }
-    char* hitsBanner = battleScene->hitsBanner_6ffc_;
-    ResetHitsBanner_ov000_02182114(hitsBanner);
-    func_ov000_0218214c(hitsBanner, sixthAllocator, g_fileScratchSpace);
+    char* chainDisplay = battleScene->chainDisplay_6ffc_;
+    ResetChainDisplay_ov000_02182114(chainDisplay);
+    LoadChainDisplaySprites_ov000_0218214c(chainDisplay, sixthAllocator, g_fileScratchSpace);
     char* battleNumberPopups = GetBattleNumberPopups_02039e70();
     ResetBattleNumberPopups_02039e7c(battleNumberPopups);
     LoadBattleNumberPopupSprites_02039f04(battleNumberPopups, (int)sixthAllocator, g_fileScratchSpace);
     ((TextureArena*)(textureArenas->textureArena_230_))->Save();
     battleScene->pCombatantSlots_ea4_ = sixthAllocator->Allocate(0xa48);
     InitCombatantSlots_020d6d18((Struct_020d6d18_2*)battleScene->pCombatantSlots_ea4_);
-    func_020d6d90((Struct_020d6d90_3*)battleScene->pCombatantSlots_ea4_, g_fileScratchSpace, sixthAllocator, textureArenas->textureArena_230_);
+    LoadCombatantStatusEffects_020d6d90((Struct_020d6d90_3*)battleScene->pCombatantSlots_ea4_, g_fileScratchSpace, sixthAllocator, textureArenas->textureArena_230_);
     func_020d76fc((Struct_020d76fc*)battleScene->pCombatantSlots_ea4_);
-    func_020d771c((unsigned char*)battleScene->pCombatantSlots_ea4_);
+    MarkUsedEnemySlotsVisible_020d771c((unsigned char*)battleScene->pCombatantSlots_ea4_);
     InitCombatantSlotsAllocator_020d6ec8((Struct_020d6ec8*)battleScene->pCombatantSlots_ea4_, battleScene->pBattleManagerAllocator_4_);
     ((TextureArena*)(textureArenas->textureArena_230_))->Restore();
     ((TextureArena*)(textureArenas->textureArena_230_))->Save();

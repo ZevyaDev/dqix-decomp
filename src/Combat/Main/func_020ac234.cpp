@@ -9,21 +9,21 @@ enum { Enum_020ac234_15040 = 0x3ac0 };
 
 struct Struct_020ac234 {
     unsigned short recipeId_0_;
-    unsigned short unknown_2_0_ : 1;
-    unsigned short unknown_2_1_ : 1;
+    unsigned short isMade_2_0_ : 1;
+    unsigned short isKnown_2_1_ : 1;
     unsigned short unknown_2_2_ : 14;
 };
 
-// USA: func_020ac234
-extern "C" ARM int func_020ac234(struct Struct_020ac234* arg0) {
-    char* var0 = (char*)GameState::GetInstance() + Enum_020ac234_15040 + 0x4000;
-    unsigned short* var1 = (unsigned short*)(var0 + 4);
-    int var2;
-    for (var2 = 0; var2 < 0x1d7; var2++) {
-        struct Struct_020ac234* var3 = &arg0[var2];
-        var3->recipeId_0_ = (var1[var2] & 0xfffc) >> 2;
-        var3->unknown_2_0_ = (var1[var2] & 2) >> 1;
-        var3->unknown_2_1_ = var1[var2] & 1;
+// USA: GetAllAlchemyRecipeStates_020ac234
+extern "C" ARM int GetAllAlchemyRecipeStates_020ac234(struct Struct_020ac234* recipeStates) {
+    char* alchemyData = (char*)GameState::GetInstance() + Enum_020ac234_15040 + 0x4000;
+    unsigned short* recipeEntries = (unsigned short*)(alchemyData + 4);
+    int i;
+    for (i = 0; i < 0x1d7; i++) {
+        struct Struct_020ac234* recipeState = &recipeStates[i];
+        recipeState->recipeId_0_ = (recipeEntries[i] & 0xfffc) >> 2;
+        recipeState->isMade_2_0_ = (recipeEntries[i] & 2) >> 1;
+        recipeState->isKnown_2_1_ = recipeEntries[i] & 1;
     }
     return 1;
 }

@@ -55,7 +55,7 @@ extern "C" int RequestDHCPOffer_ov031_022046b8();
 extern "C" int RequestDHCPLease_ov031_02204710(unsigned int*, int);
 extern "C" int ResetIPStack_ov031_02200160(int);
 extern "C" void SendARPRequest_ov031_02200ccc(unsigned int);
-extern "C" void func_ov031_0220aa98(int);
+extern "C" void ExpireSSLSessionsAndStalledHandshakes_ov031_0220aa98(int);
 extern "C" void SendDHCPShutdownMessage_ov031_0220480c();
 
 // USA: func_ov031_02203c6c
@@ -167,7 +167,7 @@ extern "C" ARM void func_ov031_02203c6c() {
             }
             var10++;
         } while (++var11 < 8);
-        func_ov031_0220aa98(var2);
+        ExpireSSLSessionsAndStalledHandshakes_ov031_0220aa98(var2);
         if (gIPStack_ov031_0224c980.pPeriodicFunction_3c_) gIPStack_ov031_0224c980.pPeriodicFunction_3c_();
     }
     if (!(gIPStack_ov031_0224c980.unknown_10_ & 1) && var1 != 3) SendDHCPShutdownMessage_ov031_0220480c();

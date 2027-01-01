@@ -69,7 +69,7 @@ StartMovieFileRead_ov016_0218f5fc kind:function(arm,size=0x7c) addr:0x0218f764
 WaitForMovieFileRead_ov016_0218f678 kind:function(arm,size=0x28) addr:0x0218f7e0
 FinishMovieFileReader_ov016_0218f6a0 kind:function(arm,size=0x14) addr:0x0218f808
 func_ov016_0218f6b4 kind:function(arm,size=0x4) addr:0x0218f81c
-func_ov016_0218f6b8 kind:function(arm,size=0x5c0) addr:0x0218f820
+ConvertMovieFrameColors_ov016_0218f6b8 kind:function(arm,size=0x5c0) addr:0x0218f820
 GetMovieITCMSize_ov016_0218fc78 kind:function(arm,size=0xc) addr:0x0218fde0
 GetMovieDTCMSize_ov016_0218fc84 kind:function(arm,size=0x8) addr:0x0218fdec
 InitMovieITCMAllocator_ov016_0218fc8c kind:function(arm,size=0x20) addr:0x0218fdf4
@@ -104,7 +104,7 @@ func_ov016_021909cc kind:function(arm,size=0x13ac,unknown) addr:0x021909c8
 data_ov016_02191d78 kind:data(any) addr:0x02191d74
 data_ov016_02193e78 kind:data(any) addr:0x02193e74
 gMovieFrameDecodeCode_ov016_02195f78 kind:data(any) addr:0x02195f74
-func_ov016_0219c514 kind:function(arm,size=0x54c,unknown) addr:0x0219c510
+SmoothMovieFrameBlockEdges_ov016_0219c514 kind:function(arm,size=0x54c,unknown) addr:0x0219c510
 data_ov016_0219ca60 kind:data(any) addr:0x0219ca5c
 data_ov016_0219cbe0 kind:data(any) addr:0x0219cbdc
 data_ov016_0219cee0 kind:data(any) addr:0x0219cee0

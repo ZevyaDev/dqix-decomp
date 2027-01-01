@@ -120,13 +120,13 @@ extern "C" void func_02080654(Struct_0207f914*, int, int);
 extern "C" void func_0207f914(Struct_0207f914*, int, int, int);
 extern "C" void SetMenuLayoutTextAlignment_02080798(void*, int, int);
 #endif
-extern "C" void func_020abf38(void*);
+extern "C" void GetAllDefeatedMonsterListEntries_020abf38(void*);
 extern "C" void SetMenuLayoutWindowArray_0207f7f0(MenuLayout_0207f7f0*, TextWindow_0207f7f0_2*, int);
 
 extern "C" {
 void LoadMonsterListFromMemory_020972e0(Struct_020974b0* monsterList, SafeAllocator* allocator, void* fileData, unsigned int fileSize);
 int UpdateMenuLayoutLoad_0207f9f4(MenuLayout_0207f7f0* menuLayout);
-void func_020abf60(Struct_020974b0* arg0);
+void MarkStoryBossesFullyRecordedOnce_020abf60(Struct_020974b0* monsterList);
 void MarkDefeatedMonsterListItems_ov014_02187488(Struct_ov014_02186bc8* defeatedMonsterList);
 Struct_ov014_02184f78* FilterAndSortMonsterList_020974b0(Struct_020974b0* monsterList, int family, int, bool isSortedByName, int, short* outItemCount);
 }
@@ -307,8 +307,8 @@ extern "C" ARM void LoadDefeatedMonsterListMenu_ov014_02187568(Struct_ov014_0218
         defeatedMonsterList->stateStep_17b_++;
     else if (defeatedMonsterList->stateStep_17b_ == 13)
     {
-        func_020abf60(&defeatedMonsterList->monsterList_a4_);
-        func_020abf38(defeatedMonsterList->pMonsterListEntries_dc_);
+        MarkStoryBossesFullyRecordedOnce_020abf60(&defeatedMonsterList->monsterList_a4_);
+        GetAllDefeatedMonsterListEntries_020abf38(defeatedMonsterList->pMonsterListEntries_dc_);
         MarkDefeatedMonsterListItems_ov014_02187488(defeatedMonsterList);
         BG0CNTSUB = (BG0CNTSUB & ~3);
         BG1CNTSUB = (BG1CNTSUB & ~3) | 1;

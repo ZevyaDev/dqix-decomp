@@ -45,42 +45,42 @@ extern "C" void BuildBankMenuText_ov003_02169a84(char* bank, char* buffer, int h
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
 
-// USA: func_ov003_0216997c
-extern "C" ARM void func_ov003_0216997c(void* arg0) {
-    char* var0 = (char*)arg0;
-    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(var0 + Enum_ov003_0216997c_228), 0, 2);
+// USA: OpenBankMenuWindow_ov003_0216997c
+extern "C" ARM void OpenBankMenuWindow_ov003_0216997c(void* bank) {
+    char* bankBytes = (char*)bank;
+    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(bankBytes + Enum_ov003_0216997c_228), 0, 2);
 
 #if defined(jpn)
-    int var6 = 8;
+    int width = 8;
 #else
-    struct Struct_0201099c_3* var1 = (struct Struct_0201099c_3*)(var0 + 0x64);
-    short var2 = 0;
-    for (int var3 = 0; var3 < 3; var3++) {
-        int var4 = ((int)((StringList*)(var1))->GetString((short)var3));
-        short var5 = (short)func_020420e8((char*)var4, 0);
-        if (var2 < var5) var2 = var5;
+    struct Struct_0201099c_3* stringList = (struct Struct_0201099c_3*)(bankBytes + 0x64);
+    short maxTextWidth = 0;
+    for (int i = 0; i < 3; i++) {
+        int entryText = ((int)((StringList*)(stringList))->GetString((short)i));
+        short textWidth = (short)func_020420e8((char*)entryText, 0);
+        if (maxTextWidth < textWidth) maxTextWidth = textWidth;
     }
 
-    int var6 = ((var2 + 0x18) << 13) >> 16;
+    int width = ((maxTextWidth + 0x18) << 13) >> 16;
 #endif
-    *(short*)(var0 + Enum_ov003_0216997c_388) = var6;
-    *(short*)(var0 + Enum_ov003_0216997c_390) = 6;
-    *(short*)(var0 + Enum_ov003_0216997c_392) = 0x1f - var6;
-    *(short*)(var0 + Enum_ov003_0216997c_394) = 2;
-    *(short*)(var0 + Enum_ov003_0216997c_396) = 0xc;
-    *(short*)(var0 + Enum_ov003_0216997c_398) = 8;
-    *(short*)(var0 + Enum_ov003_0216997c_400) = 0xa;
-    *(short*)(var0 + Enum_ov003_0216997c_402) = 0xe;
+    *(short*)(bankBytes + Enum_ov003_0216997c_388) = width;
+    *(short*)(bankBytes + Enum_ov003_0216997c_390) = 6;
+    *(short*)(bankBytes + Enum_ov003_0216997c_392) = 0x1f - width;
+    *(short*)(bankBytes + Enum_ov003_0216997c_394) = 2;
+    *(short*)(bankBytes + Enum_ov003_0216997c_396) = 0xc;
+    *(short*)(bankBytes + Enum_ov003_0216997c_398) = 8;
+    *(short*)(bankBytes + Enum_ov003_0216997c_400) = 0xa;
+    *(short*)(bankBytes + Enum_ov003_0216997c_402) = 0xe;
 
-    *(unsigned char*)(var0 + Enum_ov003_0216997c_405) = 1;
-    *(unsigned char*)(var0 + Enum_ov003_0216997c_409) = 1;
-    *(unsigned char*)(var0 + Enum_ov003_0216997c_1261) = 0;
+    *(unsigned char*)(bankBytes + Enum_ov003_0216997c_405) = 1;
+    *(unsigned char*)(bankBytes + Enum_ov003_0216997c_409) = 1;
+    *(unsigned char*)(bankBytes + Enum_ov003_0216997c_1261) = 0;
 
-    memset(*(char**)(var0 + 0x7c), 0, Enum_ov003_0216997c_2400);
-    BuildBankMenuText_ov003_02169a84(var0, *(char**)(var0 + 0x7c), 0);
+    memset(*(char**)(bankBytes + 0x7c), 0, Enum_ov003_0216997c_2400);
+    BuildBankMenuText_ov003_02169a84(bankBytes, *(char**)(bankBytes + 0x7c), 0);
 #if defined(jpn)
-    OpenTextWindow_0205d304(var0 + Enum_ov003_0216997c_228, *(char**)(var0 + 0x7c), 0, 1, 0, 1, 0);
+    OpenTextWindow_0205d304(bankBytes + Enum_ov003_0216997c_228, *(char**)(bankBytes + 0x7c), 0, 1, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(var0 + Enum_ov003_0216997c_228, *(char**)(var0 + 0x7c), 0, 1, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(bankBytes + Enum_ov003_0216997c_228, *(char**)(bankBytes + 0x7c), 0, 1, 0, 1, 0, 0);
 #endif
 }

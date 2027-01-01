@@ -38,13 +38,13 @@ extern "C" ARM void DrawNoticeText_020947f0(Struct_020947f0* noticeQueue) {
     int charBoundaryShift = GetOBJCharBoundaryShift_0209378c(noticeQueue->isSubScreen_3c8_7_);
     unsigned int objVRAMSize = GetOBJVRAMSize_020937f0(noticeQueue->isSubScreen_3c8_7_);
     if (objVRAMSize) {
-        unsigned int tileIndex = (objVRAMSize - 0x800) >> charBoundaryShift;
+        unsigned int characterIndex = (objVRAMSize - 0x800) >> charBoundaryShift;
         int tilesPerSprite = 0x100 >> charBoundaryShift;
         Struct_02094654_2* oamEntries = GetScreenOAMBuffer_02093704(noticeQueue->isSubScreen_3c8_7_);
         int spriteX = 0;
         for (unsigned char i = 0; i < 8; ++i) {
-            WriteOAMEntry_020946f8(oamEntries + (i + 5), spriteX, 0, 0, 0, 0, 0, 0x80004000, 0, tileIndex, 15, 0);
-            tileIndex += tilesPerSprite;
+            WriteOAMEntry_020946f8(oamEntries + (i + 5), spriteX, 0, 0, 0, 0, 0, 0x80004000, 0, characterIndex, 15, 0);
+            characterIndex += tilesPerSprite;
             spriteX += 32;
         }
     }

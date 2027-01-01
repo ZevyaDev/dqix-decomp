@@ -25,40 +25,40 @@ struct Struct_020de888_2 {
     union {
         unsigned int unknown_0_;
         struct Struct_020de888 unknown1_0_;
-    } unknown_8_;
+    } nameTextSizeAndPreparedFlag_8_;
     void* pEntries_c_;
     void* pNameText_10_;
 };
 
-// USA: func_020de888
-extern "C" ARM int func_020de888(Struct_020de888_2* arg0, SafeAllocator* arg1, void* arg2, void* arg3) {
-    int var0;
-    unsigned int var1;
-    Type_020de714 var2;
+// USA: LoadItemTable_020de888
+extern "C" ARM int LoadItemTable_020de888(Struct_020de888_2* itemTable, SafeAllocator* allocator, void* fileData, void* fileSize) {
+    int entriesSize;
+    unsigned int nameTextSize;
+    Type_020de714 callback;
 
-    if (arg1 == 0 || arg2 == 0 || arg3 == 0) {
+    if (allocator == 0 || fileData == 0 || fileSize == 0) {
         return 0;
     }
-    if (arg1 != 0 && arg2 != 0) {
-        memcpy(arg0, arg2, 0xc);
-        var0 = GetItemFileEntriesSize_020de7a4((Struct_020de714_3*)arg0);
-        var1 = arg0->unknown_8_.unknown1_0_.nameTextSize_0_0_;
-        if (var0 != 0)
-            arg0->pEntries_c_ = arg1->Allocate(var0);
+    if (allocator != 0 && fileData != 0) {
+        memcpy(itemTable, fileData, 0xc);
+        entriesSize = GetItemFileEntriesSize_020de7a4((Struct_020de714_3*)itemTable);
+        nameTextSize = itemTable->nameTextSizeAndPreparedFlag_8_.unknown1_0_.nameTextSize_0_0_;
+        if (entriesSize != 0)
+            itemTable->pEntries_c_ = allocator->Allocate(entriesSize);
         else
-            arg0->pEntries_c_ = 0;
-        arg0->pNameText_10_ = (var1 != 0) ? arg1->Allocate(var1) : 0;
-        if (arg0->pEntries_c_ != 0) {
-            memcpy(arg0->pEntries_c_, (char*)arg2 + 0xc, var0);
+            itemTable->pEntries_c_ = 0;
+        itemTable->pNameText_10_ = (nameTextSize != 0) ? allocator->Allocate(nameTextSize) : 0;
+        if (itemTable->pEntries_c_ != 0) {
+            memcpy(itemTable->pEntries_c_, (char*)fileData + 0xc, entriesSize);
         }
-        if (arg0->pNameText_10_ != 0) {
-            memcpy(arg0->pNameText_10_, (char*)arg2 + (GetItemFileEntriesSize_020de7a4((Struct_020de714_3*)arg0) + 0xc), var1);
+        if (itemTable->pNameText_10_ != 0) {
+            memcpy(itemTable->pNameText_10_, (char*)fileData + (GetItemFileEntriesSize_020de7a4((Struct_020de714_3*)itemTable) + 0xc), nameTextSize);
         }
-        var2 = (Type_020de714)ResolveItemNamePointer_020de574;
-        if (var2 != 0) {
-            ForEachItemFileEntry_020de7d0((Struct_020de714*)arg0, var2);
+        callback = (Type_020de714)ResolveItemNamePointer_020de574;
+        if (callback != 0) {
+            ForEachItemFileEntry_020de7d0((Struct_020de714*)itemTable, callback);
         }
-        arg0->unknown_8_.unknown_0_ = (arg0->unknown_8_.unknown_0_ & ~0x80000000u) | 0x80000000u;
+        itemTable->nameTextSizeAndPreparedFlag_8_.unknown_0_ = (itemTable->nameTextSizeAndPreparedFlag_8_.unknown_0_ & ~0x80000000u) | 0x80000000u;
     }
-    return PrepareLoadedItemTable_020de5b0((Struct_020de5b0*)arg0);
+    return PrepareLoadedItemTable_020de5b0((Struct_020de5b0*)itemTable);
 }

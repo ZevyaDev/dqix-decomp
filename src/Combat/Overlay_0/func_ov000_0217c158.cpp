@@ -6,20 +6,20 @@ struct MenuCursor_0205bb84;
 
 struct Struct_ov000_0217c158 {
     char unknown_0_[4];
-    char unknown_4_[0x50];
-    int unknown_54_;
+    char touchCursor_4_[0x50];
+    int keyCursor_54_;
     char unknown_58_[0x68 - 0x58];
     int page_68_;
 };
 
 struct Struct_ov000_0217c158_2 {
     char unknown_0_[0x18];
-    short unknown_18_;
+    short itemId_18_;
 };
 
 struct Struct_ov000_0217c158_3 {
     char unknown_0_[0x10];
-    signed char unknown_10_[8];
+    signed char windowStack_10_[8];
     signed char windowStackTop_18_;
     char unknown_19_[0x1e - 0x19];
     short abilityIndex_1e_;
@@ -45,56 +45,56 @@ extern "C" void SetTouchMenuCursorIndex_0205bcdc(struct MenuCursor_0205bcdc* cur
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 extern "C" int abs(int);
 
-// USA: func_ov000_0217c158
-extern "C" ARM int func_ov000_0217c158(Struct_ov000_0217c158_3* arg0) {
-    int var0;
-    int var1;
-    signed char var2;
-    short var3;
-    int var4;
-    Struct_ov000_0217c158* var5;
+// USA: ChangePanelMenuPageByTouch_ov000_0217c158
+extern "C" ARM int ChangePanelMenuPageByTouch_ov000_0217c158(Struct_ov000_0217c158_3* panel) {
+    int pageStep;
+    int cursorIndex;
+    signed char page;
+    short uncorrectedIndex;
+    int previousPageRow;
+    Struct_ov000_0217c158* windowManager;
 
-    var0 = GetTouchedTextWindowPageStep_0205dd08(arg0->pWindowManager_38_);
-    if (var0 == 0) {
+    pageStep = GetTouchedTextWindowPageStep_0205dd08(panel->pWindowManager_38_);
+    if (pageStep == 0) {
         return 0;
     }
-    var5 = arg0->pWindowManager_38_;
-    ChangeMenuCursorPage_0205c4a8((struct MenuCursor_0205c4a8*)&var5->unknown_54_, var0);
-    var1 = GetMenuCursorIndex_0205bb84((struct MenuCursor_0205bb84*)&var5->unknown_54_);
-    SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)var5->unknown_4_, var1);
-    switch (arg0->unknown_10_[arg0->windowStackTop_18_]) {
+    windowManager = panel->pWindowManager_38_;
+    ChangeMenuCursorPage_0205c4a8((struct MenuCursor_0205c4a8*)&windowManager->keyCursor_54_, pageStep);
+    cursorIndex = GetMenuCursorIndex_0205bb84((struct MenuCursor_0205bb84*)&windowManager->keyCursor_54_);
+    SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)windowManager->touchCursor_4_, cursorIndex);
+    switch (panel->windowStack_10_[panel->windowStackTop_18_]) {
     case 0xf:
-        arg0->spellIndex_20_ = var1;
+        panel->spellIndex_20_ = cursorIndex;
         break;
     case 0x10:
-        arg0->abilityIndex_1e_ = var1;
+        panel->abilityIndex_1e_ = cursorIndex;
         break;
     case 0x11: {
-        var4 = arg0->itemIndex_22_ & 3;
-        var3 = var1;
-        var2 = var5->page_68_;
-        short var6 = var1 & 3;
-        if ((short)abs(var6 - var4) == 1 && var4 < var6) {
-            if (arg0->items_3f0_[var1] == 0) {
-                var1 = var2 * 4;
+        previousPageRow = panel->itemIndex_22_ & 3;
+        uncorrectedIndex = cursorIndex;
+        page = windowManager->page_68_;
+        short pageRow = cursorIndex & 3;
+        if ((short)abs(pageRow - previousPageRow) == 1 && previousPageRow < pageRow) {
+            if (panel->items_3f0_[cursorIndex] == 0) {
+                cursorIndex = page * 4;
             }
         }
-        while (arg0->items_3f0_[var1] == 0) {
-            var1--;
+        while (panel->items_3f0_[cursorIndex] == 0) {
+            cursorIndex--;
         }
-        while (arg0->items_3f0_[var1] != 0) {
-            if (arg0->items_3f0_[var1]->unknown_18_ > 0) {
+        while (panel->items_3f0_[cursorIndex] != 0) {
+            if (panel->items_3f0_[cursorIndex]->itemId_18_ > 0) {
                 break;
             }
-            var1--;
+            cursorIndex--;
         }
-        if (var3 != var1) {
-            SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)var5->unknown_4_, var1);
-            SetMenuCursorIndex_0205bb04(&var5->unknown_54_, var1);
+        if (uncorrectedIndex != cursorIndex) {
+            SetTouchMenuCursorIndex_0205bcdc((struct MenuCursor_0205bcdc*)windowManager->touchCursor_4_, cursorIndex);
+            SetMenuCursorIndex_0205bb04(&windowManager->keyCursor_54_, cursorIndex);
         }
-        arg0->itemIndex_22_ = var1;
-        arg0->itemId_2c_ = -1;
-        arg0->itemIndex_22_ = var1;
+        panel->itemIndex_22_ = cursorIndex;
+        panel->itemId_2c_ = -1;
+        panel->itemIndex_22_ = cursorIndex;
         break;
     }
     }

@@ -44,14 +44,14 @@ struct Struct_ov017_021d1118 {
     unsigned char unknown_13_7_ : 1;
 };
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4*);
-extern "C" void func_ov017_021a99dc(void*, void*, int, int, int);
+extern "C" void CopyBattleRecordsChunkToDialog_ov017_021a99dc(void*, void*, int, int, int);
 
 // USA: func_ov017_021d15b0
 extern "C" ARM void func_ov017_021d15b0(int arg0, Struct_ov017_021d1118* arg1, Struct_ov017_021d15b0_3* arg2, Struct_ov017_021d15b0_4* arg3, LocalWireless_0202c1a4* arg4) {
     void* var0 = arg3->pBattleRecordsTask_3b84_;
     int var1 = GetOwnProtagonistObjectIndex_0202c1a4(arg4);
     if (!arg1->unknown_13_7_) {
-        if (var1 == arg1->recipientIndex_12_0_) func_ov017_021a99dc(var0, arg1->unknown_4_, arg1->unknown_13_0_, arg1->unknown_13_2_, arg1->unknown_13_6_);
+        if (var1 == arg1->recipientIndex_12_0_) CopyBattleRecordsChunkToDialog_ov017_021a99dc(var0, arg1->unknown_4_, arg1->unknown_13_0_, arg1->unknown_13_2_, arg1->unknown_13_6_);
         return;
     }
     if (arg1->unknown_13_0_ == 2) {

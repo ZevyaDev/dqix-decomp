@@ -14,32 +14,32 @@ extern "C" void* GetParty_02010828(GameState*);
 
 extern "C" void OpenPattyMemberListWindowWithOthers_ov003_02165c9c(unsigned char* pattyMenu);
 
-// USA: func_ov003_02165bd8
-extern "C" ARM void func_ov003_02165bd8(unsigned char* arg0) {
-    short var0, var1;
-    GetPattyMemberLimit_ov003_02160c58(arg0, &var0, &var1);
+// USA: UpdatePattyMemberListPageWithOthers_ov003_02165bd8
+extern "C" ARM void UpdatePattyMemberListPageWithOthers_ov003_02165bd8(unsigned char* pattyMenu) {
+    short pattyMemberLimit, recruitableCount;
+    GetPattyMemberLimit_ov003_02160c58(pattyMenu, &pattyMemberLimit, &recruitableCount);
 
-    unsigned char var2 = *((unsigned char*)GetParty_02010828(GameState::GetInstance()) + 0xf7c);
-    var1 = var1 - (var2 - 1);
+    unsigned char memberCount = *((unsigned char*)GetParty_02010828(GameState::GetInstance()) + 0xf7c);
+    recruitableCount = recruitableCount - (memberCount - 1);
 
-    unsigned char* var3 = (unsigned char*)GetParty_02010828(GameState::GetInstance()) + 0x2000;
-    int var4 = var3[0xc8c];
-    if (var1 != 0) {
-        var4 += 1;
+    unsigned char* partyBytes = (unsigned char*)GetParty_02010828(GameState::GetInstance()) + 0x2000;
+    int itemCount = partyBytes[0xc8c];
+    if (recruitableCount != 0) {
+        itemCount += 1;
     }
-    int var5 = (var4 + 3) / 4;
+    int pageCount = (itemCount + 3) / 4;
 
-    int var6 = *(int*)(arg0 + Enum_ov003_02165bd8_1116);
-    if (var6 & 0x10) {
-        arg0[Enum_ov003_02165bd8_1183] = (signed char)arg0[Enum_ov003_02165bd8_1183] + 1;
-    } else if (var6 & 0x20) {
-        arg0[Enum_ov003_02165bd8_1183] = (signed char)arg0[Enum_ov003_02165bd8_1183] - 1;
+    int cursorMoveFlags = *(int*)(pattyMenu + Enum_ov003_02165bd8_1116);
+    if (cursorMoveFlags & 0x10) {
+        pattyMenu[Enum_ov003_02165bd8_1183] = (signed char)pattyMenu[Enum_ov003_02165bd8_1183] + 1;
+    } else if (cursorMoveFlags & 0x20) {
+        pattyMenu[Enum_ov003_02165bd8_1183] = (signed char)pattyMenu[Enum_ov003_02165bd8_1183] - 1;
     }
-    if (var5 <= (signed char)arg0[Enum_ov003_02165bd8_1183]) {
-        arg0[Enum_ov003_02165bd8_1183] = 0;
-    } else if ((signed char)arg0[Enum_ov003_02165bd8_1183] < 0) {
-        arg0[Enum_ov003_02165bd8_1183] = var5 - 1;
+    if (pageCount <= (signed char)pattyMenu[Enum_ov003_02165bd8_1183]) {
+        pattyMenu[Enum_ov003_02165bd8_1183] = 0;
+    } else if ((signed char)pattyMenu[Enum_ov003_02165bd8_1183] < 0) {
+        pattyMenu[Enum_ov003_02165bd8_1183] = pageCount - 1;
     }
 
-    OpenPattyMemberListWindowWithOthers_ov003_02165c9c(arg0);
+    OpenPattyMemberListWindowWithOthers_ov003_02165c9c(pattyMenu);
 }

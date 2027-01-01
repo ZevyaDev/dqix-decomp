@@ -45,7 +45,7 @@ void SetBrightness(struct GameResources*, int, int);
 void SetMainBrightness(struct GameResources*, int, int);
 extern "C" {
 void SetObjectsVisibleBySelector_ov000_021626a0(BattleScene_ov000_02160da0*, int, int);
-void func_ov000_021637fc(BattleScene_ov000_02160da0*, int);
+void QueueDelayedStartAnimation_ov000_021637fc(BattleScene_ov000_02160da0*, int);
 void MoveAllCombatantsToLineupPositions_ov000_02167e6c(BattleScene_ov000_02160da0*);
 int func_02032370(int);
 }
@@ -193,7 +193,7 @@ extern "C" ARM void LoadPartyLineupScene_ov026_021dc440(SafeAllocator* allocator
                         loadInfo.allocator = allocator;
                         loadInfo.fileData = outputBuffer;
                         partyMemberBase->obj3D_.LoadFromCCHROrCMOTArchive(&loadInfo, 0);
-                        func_ov000_021637fc(battleScene, i);
+                        QueueDelayedStartAnimation_ov000_021637fc(battleScene, i);
                     }
                 }
             }

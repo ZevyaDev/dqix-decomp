@@ -37,27 +37,27 @@ extern int gCharacterViewerMenuPath_ov015_02193fc8;
 extern void* gCharacterViewerMenuTables_ov015_02194560;
 extern int data_ov015_02193fa0;
 
-// USA: func_ov015_0218ba44
-extern "C" ARM void func_ov015_0218ba44(void* arg0, const char* arg1) {
+// USA: LoadViewerMenuTables_ov015_0218ba44
+extern "C" ARM void LoadViewerMenuTables_ov015_0218ba44(void* menuTables, const char* filePath) {
     FreeViewerMenuTables_ov015_0218b828();
     BackgroundLoader::AddLockGlobal();
 
-    unsigned int var0;
-    void* var1;
-    if (arg1 != 0) {
-        var1 = LoadFileIntoMemory(arg1, &g_fileScratchSpace, &var0);
+    unsigned int scriptSize;
+    void* scriptData;
+    if (filePath != 0) {
+        scriptData = LoadFileIntoMemory(filePath, &g_fileScratchSpace, &scriptSize);
     } else {
-        var1 = LoadFileIntoMemory((const char*)&gCharacterViewerMenuPath_ov015_02193fc8, &g_fileScratchSpace, &var0);
+        scriptData = LoadFileIntoMemory((const char*)&gCharacterViewerMenuPath_ov015_02193fc8, &g_fileScratchSpace, &scriptSize);
     }
 
-    if (var1 != 0) {
-        gCharacterViewerMenuTables_ov015_02194560 = arg0;
+    if (scriptData != 0) {
+        gCharacterViewerMenuTables_ov015_02194560 = menuTables;
 
-        struct Struct_0201f040 var2;
-        ((Script*)&var2)->Initialize();
-        ((Script*)&var2)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_ov015_02193fa0);
-        ((Script*)((struct Struct_0201f040_2*)&var2))->Load((struct Struct_02013fb4*)var1, var0);
-        ((Script*)((struct Struct_0201f040_3*)&var2))->Execute();
+        struct Struct_0201f040 script;
+        ((Script*)&script)->Initialize();
+        ((Script*)&script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_ov015_02193fa0);
+        ((Script*)((struct Struct_0201f040_2*)&script))->Load((struct Struct_02013fb4*)scriptData, scriptSize);
+        ((Script*)((struct Struct_0201f040_3*)&script))->Execute();
     }
 
     BackgroundLoader::RemoveLockGlobal();

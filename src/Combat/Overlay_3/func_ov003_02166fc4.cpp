@@ -6,7 +6,7 @@ enum { Enum_ov003_02166fc4_804=0x20c, Enum_ov003_02166fc4_1124=0x28c, Enum_ov003
 enum { Enum_ov003_02166fc4_804=0x324, Enum_ov003_02166fc4_1124=0x464, Enum_ov003_02166fc4_1213=0x4bd, Enum_ov003_02166fc4_54=0x36, Enum_ov003_02166fc4_21=21 };
 #endif
 struct Struct_0204b010_2 { char unknown_0_[Enum_ov003_02166fc4_54]; short cursorTextId_36_; short inline_ov003_02166fc4() const { return cursorTextId_36_; } };
-struct Struct_ov003_02166fc4 { char unknown_0_[0x40]; char unknown_40_[1]; };
+struct Struct_ov003_02166fc4 { char unknown_0_[0x40]; char bgLayer_40_[1]; };
 struct Struct_ov003_02166fc4_2 {
  char unknown_0_[Enum_ov003_02166fc4_804]; Struct_0204b010_2* pMenuLayout_324_; Struct_ov003_02166fc4* pBGLayers_328_;
  char unknown_32c_[Enum_ov003_02166fc4_1124-Enum_ov003_02166fc4_804-8]; unsigned int flags_464_;
@@ -14,35 +14,35 @@ struct Struct_ov003_02166fc4_2 {
 };
 struct BGLayer_0204b010;
 struct BGLayer_0204b8d0;
-// USA: func_ov003_02166fc4
-extern "C" ARM void func_ov003_02166fc4(Struct_ov003_02166fc4_2* arg0) {
- Struct_ov003_02166fc4* var0=arg0->pBGLayers_328_;
- if((arg0->flags_464_&0x80000) || (arg0->flags_464_&0x100000) || (arg0->flags_464_&0x200000) || (arg0->flags_464_&0x800000)) {
-  ((BGLayer*)((BGLayer_0204b010*)var0->unknown_40_))->PrepareIndexBuffer((void*)(0));
-  if(arg0->flags_464_&0x80000) {
-   ((BGLayer*)(var0->unknown_40_))->SetTileInRectangle(0, 0, 0, 32, 25, 0);
-   arg0->flags_464_|=0x40000;arg0->flags_464_&=~0x80000;
+// USA: DrawPattyPavoMenuBG_ov003_02166fc4
+extern "C" ARM void DrawPattyPavoMenuBG_ov003_02166fc4(Struct_ov003_02166fc4_2* pattyMenu) {
+ Struct_ov003_02166fc4* bgLayers=pattyMenu->pBGLayers_328_;
+ if((pattyMenu->flags_464_&0x80000) || (pattyMenu->flags_464_&0x100000) || (pattyMenu->flags_464_&0x200000) || (pattyMenu->flags_464_&0x800000)) {
+  ((BGLayer*)((BGLayer_0204b010*)bgLayers->bgLayer_40_))->PrepareIndexBuffer((void*)(0));
+  if(pattyMenu->flags_464_&0x80000) {
+   ((BGLayer*)(bgLayers->bgLayer_40_))->SetTileInRectangle(0, 0, 0, 32, 25, 0);
+   pattyMenu->flags_464_|=0x40000;pattyMenu->flags_464_&=~0x80000;
   }
-  if(arg0->flags_464_&0x100000) {
-   ((BGLayer*)((BGLayer_0204b8d0*)var0->unknown_40_))->BlitSpriteByIndex(0, 0, 0, 0, 0, 32, 12, 0xffff);
-   arg0->flags_464_|=0x40000;arg0->flags_464_&=~0x100000;
+  if(pattyMenu->flags_464_&0x100000) {
+   ((BGLayer*)((BGLayer_0204b8d0*)bgLayers->bgLayer_40_))->BlitSpriteByIndex(0, 0, 0, 0, 0, 32, 12, 0xffff);
+   pattyMenu->flags_464_|=0x40000;pattyMenu->flags_464_&=~0x100000;
   }
-  if(arg0->flags_464_&0x200000) {
-   ((BGLayer*)((BGLayer_0204b8d0*)var0->unknown_40_))->BlitSpriteByIndex(1, 0, 0, 11, 0, Enum_ov003_02166fc4_21, 2, 0xffff);
-   arg0->flags_464_|=0x40000;arg0->flags_464_&=~0x200000;
+  if(pattyMenu->flags_464_&0x200000) {
+   ((BGLayer*)((BGLayer_0204b8d0*)bgLayers->bgLayer_40_))->BlitSpriteByIndex(1, 0, 0, 11, 0, Enum_ov003_02166fc4_21, 2, 0xffff);
+   pattyMenu->flags_464_|=0x40000;pattyMenu->flags_464_&=~0x200000;
   }
-  if(arg0->flags_464_&0x400000) {
-   short var1=arg0->pMenuLayout_324_->inline_ov003_02166fc4();
-   short var2=var1-arg0->firstNameTextId_4bd_;
-   short var3=(var2%4)*2+2;
-   ((BGLayer*)((BGLayer_0204b8d0*)var0->unknown_40_))->BlitSpriteByIndex(2, 0, 0, 2, var3, 28, 2, 0xffff);
-   arg0->flags_464_|=0x40000;arg0->flags_464_&=~0x400000;
+  if(pattyMenu->flags_464_&0x400000) {
+   short cursorTextId=pattyMenu->pMenuLayout_324_->inline_ov003_02166fc4();
+   short nameIndex=cursorTextId-pattyMenu->firstNameTextId_4bd_;
+   short highlightTileY=(nameIndex%4)*2+2;
+   ((BGLayer*)((BGLayer_0204b8d0*)bgLayers->bgLayer_40_))->BlitSpriteByIndex(2, 0, 0, 2, highlightTileY, 28, 2, 0xffff);
+   pattyMenu->flags_464_|=0x40000;pattyMenu->flags_464_&=~0x400000;
   }
-  if(arg0->flags_464_&0x800000) {
-   ((BGLayer*)((BGLayer_0204b8d0*)var0->unknown_40_))->BlitSpriteByIndex(3, 0, 0, 3, 10, 1, 2, 0xffff);
-   ((BGLayer*)((BGLayer_0204b8d0*)var0->unknown_40_))->BlitSpriteByIndex(4, 0, 0, 28, 10, 1, 2, 0xffff);
-   arg0->flags_464_|=0x40000;arg0->flags_464_&=~0x800000;
+  if(pattyMenu->flags_464_&0x800000) {
+   ((BGLayer*)((BGLayer_0204b8d0*)bgLayers->bgLayer_40_))->BlitSpriteByIndex(3, 0, 0, 3, 10, 1, 2, 0xffff);
+   ((BGLayer*)((BGLayer_0204b8d0*)bgLayers->bgLayer_40_))->BlitSpriteByIndex(4, 0, 0, 28, 10, 1, 2, 0xffff);
+   pattyMenu->flags_464_|=0x40000;pattyMenu->flags_464_&=~0x800000;
   }
-  if(arg0->flags_464_&0x40000) ((BGLayer*)(var0->unknown_40_))->CleanIndexBufferCache((const void*)(0));
+  if(pattyMenu->flags_464_&0x40000) ((BGLayer*)(bgLayers->bgLayer_40_))->CleanIndexBufferCache((const void*)(0));
  }
 }

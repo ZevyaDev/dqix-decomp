@@ -2,7 +2,7 @@
 #include <NitroSDK/Memory.h>
 
 extern "C" void func_ov031_0220057c(unsigned int arg0);
-extern "C" void func_ov031_0220f0e4(int arg0);
+extern "C" void SetFrameReceiveCallback_ov031_0220f0e4(int receiveCallback);
 extern "C" void SetIPStackPeriodicFunction_ov031_02200524(int periodicFunction);
 extern "C" void func_ov031_02200298(void* arg0);
 extern "C" void func_ov031_02200aa0(void);
@@ -108,7 +108,7 @@ extern "C" ARM void StartIPStackFromConfig_ov031_02204e38(void) {
 	}
 
 	func_ov031_0220057c(stackConfig->contextPriority_2c_ != 0 ? stackConfig->contextPriority_2c_ : 0xb);
-	func_ov031_0220f0e4((int)func_ov031_02200aa0);
+	SetFrameReceiveCallback_ov031_0220f0e4((int)func_ov031_02200aa0);
 	SetIPStackPeriodicFunction_ov031_02200524((int)func_ov031_02206c08);
 	func_ov031_02200298(stackSettings);
 }

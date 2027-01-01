@@ -45,7 +45,7 @@ extern "C" Struct_ov003_0216b968* GetMessageWindow_020421a0(void);
 extern "C" void SetCursorIndex_0205d7a0(void* windowManager, int index);
 extern "C" void OpenInnReceptionMenuWindow_ov003_0216da90(Struct_ov003_0216b968_2* reception);
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570* windowManager);
-extern "C" void func_ov003_0216dc58(Struct_ov003_0216b968_2* arg0);
+extern "C" void RebuildInnReceptionMenuText_ov003_0216dc58(Struct_ov003_0216b968_2* reception);
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
 extern "C" int HitTestCursorWindowTouch_0205d97c(void* windowManager);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -78,7 +78,7 @@ extern "C" ARM void UpdateInnReceptionMenu_ov003_0216b968(Struct_ov003_0216b968_
         reception->canvassedCount_13ee_ = 0;
         GetCursorIndex_0205d794((struct Struct_0205c570*)reception->pWindowManager_12c0_);
         if (reception->cursorChange_10_ != 0) {
-            func_ov003_0216dc58(reception);
+            RebuildInnReceptionMenuText_ov003_0216dc58(reception);
         }
 
         int choice = -1;

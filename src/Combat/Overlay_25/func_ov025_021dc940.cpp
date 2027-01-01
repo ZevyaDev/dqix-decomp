@@ -75,7 +75,7 @@ extern "C" void SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" Struct_ov025_021dc940_4* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" void RequestPartyMemberPanelColorPulseStop_ov000_021754e0(int, int);
-extern "C" void func_ov000_0218142c(void* arg0, int arg1);
+extern "C" void GrayOutPartyMemberPanelCommand_ov000_0218142c(void* battleUI, int memberIndex);
 extern "C" void SetCameraOrbitEasing_ov000_0216f1e4(void* camera, int* targetOrbit, int easingDamping, int arg3);
 extern "C" void* GetMessageWindow_020421a0(void);
 extern "C" void CloseMessageWindow_02043124(void* window);
@@ -180,7 +180,7 @@ extern "C" ARM int TryFinishBattleActionPlayback_ov025_021dc940(Struct_ov025_021
         int actorIndex = actor->combatantIndex_20_;
         if (inline_ov025_021dc940_2(actorIndex)) {
             RequestPartyMemberPanelColorPulseStop_ov000_021754e0((int)battleScene->battleUI_3760_, actorIndex);
-            func_ov000_0218142c(battleScene->battleUI_3760_, actorIndex);
+            GrayOutPartyMemberPanelCommand_ov000_0218142c(battleScene->battleUI_3760_, actorIndex);
         }
     }
     SetCameraOrbitEasing_ov000_0216f1e4(battleScene->battleCamera_c18_, battleScene->cameraOrbit_c88_, 0, 0);

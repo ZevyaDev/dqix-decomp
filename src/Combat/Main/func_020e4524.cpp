@@ -10,10 +10,10 @@ struct GameResources;
 void SetMainBrightness(GameResources*, int, int);
 extern "C" void EndGrottoBossIntroTask_ov004_0216fa48(char* task);
 
-// USA: func_020e4524
-extern "C" ARM void func_020e4524(char* arg0) {
+// USA: AbortGrottoBossIntro_020e4524
+extern "C" ARM void AbortGrottoBossIntro_020e4524(char* task) {
     ResetMessageWindow_02043204((char*)GetMessageWindow_020421a0());
     ResetFollowCameraAngle_020a2718((char*)GetFollowCamera_020100f8((char*)GameState::GetInstance()));
     SetMainBrightness(GetGameResources(), 0, 0x3c);
-    EndGrottoBossIntroTask_ov004_0216fa48(arg0);
+    EndGrottoBossIntroTask_ov004_0216fa48(task);
 }

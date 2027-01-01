@@ -37,7 +37,7 @@ enum { Enum_ov003_021615bc_4 = 4, Enum_ov003_021615bc_205 = 0xcd };
 enum { Enum_ov003_021615bc_552 = 0x228, Enum_ov003_021615bc_200 = 0x464 - 0x39c, Enum_ov003_021615bc_2456 = 0x998, Enum_ov003_021615bc_44 = 0x2c, Enum_ov003_021615bc_120 = 0x78, Enum_ov003_021615bc_64 = 0x40, Enum_ov003_021615bc_1844 = 0x734 };
 #endif
 
-extern "C" void func_ov003_021602bc(void* arg0);
+extern "C" void BackUpStoredMemberNames_ov003_021602bc(void* pattyMenu);
 extern "C" void InitMemberInfoPanel_ov003_021672e4(void* memberInfoPanel, int page, int memberIndex);
 struct Struct_0205563c;
 extern "C" void InitBeffEffect_0205563c(Struct_0205563c*);
@@ -167,7 +167,7 @@ extern "C" ARM void UpdatePattyPavoMenuLoad_ov003_021615bc(Struct_ov003_021615bc
         pattyMenu->pBGLayers_328_ = (BGLayer_02020cb8*)pattyMenu->objectAllocator_228_.Allocate(0x60);
         pattyMenu->pTextWindows_32c_ = (TextWindow_0207f7f0_2*)pattyMenu->objectAllocator_228_.Allocate(0x380);
         pattyMenu->pMemberNames_394_ = (void**)pattyMenu->objectAllocator_228_.Allocate(0x10);
-        func_ov003_021602bc(pattyMenu);
+        BackUpStoredMemberNames_ov003_021602bc(pattyMenu);
         InitMemberInfoPanel_ov003_021672e4(pattyMenu->pMemberInfoPanel_318_, 0, -1);
         InitBeffEffect_0205563c((Struct_0205563c*)pattyMenu->unknown_31c_);
         InitGameObject_02032e58(pattyMenu->unknown_320_);

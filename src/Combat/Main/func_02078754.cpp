@@ -31,7 +31,7 @@ struct Struct_02039df4;
 
 extern "C" int _s32_div_f(int a, int b);
 
-extern "C" void func_ov017_021c9400(int arg0, int arg1, int arg2, struct Struct_ov009_0218aa28 arg3, struct Struct_ov009_0218aa28 arg4, int arg5);
+extern "C" void SendFieldMonsterStopPosition_ov017_021c9400(int zoneId, int slotIndex, int monsterId, struct Struct_ov009_0218aa28 position, struct Struct_ov009_0218aa28 rotation, int targetObjectIndex);
 
 struct Struct_02078754 {
     char unknown_0_[2];
@@ -77,7 +77,7 @@ extern "C" ARM int EnterFieldMonsterEncounterState_02078754(struct Struct_020787
         struct Struct_ov009_0218aa28* rotation = &monster->rotation_50_;
         int slotIndex = (monster->objectIndex_4_ - 0x70) % 0xc;
         if (slotIndex >= 0 && slotIndex < 0xc) {
-            func_ov017_021c9400(zoneId, slotIndex, monsterId, *position, *rotation, -1);
+            SendFieldMonsterStopPosition_ov017_021c9400(zoneId, slotIndex, monsterId, *position, *rotation, -1);
         }
     }
     return 1;

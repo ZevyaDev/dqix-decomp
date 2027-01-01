@@ -42,7 +42,7 @@ struct Struct_02000c9c_8;
 
 extern "C" int func_0200fb08(Struct_02000c9c_8* gameState);
 extern "C" void DrawCompanionCreationStepBG_ov023_021da274(void* menu);
-extern "C" void func_ov023_021d9d34(char* arg0);
+extern "C" void ClearCompanionCreationStepWindowText_ov023_021d9d34(char* menu);
 extern "C" void func_ov023_021d9e60(char* arg0);
 
 static const unsigned char data_ov009_0218a95f[2] = {0, 1};
@@ -268,7 +268,7 @@ extern "C" ARM void BuildCompanionCreationStepBG_ov009_02184e58(Struct_ov009_021
     ((BGLayer*)((BGLayer_02020cb8_2*)&menu->bgLayers_fc_[3]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
     ((BGLayer*)((BGLayer_02020cb8_2*)&menu->bgLayers_fc_[4]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
     menu->flags_d60_ |= 0x4000;
-    func_ov023_021d9d34((char*)menu);
+    ClearCompanionCreationStepWindowText_ov023_021d9d34((char*)menu);
     menu->flags_d60_ &= ~0x4000;
     menu->flags_d60_ |= 0x8000;
     func_ov023_021d9e60((char*)menu);
@@ -472,7 +472,7 @@ extern "C" ARM void BuildCompanionCreationStepBG_ov009_02184e58(Struct_ov009_021
     ((BGLayer*)((BGLayer_02020cb8_2*)&menu->unknown_138_[3]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
     ((BGLayer*)((BGLayer_02020cb8_2*)&menu->unknown_138_[4]))->CleanCacheAndUploadIndexBuffer((const void*)(0));
     menu->flags_d9c_ |= 0x4000;
-    func_ov023_021d9d34((char*)menu);
+    ClearCompanionCreationStepWindowText_ov023_021d9d34((char*)menu);
     menu->flags_d9c_ &= ~0x4000;
     menu->flags_d9c_ |= 0x8000;
     func_ov023_021d9e60((char*)menu);

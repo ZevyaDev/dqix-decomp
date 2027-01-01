@@ -31,41 +31,41 @@ struct LocalWireless_0202c1a4 {
 
 struct Struct_ov017_02199578 { char unknown_0_[0x34]; };
 
-// USA: func_ov017_02199578
+// USA: CountTriggerAreaReplyAndRunResultTrigger_ov017_02199578
 #pragma opt_common_subs off
-extern "C" ARM void func_ov017_02199578(void* arg0, int arg1, int arg2, int arg3, signed char arg4) {
-    struct LocalWireless_0202c1a4* var0 = (struct LocalWireless_0202c1a4*)func_0202ae18();
-    signed char var1 = GetOwnProtagonistObjectIndex_0202c1a4(var0);
-    if (arg2 != var1 && arg2 != 4) return;
+extern "C" ARM void CountTriggerAreaReplyAndRunResultTrigger_ov017_02199578(void* gameResources, int senderIndex, int targetObjectIndex, int senderObjectIndex, signed char isAccepted) {
+    struct LocalWireless_0202c1a4* wireless = (struct LocalWireless_0202c1a4*)func_0202ae18();
+    signed char protagonistObjectIndex = GetOwnProtagonistObjectIndex_0202c1a4(wireless);
+    if (targetObjectIndex != protagonistObjectIndex && targetObjectIndex != 4) return;
 
-    if (!*((unsigned char*)arg0 + Enum_ov017_02199578_17480)) return;
+    if (!*((unsigned char*)gameResources + Enum_ov017_02199578_17480)) return;
 
-    UpdateLocalWirelessPlayerCount_0202c288(var0);
+    UpdateLocalWirelessPlayerCount_0202c288(wireless);
 
-    int var2 = *((unsigned char*)arg0 + Enum_ov017_02199578_17476) + 1;
-    *((unsigned char*)arg0 + Enum_ov017_02199578_17476) = (unsigned char)var2;
-    if ((var2 & 0xff) >= var0->unknown_100d_ - 1) *((unsigned char*)arg0 + Enum_ov017_02199578_17480) = 0;
+    int replyCount = *((unsigned char*)gameResources + Enum_ov017_02199578_17476) + 1;
+    *((unsigned char*)gameResources + Enum_ov017_02199578_17476) = (unsigned char)replyCount;
+    if ((replyCount & 0xff) >= wireless->unknown_100d_ - 1) *((unsigned char*)gameResources + Enum_ov017_02199578_17480) = 0;
 
-    if (!arg4) {
-        *((unsigned char*)arg0 + Enum_ov017_02199578_17481) = 0;
-        void* var3 = func_0205ec34();
-        Struct_ov017_02199578 var4;
-        if (RunTrigger_020649b0(var3, 0x1d, &var4)) {
-            RunDeferredTriggerActions_0206f81c(&var4);
+    if (!isAccepted) {
+        *((unsigned char*)gameResources + Enum_ov017_02199578_17481) = 0;
+        void* refusalFlagManager = func_0205ec34();
+        Struct_ov017_02199578 refusalTriggerResult;
+        if (RunTrigger_020649b0(refusalFlagManager, 0x1d, &refusalTriggerResult)) {
+            RunDeferredTriggerActions_0206f81c(&refusalTriggerResult);
         }
-        ResetTriggerAreaReplies_ov017_0218b664((char*)arg0);
+        ResetTriggerAreaReplies_ov017_0218b664((char*)gameResources);
         return;
     }
 
-    int var5 = *((unsigned char*)arg0 + Enum_ov017_02199578_17477) + 1;
-    *((unsigned char*)arg0 + Enum_ov017_02199578_17477) = (unsigned char)var5;
-    if ((var5 & 0xff) < var0->unknown_100d_ - 1) return;
+    int acceptedReplyCount = *((unsigned char*)gameResources + Enum_ov017_02199578_17477) + 1;
+    *((unsigned char*)gameResources + Enum_ov017_02199578_17477) = (unsigned char)acceptedReplyCount;
+    if ((acceptedReplyCount & 0xff) < wireless->unknown_100d_ - 1) return;
 
-    *((unsigned char*)arg0 + Enum_ov017_02199578_17481) = 1;
-    void* var6 = func_0205ec34();
-    Struct_ov017_02199578 var7;
-    if (RunTrigger_020649b0(var6, 0x1d, &var7)) {
-        RunDeferredTriggerActions_0206f81c(&var7);
+    *((unsigned char*)gameResources + Enum_ov017_02199578_17481) = 1;
+    void* flagManager = func_0205ec34();
+    Struct_ov017_02199578 triggerResult;
+    if (RunTrigger_020649b0(flagManager, 0x1d, &triggerResult)) {
+        RunDeferredTriggerActions_0206f81c(&triggerResult);
     }
-    ResetTriggerAreaReplies_ov017_0218b664((char*)arg0);
+    ResetTriggerAreaReplies_ov017_0218b664((char*)gameResources);
 }

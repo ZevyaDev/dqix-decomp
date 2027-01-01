@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
-extern "C" void func_ov017_021bdb78(int arg0);
+extern "C" void ApplyWingsAndHaloTint_ov017_021bdb78(int combatantIndex);
 extern "C" void SetCombatantAlphaAndTint_ov017_02191e5c(int gameResources, int combatantIndex, short alphaScale, unsigned char value, unsigned short color);
 
 extern "C" void StagePartyMemberTextures_ov017_0218f80c(int gameResources, int memberIndex);
@@ -19,7 +19,7 @@ extern "C" ARM void RefreshCombatantTint_ov017_02191f4c(int gameResources, int c
 	if (!combatant) return;
 	GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, combatantIndex);
 	if (member != NULL && (*(int*)((char*)member + Enum_ov017_02191f4c_396) & 0x40)) {
-		func_ov017_021bdb78(combatantIndex);
+		ApplyWingsAndHaloTint_ov017_021bdb78(combatantIndex);
 		return;
 	}
 	SetCombatantAlphaAndTint_ov017_02191e5c(gameResources, combatantIndex, 0x1000, 0, 0);

@@ -38,7 +38,7 @@ extern "C" void CopyStarflightStopMenuTaskToVRAM_ov017_021a925c(char*);
 extern "C" void func_ov017_021a9638(void*);
 extern "C" void func_ov017_021a99b0(struct Struct_ov017_021a4368*);
 extern "C" void CopyStarflightPromptTaskToVRAM_ov017_021a79ac(char*);
-extern "C" void func_020d844c(void*);
+extern "C" void CopyTreasureMapTaskToVRAM_020d844c(void*);
 extern "C" void CopyRoomSelectTaskToVRAM_020dae80(struct Struct_020dae80*);
 
 struct Struct_ov017_021a4368_2 {
@@ -82,7 +82,7 @@ extern "C" ARM void func_ov017_021a4368(void* arg0, Struct_ov017_021a4368_2* arg
     case 57: func_ov017_021a9638(arg1); return;
     case 58: func_ov017_021a99b0((Struct_ov017_021a4368*)arg1); return;
     case 63: CopyStarflightPromptTaskToVRAM_ov017_021a79ac((char*)arg1); return;
-    case 67: func_020d844c(arg1); return;
+    case 67: CopyTreasureMapTaskToVRAM_020d844c(arg1); return;
     case 75: CopyRoomSelectTaskToVRAM_020dae80((Struct_020dae80*)arg1); return;
     }
 }

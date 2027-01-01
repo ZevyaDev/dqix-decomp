@@ -44,7 +44,7 @@ struct Struct_ov023_021ddc98_2 {
 extern "C" void LoadToSubBG0CharacterData(const void* src, unsigned int offset, unsigned int size);
 extern "C" void LoadToMainBG1CharacterData(const void* src, unsigned int offset, unsigned int size);
 extern "C" void LoadToMainBG2CharacterData(const void* src, unsigned int offset, unsigned int size);
-extern "C" unsigned short* func_ov023_021db2b8(signed char arg0, int arg1);
+extern "C" unsigned short* GetItemInfoPanelBGScreenBase_ov023_021db2b8(signed char isSubScreen, int isMainBG1);
 
 #if defined(jpn)
 extern "C" unsigned short* GetSubBG0ScreenBase();
@@ -93,7 +93,7 @@ extern "C" ARM unsigned int LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(Struc
         else if (isMainBG1) screenBase = GetMainBG1ScreenBase();
         else screenBase = GetMainBG2ScreenBase();
 #else
-        screenBase = func_ov023_021db2b8(isSubScreen, isMainBG1);
+        screenBase = GetItemInfoPanelBGScreenBase_ov023_021db2b8(isSubScreen, isMainBG1);
 #endif
 
         if (screenBase != NULL)

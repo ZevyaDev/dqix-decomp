@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_020ded1c(int, int, int, int);
+extern "C" int FindItemByGraphicNumbers_020ded1c(int, int, int, int);
 
 struct Struct_020deda4 {
     unsigned char unknown_0_[0x10];
@@ -12,7 +12,7 @@ struct Struct_020deda4 {
 // USA: FindItemWithSameGraphicNumbers_020deda4
 extern "C" ARM int FindItemWithSameGraphicNumbers_020deda4(int itemTable, int fileNameLetter, struct Struct_020deda4* item) {
     if (item != NULL) {
-        return func_020ded1c(itemTable, fileNameLetter, item->maleGraphicNumber_10_0_, item->femaleGraphicNumber_11_2_);
+        return FindItemByGraphicNumbers_020ded1c(itemTable, fileNameLetter, item->maleGraphicNumber_10_0_, item->femaleGraphicNumber_11_2_);
     }
     return 0;
 }

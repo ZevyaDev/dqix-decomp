@@ -19,8 +19,8 @@ extern "C" ARM void func_ov009_021842a0(void* arg0, SafeAllocator* arg1) {
     var0->unknown_7d8_ = (SpriteSet_0205ac40*)arg1->Allocate(0x54);
     var0->unknown_7dc_ = (Metatile_0205ac40_2*)arg1->Allocate(0xf0);
     var0->unknown_7e0_ = (SpriteList_0205a254*)arg1->Allocate(8);
-    var0->unknown_7e4_ = (SpriteSet_0205ac40*)arg1->Allocate(0x54);
-    var0->unknown_7e8_ = (Metatile_0205ac40_2*)arg1->Allocate(0x3e8);
+    var0->pSubSpriteSet_7e4_ = (SpriteSet_0205ac40*)arg1->Allocate(0x54);
+    var0->pSubMetatiles_7e8_ = (Metatile_0205ac40_2*)arg1->Allocate(0x3e8);
     var0->unknown_7ec_ = (SpriteList_0205a254*)arg1->Allocate(8);
     if (var0->isCompanion_d95_ != 0) return;
     var0->unknown_b4_ = (SafeAllocator*)arg1->Allocate(0x14);

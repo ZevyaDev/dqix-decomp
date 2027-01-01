@@ -7,12 +7,12 @@ struct Struct_ov017_021a11b4 {
     unsigned short unknown_2_;
 };
 
-// USA: func_ov017_021a11b4
-extern "C" ARM void* func_ov017_021a11b4(Struct_ov017_0218f064_6* arg0) {
-    GameResources* var0 = (GameResources*)arg0;
-    for (int var1 = 0; var1 < 4; ++var1) {
-        Struct_ov017_021a11b4* var2 = (Struct_ov017_021a11b4*)var0->substruct_array_12c8[var1].unknown_0_;
-        if (var2->memberIndex_0_ < 0) return &var0->substruct_array_12c8[var1];
+// USA: FindFreePartyMemberSlot_ov017_021a11b4
+extern "C" ARM void* FindFreePartyMemberSlot_ov017_021a11b4(Struct_ov017_0218f064_6* gameResources) {
+    GameResources* resourcesView = (GameResources*)gameResources;
+    for (int i = 0; i < 4; ++i) {
+        Struct_ov017_021a11b4* slotIndices = (Struct_ov017_021a11b4*)resourcesView->substruct_array_12c8[i].unknown_0_;
+        if (slotIndices->memberIndex_0_ < 0) return &resourcesView->substruct_array_12c8[i];
     }
     return NULL;
 }

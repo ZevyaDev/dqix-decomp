@@ -5,7 +5,7 @@
 
 struct Struct_ov031_0224e3b8_3 {
 	char unknown_0_[0x20];
-	char unknown_20_[0x30];
+	char masterSecret_20_[0x30];
 	int lastUsedTime_50_;
 	int serverAddress_54_;
 	unsigned short serverPort_58_;

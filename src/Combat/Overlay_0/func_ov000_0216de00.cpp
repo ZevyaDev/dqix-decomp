@@ -18,30 +18,30 @@ struct Struct_ov000_0216de00 {
     Vector3i target_10_;
 };
 
-// USA: func_ov000_0216de00
-extern "C" ARM void func_ov000_0216de00(struct Struct_ov000_0216de00* arg0, int arg1, int arg2) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = var0->GetGameObjectByIndex(arg1);
-    GameObject* var2 = var0->GetGameObjectByIndex(arg2);
-    if (var1 == NULL || var2 == NULL) {
+// USA: SetBattleCameraTransformFromTargetToActor_ov000_0216de00
+extern "C" ARM void SetBattleCameraTransformFromTargetToActor_ov000_0216de00(struct Struct_ov000_0216de00* camera, int actorIndex, int targetIndex) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* actor = gameState->GetGameObjectByIndex(actorIndex);
+    GameObject* target = gameState->GetGameObjectByIndex(targetIndex);
+    if (actor == NULL || target == NULL) {
         return;
     }
-    ResetBattleCamera_ov000_0216d370(arg0, 1, 1, 1);
-    Vector3fix var3 = var1->obj3D_.position_;
-    Vector3fix var4 = var2->obj3D_.position_;
-    Vector3fix var5;
-    Vector3fix_Subtract(&var3, &var4, &var5);
-    Vector3fix_Normalize(&var5, &var5);
-    struct Struct_0202ecc8 var6;
-    BuildUprightTransform_ov000_0216d234(&var5, &var4, &var6);
-    SetCameraTransform_0202ecc8((struct Struct_0202ecc8_2*)arg0, &var6);
-    Vector3i var7 = gBattleCameraTarget_ov000_0218328c;
-    int var8[3];
-    var8[0] = 0x3244;
-    var8[1] = 0;
-    var8[2] = 0x1000;
-    arg0->target_10_ = var7;
-    SetCameraOrbitFromArray_0202e694(arg0, var8);
+    ResetBattleCamera_ov000_0216d370(camera, 1, 1, 1);
+    Vector3fix actorPosition = actor->obj3D_.position_;
+    Vector3fix targetPosition = target->obj3D_.position_;
+    Vector3fix direction;
+    Vector3fix_Subtract(&actorPosition, &targetPosition, &direction);
+    Vector3fix_Normalize(&direction, &direction);
+    struct Struct_0202ecc8 transform;
+    BuildUprightTransform_ov000_0216d234(&direction, &targetPosition, &transform);
+    SetCameraTransform_0202ecc8((struct Struct_0202ecc8_2*)camera, &transform);
+    Vector3i cameraTarget = gBattleCameraTarget_ov000_0218328c;
+    int orbit[3];
+    orbit[0] = 0x3244;
+    orbit[1] = 0;
+    orbit[2] = 0x1000;
+    camera->target_10_ = cameraTarget;
+    SetCameraOrbitFromArray_0202e694(camera, orbit);
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

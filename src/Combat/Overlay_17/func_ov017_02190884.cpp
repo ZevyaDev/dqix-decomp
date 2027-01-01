@@ -304,8 +304,8 @@ extern "C" ARM void OrderPartyFollowers_ov017_02190884(int leaderIndex, int* par
             }
         }
         if (part != NULL) {
-            short partId = part->obj3D_.unknown_2_;
-            if (partId != 0x2347 && partId != 0x2348 && partId != 0x2349) {
+            short modelId = part->obj3D_.unknown_2_;
+            if (modelId != 0x2347 && modelId != 0x2348 && modelId != 0x2349) {
                 chainLength++;
             } else if (isQuestersRest != 0) {
                 partyMember->obj3D_0_.SetInheritedAlpha(0);

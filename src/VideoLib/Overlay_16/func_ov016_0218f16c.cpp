@@ -44,8 +44,8 @@ struct Struct_ov016_0218f16c_3 {
 };
 extern "C" void* AllocateMovieMemory_ov016_0218bc8c(unsigned int);
 extern "C" void* GetMovieByteClampTable_ov016_0218fe30();
-extern "C" void func_ov016_0219c514(Struct_ov016_0218f16c_3*);
-extern "C" void func_ov016_0218f6b8(Struct_ov016_0218f16c_2*);
+extern "C" void SmoothMovieFrameBlockEdges_ov016_0219c514(Struct_ov016_0218f16c_3*);
+extern "C" void ConvertMovieFrameColors_ov016_0218f6b8(Struct_ov016_0218f16c_2*);
 
 // USA: func_ov016_0218f16c
 extern "C" ARM int func_ov016_0218f16c(Struct_ov016_0218f16c* arg0, unsigned short* arg1, int arg2, int arg3) {
@@ -70,7 +70,7 @@ extern "C" ARM int func_ov016_0218f16c(Struct_ov016_0218f16c* arg0, unsigned sho
         var0.unknown_1c_ = GetMovieByteClampTable_ov016_0218fe30();
         if (arg3 == 2) var0.unknown_20_ = 0;
         else var0.unknown_20_ = 1;
-        func_ov016_0219c514(&var0);
+        SmoothMovieFrameBlockEdges_ov016_0219c514(&var0);
         arg0->colorConversion_3c_.pLumaBuffer_0_ = arg0->pProcessedLumaBuffer_68_;
         arg0->colorConversion_3c_.pChromaBuffer_4_ = arg0->pProcessedChromaBuffer_6c_;
     } else {
@@ -79,7 +79,7 @@ extern "C" ARM int func_ov016_0218f16c(Struct_ov016_0218f16c* arg0, unsigned sho
     }
     arg0->colorConversion_3c_.pOutput_8_ = arg1;
     arg0->colorConversion_3c_.outputRowBytes_c_ = arg2 << 1;
-    func_ov016_0218f6b8(&arg0->colorConversion_3c_);
+    ConvertMovieFrameColors_ov016_0218f6b8(&arg0->colorConversion_3c_);
     arg0->readFrameCount_9c_++;
     arg0->frameReadIndex_c4_++;
     if (arg0->frameReadIndex_c4_ == arg0->pictureBufferCount_a8_) arg0->frameReadIndex_c4_ = 0;

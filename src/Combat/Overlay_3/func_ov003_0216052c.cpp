@@ -24,7 +24,7 @@ extern "C" void GetMenuLayoutTextRect_02080a6c(void* menuLayout, int windowId, s
 extern "C" void DrawPattyMenuMetatileAt_ov003_021604f4(char* pattyMenu, int x, int y, short metatileIndex, unsigned char destinationObjIndex);
 
 struct Struct_ov003_0216052c {
-    short unknown_0_[3];
+    short windowIds_0_[3];
 };
 
 struct Struct_ov003_0217f3ec {
@@ -42,38 +42,38 @@ struct Struct_ov003_0216052c_2 {
     unsigned int flags_464_;
 };
 
-// USA: func_ov003_0216052c
-extern "C" ARM void func_ov003_0216052c(struct Struct_ov003_0216052c_2* arg0) {
-    if (arg0->pMenuLayout_324_ == NULL) {
+// USA: DrawPavoMenuWirelessEntryIcons_ov003_0216052c
+extern "C" ARM void DrawPavoMenuWirelessEntryIcons_ov003_0216052c(struct Struct_ov003_0216052c_2* pattyMenu) {
+    if (pattyMenu->pMenuLayout_324_ == NULL) {
         return;
     }
     if (IsLocalWirelessOn_0202b7d8((int*)func_0202ae18()) != 0) {
         return;
     }
-    struct MenuLayout_0207fdcc_2* var0 = arg0->pMenuLayout_324_;
-    if (!(arg0->flags_464_ & 0x10000)) {
+    struct MenuLayout_0207fdcc_2* menuLayout = pattyMenu->pMenuLayout_324_;
+    if (!(pattyMenu->flags_464_ & 0x10000)) {
         return;
     }
-    struct Struct_ov003_0216052c var1 = data_ov003_0217f3ec.windowIds_28_;
-    for (int var2 = 0; var2 < 3; var2++) {
-        short var3 = var1.unknown_0_[var2];
-        if (IsMenuLayoutWindowOpen_020811d0(var0, var3)) {
-            unsigned char var4 = 1;
-            for (unsigned char var5 = 0; var5 < 2; var5++) {
-                short var6 = gWirelessEntryTextIds_ov003_0217f448[var2][var5];
-                if (var6 >= 0) {
-                    short var7, var8, var9, var10;
-                    GetMenuLayoutTextRect_02080a6c(var0, var3, var6, &var7, &var8, &var9, &var10);
+    struct Struct_ov003_0216052c windowIds = data_ov003_0217f3ec.windowIds_28_;
+    for (int i = 0; i < 3; i++) {
+        short windowId = windowIds.windowIds_0_[i];
+        if (IsMenuLayoutWindowOpen_020811d0(menuLayout, windowId)) {
+            unsigned char destinationObjIndex = 1;
+            for (unsigned char j = 0; j < 2; j++) {
+                short textId = gWirelessEntryTextIds_ov003_0217f448[i][j];
+                if (textId >= 0) {
+                    short textX, textY, textWidth, var10;
+                    GetMenuLayoutTextRect_02080a6c(menuLayout, windowId, textId, &textX, &textY, &textWidth, &var10);
 #if !defined(jpn)
                     var10 = (16 - var10) >> 1;
 #endif
-                    short var11 = var7 + var9 + 6;
+                    short iconX = textX + textWidth + 6;
 #if defined(jpn)
-                    short var12 = var8 - 3;
+                    short iconY = textY - 3;
 #else
-                    short var12 = var8 - var10 + 1;
+                    short iconY = textY - var10 + 1;
 #endif
-                    DrawPattyMenuMetatileAt_ov003_021604f4((char*)arg0, var11, var12, 0, var4++);
+                    DrawPattyMenuMetatileAt_ov003_021604f4((char*)pattyMenu, iconX, iconY, 0, destinationObjIndex++);
                 }
             }
             return;

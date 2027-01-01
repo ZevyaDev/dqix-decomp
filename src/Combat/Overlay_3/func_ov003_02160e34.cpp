@@ -34,34 +34,34 @@ struct Struct_ov003_02160e34 {
 	char unknown_31c_[Enum_ov003_02160e34_1124 - Enum_ov003_02160e34_796];
 	int flags_464_;
 	char unknown_468_[Enum_ov003_02160e34_1192 - Enum_ov003_02160e34_1128];
-	unsigned char unknown_4a8_;
+	unsigned char step_4a8_;
 };
 
-// USA: func_ov003_02160e34
-extern "C" ARM int func_ov003_02160e34(struct Struct_ov003_02160e34* arg0) {
-	int var0 = 0;
-	void* var1 = func_020d6c00();
-	GameResources* var2 = GetGameResources();
-	unsigned char var3 = arg0->unknown_4a8_;
+// USA: UpdateMemberInfoPanelClosing_ov003_02160e34
+extern "C" ARM int UpdateMemberInfoPanelClosing_ov003_02160e34(struct Struct_ov003_02160e34* pattyMenu) {
+	int isFinished = 0;
+	void* globalFlags = func_020d6c00();
+	GameResources* gameResources = GetGameResources();
+	unsigned char step = pattyMenu->step_4a8_;
 
-	if (var3 == 0) {
-		SetSubBrightness(var2, -16, 8);
-		arg0->unknown_4a8_ = arg0->unknown_4a8_ + 1;
+	if (step == 0) {
+		SetSubBrightness(gameResources, -16, 8);
+		pattyMenu->step_4a8_ = pattyMenu->step_4a8_ + 1;
 		goto end;
 	}
-	if (var3 != 1) {
+	if (step != 1) {
 		goto end;
 	}
-	if (IsSubBrightnessTransitionActive(var2) != 0) {
+	if (IsSubBrightnessTransitionActive(gameResources) != 0) {
 		goto end;
 	}
 
-	CloseMemberInfoPanel_ov003_02167370(arg0->pMemberInfoPanel_318_);
-	arg0->unknown_4a8_ = 0;
-	var0 = 1;
-	ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)var1, 0x41);
+	CloseMemberInfoPanel_ov003_02167370(pattyMenu->pMemberInfoPanel_318_);
+	pattyMenu->step_4a8_ = 0;
+	isFinished = 1;
+	ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)globalFlags, 0x41);
 	RestartMapDisplay_020dc2d0(0);
-	arg0->flags_464_ &= ~0x800;
+	pattyMenu->flags_464_ &= ~0x800;
 end:
-	return var0;
+	return isFinished;
 }

@@ -49,7 +49,7 @@ extern "C" ARM struct Struct_ov011_021869b8_2* FindMenuObjectById_ov023_021f6880
 extern "C" ARM int func_ov023_021fbd00(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5,
                                        unsigned char arg6);
 
-extern "C" void* func_020df80c(void* arg0);
+extern "C" void* ConstructGroupedTextTable_020df80c(void* table);
 
 struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
@@ -60,7 +60,7 @@ extern int data_ov024_021ff17c;
 struct Struct_ov011_021869b8_6 {
     char unknown_0_[0x10];
 
-    Struct_ov011_021869b8_6() { func_020df80c(this); }
+    Struct_ov011_021869b8_6() { ConstructGroupedTextTable_020df80c(this); }
 };
 
 struct Struct_ov011_021869b8_7 : OBJSpriteSet {

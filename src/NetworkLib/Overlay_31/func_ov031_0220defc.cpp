@@ -19,8 +19,8 @@ extern "C" int ReportAccessPointRequestResult_ov031_0220d984(int, int, int, int)
 extern "C" void InvalidateDataCacheRange(const void*, unsigned int);
 extern "C" void StoreFoundAccessPoint_ov031_0220ec5c(int, unsigned short);
 extern "C" void CallAccessPointRequestCallback_ov031_0220d9c8(short, short, int, int, int);
-extern "C" unsigned int func_ov031_0220db38(unsigned int);
-extern "C" unsigned int func_ov031_0220db64(unsigned int);
+extern "C" unsigned int CountSetBits_ov031_0220db38(unsigned int);
+extern "C" unsigned int CountLeadingZeros_ov031_0220db64(unsigned int);
 extern "C" int FindNextSearchChannel_ov031_0220d8f4(unsigned short);
 extern "C" int StartWirelessSearch_020d5340(int, WirelessSearchSettings_02101680*);
 extern "C" int StopWirelessSearch_020d5490(int);
@@ -54,14 +54,14 @@ extern "C" ARM void func_ov031_0220defc(Struct_ov031_0220defc* arg0) {
             {
                 unsigned int var2 = gAccessPointConnection_ov031_0224e53c->unknown_2264_;
                 if ((var2 & 0xc00000) == 0xc00000) {
-                    unsigned int var3 = func_ov031_0220db38(var2 & 0x3ffe);
+                    unsigned int var3 = CountSetBits_ov031_0220db38(var2 & 0x3ffe);
                     if (var3 != 0) {
                         unsigned int var4 = gAccessPointConnection_ov031_0224e53c->unknown_2284_;
                         if (var4 % var3 == 0)
                             CallAccessPointRequestCallback_ov031_0220d9c8(8, 0, var4, 0, 0x728);
                     }
                 }
-                int var5 = FindNextSearchChannel_ov031_0220d8f4(32 - func_ov031_0220db64(arg0->unknown_a_));
+                int var5 = FindNextSearchChannel_ov031_0220d8f4(32 - CountLeadingZeros_ov031_0220db64(arg0->unknown_a_));
                 gAccessPointConnection_ov031_0224e53c->unknown_2288_.channelMask_6_ = (1 << var5) >> 1;
             }
             InvalidateDataCacheRange(gAccessPointConnection_ov031_0224e53c->unknown_2288_.unknown_0_,

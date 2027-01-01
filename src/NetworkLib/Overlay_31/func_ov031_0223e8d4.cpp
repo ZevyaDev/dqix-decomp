@@ -18,7 +18,7 @@ struct Struct_ov031_02290e4c {
 
 extern Struct_ov031_02249408 gAccessPointInfoTemplate_ov031_02249408;
 Struct_ov031_02290e4c gDownloadAccessPointRecord_ov031_02290e4c;
-extern "C" int func_ov031_02212274(void* arg0);
+extern "C" int FillConnectedAccessPointRecord_ov031_02212274(void* accessPointRecord);
 extern "C" void WriteDecimalDigits_ov031_0223fb98(char* outText, unsigned int value);
 extern "C" void Memcpy_ov031_0223fb74(void* destination, const void* source, unsigned int length);
 extern "C" int EncodeBase64_ov031_0223e454(unsigned char* outText, const signed char* sourceBytes, int remainingLength);
@@ -26,7 +26,7 @@ extern "C" int EncodeBase64_ov031_0223e454(unsigned char* outText, const signed 
 // USA: func_ov031_0223e8d4
 extern "C" ARM int func_ov031_0223e8d4(unsigned char* arg0) {
     Struct_ov031_02249408 var0 = gAccessPointInfoTemplate_ov031_02249408;
-    if (func_ov031_02212274(&gDownloadAccessPointRecord_ov031_02290e4c)) {
+    if (FillConnectedAccessPointRecord_ov031_02212274(&gDownloadAccessPointRecord_ov031_02290e4c)) {
         int var1 = gDownloadAccessPointRecord_ov031_02290e4c.unknown_0_;
         if (var1 >= 0 && var1 < 10)
             var0.unknown_0_[1] = var1 + '0';

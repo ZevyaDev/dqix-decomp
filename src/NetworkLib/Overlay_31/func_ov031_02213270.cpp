@@ -13,19 +13,19 @@ extern Struct_ov031_0224e5c4_5 gWifiConnectionBuffers_ov031_0224e5c4;
 struct Struct_ov031_02213270 {
 	unsigned int unknown_0_;
 	int (*pFree_4_)(unsigned int, int, int);
-	unsigned char unknown_8_;
+	unsigned char allocatedBufferFlags_8_;
 };
 
 extern "C" void* GetWifiConnectionBuffer_ov031_022133f8(unsigned int);
 
-// USA: func_ov031_02213270
-extern "C" ARM void func_ov031_02213270(unsigned int arg0, int arg1, int arg2) {
-	struct Struct_ov031_02213270* var0 = (struct Struct_ov031_02213270*)GetWifiConnectionBuffer_ov031_022133f8(1);
-	if (var0 == NULL) return;
-	if (!(var0->unknown_8_ & arg0)) return;
-	var0->unknown_8_ &= ~arg0;
-	var0->pFree_4_(arg0, arg1, arg2);
-	if (arg0 == 1) {
+// USA: FreeWifiConnectionBufferIfAllocated_ov031_02213270
+extern "C" ARM void FreeWifiConnectionBufferIfAllocated_ov031_02213270(unsigned int bufferFlag, int buffer, int bufferSize) {
+	struct Struct_ov031_02213270* connectionControl = (struct Struct_ov031_02213270*)GetWifiConnectionBuffer_ov031_022133f8(1);
+	if (connectionControl == NULL) return;
+	if (!(connectionControl->allocatedBufferFlags_8_ & bufferFlag)) return;
+	connectionControl->allocatedBufferFlags_8_ &= ~bufferFlag;
+	connectionControl->pFree_4_(bufferFlag, buffer, bufferSize);
+	if (bufferFlag == 1) {
 		gWifiConnectionBuffers_ov031_0224e5c4.pConnectionControl_c_ = NULL;
 	}
 }

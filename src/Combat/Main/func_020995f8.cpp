@@ -14,7 +14,7 @@ struct Struct_020995f8 {
     unsigned char zoneType_c_0_ : 4;
     unsigned char unknown_c_4_ : 1;
     unsigned char cameraPreset_c_5_ : 2;
-    unsigned char unknown_c_7_ : 1;
+    unsigned char isCameraTurningAllowed_c_7_ : 1;
     unsigned char baseMusicIndex_d_0_ : 7;
     unsigned char unknown_d_7_ : 1;
     unsigned char unknown_e_0_ : 2;
@@ -37,7 +37,7 @@ extern "C" ARM int func_020995f8(Script::Parameter* arg0, int arg1) {
     var0.zoneType_c_0_ = 0;
     var0.unknown_c_4_ = 0;
     var0.cameraPreset_c_5_ = 0;
-    var0.unknown_c_7_ = 0;
+    var0.isCameraTurningAllowed_c_7_ = 0;
     var0.unknown_d_7_ = 0;
     var0.unknown_e_0_ = 0;
     var0.encounterMaskBit_e_2_ = 8;
@@ -56,7 +56,7 @@ extern "C" ARM int func_020995f8(Script::Parameter* arg0, int arg1) {
     var0.unknown_c_4_ = (arg0++)->ToInt();
     var0.cameraPreset_c_5_ = (arg0++)->ToInt();
     (arg0++)->ToString();
-    var0.unknown_c_7_ = (arg0++)->ToInt();
+    var0.isCameraTurningAllowed_c_7_ = (arg0++)->ToInt();
     arg0 += 3;
     var0.unknown_d_7_ = (arg0++)->ToInt();
     var0.unknown_e_0_ = (arg0++)->ToInt();

@@ -9,7 +9,7 @@
 
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
 extern "C" void* GetEventActorState_ov001_0215ab20(int actorIndex);
-extern "C" void func_ov017_0219b43c(void* arg0, int arg1, Struct_ov001_02158efc* arg2, int arg3, int arg4);
+extern "C" void ShowEventSprite_ov017_0219b43c(void* gameResources, int spriteKind, Struct_ov001_02158efc* worldPosition, int offsetX, int offsetY);
 
 // USA: func_ov001_0215fe50
 extern "C" ARM int func_ov001_0215fe50(void* arg0, int arg1) {
@@ -33,6 +33,6 @@ extern "C" ARM int func_ov001_0215fe50(void* arg0, int arg1) {
     if (arg1 >= 4) {
         var3 = GetScriptValueAsInt_ov017_021d60f4(arg0);
     }
-    func_ov017_0219b43c(GetGameResources(), var4, &var6, var2, var3);
+    ShowEventSprite_ov017_0219b43c(GetGameResources(), var4, &var6, var2, var3);
     return 1;
 }

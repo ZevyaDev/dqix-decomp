@@ -79,7 +79,7 @@ extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" void StartInnMessage_ov003_0215cab0(char *inn, void *text);
 extern "C" void OpenInnGoldWindow_ov003_0215ddc0(char *inn);
-extern "C" void func_ov003_0215df1c(void *arg0);
+extern "C" void OpenInnMenu_ov003_0215df1c(void *inn);
 extern "C" void SetupInnMenuCursors_ov003_0215dd3c(char *inn);
 struct TextWindowManager_0205d81c;
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c*, int, int);
@@ -179,7 +179,7 @@ extern "C" ARM void UpdateInnMenu_ov003_0215d150(Struct_ov003_02154af4_3 *inn) {
         if (inn->isFree_3f2_ == 0) {
             OpenInnGoldWindow_ov003_0215ddc0((char *) inn);
         }
-        func_ov003_0215df1c(inn);
+        OpenInnMenu_ov003_0215df1c(inn);
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)inn->unknown_98_, 0, 0);
         inn->step_3b8_ = inn->step_3b8_ + 1;
     }

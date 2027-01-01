@@ -41,7 +41,7 @@ extern "C" void LoadFileTables_020a0c0c(void);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void VectorizedMemset(void* dst, int val, unsigned int len);
 extern "C" void func_020a1df8(int overlayEntry);
-extern "C" void func_ov003_0216d63c(Struct_ov003_0217ef58* arg0);
+extern "C" void ResetInnReception_ov003_0216d63c(Struct_ov003_0217ef58* reception);
 extern "C" void AllocateInnReceptionBuffers_ov003_0216ae0c(Struct_ov003_0217ef58* receptionAddress, SafeAllocator* allocator);
 extern "C" int func_ov003_0216af14(Struct_ov003_0217ef58* arg0);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3* object, int standStill);
@@ -80,7 +80,7 @@ extern "C" ARM void UpdateInnReceptionTask_ov003_0217ef58(Struct_ov003_0217ef58_
             return;
         }
         func_020a1df8(3);
-        func_ov003_0216d63c(task->pReception_c_);
+        ResetInnReception_ov003_0216d63c(task->pReception_c_);
         AllocateInnReceptionBuffers_ov003_0216ae0c(task->pReception_c_, &task->allocator_14_);
         task->pReception_c_->entryMode_a_ = task->entryMode_8_;
         DisablePlayerControl_020397cc((Struct_02018300_3*)gameState->GetUnknownGameObject(), 1);

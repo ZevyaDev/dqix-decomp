@@ -20,7 +20,7 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* man
 
 extern "C" void* FindActionData_02079e2c(char* actionTables, int actionId);
 extern "C" int IsPanelMenuCancelPressed_ov000_0217ab48(void* panel);
-extern "C" void func_ov000_021718a4(void* arg0);
+extern "C" void ChoosePanelAction_ov000_021718a4(void* panel);
 extern "C" void ClosePanelMenuWindow_ov000_0217629c(void* panel);
 extern "C" void ConfigurePanelMenuCursors_ov000_0217ab8c(void* panel, int panelCount, int enemyTargetCount);
 extern "C" void RebuildBattleMenuWindowText_ov000_02176e3c(void* battleUI, void* panel, int windowId, int panelCount, int enemyTargetCount, int hasCursorMark);
@@ -112,7 +112,7 @@ extern "C" ARM int UpdatePanelCoupDeGraceMenu_ov000_0217bdf4(Struct_ov000_0217bd
             return -1;
         }
         panel->actionId_26_ = actionData->id_4_0_;
-        func_ov000_021718a4(panel);
+        ChoosePanelAction_ov000_021718a4(panel);
         SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)battleUI->windowManager_188_, 0, 0x16);
         return panel->windowStack_10_[panel->windowStackTop_18_];
     }

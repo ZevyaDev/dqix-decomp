@@ -46,7 +46,7 @@ extern AllocatorUnion gMainHeap_02114e20;
 
 extern "C" void ResetInn_ov003_0215c650(void* inn);
 extern "C" void CreateInnAllocators_ov003_0215c568(void* inn, SafeAllocator* allocator);
-extern "C" int UpdateInn_ov003_0215c924(void* inn, unsigned int ticks);
+extern "C" int UpdateInn_ov003_0215c924(void* inn, unsigned int tickCount);
 extern "C" void CloseInn_ov003_0215c800(void* inn);
 #if defined(jpn)
 extern "C" void func_ov003_0216d8d4(Struct_ov003_0216bb70* arg0, int arg1);

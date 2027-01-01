@@ -28,12 +28,12 @@ extern "C" void* func_0202ae18(void*);
 extern "C" void func_0203bd08(void*);
 extern "C" void PositionPanelMenuWindows_ov000_0217a8f4(void*);
 extern "C" void UpdatePartyMemberPanelHPColors_ov000_021750e4(void*);
-extern "C" void func_ov000_02175544(void*);
+extern "C" void DrawBattleMenuCursorSprite_ov000_02175544(void*);
 extern "C" void func_ov000_02180bac(void*);
 extern "C" void func_ov000_02170538(void*, int, int, int);
 extern "C" int IsPanelShown_ov000_0217f5dc(void*);
 extern "C" void DrawCoupDeGraceHighlight_ov000_021707f0(void*);
-extern "C" void func_ov000_02181164(void*, int, int, int, int, int, int, int);
+extern "C" void DrawBattleUINumber_ov000_02181164(void*, int, int, int, int, int, int, int);
 extern "C" int func_ov000_02174324(void*, int, int, int);
 extern "C" void DrawPanelCommandStatus_ov000_02180ca8(void*, void*, void*);
 #if defined(jpn)
@@ -41,12 +41,12 @@ extern "C" void func_ov000_0218124c(void*, int, void*, int, short, short);
 #else
 extern "C" void func_ov000_0218124c(void*, int, void*, int, short, short, short, short);
 #endif
-extern "C" void func_ov000_021741e0(void* arg0, float arg1, float arg2, int arg3, int arg4,
-    unsigned char arg5, unsigned char arg6, unsigned char arg7, unsigned char arg8, unsigned char arg9);
+extern "C" void DrawPartyMemberPanelGauge_ov000_021741e0(void* battleUI, float barScale, float maxBarScale, int x, int y,
+    unsigned char metatileIndex, unsigned char destinationObjIndex, unsigned char rotScaleDataIndex, unsigned char priority, unsigned char hasExtraWidth);
 #if defined(jpn)
-extern "C" void func_ov000_021811f4(void*, int, void*, int, short, short);
+extern "C" void DrawPanelMemberLevel_ov000_021811f4(void*, int, void*, int, short, short);
 #else
-extern "C" void func_ov000_021811f4(void*, int, short, short);
+extern "C" void DrawPanelMemberLevel_ov000_021811f4(void*, int, short, short);
 #endif
 
 extern const int data_ov000_021833cc[][2];
@@ -108,7 +108,7 @@ extern "C" ARM void DrawBattleUI_ov000_02173954(char* battleUI) {
     if (*(unsigned char*)(battleUI + 0x1d80) == 0 && (*(unsigned short*)(battleUI + 0x1d72) & 0x600)) {
 #endif
         DrawTextWindows_0205d228((struct TextWindowManager_0205d228*)(battleUI + 0x188));
-        func_ov000_02175544(battleUI);
+        DrawBattleMenuCursorSprite_ov000_02175544(battleUI);
         ((BGLayer*)(battleUI + 0x8a4))->CleanIndexBufferCache((const void*)(0));
         ((BGLayer*)(battleUI + 0x8c4))->CleanIndexBufferCache((const void*)(0));
         FlushTextWindowManagerBGScreenData_0205d274((struct TextWindowManager_0205d274*)(battleUI + 0x188));
@@ -182,7 +182,7 @@ extern "C" ARM void DrawBattleUI_ov000_02173954(char* battleUI) {
             digitMetatileSets[0] = digitMetatiles;
             digitMetatileSets[1] = digitMetatiles;
             for (; j < 2; j++) {
-                func_ov000_02181164(battleUI, values[j], digitMetatileSets[j], digitXs[j], digitYs[j], 1, digitObjIndexes[j], 0xa);
+                DrawBattleUINumber_ov000_02181164(battleUI, values[j], digitMetatileSets[j], digitXs[j], digitYs[j], 1, digitObjIndexes[j], 0xa);
             }
             float barScales[2];
             barScales[0] = (1.52f * (float)currHP) / (float)maxHP;
@@ -203,17 +203,17 @@ extern "C" ARM void DrawBattleUI_ov000_02173954(char* battleUI) {
 #else
                     unsigned char barRotScaleDataIndex = firstRotScaleDataIndex + barIndex;
 #endif
-                    func_ov000_021741e0(battleUI, barScales[barIndex], 1.52f, x + gSelectedPartyMemberPanelGaugePositions_ov000_021833c8[barIndex][0], barY, barMetatileIndex, barObjIndex, barRotScaleDataIndex, 1, 0);
+                    DrawPartyMemberPanelGauge_ov000_021741e0(battleUI, barScales[barIndex], 1.52f, x + gSelectedPartyMemberPanelGaugePositions_ov000_021833c8[barIndex][0], barY, barMetatileIndex, barObjIndex, barRotScaleDataIndex, 1, 0);
                 }
             }
             ((BGLayer*)((struct BGLayer_0204b8d0*)(battleUI + 0x8c4)))->BlitSpriteByIndex(1, 0, 0, tileX, tileY, 0x20, 0x19, memberIndex + 2);
 #if defined(jpn)
             if (!func_ov000_02174324(battleUI, panelOrder[i], x + 0x25, y + 0x17)) {
-                func_ov000_021811f4(battleUI, memberIndex, battleUI + 0x8c4, level, tileX + 7, tileY + 3);
+                DrawPanelMemberLevel_ov000_021811f4(battleUI, memberIndex, battleUI + 0x8c4, level, tileX + 7, tileY + 3);
                 func_ov000_0218124c(battleUI, memberIndex, battleUI + 0x8c4, vocation, tileX + 2, tileY + 2);
 #else
             if (!func_ov000_02174324(battleUI, panelOrder[i], x + 0x24, y + 0x16)) {
-                func_ov000_021811f4(battleUI, memberIndex, x + 0x2c, y + 0x16);
+                DrawPanelMemberLevel_ov000_021811f4(battleUI, memberIndex, x + 0x2c, y + 0x16);
                 func_ov000_0218124c(battleUI, memberIndex, battleUI + 0x8c4, vocation, tileX + 2, tileY + 2, x + 0xc, y + 0x16);
 #endif
             }
@@ -243,7 +243,7 @@ extern "C" ARM void DrawBattleUI_ov000_02173954(char* battleUI) {
             values[0] = currHP;
             values[1] = currMP;
             for (; k < 2; k++) {
-                func_ov000_02181164(battleUI, values[k], digitMetatileSets[k], digitXs[k], digitYs[k], 1, digitObjIndexes[k], 9);
+                DrawBattleUINumber_ov000_02181164(battleUI, values[k], digitMetatileSets[k], digitXs[k], digitYs[k], 1, digitObjIndexes[k], 9);
             }
             float barScales[2];
             barScales[0] = (1.28f * (float)currHP) / (float)maxHP;
@@ -264,7 +264,7 @@ extern "C" ARM void DrawBattleUI_ov000_02173954(char* battleUI) {
 #else
                     unsigned char barRotScaleDataIndex = firstRotScaleDataIndex + barIndex;
 #endif
-                    func_ov000_021741e0(battleUI, barScales[barIndex], 1.28f, x + gPartyMemberPanelGaugePositions_ov000_021833d8[barIndex][0], barY, barMetatileIndex, barObjIndex, barRotScaleDataIndex, 1, 1);
+                    DrawPartyMemberPanelGauge_ov000_021741e0(battleUI, barScales[barIndex], 1.28f, x + gPartyMemberPanelGaugePositions_ov000_021833d8[barIndex][0], barY, barMetatileIndex, barObjIndex, barRotScaleDataIndex, 1, 1);
                 }
             }
             char* bgLayer = battleUI + 0x8c4;
@@ -278,11 +278,11 @@ extern "C" ARM void DrawBattleUI_ov000_02173954(char* battleUI) {
             DrawPanelCommandStatus_ov000_02180ca8(battleUI, panel, bgLayer);
 #if defined(jpn)
             if (!func_ov000_02174324(battleUI, memberIndex, x + 0x30, y + 0x16)) {
-                func_ov000_021811f4(battleUI, memberIndex, bgLayer, level, tileX + 8, tileY + 3);
+                DrawPanelMemberLevel_ov000_021811f4(battleUI, memberIndex, bgLayer, level, tileX + 8, tileY + 3);
                 func_ov000_0218124c(battleUI, memberIndex, bgLayer, vocation, tileX + 3, tileY + 2);
 #else
             if (!func_ov000_02174324(battleUI, memberIndex, x + 0x28, y + 0x16)) {
-                func_ov000_021811f4(battleUI, memberIndex, x + 0x2c, y + 0x16);
+                DrawPanelMemberLevel_ov000_021811f4(battleUI, memberIndex, x + 0x2c, y + 0x16);
                 func_ov000_0218124c(battleUI, memberIndex, bgLayer, vocation, tileX + 2, tileY + 2, x + 0x14, y + 0x16);
 #endif
             }
@@ -290,7 +290,7 @@ extern "C" ARM void DrawBattleUI_ov000_02173954(char* battleUI) {
     }
     if (inline_ov000_0215f57c(expandedMemberIndex)) {
         DrawTextWindows_0205d228((struct TextWindowManager_0205d228*)(battleUI + 0x188));
-        func_ov000_02175544(battleUI);
+        DrawBattleMenuCursorSprite_ov000_02175544(battleUI);
     }
     ((BGLayer*)(battleUI + 0x8a4))->CleanIndexBufferCache((const void*)(0));
     ((BGLayer*)(battleUI + 0x8c4))->CleanIndexBufferCache((const void*)(0));

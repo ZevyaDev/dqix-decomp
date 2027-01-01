@@ -9,7 +9,7 @@
 
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 struct Struct_ov017_021a7c94;
-extern "C" void func_ov017_021a7d78(struct Struct_ov017_021a7c94* arg0);
+extern "C" void ResetItemTransferReceiveTask_ov017_021a7d78(struct Struct_ov017_021a7c94* task);
 
 extern AllocatorUnion gMainHeap_02114e20;
 
@@ -25,5 +25,5 @@ extern "C" ARM void DestroyItemTransferReceiveTask_ov017_021a7dd8(struct Struct_
         task->allocator_8_.Destroy();
         func_02012da4(&gMainHeap_02114e20, block);
     }
-    func_ov017_021a7d78((struct Struct_ov017_021a7c94*)task);
+    ResetItemTransferReceiveTask_ov017_021a7d78((struct Struct_ov017_021a7c94*)task);
 }

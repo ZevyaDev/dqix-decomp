@@ -112,7 +112,7 @@ extern "C" void ResumeMovementUpdate_02033fdc(Struct_02033fdc*);
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void ClearPitfallTime_0203409c(unsigned char*);
 extern "C" void ClearFadeInOnMove_02039d58(unsigned char*);
-extern "C" void func_ov000_02168644(char*, int);
+extern "C" void AddPartyMemberAnimationLoadEntry_ov000_02168644(char*, int);
 extern "C" void PausePartyMemberFollowing_02039894(unsigned char*);
 extern "C" void MoveAllCombatantsToLineupPositions_ov000_02167e6c(unsigned char*);
 extern "C" int IsDead_02010088(Struct_02010088*);
@@ -134,7 +134,7 @@ void* memset(void*, int, unsigned int);
 void SetCombatantBattleState_02049c88(void*, void*);
 void FillPartyMemberPanel_ov026_021dc8fc(BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, void*, int);
 void StopGesture_020531f0(void*);
-void func_ov000_02167fb0(void*, GameObject*);
+void AssignFreeCellToCombatant_ov000_02167fb0(void*, GameObject*);
 int IsLocalWirelessGuest_0202c540(int*);
 int SyncDayTimerWithHost_ov017_0219c774(int, int, int);
 void AttachPartyMemberWeapon_ov017_021917f0(int, int);
@@ -213,9 +213,9 @@ extern "C" ARM void AddPendingMembersToBattle_ov026_021dce34(int arg0, BattleSce
             fieldPositions[memberIndex].unknown_0_ = member->obj3D_.position_;
             fieldPositions[memberIndex].unknown_c_ = member->obj3D_.rotation_.y;
             hasAddedMember = 1;
-            func_ov000_02168644((char*)battleScene, memberIndex);
+            AddPartyMemberAnimationLoadEntry_ov000_02168644((char*)battleScene, memberIndex);
             PausePartyMemberFollowing_02039894((unsigned char*)member);
-            func_ov000_02167fb0(battleScene, member);
+            AssignFreeCellToCombatant_ov000_02167fb0(battleScene, member);
             if (member->obj3D_.unknown_4_ == 0 && IsLocalWirelessGuest_0202c540(wireless)) {
                 SyncDayTimerWithHost_ov017_0219c774(battleZone->pZoneMap_8_, 0, 0);
             }

@@ -25,7 +25,7 @@ extern "C" void SetSkillPointAllocationWindowCursorMark_ov013_02186c64(void* all
 extern "C" void OpenSkillPointAllocationStatusWindow_ov013_02185cc0(void* allocationWindows);
 struct TextWindowManager_0205da38;
 extern "C" int IsEntryTouchedAgain_0205da38(struct TextWindowManager_0205da38* windowManager, int arg1);
-extern "C" void func_ov013_02186c1c(void* arg0);
+extern "C" void RefreshSkillPointAllocationYesNoWindowText_ov013_02186c1c(void* allocationWindows);
 
 // USA: func_ov013_0218683c
 extern "C" ARM void func_ov013_0218683c(void* arg0) {
@@ -136,6 +136,6 @@ extern "C" ARM void func_ov013_0218683c(void* arg0) {
     }
 
     if (var1 != 0) {
-        func_ov013_02186c1c(var0);
+        RefreshSkillPointAllocationYesNoWindowText_ov013_02186c1c(var0);
     }
 }

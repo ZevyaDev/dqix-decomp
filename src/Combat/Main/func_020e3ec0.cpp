@@ -5,11 +5,11 @@ extern "C" void ResetVocationLevelTask_020e3c34(VocationLevelTask_020e3b8c_2* ta
 
 struct Struct_020e3ec0 {
     unsigned char unknown_0_;
-    unsigned char unknown_1_;
+    unsigned char isFinished_1_;
 };
 
-// USA: func_020e3ec0
-extern "C" ARM void func_020e3ec0(Struct_020e3ec0* arg0) {
-    ResetVocationLevelTask_020e3c34((VocationLevelTask_020e3b8c_2*)arg0);
-    arg0->unknown_1_ = 1;
+// USA: EndVocationLevelTask_020e3ec0
+extern "C" ARM void EndVocationLevelTask_020e3ec0(Struct_020e3ec0* task) {
+    ResetVocationLevelTask_020e3c34((VocationLevelTask_020e3b8c_2*)task);
+    task->isFinished_1_ = 1;
 }

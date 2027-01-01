@@ -19,19 +19,19 @@ struct Struct_020df850_3 {
     unsigned int pText_c_;
 };
 
-// USA: func_020dfabc
-extern "C" ARM int func_020dfabc(struct Struct_020df850_3 *arg0, struct Struct_020df850_3 *arg1, char *arg2, Type_020df850 arg3) {
-    *arg2 = 0;
-    if (arg1 == NULL) return 0;
-    memcpy(arg0, arg1, 8);
-    arg0->pGroups_8_ = (void *)((char *)arg1 + 8);
-    arg0->pText_c_ = (unsigned int)((GetGroupAndEntryDataSize_020dfbc0((struct Struct_020df850_4 *)arg0) + 8) + (char *)arg1);
-    if (arg0->isResolved_5_7_) {
-        *arg2 = 1;
+// USA: InitGroupedTextTableFromFile_020dfabc
+extern "C" ARM int InitGroupedTextTableFromFile_020dfabc(struct Struct_020df850_3 *table, struct Struct_020df850_3 *fileData, char *isAlreadyResolved, Type_020df850 callback) {
+    *isAlreadyResolved = 0;
+    if (fileData == NULL) return 0;
+    memcpy(table, fileData, 8);
+    table->pGroups_8_ = (void *)((char *)fileData + 8);
+    table->pText_c_ = (unsigned int)((GetGroupAndEntryDataSize_020dfbc0((struct Struct_020df850_4 *)table) + 8) + (char *)fileData);
+    if (table->isResolved_5_7_) {
+        *isAlreadyResolved = 1;
         return 1;
     }
-    ForEachTextGroup_020dfa68((struct Struct_020df850 *)arg0, arg3);
-    arg0->isResolved_5_7_ = 1;
-    arg1->isResolved_5_7_ = 1;
+    ForEachTextGroup_020dfa68((struct Struct_020df850 *)table, callback);
+    table->isResolved_5_7_ = 1;
+    fileData->isResolved_5_7_ = 1;
     return 1;
 }

@@ -29,19 +29,19 @@ struct Struct_ov000_021735d0_3;struct BGLayer_02020cb8_5;struct Struct_ov000_021
 extern "C" Struct_ov000_021735d0_2* GetSelectedMemberPanel_ov000_0217f8c0(Struct_ov000_021735d0_3*);
 extern "C" void ClearBattleMenuTouchedIndex_ov000_02175440(void*);
 extern "C" void UpdatePartyMemberPanelXPositions_ov000_02174fc0(void*);
-extern "C" void func_ov000_021754fc(Struct_ov000_021735d0_4*,int);
-extern "C" void func_ov000_02180b50(Struct_ov000_021735d0_5*);
+extern "C" void UpdatePartyMemberPanelColorPulses_ov000_021754fc(Struct_ov000_021735d0_4*,int);
+extern "C" void SlideCoOpDeGracePrompt_ov000_02180b50(Struct_ov000_021735d0_5*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int IsLocalWirelessOn_0202b7d8(int*);
 extern "C" {
 int* func_0202ae18(); void LoadPartyMemberColors_020dc7e8(int,int); int UpdateTextWindowManager_0205d0e0(void*,int);
-void func_ov000_02175fc8(void*);void func_ov000_02174d08(void*);void func_ov000_02175024(void*,int);
+void UpdatePartyMemberPanelCurseAndTactic_ov000_02175fc8(void*);void OpenRequestedBattleCommandMenu_ov000_02174d08(void*);void UpdatePartyMemberPanelFlashAndShake_ov000_02175024(void*,int);
 void* FindPartyMemberPanel_ov000_02161318(void*,int);
 void func_ov000_0217f304(void*,int,int,void*);void UpdateBattleMenu_ov000_0217c908(void*,int,int);
 void RebuildBattleMenuWindowText_ov000_02176e3c(void*,void*,int,int,int,int);
-int IsPartyMemberPanelMenuActive_ov000_0217fd60(void*,int);void func_ov000_021751ac(void*);
+int IsPartyMemberPanelMenuActive_ov000_0217fd60(void*,int);void CollapseAndDeactivateDeadPartyMemberPanels_ov000_021751ac(void*);
 void UpdateSelectedMemberPanelMenu_ov000_0217f00c(void*,int,int);void ExpandSelectedMemberPanel_ov000_02175258(void*);
-void AdvanceToNextMemberCommand_ov000_0218099c(void*,int);void func_ov000_02180a64(void*);
+void AdvanceToNextMemberCommand_ov000_0218099c(void*,int);void SetPartyFleeingIfAllChoseFlee_ov000_02180a64(void*);
 }
 extern int data_ov000_02183ff0;extern int data_ov000_02184288[];
 
@@ -67,13 +67,13 @@ extern "C" ARM void UpdateBattleUI_ov000_021735d0(Struct_ov000_021682ec_5* battl
         battleUI->cursorChange_118_=UpdateTextWindowManager_0205d0e0(battleUI->windowManager_188_,ticks);
         if(isCursorSuspended){if(isTouchMenuCursorEnabled)battleUI->isTouchMenuCursorEnabled_21c_=true;if(isKeyMenuCursorEnabled)battleUI->isKeyMenuCursorEnabled_21d_=true;}
     }
-    func_ov000_02175fc8(battleUI);func_ov000_02174d08(battleUI);UpdatePartyMemberPanelXPositions_ov000_02174fc0(battleUI);
-    func_ov000_02175024(battleUI,ticks);func_ov000_021754fc((Struct_ov000_021735d0_4*)battleUI,ticks);
+    UpdatePartyMemberPanelCurseAndTactic_ov000_02175fc8(battleUI);OpenRequestedBattleCommandMenu_ov000_02174d08(battleUI);UpdatePartyMemberPanelXPositions_ov000_02174fc0(battleUI);
+    UpdatePartyMemberPanelFlashAndShake_ov000_02175024(battleUI,ticks);UpdatePartyMemberPanelColorPulses_ov000_021754fc((Struct_ov000_021735d0_4*)battleUI,ticks);
     if(battleUI->flags_1d72_&0x200){
         void* protagonistPanel=FindPartyMemberPanel_ov000_02161318(battleUI,(signed char)GetProtagonistObjectIndex_020100a8(GameState::GetInstance()));
         func_ov000_0217f304(battleUI,data_ov000_02183ff0,data_ov000_02184288[1],protagonistPanel);
         UpdateBattleMenu_ov000_0217c908(battleUI,data_ov000_02183ff0,data_ov000_02184288[1]);
-        func_ov000_02180b50((Struct_ov000_021735d0_5*)battleUI);
+        SlideCoOpDeGracePrompt_ov000_02180b50((Struct_ov000_021735d0_5*)battleUI);
         int var7=battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_]==100;
         if(var7 & IsLocalWirelessOn_0202b7d8(func_0202ae18())){
             if(battleUI->windowRebuildStep_1d81_==1){
@@ -82,15 +82,15 @@ extern "C" ARM void UpdateBattleUI_ov000_021735d0(Struct_ov000_021682ec_5* battl
             }else if(battleUI->windowRebuildStep_1d81_==0)battleUI->windowRebuildStep_1d81_=1;
         }
     }
-    if(battleUI->flags_1d72_&0x400)func_ov000_02180b50((Struct_ov000_021735d0_5*)battleUI);
+    if(battleUI->flags_1d72_&0x400)SlideCoOpDeGracePrompt_ov000_02180b50((Struct_ov000_021735d0_5*)battleUI);
     if(!IsPartyMemberPanelMenuActive_ov000_0217fd60(battleUI,-1)){
         if(battleUI->messageStep_1d70_&&battleUI->loadTaskId_90c_>=0){BackgroundLoader* loader=BackgroundLoader::GetInstance();loader->RemoveTask(battleUI->loadTaskId_90c_);battleUI->loadTaskId_90c_=-1;}
     }else{
-        func_ov000_021751ac(battleUI);
+        CollapseAndDeactivateDeadPartyMemberPanels_ov000_021751ac(battleUI);
         if(!(battleUI->flags_1d72_&0x200)){
             if(battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_]==13){if(!(battleUI->flags_1d72_&4))UpdateSelectedMemberPanelMenu_ov000_0217f00c(battleUI,data_ov000_02183ff0,data_ov000_02184288[1]);}
             else UpdateBattleMenu_ov000_0217c908(battleUI,data_ov000_02183ff0,data_ov000_02184288[1]);
-            ExpandSelectedMemberPanel_ov000_02175258(battleUI);AdvanceToNextMemberCommand_ov000_0218099c(battleUI,ticks);func_ov000_02180a64(battleUI);
+            ExpandSelectedMemberPanel_ov000_02175258(battleUI);AdvanceToNextMemberCommand_ov000_0218099c(battleUI,ticks);SetPartyFleeingIfAllChoseFlee_ov000_02180a64(battleUI);
         }
     }
 }

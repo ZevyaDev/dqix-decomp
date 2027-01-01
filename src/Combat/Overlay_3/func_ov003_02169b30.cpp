@@ -16,8 +16,8 @@ enum { Enum_ov003_02169b30_1258 = 0x4ea };
 
 
 extern "C" void ConfigureBankMenuCursors_ov003_02169594(void* bank);
-extern "C" int func_ov003_0216950c(void* arg0);
-extern "C" void func_ov003_0216a974(void* arg0, int arg1, int arg2);
+extern "C" int IsBankMenuConfirmPressed_ov003_0216950c(void* bank);
+extern "C" void RebuildBankWindowText_ov003_0216a974(void* bank, int windowId, int hasCursorMark);
 extern "C" void RefreshBankWindows_ov003_0216aa28(void* bank);
 
 extern "C" void EnableTouchMenuCursor_0205cef8(void* windowManager);
@@ -33,7 +33,7 @@ extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570* windowManager);
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 
-extern "C" int func_ov003_02169554(void* arg0);
+extern "C" int IsBankMenuCancelPressed_ov003_02169554(void* bank);
 
 extern int gSoundEffectManager_02108760;
 
@@ -50,8 +50,8 @@ extern "C" ARM int RunBankMenu_ov003_02169b30(void* bank) {
         *(unsigned char*)(bankBytes + Enum_ov003_02169b30_1439) |= 1;
         int cursorIndex = GetCursorIndex_0205d794((struct Struct_0205c570*)(bankBytes + Enum_ov003_02169b30_228));
         *(unsigned char*)(bankBytes + Enum_ov003_02169b30_1261) = (unsigned char)cursorIndex;
-        if (func_ov003_0216950c(bankBytes) != 0) {
-            func_ov003_0216a974(bankBytes, 1, 1);
+        if (IsBankMenuConfirmPressed_ov003_0216950c(bankBytes) != 0) {
+            RebuildBankWindowText_ov003_0216a974(bankBytes, 1, 1);
             *(unsigned char*)(bankBytes + Enum_ov003_02169b30_1439) &= ~1;
             RefreshBankWindows_ov003_0216aa28(bankBytes);
             *(unsigned char*)(bankBytes + Enum_ov003_02169b30_1258) = 0;
@@ -61,7 +61,7 @@ extern "C" ARM int RunBankMenu_ov003_02169b30(void* bank) {
             *(unsigned char*)(bankBytes + Enum_ov003_02169b30_1257) = 0;
             return *(signed char*)(bankBytes + Enum_ov003_02169b30_1261);
         } else {
-            if (func_ov003_02169554(bankBytes) != 0) {
+            if (IsBankMenuCancelPressed_ov003_02169554(bankBytes) != 0) {
                 *(unsigned char*)(bankBytes + Enum_ov003_02169b30_1439) &= ~1;
                 DisableTouchMenuCursor_0205cf10(bankBytes + Enum_ov003_02169b30_228);
                 DisableKeyMenuCursor_0205cf1c((struct TextWindowManager_0205cf1c*)(bankBytes + Enum_ov003_02169b30_228));

@@ -4,14 +4,14 @@
 
 struct Struct_020da034 {
     unsigned char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short pendingFileMask_8_;
     unsigned char unknown_a_[2];
     int loadTaskIds_c_[1];
 };
 
-// USA: func_020da034
-extern "C" ARM void func_020da034(Struct_020da034* arg0, int arg1) {
-    ((BackgroundLoader*)((int)BackgroundLoader::GetInstance()))->RemoveTask((int)(arg0->loadTaskIds_c_[arg1]));
-    arg0->loadTaskIds_c_[arg1] = -1;
-    arg0->unknown_8_ &= ~(1 << arg1);
+// USA: RemoveQuestCancelFileLoadTask_020da034
+extern "C" ARM void RemoveQuestCancelFileLoadTask_020da034(Struct_020da034* task, int fileIndex) {
+    ((BackgroundLoader*)((int)BackgroundLoader::GetInstance()))->RemoveTask((int)(task->loadTaskIds_c_[fileIndex]));
+    task->loadTaskIds_c_[fileIndex] = -1;
+    task->pendingFileMask_8_ &= ~(1 << fileIndex);
 }

@@ -13,7 +13,7 @@ extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, 
 struct Struct_02039df4;
 extern "C" void PlaySafePassageEffect_ov017_021c2b6c(void* task);
 extern "C" void StartSafePassageWithSound_ov017_021c2e50(char* task);
-extern "C" void func_ov017_021c2ea4(unsigned char* arg0);
+extern "C" void StartSafePassageWithMessage_ov017_021c2ea4(unsigned char* task);
 extern "C" int CountActiveEffectSlots_02058618(void* arg0);
 unsigned long long GetCurrentTimestamp(void);
 extern "C" unsigned long long _ll_udiv(unsigned long long arg0, unsigned int arg1, unsigned int arg2);
@@ -63,7 +63,7 @@ extern "C" ARM void UpdateSafePassageTask_ov017_021c2f3c(unsigned char* task) {
             StartSafePassageWithSound_ov017_021c2e50((char*)task);
             return;
         }
-        if (task[0x94] == 1) func_ov017_021c2ea4(task);
+        if (task[0x94] == 1) StartSafePassageWithMessage_ov017_021c2ea4(task);
         return;
     }
     if (state != 3) return;

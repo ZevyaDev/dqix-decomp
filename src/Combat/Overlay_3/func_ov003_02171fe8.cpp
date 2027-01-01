@@ -8,10 +8,10 @@
 #endif
 
 extern "C" void __clear(void *arg0, int arg1);
-extern "C" void func_ov003_02170a7c(char *arg0, char *arg1);
+extern "C" void RomanizeKanaText_ov003_02170a7c(char *kanaText, char *outText);
 extern "C" void func_020426bc(const char *text, char *outGlyphIndices, int font);
 extern "C" void *GetZone3D_02012fe4(void);
-extern "C" int func_ov003_021725a4(void *arg0, void *arg1);
+extern "C" int CanAddTagModeGuest_ov003_021725a4(void *tagMode, void *guest);
 
 struct Struct_02000c9c_8;
 extern "C" int func_0200fb08(Struct_02000c9c_8 *gameState);
@@ -137,7 +137,7 @@ extern "C" ARM void ReceiveGuestRecord_ov003_02171fe8(Struct_ov003_02171fe8_3 *t
             char *zone = (char *) GetZone3D_02012fe4();
             if (tagMode->guestCount_718_ < 3) {
                 if (CanAddGuestRecord_0209890c(zone + 0x860, &guest) != 0) {
-                    if (func_ov003_021725a4(tagMode, &guest) != 0) {
+                    if (CanAddTagModeGuest_ov003_021725a4(tagMode, &guest) != 0) {
                         Struct_ov003_02171fe8 *newGuest  = (Struct_ov003_02171fe8 *) &tagMode->guests_460_[tagMode->guestCount_718_];
                         newGuest->name_0_    = ((Struct_ov003_02171fe8 *) &guest)->name_0_;
                         newGuest->unknown_b_     = ((Struct_ov003_02171fe8 *) &guest)->unknown_b_;
@@ -200,7 +200,7 @@ extern "C" ARM void ReceiveGuestRecord_ov003_02171fe8(Struct_ov003_02171fe8_3 *t
                 }
                 __clear(romanizedText, 11);
                 memset(romanizedText, 0, 0xb);
-                func_ov003_02170a7c((char *) &tagMode->receivedRecord_2a0_.name_0_, romanizedText);
+                RomanizeKanaText_ov003_02170a7c((char *) &tagMode->receivedRecord_2a0_.name_0_, romanizedText);
                 memset(&tagMode->receivedRecord_2a0_.name_0_, 0, 0xb);
                 func_020426bc(romanizedText, (char *) &guest.unknown_0_, 1);
                 func_020426bc(gJapaneseGuestGreetings_ov003_021805bc[languageIndex], (char *) &guest.profile_6c_.words_0_[2], 1);
@@ -222,20 +222,20 @@ extern "C" ARM void ReceiveGuestRecord_ov003_02171fe8(Struct_ov003_02171fe8_3 *t
                 memset(romanizedText, 0, 0xb);
                 memset(kanaText, 0, 0xb);
                 memcpy(kanaText, canvassMap + 1, 10);
-                func_ov003_02170a7c(kanaText, romanizedText);
+                RomanizeKanaText_ov003_02170a7c(kanaText, romanizedText);
                 memset(canvassMap + 1, 0, 10);
                 func_020426bc(romanizedText, canvassMap + 1, 1);
                 memset(romanizedText, 0, 0xb);
                 memset(kanaText, 0, 0xb);
                 memcpy(kanaText, canvassMap + 0xb, 10);
-                func_ov003_02170a7c(kanaText, romanizedText);
+                RomanizeKanaText_ov003_02170a7c(kanaText, romanizedText);
                 memset(canvassMap + 0xb, 0, 10);
                 func_020426bc(romanizedText, canvassMap + 0xb, 1);
             }
             char *zone = (char *) GetZone3D_02012fe4();
             if (tagMode->guestCount_718_ < 3) {
                 if (CanAddGuestRecord_0209890c(zone + 0x840, &guest) != 0) {
-                    if (func_ov003_021725a4(tagMode, &guest) != 0) {
+                    if (CanAddTagModeGuest_ov003_021725a4(tagMode, &guest) != 0) {
                         Struct_ov003_02171fe8 *newGuest  = (Struct_ov003_02171fe8 *) &tagMode->guests_460_[tagMode->guestCount_718_];
                         newGuest->name_0_    = ((Struct_ov003_02171fe8 *) &guest)->name_0_;
                         newGuest->unknown_b_     = ((Struct_ov003_02171fe8 *) &guest)->unknown_b_;

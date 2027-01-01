@@ -11,7 +11,7 @@ struct SPRSpriteNames_0204719c
 
 struct Struct_02012fa4
 {
-    unsigned int unknown_0_;
+    unsigned int polygonID_0_;
     unsigned short unknown_4_;
     unsigned short unknown_6_;
     unsigned int unknown_8_;

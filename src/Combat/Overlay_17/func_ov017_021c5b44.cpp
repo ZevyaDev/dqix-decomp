@@ -34,12 +34,12 @@ struct Struct_ov017_021c5b44_2 {
     unsigned int scriptedBattleId_8_;
     unsigned char unknown_c_;
     unsigned char unknown_d_;
-    unsigned char unknown_e_;
+    unsigned char isShipEncounter_e_;
     unsigned char surpriseSide_f_;
     short unknown_10_;
     unsigned char timeOfDayIndex_12_;
     unsigned char unknown_13_;
-    unsigned int unknown_14_;
+    unsigned int isJoiningLate_14_;
 };
 
 // USA: func_ov017_021c5b44

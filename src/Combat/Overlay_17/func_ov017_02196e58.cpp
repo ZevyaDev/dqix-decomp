@@ -31,12 +31,12 @@ struct Struct_ov017_02196e58_2 {
     int scriptedBattleId_8_;
     unsigned char isRegularMapBoss_c_;
     unsigned char isLegacyMapBoss_d_;
-    unsigned char unknown_e_;
+    unsigned char isShipEncounter_e_;
     unsigned char unknown_f_;
     short unknown_10_;
     unsigned char timeOfDayIndex_12_;
     unsigned char unknown_13_;
-    int unknown_14_;
+    int isJoiningLate_14_;
 };
 
 struct Struct_ov017_02196e58 {

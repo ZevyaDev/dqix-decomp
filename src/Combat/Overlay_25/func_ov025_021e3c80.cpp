@@ -36,13 +36,13 @@ extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAct
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, int selector, int isVisible);
 extern "C" void ApplyPendingCombatantUpdates_ov025_021eb8e8(char* state);
 extern "C" void AimBattleCameraAtLineup_ov000_0216d600(char* camera, int isEnemyLineup, int isWideAngle, int eyeOffsetMode, float eyeOffsetX, float eyeOffsetY, float eyeOffsetZ, unsigned char isPresetUsed);
-extern "C" void func_ov000_0216d90c(char* arg0, int arg1);
+extern "C" void AimBattleCameraAtActor_ov000_0216d90c(char* camera, int actorIndex);
 extern "C" void func_ov025_021eba60(char* arg0);
 extern "C" void AimBattleCameraBetweenCombatants_ov000_0216da34(char* camera, int actorIndex, int targetIndex);
 extern "C" struct Random* GetBattle_ov000_02160ef8(unsigned char* battleScene);
 extern "C" int CollectObjectIndicesBySelector_ov000_021820bc(void* battle, int action, int selector, int indices);
 extern "C" void AimBattleCameraAtObjects_ov000_0216dbf0(char* camera, int* objectIndices, int objectCount, short isHighView);
-extern "C" void func_ov000_0216de00(char* arg0, int arg1, int arg2);
+extern "C" void SetBattleCameraTransformFromTargetToActor_ov000_0216de00(char* camera, int actorIndex, int targetIndex);
 extern "C" void AimBattleCameraAtCombatant_ov000_0216df00(char* camera, int combatantIndex, int isReframeForced, float partyTargetDrop, float partyDistanceScale);
 extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
 extern "C" void AimBattleCameraAtTargets_ov000_0216e250(char* camera, int* targetIndices, int targetCount);
@@ -76,7 +76,7 @@ extern "C" ARM int RunBACTSetCameraViewCommand_ov025_021e3c80(Struct_ov025_021e3
         break;
     case 1:
         if (actor == 0) return 1;
-        func_ov000_0216d90c(battleCamera, actor->combatantIndex_20_);
+        AimBattleCameraAtActor_ov000_0216d90c(battleCamera, actor->combatantIndex_20_);
         func_ov025_021eba60(state);
         break;
     case 2:
@@ -93,7 +93,7 @@ extern "C" ARM int RunBACTSetCameraViewCommand_ov025_021e3c80(Struct_ov025_021e3
     }
     case 4:
         if (actor == 0 || target == 0) return 1;
-        func_ov000_0216de00(battleCamera, actor->combatantIndex_20_, target->unknown_e_);
+        SetBattleCameraTransformFromTargetToActor_ov000_0216de00(battleCamera, actor->combatantIndex_20_, target->unknown_e_);
         isCameraSetByScript = 1;
         break;
     case 5:

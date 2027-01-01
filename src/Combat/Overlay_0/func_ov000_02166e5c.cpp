@@ -158,7 +158,7 @@ extern "C" ARM void AddAquilaToBattle_ov000_02166e5c(Struct_ov000_02166e5c* batt
 #else
 #define blocks_3 textureArenas[3]
 #endif
-    DestroyPartyMemberSlotAllocators_020545b8((Struct_020545b8*)func_ov017_021a11f4(gameResources, 2));
+    DestroyPartyMemberSlotAllocators_020545b8((Struct_020545b8*)GetPartyMemberSlotByIndex_ov017_021a11f4(gameResources, 2));
     allocator->Reset();
     ((TextureArena*)((TextureVRAMArea_0203d028*)&blocks_3))->Reset();
     ((TextureArena*)(blocks_3.textureArena_0_))->Restore();

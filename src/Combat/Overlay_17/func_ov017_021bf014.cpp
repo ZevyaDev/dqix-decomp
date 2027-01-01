@@ -51,7 +51,7 @@ extern "C" void StopFollowingTreasureMap_020116c8(void*);
 extern "C" void RestartMapDisplay_020dc2d0(int);
 extern "C" void ResetMessageWindow_02043204(char*);
 extern "C" void EnablePlayerControl_020397c0(void*);
-extern "C" void func_ov017_021bf398(char*);
+extern "C" void EndStopFollowingTreasureMapTask_ov017_021bf398(char*);
 
 // USA: UpdateStopFollowingTreasureMapTask_ov017_021bf014
 extern "C" ARM void UpdateStopFollowingTreasureMapTask_ov017_021bf014(Struct_ov017_021bf014* task) {
@@ -139,6 +139,6 @@ extern "C" ARM void UpdateStopFollowingTreasureMapTask_ov017_021bf014(Struct_ov0
         FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
         ClearLoadedFontSet_02094b38(fontLoader, 0x203);
         CancelFontLoad_02094ab0(fontLoader);
-        func_ov017_021bf398((char*)task);
+        EndStopFollowingTreasureMapTask_ov017_021bf398((char*)task);
     }
 }

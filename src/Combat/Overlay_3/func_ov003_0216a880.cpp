@@ -16,49 +16,49 @@ extern unsigned char data_ov003_0217f532;
 extern unsigned char data_ov003_0217f533;
 extern unsigned char data_ov003_0217f531;
 
-// USA: func_ov003_0216a880
-extern "C" ARM void func_ov003_0216a880(unsigned char* arg0) {
+// USA: DrawBankConfirmCancelButtons_ov003_0216a880
+extern "C" ARM void DrawBankConfirmCancelButtons_ov003_0216a880(unsigned char* bank) {
 #if defined(jpn)
     enum { Enum_ov003_0216a880_228 = 0xe0, Enum_ov003_0216a880_1236 = 0x4d0, Enum_ov003_0216a880_1152 = 0x47c };
 #else
     enum { Enum_ov003_0216a880_228 = 0xe4, Enum_ov003_0216a880_1236 = 0x4d4, Enum_ov003_0216a880_1152 = 0x480 };
 #endif
-    struct TextWindow_0205d0e0* var0 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)(arg0 + Enum_ov003_0216a880_228), 2);
-    if (var0 == 0) return;
-    if (!IsTextWindowReady_0204c7cc((unsigned char*)var0)) return;
+    struct TextWindow_0205d0e0* amountWindow = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)(bank + Enum_ov003_0216a880_228), 2);
+    if (amountWindow == 0) return;
+    if (!IsTextWindowReady_0204c7cc((unsigned char*)amountWindow)) return;
 
 #if !defined(jpn)
-    int var1 = func_0200fb08((struct Struct_02000c9c_8*)GameState::GetInstance());
+    int language = func_0200fb08((struct Struct_02000c9c_8*)GameState::GetInstance());
 #endif
 
-    unsigned int var2 = 0x90000;
+    unsigned int confirmX = 0x90000;
 #if defined(jpn)
-    unsigned int var3 = 0xc9000;
+    unsigned int cancelX = 0xc9000;
 #else
-    unsigned int var3 = 0xc6000;
+    unsigned int cancelX = 0xc6000;
 #endif
-    unsigned int var4 = 6;
+    unsigned int confirmMetatileIndex = 6;
 #if !defined(jpn)
-    int var5;
-    for (var5 = 0; var5 < 5; var5++) {
-        if (var1 == (&gConfirmCancelSpritesByLanguage_ov003_0217f530)[var5 * 4]) {
-            var2 = (&data_ov003_0217f532)[var5 * 4] << 0xc;
-            var4 = (&data_ov003_0217f531)[var5 * 4];
-            var3 = (&data_ov003_0217f533)[var5 * 4] << 0xc;
+    int i;
+    for (i = 0; i < 5; i++) {
+        if (language == (&gConfirmCancelSpritesByLanguage_ov003_0217f530)[i * 4]) {
+            confirmX = (&data_ov003_0217f532)[i * 4] << 0xc;
+            confirmMetatileIndex = (&data_ov003_0217f531)[i * 4];
+            cancelX = (&data_ov003_0217f533)[i * 4] << 0xc;
             break;
         }
     }
 #endif
 
-    unsigned int var6 = var4 * 0x28;
-    unsigned char* var7 = *(unsigned char**)(arg0 + Enum_ov003_0216a880_1236) + var6;
-    *(unsigned int*)(var7 + 0x14) = var2;
-    *(unsigned int*)(var7 + 0x18) = 0x61000;
-    ((OBJSpriteSet*)(arg0 + Enum_ov003_0216a880_1152))->DrawMetatile((OBJSpriteSet::Metatile*)(*(unsigned char**)(arg0 + Enum_ov003_0216a880_1236) + var6));
+    unsigned int confirmMetatileOffset = confirmMetatileIndex * 0x28;
+    unsigned char* confirmMetatile = *(unsigned char**)(bank + Enum_ov003_0216a880_1236) + confirmMetatileOffset;
+    *(unsigned int*)(confirmMetatile + 0x14) = confirmX;
+    *(unsigned int*)(confirmMetatile + 0x18) = 0x61000;
+    ((OBJSpriteSet*)(bank + Enum_ov003_0216a880_1152))->DrawMetatile((OBJSpriteSet::Metatile*)(*(unsigned char**)(bank + Enum_ov003_0216a880_1236) + confirmMetatileOffset));
 
-    unsigned int var8 = (var4 + 1) * 0x28;
-    unsigned char* var9 = *(unsigned char**)(arg0 + Enum_ov003_0216a880_1236) + var8;
-    *(unsigned int*)(var9 + 0x14) = var3;
-    *(unsigned int*)(var9 + 0x18) = 0x61000;
-    ((OBJSpriteSet*)(arg0 + Enum_ov003_0216a880_1152))->DrawMetatile((OBJSpriteSet::Metatile*)(*(unsigned char**)(arg0 + Enum_ov003_0216a880_1236) + var8));
+    unsigned int cancelMetatileOffset = (confirmMetatileIndex + 1) * 0x28;
+    unsigned char* cancelMetatile = *(unsigned char**)(bank + Enum_ov003_0216a880_1236) + cancelMetatileOffset;
+    *(unsigned int*)(cancelMetatile + 0x14) = cancelX;
+    *(unsigned int*)(cancelMetatile + 0x18) = 0x61000;
+    ((OBJSpriteSet*)(bank + Enum_ov003_0216a880_1152))->DrawMetatile((OBJSpriteSet::Metatile*)(*(unsigned char**)(bank + Enum_ov003_0216a880_1236) + cancelMetatileOffset));
 }

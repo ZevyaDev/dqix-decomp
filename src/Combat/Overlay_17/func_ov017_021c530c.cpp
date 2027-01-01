@@ -45,7 +45,7 @@ struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
 extern "C" void QueueBattleRequestTask_ov017_021a7a74(void* gameResources, void* battleRequest);
-extern "C" int func_ov017_0219735c(unsigned char* arg0, unsigned short arg1);
+extern "C" int IsRecentBattleId_ov017_0219735c(unsigned char* gameResources, unsigned short battleId);
 extern "C" void AddRecentBattleId_ov017_021972f8(void* gameResources, unsigned short battleId);
 struct Queue_02038598_5;
 extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
@@ -131,7 +131,7 @@ struct Struct_ov017_021c530c_8 {
     short encounterGroupId_10_;
     unsigned char timeOfDayIndex_12_;
     unsigned char unknown_13_;
-    int unknown_14_;
+    int isJoiningLate_14_;
 };
 
 struct Struct_ov017_021c530c_9 {
@@ -326,7 +326,7 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
                 }
             }
         } else if (func_ov017_021c5a1c(battleId)) {
-            if (!func_ov017_0219735c(gameResources, packet->battleId_4_)) {
+            if (!IsRecentBattleId_ov017_0219735c(gameResources, packet->battleId_4_)) {
                 AddRecentBattleId_ov017_021972f8(gameResources, packet->battleId_4_);
                 isFieldBattleJoined = TryJoinFieldBattle_ov017_021c5c5c(protagonistObjectIndex, packet->battleId_4_, packet->protagonistObjectIndex_8_);
                 Struct_ov017_021c530c_2 reply;
@@ -347,7 +347,7 @@ extern "C" ARM void HandleBattleRequestPacket_ov017_021c530c(int protagonistObje
             }
         } else {
 #if !defined(jpn)
-            if (!func_ov017_0219735c(gameResources, packet->battleId_4_)) {
+            if (!IsRecentBattleId_ov017_0219735c(gameResources, packet->battleId_4_)) {
                 AddRecentBattleId_ov017_021972f8(gameResources, packet->battleId_4_);
             }
 #endif

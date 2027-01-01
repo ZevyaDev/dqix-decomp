@@ -15,16 +15,16 @@ extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigne
 struct Struct_ov015_0218b5c8 {
     int pLabel_0_;
     int pFileName_4_;
-    unsigned short unknown_8_;
-    unsigned char unknown_a_;
-    unsigned char unknown_b_;
+    unsigned short entryId_8_;
+    unsigned char menuPage_a_;
+    unsigned char nextMenuPage_b_;
 };
 struct Struct_ov015_0218b9d4 {
-    Struct_ov015_0218b5c8* unknown_0_;
+    Struct_ov015_0218b5c8* pEntries_0_;
     int unknown_4_;
-    int unknown_8_;
+    int entryCount_8_;
 };
-extern "C" void func_ov015_0218b9d4(struct Struct_ov015_0218b9d4* arg0, struct Struct_ov015_0218b5c8* arg1);
+extern "C" void AppendViewerMenuEntry_ov015_0218b9d4(struct Struct_ov015_0218b9d4* menuTables, struct Struct_ov015_0218b5c8* menuEntry);
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern struct Struct_ov015_0218b9d4* gCharacterViewerMenuTables_ov015_02194560;
@@ -40,9 +40,9 @@ extern "C" ARM int func_ov015_0218b5c8(char* arg0) {
     struct Struct_ov015_0218b5c8 var5;
     var5.pLabel_0_ = 0;
     var5.pFileName_4_ = 0;
-    var5.unknown_8_ = 0;
-    var5.unknown_a_ = 0;
-    var5.unknown_b_ = 0;
+    var5.entryId_8_ = 0;
+    var5.menuPage_a_ = 0;
+    var5.nextMenuPage_b_ = 0;
 
     if (var0 != 0) {
         int var6 = func_020d2ff0(var0);
@@ -61,9 +61,9 @@ extern "C" ARM int func_ov015_0218b5c8(char* arg0) {
         }
     }
 
-    var5.unknown_8_ = (unsigned short)var2;
-    var5.unknown_a_ = (unsigned char)var3;
-    var5.unknown_b_ = (unsigned char)var4;
-    func_ov015_0218b9d4(gCharacterViewerMenuTables_ov015_02194560, &var5);
+    var5.entryId_8_ = (unsigned short)var2;
+    var5.menuPage_a_ = (unsigned char)var3;
+    var5.nextMenuPage_b_ = (unsigned char)var4;
+    AppendViewerMenuEntry_ov015_0218b9d4(gCharacterViewerMenuTables_ov015_02194560, &var5);
     return 1;
 }

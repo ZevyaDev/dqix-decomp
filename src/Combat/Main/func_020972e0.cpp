@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 #include "Memory/SafeAllocator.h"
-struct Struct_020972e0 { unsigned int itemCount_0_0_:12, stringSectionSize_1_4_:19, unknown_3_7_:1; };
+struct Struct_020972e0 { unsigned int itemCount_0_0_:12, stringSectionSize_1_4_:19, isResolved_3_7_:1; };
 struct Struct_02097248 { int unknown_0_, pModelName_4_, pName_8_; char unknown_c_[0x14]; };
 struct Struct_020972e0_2 { void* unknown_0_; Struct_020972e0 unknown_4_; Struct_02097248* pItems_8_; void* pStrings_c_; };
 extern "C" int GetMonsterListItemsSize_02097408(Struct_020972e0*);
@@ -31,7 +31,7 @@ extern "C" ARM void LoadMonsterListFromMemory_020972e0(Struct_020972e0_2* monste
                 for (i = 0; i < itemCount; i++, item++) ResolveMonsterListItemStrings_02097248(&monsterList->unknown_4_, item);
             }
         }
-        monsterList->unknown_4_.unknown_3_7_ = 1;
+        monsterList->unknown_4_.isResolved_3_7_ = 1;
     }
     monsterList->unknown_0_ = monsterList->pItems_8_;
     MarkOmittedMonsterListItems_02097798(monsterList);

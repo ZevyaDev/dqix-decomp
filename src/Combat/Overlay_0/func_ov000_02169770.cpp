@@ -33,7 +33,7 @@
 extern "C" void func_0202ae18(void);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void SeedBattleRandom_ov000_0215faa4(struct Random* random, unsigned int stateHi, unsigned int stateLo);
-extern "C" void func_ov000_02169850(void* arg0);
+extern "C" void SetPartyBattleCommandsFromPanels_ov000_02169850(void* battleScene);
 extern "C" void ProcessCombatTurn(void* arg0, void* arg1);
 extern "C" void EndBattleRound_ov000_0215e6e8(void* battle);
 extern "C" void ClearBattleSceneFlags_ov000_02160fbc(void* battleScene, int flags);
@@ -52,7 +52,7 @@ extern "C" ARM void ProcessBattleTurn_ov000_02169770(unsigned char* battleScene)
     SeedBattleRandom_ov000_0215faa4((struct Random*)battle,
         *(unsigned int*)(battleScene + REGION_OFFSET_1 + REGION_OFFSET_2),
         *(unsigned int*)(battleScene + REGION_OFFSET_1 + REGION_OFFSET_3));
-    func_ov000_02169850(battleScene);
+    SetPartyBattleCommandsFromPanels_ov000_02169850(battleScene);
     ((class SafeAllocator*)(battleScene + 0x30))->Reset();
 
     if (*(unsigned char*)(battleScene + 0x5000 + REGION_OFFSET_4) != 2) {

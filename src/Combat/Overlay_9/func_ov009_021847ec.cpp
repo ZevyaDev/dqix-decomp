@@ -10,7 +10,7 @@
 
 struct Struct_ov009_0218aafc { char unknown_0_[5]; };
 #if !defined(jpn)
-extern struct Struct_ov009_0218aafc gNamePatternSymbols_ov009_0218aafc[];
+extern struct Struct_ov009_0218aafc gBannedWordCheckerSymbols_ov009_0218aafc[];
 #endif
 extern "C" int FindFontGlyphIndex_020424e4(int text, int font);
 
@@ -47,7 +47,7 @@ extern "C" ARM void InitBannedWordChecker_ov009_021847ec(struct Struct_ov009_021
     unsigned char* symbolGlyphIndex = bannedWordChecker->symbolGlyphIndices_2a_;
     int i;
     for (i = 0; i < 15; i++) {
-        *symbolGlyphIndex++ = (unsigned char)FindFontGlyphIndex_020424e4((int)&gNamePatternSymbols_ov009_0218aafc[i], 1);
+        *symbolGlyphIndex++ = (unsigned char)FindFontGlyphIndex_020424e4((int)&gBannedWordCheckerSymbols_ov009_0218aafc[i], 1);
     }
 #endif
 }

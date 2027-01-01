@@ -50,7 +50,7 @@ extern "C" void SetGameMode_0200fb94(char* gameState, unsigned char mode);
 extern "C" char GetGameMode_0200fb9c(char* gameState);
 extern "C" void SetTitleState_02012010(void* gameState, int state);
 extern "C" int GetTitleState_0201201c(void* gameState);
-extern "C" void func_020ac910();
+extern "C" void ClearSaveDataIfSignatureMissing_020ac910();
 extern "C" int IsErrorScreenRequested_02011570(Struct_02000c9c_9* gameState);
 extern "C" void ClearErrorScreenRequest_0201155c(Struct_02000c9c_11* gameState);
 extern "C" void* AllocateBlock_02012db0(AllocatorUnion* allocator, unsigned int size);
@@ -67,7 +67,7 @@ void InitializeActiveAlarmList();
 extern "C" void SelectAccountServer_ov031_02211c50(int serverKind);
 extern "C" int func_0200fb08(Struct_02000c9c_8* gameState);
 extern "C" void func_ov031_0222708c(int arg0, int arg1);
-extern "C" int func_020d6c9c();
+extern "C" int EnableInterruptMaster_020d6c9c();
 extern "C" void InitializeResetCommandHandler_020c983c();
 extern "C" void func_020c98f0(int arg0);
 void SetInterruptHandler(unsigned int mask, const void* handler);
@@ -260,7 +260,7 @@ extern "C" ARM void main() {
         SetGameMode_0200fb94((char*)var0, 6);
         SetTitleState_02012010(var0, 0);
     }
-    func_020ac910();
+    ClearSaveDataIfSignatureMissing_020ac910();
 
     for (;;) {
         if (IsErrorScreenRequested_02011570((Struct_02000c9c_9*)var0)) {
@@ -388,7 +388,7 @@ extern "C" ARM void main() {
                     break;
                 }
 #endif
-                func_020d6c9c();
+                EnableInterruptMaster_020d6c9c();
                 InitializeResetCommandHandler_020c983c();
                 func_020c98f0(1);
                 LoadOverlay_020a1940(&OVERLAY_32_ID);
@@ -397,7 +397,7 @@ extern "C" ARM void main() {
                 OpenMusicArchive_0209c290(gMusicManager_02109bf4);
                 SetInterruptHandler(1, (const void*)HandleVBlankInterrupt_02012bd8);
                 EnableSpecificInterrupts(1);
-                func_020d6c9c();
+                EnableInterruptMaster_020d6c9c();
                 EnableIRQInterrupts();
                 SetVBlankInterruptEnabled_020c3864(1);
                 MapVRAMBanksToMainBG(0x60);

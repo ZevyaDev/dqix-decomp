@@ -15,7 +15,7 @@ enum {
 // USA: WriteOAMEntry_020946f8
 extern "C" ARM void WriteOAMEntry_020946f8(Struct_02094654_2* oamEntry, int x, int y, int priority,
                             int objMode, int isMosaicEnabled, int transformFlags, int oamShapeSize, int is256Color,
-                            int tileIndex, int paletteIndex, int rotScaleDataIndex) {
+                            int characterIndex, int paletteIndex, int rotScaleDataIndex) {
     if (transformFlags == Enum_020946f8_256 || transformFlags == Enum_020946f8_768) {
         if (objMode == Enum_020946f8_3) {
             oamEntry->attributes_0_ = (y & 0xff) | (rotScaleDataIndex << 25) | (objMode << 10) | (isMosaicEnabled << 12) | oamShapeSize | ((x & 0x1ff) << 16) | transformFlags;
@@ -29,5 +29,5 @@ extern "C" ARM void WriteOAMEntry_020946f8(Struct_02094654_2* oamEntry, int x, i
             oamEntry->attributes_0_ = (y & 0xff) | (is256Color << 13) | (objMode << 10) | (isMosaicEnabled << 12) | oamShapeSize | ((x & 0x1ff) << 16) | transformFlags;
         }
     }
-    oamEntry->tileAttributes_4_ = tileIndex | (priority << 10) | (paletteIndex << 12);
+    oamEntry->tileAttributes_4_ = characterIndex | (priority << 10) | (paletteIndex << 12);
 }

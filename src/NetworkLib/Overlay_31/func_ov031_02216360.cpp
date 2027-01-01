@@ -4,7 +4,7 @@
 
 struct Struct_ov031_02216360_3 {
     int isFilled_0_;
-    unsigned short score_4_;
+    unsigned short signalStrength_4_;
     unsigned char ssid_6_[0x20];
     unsigned char accessPointInfoText_26_[10];
     char unknown_30_[0x1a];
@@ -49,7 +49,7 @@ extern "C" void func_ov031_02216794();
 extern "C" ARM int AdvanceAccessPointSettingsScan_ov031_02216360() {
     if (gAccessPointSettingsScan_ov031_0224e5dc.pScanWork_4_ == 0 || gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_ == 0) return 3;
     int settingsIndex;
-    unsigned int highestScore;
+    unsigned int highestSignalStrength;
     int scanResult = 1;
     switch (gAccessPointSettingsScan_ov031_0224e5dc.step_8_) {
     case 0:
@@ -83,12 +83,12 @@ extern "C" ARM int AdvanceAccessPointSettingsScan_ov031_02216360() {
         if (CopyFoundAccessPointSettings_ov031_0221624c((char*)gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_)) gAccessPointSettingsScan_ov031_0224e5dc.step_8_ = 10;
         settingsIndex = 0;
         gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->chosenSettingsIndex_790_ = -1;
-        highestScore = 0;
+        highestSignalStrength = 0;
         do {
             if (gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[settingsIndex].isFilled_0_ && (gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[settingsIndex].settingsFlags_6c_ & 2) && gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[settingsIndex].securityType_6b_ <= 3 && func_ov031_02216710(gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[settingsIndex].accessPointInfoText_26_)) {
-                if (gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[settingsIndex].score_4_ >= highestScore) {
+                if (gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[settingsIndex].signalStrength_4_ >= highestSignalStrength) {
                     gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->chosenSettingsIndex_790_ = settingsIndex;
-                    highestScore = gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[settingsIndex].score_4_;
+                    highestSignalStrength = gAccessPointSettingsScan_ov031_0224e5dc.pScanResults_0_->accessPointSettings_10_[settingsIndex].signalStrength_4_;
                 }
             }
             settingsIndex++;

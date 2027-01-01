@@ -3,11 +3,11 @@
 #include "std_library_functions.h"
 
 struct Struct_0214e33c {
-    short unknown_0_;
+    short questIdCount_0_;
     short unknown_2_;
-    void* unknown_4_;
+    void* pQuestIds_4_;
     void* pAllocator_8_;
-    void* unknown_c_;
+    void* pMessageList_c_;
 };
 extern struct Struct_0214e33c gBattleQuestMessageScriptContext_0214e33c;
 

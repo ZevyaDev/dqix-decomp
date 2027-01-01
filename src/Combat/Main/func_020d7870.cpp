@@ -9,26 +9,26 @@ struct Struct_02013fb4;
 struct Struct_0201f040_3;
 
 struct Struct_0214e33c {
-    short unknown_0_;
+    short questIdCount_0_;
     short unknown_2_;
-    void* unknown_4_;
+    void* pQuestIds_4_;
     void* pAllocator_8_;
-    void* unknown_c_;
+    void* pMessageList_c_;
 };
 extern struct Struct_0214e33c gBattleQuestMessageScriptContext_0214e33c;
 extern int data_020f2308;
 
-// USA: func_020d7870
-extern "C" ARM void func_020d7870(void* arg0, void* arg1, struct Struct_02013fb4* arg2, int arg3, unsigned char arg4) {
-    char var0[0x430];
-    gBattleQuestMessageScriptContext_0214e33c.unknown_c_ = arg0;
-    gBattleQuestMessageScriptContext_0214e33c.pAllocator_8_ = arg1;
-    if (arg4 == 0) {
-        gBattleQuestMessageScriptContext_0214e33c.unknown_4_ = (char*)arg0 + 4;
-        gBattleQuestMessageScriptContext_0214e33c.unknown_0_ = *(short*)((char*)arg0 + 0x14);
+// USA: LoadBattleQuestMessages_020d7870
+extern "C" ARM void LoadBattleQuestMessages_020d7870(void* messageList, void* allocator, struct Struct_02013fb4* fileData, int fileSize, unsigned char isQuestIdFilterUnchanged) {
+    char script[0x430];
+    gBattleQuestMessageScriptContext_0214e33c.pMessageList_c_ = messageList;
+    gBattleQuestMessageScriptContext_0214e33c.pAllocator_8_ = allocator;
+    if (isQuestIdFilterUnchanged == 0) {
+        gBattleQuestMessageScriptContext_0214e33c.pQuestIds_4_ = (char*)messageList + 4;
+        gBattleQuestMessageScriptContext_0214e33c.questIdCount_0_ = *(short*)((char*)messageList + 0x14);
     }
-    ((Script*)((struct Struct_0201f040*)var0))->Initialize();
-    ((Script*)((struct Struct_0201f040*)var0))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f2308);
-    ((Script*)((struct Struct_0201f040_2*)var0))->Load(arg2, arg3);
-    ((Script*)((struct Struct_0201f040_3*)var0))->Execute();
+    ((Script*)((struct Struct_0201f040*)script))->Initialize();
+    ((Script*)((struct Struct_0201f040*)script))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f2308);
+    ((Script*)((struct Struct_0201f040_2*)script))->Load(fileData, fileSize);
+    ((Script*)((struct Struct_0201f040_3*)script))->Execute();
 }

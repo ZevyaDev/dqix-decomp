@@ -5,15 +5,15 @@ struct Struct_ov017_021bd2f0 {
 };
 
 struct Struct_ov017_021bd2f0_3 {
-    unsigned char unknown_0_;
+    unsigned char hostSyncType_0_;
     unsigned char storyChapter_1_;
-    unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned char storyStep_2_;
+    unsigned char storySubStep_3_;
     unsigned short hostZoneId_4_;
     unsigned short alternateZoneId_6_;
-    unsigned char unknown_8_;
+    unsigned char isSentToGuests_8_;
     unsigned char unknown_9_;
-    Struct_ov017_021bd2f0 unknown_a_;
+    Struct_ov017_021bd2f0 eventOrBattleInfo_a_;
 };
 
 struct Struct_ov017_021bd2f0_2 {
@@ -22,7 +22,7 @@ struct Struct_ov017_021bd2f0_2 {
 #else
     unsigned char unknown1_0_[0xfc];
 #endif
-    unsigned char unknown_fc_;
+    unsigned char isHostSyncReceived_fc_;
     unsigned char unknown_fd_[0x13c - 0xfd];
     unsigned char hostSyncType_13c_;
     unsigned char storyChapter_13d_;
@@ -30,20 +30,20 @@ struct Struct_ov017_021bd2f0_2 {
     unsigned char storySubStep_13f_;
     unsigned short hostZoneId_140_;
     unsigned short alternateZoneId_142_;
-    unsigned char unknown_144_;
+    unsigned char isSentToGuests_144_;
     unsigned char unknown_145_;
-    Struct_ov017_021bd2f0 unknown_146_;
+    Struct_ov017_021bd2f0 eventOrBattleInfo_146_;
 };
 
-// USA: func_ov017_021bd2f0
-extern "C" ARM void func_ov017_021bd2f0(Struct_ov017_021bd2f0_2* arg0, Struct_ov017_021bd2f0_3* arg1) {
-    arg0->hostSyncType_13c_ = arg1->unknown_0_;
-    arg0->storyChapter_13d_ = arg1->storyChapter_1_;
-    arg0->storyStep_13e_ = arg1->unknown_2_;
-    arg0->storySubStep_13f_ = arg1->unknown_3_;
-    arg0->hostZoneId_140_ = arg1->hostZoneId_4_;
-    arg0->alternateZoneId_142_ = arg1->alternateZoneId_6_;
-    arg0->unknown_144_ = arg1->unknown_8_;
-    arg0->unknown_146_ = arg1->unknown_a_;
-    arg0->unknown_fc_ = 1;
+// USA: StoreHostSync_ov017_021bd2f0
+extern "C" ARM void StoreHostSync_ov017_021bd2f0(Struct_ov017_021bd2f0_2* eventTask, Struct_ov017_021bd2f0_3* hostSync) {
+    eventTask->hostSyncType_13c_ = hostSync->hostSyncType_0_;
+    eventTask->storyChapter_13d_ = hostSync->storyChapter_1_;
+    eventTask->storyStep_13e_ = hostSync->storyStep_2_;
+    eventTask->storySubStep_13f_ = hostSync->storySubStep_3_;
+    eventTask->hostZoneId_140_ = hostSync->hostZoneId_4_;
+    eventTask->alternateZoneId_142_ = hostSync->alternateZoneId_6_;
+    eventTask->isSentToGuests_144_ = hostSync->isSentToGuests_8_;
+    eventTask->eventOrBattleInfo_146_ = hostSync->eventOrBattleInfo_a_;
+    eventTask->isHostSyncReceived_fc_ = 1;
 }

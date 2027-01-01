@@ -3,12 +3,12 @@
 
 extern "C" unsigned short GetLevel_0202053c(void* gameObject);
 
-// USA: func_ov003_02155ffc
-extern "C" ARM int func_ov003_02155ffc(void* arg0, int arg1) {
-	GameObject* var0 = GameState::GetInstance()->GetPartyMemberByIndex(arg1);
-	int var1 = 0;
-	if (var0 != NULL) {
-		var1 = (GetLevel_0202053c(var0) != 0x63);
+// USA: IsAbbeyMemberBelowLevel99_ov003_02155ffc
+extern "C" ARM int IsAbbeyMemberBelowLevel99_ov003_02155ffc(void* abbey, int memberIndex) {
+	GameObject* member = GameState::GetInstance()->GetPartyMemberByIndex(memberIndex);
+	int isBelowLevel99 = 0;
+	if (member != NULL) {
+		isBelowLevel99 = (GetLevel_0202053c(member) != 0x63);
 	}
-	return var1;
+	return isBelowLevel99;
 }

@@ -37,8 +37,8 @@ extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 extern "C" int _s32_div_f(int a, int b);
-extern "C" void func_ov017_021c9168(int arg0, int arg1, int arg2, int arg3,
-        Vector3fix arg4, Vector3fix arg5, int arg6);
+extern "C" void SendFieldMonsterWalkState_ov017_021c9168(int zoneId, int slotIndex, int monsterId, int targetNodeId,
+        Vector3fix positionX, Vector3fix positionY, int positionZ);
 
 // USA: EnterFieldMonsterWalkState_02076fdc
 extern "C" ARM int EnterFieldMonsterWalkState_02076fdc(FieldMonster_02076a8c* monster) {
@@ -102,7 +102,7 @@ extern "C" ARM int EnterFieldMonsterWalkState_02076fdc(FieldMonster_02076a8c* mo
             Vector3fix rotation = monster->base_0_.gameObject_0_.obj3D_0_.rotation_;
             int slotIndex = relativeIndex % 0xc;
             if (slotIndex >= 0 && slotIndex < 0xc) {
-                func_ov017_021c9168(zoneId, slotIndex, monsterId, targetNode->id_0_, position, rotation, -1);
+                SendFieldMonsterWalkState_ov017_021c9168(zoneId, slotIndex, monsterId, targetNode->id_0_, position, rotation, -1);
             }
         }
     }

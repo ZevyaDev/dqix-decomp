@@ -16,7 +16,7 @@ struct Struct_ov015_02191c70_2 {
     Struct_ov015_02191c70_2* pNext_8_;
 };
 struct Struct_ov015_0218bb14 { char* pName_0_; Struct_ov015_02191c70_2* pFirstEntry_4_; };
-struct Struct_ov015_0218bb14_2 { void* unknown_0_; Struct_ov015_0218bb14* unknown_4_; void* unknown_8_; int presetCount_c_; };
+struct Struct_ov015_0218bb14_2 { void* unknown_0_; Struct_ov015_0218bb14* pPresets_4_; void* unknown_8_; int presetCount_c_; };
 struct Struct_ov015_02191c70_3 {
     char unknown_0_[0x2c];
     Struct_ov015_02191c70* pFirstModelNode_2c_;
@@ -34,7 +34,7 @@ struct Struct_ov015_02191c70_4 {
 };
 struct AllocatorUnion;
 extern AllocatorUnion gMainHeap_02114e20;
-extern "C" Struct_ov015_0218bb14* func_ov015_0218bb14(Struct_ov015_0218bb14_2*, int);
+extern "C" Struct_ov015_0218bb14* GetViewerPreset_ov015_0218bb14(Struct_ov015_0218bb14_2*, int);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
 extern "C" void func_02012da4(AllocatorUnion*, void*);
 extern "C" void InitViewerModel_ov015_0218eef0(Struct_ov015_0218eef0*);
@@ -45,7 +45,7 @@ extern "C" int LoadViewerModel_ov015_0218f27c(Struct_ov015_0218f02c*, Struct_ov0
 
 // USA: LoadViewerPreset_ov015_02191c70
 extern "C" ARM void LoadViewerPreset_ov015_02191c70(Struct_ov015_02191c70_3* scene, int presetIndex) {
-    Struct_ov015_0218bb14* preset = func_ov015_0218bb14(&scene->menuTables_3c_, presetIndex);
+    Struct_ov015_0218bb14* preset = GetViewerPreset_ov015_0218bb14(&scene->menuTables_3c_, presetIndex);
     if (!preset) return;
     if (g_keyManager.TestKeysHeld(0x100)) {
         Struct_ov015_02191c70* modelNode = scene->pFirstModelNode_2c_;

@@ -5,8 +5,8 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void AnswerItemTransferOffer_ov017_021a7c94(unsigned char* gameResources, int giverMemberIndex, int itemId);
 struct Struct_ov017_021a85d4;
 extern "C" void SetItemTransferReceiveTaskState_ov017_021a85d4(struct Struct_ov017_021a85d4* task, int state);
-extern "C" void func_ov017_021a5a28(void* arg0, int arg1);
-extern "C" int func_ov017_021a5a48(void* arg0);
+extern "C" void SetFieldMenuItemTransferRequestState_ov017_021a5a28(void* fieldMenuTask, int requestState);
+extern "C" int GetFieldMenuItemTransferRequestState_ov017_021a5a48(void* fieldMenuTask);
 
 struct Struct_ov017_021d01e4 {
     unsigned char unknown_0_[4];
@@ -75,29 +75,29 @@ extern "C" ARM void func_ov017_021d01e4(int arg0, struct Struct_ov017_021d01e4* 
         break;
     case 4:
         if (var6) {
-            func_ov017_021a5a28(var11, 2);
+            SetFieldMenuItemTransferRequestState_ov017_021a5a28(var11, 2);
         }
         break;
     case 5:
         if (var6) {
-            func_ov017_021a5a28(var11, 6);
+            SetFieldMenuItemTransferRequestState_ov017_021a5a28(var11, 6);
         }
         break;
     case 6:
         if (var6) {
-            if (func_ov017_021a5a48(var11) != 4) {
-                func_ov017_021a5a28(var11, 8);
+            if (GetFieldMenuItemTransferRequestState_ov017_021a5a48(var11) != 4) {
+                SetFieldMenuItemTransferRequestState_ov017_021a5a28(var11, 8);
             }
         }
         break;
     case 7:
         if (var6) {
-            func_ov017_021a5a28(var11, 5);
+            SetFieldMenuItemTransferRequestState_ov017_021a5a28(var11, 5);
         }
         break;
     case 8:
         if (var6) {
-            func_ov017_021a5a28(var11, 7);
+            SetFieldMenuItemTransferRequestState_ov017_021a5a28(var11, 7);
         }
         break;
     }

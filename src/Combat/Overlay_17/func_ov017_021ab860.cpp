@@ -31,7 +31,7 @@ extern "C" unsigned char* func_0205ec34(void);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" int IsInGrotto_020117f0(GameState* arg0);
 struct Struct_ov017_021ab860;
-extern "C" void func_ov017_021abb68(struct Struct_ov017_021ab860* arg0, unsigned char arg1);
+extern "C" void ResetEvacTask_ov017_021abb68(struct Struct_ov017_021ab860* task, unsigned char isWholeParty);
 struct Queue_02046a3c_2;
 struct QueueNode_02046a3c;
 extern "C" void InsertAfterQueueHead_02046a3c(struct Queue_02046a3c_2* queue, struct QueueNode_02046a3c* node);
@@ -159,7 +159,7 @@ extern "C" ARM int StartEvac_ov017_021ab860(int userObjectIndex, unsigned char i
     }
     if (data_ov017_021d83b0.exitZoneId_8_ != 0) {
         GameResources* gameResources = GetGameResources();
-        func_ov017_021abb68((struct Struct_ov017_021ab860*)gameResources->unknown_ptr_array_3afc[6], isWholeParty);
+        ResetEvacTask_ov017_021abb68((struct Struct_ov017_021ab860*)gameResources->unknown_ptr_array_3afc[6], isWholeParty);
         InsertAfterQueueHead_02046a3c((struct Queue_02046a3c_2*)gameResources->unknown_ptr_array_36fc[0],
                             (struct QueueNode_02046a3c*)gameResources->unknown_ptr_array_3afc[6]);
         int isSentToTemple = SendPartyToTemple_ov017_0219ff58(gameResources, 1, 0, 0);

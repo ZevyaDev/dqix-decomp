@@ -8,17 +8,17 @@ struct Struct_020d794c_2 {
 };
 
 struct Struct_020d794c {
-    struct Struct_020d794c_2* unknown_0_;
+    struct Struct_020d794c_2* pFirstMessage_0_;
 };
 
-// USA: func_020d794c
-extern "C" ARM int func_020d794c(struct Struct_020d794c* arg0, int arg1) {
-    struct Struct_020d794c_2* var0 = arg0->unknown_0_;
-    while (var0 != 0) {
-        if (var0->messageId_2_ == arg1) {
-            return var0->pText_4_;
+// USA: FindBattleQuestMessageText_020d794c
+extern "C" ARM int FindBattleQuestMessageText_020d794c(struct Struct_020d794c* messageList, int messageId) {
+    struct Struct_020d794c_2* message = messageList->pFirstMessage_0_;
+    while (message != 0) {
+        if (message->messageId_2_ == messageId) {
+            return message->pText_4_;
         }
-        var0 = var0->pNext_8_;
+        message = message->pNext_8_;
     }
     return 0;
 }

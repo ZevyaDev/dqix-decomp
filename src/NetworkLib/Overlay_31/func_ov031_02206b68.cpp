@@ -18,8 +18,8 @@ extern Struct_ov031_02206a68_2* gIPStackConfig_ov031_022496a4;
 
 struct Struct_ov031_02206a68_3 {
 	char unknown_0_[0x100];
-	int pLastDatagram_100_;
-	Struct_ov031_02206a68* pFirstDatagram_104_;
+	int pLastPacket_100_;
+	Struct_ov031_02206a68* pFirstPacket_104_;
 	unsigned short storedLength_108_;
 };
 
@@ -44,17 +44,17 @@ extern "C" ARM void FreeSocket_ov031_02206a68(Struct_ov031_02206a68_4* socket) {
 		func_ov031_02206b68(socket->pSendWorker_68_);
 		func_ov031_02206b68(socket->pReceiveWorker_64_);
 	} else if (socketType == 1) {
-		if (socket->pReceiveWorker_64_->pFirstDatagram_104_ != NULL) {
-			Struct_ov031_02206a68* datagram = socket->pReceiveWorker_64_->pFirstDatagram_104_;
+		if (socket->pReceiveWorker_64_->pFirstPacket_104_ != NULL) {
+			Struct_ov031_02206a68* packet = socket->pReceiveWorker_64_->pFirstPacket_104_;
 			do {
-				Struct_ov031_02206a68* nextDatagram = datagram->pNext_0_;
-				gIPStackConfig_ov031_022496a4->pIPStackFreeFunction_1c_(datagram);
-				datagram = nextDatagram;
-			} while (datagram != NULL);
+				Struct_ov031_02206a68* nextPacket = packet->pNext_0_;
+				gIPStackConfig_ov031_022496a4->pIPStackFreeFunction_1c_(packet);
+				packet = nextPacket;
+			} while (packet != NULL);
 		}
 		socket->pReceiveWorker_64_->storedLength_108_ = 0;
-		socket->pReceiveWorker_64_->pLastDatagram_100_ = 0;
-		socket->pReceiveWorker_64_->pFirstDatagram_104_ = NULL;
+		socket->pReceiveWorker_64_->pLastPacket_100_ = 0;
+		socket->pReceiveWorker_64_->pFirstPacket_104_ = NULL;
 		UnblockContexts((struct BlockedContextList*)((char*)socket->pReceiveWorker_64_ + 0x10c));
 		func_ov031_02206b68(socket->pReceiveWorker_64_);
 	} else if (socketType == 2) {

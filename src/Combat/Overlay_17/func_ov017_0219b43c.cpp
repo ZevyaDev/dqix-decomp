@@ -27,50 +27,50 @@ struct SPRSprite_02017098_3;
 
 struct Struct_ov017_0219b43c { unsigned char unknown_0_[0x88]; };
 
-// USA: func_ov017_0219b43c
-extern "C" ARM void func_ov017_0219b43c(char* arg0, int arg1, struct Struct_02015ef4* arg2, int arg3, int arg4) {
-    void* var0 = func_020100bc(GameState::GetInstance());
-    switch (arg1) {
+// USA: ShowEventSprite_ov017_0219b43c
+extern "C" ARM void ShowEventSprite_ov017_0219b43c(char* gameResources, int spriteKind, struct Struct_02015ef4* worldPosition, int offsetX, int offsetY) {
+    void* camera = func_020100bc(GameState::GetInstance());
+    switch (spriteKind) {
     case 2:
-        arg1 = 2;
+        spriteKind = 2;
         break;
     case 5:
-        arg1 = 3;
+        spriteKind = 3;
         break;
     case 6:
-        arg1 = 4;
+        spriteKind = 4;
         break;
     case 14:
-        arg1 = 12;
+        spriteKind = 12;
         break;
     case 15:
-        arg1 = 13;
+        spriteKind = 13;
         break;
     case 16:
-        arg1 = 14;
+        spriteKind = 14;
         break;
     }
 
-    int var1, var2;
-    func_0202ec84(var0, arg2, &var1, &var2);
+    int screenX, screenY;
+    func_0202ec84(camera, worldPosition, &screenX, &screenY);
 
-    struct Struct_ov017_0219b43c* var3 = (struct Struct_ov017_0219b43c*)(arg0 + Enum_ov017_0219b43c_11152) + arg1;
-    *(struct Struct_ov017_0219b43c**)(arg0 + 0x3000 + Enum_ov017_0219b43c_1584) = var3;
+    struct Struct_ov017_0219b43c* eventSprite = (struct Struct_ov017_0219b43c*)(gameResources + Enum_ov017_0219b43c_11152) + spriteKind;
+    *(struct Struct_ov017_0219b43c**)(gameResources + 0x3000 + Enum_ov017_0219b43c_1584) = eventSprite;
 
-    switch (arg1) {
+    switch (spriteKind) {
     default: {
-        int var4 = ((var1 - 0xc) + arg3) << 0xc;
-        int var5 = ((var2 - 0x4c) + arg4) << 0xc;
-        SetSPRSpritePosition_0203a46c(*(struct SPRSprite_0203a46c**)(arg0 + 0x3000 + Enum_ov017_0219b43c_1584), var4, var5, 0);
-        ((SPRSprite*)(*(struct SPRSprite_02017098_3**)(arg0 + 0x3000 + Enum_ov017_0219b43c_1584)))->SetAnimation(1);
+        int animatedSpriteX = ((screenX - 0xc) + offsetX) << 0xc;
+        int animatedSpriteY = ((screenY - 0x4c) + offsetY) << 0xc;
+        SetSPRSpritePosition_0203a46c(*(struct SPRSprite_0203a46c**)(gameResources + 0x3000 + Enum_ov017_0219b43c_1584), animatedSpriteX, animatedSpriteY, 0);
+        ((SPRSprite*)(*(struct SPRSprite_02017098_3**)(gameResources + 0x3000 + Enum_ov017_0219b43c_1584)))->SetAnimation(1);
         break;
     }
     case 0xc:
     case 0xd:
     case 0xe: {
-        int var6 = ((var1 - 6) + arg3) << 0xc;
-        int var7 = ((var2 - 0x4c) + arg4) << 0xc;
-        SetSPRSpritePosition_0203a46c(*(struct SPRSprite_0203a46c**)(arg0 + 0x3000 + Enum_ov017_0219b43c_1584), var6, var7, 0);
+        int stillSpriteX = ((screenX - 6) + offsetX) << 0xc;
+        int stillSpriteY = ((screenY - 0x4c) + offsetY) << 0xc;
+        SetSPRSpritePosition_0203a46c(*(struct SPRSprite_0203a46c**)(gameResources + 0x3000 + Enum_ov017_0219b43c_1584), stillSpriteX, stillSpriteY, 0);
         break;
     }
     }

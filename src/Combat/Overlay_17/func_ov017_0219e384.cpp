@@ -213,13 +213,13 @@ struct Struct_ov017_0219e384_7 {
 	int scriptedBattleId_8_;
 	unsigned char unknown_c_;
 	unsigned char unknown_d_;
-	unsigned char unknown_e_;
+	unsigned char isShipEncounter_e_;
 	unsigned char unknown_f_;
 	unsigned char unknown_10_;
 	unsigned char unknown_11_;
 	unsigned char timeOfDayIndex_12_;
 	unsigned char unknown_13_;
-	int unknown_14_;
+	int isJoiningLate_14_;
 };
 
 struct Struct_ov017_0219e384_8 {
@@ -361,7 +361,7 @@ extern "C" void* GetQuestManager_02094d6c(void);
 extern "C" void MarkAvailableQuests_02095b30(void* questManager, int isStoryProgressChecked);
 extern "C" void SetUpQuestersRestZone_02097ec8(void* questersRest);
 extern "C" void ReloadFieldObjects_ov017_021a2fa0(void* gameResources);
-extern "C" void func_ov017_0219e180(void* arg0, int arg1);
+extern "C" void CloneZoneMonsterModelsFromTemplates_ov017_0219e180(void* gameResources, int zoneId);
 extern "C" void BuildFieldItemSpotMarkers_0208f168(void* itemSpotMarkers, void* allocator);
 extern "C" void _ZN8Object3D10SetField06Et(void* arg0, int arg1);
 extern "C" void QueueGrottoEntryTask_0208fc30(void* activeGrotto);
@@ -851,7 +851,7 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 		if ((zoneEntry->loadFlags_6e_ & 2) == 0) {
 			ReloadFieldObjects_ov017_021a2fa0(gameResources);
 		}
-		func_ov017_0219e180(gameResources, currentZoneId);
+		CloneZoneMonsterModelsFromTemplates_ov017_0219e180(gameResources, currentZoneId);
 		if (zoneEntry->isSetupSkipped_a_ == 0) {
 			struct Struct_ov017_0219e384_12* allocator = (struct Struct_ov017_0219e384_12*)(gameResources + 0x18c) + 1;
 			((SafeAllocator*)allocator)->Reset();
@@ -1075,8 +1075,8 @@ extern "C" ARM void UpdateZoneLoadTask_ov017_0219e384(struct Struct_ov017_0219e3
 			var18.battleRequest_24_.protagonistObjectIndex_1_ = 0;
 			var18.battleRequest_24_.battleId_4_ = member->battleId_1b2_;
 			var18.battleRequest_24_.monsterIndex_2_ = -1;
-			var18.battleRequest_24_.unknown_e_ = 1;
-			var18.battleRequest_24_.unknown_14_ = 1;
+			var18.battleRequest_24_.isShipEncounter_e_ = 1;
+			var18.battleRequest_24_.isJoiningLate_14_ = 1;
 			var18.battleRequest_24_.timeOfDayIndex_12_ = lightingManager[0x26];
 			SetTreasureMapBossFlags_ov017_021b6e70(&var18.battleRequest_24_, -1);
 			QueueBattleRequestTask_ov017_021a7a74(gameResources, &var18.battleRequest_24_);

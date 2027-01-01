@@ -18,38 +18,38 @@ struct Struct_020ad4c4 {
     unsigned short currentZoneID_0_;
 };
 
-// USA: func_020ad4c4
-extern "C" ARM int func_020ad4c4(struct Struct_020ad4c4* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    int var1 = ((int)GetGameResources());
-    struct Queue_02038598_5* var2 = *(struct Queue_02038598_5**)(var1 + Enum_020ad4c4_14076);
-    if (IsTypeInQueue_02046b60(var2, 4)) {
+// USA: IsStoppedStarflightSceneryStale_020ad4c4
+extern "C" ARM int IsStoppedStarflightSceneryStale_020ad4c4(struct Struct_020ad4c4* zone) {
+    GameState* gameState = GameState::GetInstance();
+    int gameResources = ((int)GetGameResources());
+    struct Queue_02038598_5* taskQueue = *(struct Queue_02038598_5**)(gameResources + Enum_020ad4c4_14076);
+    if (IsTypeInQueue_02046b60(taskQueue, 4)) {
         return 0;
     }
 
-    int var3 = 0;
-    int var4 = 0;
-    if (arg0->currentZoneID_0_ == 0x1198) {
-        var3 = 1;
-        var4 = 7;
-    } else if (arg0->currentZoneID_0_ == 0x1198 - 0xcb) {
-        var3 = 3;
-        var4 = 2;
-    } else if (arg0->currentZoneID_0_ == 0x1198 - 0x68) {
-        if (GetStoryChapter_0201079c((char*)var0) >= 0x13) {
+    int zoneStop = 0;
+    int entryId = 0;
+    if (zone->currentZoneID_0_ == 0x1198) {
+        zoneStop = 1;
+        entryId = 7;
+    } else if (zone->currentZoneID_0_ == 0x1198 - 0xcb) {
+        zoneStop = 3;
+        entryId = 2;
+    } else if (zone->currentZoneID_0_ == 0x1198 - 0x68) {
+        if (GetStoryChapter_0201079c((char*)gameState) >= 0x13) {
             return 0;
         }
-        var3 = 5;
-        var4 = 0x17;
+        zoneStop = 5;
+        entryId = 0x17;
     }
 
-    if (var3 == 0 || var4 == 0) {
+    if (zoneStop == 0 || entryId == 0) {
         goto ret0;
     }
-    if (*(unsigned short*)((char*)arg0 + Enum_020ad4c4_10164) == var3) {
-        return (IsBMDJEntryVisible_0201bd74(arg0, var4, 0) == 0) ? 1 : 0;
+    if (*(unsigned short*)((char*)zone + Enum_020ad4c4_10164) == zoneStop) {
+        return (IsBMDJEntryVisible_0201bd74(zone, entryId, 0) == 0) ? 1 : 0;
     }
-    return IsBMDJEntryVisible_0201bd74(arg0, var4, 0);
+    return IsBMDJEntryVisible_0201bd74(zone, entryId, 0);
 
 ret0:
     return 0;

@@ -53,7 +53,7 @@ extern "C" unsigned char* GetNoticeQueue_020936f8(void);
 extern "C" void OpenPattyMenuYesNoWindow_ov003_021612c0(struct Struct_ov003_0216512c* pattyMenu);
 extern "C" int UpdatePattyMenuYesNoChoice_ov003_02161344(struct Struct_ov003_0216512c* pattyMenu);
 extern "C" void CloseMenuLayoutWindows_0207fe44(struct MenuLayout_0207fe44* menuLayout);
-extern "C" void func_ov017_021cea8c(void);
+extern "C" void SendPartyMemberLeaving_ov017_021cea8c(void);
 extern "C" void VectorizedMemset(void* dst, int val, int size);
 extern "C" void StopNoticeQueue_020939fc(unsigned char* noticeQueue);
 extern "C" void SetPattyMenuWindowCursorMark_ov003_02166f80(void* pattyMenu, int windowId, int hasCursorMark);
@@ -74,7 +74,7 @@ extern "C" ARM void func_ov003_0216512c(struct Struct_ov003_0216512c* arg0) {
             arg0->messageId_484_ = 0x13;
             arg0->step_4a4_++;
             arg0->flags_464_ |= 0xc000000;
-            func_ov017_021cea8c();
+            SendPartyMemberLeaving_ov017_021cea8c();
             return;
         }
         arg0->activeWindowId_488_ = 0x1b;

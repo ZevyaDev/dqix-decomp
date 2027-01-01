@@ -9,34 +9,34 @@ extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, in
 struct Struct_0203c108_3;
 extern "C" void SetSpriteText_0203c108(struct Struct_0203c108_3* spriteText, char* text);
 
-// USA: func_ov000_021718a4
-extern "C" ARM void func_ov000_021718a4(void* arg0) {
-    unsigned char* var0 = (unsigned char*)arg0 + 8;
-    unsigned short var1 = *(unsigned short*)(var0 + 0x1e);
-    void* var2 = FindPanelActionData_ov000_02170cf8((char*)arg0, var1);
-    if (var2 == 0) return;
+// USA: ChoosePanelAction_ov000_021718a4
+extern "C" ARM void ChoosePanelAction_ov000_021718a4(void* panel) {
+    unsigned char* commandState = (unsigned char*)panel + 8;
+    unsigned short actionId = *(unsigned short*)(commandState + 0x1e);
+    void* actionData = FindPanelActionData_ov000_02170cf8((char*)panel, actionId);
+    if (actionData == 0) return;
 
-    signed char var3 = *(signed char*)(var0 + 0x10);
-    var3 = var3 + 1;
-    *(signed char*)(var0 + 0x10) = var3;
+    signed char windowStackTop = *(signed char*)(commandState + 0x10);
+    windowStackTop = windowStackTop + 1;
+    *(signed char*)(commandState + 0x10) = windowStackTop;
 
-    int var4 = StartPanelTargetSelection_ov000_02171210(var2, arg0);
+    int windowId = StartPanelTargetSelection_ov000_02171210(actionData, panel);
 
-    signed char var5 = *(signed char*)(var0 + 0x10);
-    unsigned char* var6 = var0 + var5;
-    var6[8] = (unsigned char)var4;
+    signed char topWindowSlot = *(signed char*)(commandState + 0x10);
+    unsigned char* commandStateAtStackTop = commandState + topWindowSlot;
+    commandStateAtStackTop[8] = (unsigned char)windowId;
 
 #if defined(jpn)
-    SetSpriteText_0203c108((struct Struct_0203c108_3*)((char*)arg0 + 0x50), *(char**)var2);
+    SetSpriteText_0203c108((struct Struct_0203c108_3*)((char*)panel + 0x50), *(char**)actionData);
 #else
-    char var7[0x80];
-    __clear(var7, 0x80);
-    char var8[0x80];
-    __clear(var8, 0x80);
+    char expandedName[0x80];
+    __clear(expandedName, 0x80);
+    char capitalizedName[0x80];
+    __clear(capitalizedName, 0x80);
 
-    ExpandInflectionTags_020e4864(*(int*)var2, var7, 1, 0, 0, 0);
+    ExpandInflectionTags_020e4864(*(int*)actionData, expandedName, 1, 0, 0, 0);
 
-    CopyCapitalizedText_0206819c(var7, var8, 0);
-    SetSpriteText_0203c108((struct Struct_0203c108_3*)((char*)arg0 + 0x50), var8);
+    CopyCapitalizedText_0206819c(expandedName, capitalizedName, 0);
+    SetSpriteText_0203c108((struct Struct_0203c108_3*)((char*)panel + 0x50), capitalizedName);
 #endif
 }

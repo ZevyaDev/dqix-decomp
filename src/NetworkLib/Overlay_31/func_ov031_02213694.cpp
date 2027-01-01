@@ -6,7 +6,7 @@ extern "C" int GetWifiConnectionStep_ov031_022134b0(void);
 extern "C" void* func_ov031_02214ac8(unsigned short arg0);
 extern "C" ARM int func_ov031_02213894(char* arg0, int arg1, struct Struct_ov031_02213694* arg2);
 extern "C" ARM int func_ov031_02213910(char* arg0, char* arg1);
-extern "C" int func_ov031_022139a0(int arg0, void* arg1, int arg2, void* arg3);
+extern "C" int AddOrUpdateAccessPointRecord_ov031_022139a0(int ssidIndex, void* accessPoint, int channelIndex, void* connectionData);
 extern "C" void func_ov031_02213b20(int arg0, void* arg1);
 
 // USA: RecordFoundAccessPoint_ov031_02213694
@@ -59,5 +59,5 @@ extern "C" ARM void RecordFoundAccessPoint_ov031_02213694(char* accessPoint) {
 
 tail:
     if (ssidIndex < 0) return;
-    func_ov031_02213b20(func_ov031_022139a0(ssidIndex, accessPoint, channelIndex, connectionData), connectionData);
+    func_ov031_02213b20(AddOrUpdateAccessPointRecord_ov031_022139a0(ssidIndex, accessPoint, channelIndex, connectionData), connectionData);
 }

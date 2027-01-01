@@ -1,12 +1,12 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov031_0220a6bc(void* arg0);
+extern "C" void CollectSSLRecordAndProcessIfComplete_ov031_0220a6bc(void* connection);
 
 // USA: func_ov031_0220a800
 extern "C" ARM int func_ov031_0220a800(char* arg0) {
 	char* var0 = *(char**)(arg0 + 0xc);
 	if (!(*(int*)(var0 + 0x824) != 0 && *(unsigned char*)(var0 + 0x456) != 0)) {
-		func_ov031_0220a6bc(arg0);
+		CollectSSLRecordAndProcessIfComplete_ov031_0220a6bc(arg0);
 	}
 	int var1 = *(int*)(var0 + 0x824);
 	if (var1 != 0 && *(unsigned char*)(var0 + 0x456) != 0) {

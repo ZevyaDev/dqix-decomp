@@ -19,7 +19,7 @@ extern "C" void InitMessageBGLayers_02044d0c(void);
 extern "C" void ClearMessageTextTexture_0204394c(Struct_0204394c*);
 extern "C" void func_020698d8(void*, int, const char*, char*);
 extern "C" void func_02069ecc(Struct_0204500c_5*, const char*, char*);
-extern "C" void func_0206c570(void*, const char*);
+extern "C" void LoadFirstMessagePage_jpn_0206c570(void*, const char*);
 extern "C" unsigned char* GetCanvasWindowLayout_020e1b24(void*);
 extern "C" void LayoutCanvasRects_020e1b2c(void*, int);
 extern "C" int BeginCanvasStaging_020e1f1c(void*);
@@ -161,7 +161,7 @@ extern "C" ARM void StartMessage_0204500c(MessageWindow_02021b84* window, const 
         }
         func_020698d8(window, window->unknown_1788_, text, window->pWorkBuffer_2c_);
         func_02069ecc((Struct_0204500c_5*)window, window->pWorkBuffer_2c_, window->unknown_30_);
-        func_0206c570(window, window->unknown_30_);
+        LoadFirstMessagePage_jpn_0206c570(window, window->unknown_30_);
         SetMessageWindowRect_02042b98(window, 2, 0x74, 0xfc, 0x4a);
         window->unknown_1728_ = 2;
         window->unknown_172c_ = 0x7e;

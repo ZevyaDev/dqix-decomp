@@ -8,7 +8,7 @@ struct SHA1State_ov031_0220b8f4 {
     unsigned char blockBuffer_1c_[0x40];
 };
 
-extern "C" void func_ov031_0220b218(SHA1State_ov031_0220b8f4*, const void*);
+extern "C" void MixBlockIntoSHA1Hash_ov031_0220b218(SHA1State_ov031_0220b8f4*, const void*);
 
 // USA: UpdateSHA1Hash_ov031_0220b8f4
 extern "C" ARM void UpdateSHA1Hash_ov031_0220b8f4(SHA1State_ov031_0220b8f4* state, const void* hashInput, unsigned int length) {
@@ -21,9 +21,9 @@ extern "C" ARM void UpdateSHA1Hash_ov031_0220b8f4(SHA1State_ov031_0220b8f4* stat
     if (length >= spaceLeft) {
         VectorizedInvertedMemcpy(hashInput, state->blockBuffer_1c_ + bufferedLength, spaceLeft);
         bufferedLength = 0;
-        func_ov031_0220b218(state, state->blockBuffer_1c_);
+        MixBlockIntoSHA1Hash_ov031_0220b218(state, state->blockBuffer_1c_);
         for (offset = spaceLeft; offset + 63 < length; offset += 64) {
-            func_ov031_0220b218(state, (const void*)((unsigned int)hashInput + offset));
+            MixBlockIntoSHA1Hash_ov031_0220b218(state, (const void*)((unsigned int)hashInput + offset));
         }
     } else {
         offset = 0;

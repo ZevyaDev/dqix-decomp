@@ -64,20 +64,20 @@ extern "C" void OpenMenuLayoutWindow_020813ec(void*, int);
 extern "C" void SetNameTextSizes_ov003_02160794(Struct_ov003_021666c4_2*);
 
 // USA: RefreshVisitWorldList_ov003_021666c4
-extern "C" ARM void RefreshVisitWorldList_ov003_021666c4(Struct_ov003_021666c4_2* menu) {
-    MenuLayout_02080cc0* menuLayout = menu->pMenuLayout_324_;
+extern "C" ARM void RefreshVisitWorldList_ov003_021666c4(Struct_ov003_021666c4_2* pattyMenu) {
+    MenuLayout_02080cc0* menuLayout = pattyMenu->pMenuLayout_324_;
     HideMenuLayoutWindowTexts_02080b54(menuLayout, 16);
     int textId = 69;
     func_0202ae18();
-    menu->firstNameTextId_4bd_ = textId;
-    int entryIndex = menu->pageIndex_4a0_ * 4;
+    pattyMenu->firstNameTextId_4bd_ = textId;
+    int entryIndex = pattyMenu->pageIndex_4a0_ * 4;
     int pageEndIndex = entryIndex + 4;
     for (; entryIndex < pageEndIndex; textId = (Type_ov003_021666c4)(textId + 1), entryIndex++) {
         int color = 15;
         if (textId == menuLayout->cursorTextId_36_) color = 10;
         SetMenuLayoutTextColor_02080cc0(menuLayout, textId, color);
-        Struct_ov003_021666c4* entry = &menu->entries_0_[entryIndex];
-        if (entry->isListed_0_7_ && entryIndex < menu->entryCount_226_) {
+        Struct_ov003_021666c4* entry = &pattyMenu->entries_0_[entryIndex];
+        if (entry->isListed_0_7_ && entryIndex < pattyMenu->entryCount_226_) {
             char* name;
             int freeSlotCount;
             if (entry->isFound_0_0_) {
@@ -103,12 +103,12 @@ extern "C" ARM void RefreshVisitWorldList_ov003_021666c4(Struct_ov003_021666c4_2
             SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)menuLayout, (Type_ov003_021666c4)(textId + 4), freeSlotCount);
 #endif
         } else {
-            int emptyText = ((int)((StringList*)(&menu->stringList_2dc_))->GetString(30000));
+            int emptyText = ((int)((StringList*)(&pattyMenu->stringList_2dc_))->GetString(30000));
             SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menuLayout, (Type_ov003_021666c4)textId, emptyText);
         }
         ShowMenuLayoutText_02080b40(menuLayout, textId);
     }
-    SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)menuLayout, 201, menu->pageIndex_4a0_ + 1);
+    SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)menuLayout, 201, pattyMenu->pageIndex_4a0_ + 1);
     SetMenuLayoutTextValue_02080fa8((MenuLayout_02080fa8*)menuLayout, 202, 2);
     ShowMenuLayoutText_02080b40(menuLayout, 200);
     ShowMenuLayoutText_02080b40(menuLayout, 201);
@@ -116,6 +116,6 @@ extern "C" ARM void RefreshVisitWorldList_ov003_021666c4(Struct_ov003_021666c4_2
     SetMenuLayoutWindowTransparent_02081198((MenuLayout_02081198*)menuLayout, 16, 1);
     SetMenuLayoutWindowFrameless_02081164((MenuLayout_02081164*)menuLayout, 16, 1);
     OpenMenuLayoutWindow_020813ec(menuLayout, 16);
-    menu->flags_464_ |= 0xd00000;
-    SetNameTextSizes_ov003_02160794(menu);
+    pattyMenu->flags_464_ |= 0xd00000;
+    SetNameTextSizes_ov003_02160794(pattyMenu);
 }

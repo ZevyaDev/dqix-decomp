@@ -71,7 +71,7 @@ extern "C" Struct_ov017_021c5c5c* func_ov017_021b8478(Struct_ov017_021c5c5c_2* b
 extern "C" Struct_ov017_021c5c5c_6* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
 extern "C" unsigned char IsOnLadder_02039d7c(char* object);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5* queue, int type);
-extern "C" void func_ov017_021ab010(void* arg0, int arg1);
+extern "C" void EndDeadPartyMenuTask_ov017_021ab010(void* task, int isMusicRestartAllowed);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 
 // USA: TryJoinFieldBattle_ov017_021c5c5c
@@ -128,7 +128,7 @@ extern "C" ARM int TryJoinFieldBattle_ov017_021c5c5c(int protagonistObjectIndex,
         return 0;
     }
     if (deadPartyMenuTask->isRunning_3_ != 0 && deadPartyMenuTask->isFinished_1_ == 0) {
-        func_ov017_021ab010(deadPartyMenuTask, 0);
+        EndDeadPartyMenuTask_ov017_021ab010(deadPartyMenuTask, 0);
     } else if (!IsQueueEmpty_02046b08((void**)queue)) {
         return 0;
     }

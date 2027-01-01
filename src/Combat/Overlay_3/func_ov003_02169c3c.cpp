@@ -46,31 +46,31 @@ extern "C" void BuildBankAmountText_ov003_02169d10(void* bank, void* buffer, int
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
 
-// USA: func_ov003_02169c3c
-extern "C" ARM void func_ov003_02169c3c(char* arg0) {
-    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(arg0 + Enum_ov003_02169c3c_228), 0, 2);
+// USA: OpenBankAmountWindow_ov003_02169c3c
+extern "C" ARM void OpenBankAmountWindow_ov003_02169c3c(char* bank) {
+    SetNextTextWindowBGLayer_0205de24((struct TextWindowManager_0205de24_2*)(bank + Enum_ov003_02169c3c_228), 0, 2);
 
-    *(short*)(arg0 + Enum_ov003_02169c3c_388) = 0xe;
-    *(short*)(arg0 + Enum_ov003_02169c3c_390) = 7;
-    *(short*)(arg0 + Enum_ov003_02169c3c_392) = 0x11;
-    *(short*)(arg0 + Enum_ov003_02169c3c_394) = 7;
-    *(short*)(arg0 + Enum_ov003_02169c3c_396) = 8;
-    *(short*)(arg0 + Enum_ov003_02169c3c_398) = 0x10;
-    *(short*)(arg0 + Enum_ov003_02169c3c_400) = 0xc;
-    *(short*)(arg0 + Enum_ov003_02169c3c_402) = 0xe;
+    *(short*)(bank + Enum_ov003_02169c3c_388) = 0xe;
+    *(short*)(bank + Enum_ov003_02169c3c_390) = 7;
+    *(short*)(bank + Enum_ov003_02169c3c_392) = 0x11;
+    *(short*)(bank + Enum_ov003_02169c3c_394) = 7;
+    *(short*)(bank + Enum_ov003_02169c3c_396) = 8;
+    *(short*)(bank + Enum_ov003_02169c3c_398) = 0x10;
+    *(short*)(bank + Enum_ov003_02169c3c_400) = 0xc;
+    *(short*)(bank + Enum_ov003_02169c3c_402) = 0xe;
 
-    arg0[Enum_ov003_02169c3c_405] = 2;
-    arg0[Enum_ov003_02169c3c_409] = 1;
-    arg0[Enum_ov003_02169c3c_1262] = 3;
+    bank[Enum_ov003_02169c3c_405] = 2;
+    bank[Enum_ov003_02169c3c_409] = 1;
+    bank[Enum_ov003_02169c3c_1262] = 3;
 
-    memset(*(void**)(arg0 + 0x7c), 0, Enum_ov003_02169c3c_2400);
-    BuildBankAmountText_ov003_02169d10(arg0, *(void**)(arg0 + 0x7c), 0);
+    memset(*(void**)(bank + 0x7c), 0, Enum_ov003_02169c3c_2400);
+    BuildBankAmountText_ov003_02169d10(bank, *(void**)(bank + 0x7c), 0);
 #if defined(jpn)
-    OpenTextWindow_0205d304(arg0 + Enum_ov003_02169c3c_228, *(void**)(arg0 + 0x7c), 0, 0, 0, 1, 0);
+    OpenTextWindow_0205d304(bank + Enum_ov003_02169c3c_228, *(void**)(bank + 0x7c), 0, 0, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(arg0 + Enum_ov003_02169c3c_228, *(void**)(arg0 + 0x7c), 0, 0, 0, 0, 0, 1);
+    OpenTextWindow_0205d304(bank + Enum_ov003_02169c3c_228, *(void**)(bank + 0x7c), 0, 0, 0, 0, 0, 1);
 #endif
 
-    struct TextWindow_0205d0e0* var0 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)(arg0 + Enum_ov003_02169c3c_228), 2);
-    *((unsigned char*)var0 + 0xc6) = 0;
+    struct TextWindow_0205d0e0* amountWindow = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)(bank + Enum_ov003_02169c3c_228), 2);
+    *((unsigned char*)amountWindow + 0xc6) = 0;
 }

@@ -9,12 +9,12 @@ struct Struct_ov031_0224e540_2 {
 
 extern struct Struct_ov031_0224e540_2 gIsWirelessSendInitialized_ov031_0224e540;
 
-// USA: func_ov031_0220ef9c
-extern "C" ARM void func_ov031_0220ef9c(char *arg0) {
-    Type_ov031_0220ef9c var0 = gIsWirelessSendInitialized_ov031_0224e540.pReceiveCallback_28_;
-    if (var0 == 0) {
+// USA: PassFrameToReceiveCallback_ov031_0220ef9c
+extern "C" ARM void PassFrameToReceiveCallback_ov031_0220ef9c(char *receiveBuffer) {
+    Type_ov031_0220ef9c receiveCallback = gIsWirelessSendInitialized_ov031_0224e540.pReceiveCallback_28_;
+    if (receiveCallback == 0) {
         return;
     }
-    unsigned short var1 = *(unsigned short*)(arg0 + 0x6);
-    var0(arg0 + 0x1e, arg0 + 0x18, arg0 + 0x2c, var1);
+    unsigned short frameBodyLength = *(unsigned short*)(receiveBuffer + 0x6);
+    receiveCallback(receiveBuffer + 0x1e, receiveBuffer + 0x18, receiveBuffer + 0x2c, frameBodyLength);
 }

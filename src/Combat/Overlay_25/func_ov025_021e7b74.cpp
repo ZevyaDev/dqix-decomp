@@ -31,7 +31,7 @@ extern "C" void SetFacingInstantly_02033874(Struct_02033834*, int);
 extern "C" unsigned char* GetCombatantSlots_ov000_02163524(void*);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" int GetCombatantCell_020493a4(unsigned char*);
-extern "C" void func_ov000_02167fb0(void*, GameObject*);
+extern "C" void AssignFreeCellToCombatant_ov000_02167fb0(void*, GameObject*);
 extern "C" void ClearCombatantEffectSlot_020d7334(unsigned char*, int);
 
 // USA: RunBACTReloadEnemiesCommand_ov025_021e7b74
@@ -95,7 +95,7 @@ extern "C" ARM int RunBACTReloadEnemiesCommand_ov025_021e7b74(void*, void*, void
     for (int i = 0; i < enemyCount; ++placedEnemyIndex, ++i) {
         GameObject* placedEnemy = GetEnemyByIndex_0200fea4(gameState, *placedEnemyIndex);
         if (placedEnemy && GetCombatantCell_020493a4((unsigned char*)placedEnemy) == 0xff) {
-            func_ov000_02167fb0(battleScene, placedEnemy);
+            AssignFreeCellToCombatant_ov000_02167fb0(battleScene, placedEnemy);
             ClearCombatantEffectSlot_020d7334(combatantSlots, *placedEnemyIndex);
         }
     }

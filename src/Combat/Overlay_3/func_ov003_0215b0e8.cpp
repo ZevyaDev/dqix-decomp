@@ -23,40 +23,40 @@ extern "C" int IsJinglePlaying_0209ca2c(void*);
 
 extern unsigned char gMusicManager_02109bf4;
 
-// USA: func_ov003_0215b0e8
-extern "C" ARM void func_ov003_0215b0e8(void* arg0) {
-    unsigned char* var0 = (unsigned char*)arg0;
+// USA: UpdateChurchRevivalMessage_ov003_0215b0e8
+extern "C" ARM void UpdateChurchRevivalMessage_ov003_0215b0e8(void* church) {
+    unsigned char* churchBytes = (unsigned char*)church;
     GameState::GetInstance();
-    unsigned char* var1 = (unsigned char*)GetMessageWindow_020421a0();
-    unsigned char var2 = *(unsigned char*)(var0 + 0x580);
+    unsigned char* messageWindow = (unsigned char*)GetMessageWindow_020421a0();
+    unsigned char step = *(unsigned char*)(churchBytes + 0x580);
 
-    if (var2 == 0) {
-        if (*(unsigned char*)(var0 + 0x59d) != 0) return;
+    if (step == 0) {
+        if (*(unsigned char*)(churchBytes + 0x59d) != 0) return;
 
-        void* var3 = ((void*)((StringList*)((Struct_0201099c_3*)(var0 + 0x64)))->GetString(0x44c));
-        if (var3 != 0 && strlen((char*)var3) != 0) {
-            *(int*)(var1 + Enum_ov003_0215b0e8_2456) = 1;
-            void* var4 = ((void*)((StringList*)((Struct_0201099c_3*)(var0 + 0x64)))->GetString(0x44c));
-            StartChurchMessage_ov003_02159250(arg0, var4);
+        void* text = ((void*)((StringList*)((Struct_0201099c_3*)(churchBytes + 0x64)))->GetString(0x44c));
+        if (text != 0 && strlen((char*)text) != 0) {
+            *(int*)(messageWindow + Enum_ov003_0215b0e8_2456) = 1;
+            void* messageText = ((void*)((StringList*)((Struct_0201099c_3*)(churchBytes + 0x64)))->GetString(0x44c));
+            StartChurchMessage_ov003_02159250(church, messageText);
         } else {
-            CloseMessageWindow_02043124(var1);
+            CloseMessageWindow_02043124(messageWindow);
         }
-        *(unsigned char*)(var0 + 0x580) = *(unsigned char*)(var0 + 0x580) + 1;
+        *(unsigned char*)(churchBytes + 0x580) = *(unsigned char*)(churchBytes + 0x580) + 1;
     }
 
-    if (var2 == 1) {
-        if (*(int*)(var1 + Enum_ov003_0215b0e8_2456) != 0) return;
+    if (step == 1) {
+        if (*(int*)(messageWindow + Enum_ov003_0215b0e8_2456) != 0) return;
         QueueJingle_0209c830((MusicManager_02109bf4_2*)&gMusicManager_02109bf4, 0x3b);
-        *(unsigned char*)(var0 + 0x580) = *(unsigned char*)(var0 + 0x580) + 1;
+        *(unsigned char*)(churchBytes + 0x580) = *(unsigned char*)(churchBytes + 0x580) + 1;
     }
 
-    if (var2 != 2) return;
+    if (step != 2) return;
 
-    if (*(int*)(var1 + Enum_ov003_0215b0e8_2464) == 3) {
-        *(unsigned char*)(var1 + 0x1000 + Enum_ov003_0215b0e8_2478) = 0;
+    if (*(int*)(messageWindow + Enum_ov003_0215b0e8_2464) == 3) {
+        *(unsigned char*)(messageWindow + 0x1000 + Enum_ov003_0215b0e8_2478) = 0;
     }
     if (IsJinglePlaying_0209ca2c(&gMusicManager_02109bf4) == 0) {
-        *(unsigned char*)(var0 + 0x588) = 1;
-        *(unsigned char*)(var0 + 0x580) = 0;
+        *(unsigned char*)(churchBytes + 0x588) = 1;
+        *(unsigned char*)(churchBytes + 0x580) = 0;
     }
 }

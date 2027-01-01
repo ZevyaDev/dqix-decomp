@@ -7,12 +7,12 @@ struct Struct_ov017_0219dc90_4 {
 	int loadTaskId_c_;
 };
 
-// USA: func_ov017_021b4760
-extern "C" ARM void func_ov017_021b4760(struct Struct_ov017_0219dc90_4* arg0) {
-	int var0 = (int)BackgroundLoader::GetInstance();
-	if (arg0->loadTaskId_c_ <= -1) {
+// USA: CancelZoneMonsterLoadTask_ov017_021b4760
+extern "C" ARM void CancelZoneMonsterLoadTask_ov017_021b4760(struct Struct_ov017_0219dc90_4* task) {
+	int loader = (int)BackgroundLoader::GetInstance();
+	if (task->loadTaskId_c_ <= -1) {
 		return;
 	}
-	((BackgroundLoader*)(var0))->RemoveTask((int)(arg0->loadTaskId_c_));
-	arg0->loadTaskId_c_ = -1;
+	((BackgroundLoader*)(loader))->RemoveTask((int)(task->loadTaskId_c_));
+	task->loadTaskId_c_ = -1;
 }

@@ -19,7 +19,7 @@ struct Struct_ov031_02208400 {
 };
 
 extern "C" void ConvertBytesToBigNumber_ov031_0220c8d0(unsigned short*, unsigned char*, int, int);
-extern "C" void func_ov031_0220c92c(unsigned char*, unsigned short*, int, int);
+extern "C" void ConvertBigNumberToBytes_ov031_0220c92c(unsigned char*, unsigned short*, int, int);
 extern "C" unsigned int ApplySSLCalculationPriority_ov031_02207cf0();
 extern "C" void RestoreContextPriority_ov031_02207d3c(unsigned int);
 extern "C" void RaiseBigNumberToPower_ov031_0220c2bc(unsigned short*, unsigned short*, unsigned short*, int, unsigned short*);
@@ -54,7 +54,7 @@ extern "C" ARM int VerifyCertificateSignature_ov031_02208400(Struct_ov031_022084
 	RaiseBigNumberToPower_ov031_0220c2bc(decryptedWords, signatureWords, exponentWords, wordCount, modulusWords);
 	RestoreContextPriority_ov031_02207d3c(priorPriority);
 	decryptedBytes = (unsigned char*)signatureWords;
-	func_ov031_0220c92c(decryptedBytes, decryptedWords, issuerKey->modulusLength_4_, wordCount);
+	ConvertBigNumberToBytes_ov031_0220c92c(decryptedBytes, decryptedWords, issuerKey->modulusLength_4_, wordCount);
 	verifyResult = 0;
 	if (decryptedBytes[0] != 0 || decryptedBytes[1] != 1) {
 		verifyResult = 2;

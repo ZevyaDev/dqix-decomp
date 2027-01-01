@@ -7,7 +7,7 @@ enum { Enum_020aca30_14076 = 0x36fc };
 #endif
 #include "GameState/GameState.h"
 
-extern "C" void func_020ae074(void* arg0);
+extern "C" void DrawStarflightCarsAndShadows_020ae074(void* starflight);
 struct Struct_0200ffd0;
 extern "C" void* GetStarflight_0200ffd0(struct Struct_0200ffd0* gameState);
 struct QueueNode_02015438;
@@ -29,5 +29,5 @@ extern "C" ARM void DrawStarflight_020aca30(struct Struct_020aca30* gameResource
     if (queueHeadType == 0xa) {
         if (*((unsigned char*)queueHead + 3) != 0) return;
     }
-    func_020ae074(starflight);
+    DrawStarflightCarsAndShadows_020ae074(starflight);
 }

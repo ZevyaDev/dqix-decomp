@@ -23,25 +23,25 @@ struct Struct_ov017_021cc97c {
     unsigned char unknown_1_[3];
     unsigned short memberIndex_4_;
     unsigned short takenVocations_6_;
-    unsigned char unknown_8_[12];
+    unsigned char revocationCounts_8_[12];
 };
 
-// USA: func_ov017_021cc97c
-extern "C" ARM void func_ov017_021cc97c(int arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg0);
-    if (var1 == NULL) return;
-    int var2 = func_02053c6c((unsigned char*)var1);
-    if (var2 == 0) return;
+// USA: SendPartyMemberTakenVocationsAndRevocationCounts_ov017_021cc97c
+extern "C" ARM void SendPartyMemberTakenVocationsAndRevocationCounts_ov017_021cc97c(int memberIndex) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (partyMember == NULL) return;
+    int memberData = func_02053c6c((unsigned char*)partyMember);
+    if (memberData == 0) return;
 
-    void* var3 = func_0202ae24();
-    Struct_ov017_021cc97c var4;
-    var4.kind_0_ = 0xb;
-    var4.memberIndex_4_ = (unsigned short)arg0;
-    var4.takenVocations_6_ = *(unsigned short*)((char*)var2 + Enum_ov017_021cc97c_2388);
-    int var5;
-    for (var5 = 0; var5 < 12; var5++) {
-        var4.unknown_8_[var5] = *(unsigned char*)((char*)var2 + (var5 + 1) + 0x186);
+    void* packetQueue = func_0202ae24();
+    Struct_ov017_021cc97c packet;
+    packet.kind_0_ = 0xb;
+    packet.memberIndex_4_ = (unsigned short)memberIndex;
+    packet.takenVocations_6_ = *(unsigned short*)((char*)memberData + Enum_ov017_021cc97c_2388);
+    int i;
+    for (i = 0; i < 12; i++) {
+        packet.revocationCounts_8_[i] = *(unsigned char*)((char*)memberData + (i + 1) + 0x186);
     }
-    QueueOutgoingPacket_0205e330(var3, &var4, 0);
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

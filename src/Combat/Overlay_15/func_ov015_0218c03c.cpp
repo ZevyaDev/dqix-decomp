@@ -21,7 +21,7 @@ struct Struct_ov005_021556e4
 struct Struct_ov015_0218c03c
 {
     char unknown_0_[0x4c];
-    char unknown_4c_[0x18];
+    char itemTable_4c_[0x18];
 };
 
 struct Struct_ov015_0218c03c_2
@@ -36,12 +36,12 @@ struct Struct_ov015_0218c03c_2
 
 struct Struct_ov015_02193cd4
 {
-    char unknown_0_[8];
+    char extension_0_[8];
 };
 
 struct Struct_ov015_02193ce5
 {
-    char unknown_0_[10];
+    char letters_0_[10];
 };
 
 extern "C" Struct_ov005_021556e4* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
@@ -53,16 +53,16 @@ extern const char gCharacterTextureExtension_ov015_02193fe4[];
 extern const char gDollPartFileNameFormat_ov015_02193fea[];
 extern const char gCharacterPartFileNameFormat_ov015_02193ffa[];
 
-// USA: func_ov015_0218c03c
-extern "C" ARM bool func_ov015_0218c03c(Struct_ov015_0218c03c_2* arg0, char* arg1, unsigned int arg2, int arg3)
+// USA: FormatViewerPartFileName_ov015_0218c03c
+extern "C" ARM bool FormatViewerPartFileName_ov015_0218c03c(Struct_ov015_0218c03c_2* model, char* fileName, unsigned int partIndex, int isPCModel)
 {
-    Struct_ov005_021556e4* var0 = FindItemData_020dedd0((ItemTable_0201099c_10*)&arg0->pScene_0_->unknown_4c_, (short)arg0->pItemIds_20_[arg2]);
-    Struct_ov005_021556e4* var1 = FindItemData_020dedd0((ItemTable_0201099c_10*)&arg0->pScene_0_->unknown_4c_, (short)arg0->pItemIds_20_[7]);
-    int var2 = GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)var0, arg0->gender_3b_);
-    Struct_ov015_02193cd4 var3 = gCharacterModelExtension_ov015_02193cd4;
-    char var4[2] = {0};
-    char var5[2] = {0};
-    switch (arg2)
+    Struct_ov005_021556e4* itemData = FindItemData_020dedd0((ItemTable_0201099c_10*)&model->pScene_0_->itemTable_4c_, (short)model->pItemIds_20_[partIndex]);
+    Struct_ov005_021556e4* helmetItemData = FindItemData_020dedd0((ItemTable_0201099c_10*)&model->pScene_0_->itemTable_4c_, (short)model->pItemIds_20_[7]);
+    int graphicNumber = GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)itemData, model->gender_3b_);
+    Struct_ov015_02193cd4 fileExtension = gCharacterModelExtension_ov015_02193cd4;
+    char variantSuffix[2] = {0};
+    char emptySuffix[2] = {0};
+    switch (partIndex)
     {
     case 0:
     case 1:
@@ -70,37 +70,37 @@ extern "C" ARM bool func_ov015_0218c03c(Struct_ov015_0218c03c_2* arg0, char* arg
     default:
         break;
     case 4:
-        strcpy(var3.unknown_0_, gCharacterTextureExtension_ov015_02193fe4);
-        var4[0] = 'a';
-        var4[1] = 0;
-        var2 += arg0->unknown_3c_;
+        strcpy(fileExtension.extension_0_, gCharacterTextureExtension_ov015_02193fe4);
+        variantSuffix[0] = 'a';
+        variantSuffix[1] = 0;
+        graphicNumber += model->unknown_3c_;
         break;
     case 3:
-        var4[0] = 'a';
-        var4[1] = 0;
-        if (var1 != NULL && var1->itemId_18_ > -1)
+        variantSuffix[0] = 'a';
+        variantSuffix[1] = 0;
+        if (helmetItemData != NULL && helmetItemData->itemId_18_ > -1)
         {
-            int var6 = (int)GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)var1, arg0->gender_3b_) / 100;
-            if ((unsigned int)var6 >= 10)
+            int helmetGraphicGroup = (int)GetItemGraphicNumber_020de234((ItemData_02015ef4_4*)helmetItemData, model->gender_3b_) / 100;
+            if ((unsigned int)helmetGraphicGroup >= 10)
                 return false;
-            Struct_ov015_02193ce5 var7 = gViewerHairModelVariantLetterTable_ov015_02193ce5;
-            char var8 = var7.unknown_0_[var6];
-            if (var8 == 0)
+            Struct_ov015_02193ce5 hairVariantLetters = gViewerHairModelVariantLetterTable_ov015_02193ce5;
+            char hairVariantLetter = hairVariantLetters.letters_0_[helmetGraphicGroup];
+            if (hairVariantLetter == 0)
                 return false;
-            var4[0] = var8;
-            if (var6 == 3 && arg0->gender_3b_ == 0 && var0->itemId_18_ == 0x2329)
-                var4[0] = 'f';
+            variantSuffix[0] = hairVariantLetter;
+            if (helmetGraphicGroup == 3 && model->gender_3b_ == 0 && itemData->itemId_18_ == 0x2329)
+                variantSuffix[0] = 'f';
         }
         break;
     case 5:
     case 6:
-        if (arg3)
-            strcpy(var3.unknown_0_, gCharacterTextureExtension_ov015_02193fe4);
+        if (isPCModel)
+            strcpy(fileExtension.extension_0_, gCharacterTextureExtension_ov015_02193fe4);
         break;
     }
-    if (arg3 == 0)
-        sprintf(arg1, gDollPartFileNameFormat_ov015_02193fea, (char)var0->unknown_12_4_, var2, var4, var5, var3.unknown_0_);
+    if (isPCModel == 0)
+        sprintf(fileName, gDollPartFileNameFormat_ov015_02193fea, (char)itemData->unknown_12_4_, graphicNumber, variantSuffix, emptySuffix, fileExtension.extension_0_);
     else
-        sprintf(arg1, gCharacterPartFileNameFormat_ov015_02193ffa, (char)var0->unknown_12_4_, var2, var4, var5, var3.unknown_0_);
+        sprintf(fileName, gCharacterPartFileNameFormat_ov015_02193ffa, (char)itemData->unknown_12_4_, graphicNumber, variantSuffix, emptySuffix, fileExtension.extension_0_);
     return true;
 }

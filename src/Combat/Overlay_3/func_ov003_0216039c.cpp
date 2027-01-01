@@ -44,7 +44,7 @@ struct Struct_ov003_0216039c {
     char unknown_0_[Enum_ov003_0216039c_804];
     MenuLayout_0207fdcc_2* pMenuLayout_324_;
     char unknown_328_[Enum_ov003_0216039c_820 - Enum_ov003_0216039c_808];
-    char unknown_334_[Enum_ov003_0216039c_908 - Enum_ov003_0216039c_820];
+    char spriteSet_334_[Enum_ov003_0216039c_908 - Enum_ov003_0216039c_820];
     SpriteList_0205a254* pAllocatedSpriteList_38c_;
     YesNoWindow_020e28dc* pYesNoWindow_390_;
     char unknown_394_[Enum_ov003_0216039c_1120 - Enum_ov003_0216039c_916];
@@ -55,38 +55,38 @@ struct Struct_ov003_0216039c {
     short activeWindowId_488_;
 };
 
-// USA: func_ov003_0216039c
-extern "C" ARM void func_ov003_0216039c(Struct_ov003_0216039c* arg0) {
-    if (arg0->pCursorTextId_470_ == NULL || arg0->activeWindowId_488_ < 0 || arg0->pMenuLayout_324_ == NULL) {
+// USA: DrawPattyPavoMenuCursor_ov003_0216039c
+extern "C" ARM void DrawPattyPavoMenuCursor_ov003_0216039c(Struct_ov003_0216039c* pattyMenu) {
+    if (pattyMenu->pCursorTextId_470_ == NULL || pattyMenu->activeWindowId_488_ < 0 || pattyMenu->pMenuLayout_324_ == NULL) {
         return;
     }
-    unsigned char* var0 = FindMenuLayoutWindow_02081da8(arg0->pMenuLayout_324_, arg0->activeWindowId_488_);
-    if (var0 == NULL) {
+    unsigned char* textWindow = FindMenuLayoutWindow_02081da8(pattyMenu->pMenuLayout_324_, pattyMenu->activeWindowId_488_);
+    if (textWindow == NULL) {
         return;
     }
-    if (arg0->pYesNoWindow_390_ != NULL && IsYesNoWindowOpen_020e28dc(arg0->pYesNoWindow_390_) != 0) {
-        ((OBJSpriteSet::List*)(arg0->pAllocatedSpriteList_38c_))->SetSpriteOBJIndex(0, 0);
-        ((OBJSpriteSet*)(arg0->unknown_334_))->DrawAll();
+    if (pattyMenu->pYesNoWindow_390_ != NULL && IsYesNoWindowOpen_020e28dc(pattyMenu->pYesNoWindow_390_) != 0) {
+        ((OBJSpriteSet::List*)(pattyMenu->pAllocatedSpriteList_38c_))->SetSpriteOBJIndex(0, 0);
+        ((OBJSpriteSet*)(pattyMenu->spriteSet_334_))->DrawAll();
         return;
     }
-    if (IsTextWindowOpen_0204c7e0(var0) == 0) {
+    if (IsTextWindowOpen_0204c7e0(textWindow) == 0) {
         return;
     }
-    short var1;
-    short var2;
-    GetMenuLayoutTextPosition_020809c4(arg0->pMenuLayout_324_, arg0->activeWindowId_488_, *arg0->pCursorTextId_470_, &var1, &var2);
-    var1 -= 0x10;
-    var2 -= 3;
-    ((OBJSpriteSet::List*)(arg0->pAllocatedSpriteList_38c_))->PlaySpriteAnimation(0);
-    Sprite_0205a254_2* var3 = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(arg0->pAllocatedSpriteList_38c_))->GetSprite(0));
-    if (var3 != NULL) {
-        var3->flags_15_ |= 8;
+    short x;
+    short y;
+    GetMenuLayoutTextPosition_020809c4(pattyMenu->pMenuLayout_324_, pattyMenu->activeWindowId_488_, *pattyMenu->pCursorTextId_470_, &x, &y);
+    x -= 0x10;
+    y -= 3;
+    ((OBJSpriteSet::List*)(pattyMenu->pAllocatedSpriteList_38c_))->PlaySpriteAnimation(0);
+    Sprite_0205a254_2* sprite = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(pattyMenu->pAllocatedSpriteList_38c_))->GetSprite(0));
+    if (sprite != NULL) {
+        sprite->flags_15_ |= 8;
     }
-    var3 = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(arg0->pAllocatedSpriteList_38c_))->GetSprite(1));
-    if (var3 != NULL) {
-        var3->flags_15_ &= ~8;
+    sprite = ((Sprite_0205a254_2*)((OBJSpriteSet::List*)(pattyMenu->pAllocatedSpriteList_38c_))->GetSprite(1));
+    if (sprite != NULL) {
+        sprite->flags_15_ &= ~8;
     }
-    ((OBJSpriteSet::List*)((SpriteList_0205a330*)arg0->pAllocatedSpriteList_38c_))->UpdateAll(arg0->ticks_460_);
-    SetSpriteDrawPosition_020e27ec(arg0->pAllocatedSpriteList_38c_, 0, var1, var2);
-    ((OBJSpriteSet*)(arg0->unknown_334_))->DrawAll();
+    ((OBJSpriteSet::List*)((SpriteList_0205a330*)pattyMenu->pAllocatedSpriteList_38c_))->UpdateAll(pattyMenu->ticks_460_);
+    SetSpriteDrawPosition_020e27ec(pattyMenu->pAllocatedSpriteList_38c_, 0, x, y);
+    ((OBJSpriteSet*)(pattyMenu->spriteSet_334_))->DrawAll();
 }

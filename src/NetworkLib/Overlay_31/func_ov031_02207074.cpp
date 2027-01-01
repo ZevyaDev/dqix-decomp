@@ -9,7 +9,7 @@ struct Struct_ov031_02207074 {
 	char unknown_0_[0xf8];
 	unsigned int readLength_f8_;
 	char unknown_fc_[0x104 - 0xfc];
-	Struct_ov031_02207074_2* pFirstDatagram_104_;
+	Struct_ov031_02207074_2* pFirstPacket_104_;
 };
 
 struct Struct_ov031_02206fa4 {
@@ -28,7 +28,7 @@ extern "C" ARM int GetReadableSocketDataLength_ov031_02207074(Struct_ov031_02206
 	if (receiveWorker) {
 		signed char socketType = socket->socketType_73_;
 		if (socketType == 1) {
-			Struct_ov031_02207074_2* firstDatagram = receiveWorker->pFirstDatagram_104_;
+			Struct_ov031_02207074_2* firstDatagram = receiveWorker->pFirstPacket_104_;
 			if (firstDatagram) readableLength = firstDatagram->length_4_;
 		} else if (socketType == 0 || socketType == 4) {
 			readableLength = socket->receivedLength_44_ - receiveWorker->readLength_f8_;

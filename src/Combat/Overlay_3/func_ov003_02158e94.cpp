@@ -4,17 +4,15 @@
 #define data_ov015_02193d2c data_ov015_0219485c
 #define data_ov015_02193d38 data_ov015_02194868
 #define data_ov027_021dd8e0 data_ov027_021de1a0
-#define func_ov014_0218854c func_ov014_0218942c
-#define func_ov014_021885bc func_ov014_0218948c
 #else
 #define R(j,u) (u)
 #endif
 #include <globaldefs.h>
 
 struct Struct_ov003_02158e94_2;
-extern "C" int func_ov003_0215c300(struct Struct_ov003_02158e94_2* arg0, int arg1);
+extern "C" int CountDownChurchWaitTicks_ov003_0215c300(struct Struct_ov003_02158e94_2* church, int tickCount);
 extern "C" void UpdateChurchFontLoad_ov003_02159464(void* church);
-extern "C" void func_ov003_0215c510(void* arg0);
+extern "C" void CloseChurchOnHostDisconnect_ov003_0215c510(void* church);
 
 struct YesNoWindow_020e28dc;
 extern "C" int IsYesNoWindowOpen_020e28dc(struct YesNoWindow_020e28dc* yesNoWindow);
@@ -38,7 +36,7 @@ extern "C" void UpdateChurchMemberService_ov003_0215a740(void* church, int unuse
 extern "C" void UpdateChurchFarewell_ov003_0215af00(void* church);
 extern "C" void UpdateChurchPowerOffMessage_ov003_0215b1dc(void* church, int tickCount);
 extern "C" void UpdateChurchBlessing_ov003_0215af9c(void* church);
-extern "C" void func_ov003_0215b0e8(void* arg0);
+extern "C" void UpdateChurchRevivalMessage_ov003_0215b0e8(void* church);
 extern "C" void RefreshChurchWindows_ov003_0215c0ec(void* church);
 
 struct Struct_ov003_02158e94 {
@@ -46,7 +44,7 @@ struct Struct_ov003_02158e94 {
     unsigned char windowManager_f4_[0x4];
     unsigned char touchCursor_f8_[0x478];
     struct YesNoWindow_020e28dc* pYesNoWindow_570_;
-    int ticks_574_;
+    int tickCount_574_;
     unsigned char unknown_578_[0xa];
     unsigned char cursorChange_582_;
     unsigned char unknown_583_[0x4];
@@ -62,16 +60,16 @@ extern "C" ARM int UpdateChurch_ov003_02158e94(struct Struct_ov003_02158e94* chu
         return 1;
     }
 
-    church->ticks_574_ = tickCount;
+    church->tickCount_574_ = tickCount;
 
-    if (func_ov003_0215c300((struct Struct_ov003_02158e94_2*)church, tickCount) != 0) {
+    if (CountDownChurchWaitTicks_ov003_0215c300((struct Struct_ov003_02158e94_2*)church, tickCount) != 0) {
         return 0;
     }
 
     UpdateChurchFontLoad_ov003_02159464(church);
 
     if ((church->flags_59f_ & 8) && !(church->flags_59f_ & 0x10)) {
-        func_ov003_0215c510(church);
+        CloseChurchOnHostDisconnect_ov003_0215c510(church);
         return 0;
     }
 
@@ -118,7 +116,7 @@ extern "C" ARM int UpdateChurch_ov003_02158e94(struct Struct_ov003_02158e94* chu
         UpdateChurchBlessing_ov003_0215af9c(church);
         break;
     case 12:
-        func_ov003_0215b0e8(church);
+        UpdateChurchRevivalMessage_ov003_0215b0e8(church);
         break;
     }
 

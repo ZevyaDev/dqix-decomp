@@ -13,28 +13,28 @@ extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, 
 
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 
-// USA: func_ov017_02191bdc
-extern "C" ARM void func_ov017_02191bdc(unsigned char* arg0, int arg1) {
-	GameState* var0 = GameState::GetInstance();
-	GameObject* var1 = var0->GetUnknownGameObject();
-	if (!var1) return;
-	if (*(short*)((char*)var1 + 0xac) != 0) return;
-	if (var1->obj3D_.GetFlag(0x8000000) != 0) return;
-	if (arg1 == 0) {
-		unsigned char* var2 = (unsigned char*)GetZoneEntry_0200fd0c(var0);
-		unsigned char* var3 = *(unsigned char**)(arg0 + Enum_ov017_02191bdc_14092);
-		if (var3[2] != 0) return;
-		if (var2[2] != 0) return;
+// USA: RevivePendingPartyMembers_ov017_02191bdc
+extern "C" ARM void RevivePendingPartyMembers_ov017_02191bdc(unsigned char* gameResources, int isZoneSwitch) {
+	GameState* gameState = GameState::GetInstance();
+	GameObject* currentLeader = gameState->GetUnknownGameObject();
+	if (!currentLeader) return;
+	if (*(short*)((char*)currentLeader + 0xac) != 0) return;
+	if (currentLeader->obj3D_.GetFlag(0x8000000) != 0) return;
+	if (isZoneSwitch == 0) {
+		unsigned char* zoneEntry = (unsigned char*)GetZoneEntry_0200fd0c(gameState);
+		unsigned char* zoneLoadTask = *(unsigned char**)(gameResources + Enum_ov017_02191bdc_14092);
+		if (zoneLoadTask[2] != 0) return;
+		if (zoneEntry[2] != 0) return;
 	}
-	unsigned char* var4 = arg0 + Enum_ov017_02191bdc_156 + Enum_ov017_02191bdc_17408;
-	for (int var5 = 0; var5 < 4; var4 += 4, var5++) {
-		if (var4[0] == 0) continue;
-		GameObject* var6 = GetPartyMemberBaseByIndex_0200ff1c(var0, var5);
-		if (var6 != NULL) {
-			RevivePartyMemberFromCoffin_02053fe4(var6, *(short*)(var4 + 2), 1);
-			QueuePartyMemberStatusPacket_ov017_021c9e00(var5, 1, 0, 1);
+	unsigned char* pendingRevival = gameResources + Enum_ov017_02191bdc_156 + Enum_ov017_02191bdc_17408;
+	for (int i = 0; i < 4; pendingRevival += 4, i++) {
+		if (pendingRevival[0] == 0) continue;
+		GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, i);
+		if (partyMember != NULL) {
+			RevivePartyMemberFromCoffin_02053fe4(partyMember, *(short*)(pendingRevival + 2), 1);
+			QueuePartyMemberStatusPacket_ov017_021c9e00(i, 1, 0, 1);
 		}
-		var4[0] = 0;
-		*(short*)(var4 + 2) = 0;
+		pendingRevival[0] = 0;
+		*(short*)(pendingRevival + 2) = 0;
 	}
 }

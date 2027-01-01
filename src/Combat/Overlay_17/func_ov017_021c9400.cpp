@@ -14,24 +14,24 @@ struct Struct_ov017_021c9400 {
     unsigned short zoneId_4_;
     unsigned char unknown_6_;
     unsigned char slotIndex_7_0_ : 4;
-    signed char unknown_7_4_ : 4;
+    signed char targetObjectIndex_7_4_ : 4;
     short facing_8_;
     short positionY_a_;
     int positionX_c_;
     int positionZ_10_;
 };
 
-// USA: func_ov017_021c9400
-extern "C" ARM void func_ov017_021c9400(int arg0, int arg1, int arg2, Struct_ov001_02158efc arg3, Struct_ov001_02158efc arg4, int arg5) {
-    void* var0 = func_0202ae24();
-    Struct_ov017_021c9400 var1;
-    var1.kind_0_ = 0x85;
-    var1.zoneId_4_ = arg0;
-    var1.slotIndex_7_0_ = (unsigned char)arg1;
-    var1.unknown_7_4_ = (signed char)arg5;
-    var1.positionX_c_ = arg3.x_0_;
-    var1.positionY_a_ = arg3.y_4_ >> 4;
-    var1.positionZ_10_ = arg3.z_8_;
-    var1.facing_8_ = arg4.y_4_;
-    QueueOutgoingPacket_0205e330(var0, &var1, 0);
+// USA: SendFieldMonsterStopPosition_ov017_021c9400
+extern "C" ARM void SendFieldMonsterStopPosition_ov017_021c9400(int zoneId, int slotIndex, int monsterId, Struct_ov001_02158efc position, Struct_ov001_02158efc rotation, int targetObjectIndex) {
+    void* packetQueue = func_0202ae24();
+    Struct_ov017_021c9400 packet;
+    packet.kind_0_ = 0x85;
+    packet.zoneId_4_ = zoneId;
+    packet.slotIndex_7_0_ = (unsigned char)slotIndex;
+    packet.targetObjectIndex_7_4_ = (signed char)targetObjectIndex;
+    packet.positionX_c_ = position.x_0_;
+    packet.positionY_a_ = position.y_4_ >> 4;
+    packet.positionZ_10_ = position.z_8_;
+    packet.facing_8_ = rotation.y_4_;
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

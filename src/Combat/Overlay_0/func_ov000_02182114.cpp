@@ -10,13 +10,13 @@ struct Struct_ov000_02161e30_6 {
     Struct_ov000_021820fc chain_6e8_;
 };
 
-// USA: ResetHitsBanner_ov000_02182114
-extern "C" ARM void ResetHitsBanner_ov000_02182114(char* hitsBanner)
+// USA: ResetChainDisplay_ov000_02182114
+extern "C" ARM void ResetChainDisplay_ov000_02182114(char* chainDisplay)
 {
-    Struct_ov000_02161e30_6* banner = (Struct_ov000_02161e30_6*)hitsBanner;
+    Struct_ov000_02161e30_6* chainDisplayView = (Struct_ov000_02161e30_6*)chainDisplay;
     int i;
     for (i = 0; i < 13; i++) {
-        ((SPRSprite*)(&banner->unknown_0_[i]))->Reset();
+        ((SPRSprite*)(&chainDisplayView->unknown_0_[i]))->Reset();
     }
-    ClearChainDisplayState_ov000_021820fc(&banner->chain_6e8_);
+    ClearChainDisplayState_ov000_021820fc(&chainDisplayView->chain_6e8_);
 }

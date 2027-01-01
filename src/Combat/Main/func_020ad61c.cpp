@@ -54,10 +54,10 @@ struct Struct_020ad61c;
 struct Struct_020ad61c_2;
 extern "C" Zone3D* GetZone3D_02012fe4(void);
 extern "C" void UpdateGameObject_020332ac(Struct_020ad61c_3*);
-extern "C" void func_020adda4(Struct_020ad61c_3*);
-extern "C" void func_020adaac(Struct_020ad61c_3*);
-extern "C" void func_020ae398(Struct_020ad61c*);
-extern "C" void func_020ae3f4(Struct_020ad61c_2*);
+extern "C" void UpdateStarflightTrailingCars_020adda4(Struct_020ad61c_3*);
+extern "C" void UpdateStarflightMovementFromInput_020adaac(Struct_020ad61c_3*);
+extern "C" void LowerStarflight_020ae398(Struct_020ad61c*);
+extern "C" void RaiseStarflight_020ae3f4(Struct_020ad61c_2*);
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 extern "C" void EnablePlayerControl_020397c0(void*);
 extern "C" int func_0202ec84(void*, Struct_02015ef4*, int*, int*);
@@ -76,19 +76,19 @@ extern "C" ARM void UpdateStarflight_020ad61c(Struct_020ad61c_3* starflight) {
     int moveSpeed = starflight->moveSpeed_144_;
     int turnSpeed = starflight->turnSpeed_148_;
     UpdateGameObject_020332ac(starflight);
-    func_020adda4(starflight);
+    UpdateStarflightTrailingCars_020adda4(starflight);
     switch (starflight->flightPhase_13c_) {
     case 0:
-        func_020adaac(starflight);
+        UpdateStarflightMovementFromInput_020adaac(starflight);
         *(Vector3i*)((char*)zone + Enum_020ad61c_10168) = starflight->obj3D_0_.position_;
         *(int*)((char*)zone + Enum_020ad61c_10180) = starflight->targetFacing_ae_;
         starflight->climbCount_140_ = 0;
         break;
     case 1:
-        func_020ae398((Struct_020ad61c*)starflight);
+        LowerStarflight_020ae398((Struct_020ad61c*)starflight);
         break;
     case 2:
-        func_020ae3f4((Struct_020ad61c_2*)starflight);
+        RaiseStarflight_020ae3f4((Struct_020ad61c_2*)starflight);
         break;
     }
     starflight->moveSpeed_144_ = moveSpeed;

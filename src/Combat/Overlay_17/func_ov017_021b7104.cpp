@@ -38,7 +38,7 @@ struct BattleManager_ov017_021b7104_2 {
     unsigned char unknown_2c_[0x40 - 0x2c];
     unsigned char isRegularMapBoss_40_;
     unsigned char isLegacyMapBoss_41_;
-    unsigned char unknown_42_;
+    unsigned char isShipEncounter_42_;
     unsigned char unknown_43_[1];
     unsigned short encounterGroupId_44_;
     unsigned char ownerObjectIndex_46_;
@@ -67,7 +67,7 @@ extern "C" ARM void ApplyBattleRequest_ov017_021b7104(BattleManager_ov017_021b71
     battleManager->scriptedBattleId_28_ = request->scriptedBattleId_8_;
     battleManager->isLegacyMapBoss_41_ = request->isLegacyMapBoss_d_;
     battleManager->isRegularMapBoss_40_ = request->isRegularMapBoss_c_;
-    battleManager->unknown_42_ = request->unknown_e_;
+    battleManager->isShipEncounter_42_ = request->unknown_e_;
     battleManager->encounterGroupId_44_ = (unsigned short)request->encounterGroupId_10_;
     battleManager->surpriseSide_51_ = request->surpriseSide_f_;
     battleManager->unknown_48_ = request->unknown_14_;

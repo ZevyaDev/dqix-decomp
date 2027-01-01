@@ -602,7 +602,7 @@ extern "C" int func_02046530(void*, unsigned short*, int, int);
 extern "C" void ConvertMessageTextUntilNewGlyph_02067b28(Struct_02067b28* window);
 extern "C" void func_020698d8(Struct_020698d8* arg0, int arg1, signed char* arg2, char* arg3);
 extern "C" void func_02069ecc(Struct_02069ecc* arg0, char* arg1, char* arg2);
-extern "C" void func_0206c570(void* arg0, const char* arg1);
+extern "C" void LoadFirstMessagePage_jpn_0206c570(void* window, const char* text);
 extern "C" int StringStartsWith_020d857c(const char* string, const char* prefix);
 extern "C" int func_020d2ff0(const char* string);
 extern "C" int ParseDecimal_02005a94(const char* string);
@@ -1785,7 +1785,7 @@ extern "C" ARM void UpdateMessageWindowChoice_020676e0(Struct_020676e0_4* window
     }
     int isTouchAccepted = 1;
     bool isConfirmPressed = g_keyManager.TestKeysPressed(0x401) != 0;
-    bool isCancelPressed = g_keyManager.TestKeysPressed(2) != 0;
+    bool isCancelKeyPressed = g_keyManager.TestKeysPressed(2) != 0;
     GameState* gameState;
     unsigned char* gameResources;
     int choiceKind = window->choiceKind_98c_;
@@ -1804,18 +1804,18 @@ extern "C" ARM void UpdateMessageWindowChoice_020676e0(Struct_020676e0_4* window
     if (((Struct_020676e0_3*)gameState)->errorType_5cc8_ == 2) isInputAlwaysAccepted = 1;
     if (!isInputAlwaysAccepted && gameResources && !IsInputCooldownOver_ov017_021a4e70(gameResources)) {
         isConfirmPressed = 0;
-        isCancelPressed = 0;
+        isCancelKeyPressed = 0;
         isTouchAccepted = 0;
     }
     if (!isInputAlwaysAccepted && window->pQuestDisplay_8c_ && (window->pQuestDisplay_8c_->displayFlags_da_ & 0x20)) {
         isConfirmPressed = 0;
-        isCancelPressed = 0;
+        isCancelKeyPressed = 0;
         isTouchAccepted = 0;
     }
     int choice = -1;
     if (isTouchAccepted) choice = GetChoiceListEntryTouchedAgain_0205cecc(window->choiceList_90_);
     if (isConfirmPressed) choice = GetChoiceListCursorIndex_0205cb64(window->choiceList_90_);
-    else if (isCancelPressed) choice = -2;
+    else if (isCancelKeyPressed) choice = -2;
     window->choice_954_ = choice;
     (window->*data_020f079c[choiceKind])(choice);
 }
@@ -2037,7 +2037,7 @@ extern "C" ARM void func_02069878(Struct_02069878* arg0, signed char* arg1) {
     memset(arg0->unknown_14_, 0, 0x800);
     func_020698d8((Struct_020698d8*)arg0, arg0->unknown_1788_, arg1, arg0->pWorkBuffer_2c_);
     func_02069ecc((Struct_02069ecc*)arg0, arg0->pWorkBuffer_2c_, arg0->pSecondWorkBuffer_30_);
-    func_0206c570(arg0, arg0->pSecondWorkBuffer_30_);
+    LoadFirstMessagePage_jpn_0206c570(arg0, arg0->pSecondWorkBuffer_30_);
     arg0->unknown_870_ = 5;
 }
 
@@ -3263,21 +3263,21 @@ extern "C" ARM void func_0206c520(void* arg0, const char** arg1, const char* arg
     *arg1 = var0;
 }
 
-extern "C" ARM void func_0206c570(void* arg0, const char* arg1) {
-    MessageWindow_02021b84* var0 = static_cast<MessageWindow_02021b84*>(arg0);
-    if (arg1 == NULL) return;
+extern "C" ARM void LoadFirstMessagePage_jpn_0206c570(void* window, const char* text) {
+    MessageWindow_02021b84* windowView = static_cast<MessageWindow_02021b84*>(window);
+    if (text == NULL) return;
     {
-        void* var1 = var0->unknown_14_;
-        memcpy(var1, arg1, (var0->unknown_34_ = func_020d2ff0(arg1)));
+        void* messageText = windowView->unknown_14_;
+        memcpy(messageText, text, (windowView->unknown_34_ = func_020d2ff0(text)));
     }
     {
-        unsigned short* var2 = static_cast<unsigned short*>(var0->unknown_14_);
-        var0->unknown_24_ = var2;
-        var0->unknown_20_ = var2;
+        unsigned short* pageStart = static_cast<unsigned short*>(windowView->unknown_14_);
+        windowView->unknown_24_ = pageStart;
+        windowView->unknown_20_ = pageStart;
     }
-    memset(var0->pGlyphCodes_4c_, 0, 0x140);
-    memset(var0->unknown_1c_, 0, 0x140);
-    CopyMessagePage_0206aa28((char*)arg0);
+    memset(windowView->pGlyphCodes_4c_, 0, 0x140);
+    memset(windowView->unknown_1c_, 0, 0x140);
+    CopyMessagePage_0206aa28((char*)window);
 }
 
 extern "C" ARM void CopyMessagePage_0206aa28(char* window) {

@@ -97,7 +97,7 @@ extern "C" void InitFieldActionRequest_ov002_02157ce0(char* request);
 extern "C" void SetMessageString_02046574(struct Struct_ov002_02157d40_6* window, int index, char* text);
 extern "C" int CountTreasureMarkersWithLoot_02026a28(struct Struct_ov002_02157d40_11* subScreenDisplay);
 extern "C" int CountTreasureMarkersWithLootLeft_02026abc(struct Struct_ov002_02157d40_12* subScreenDisplay);
-extern "C" void func_ov017_021c2688(unsigned char* arg0);
+extern "C" void ResetFieldPitfallTask_ov017_021c2688(unsigned char* task);
 extern "C" void StartTreasureMarkerLoad_02026678(char* subScreenDisplay);
 extern "C" int CanHideFromMonstersInZone_0201bc94(struct Struct_ov002_02157d40_4* zone);
 extern "C" void SendBenedictionMessage_ov017_021d27a0(int, int, int);
@@ -606,7 +606,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
             unsigned char* queue;
             unsigned char* node = *(unsigned char**)((unsigned char*)gameResources + RG(0x3ba8, 0x3988));
             queue = *(unsigned char**)((unsigned char*)gameResources + RG(0x36fc, 0x34ec));
-            func_ov017_021c2688(node);
+            ResetFieldPitfallTask_ov017_021c2688(node);
             node[0xc] = menu->holderIndex_1c20_;
             InsertAfterQueueHead_02046a3c((struct Struct_ov002_02157d40_9*)queue, (struct Struct_ov002_02157d40_10*)node);
             menu->activeWindowId_1bb8_ = ST(0x2b);

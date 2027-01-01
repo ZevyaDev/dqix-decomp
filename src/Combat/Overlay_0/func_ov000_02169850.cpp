@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-struct Struct_ov000_02169850_3 { unsigned short unknown_0_; unsigned char targetIndex_2_; unsigned char targetGroup_3_; unsigned char unknown_4_; };
+struct Struct_ov000_02169850_3 { unsigned short actionId_0_; unsigned char targetIndex_2_; unsigned char targetGroup_3_; unsigned char flags_4_; };
 struct Struct_02053dc0;
 extern "C" Struct_ov000_02169850_3* GetBattleCommand_02053dc0(Struct_02053dc0*);
 struct Struct_ov000_02169850 {
@@ -29,7 +29,7 @@ struct Struct_ov000_02169850_2 {
 #else
     char unknown_2a4_[0x34bc];
 #endif
-    char unknown_3760_[0x958];
+    char battleUI_3760_[0x958];
     Struct_ov000_02169850 panels_40b8_[4];
 #if defined(jpn)
     char unknown_5294_[0x8ac];
@@ -54,58 +54,58 @@ extern "C" int GetEnemyTargetCombatantIndex_ov000_021761ec(char*, int);
 extern "C" void SetCombatantTarget_02049458(unsigned char*, unsigned char);
 static inline int inline_ov000_02169850(int arg0) { return arg0 >= 0 && arg0 <= 3; }
 
-// USA: func_ov000_02169850
-extern "C" ARM void func_ov000_02169850(Struct_ov000_02169850_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    for (int var1 = 0; var1 < 4; ++var1) {
-        if (!IsPartyMemberInBattle_020a35e0(arg0->pBattleSetup_2a0_, var1)) continue;
-        GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var0, var1);
-        if (!var2) continue;
-        Struct_ov000_02169850_3* var3 = GetBattleCommand_02053dc0((Struct_02053dc0*)var2);
-        if (!var3) continue;
-        int var4;
-        Struct_ov000_02169850* var5;
-        if (inline_ov000_02169850(var1)) {
-            for (int var6 = 0; var6 < 4; ++var6) {
-                if (var1 == arg0->panels_40b8_[var6].memberIndex_4c_) {
-                    var5 = &arg0->panels_40b8_[var6];
+// USA: SetPartyBattleCommandsFromPanels_ov000_02169850
+extern "C" ARM void SetPartyBattleCommandsFromPanels_ov000_02169850(Struct_ov000_02169850_2* battleScene) {
+    GameState* gameState = GameState::GetInstance();
+    for (int i = 0; i < 4; ++i) {
+        if (!IsPartyMemberInBattle_020a35e0(battleScene->pBattleSetup_2a0_, i)) continue;
+        GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, i);
+        if (!partyMember) continue;
+        Struct_ov000_02169850_3* battleCommand = GetBattleCommand_02053dc0((Struct_02053dc0*)partyMember);
+        if (!battleCommand) continue;
+        int actionId;
+        Struct_ov000_02169850* panel;
+        if (inline_ov000_02169850(i)) {
+            for (int j = 0; j < 4; ++j) {
+                if (i == battleScene->panels_40b8_[j].memberIndex_4c_) {
+                    panel = &battleScene->panels_40b8_[j];
                     goto found;
                 }
             }
         }
-        var5 = 0;
+        panel = 0;
     found:
-        if (!var5) continue;
-        Struct_ov000_02169850_4 var7;
-        GetPartyMemberCommand_ov000_02162c14(arg0, var1, &var7);
-        var4 = 1;
-        if (var7.commandType_1_ == 0) {}
-        else if (var7.commandType_1_ == 1) var4 = var7.actionId_8_;
-        else if (var7.commandType_1_ == 2) var4 = 3;
-        else if (var7.commandType_1_ == 3) var4 = var7.actionId_8_;
-        else if (var7.commandType_1_ == 4) {
-            Struct_ov000_0215767c_8* var8 = FindPanelItemData_ov000_02171d90(var5, var7.itemId_6_);
-            if (var8) var4 = var8->unknown_16_;
-        } else if (var7.commandType_1_ == 5) var4 = var7.actionId_8_;
-        else if (var7.commandType_1_ == 6) {
-            if (arg0->fleeResult_5950_ == 3 || arg0->fleeResult_5950_ == 4) {
-                var4 = 0;
-                var3->unknown_4_ |= 1;
-            } else var4 = 0x1f6;
+        if (!panel) continue;
+        Struct_ov000_02169850_4 command;
+        GetPartyMemberCommand_ov000_02162c14(battleScene, i, &command);
+        actionId = 1;
+        if (command.commandType_1_ == 0) {}
+        else if (command.commandType_1_ == 1) actionId = command.actionId_8_;
+        else if (command.commandType_1_ == 2) actionId = 3;
+        else if (command.commandType_1_ == 3) actionId = command.actionId_8_;
+        else if (command.commandType_1_ == 4) {
+            Struct_ov000_0215767c_8* itemData = FindPanelItemData_ov000_02171d90(panel, command.itemId_6_);
+            if (itemData) actionId = itemData->unknown_16_;
+        } else if (command.commandType_1_ == 5) actionId = command.actionId_8_;
+        else if (command.commandType_1_ == 6) {
+            if (battleScene->fleeResult_5950_ == 3 || battleScene->fleeResult_5950_ == 4) {
+                actionId = 0;
+                battleCommand->flags_4_ |= 1;
+            } else actionId = 0x1f6;
         }
-        var3->unknown_0_ = var4;
-        int var9 = var5->targetMemberIndex_2e_;
-        unsigned char var10 = var5->enemyTargetSlot_1d_;
-        if (inline_ov000_02169850(var9)) {
-            var3->targetGroup_3_ = 0;
-            var3->targetIndex_2_ = var9;
-        } else if (var10 >= 8) {
-            var3->targetGroup_3_ = 0;
-            var3->targetIndex_2_ = 0;
+        battleCommand->actionId_0_ = actionId;
+        int targetMemberIndex = panel->targetMemberIndex_2e_;
+        unsigned char enemyTargetSlot = panel->enemyTargetSlot_1d_;
+        if (inline_ov000_02169850(targetMemberIndex)) {
+            battleCommand->targetGroup_3_ = 0;
+            battleCommand->targetIndex_2_ = targetMemberIndex;
+        } else if (enemyTargetSlot >= 8) {
+            battleCommand->targetGroup_3_ = 0;
+            battleCommand->targetIndex_2_ = 0;
         } else {
-            var3->targetGroup_3_ = GetEnemyTargetGroupIndex_ov000_021761c8(arg0->unknown_3760_, var10);
-            var3->targetIndex_2_ = GetEnemyTargetCombatantIndex_ov000_021761ec(arg0->unknown_3760_, var10);
+            battleCommand->targetGroup_3_ = GetEnemyTargetGroupIndex_ov000_021761c8(battleScene->battleUI_3760_, enemyTargetSlot);
+            battleCommand->targetIndex_2_ = GetEnemyTargetCombatantIndex_ov000_021761ec(battleScene->battleUI_3760_, enemyTargetSlot);
         }
-        SetCombatantTarget_02049458((unsigned char*)var2, var3->targetIndex_2_);
+        SetCombatantTarget_02049458((unsigned char*)partyMember, battleCommand->targetIndex_2_);
     }
 }

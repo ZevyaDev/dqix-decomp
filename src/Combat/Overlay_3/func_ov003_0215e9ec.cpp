@@ -32,8 +32,8 @@ struct Struct_ov003_0215e8f4 {
 
 extern "C" struct Struct_ov003_0215e9a4* GetActiveKeyGrid_ov003_0215e8f4(struct Struct_ov003_0215e8f4*);
 extern "C" ARM int FindKeyGridPosition_ov003_0215e930(struct Struct_ov003_0215e930* keyGrid, short keyId, unsigned char* column, unsigned char* row);
-extern "C" int func_ov003_0215e9a4(struct Struct_ov003_0215e9a4*, int, int);
-extern "C" struct Struct_ov003_0215e9ec* func_ov003_0215e824(struct Struct_ov003_0215e824*, int);
+extern "C" int GetKeyIdAtGridPosition_ov003_0215e9a4(struct Struct_ov003_0215e9a4*, int, int);
+extern "C" struct Struct_ov003_0215e9ec* FindKeyById_ov003_0215e824(struct Struct_ov003_0215e824*, int);
 
 // USA: MoveKeyboardSelection_ov003_0215e9ec
 extern "C" ARM void MoveKeyboardSelection_ov003_0215e9ec(struct Struct_ov003_0215e8f4* keyboard, int columnStep, int rowStep) {
@@ -51,7 +51,7 @@ extern "C" ARM void MoveKeyboardSelection_ov003_0215e9ec(struct Struct_ov003_021
     var4 = keyboard->unknown_21_;
     column += columnStep;
     row += rowStep;
-    keyId = func_ov003_0215e9a4(keyGrid, column, row);
+    keyId = GetKeyIdAtGridPosition_ov003_0215e9a4(keyGrid, column, row);
     if (row < 0) {
         row = 0;
         if (var4) row = keyGrid->rowCount_2_ - 1;
@@ -66,29 +66,29 @@ extern "C" ARM void MoveKeyboardSelection_ov003_0215e9ec(struct Struct_ov003_021
         if (keyId == -2) columnStep = 1;
     }
 
-    keyId = func_ov003_0215e9a4(keyGrid, column, row);
+    keyId = GetKeyIdAtGridPosition_ov003_0215e9a4(keyGrid, column, row);
     if (rowStep != 0) {
         if (keyId == -2) {
             while (keyId < 0) {
                 column++;
                 if (keyGrid->columnCount_1_ <= column) break;
-                keyId = func_ov003_0215e9a4(keyGrid, column, row);
+                keyId = GetKeyIdAtGridPosition_ov003_0215e9a4(keyGrid, column, row);
             }
             while (keyId < 0) {
                 column--;
                 if (column < 0) break;
-                keyId = func_ov003_0215e9a4(keyGrid, column, row);
+                keyId = GetKeyIdAtGridPosition_ov003_0215e9a4(keyGrid, column, row);
             }
         } else {
             while (keyId < 0) {
                 column--;
                 if (column < 0) break;
-                keyId = func_ov003_0215e9a4(keyGrid, column, row);
+                keyId = GetKeyIdAtGridPosition_ov003_0215e9a4(keyGrid, column, row);
             }
             while (keyId < 0) {
                 column++;
                 if (keyGrid->columnCount_1_ <= column) break;
-                keyId = func_ov003_0215e9a4(keyGrid, column, row);
+                keyId = GetKeyIdAtGridPosition_ov003_0215e9a4(keyGrid, column, row);
             }
         }
     }
@@ -98,13 +98,13 @@ extern "C" ARM void MoveKeyboardSelection_ov003_0215e9ec(struct Struct_ov003_021
         if (columnStep < 0) {
             column--;
             if (column < 0) column = keyGrid->columnCount_1_ - 1;
-            keyId = func_ov003_0215e9a4(keyGrid, column, row);
+            keyId = GetKeyIdAtGridPosition_ov003_0215e9a4(keyGrid, column, row);
         } else if (columnStep > 0) {
             column++;
             if (keyGrid->columnCount_1_ <= column) column = var4;
-            keyId = func_ov003_0215e9a4(keyGrid, column, row);
+            keyId = GetKeyIdAtGridPosition_ov003_0215e9a4(keyGrid, column, row);
         }
     }
 
-    keyboard->pSelectedKey_0_ = func_ov003_0215e824(keyboard->pKeyList_4_, keyId);
+    keyboard->pSelectedKey_0_ = FindKeyById_ov003_0215e824(keyboard->pKeyList_4_, keyId);
 }

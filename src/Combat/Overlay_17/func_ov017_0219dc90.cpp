@@ -81,7 +81,7 @@ extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c
 extern "C" void ResetUnoccupiedActiveZones_020288e0(Struct_ov017_0219dc90_2* activeZones);
 extern "C" void ResetUnusedZoneMonsters_ov017_0219e0ec(void* arg0);
 extern "C" int ActivateZone_02028a54(Struct_ov017_0219dc90_2* activeZones, int zoneId);
-extern "C" void func_ov017_0219e180(Struct_ov017_0219dc90* arg0, int arg1);
+extern "C" void CloneZoneMonsterModelsFromTemplates_ov017_0219e180(Struct_ov017_0219dc90* gameResources, int zoneId);
 struct ActiveZone_020fdd44;
 extern "C" Struct_ov017_0219dc90_2* FindActiveZone_02028bd0(ActiveZone_020fdd44*, int);
 extern "C" unsigned short FindNearestNodeGraphNodeIndex_02028460(int* graph, int* position);
@@ -91,7 +91,7 @@ extern "C" void ResetZoneMonsterLoadTask_ov017_021b46d8(Struct_ov017_0219dc90_3*
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
 struct Struct_ov017_0219dc90_4;
-extern "C" void func_ov017_021b4760(Struct_ov017_0219dc90_4*);
+extern "C" void CancelZoneMonsterLoadTask_ov017_021b4760(Struct_ov017_0219dc90_4*);
 extern "C" void RemoveFromQueue_02046a8c(Queue_0201bdac_2* queue, Struct_ov017_0219dc90_5* node);
 
 // USA: ActivateZoneForMember_ov017_0219dc90
@@ -106,7 +106,7 @@ extern "C" ARM void ActivateZoneForMember_ov017_0219dc90(Struct_ov017_0219dc90* 
     ResetUnusedZoneMonsters_ov017_0219e0ec(gameResources);
     if (member == NULL) return;
     int isNewlyActivated = ActivateZone_02028a54(activeZones, zoneId);
-    func_ov017_0219e180(gameResources, zoneId);
+    CloneZoneMonsterModelsFromTemplates_ov017_0219e180(gameResources, zoneId);
     Struct_ov017_0219dc90_2* activeZone = FindActiveZone_02028bd0((ActiveZone_020fdd44*)activeZones, zoneId);
     Struct_ov017_0219dc90_6* brokenMaskRecord = &gameResources->brokenMaskRecord_44b4_;
     if (activeZone != NULL) {
@@ -130,7 +130,7 @@ extern "C" ARM void ActivateZoneForMember_ov017_0219dc90(Struct_ov017_0219dc90* 
                 activeZoneTask->bossMonsterId_12_ = bossMonsterId;
                 AppendToQueue_020469b4(gameResources->pTaskQueue_3704_, (QueueNode_0201bdac*)activeZoneTask);
             } else {
-                func_ov017_021b4760((Struct_ov017_0219dc90_4*)activeZoneTask);
+                CancelZoneMonsterLoadTask_ov017_021b4760((Struct_ov017_0219dc90_4*)activeZoneTask);
                 RemoveFromQueue_02046a8c(gameResources->pTaskQueue_3704_, activeZoneTask);
                 ResetZoneMonsterLoadTask_ov017_021b46d8((Struct_ov017_0219dc90_3*)activeZoneTask);
                 activeZoneTask->pActiveZone_8_ = activeZone;

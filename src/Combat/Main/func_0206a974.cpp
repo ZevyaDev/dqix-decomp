@@ -9,22 +9,22 @@
 extern "C" int func_020d2ff0(const char*);
 extern "C" void CopyMessagePage_0206aa28(void*);
 
-// JPN: func_0206c570
-extern "C" ARM void func_0206c570(void* arg0, const char* arg1) {
-    MessageWindow_02021b84* var0 = static_cast<MessageWindow_02021b84*>(arg0);
-    if (arg1 == NULL) return;
+// JPN: LoadFirstMessagePage_jpn_0206c570
+extern "C" ARM void LoadFirstMessagePage_jpn_0206c570(void* window, const char* text) {
+    MessageWindow_02021b84* windowView = static_cast<MessageWindow_02021b84*>(window);
+    if (text == NULL) return;
     {
-        void* var1 = var0->unknown_14_;
-        memcpy(var1, arg1, (var0->unknown_34_ = func_020d2ff0(arg1)));
+        void* messageText = windowView->unknown_14_;
+        memcpy(messageText, text, (windowView->unknown_34_ = func_020d2ff0(text)));
     }
     {
-        unsigned short* var2 = static_cast<unsigned short*>(var0->unknown_14_);
-        var0->unknown_24_ = var2;
-        var0->unknown_20_ = var2;
+        unsigned short* pageStart = static_cast<unsigned short*>(windowView->unknown_14_);
+        windowView->unknown_24_ = pageStart;
+        windowView->unknown_20_ = pageStart;
     }
-    memset(var0->pGlyphCodes_4c_, 0, 0x140);
-    memset(var0->unknown_1c_, 0, 0x140);
-    CopyMessagePage_0206aa28(arg0);
+    memset(windowView->pGlyphCodes_4c_, 0, 0x140);
+    memset(windowView->unknown_1c_, 0, 0x140);
+    CopyMessagePage_0206aa28(window);
 }
 #else
 

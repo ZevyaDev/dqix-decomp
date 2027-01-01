@@ -32,7 +32,7 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int 
 extern "C" void ShowPattyMenuMemberInfo_ov003_02161438(void* pattyMenu);
 
 struct Struct_ov003_02160cf8_2 {
-	void* unknown_0_;
+	void* pCharacterData_0_;
 };
 
 extern "C" void InitMemberInfoPanel_ov003_021672e4(struct Struct_ov003_02160cf8_2* memberInfoPanel, int page, int memberIndex);
@@ -52,38 +52,38 @@ struct Struct_ov003_02160cf8 {
 	unsigned char step_4a8_;
 };
 
-// USA: func_ov003_02160cf8
-extern "C" ARM int func_ov003_02160cf8(struct Struct_ov003_02160cf8* arg0) {
-	GameResources* var0 = GetGameResources();
-	void* var1 = func_020d6c00();
-	int var2 = 0;
+// USA: UpdateMemberInfoPanelOpening_ov003_02160cf8
+extern "C" ARM int UpdateMemberInfoPanelOpening_ov003_02160cf8(struct Struct_ov003_02160cf8* pattyMenu) {
+	GameResources* gameResources = GetGameResources();
+	void* globalFlags = func_020d6c00();
+	int isFinished = 0;
 
-	if (arg0->step_4a8_ == 0) {
-		SetSubBrightness(var0, -16, 8);
-		arg0->step_4a8_++;
-	} else if (arg0->step_4a8_ == 1) {
-		if (IsSubBrightnessTransitionActive(var0) == 0) {
-			SetGlobalFlags_020466e4((unsigned int*)var1, 1);
-			arg0->memberInfoPanelAllocator_23c_.Reset();
-			InitMemberInfoPanel_ov003_021672e4(arg0->pMemberInfoPanel_318_, 0, -1);
-			arg0->pMemberInfoPanel_318_->unknown_0_ = arg0->pCharacterData_398_;
-			AllocateMemberInfoPanelBuffers_ov003_0216724c(arg0->pMemberInfoPanel_318_, &arg0->memberInfoPanelAllocator_23c_);
-			arg0->step_4a8_++;
+	if (pattyMenu->step_4a8_ == 0) {
+		SetSubBrightness(gameResources, -16, 8);
+		pattyMenu->step_4a8_++;
+	} else if (pattyMenu->step_4a8_ == 1) {
+		if (IsSubBrightnessTransitionActive(gameResources) == 0) {
+			SetGlobalFlags_020466e4((unsigned int*)globalFlags, 1);
+			pattyMenu->memberInfoPanelAllocator_23c_.Reset();
+			InitMemberInfoPanel_ov003_021672e4(pattyMenu->pMemberInfoPanel_318_, 0, -1);
+			pattyMenu->pMemberInfoPanel_318_->pCharacterData_0_ = pattyMenu->pCharacterData_398_;
+			AllocateMemberInfoPanelBuffers_ov003_0216724c(pattyMenu->pMemberInfoPanel_318_, &pattyMenu->memberInfoPanelAllocator_23c_);
+			pattyMenu->step_4a8_++;
 		}
-	} else if (arg0->step_4a8_ == 2) {
-		if (UpdateMemberInfoPanelLoad_ov003_0216759c(arg0->pMemberInfoPanel_318_) != 0) {
-			ShowPattyMenuMemberInfo_ov003_02161438(arg0);
-			arg0->step_4a8_++;
+	} else if (pattyMenu->step_4a8_ == 2) {
+		if (UpdateMemberInfoPanelLoad_ov003_0216759c(pattyMenu->pMemberInfoPanel_318_) != 0) {
+			ShowPattyMenuMemberInfo_ov003_02161438(pattyMenu);
+			pattyMenu->step_4a8_++;
 		}
-	} else if (arg0->step_4a8_ == 3) {
-		SetSubBrightness(var0, 0, 8);
-		arg0->step_4a8_++;
-	} else if (arg0->step_4a8_ == 4) {
-		if (IsSubBrightnessTransitionActive(var0) == 0) {
-			arg0->step_4a8_ = 0;
-			var2 = 1;
-			arg0->flags_464_ &= ~0x400;
+	} else if (pattyMenu->step_4a8_ == 3) {
+		SetSubBrightness(gameResources, 0, 8);
+		pattyMenu->step_4a8_++;
+	} else if (pattyMenu->step_4a8_ == 4) {
+		if (IsSubBrightnessTransitionActive(gameResources) == 0) {
+			pattyMenu->step_4a8_ = 0;
+			isFinished = 1;
+			pattyMenu->flags_464_ &= ~0x400;
 		}
 	}
-	return var2;
+	return isFinished;
 }

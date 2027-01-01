@@ -8,14 +8,14 @@ struct Struct_ov003_0215e9a4 {
     short* pKeyIds_4_;
 };
 
-// USA: func_ov003_0215e9a4
+// USA: GetKeyIdAtGridPosition_ov003_0215e9a4
 #pragma optimize_for_size off
-extern "C" ARM int func_ov003_0215e9a4(Struct_ov003_0215e9a4* arg0, int arg1, int arg2) {
-    if (arg1 < 0) goto fail;
-    if (arg1 >= arg0->columnCount_1_) goto fail;
-    if (arg2 < 0) goto fail;
-    if (arg2 >= arg0->rowCount_2_) goto fail;
-    return (arg0->pKeyIds_4_ + arg0->columnCount_1_ * arg2)[arg1];
+extern "C" ARM int GetKeyIdAtGridPosition_ov003_0215e9a4(Struct_ov003_0215e9a4* keyGrid, int column, int row) {
+    if (column < 0) goto fail;
+    if (column >= keyGrid->columnCount_1_) goto fail;
+    if (row < 0) goto fail;
+    if (row >= keyGrid->rowCount_2_) goto fail;
+    return (keyGrid->pKeyIds_4_ + keyGrid->columnCount_1_ * row)[column];
 fail:
     return -1;
 }

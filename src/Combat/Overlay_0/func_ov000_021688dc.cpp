@@ -328,7 +328,7 @@ extern "C" ARM void RestoreFieldAfterBattle_ov000_021688dc(unsigned char* battle
 
         SafeAllocator* sourceAllocator = inline_ov000_02164fac((GameResources*)gameResources, 3);
         Struct_ov000_02164fac_2* textureArena = inline_ov000_021688dc((GameResources*)gameResources, 3);
-        InitPartyMemberSlotAllocators_020542b4(func_ov017_021a11f4((GameResources*)gameResources, 2), sourceAllocator, textureArena);
+        InitPartyMemberSlotAllocators_020542b4(GetPartyMemberSlotByIndex_ov017_021a11f4((GameResources*)gameResources, 2), sourceAllocator, textureArena);
         *(int*)((char*)LightingManager::GetInstance() + 0x98) = 2;
     }
 

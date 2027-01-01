@@ -5,7 +5,7 @@ extern "C" int func_ov031_022068cc(void* arg0);
 extern "C" int StartSocketClose_ov031_02206900(void* socket);
 extern "C" void func_ov031_02206c08(void);
 extern "C" int RequestIPStackMaintenanceStop_ov031_022004d4(void);
-extern "C" void func_ov031_0220f0e4(int arg0);
+extern "C" void SetFrameReceiveCallback_ov031_0220f0e4(int receiveCallback);
 
 extern void* gSharedSendSocket_ov031_0224e1cc;
 
@@ -27,7 +27,7 @@ extern "C" ARM int AdvanceIPStackShutdown_ov031_02206d90(void) {
 		if (RequestIPStackMaintenanceStop_ov031_022004d4() == 0) {
 			shutdownResult = -26;
 		} else {
-			func_ov031_0220f0e4(0);
+			SetFrameReceiveCallback_ov031_0220f0e4(0);
 			shutdownResult = 0;
 		}
 	}

@@ -47,7 +47,7 @@ extern "C" void ResetDeadPartyMenuTask_ov017_021aa50c(Struct_ov017_021aa4cc*);
 struct Struct_ov017_021ab250;
 extern "C" void ResetDoorZoneChangeTask_ov017_021ab250(Struct_ov017_021ab250*);
 struct Struct_ov017_021ab860;
-extern "C" void func_ov017_021abb68(Struct_ov017_021ab860*, unsigned char);
+extern "C" void ResetEvacTask_ov017_021abb68(Struct_ov017_021ab860*, unsigned char);
 struct Struct_ov017_0219931c;
 extern "C" void ResetBookshelfTask_ov017_021ac2ec(Struct_ov017_0219931c*);
 struct Struct_ov017_021c0124;
@@ -83,8 +83,8 @@ extern "C" void ResetStopFollowingTreasureMapTask_ov017_021befe4(Struct_ov017_02
 struct Struct_02061c04_8;
 extern "C" void ResetPartyHPToOneTask_ov017_021aa16c(Struct_02061c04_8*);
 struct Struct_ov017_021913d0;
-extern "C" void func_ov017_021c1e40(Struct_ov017_021913d0*);
-extern "C" void func_ov017_021c2688(unsigned char*);
+extern "C" void ResetNPCCompanionLoadTask_ov017_021c1e40(Struct_ov017_021913d0*);
+extern "C" void ResetFieldPitfallTask_ov017_021c2688(unsigned char*);
 struct Struct_ov017_021adcb0;
 extern "C" void ResetMonsterSummonTask_ov017_021c2744(Struct_ov017_021adcb0*);
 extern "C" void ResetSafePassageTask_ov017_021c2b28(void* task, unsigned char mode, unsigned char casterIndex);
@@ -257,7 +257,7 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     ResetStoryProgressTask_ov017_021aa3f4((Struct_ov017_021aa3f4*)(*(void**)(resourcesBase + R(0x38e8, (0x3000 + 0xb08)))));
     ResetDeadPartyMenuTask_ov017_021aa50c((Struct_ov017_021aa4cc*)(*(void**)(resourcesBase + R(0x38ec, (0x3000 + 0xb0c)))));
     ResetDoorZoneChangeTask_ov017_021ab250((Struct_ov017_021ab250*)(*(void**)(resourcesBase + R(0x38f0, (0x3000 + 0xb10)))));
-    func_ov017_021abb68((Struct_ov017_021ab860*)(*(void**)(resourcesBase + R(0x38f4, (0x3000 + 0xb14)))), 0);
+    ResetEvacTask_ov017_021abb68((Struct_ov017_021ab860*)(*(void**)(resourcesBase + R(0x38f4, (0x3000 + 0xb14)))), 0);
     ResetBookshelfTask_ov017_021ac2ec((Struct_ov017_0219931c*)(*(void**)(resourcesBase + R(0x38f8, (0x3000 + 0xb18)))));
     ResetCallToArmsTask_ov017_021c0124((Struct_ov017_021c0124*)(*(void**)(resourcesBase + R(0x38fc, (0x3000 + 0xb1c)))), 0);
     ResetTeleportTask_ov017_021acd7c(*(void**)(resourcesBase + R(0x3900, (0x3000 + 0xb20))));
@@ -301,8 +301,8 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     *(*(unsigned char**)(resourcesBase + R(0x3954, (0x3000 + 0xb74))) + 0xf) = 0;
 
     ResetPartyHPToOneTask_ov017_021aa16c((Struct_02061c04_8*)(*(void**)(resourcesBase + R(0x3968, (0x3000 + 0xb88)))));
-    func_ov017_021c1e40((Struct_ov017_021913d0*)(*(void**)(resourcesBase + R(0x3980, (0x3000 + 0xba0)))));
-    func_ov017_021c2688((unsigned char*)(*(void**)(resourcesBase + R(0x3988, (0x3000 + 0xba8)))));
+    ResetNPCCompanionLoadTask_ov017_021c1e40((Struct_ov017_021913d0*)(*(void**)(resourcesBase + R(0x3980, (0x3000 + 0xba0)))));
+    ResetFieldPitfallTask_ov017_021c2688((unsigned char*)(*(void**)(resourcesBase + R(0x3988, (0x3000 + 0xba8)))));
     ResetMonsterSummonTask_ov017_021c2744((Struct_ov017_021adcb0*)(*(void**)(resourcesBase + R(0x398c, (0x3000 + 0xbac)))));
     ResetSafePassageTask_ov017_021c2b28(*(void**)(resourcesBase + R(0x3990, (0x3000 + 0xbb0))), 0, 0);
     ResetPartyMemberMessageTask_ov017_021c316c((Struct_ov017_02192700_2*)(*(void**)(resourcesBase + R(0x3994, (0x3000 + 0xbb4)))), 0);

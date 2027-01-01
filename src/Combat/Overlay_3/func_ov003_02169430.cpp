@@ -25,25 +25,25 @@ extern "C" void AppendBankBalanceText_ov003_0216abd8(void* bank, void* buffer);
 extern "C" void StartMessage_0204500c(void* window, void* text, int isDrawnOnBG, int arg3);
 #endif
 
-// USA: func_ov003_02169430
-extern "C" ARM void func_ov003_02169430(void* arg0) {
-    char* var0 = (char*)arg0;
-    int var1 = GetMessageWindow_020421a0();
-    unsigned char var2 = *(unsigned char*)(var0 + Enum_ov003_02169430_1256);
-    if (var2 == 0) {
-        CloseTopTextWindows_0205d6e4(var0 + Enum_ov003_02169430_228, 1);
-        memset(*(void**)(var0 + 0x7c), 0, Enum_ov003_02169430_2400);
-        AppendBankBalanceText_ov003_0216abd8(var0, *(void**)(var0 + 0x7c));
+// USA: UpdateBankFarewell_ov003_02169430
+extern "C" ARM void UpdateBankFarewell_ov003_02169430(void* bank) {
+    char* bankBytes = (char*)bank;
+    int messageWindow = GetMessageWindow_020421a0();
+    unsigned char step = *(unsigned char*)(bankBytes + Enum_ov003_02169430_1256);
+    if (step == 0) {
+        CloseTopTextWindows_0205d6e4(bankBytes + Enum_ov003_02169430_228, 1);
+        memset(*(void**)(bankBytes + 0x7c), 0, Enum_ov003_02169430_2400);
+        AppendBankBalanceText_ov003_0216abd8(bankBytes, *(void**)(bankBytes + 0x7c));
 #if defined(jpn)
-        StartMessage_0204500c((void*)var1, *(void**)(var0 + 0x7c), 0);
+        StartMessage_0204500c((void*)messageWindow, *(void**)(bankBytes + 0x7c), 0);
 #else
-        StartMessage_0204500c((void*)var1, *(void**)(var0 + 0x7c), 0, 0xe3);
+        StartMessage_0204500c((void*)messageWindow, *(void**)(bankBytes + 0x7c), 0, 0xe3);
 #endif
-        *(unsigned char*)(var0 + Enum_ov003_02169430_1256) = *(unsigned char*)(var0 + Enum_ov003_02169430_1256) + 1;
-    } else if (var2 == 1) {
-        if (*(int*)((char*)var1 + Enum_ov003_02169430_2456) == 0) {
-            *(unsigned char*)(var0 + Enum_ov003_02169430_1260) = 6;
-            *(unsigned char*)(var0 + Enum_ov003_02169430_1256) = 0;
+        *(unsigned char*)(bankBytes + Enum_ov003_02169430_1256) = *(unsigned char*)(bankBytes + Enum_ov003_02169430_1256) + 1;
+    } else if (step == 1) {
+        if (*(int*)((char*)messageWindow + Enum_ov003_02169430_2456) == 0) {
+            *(unsigned char*)(bankBytes + Enum_ov003_02169430_1260) = 6;
+            *(unsigned char*)(bankBytes + Enum_ov003_02169430_1256) = 0;
         }
     }
 }

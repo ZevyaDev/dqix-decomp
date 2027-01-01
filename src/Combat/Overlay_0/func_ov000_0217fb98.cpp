@@ -5,7 +5,7 @@ struct Struct_ov000_0217fb98 { char unknown_0_[0xf78]; unsigned char memberObjec
 
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" void* FindPartyMemberPanel_ov000_02161318(void*, unsigned char);
-extern "C" int func_ov000_0217f464(void* arg0);
+extern "C" int IsPanelCommandPending_ov000_0217f464(void* panel);
 
 // USA: IsAnyPartyMemberCommandPending_ov000_0217fb98
 extern "C" ARM int IsAnyPartyMemberCommandPending_ov000_0217fb98(void* battleUI) {
@@ -17,7 +17,7 @@ extern "C" ARM int IsAnyPartyMemberCommandPending_ov000_0217fb98(void* battleUI)
         struct Struct_ov000_0217fb98* memberEntry = (struct Struct_ov000_0217fb98*)(party + i);
         void* panel = FindPartyMemberPanel_ov000_02161318(battleUI, memberEntry->memberObjectIndex_f78_);
         if (panel != NULL) {
-            isPending |= func_ov000_0217f464(panel);
+            isPending |= IsPanelCommandPending_ov000_0217f464(panel);
         }
     }
     return isPending;

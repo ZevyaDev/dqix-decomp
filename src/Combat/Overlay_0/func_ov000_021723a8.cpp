@@ -36,7 +36,7 @@ extern "C" void InitSpriteText_0203c0cc(struct Struct_0203c0cc* spriteText);
 
 struct Struct_ov000_021723a8;
 extern "C" void RefreshPartyMemberPanelOrder_ov000_0217228c(struct Struct_ov000_021723a8* battleUI);
-extern "C" void func_ov000_0216ff28(void* arg0);
+extern "C" void InitPartyMemberPanel_ov000_0216ff28(void* panel);
 extern "C" void SetPartyMemberPanelInParty_ov000_0217feb0(struct Struct_ov000_021723a8* battleUI, unsigned char isInParty, int memberIndex);
 extern "C" void PositionPartyMemberPanels_ov000_02174b14(struct Struct_ov000_021723a8* battleUI);
 
@@ -250,7 +250,7 @@ extern "C" ARM void InitBattleUI_ov000_021723a8(struct Struct_ov000_021723a8* ba
     struct Struct_ov000_021723a8_2* panel;
     for (int i = 0; i < 4; i++) {
         panel = &battleUI->panels_958_[battleUI->panelOrder_6c_[i]];
-        func_ov000_0216ff28(panel);
+        InitPartyMemberPanel_ov000_0216ff28(panel);
         panel->x_44_ = 0;
         panel->y_48_ = 0;
         panel->pWindowManager_38_ = &battleUI->windowManager_188_;

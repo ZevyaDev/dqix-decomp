@@ -30,11 +30,11 @@ struct Struct_ov023_021edc08_6 {
 #if defined(jpn)
     char unknown_0_[0x21c]; Struct_ov003_02162f40* pBattleSetup_2a0_; char unknown_220_[0xb94 - 0x220];
     int battleCamera_c18_[1]; char unknown_b98_[0xe20 - 0xb98]; Struct_020d6f0c* pCombatantSlots_ea4_;
-    char unknown_e24_[0x71ec - 0xe24]; char hitsBanner_6ffc_[1];
+    char unknown_e24_[0x71ec - 0xe24]; char chainDisplay_6ffc_[1];
 #else
     char unknown1_0_[0x2a0]; Struct_ov003_02162f40* pBattleSetup_2a0_; char unknown_2a4_[0xc18 - 0x2a4];
     int battleCamera_c18_[1]; char unknown_c1c_[0xea4 - 0xc1c]; Struct_020d6f0c* pCombatantSlots_ea4_;
-    char unknown_ea8_[0x6ffc - 0xea8]; char hitsBanner_6ffc_[1];
+    char unknown_ea8_[0x6ffc - 0xea8]; char chainDisplay_6ffc_[1];
 #endif
 
 };
@@ -87,7 +87,7 @@ extern "C" void* GetEffectManager_02057924();
 extern "C" void RemoveEffectResource_02057f00(void*, int);
 extern "C" void DestroyCombatantSlotsAllocator_020d6f0c(Struct_020d6f0c*);
 extern "C" void InitCombatantSlots_020d6d18(Struct_020d6d18_2*);
-extern "C" void ReleaseHitsBanner_ov000_021823a4(char*);
+extern "C" void ReleaseChainDisplay_ov000_021823a4(char*);
 extern "C" BattleNumberPopups_0203a54c* GetBattleNumberPopups_02039e70();
 extern "C" void ReleaseBattleNumberPopupSprites_0203a54c(BattleNumberPopups_0203a54c*);
 extern "C" void ClearSkillTable_0209a338(SkillTable_0200f3a4_8*);
@@ -141,7 +141,7 @@ extern "C" ARM int StartBattleEndSequence_ov023_021edc08(Struct_ov023_021edc08_6
         InitCombatantSlots_020d6d18((Struct_020d6d18_2*)battleScene->pCombatantSlots_ea4_);
         battleScene->pCombatantSlots_ea4_ = 0;
     }
-    ReleaseHitsBanner_ov000_021823a4(battleScene->hitsBanner_6ffc_);
+    ReleaseChainDisplay_ov000_021823a4(battleScene->chainDisplay_6ffc_);
     ReleaseBattleNumberPopupSprites_0203a54c(GetBattleNumberPopups_02039e70());
     SafeAllocator* const allocator = inline_ov000_02166804(gameResources, 5);
     allocator->Reset();

@@ -44,7 +44,7 @@ extern "C" ARM void func_ov023_021da9b4(CompanionCreationMenu_ov009_021842a0* ar
             ((OBJSpriteSet*)(arg0->unknown_7d8_))->DrawAll();
         }
     }
-    if (arg0->unknown_7e4_ == NULL) return;
+    if (arg0->pSubSpriteSet_7e4_ == NULL) return;
     TextWindow_0205d0e0* var5 = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)&arg0->windowManagers_1f8_[1], 1);
     if (var5 == NULL) return;
     if (!IsTextWindowOpen_0204c7e0((unsigned char*)var5)) return;
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov023_021da9b4(CompanionCreationMenu_ov009_021842a0* ar
     unsigned int var9 = var0->GetTickCount();
     ((OBJSpriteSet::List*)((SpriteList_0205a330*)arg0->unknown_7ec_))->UpdateAll(var9);
     SetSpriteDrawPosition_020e27ec(arg0->unknown_7ec_, 0, (short)(var6 - 8), (short)(var7 - 2));
-    ((OBJSpriteSet*)(arg0->unknown_7e4_))->DrawAll();
+    ((OBJSpriteSet*)(arg0->pSubSpriteSet_7e4_))->DrawAll();
 }
 #else
 struct Struct_02000c9c_8;

@@ -11,24 +11,24 @@ extern "C" int ForEachItemFileEntry_020de7d0(Struct_020de714* fileTable, Type_02
 
 struct Struct_020de714_2 {
     char unknown_0_[8];
-    unsigned int unknown_8_;
+    unsigned int nameTextSizeAndPreparedFlag_8_;
     void* pEntries_c_;
     void* nameText_10_;
 };
 
-// USA: func_020de714
-extern "C" ARM int func_020de714(struct Struct_020de714_2* arg0, struct Struct_020de714_2* arg1, unsigned char* arg2, Type_020de714 arg3) {
-    *arg2 = 0;
-    if (arg1 == 0) return 0;
-    memcpy(arg0, arg1, 0xc);
-    arg0->pEntries_c_ = (char*)arg1 + 0xc;
-    arg0->nameText_10_ = (char*)arg1 + (GetItemFileEntriesSize_020de7a4((Struct_020de714_3*)arg0) + 0xc);
-    if ((unsigned int)arg0->unknown_8_ >> 31) {
-        *arg2 = 1;
+// USA: InitItemTableFromFile_020de714
+extern "C" ARM int InitItemTableFromFile_020de714(struct Struct_020de714_2* fileTable, struct Struct_020de714_2* fileData, unsigned char* isAlreadyPrepared, Type_020de714 callback) {
+    *isAlreadyPrepared = 0;
+    if (fileData == 0) return 0;
+    memcpy(fileTable, fileData, 0xc);
+    fileTable->pEntries_c_ = (char*)fileData + 0xc;
+    fileTable->nameText_10_ = (char*)fileData + (GetItemFileEntriesSize_020de7a4((Struct_020de714_3*)fileTable) + 0xc);
+    if ((unsigned int)fileTable->nameTextSizeAndPreparedFlag_8_ >> 31) {
+        *isAlreadyPrepared = 1;
         return 1;
     }
-    ForEachItemFileEntry_020de7d0((Struct_020de714*)arg0, arg3);
-    arg0->unknown_8_ = (arg0->unknown_8_ & ~0x80000000) | 0x80000000;
-    arg1->unknown_8_ = (arg1->unknown_8_ & ~0x80000000) | 0x80000000;
+    ForEachItemFileEntry_020de7d0((Struct_020de714*)fileTable, callback);
+    fileTable->nameTextSizeAndPreparedFlag_8_ = (fileTable->nameTextSizeAndPreparedFlag_8_ & ~0x80000000) | 0x80000000;
+    fileData->nameTextSizeAndPreparedFlag_8_ = (fileData->nameTextSizeAndPreparedFlag_8_ & ~0x80000000) | 0x80000000;
     return 1;
 }

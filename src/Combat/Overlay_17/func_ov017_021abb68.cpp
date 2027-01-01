@@ -5,26 +5,26 @@ struct QueueNode_0204693c;
 extern "C" void ResetQueueNode_0204693c(QueueNode_0204693c* node);
 
 struct Struct_ov017_021ab860 {
-	unsigned char unknown_0_;
+	unsigned char type_0_;
 	unsigned char unknown_1_[7];
-	unsigned char unknown_8_;
+	unsigned char step_8_;
 	unsigned char unknown_9_;
-	unsigned short unknown_a_;
-	unsigned char unknown_c_;
-	unsigned char unknown_d_;
+	unsigned short elapsedTicks_a_;
+	unsigned char isWholeParty_c_;
+	unsigned char memberObjectBits_d_;
 	unsigned char unknown_e_[2];
 	SafeAllocator allocator_10_;
 	int loadTaskId_24_;
 };
 
-// USA: func_ov017_021abb68
-extern "C" ARM void func_ov017_021abb68(Struct_ov017_021ab860* arg0, unsigned char arg1) {
-	ResetQueueNode_0204693c((QueueNode_0204693c*)arg0);
-	arg0->unknown_0_ = 0x1c;
-	arg0->unknown_8_ = 0;
-	arg0->unknown_a_ = 0;
-	arg0->unknown_c_ = arg1;
-	arg0->loadTaskId_24_ = -1;
-	arg0->unknown_d_ = 0;
-	arg0->allocator_10_.ResetAllocatorPointer();
+// USA: ResetEvacTask_ov017_021abb68
+extern "C" ARM void ResetEvacTask_ov017_021abb68(Struct_ov017_021ab860* task, unsigned char isWholeParty) {
+	ResetQueueNode_0204693c((QueueNode_0204693c*)task);
+	task->type_0_ = 0x1c;
+	task->step_8_ = 0;
+	task->elapsedTicks_a_ = 0;
+	task->isWholeParty_c_ = isWholeParty;
+	task->loadTaskId_24_ = -1;
+	task->memberObjectBits_d_ = 0;
+	task->allocator_10_.ResetAllocatorPointer();
 }

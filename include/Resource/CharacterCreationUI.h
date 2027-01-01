@@ -103,8 +103,8 @@ struct CompanionCreationMenu_ov009_021842a0 {
     SpriteSet_0205ac40* unknown_7d8_;
     Metatile_0205ac40_2* unknown_7dc_;
     SpriteList_0205a254* unknown_7e0_;
-    SpriteSet_0205ac40* unknown_7e4_;
-    Metatile_0205ac40_2* unknown_7e8_;
+    SpriteSet_0205ac40* pSubSpriteSet_7e4_;
+    Metatile_0205ac40_2* pSubMetatiles_7e8_;
     SpriteList_0205a254* unknown_7ec_;
     unsigned char unknown_7f0_[0x7f8 - 0x7f0];
     void* pShownModel_7f8_;

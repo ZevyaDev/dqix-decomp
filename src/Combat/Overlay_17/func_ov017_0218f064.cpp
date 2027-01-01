@@ -68,7 +68,7 @@ extern "C" void func_0202ae18();
 extern "C" void DestroyPartyMemberSlotAllocators_020545b8(Struct_020545b8*);
 extern "C" void InitPartyMemberSlotAllocators_020542b4(Struct_020545b8*, SafeAllocator*, Struct_ov017_0218f064_8*);
 extern "C" int ShouldDeferPartyMemberChanges_ov017_021925e0();
-extern "C" void* func_ov017_021a11b4(Struct_ov017_0218f064_6*);
+extern "C" void* FindFreePartyMemberSlot_ov017_021a11b4(Struct_ov017_0218f064_6*);
 extern "C" void InitNPCCompanionSlotAllocators_02054464(Struct_020545b8*, SafeAllocator*, Struct_ov017_0218f064_8*);
 extern "C" void InitPartyMember_02037d10(Struct_ov017_0218f064_5*);
 extern "C" void InitPlayer_02048104(Struct_02048104*);
@@ -126,7 +126,7 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
                 if (((Struct_020545b8*)&gameResources->substruct_array_12c8[i])->unknown_0_ == memberIndex) return;
             }
         }
-        var6 = (Struct_020545b8*)func_ov017_021a11b4((Struct_ov017_0218f064_6*)gameResources);
+        var6 = (Struct_020545b8*)FindFreePartyMemberSlot_ov017_021a11b4((Struct_ov017_0218f064_6*)gameResources);
         if (!var6) return;
         allocator = &var6->allocator_5d8_;
         int var12 = var6->unknown_2_ + 1;

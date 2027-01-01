@@ -102,8 +102,8 @@ extern "C" void FlushScreenBitmap_02029088();
 extern "C" void Swap3DBuffers_020d86d0(int keepTranslucentOrder, int useWDepth);
 extern "C" void func_020bbcb4();
 extern "C" void LoadScreenBitmapCharacterData_020290ac(int isSubScreen);
-extern "C" void func_020e57e0(Struct_020e57e0* arg0);
-extern "C" void func_020e57f4(int, int, Struct_02013fb4*, int);
+extern "C" void ClearMovieSubtitles_020e57e0(Struct_020e57e0* subtitles);
+extern "C" void LoadMovieSubtitles_020e57f4(int, int, Struct_02013fb4*, int);
 extern "C" int GetTitleState_0201201c(void* gameState);
 struct Struct_ov016_0218b5c4_6;
 extern "C" Struct_ov016_0218b5c4_2* FindMovieEntryById_ov016_0218e124(Struct_ov016_0218b5c4_6**, int);
@@ -245,7 +245,7 @@ extern "C" ARM void RunMovieScene_ov016_0218b5c4(Struct_ov016_0218b5c4* allocato
     }
 
 #if !defined(jpn)
-    func_020e57e0(&subtitles);
+    ClearMovieSubtitles_020e57e0(&subtitles);
     BackgroundLoader::GetInstance();
     if (id > 0) {
         BackgroundLoader::AddLockGlobal();
@@ -260,7 +260,7 @@ extern "C" ARM void RunMovieScene_ov016_0218b5c4(Struct_ov016_0218b5c4* allocato
             break;
         }
         if (subtitleFile != 0) {
-            func_020e57f4((int)&subtitles, (int)allocator, (Struct_02013fb4*)subtitleFile, fileSize);
+            LoadMovieSubtitles_020e57f4((int)&subtitles, (int)allocator, (Struct_02013fb4*)subtitleFile, fileSize);
         }
         BackgroundLoader::RemoveLockGlobal();
     }

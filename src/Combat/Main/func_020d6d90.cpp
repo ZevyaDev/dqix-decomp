@@ -14,11 +14,11 @@ struct Struct_020d6d90 {
     struct Struct_020d6d90* pNext_1ec_;
 };
 
-struct Struct_020d6d90_2 { char unknown_0_[12]; };
-struct Struct_020ee230 { Struct_020d6d90_2 unknown_0_[6]; };
+struct Struct_020d6d90_2 { char fileName_0_[12]; };
+struct Struct_020ee230 { Struct_020d6d90_2 fileNames_0_[6]; };
 extern const Struct_020ee230 gStatusEffectFileNameTable_020ee230;
 
-struct Struct_020ee218 { int unknown_0_[6]; };
+struct Struct_020ee218 { int effectIds_0_[6]; };
 extern const Struct_020ee218 gStatusEffectIds_020ee218;
 
 struct Struct_020d6d90_3 {
@@ -28,49 +28,49 @@ struct Struct_020d6d90_3 {
     unsigned char unknown_a3c_;
 };
 
-// USA: func_020d6d90
-extern "C" ARM int func_020d6d90(Struct_020d6d90_3* arg0, const void* arg1, SafeAllocator* arg2, char* arg3) {
-    Struct_020ee218 var0;
-    Struct_020ee230 var1;
-    Struct_020d6d90_2* var2;
-    int* var3;
-    Struct_020d6d90* var4;
+// USA: LoadCombatantStatusEffects_020d6d90
+extern "C" ARM int LoadCombatantStatusEffects_020d6d90(Struct_020d6d90_3* combatantSlots, const void* narcBuffer, SafeAllocator* allocator, char* textureArena) {
+    Struct_020ee218 effectIds;
+    Struct_020ee230 fileNameTable;
+    Struct_020d6d90_2* fileNameEntry;
+    int* effectId;
+    Struct_020d6d90* lastEffect;
 
-    arg0->unknown_a3c_ = 0;
-    arg0->pEffects_a20_ = NULL;
+    combatantSlots->unknown_a3c_ = 0;
+    combatantSlots->pEffects_a20_ = NULL;
 
-    ((TextureArena*)(arg3))->Restore();
+    ((TextureArena*)(textureArena))->Restore();
 
-    var1 = gStatusEffectFileNameTable_020ee230;
-    var0 = gStatusEffectIds_020ee218;
+    fileNameTable = gStatusEffectFileNameTable_020ee230;
+    effectIds = gStatusEffectIds_020ee218;
 
-    var2 = &var1.unknown_0_[0];
-    var3 = &var0.unknown_0_[0];
-    var4 = NULL;
+    fileNameEntry = &fileNameTable.fileNames_0_[0];
+    effectId = &effectIds.effectIds_0_[0];
+    lastEffect = NULL;
 
-    while (var2->unknown_0_[0] != 0) {
-        unsigned int var5;
-        const void* var6;
-        if (GetFileInNarc(arg1, var2->unknown_0_, &var6, &var5, 0)) {
-            Struct_020d6d90* var7 = (Struct_020d6d90*)arg2->Allocate(0x1f0);
-            void* var8 = arg2->Allocate(var5);
-            if (var7 != NULL && var8 != NULL) {
-                memcpy(var8, (void*)var6, var5);
-                ResetEffectResource_020553ac((struct EffectResource_020553ac*)var7);
-                if (LoadEffectResourceArchive_020553ec(var7, *var3, arg2, var8, var5) != 0) {
-                    if (var4 != NULL) {
-                        var4->pNext_1ec_ = var7;
+    while (fileNameEntry->fileName_0_[0] != 0) {
+        unsigned int fileSize;
+        const void* fileData;
+        if (GetFileInNarc(narcBuffer, fileNameEntry->fileName_0_, &fileData, &fileSize, 0)) {
+            Struct_020d6d90* effect = (Struct_020d6d90*)allocator->Allocate(0x1f0);
+            void* effectFileData = allocator->Allocate(fileSize);
+            if (effect != NULL && effectFileData != NULL) {
+                memcpy(effectFileData, (void*)fileData, fileSize);
+                ResetEffectResource_020553ac((struct EffectResource_020553ac*)effect);
+                if (LoadEffectResourceArchive_020553ec(effect, *effectId, allocator, effectFileData, fileSize) != 0) {
+                    if (lastEffect != NULL) {
+                        lastEffect->pNext_1ec_ = effect;
                     } else {
-                        arg0->pEffects_a20_ = var7;
+                        combatantSlots->pEffects_a20_ = effect;
                     }
-                    var4 = var7;
+                    lastEffect = effect;
                 }
             }
         }
-        var2++;
-        var3++;
+        fileNameEntry++;
+        effectId++;
     }
 
-    ((TextureArena*)(arg3))->Save();
+    ((TextureArena*)(textureArena))->Save();
     return 1;
 }

@@ -20,36 +20,36 @@ extern "C" void StartSafePassage_0208b494(struct Struct_0208b494* walkingEffects
 
 extern "C" ARM void func_02046608(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, unsigned char arg6);
 
-// USA: func_ov017_021c2ea4
-extern "C" ARM void func_ov017_021c2ea4(unsigned char* arg0) {
-    char var0[0xc];
+// USA: StartSafePassageWithMessage_ov017_021c2ea4
+extern "C" ARM void StartSafePassageWithMessage_ov017_021c2ea4(unsigned char* task) {
+    char casterNoun[0xc];
 #if defined(jpn)
-    char var1[0x40];
+    char messageText[0x40];
 #else
-    char var2[0x80];
+    char messageText[0x80];
 #endif
 #if defined(jpn)
-    GameState* var3 = GameState::GetInstance();
+    GameState* gameState = GameState::GetInstance();
 #else
     GameState::GetInstance();
 #endif
-    void* var4 = GetMessageWindow_020421a0();
+    void* messageWindow = GetMessageWindow_020421a0();
 #if defined(jpn)
-    GameObject* var5 = var3->GetPartyMemberByIndex(arg0[0x95]);
-    sprintf(var1, data_ov017_021d87f4, *(char**)((char*)var5 + 0x134));
+    GameObject* caster = gameState->GetPartyMemberByIndex(task[0x95]);
+    sprintf(messageText, data_ov017_021d87f4, *(char**)((char*)caster + 0x134));
 #else
-    InitPartyMemberNoun_020e4bf4(var0, arg0[0x95]);
-    *(void**)var4 = var0;
-    int var6 = ((int)GetGameString((eGameString)(0x31)));
-    func_02046608(var4, 0xc, var6, var2, 0xe3, 0, 1);
+    InitPartyMemberNoun_020e4bf4(casterNoun, task[0x95]);
+    *(void**)messageWindow = casterNoun;
+    int messageFormat = ((int)GetGameString((eGameString)(0x31)));
+    func_02046608(messageWindow, 0xc, messageFormat, messageText, 0xe3, 0, 1);
 #endif
-    void* var7 = GetTimedMessageQueue_020d7a50();
+    void* timedMessageQueue = GetTimedMessageQueue_020d7a50();
 #if defined(jpn)
-    func_020d7e10(var7, var1, 0, 0, 1);
+    func_020d7e10(timedMessageQueue, messageText, 0, 0, 1);
 #else
-    func_020d7e10(var7, var2, 0, 0, 1, 1);
+    func_020d7e10(timedMessageQueue, messageText, 0, 0, 1, 1);
 #endif
-    Struct_0208b494* var8 = func_0208a9b4();
-    StartSafePassage_0208b494(var8);
-    arg0[0x8c] = 3;
+    Struct_0208b494* walkingEffects = func_0208a9b4();
+    StartSafePassage_0208b494(walkingEffects);
+    task[0x8c] = 3;
 }

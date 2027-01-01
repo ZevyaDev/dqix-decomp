@@ -138,7 +138,7 @@ extern "C" Struct_ov017_0219d250_7* GetZoneEntry_0200fd0c(GameState* gameState);
 extern "C" void* func_0202ae18(void);
 extern "C" void* GetNPCManager_0203cf4c(void);
 extern "C" void* func_0205ec34(void);
-extern "C" void func_ov017_02191bdc(unsigned char*, int);
+extern "C" void RevivePendingPartyMembers_ov017_02191bdc(unsigned char*, int);
 struct Struct_02095924_2;
 extern "C" Struct_ov017_0219d250_6* func_02099950(Struct_02095924_2*, int);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
@@ -254,7 +254,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
         return;
     }
 
-    func_ov017_02191bdc((unsigned char*)gameResources, 1);
+    RevivePendingPartyMembers_ov017_02191bdc((unsigned char*)gameResources, 1);
     zoneId = zoneEntry->zoneId_0_;
     previousZoneId = protagonist->obj3D_.GetField06();
     zoneMap = func_02099950((Struct_02095924_2*)mapList, zoneId);

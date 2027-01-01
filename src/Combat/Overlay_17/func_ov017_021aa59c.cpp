@@ -62,7 +62,7 @@ extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
 extern "C" void ReleaseDeadPartyMenuTask_ov017_021aaf08(void* task);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" int IsPartyDead_02086b98(struct Struct_0201bdac_4* party);
-extern "C" void func_ov017_021ab010(void* arg0, int arg1);
+extern "C" void EndDeadPartyMenuTask_ov017_021ab010(void* task, int isMusicRestartAllowed);
 extern "C" int func_02046c78(struct Struct_02046c78* arg0);
 extern "C" void StopMusic_0209c678(struct MusicManager_02109bf4_4* manager, int fadeDuration);
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int neededSize);
@@ -179,7 +179,7 @@ extern "C" ARM void UpdateDeadPartyMenuTask_ov017_021aa59c(Struct_ov017_021aa59c
         return;
     }
     if (!IsPartyDead_02086b98((Struct_0201bdac_4*)GetParty_02010828(gameState))) {
-        func_ov017_021ab010(task, 1);
+        EndDeadPartyMenuTask_ov017_021ab010(task, 1);
         return;
     }
     if (func_02046c78(taskQueue) > 1) {

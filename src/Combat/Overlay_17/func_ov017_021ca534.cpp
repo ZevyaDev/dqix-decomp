@@ -34,14 +34,14 @@ struct Struct_ov017_021ca534_4 {
 
 struct Struct_ov017_021ca534_5 {
     unsigned char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
     unsigned char unknown_a_[0x158 - 0xa];
     Struct_ov017_021ca534_4 enemyCurrentStats_158_[8];
 };
 
 struct Struct_ov017_021ca534_6 {
     unsigned char unknown_0_[2];
-    unsigned char unknown_2_[8];
+    unsigned char enemySlots_2_[8];
     unsigned char enemyCount_a_0_ : 4;
     unsigned char unknown_a_4_ : 4;
     unsigned char unknown_b_[0x18 - 0xb];
@@ -53,7 +53,7 @@ struct Struct_ov017_021ca534 {
     unsigned char enemyGroupCount_1_4_ : 2;
     unsigned char unknown_1_6_ : 2;
     unsigned char unknown_2_[2];
-    Struct_ov017_021ca534_6 unknown_4_[4];
+    Struct_ov017_021ca534_6 enemyGroups_4_[4];
 };
 
 struct Struct_ov017_021ca534_2 {
@@ -63,7 +63,7 @@ struct Struct_ov017_021ca534_2 {
     unsigned short inactiveCause_4_2_ : 4;
     unsigned short dazzleType_4_6_ : 3;
     unsigned short fourceType_5_1_ : 3;
-    unsigned short unknown_5_4_ : 2;
+    unsigned short enthrallKind_5_4_ : 2;
     unsigned short unknown_5_6_ : 2;
     unsigned char tensionStage_6_;
     unsigned char nameSuffixIndex_7_;
@@ -74,48 +74,48 @@ struct Struct_ov017_021ca534_2 {
 };
 
 struct Struct_ov017_021ca534_3 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    Struct_ov017_021ca534_2 unknown_4_;
+    Struct_ov017_021ca534_2 body_4_;
 };
 
-// USA: func_ov017_021ca534
-extern "C" ARM void func_ov017_021ca534(Struct_ov017_021ca534* arg0) {
+// USA: SendEnemyStatusFieldsAndStats_ov017_021ca534
+extern "C" ARM void SendEnemyStatusFieldsAndStats_ov017_021ca534(Struct_ov017_021ca534* encounter) {
 #if defined(jpn)
  enum { Enum_ov017_021ca534_1816 = 0x508 };
 #else
  enum { Enum_ov017_021ca534_1816 = 0x718 };
 #endif
     GameState::GetInstance();
-    unsigned char* var0 = (unsigned char*)GetGameResources();
-    void* var1 = *(void**)(var0 + 0x3000 + Enum_ov017_021ca534_1816);
-    Struct_ov017_021ca534_5* var2 = (Struct_ov017_021ca534_5*)func_ov017_021b8478(var1);
-    void* var3 = func_0202ae24();
+    unsigned char* gameResources = (unsigned char*)GetGameResources();
+    void* battleManager = *(void**)(gameResources + 0x3000 + Enum_ov017_021ca534_1816);
+    Struct_ov017_021ca534_5* battleSetup = (Struct_ov017_021ca534_5*)func_ov017_021b8478(battleManager);
+    void* packetQueue = func_0202ae24();
 
-    for (int var4 = 0; var4 < arg0->enemyGroupCount_1_4_; var4++) {
-        Struct_ov017_021ca534_6* var5 = &arg0->unknown_4_[var4];
-        Struct_ov017_021ca534_3 var6;
-        for (int var7 = 0; var7 < var5->enemyCount_a_0_; var7++) {
-            unsigned char var8 = var5->unknown_2_[var7];
-            if (var8 >= 8) continue;
-            Struct_ov017_021ca534_4* var9 = &var2->enemyCurrentStats_158_[var8];
-            Struct_ov017_021ca534_2* var10 = &var6.unknown_4_;
+    for (int i = 0; i < encounter->enemyGroupCount_1_4_; i++) {
+        Struct_ov017_021ca534_6* enemyGroup = &encounter->enemyGroups_4_[i];
+        Struct_ov017_021ca534_3 packet;
+        for (int j = 0; j < enemyGroup->enemyCount_a_0_; j++) {
+            unsigned char enemySlot = enemyGroup->enemySlots_2_[j];
+            if (enemySlot >= 8) continue;
+            Struct_ov017_021ca534_4* currentStats = &battleSetup->enemyCurrentStats_158_[enemySlot];
+            Struct_ov017_021ca534_2* body = &packet.body_4_;
 
-            var6.unknown_0_ = 0x5d;
-            var10->fieldMonsterId_0_ = var2->unknown_8_;
-            var10->combatantIndex_2_ = var5->unknown_2_[var7] + 0xc0;
-            var10->poisonType_4_0_ = (unsigned char)var9->poisonType_22_0_;
-            var10->inactiveCause_4_2_ = (unsigned char)var9->inactiveCause_22_2_;
-            var10->dazzleType_4_6_ = (unsigned char)var9->dazzleType_22_6_;
-            var10->fourceType_5_1_ = (unsigned char)var9->fourceType_23_1_;
-            var10->unknown_5_4_ = (unsigned char)var9->enthrallKind_23_4_;
-            var10->tensionStage_6_ = var9->tensionStage_24_;
-            var10->nameSuffixIndex_7_ = var9->nameSuffixIndex_25_;
-            var10->maxHP_8_ = var9->maxHP_4_;
-            var10->maxMP_a_ = var9->maxMP_6_;
-            var10->attack_c_ = var9->attack_8_;
-            var10->defense_e_ = var9->defense_a_;
-            QueueOutgoingPacket_0205e330(var3, &var6, 0);
+            packet.kind_0_ = 0x5d;
+            body->fieldMonsterId_0_ = battleSetup->fieldMonsterId_8_;
+            body->combatantIndex_2_ = enemyGroup->enemySlots_2_[j] + 0xc0;
+            body->poisonType_4_0_ = (unsigned char)currentStats->poisonType_22_0_;
+            body->inactiveCause_4_2_ = (unsigned char)currentStats->inactiveCause_22_2_;
+            body->dazzleType_4_6_ = (unsigned char)currentStats->dazzleType_22_6_;
+            body->fourceType_5_1_ = (unsigned char)currentStats->fourceType_23_1_;
+            body->enthrallKind_5_4_ = (unsigned char)currentStats->enthrallKind_23_4_;
+            body->tensionStage_6_ = currentStats->tensionStage_24_;
+            body->nameSuffixIndex_7_ = currentStats->nameSuffixIndex_25_;
+            body->maxHP_8_ = currentStats->maxHP_4_;
+            body->maxMP_a_ = currentStats->maxMP_6_;
+            body->attack_c_ = currentStats->attack_8_;
+            body->defense_e_ = currentStats->defense_a_;
+            QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
         }
     }
 }

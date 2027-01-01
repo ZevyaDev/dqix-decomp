@@ -22,33 +22,33 @@ struct Struct_ov000_0217f6bc {
 #endif
     unsigned char isInParty_87_;
     char unknown_88_[0x445 - 0x88];
-    unsigned char unknown_445_;
+    unsigned char isShown_445_;
     char unknown_446_[0x448 - 0x446];
 };
 
-// USA: func_ov000_0217f6bc
-extern "C" ARM int func_ov000_0217f6bc(char* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    struct Struct_ov000_0217f6bc* var1;
-    int var2;
-    for (var2 = 0; var2 < 4; var2++) {
-        signed char var3 = *(signed char*)(arg0 + 0x6c + var2);
-        var1 = (struct Struct_ov000_0217f6bc*)(arg0 + 0x958) + var3;
-        if (var1->memberIndex_4c_ < 0) continue;
-        if (var1->isInParty_87_ == 0) continue;
-        if (var1->flags_24_ & 4) continue;
-        signed char var4 = *(signed char*)((char*)var1 + var1->windowStackTop_18_ + 0x10);
-        if (var4 == 0x64) continue;
-        if (IsPanelMemberIncapacitated_ov000_021719f8((int*)var1)) continue;
-        if (var1->unknown_445_ == 0) continue;
-        GameObject* var5 = var0->GetPartyMemberByIndex(*(signed char*)(arg0 + 0x6c + var2));
+// USA: FindNextCommandMember_ov000_0217f6bc
+extern "C" ARM int FindNextCommandMember_ov000_0217f6bc(char* battleUI) {
+    GameState* gameState = GameState::GetInstance();
+    struct Struct_ov000_0217f6bc* panel;
+    int i;
+    for (i = 0; i < 4; i++) {
+        signed char panelIndex = *(signed char*)(battleUI + 0x6c + i);
+        panel = (struct Struct_ov000_0217f6bc*)(battleUI + 0x958) + panelIndex;
+        if (panel->memberIndex_4c_ < 0) continue;
+        if (panel->isInParty_87_ == 0) continue;
+        if (panel->flags_24_ & 4) continue;
+        signed char windowId = *(signed char*)((char*)panel + panel->windowStackTop_18_ + 0x10);
+        if (windowId == 0x64) continue;
+        if (IsPanelMemberIncapacitated_ov000_021719f8((int*)panel)) continue;
+        if (panel->isShown_445_ == 0) continue;
+        GameObject* partyMember = gameState->GetPartyMemberByIndex(*(signed char*)(battleUI + 0x6c + i));
 #if defined(jpn)
         enum { Enum_ov000_0217f6bc_2380 = 0x8b4 };
 #else
         enum { Enum_ov000_0217f6bc_2380 = 0x94c };
 #endif
-        if (var5 == 0 || (signed char)(*(int*)((char*)func_02053c6c((unsigned char*)var5) + Enum_ov000_0217f6bc_2380)) == 5) {
-            return var1->memberIndex_4c_;
+        if (partyMember == 0 || (signed char)(*(int*)((char*)func_02053c6c((unsigned char*)partyMember) + Enum_ov000_0217f6bc_2380)) == 5) {
+            return panel->memberIndex_4c_;
         }
     }
     return -1;

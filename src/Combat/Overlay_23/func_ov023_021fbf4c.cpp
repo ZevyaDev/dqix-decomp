@@ -41,7 +41,7 @@ extern "C" Struct_ov023_021fbf4c_3* GetMenuObjectList_ov011_021849c8(void* menu)
 extern "C" int GetMenuLoadTaskId_ov023_021f6bb8(Struct_ov023_021fbf4c_3* objectList);
 extern "C" void SetMenuLoadTaskId_ov023_021f6bb0(Struct_ov023_021fbf4c_3* objectList, int taskId);
 extern "C" Struct_ov023_021fbf4c* func_ov011_021845f8(void* arg0, int arg1);
-extern "C" void func_020de888(Struct_02000c9c_74* arg0, SafeAllocator* arg1, void* arg2, unsigned int arg3);
+extern "C" void LoadItemTable_020de888(Struct_02000c9c_74* itemTable, SafeAllocator* allocator, void* fileData, unsigned int fileSize);
 extern "C" void LoadItemTableByCategories_020dea64(Struct_02000c9c_74* itemTable, SafeAllocator* allocator, void* fileData, unsigned int fileSize,
                               unsigned char* categories, int categoryCount);
 
@@ -75,7 +75,7 @@ extern "C" ARM int UpdateMenuItemTableLoad_ov023_021fbf4c(Struct_ov023_021fbf4c_
             {
                 menuItemTable->allocator_20_.CreateTypeA(heap->allocator_4_.Allocate(Enum_ov023_021fbf4c_106496), Enum_ov023_021fbf4c_106496);
                 menuItemTable->allocator_20_.Reset();
-                func_020de888(&menuItemTable->itemTable_34_, &menuItemTable->allocator_20_, fileData, fileSize);
+                LoadItemTable_020de888(&menuItemTable->itemTable_34_, &menuItemTable->allocator_20_, fileData, fileSize);
             }
             else
             {

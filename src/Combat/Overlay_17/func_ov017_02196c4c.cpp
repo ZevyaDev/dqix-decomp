@@ -79,7 +79,7 @@ struct Struct_ov017_02196c4c_3 {
     unsigned short encounterGroupId_10_;
     unsigned char timeOfDayIndex_12_;
     unsigned char unknown_13_;
-    int unknown_14_;
+    int isJoiningLate_14_;
 };
 
 // USA: TryStartShipEncounter_ov017_02196c4c

@@ -193,7 +193,7 @@ extern "C" char* func_02053c6c(unsigned char*);
 extern "C" int LoadSaveData_020aaf84(void* arg0, int arg1, int isQuickSave, int isCheckOnly);
 extern "C" int LoadWifiSaveBlock_020ac864(int isSecondCopy);
 extern "C" int GetSaveHeaderStatus_020ab9c0(int isSecondCopy);
-extern "C" int func_020abca8();
+extern "C" int CopyFirstSaveOverSecondCopy_020abca8();
 struct Struct_02011544;
 extern "C" void RequestErrorScreen_02011544(Struct_02011544*);
 struct Struct_02000c9c_9;
@@ -340,9 +340,9 @@ extern "C" void UnloadCommonFieldResources_ov017_0219bc50(unsigned char*);
 extern "C" void func_02012da4(AllocatorUnion*, void*);
 extern "C" void DestroyReleasedAllocators_ov017_021a0790(char*);
 extern "C" void DestroyReleasedAllocators_ov017_021a0964(char*);
-extern "C" void func_ov017_021a0ba8(char*);
-extern "C" void func_ov017_021a0f40(char*);
-extern "C" void FreeLayoutAllocators_ov017_021a1114(char*);
+extern "C" void DestroyReleasedAllocators_ov017_021a0ba8(char*);
+extern "C" void DestroyReleasedAllocators_ov017_021a0f40(char*);
+extern "C" void DestroyReleasedAllocators_ov017_021a1114(char*);
 extern "C" void DestroyReleasedAllocators_ov017_021a0d6c(char*);
 extern "C" void DestroyGameResourcesAllocators_ov017_021a0470(void* gameResources);
 extern "C" void ClearGameObjects_0200fd58(GameState* gameState);
@@ -646,7 +646,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
                         if (LoadWifiSaveBlock_020ac864(isStartingInPartyZone == 0) != 0) {
                             isLoadSucceeded = 1;
                             if (isQuickSave != 0 && GetSaveHeaderStatus_020ab9c0(0) == 0 &&
-                                func_020abca8() == 0) {
+                                CopyFirstSaveOverSecondCopy_020abca8() == 0) {
                                 RequestErrorScreen_02011544((Struct_02011544*)gameState);
                                 isLoadSucceeded = 0;
                             }
@@ -1038,11 +1038,11 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     } else if (allocatorLayout == 1) {
         DestroyReleasedAllocators_ov017_021a0964((char*)gameResources);
     } else if (allocatorLayout == 2) {
-        func_ov017_021a0ba8((char*)gameResources);
+        DestroyReleasedAllocators_ov017_021a0ba8((char*)gameResources);
     } else if (allocatorLayout == 3) {
-        func_ov017_021a0f40((char*)gameResources);
+        DestroyReleasedAllocators_ov017_021a0f40((char*)gameResources);
     } else if (allocatorLayout == 4) {
-        FreeLayoutAllocators_ov017_021a1114((char*)gameResources);
+        DestroyReleasedAllocators_ov017_021a1114((char*)gameResources);
     } else if (allocatorLayout == 5) {
         DestroyReleasedAllocators_ov017_021a0d6c((char*)gameResources);
     }

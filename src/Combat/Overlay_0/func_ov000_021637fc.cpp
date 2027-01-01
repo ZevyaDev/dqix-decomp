@@ -6,35 +6,35 @@ enum { Enum_ov000_021637fc_828 = 0x33c, Enum_ov000_021637fc_29696 = 0x7400, Enum
 #endif
 #include "Util/Random.h"
 
-// USA: func_ov000_021637fc
-extern "C" ARM int func_ov000_021637fc(void* arg0, int arg1) {
-    int var0;
-    signed char var1;
-    char* var2;
-    if (arg1 < 0 || arg1 >= 4) {
+// USA: QueueDelayedStartAnimation_ov000_021637fc
+extern "C" ARM int QueueDelayedStartAnimation_ov000_021637fc(void* battleScene, int partyMemberIndex) {
+    int i;
+    signed char previousDelay;
+    char* partyMemberIndices;
+    if (partyMemberIndex < 0 || partyMemberIndex >= 4) {
         return 0;
     }
-    var2 = (char*)arg0 + Enum_ov000_021637fc_828;
-    var1 = -1;
-    var0 = 0;
-    var2 = var2 + Enum_ov000_021637fc_29696;
-    while (var0 < 4) {
-        signed char var3 = var2[var0];
-        if (var3 < 0) {
-            int var4;
-            struct Random* var5;
-            var2[var0] = (char)arg1;
-            var5 = GetBTRandom();
-            if (var1 < 0) {
-                var4 = 0;
+    partyMemberIndices = (char*)battleScene + Enum_ov000_021637fc_828;
+    previousDelay = -1;
+    i = 0;
+    partyMemberIndices = partyMemberIndices + Enum_ov000_021637fc_29696;
+    while (i < 4) {
+        signed char slotMemberIndex = partyMemberIndices[i];
+        if (slotMemberIndex < 0) {
+            int delay;
+            struct Random* random;
+            partyMemberIndices[i] = (char)partyMemberIndex;
+            random = GetBTRandom();
+            if (previousDelay < 0) {
+                delay = 0;
             } else {
-                var4 = var1 + NextRandomBetween(var5, 3, 10);
+                delay = previousDelay + NextRandomBetween(random, 3, 10);
             }
-            *((char*)arg0 + var0 + Enum_ov000_021637fc_30528) = (char)var4;
+            *((char*)battleScene + i + Enum_ov000_021637fc_30528) = (char)delay;
             return 1;
         }
-        var1 = *((char*)arg0 + var0 + Enum_ov000_021637fc_30528);
-        var0++;
+        previousDelay = *((char*)battleScene + i + Enum_ov000_021637fc_30528);
+        i++;
     }
     return 0;
 }

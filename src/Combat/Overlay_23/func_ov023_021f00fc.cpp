@@ -65,7 +65,7 @@ extern "C" int GetObjectZeroAndCompanionIndices_02010038(GameState* gameState, u
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" Struct_ov023_021f00fc_2* FindBattleEndMemberRecord_ov023_021f0360(void* phaseState, int partyMemberIndex);
 extern "C" unsigned int GetCurrentVocationExperience_ov023_021eea98(Struct_ov023_021edf54* partyMember);
-extern "C" void func_ov017_021cd4c8(unsigned short, unsigned short, signed char);
+extern "C" void SendDroppedTreasureMap_ov017_021cd4c8(unsigned short, unsigned short, signed char);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 extern "C" int func_ov000_02160fd4(void* battleScene, int flags);
 
@@ -109,7 +109,7 @@ extern "C" ARM int UpdateBattleEndLegacyMapBossRewardsPhase_ov023_021f00fc(Struc
         QueueBattleExperiencePacket_ov017_021cd590(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->experienceGains_5758_, battleScene->isExperienceGiven_576c_, 0);
         QueueBattleDropPackets_ov017_021cd35c(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->drops_58d0_, battleScene->dropCount_5900_, battleScene->dropRecipientMask_5901_);
         if (battleScene->isTreasureMapDropped_6e24_ != 0)
-            func_ov017_021cd4c8(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->treasureMapItemId_6e28_, battleScene->dropRecipientMask_5901_);
+            SendDroppedTreasureMap_ov017_021cd4c8(battleScene->pBattleSetup_2a0_->fieldMonsterId_8_, battleScene->treasureMapItemId_6e28_, battleScene->dropRecipientMask_5901_);
     }
     else
     {

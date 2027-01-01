@@ -11,13 +11,13 @@ struct Struct_ov003_02169eec_2 {
 	int pEntryHeights_14_;
 };
 
-// USA: func_ov003_0216a85c
-extern "C" ARM void func_ov003_0216a85c(Struct_ov003_02169eec_2* arg0) {
-	arg0->originX_0_ = 0;
-	arg0->originY_2_ = 0;
-	arg0->entryCount_4_ = 0;
-	arg0->pEntryHeights_14_ = 0;
-	arg0->pEntryWidths_10_ = 0;
-	arg0->pEntryYs_c_ = 0;
-	arg0->pEntryXs_8_ = 0;
+// USA: ResetBankTouchArea_ov003_0216a85c
+extern "C" ARM void ResetBankTouchArea_ov003_0216a85c(Struct_ov003_02169eec_2* touchArea) {
+	touchArea->originX_0_ = 0;
+	touchArea->originY_2_ = 0;
+	touchArea->entryCount_4_ = 0;
+	touchArea->pEntryHeights_14_ = 0;
+	touchArea->pEntryWidths_10_ = 0;
+	touchArea->pEntryYs_c_ = 0;
+	touchArea->pEntryXs_8_ = 0;
 }

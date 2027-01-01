@@ -312,8 +312,8 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
             return;
         }
 
-        int isCancelPressed = g_keyManager.TestKeysPressed(2);
-        if (isCancelPressed != 0 || touchChoice == -1) {
+        int isCancelKeyPressed = g_keyManager.TestKeysPressed(2);
+        if (isCancelKeyPressed != 0 || touchChoice == -1) {
             CloseMenuLayoutWindow_0207fdcc(menuLayout, 9);
             CloseMenuLayoutWindow_0207fdcc(menuLayout, 0xa);
             ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(shop + (0x88c - Enum_ov003_02178910_0)));

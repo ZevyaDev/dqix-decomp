@@ -23,37 +23,37 @@ struct Struct_ov000_0217f990 {
 #endif
     unsigned char isInParty_87_;
     char unknown_88_[0x445 - 0x88];
-    unsigned char unknown_445_;
+    unsigned char isShown_445_;
     char unknown_446_[0x448 - 0x446];
 };
 
-// USA: func_ov000_0217f990
-extern "C" ARM int func_ov000_0217f990(char* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    unsigned char* var1 = (unsigned char*)GetParty_02010828(var0);
-    unsigned char var2 = var1[0xf7c];
-    int var3 = 0;
-    unsigned char var4;
-    for (var4 = 0; var4 < var2; var4++) {
-        signed char var5 = *(signed char*)(arg0 + var4 + 0x70);
-        struct Struct_ov000_0217f990* var6 = (struct Struct_ov000_0217f990*)FindPartyMemberPanel_ov000_02161318(arg0, var5);
-        if (var6 == 0) continue;
-        if (var6->memberIndex_4c_ < 0) continue;
-        if (var6->isInParty_87_ == 0) continue;
-        signed char var7 = *(signed char*)((char*)var6 + var6->windowStackTop_18_ + 0x10);
-        if (var7 == 0x64) continue;
-        if (IsPanelMemberIncapacitated_ov000_021719f8((int*)var6)) continue;
-        if (var6->unknown_445_ == 0) continue;
-        GameObject* var8 = var0->GetPartyMemberByIndex(var5);
+// USA: SelectFirstCommandMember_ov000_0217f990
+extern "C" ARM int SelectFirstCommandMember_ov000_0217f990(char* battleUI) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned char* party = (unsigned char*)GetParty_02010828(gameState);
+    unsigned char memberCount = party[0xf7c];
+    int isSelected = 0;
+    unsigned char i;
+    for (i = 0; i < memberCount; i++) {
+        signed char memberIndex = *(signed char*)(battleUI + i + 0x70);
+        struct Struct_ov000_0217f990* panel = (struct Struct_ov000_0217f990*)FindPartyMemberPanel_ov000_02161318(battleUI, memberIndex);
+        if (panel == 0) continue;
+        if (panel->memberIndex_4c_ < 0) continue;
+        if (panel->isInParty_87_ == 0) continue;
+        signed char windowId = *(signed char*)((char*)panel + panel->windowStackTop_18_ + 0x10);
+        if (windowId == 0x64) continue;
+        if (IsPanelMemberIncapacitated_ov000_021719f8((int*)panel)) continue;
+        if (panel->isShown_445_ == 0) continue;
+        GameObject* partyMember = gameState->GetPartyMemberByIndex(memberIndex);
 #if defined(jpn)
         enum { Enum_ov000_0217f990_2380 = 0x8b4 };
 #else
         enum { Enum_ov000_0217f990_2380 = 0x94c };
 #endif
-        if (var8 != 0 && (signed char)(*(int*)((char*)func_02053c6c((unsigned char*)var8) + Enum_ov000_0217f990_2380)) != 5) continue;
-        *(int*)(arg0 + 0x17c) = var5;
-        var3 = 1;
+        if (partyMember != 0 && (signed char)(*(int*)((char*)func_02053c6c((unsigned char*)partyMember) + Enum_ov000_0217f990_2380)) != 5) continue;
+        *(int*)(battleUI + 0x17c) = memberIndex;
+        isSelected = 1;
         break;
     }
-    return var3;
+    return isSelected;
 }

@@ -10,12 +10,12 @@ struct Struct_020ad61c {
     int rearPositionY_178_;
 };
 
-// USA: func_020ae398
-extern "C" ARM void func_020ae398(struct Struct_020ad61c* arg0) {
-    Vector3i var0;
-    var0 = arg0->position_44_;
-    var0.y -= 0x199;
-    arg0->position_44_ = var0;
-    arg0->middlePositionY_168_ -= 0x199;
-    arg0->rearPositionY_178_ -= 0x199;
+// USA: LowerStarflight_020ae398
+extern "C" ARM void LowerStarflight_020ae398(struct Struct_020ad61c* starflight) {
+    Vector3i position;
+    position = starflight->position_44_;
+    position.y -= 0x199;
+    starflight->position_44_ = position;
+    starflight->middlePositionY_168_ -= 0x199;
+    starflight->rearPositionY_178_ -= 0x199;
 }

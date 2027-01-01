@@ -4,7 +4,7 @@
 
 extern "C" int _ZN7Model3D7GetTEX0Ev(void* arg0);
 struct Struct_ov000_02161c0c_3;
-extern "C" int func_ov000_021673e0(struct Struct_ov000_02161c0c_3* arg0);
+extern "C" int AcquireEnemyPaletteSlot_ov000_021673e0(struct Struct_ov000_02161c0c_3* battleScene);
 extern "C" void _ZN8Object3D23SetTexturePaletteOffsetEj(unsigned char* arg0, int arg1);
 struct Nitro3DTextureSet;
 int StageTexFilePaletteData(Nitro3DTextureSet volatile*, bool);
@@ -21,7 +21,7 @@ extern "C" ARM void StageEnemyTexturePalette_ov000_02166784(struct Struct_ov000_
     if (!textureSet) return;
     textureSet = (void*)_ZN7Model3D7GetTEX0Ev(textureSet);
     if (!textureSet) return;
-    paletteOffset = func_ov000_021673e0(battleScene);
+    paletteOffset = AcquireEnemyPaletteSlot_ov000_021673e0(battleScene);
     {
         unsigned short paletteUnitCount = *(unsigned short*)((char*)textureSet + 0x30);
         int paletteDataOffset = *(int*)((char*)textureSet + 0x38);

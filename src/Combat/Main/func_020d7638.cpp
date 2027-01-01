@@ -17,20 +17,20 @@ struct Struct_020d7638_2 {
     unsigned char unknown_41_6_ : 2;
 };
 
-// USA: func_020d7638
-extern "C" ARM void func_020d7638(struct Struct_020d7638* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    int var1;
-    for (var1 = 0; var1 < 0xc; var1++) {
-        GameObject* var2;
-        int var3;
-        if (arg0[var1].effectId_d0_ < 0) continue;
-        var3 = var1;
-        if (var1 > 3) var3 = var1 + 0xbc;
-        var2 = var0->GetGameObjectByIndex(var3);
-        if (!var2) continue;
-        if (!((Object3D*)((unsigned char*)var2))->IsVisible()) continue;
-        if (!((struct Struct_020d7638_2*)var2)->drawSuccessful_41_5_) continue;
-        DrawCombatantEffectSlot_0205a148((struct Struct_0205a148*)&arg0[var1]);
+// USA: DrawCombatantEffectSlots_020d7638
+extern "C" ARM void DrawCombatantEffectSlots_020d7638(struct Struct_020d7638* combatantSlots) {
+    GameState* gameState = GameState::GetInstance();
+    int i;
+    for (i = 0; i < 0xc; i++) {
+        GameObject* combatant;
+        int objectIndex;
+        if (combatantSlots[i].effectId_d0_ < 0) continue;
+        objectIndex = i;
+        if (i > 3) objectIndex = i + 0xbc;
+        combatant = gameState->GetGameObjectByIndex(objectIndex);
+        if (!combatant) continue;
+        if (!((Object3D*)((unsigned char*)combatant))->IsVisible()) continue;
+        if (!((struct Struct_020d7638_2*)combatant)->drawSuccessful_41_5_) continue;
+        DrawCombatantEffectSlot_0205a148((struct Struct_0205a148*)&combatantSlots[i]);
     }
 }

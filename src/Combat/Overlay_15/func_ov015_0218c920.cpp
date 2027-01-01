@@ -43,7 +43,7 @@ extern "C" ARM void LoadViewerDollAnimations_ov015_0218c920(void* model, int arg
         char filename[0x80];
         __clear(animationBaseName, 0x80);
         __clear(filename, 0x80);
-        func_ov015_0218c274(viewerModel, animationBaseName, 0);
+        FormatViewerAnimationBaseName_ov015_0218c274(viewerModel, animationBaseName, 0);
         sprintf(filename, gViewerAnimationFileNameFormat_ov015_021940af, animationBaseName);
         DecompressFileFromGPCByName(&gpcReadPair.pGPCFile, &gpcReadPair.machine, outputBuffer, &decompressedLength, outputCapacity, filename);
         viewerModel->pModelObjects_24_[0].LoadType0AnimationFromFileInMemory(0, &animationAllocator, outputBuffer, decompressedLength);

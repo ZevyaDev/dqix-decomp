@@ -8,31 +8,31 @@ struct Struct_ov015_0218e4f8 {
     char unknown_0_[0x24];
     char* pModelObjects_24_;
     char unknown_28_[0x2c - 0x24 - 4];
-    unsigned char unknown_2c_;
+    unsigned char reloadState_2c_;
     char unknown_2d_[0x3a - 0x2c - 1];
-    unsigned char unknown_3a_;
+    unsigned char isPaused_3a_;
 };
 
-// USA: func_ov015_0218e4f8
-extern "C" ARM void func_ov015_0218e4f8(struct Struct_ov015_0218e4f8* arg0) {
-    unsigned char var0;
-    unsigned char var1 = arg0->unknown_2c_;
-    if (var1 != 0) {
-        LoadViewerDollModel_ov015_0218d50c(arg0);
+// USA: UpdateViewerDollModel_ov015_0218e4f8
+extern "C" ARM void UpdateViewerDollModel_ov015_0218e4f8(struct Struct_ov015_0218e4f8* model) {
+    unsigned char isPaused;
+    unsigned char reloadState = model->reloadState_2c_;
+    if (reloadState != 0) {
+        LoadViewerDollModel_ov015_0218d50c(model);
     }
-    var0 = arg0->unknown_3a_;
-    char* var2;
-    int var3 = 0;
-    char* var4 = arg0->pModelObjects_24_;
-    var2 = var4 + 8;
-    if (var0 != 0) {
-        if (g_keyManager.TestKeysPressed(0x100)) var3 = 1;
+    isPaused = model->isPaused_3a_;
+    char* offsetModelObjects;
+    int isAdvancing = 0;
+    char* modelObjects = model->pModelObjects_24_;
+    offsetModelObjects = modelObjects + 8;
+    if (isPaused != 0) {
+        if (g_keyManager.TestKeysPressed(0x100)) isAdvancing = 1;
     } else {
-        var3 = 1;
+        isAdvancing = 1;
     }
-    if (!var3) return;
-    ((Object3D*)var4)->AdvanceEffects();
-    ((Object3D*)(var2 + 0x400))->AdvanceEffects();
-    ((Object3D*)(var4 + 0x35c))->AdvanceEffects();
-    ((Object3D*)(var4 + 0xac))->AdvanceEffects();
+    if (!isAdvancing) return;
+    ((Object3D*)modelObjects)->AdvanceEffects();
+    ((Object3D*)(offsetModelObjects + 0x400))->AdvanceEffects();
+    ((Object3D*)(modelObjects + 0x35c))->AdvanceEffects();
+    ((Object3D*)(modelObjects + 0xac))->AdvanceEffects();
 }

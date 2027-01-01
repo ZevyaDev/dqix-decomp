@@ -15,21 +15,21 @@ struct Struct_02011544;
 extern "C" void RequestErrorScreen_02011544(Struct_02011544* gameState);
 extern char gSaveSignature_020f1bf8[];
 
-// USA: func_020ac910
-extern "C" ARM int func_020ac910() {
-    char var0[0x10];
-    memset(var0, 0, 0x10);
-    int var1 = ReadSaveMemory_02075910(0, var0, 0x10, 0);
-    if (var1 == 0) {
-        GameState* var2 = GameState::GetInstance();
-        *(unsigned char*)((char*)var2 + Enum_020ac910_23752) = 0;
-        RequestErrorScreen_02011544((Struct_02011544*)var2);
+// USA: ClearSaveDataIfSignatureMissing_020ac910
+extern "C" ARM int ClearSaveDataIfSignatureMissing_020ac910() {
+    char saveSignature[0x10];
+    memset(saveSignature, 0, 0x10);
+    int isSignatureRead = ReadSaveMemory_02075910(0, saveSignature, 0x10, 0);
+    if (isSignatureRead == 0) {
+        GameState* gameState = GameState::GetInstance();
+        *(unsigned char*)((char*)gameState + Enum_020ac910_23752) = 0;
+        RequestErrorScreen_02011544((Struct_02011544*)gameState);
         return 0;
     }
-    if (strcmp(var0, gSaveSignature_020f1bf8) != 0) {
+    if (strcmp(saveSignature, gSaveSignature_020f1bf8) != 0) {
         ClearSaveData_020abb64();
-        memcpy(var0, gSaveSignature_020f1bf8, 0x10);
-        WriteSaveMemory_02075acc(0, var0, 0x10, 0);
+        memcpy(saveSignature, gSaveSignature_020f1bf8, 0x10);
+        WriteSaveMemory_02075acc(0, saveSignature, 0x10, 0);
     }
     return 1;
 }

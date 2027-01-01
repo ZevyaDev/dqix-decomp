@@ -3,7 +3,7 @@
 
 struct Struct_0201c1c8;
 
-extern "C" void func_ov023_021e13b0(void* arg0, void* arg1, int arg2);
+extern "C" void AllocateItemSortListEntries_ov023_021e13b0(void* sortList, void* allocator, int capacity);
 
 struct Struct_ov023_021ffa34 {
     short idFilterCount_0_;
@@ -18,9 +18,9 @@ extern struct Struct_ov023_021ffa34 gItemSortListScriptContext_ov023_021ffa34;
 extern "C" ARM int func_ov023_021e1194(struct Struct_0201c1c8* arg0) {
     short var0 = (short)((Script::Parameter*)arg0)->ToInt();
     if (gItemSortListScriptContext_ov023_021ffa34.pIdFilter_4_ != 0 && gItemSortListScriptContext_ov023_021ffa34.idFilterCount_0_ != 0) {
-        func_ov023_021e13b0(gItemSortListScriptContext_ov023_021ffa34.unknown_c_, gItemSortListScriptContext_ov023_021ffa34.unknown_8_, gItemSortListScriptContext_ov023_021ffa34.idFilterCount_0_);
+        AllocateItemSortListEntries_ov023_021e13b0(gItemSortListScriptContext_ov023_021ffa34.unknown_c_, gItemSortListScriptContext_ov023_021ffa34.unknown_8_, gItemSortListScriptContext_ov023_021ffa34.idFilterCount_0_);
     } else {
-        func_ov023_021e13b0(gItemSortListScriptContext_ov023_021ffa34.unknown_c_, gItemSortListScriptContext_ov023_021ffa34.unknown_8_, var0);
+        AllocateItemSortListEntries_ov023_021e13b0(gItemSortListScriptContext_ov023_021ffa34.unknown_c_, gItemSortListScriptContext_ov023_021ffa34.unknown_8_, var0);
     }
     return 1;
 }

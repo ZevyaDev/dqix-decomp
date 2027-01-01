@@ -7,10 +7,10 @@ struct Struct_ov031_02210314 {
 
 extern Struct_ov031_02210314* gDataTransferConnection_ov031_0224e588;
 
-// USA: func_ov031_02210314
-extern "C" ARM void func_ov031_02210314(int arg0) {
-	Struct_ov031_02210314* var0 = gDataTransferConnection_ov031_0224e588;
-	if (var0 != NULL) {
-		var0->pMessageHandler_a0c_ = arg0;
+// USA: SetDataTransferMessageHandler_ov031_02210314
+extern "C" ARM void SetDataTransferMessageHandler_ov031_02210314(int messageHandler) {
+	Struct_ov031_02210314* connection = gDataTransferConnection_ov031_0224e588;
+	if (connection != NULL) {
+		connection->pMessageHandler_a0c_ = messageHandler;
 	}
 }

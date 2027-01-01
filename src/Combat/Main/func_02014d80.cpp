@@ -39,7 +39,7 @@ extern "C" void ApplyUprightBillboardMatrix_020e2fc0(Nitro3DRenderCommandHandler
 extern "C" ARM int LoadBMDJModel_02014d80(Zone3D* zone, void* bmdjStruct, Struct_02012ff0* slot, Struct_02014a24* record) {
     Struct_02014d80_4* bmdj = (Struct_02014d80_4*)bmdjStruct;
     Struct_02014d80_2* modelSlot = (Struct_02014d80_2*)slot;
-    Struct_02014d80_3* modelRecord = (Struct_02014d80_3*)record;
+    Struct_02014d80_3* resourceRecord = (Struct_02014d80_3*)record;
     GameState* gameState = GameState::GetInstance();
     char* textureArena = (char*)zone->textureArena_50_;
     SafeAllocator* allocator = zone->pAllocator_68_;
@@ -48,12 +48,12 @@ extern "C" ARM int LoadBMDJModel_02014d80(Zone3D* zone, void* bmdjStruct, Struct
     Zone3D::Model3DListNode* textureSourceNode = 0;
     int isOutsideEvent = ((Struct_02014d80*)GetZoneEntry_0200fd0c(gameState))->eventId_20_ < 0;
     zone->unknown_834_ = isOutsideEvent;
-    for (Struct_02014d80_3* variant = modelRecord->pNextVariant_8_; variant; variant = variant->pNextVariant_8_) {
-        if (variant->idOrTimeOfDay_0_ == timeOfDayIndex) { modelRecord = variant; break; }
+    for (Struct_02014d80_3* variant = resourceRecord->pNextVariant_8_; variant; variant = variant->pNextVariant_8_) {
+        if (variant->idOrTimeOfDay_0_ == timeOfDayIndex) { resourceRecord = variant; break; }
     }
     char filePath[80];
     unsigned int unpackedSize;
-    BuildArchiveFilePath_02014d18(modelRecord->fileName_4_, data_020ef1e8, filePath);
+    BuildArchiveFilePath_02014d18(resourceRecord->fileName_4_, data_020ef1e8, filePath);
     const void* packedFile = GetFileFromNARCInMemory(filePath);
     if (packedFile) {
         modelSlot->pModel_4_ = static_cast<Model3D*>(allocator->Allocate(sizeof(Model3D)));
@@ -70,7 +70,7 @@ extern "C" ARM int LoadBMDJModel_02014d80(Zone3D* zone, void* bmdjStruct, Struct
             }
             Nitro3DRenderContext* renderContext = modelSlot->pModel_4_->unknown_flags_a8_0_ ? &modelSlot->pModel_4_->renderContext_ : 0;
             if (renderContext) Nitro3D_SetRenderHook(renderContext, ApplyUprightBillboardMatrix_020e2fc0, 0, 8, 1);
-            if (!(modelRecord->flags_2_ & 0x20) && isOutsideEvent) lightingManager->ModelTransformTintBrightnessContrast(modelSlot->pModel_4_->rawInternalModel_);
+            if (!(resourceRecord->flags_2_ & 0x20) && isOutsideEvent) lightingManager->ModelTransformTintBrightnessContrast(modelSlot->pModel_4_->rawInternalModel_);
             for (Zone3D::Model3DListNode* modelNode = zone->firstModel_418_; modelNode; modelNode = modelNode->pNext_) {
                 modelSlot->pModel_4_->ApplyTexturesFromModel(&modelNode->model_);
                 modelSlot->pModel_4_->SetTEX0(modelNode->model_.GetTEX0());
@@ -79,7 +79,7 @@ extern "C" ARM int LoadBMDJModel_02014d80(Zone3D* zone, void* bmdjStruct, Struct
             const char* textureFileName;
             int i;
             for (i = 0; i < 8; i++) {
-                if (modelRecord->textureFileMask_3_ & (1 << i)) {
+                if (resourceRecord->textureFileMask_3_ & (1 << i)) {
                     textureFileName = GetBMDJTextureFileName_0201f368(&bmdj->unknown_4_, i);
                     if (textureFileName) {
                         textureSourceNode = firstModelNode;
@@ -93,7 +93,7 @@ extern "C" ARM int LoadBMDJModel_02014d80(Zone3D* zone, void* bmdjStruct, Struct
             textureSourceNode = 0;
     selected:
             int arrayFlags = 0;
-            if (!(modelRecord->flags_2_ & 1)) arrayFlags |= 1;
+            if (!(resourceRecord->flags_2_ & 1)) arrayFlags |= 1;
             if (arrayFlags) modelSlot->pModel_4_->CreateBoneMatrixAndMaterialArrays(allocator, arrayFlags);
         }
         if (!modelSlot->pModel_4_) { modelSlot->contentKind_0_ = -1; return 0; }
@@ -107,8 +107,8 @@ extern "C" ARM int LoadBMDJModel_02014d80(Zone3D* zone, void* bmdjStruct, Struct
         animationFileTable.entries_0_[3].pAnimationSlot_c_ = &modelSlot->pAnimations_8_[0];
         Struct_02014d80_5* animationFile = animationFileTable.entries_0_;
         while (animationFile->flag_0_) {
-            if (animationFile->flag_0_ & modelRecord->flags_2_) {
-                BuildArchiveFilePath_02014d18(modelRecord->fileName_4_, animationFile->extension_4_, filePath);
+            if (animationFile->flag_0_ & resourceRecord->flags_2_) {
+                BuildArchiveFilePath_02014d18(resourceRecord->fileName_4_, animationFile->extension_4_, filePath);
                 packedFile = GetFileFromNARCInMemory(filePath);
                 if (packedFile) {
                     Animation3D* animation = static_cast<Animation3D*>(allocator->Allocate(sizeof(Animation3D)));

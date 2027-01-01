@@ -2,12 +2,12 @@
 
 extern int gFieldMenu_ov017_021d83ac;
 
-// USA: func_ov017_021a5a48
-extern "C" ARM int func_ov017_021a5a48(void*) {
-	int var0 = gFieldMenu_ov017_021d83ac;
-	int var1 = 0xff;
-	if (var0 != 0) {
-		var1 = *(unsigned char*)(var0 +
+// USA: GetFieldMenuItemTransferRequestState_ov017_021a5a48
+extern "C" ARM int GetFieldMenuItemTransferRequestState_ov017_021a5a48(void*) {
+	int fieldMenu = gFieldMenu_ov017_021d83ac;
+	int requestState = 0xff;
+	if (fieldMenu != 0) {
+		requestState = *(unsigned char*)(fieldMenu +
 #if defined(jpn)
             0x1b3d
 #else
@@ -15,5 +15,5 @@ extern "C" ARM int func_ov017_021a5a48(void*) {
 #endif
 );
 	}
-	return var1;
+	return requestState;
 }

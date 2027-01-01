@@ -9,14 +9,14 @@ extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern AllocatorUnion gMainHeap_02114e20;
 extern int gReleasedAllocatorIndices_ov017_021d67e8[];
 
-// USA: func_ov017_021a0ba8
-extern "C" ARM void func_ov017_021a0ba8(char* arg0) {
-	for (int var0 = 0; gReleasedAllocatorIndices_ov017_021d67e8[var0] > -1; var0++) {
-		int var1 = gReleasedAllocatorIndices_ov017_021d67e8[var0] * 0x14;
-		void* var2 = ((SafeAllocator*)(arg0 + 0x38 + var1))->GetSignedAllocator();
-		if (var2) {
-			((SafeAllocator*)(arg0 + 0x38 + var1))->Destroy();
-			func_02012da4(&gMainHeap_02114e20, var2);
+// USA: DestroyReleasedAllocators_ov017_021a0ba8
+extern "C" ARM void DestroyReleasedAllocators_ov017_021a0ba8(char* gameResources) {
+	for (int i = 0; gReleasedAllocatorIndices_ov017_021d67e8[i] > -1; i++) {
+		int allocatorOffset = gReleasedAllocatorIndices_ov017_021d67e8[i] * 0x14;
+		void* block = ((SafeAllocator*)(gameResources + 0x38 + allocatorOffset))->GetSignedAllocator();
+		if (block) {
+			((SafeAllocator*)(gameResources + 0x38 + allocatorOffset))->Destroy();
+			func_02012da4(&gMainHeap_02114e20, block);
 		}
 	}
 }

@@ -29,7 +29,7 @@ extern "C" void InitSpriteText_0203c0cc(struct Struct_0203c0cc* spriteText);
 
 struct Struct_020200c0 {
     char unknown_0_[0x1c];
-    unsigned char unknown_1c_0_ : 1;
+    unsigned char isMenuActive_1c_0_ : 1;
     unsigned char unknown_1c_1_ : 7;
     char unknown_1d_[0x28 - 0x1d];
 };
@@ -57,66 +57,66 @@ struct Struct_ov000_0215ab88 {
     unsigned char unknown_87_;
     unsigned char unknown_88_[0x13];
     int unknown_9c_[0x42];
-    int unknown_1a4_[0x93];
+    int abilities_1a4_[0x93];
     int items_3f0_[0x10];
-    short unknown_430_;
-    short unknown_432_;
-    int unknown_434_;
-    int unknown_438_;
-    unsigned char unknown_43c_;
+    short firstHighlightColor_430_;
+    short secondHighlightColor_432_;
+    int highlightPulseAngle_434_;
+    int colorPulseAngle_438_;
+    unsigned char colorPulseFlags_43c_;
     signed char cursorMarkRebuildWindowId_43d_;
-    unsigned char unknown_43e_;
+    unsigned char isCommandLocked_43e_;
     unsigned char level_43f_;
     unsigned char vocation_440_;
-    unsigned char unknown_441_;
+    unsigned char targetListPanelCount_441_;
     signed char savedTargetMemberIndex_442_;
     unsigned char tactic_443_;
-    unsigned char unknown_444_;
-    unsigned char unknown_445_;
+    unsigned char isTargetListReopening_444_;
+    unsigned char isShown_445_;
 };
 
-// USA: func_ov000_0216ff28
-extern "C" ARM void func_ov000_0216ff28(struct Struct_ov000_0215ab88* arg0) {
-    int var0;
-    arg0->unknown_0_ = 0;
-    arg0->unknown_4_ = 0;
-    ResetPanelCommandState_ov000_0216fe9c(&arg0->unknown_8_);
-    arg0->unknown_87_ = 0;
-    arg0->unknown_30_ = 0;
-    arg0->unknown_38_ = 0;
-    arg0->unknown_3c_ = 0;
-    arg0->unknown_40_ = 0;
-    arg0->unknown_48_ = 0;
-    arg0->unknown_44_ = 0;
-    arg0->unknown_4c_ = -1;
-    arg0->unknown_82_ = 0;
-    arg0->unknown_86_ = 0;
-    arg0->unknown_80_ = 0x7fff;
-    arg0->unknown_438_ = 0;
-    arg0->unknown_43c_ = 0;
-    arg0->unknown_430_ = 0x7fff;
-    arg0->unknown_432_ = 0x7fff;
-    arg0->unknown_434_ = 0;
-    arg0->cursorMarkRebuildWindowId_43d_ = -1;
-    arg0->unknown_43e_ = 0;
-    arg0->vocation_440_ = 0;
-    arg0->level_43f_ = 0;
-    arg0->unknown_441_ = 0;
-    arg0->savedTargetMemberIndex_442_ = -1;
-    arg0->tactic_443_ = 5;
-    arg0->unknown_444_ = 0;
-    arg0->unknown_445_ = 1;
-    InitSpriteText_0203c0cc(&arg0->unknown_68_);
-    InitSpriteText_0203c0cc(&arg0->unknown_50_);
-    memset(arg0->unknown_88_, 0, sizeof(arg0->unknown_88_));
-    for (var0 = 0; var0 < 0x42; var0++) {
-        arg0->unknown_9c_[var0] = 0;
+// USA: InitPartyMemberPanel_ov000_0216ff28
+extern "C" ARM void InitPartyMemberPanel_ov000_0216ff28(struct Struct_ov000_0215ab88* panel) {
+    int i;
+    panel->unknown_0_ = 0;
+    panel->unknown_4_ = 0;
+    ResetPanelCommandState_ov000_0216fe9c(&panel->unknown_8_);
+    panel->unknown_87_ = 0;
+    panel->unknown_30_ = 0;
+    panel->unknown_38_ = 0;
+    panel->unknown_3c_ = 0;
+    panel->unknown_40_ = 0;
+    panel->unknown_48_ = 0;
+    panel->unknown_44_ = 0;
+    panel->unknown_4c_ = -1;
+    panel->unknown_82_ = 0;
+    panel->unknown_86_ = 0;
+    panel->unknown_80_ = 0x7fff;
+    panel->colorPulseAngle_438_ = 0;
+    panel->colorPulseFlags_43c_ = 0;
+    panel->firstHighlightColor_430_ = 0x7fff;
+    panel->secondHighlightColor_432_ = 0x7fff;
+    panel->highlightPulseAngle_434_ = 0;
+    panel->cursorMarkRebuildWindowId_43d_ = -1;
+    panel->isCommandLocked_43e_ = 0;
+    panel->vocation_440_ = 0;
+    panel->level_43f_ = 0;
+    panel->targetListPanelCount_441_ = 0;
+    panel->savedTargetMemberIndex_442_ = -1;
+    panel->tactic_443_ = 5;
+    panel->isTargetListReopening_444_ = 0;
+    panel->isShown_445_ = 1;
+    InitSpriteText_0203c0cc(&panel->unknown_68_);
+    InitSpriteText_0203c0cc(&panel->unknown_50_);
+    memset(panel->unknown_88_, 0, sizeof(panel->unknown_88_));
+    for (i = 0; i < 0x42; i++) {
+        panel->unknown_9c_[i] = 0;
     }
-    for (var0 = 0; var0 < 0x93; var0++) {
-        arg0->unknown_1a4_[var0] = 0;
+    for (i = 0; i < 0x93; i++) {
+        panel->abilities_1a4_[i] = 0;
     }
-    for (var0 = 0; var0 < 0x10; var0++) {
-        arg0->items_3f0_[var0] = 0;
+    for (i = 0; i < 0x10; i++) {
+        panel->items_3f0_[i] = 0;
     }
-    arg0->unknown_8_.unknown_1c_0_ = 0;
+    panel->unknown_8_.isMenuActive_1c_0_ = 0;
 }

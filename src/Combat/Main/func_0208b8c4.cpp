@@ -17,8 +17,8 @@ struct QuestDisplay_0208b8c4 {
     unsigned char isQuestList_df_;
 };
 
-// USA: AllocateQuestDisplay_0208b8c4
-extern "C" ARM void AllocateQuestDisplay_0208b8c4(struct QuestDisplay_0208b8c4* display, SafeAllocator* allocator) {
+// USA: AllocateQuestDisplayBuffers_0208b8c4
+extern "C" ARM void AllocateQuestDisplayBuffers_0208b8c4(struct QuestDisplay_0208b8c4* display, SafeAllocator* allocator) {
     int i;
 
     display->pAllocators_0_ = (SafeAllocator*)allocator->Allocate(0x64);

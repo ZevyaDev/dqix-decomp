@@ -30,40 +30,40 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 extern "C" struct TextWindow_0205d0e0* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
 extern "C" void PositionAttachedWindowPair_ov000_02176210(void* windowManager, int windowId, int attachedWindowId);
 
-// USA: func_ov000_02179b70
-extern "C" ARM void func_ov000_02179b70(char* arg0, void* arg1, int arg2, int arg3) {
-    ShowPanelCoupDeGraceDescription_ov000_02179cdc(arg0, arg1);
-    int var0 = *(int*)((char*)arg1 + 0x44);
-    int var1 = *(int*)((char*)arg1 + 0x48);
-    ConfigurePanelMenuCursors_ov000_0217ab8c(arg1, arg2, arg3);
+// USA: OpenPanelCoupDeGraceMenu_ov000_02179b70
+extern "C" ARM void OpenPanelCoupDeGraceMenu_ov000_02179b70(char* battleUI, void* panel, int panelCount, int enemyTargetCount) {
+    ShowPanelCoupDeGraceDescription_ov000_02179cdc(battleUI, panel);
+    int panelX = *(int*)((char*)panel + 0x44);
+    int panelY = *(int*)((char*)panel + 0x48);
+    ConfigurePanelMenuCursors_ov000_0217ab8c(panel, panelCount, enemyTargetCount);
 
-    char* var2 = arg0 + 0x188;
+    char* windowManager = battleUI + 0x188;
 #if defined(jpn)
-    *(short*)(var2 + 0xa0) = 0xd;
+    *(short*)(windowManager + 0xa0) = 0xd;
 #else
-    *(short*)(var2 + 0xa0) = 0x10;
+    *(short*)(windowManager + 0xa0) = 0x10;
 #endif
-    *(short*)(var2 + 0xa2) = 1;
-    *(short*)(var2 + 0xa4) = (var0 >> 3) + 0x10;
-    *(short*)(var2 + 0xa6) = (var1 >> 3);
-    *(short*)(var2 + 0xa8) = 0xc;
-    *(short*)(var2 + 0xaa) = 0xa;
-    *(short*)(var2 + 0xac) = 0xa;
-    *(short*)(var2 + 0xae) = 0xe;
-    *(unsigned char*)(var2 + 0xb1) = 0x15;
+    *(short*)(windowManager + 0xa2) = 1;
+    *(short*)(windowManager + 0xa4) = (panelX >> 3) + 0x10;
+    *(short*)(windowManager + 0xa6) = (panelY >> 3);
+    *(short*)(windowManager + 0xa8) = 0xc;
+    *(short*)(windowManager + 0xaa) = 0xa;
+    *(short*)(windowManager + 0xac) = 0xa;
+    *(short*)(windowManager + 0xae) = 0xe;
+    *(unsigned char*)(windowManager + 0xb1) = 0x15;
 
-    void* var3 = *(void**)(GetMessageWindow_020421a0() + REGION_OFFSET_0);
-    memset(var3, 0, REGION_OFFSET_1);
-    BuildCoupDeGraceMenuText_ov000_02179ed8(arg0, arg1, var3);
+    void* textBuffer = *(void**)(GetMessageWindow_020421a0() + REGION_OFFSET_0);
+    memset(textBuffer, 0, REGION_OFFSET_1);
+    BuildCoupDeGraceMenuText_ov000_02179ed8(battleUI, panel, textBuffer);
 #if defined(jpn)
-    OpenTextWindow_0205d304(var2, var3, 0, 1, 0, 1, 0);
+    OpenTextWindow_0205d304(windowManager, textBuffer, 0, 1, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(var2, var3, 0, 1, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(windowManager, textBuffer, 0, 1, 0, 1, 0, 0);
 #endif
 
-    struct TextWindow_0205d0e0* var4 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)var2, 0x16);
-    if (var4 != NULL) {
-        var4->palette_c2_ = 0;
+    struct TextWindow_0205d0e0* window = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)windowManager, 0x16);
+    if (window != NULL) {
+        window->palette_c2_ = 0;
     }
-    PositionAttachedWindowPair_ov000_02176210(arg0 + 0x188, 0x15, 0x16);
+    PositionAttachedWindowPair_ov000_02176210(battleUI + 0x188, 0x15, 0x16);
 }

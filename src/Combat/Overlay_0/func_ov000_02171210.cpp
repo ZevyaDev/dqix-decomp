@@ -3,7 +3,7 @@
 
 extern "C" int CountListedEnemyGroups_ov000_0217538c(void* battleUI);
 extern "C" int HasLearnedSkillEntry_02083b00(unsigned char* memberData, int skillEntryId);
-extern "C" int func_ov000_02175f80(void* arg0);
+extern "C" int CountLivingPartyMemberPanels_ov000_02175f80(void* battleUI);
 extern "C" int CountShownPartyMemberPanels_ov000_0217608c(void* battleUI);
 
 struct Struct_ov000_02184288 {
@@ -87,7 +87,7 @@ extern "C" ARM int StartPanelTargetSelection_ov000_02171210(struct Struct_ov000_
         int livingPanelCount = 1;
         int shownPanelCount = 1;
         if (data_ov000_02184288.pBattleUI_8_ != NULL) {
-            livingPanelCount = func_ov000_02175f80(data_ov000_02184288.pBattleUI_8_);
+            livingPanelCount = CountLivingPartyMemberPanels_ov000_02175f80(data_ov000_02184288.pBattleUI_8_);
             shownPanelCount = CountShownPartyMemberPanels_ov000_0217608c(data_ov000_02184288.pBattleUI_8_);
         }
         switch (allyTargetScope) {

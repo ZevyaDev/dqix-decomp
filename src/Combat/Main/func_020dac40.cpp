@@ -22,8 +22,8 @@ struct Struct_020dac40 {
     void* pRoomSelectTask_3bc4_;
 };
 
-// USA: func_020dac40
-extern "C" ARM void func_020dac40(Struct_020dac40* arg0) {
-    ResetRoomSelectTask_020dac68((Struct_020dac40_2*)arg0->pRoomSelectTask_3bc4_);
-    AppendToQueue_020469b4(arg0->pTaskQueue_36fc_, (QueueNode_0201bdac*)arg0->pRoomSelectTask_3bc4_);
+// USA: QueueRoomSelectTask_020dac40
+extern "C" ARM void QueueRoomSelectTask_020dac40(Struct_020dac40* gameResources) {
+    ResetRoomSelectTask_020dac68((Struct_020dac40_2*)gameResources->pRoomSelectTask_3bc4_);
+    AppendToQueue_020469b4(gameResources->pTaskQueue_36fc_, (QueueNode_0201bdac*)gameResources->pRoomSelectTask_3bc4_);
 }
