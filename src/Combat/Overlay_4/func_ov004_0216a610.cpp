@@ -52,7 +52,7 @@ struct Struct_ov004_0216a610 {
 struct Struct_ov004_0216a610_2 {
     unsigned char unknown_0_;
     char unknown_1_[3];
-    struct Struct_ov004_0216a610 unknown_4_[1];
+    struct Struct_ov004_0216a610 palRecords_4_[1];
 };
 
 struct Struct_ov004_0216a610_3 {
@@ -87,7 +87,7 @@ extern "C" ARM int func_ov004_0216a610(void* arg0) {
         Struct_ov004_0216a610_4* var6 = FindMenuTextLabel_ov004_02168a6c(arg0, var4 + 0xd8);
         Struct_ov004_0216a610_4* var7 = FindMenuNumber_ov004_02168a38(arg0, var4 + 0xd0);
         Struct_ov004_0216a610_4* var8 = FindMenuNumber_ov004_02168a38(arg0, var4 + 0xe0);
-        struct Struct_ov004_0216a610* var9 = &var0->unknown_4_[var4 + var2 * 8];
+        struct Struct_ov004_0216a610* var9 = &var0->palRecords_4_[var4 + var2 * 8];
         if (var9->isInUse_13_6_) {
 #if defined(jpn)
             var5->pText_20_ = var9->unknown_6_;

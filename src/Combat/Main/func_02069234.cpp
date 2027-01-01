@@ -50,13 +50,13 @@ extern "C" char* func_020e4958(char** arg0, void* arg1, int arg2, int arg3, int 
 typedef void (*Type_02000c9c_14)(char* tag, char** dst, Struct_02069234* sb, int index);
 
 struct Struct_020e7e8c {
-    char* unknown_0_;
-    Type_02000c9c_14 unknown_4_;
+    char* pTagName_0_;
+    Type_02000c9c_14 pHandler_4_;
 };
 
 struct Struct_02069234_3 {
-    char* unknown_0_;
-    signed char unknown_4_;
+    char* pTagName_0_;
+    signed char tagKind_4_;
     signed char tagValue_5_;
     char unknown_6_[2];
 };
@@ -92,18 +92,18 @@ extern "C" ARM void func_02069234(Struct_02069234* arg0, char* arg1, char* arg2,
             int var3 = 0;
             char* var4 = arg1 + 1;
             struct Struct_020e7e8c* var5 = data_020e7e8c;
-            for (; var5->unknown_0_ != 0; var5++) {
-                if (!StringStartsWith_020d857c((signed char*)var4, (signed char*)var5->unknown_0_)) {
+            for (; var5->pTagName_0_ != 0; var5++) {
+                if (!StringStartsWith_020d857c((signed char*)var4, (signed char*)var5->pTagName_0_)) {
                     continue;
                 }
-                if (var5->unknown_4_ != 0) {
+                if (var5->pHandler_4_ != 0) {
                     int var6 = 0;
-                    int var7 = func_020d2ff0(var5->unknown_0_);
+                    int var7 = func_020d2ff0(var5->pTagName_0_);
                     signed char var8 = var4[var7];
                     if (var8 >= '1' && var8 <= '9') {
                         var6 = ParseDecimal_02005a94(var4 + var7) - 1;
                     }
-                    var5->unknown_4_(var4, &var0, arg0, var6);
+                    var5->pHandler_4_(var4, &var0, arg0, var6);
                 }
                 arg1 = var2 + 1;
                 var3 = 1;
@@ -125,7 +125,7 @@ extern "C" ARM void func_02069234(Struct_02069234* arg0, char* arg1, char* arg2,
             var3 = 0;
             struct Struct_02069234_3* var15 = var14.unknown_0_;
             for (;;) {
-                char* var16 = var15->unknown_0_;
+                char* var16 = var15->pTagName_0_;
                 if (var16 == 0) {
                     break;
                 }
@@ -140,7 +140,7 @@ extern "C" ARM void func_02069234(Struct_02069234* arg0, char* arg1, char* arg2,
                             var18 = ParseDecimal_02005a94(var4) - 1;
                         }
                     }
-                    switch (var15->unknown_4_) {
+                    switch (var15->tagKind_4_) {
                         case 0: var9 = var15->tagValue_5_; break;
                         case 1: var10 = var15->tagValue_5_; break;
                         case 2: var11 = var15->tagValue_5_; break;

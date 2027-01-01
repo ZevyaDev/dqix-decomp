@@ -16,9 +16,9 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 
 struct Struct_ov017_021c787c {
     unsigned char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
     unsigned char unknown_a_[0x20];
-    signed char unknown_2a_;
+    signed char ownerObjectIndex_2a_;
 };
 struct Struct_ov017_021c787c_2 {
     unsigned int unknown_0_0_:3, unknown_0_3_:3, unknown_0_6_:3, unknown_1_1_:3, unknown_1_4_:3;
@@ -48,8 +48,8 @@ extern "C" ARM void func_ov017_021c787c(int arg0, Struct_ov017_021c787c_3* arg1,
     if (!func_ov017_021b8468(var0)) return;
     if (!GetBattle_ov017_021b8470(var0)) return;
     int var2 = GetProtagonistObjectIndex_020100a8(arg2);
-    if (var1->unknown_2a_ == var2) return;
-    if (var1->unknown_8_ != arg1->fieldMonsterId_4_) return;
+    if (var1->ownerObjectIndex_2a_ == var2) return;
+    if (var1->fieldMonsterId_8_ != arg1->fieldMonsterId_4_) return;
     GameObject* var3 = arg2->GetCombatantByIndex(arg1->memberIndex_6_);
     if (!var3) return;
     Struct_ov017_021c787c_2* var4 = (Struct_ov017_021c787c_2*)&arg1->packedEffectCounts_8_;

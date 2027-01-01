@@ -12,12 +12,12 @@ struct Struct_ov024_021fd1bc;
 extern "C" void SetStatusTacticOption_ov024_021fe6b4(struct Struct_ov024_021fd1bc* tacticAI, int statusOption);
 
 struct Struct_ov024_021fd66c_2 { unsigned int id_0_0_ : 12; };
-struct Struct_ov024_021fd66c_3 { unsigned int unknown_0_0_ : 7; unsigned int unknown_0_7_ : 7; };
+struct Struct_ov024_021fd66c_3 { unsigned int unknown_0_0_ : 7; unsigned int minHitChance_0_7_ : 7; };
 struct Struct_ov024_021fd66c_4 {
 	char unknown_0_[4];
-	struct Struct_ov024_021fd66c_2 unknown_4_;
+	struct Struct_ov024_021fd66c_2 idWord_4_;
 	char unknown_8_[0x14 - 8];
-	struct Struct_ov024_021fd66c_3 unknown_14_;
+	struct Struct_ov024_021fd66c_3 hitChances_14_;
 };
 
 struct Struct_ov024_021fd66c_5 {
@@ -46,10 +46,10 @@ extern "C" ARM void func_ov024_021fd66c(struct Struct_ov024_021fd66c* arg0) {
 	if (!CanBeParalysed_0208824c((unsigned char*)var0->currentStats_)) return;
 	if (IsParalysed_ov024_021da9b0((struct Struct_ov024_021da670_7*)var0)) return;
 	struct Struct_ov024_021fd66c_4* var1 = arg0->pActionData_64c_;
-	float var2 = (float)var1->unknown_14_.unknown_0_7_;
+	float var2 = (float)var1->hitChances_14_.minHitChance_0_7_;
 	unsigned char var3 = *(unsigned char*)((char*)var0->currentStats_ + 0x4e);
 	float var4 = var2 * ((float)var3 / 100.0f);
-	unsigned int var5 = var1->unknown_4_.id_0_0_;
+	unsigned int var5 = var1->idWord_4_.id_0_0_;
 	if (var5 == 0x58) {
 		if (var0->obj3D_.unknown_0_ & 0x400) {
 			struct Struct_ov024_021fd66c_5* var6 = *(struct Struct_ov024_021fd66c_5**)((char*)var0 + 0x144);

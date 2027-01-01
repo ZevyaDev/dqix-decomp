@@ -5,8 +5,8 @@
 #endif
 
 struct Struct_020be604_2 {
-    int unknown_0_;
-    int unknown_4_;
+    int entryIndex_0_;
+    int subEntryIndex_4_;
 };
 extern "C" struct Struct_020be604_2 func_020d2ce0();
 

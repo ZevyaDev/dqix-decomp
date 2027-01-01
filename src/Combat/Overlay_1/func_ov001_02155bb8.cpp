@@ -7,7 +7,7 @@ extern "C" int StartEventScriptEntry_ov001_02153948(unsigned short entryId);
 
 struct Struct_ov001_02155bb8 {
     char unknown_0_[0x2c];
-    int unknown_2c_;
+    int loadTaskId_2c_;
     char unknown_30_[0x31 - 0x30];
     unsigned char unknown_31_;
     char unknown_32_[0x34 - 0x32];
@@ -16,7 +16,7 @@ struct Struct_ov001_02155bb8 {
 
 struct Struct_ov001_02155bb8_2 {
     char unknown_0_[0x24];
-    int unknown_24_;
+    int loadTaskId_24_;
     struct Struct_ov001_02155bb8_2* pNext_28_;
     unsigned char unknown_2c_;
 };
@@ -45,8 +45,8 @@ extern "C" ARM int func_ov001_02155bb8(struct Struct_ov001_02155bb8_3* arg0) {
 
     struct Struct_ov001_02155bb8* var1 = arg0->pActorEntries_d0_;
     while (var1) {
-        if (var1->unknown_2c_ > -1 && var1->unknown_31_ == 0) {
-            if (((BackgroundLoader*)((void*)var0))->GetTaskStatus((int)(var1->unknown_2c_)) == 0) {
+        if (var1->loadTaskId_2c_ > -1 && var1->unknown_31_ == 0) {
+            if (((BackgroundLoader*)((void*)var0))->GetTaskStatus((int)(var1->loadTaskId_2c_)) == 0) {
                 return arg0->state_a_;
             }
         }
@@ -55,8 +55,8 @@ extern "C" ARM int func_ov001_02155bb8(struct Struct_ov001_02155bb8_3* arg0) {
 
     struct Struct_ov001_02155bb8_2* var2 = arg0->pAnimationFiles_d4_;
     while (var2) {
-        if (var2->unknown_24_ > -1 && var2->unknown_2c_ == 0) {
-            if (((BackgroundLoader*)((void*)var0))->GetTaskStatus((int)(var2->unknown_24_)) == 0) {
+        if (var2->loadTaskId_24_ > -1 && var2->unknown_2c_ == 0) {
+            if (((BackgroundLoader*)((void*)var0))->GetTaskStatus((int)(var2->loadTaskId_24_)) == 0) {
                 return arg0->state_a_;
             }
         }

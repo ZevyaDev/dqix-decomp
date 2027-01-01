@@ -16,13 +16,13 @@ extern "C" ARM int func_0201c96c(Script::Parameter *arg0, int arg1) {
     if (arg1 >= 9) var6 = arg0[8].ToFloat();
 
     Struct_020134e0::Struct_0201c96c var9;
-    var9.unknown_0_[0] = 4096.0f * (var0 + (var3 / 2.0f));
-    var9.unknown_0_[1] = 4096.0f * (var1 + (var4 / 2.0f));
-    var9.unknown_0_[2] = 4096.0f * (var2 + (var5 / 2.0f));
+    var9.corners_0_[0] = 4096.0f * (var0 + (var3 / 2.0f));
+    var9.corners_0_[1] = 4096.0f * (var1 + (var4 / 2.0f));
+    var9.corners_0_[2] = 4096.0f * (var2 + (var5 / 2.0f));
 
-    var9.unknown_0_[3] = 4096.0f * (var0 - (var3 / 2.0f));
-    var9.unknown_0_[4] = 4096.0f * (var1 - (var4 / 2.0f));
-    var9.unknown_0_[5] = 4096.0f * (var2 - (var5 / 2.0f));
+    var9.corners_0_[3] = 4096.0f * (var0 - (var3 / 2.0f));
+    var9.corners_0_[4] = 4096.0f * (var1 - (var4 / 2.0f));
+    var9.corners_0_[5] = 4096.0f * (var2 - (var5 / 2.0f));
 
     var9.unknown_18_[0] = var7;
     var9.unknown_18_[1] = var8;

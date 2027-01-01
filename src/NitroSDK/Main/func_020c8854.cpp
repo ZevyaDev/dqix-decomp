@@ -15,12 +15,12 @@ struct Struct_020c87ac {
 
 struct Struct_020c8854 {
     int unknown_0_;
-    struct Struct_020c87ac* unknown_4_;
-    struct Struct_020c8784* unknown_8_;
+    struct Struct_020c87ac* pFirstFreeBlock_4_;
+    struct Struct_020c8784* pFirstUsedBlock_8_;
 };
 
 struct Struct_020c8854_2 {
-    int unknown_0_;
+    int defaultHeapIndex_0_;
     char unknown_4_[0xc];
     struct Struct_020c8854* pHeaps_10_;
 };
@@ -40,10 +40,10 @@ extern "C" ARM void* func_020c8854(int arg0, int arg1, int arg2) {
         return 0;
     }
     if (arg1 < 0) {
-        arg1 = var0->unknown_0_;
+        arg1 = var0->defaultHeapIndex_0_;
     }
     var1 = &var0->pHeaps_10_[arg1];
-    var2 = var1->unknown_4_;
+    var2 = var1->pFirstFreeBlock_4_;
     arg2 = (arg2 + 0x3f) & ~0x1f;
     if (var2 != 0) {
         do {
@@ -57,7 +57,7 @@ extern "C" ARM void* func_020c8854(int arg0, int arg1, int arg2) {
     }
     unsigned int var4 = var2->unknown_8_ - arg2;
     if (var4 < 0x40) {
-        var1->unknown_4_ = (struct Struct_020c87ac*)func_020c8784((struct Struct_020c8784*)var1->unknown_4_, (struct Struct_020c8784*)var2);
+        var1->pFirstFreeBlock_4_ = (struct Struct_020c87ac*)func_020c8784((struct Struct_020c8784*)var1->pFirstFreeBlock_4_, (struct Struct_020c8784*)var2);
     } else {
         var2->unknown_8_ = arg2;
         struct Struct_020c87ac* var5 = (struct Struct_020c87ac*)((char*)var2 + arg2);
@@ -70,10 +70,10 @@ extern "C" ARM void* func_020c8854(int arg0, int arg1, int arg2) {
         if (var5->pPrevious_0_ != 0) {
             var5->pPrevious_0_->pNext_4_ = var5;
         } else {
-            var1->unknown_4_ = var5;
+            var1->pFirstFreeBlock_4_ = var5;
         }
     }
-    var1->unknown_8_ = (struct Struct_020c8784*)func_020c8768((struct Struct_020c8768*)var1->unknown_8_, (struct Struct_020c8768*)var2);
+    var1->pFirstUsedBlock_8_ = (struct Struct_020c8784*)func_020c8768((struct Struct_020c8768*)var1->pFirstUsedBlock_8_, (struct Struct_020c8768*)var2);
     SetIRQInterruptState(var3);
     return (char*)var2 + 0x20;
 }

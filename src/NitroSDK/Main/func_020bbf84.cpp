@@ -12,8 +12,8 @@ extern "C" void func_020bc820(struct Struct_020bc820* arg0);
 
 struct Struct_020bbf84 {
     char unknown_0_[8];
-    void* unknown_8_;
-    void* unknown_c_;
+    void* pSoundHeap_8_;
+    void* pSoundSlot_c_;
     int groupIndex_10_;
     char unknown_14_[4];
 };
@@ -31,14 +31,14 @@ extern "C" ARM int func_020bbf84(int arg0, struct Struct_020bbf84_2* arg1, unsig
     if (var0 == NULL) {
         return 0;
     }
-    var0->unknown_c_ = NULL;
+    var0->pSoundSlot_c_ = NULL;
     var0->groupIndex_10_ = arg0;
-    var0->unknown_8_ = NULL;
+    var0->pSoundHeap_8_ = NULL;
     void* var1 = CreateSoundHeap_020bd914(&var0->unknown_14_[0], arg2);
     if (var1 == NULL) {
         return 0;
     }
-    var0->unknown_8_ = var1;
+    var0->pSoundHeap_8_ = var1;
     gSoundGroups_0210f824[arg0].freeHeapEntries_c_.InsertAtEnd((SignedAllocatorHeader*)var0);
     return 1;
 }

@@ -8,8 +8,8 @@ struct Struct_020bdce8_2 {
 };
 
 struct Struct_020bdce8 {
-    unsigned int unknown_0_;
-    Struct_020bdce8_2 unknown_4_[1];
+    unsigned int entryCount_0_;
+    Struct_020bdce8_2 entries_4_[1];
 };
 
 extern "C" Struct_020bdce8* func_020bd710(int arg0);
@@ -32,8 +32,8 @@ extern "C" ARM int func_020bdce8(int arg0, int arg1) {
     unsigned int var5 = 0;
     Struct_020bdce8_2* var6;
 
-    if (var5 < var0->unknown_0_) {
-        var6 = var0->unknown_4_;
+    if (var5 < var0->entryCount_0_) {
+        var6 = var0->entries_4_;
         do {
             int var7;
             switch (var6->recordKind_0_) {
@@ -56,7 +56,7 @@ extern "C" ARM int func_020bdce8(int arg0, int arg1) {
             }
             var6++;
             var5++;
-        } while (var5 < var0->unknown_0_);
+        } while (var5 < var0->entryCount_0_);
     }
     return 0;
 }

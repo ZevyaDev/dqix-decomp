@@ -3,19 +3,19 @@
 
 struct Struct_0201c1f8;
 struct Struct_0201c1f8_2 {
-    unsigned short unknown_0_, unknown_2_;
+    unsigned short zoneId_0_, unknown_2_;
     unsigned char groupIndex_4_;
     char unknown_5_[8], unknown_d_[28];
-    unsigned char unknown_29_0_ : 3;
+    unsigned char zoneType_29_0_ : 3;
     unsigned char unknown_29_3_ : 1;
     unsigned char unknown_29_4_ : 1;
     unsigned char unknown_29_5_ : 1;
     unsigned char unknown_29_6_ : 1;
     unsigned char unknown_29_7_ : 1;
     unsigned char unknown_2a_;
-    void inline_0201c1f8(unsigned short arg0) { unknown_0_ = arg0; }
+    void inline_0201c1f8(unsigned short arg0) { zoneId_0_ = arg0; }
     void inline_0201c1f8_2(unsigned short arg0) { unknown_2_ = arg0; }
-    void inline_0201c1f8_3(unsigned char arg0) { unknown_29_0_ = arg0; }
+    void inline_0201c1f8_3(unsigned char arg0) { zoneType_29_0_ = arg0; }
     void inline_0201c1f8_4(unsigned char arg0) { unknown_2a_ = arg0; }
     void inline_0201c1f8_5(unsigned char arg0) { unknown_29_3_ = arg0; }
     void inline_0201c1f8_6(unsigned char arg0) { unknown_29_4_ = arg0; }
@@ -31,11 +31,11 @@ extern "C" void AddMapListRecord_0201c4d4(Struct_0201c1f8*, Struct_0201c1f8_2*);
 extern "C" ARM int func_0201c1f8(Script::Parameter* arg0) {
     Struct_0201c1f8_2 var0;
     int var1 = 0;
-    var0.unknown_0_ = 0;
+    var0.zoneId_0_ = 0;
     var0.unknown_2_ = 0;
     var0.unknown_5_[0] = 0;
     var0.groupIndex_4_ = 0;
-    var0.unknown_29_0_ = 0;
+    var0.zoneType_29_0_ = 0;
     var0.unknown_29_4_ = 1;
     var0.unknown_29_3_ = 0;
     var0.unknown_29_5_ = 0;

@@ -33,10 +33,10 @@ struct Struct_ov003_0216af14_2 {
     unsigned char unknown_13ec_;
 };
 
-struct Struct_020e6d5c_16 { unsigned int unknown_0_; unsigned int unknown_4_; };
+struct Struct_020e6d5c_16 { unsigned int handlerAddress_0_; unsigned int thisAdjustment_4_; };
 extern struct Struct_020e6d5c_16 gNullMemberFunctionPointer_020e6d5c;
 
-struct Struct_ov003_0216af14 { unsigned int unknown_0_; unsigned int unknown_4_; };
+struct Struct_ov003_0216af14 { unsigned int handlerAddress_0_; unsigned int thisAdjustment_4_; };
 struct Struct_ov003_0217f578 { struct Struct_ov003_0216af14 unknown_0_[8]; };
 extern struct Struct_ov003_0217f578 gInnReceptionStateHandlers_ov003_0217f578;
 
@@ -76,19 +76,19 @@ extern "C" ARM int func_ov003_0216af14(Struct_ov003_0216af14_2* arg0) {
 
     struct Struct_ov003_0217f578 var3;
     var3 = gInnReceptionStateHandlers_ov003_0217f578;
-    unsigned int var4 = gNullMemberFunctionPointer_020e6d5c.unknown_4_;
-    unsigned int var5 = gNullMemberFunctionPointer_020e6d5c.unknown_0_;
-    var3.unknown_0_[7].unknown_4_ = var4;
-    var3.unknown_0_[7].unknown_0_ = var5;
+    unsigned int var4 = gNullMemberFunctionPointer_020e6d5c.thisAdjustment_4_;
+    unsigned int var5 = gNullMemberFunctionPointer_020e6d5c.handlerAddress_0_;
+    var3.unknown_0_[7].thisAdjustment_4_ = var4;
+    var3.unknown_0_[7].handlerAddress_0_ = var5;
 
-    if (var3.unknown_0_[arg0->state_4_].unknown_0_ == 0) return 0;
+    if (var3.unknown_0_[arg0->state_4_].handlerAddress_0_ == 0) return 0;
     struct Struct_ov003_0216af14* var6 = &var3.unknown_0_[arg0->state_4_];
-    void* var7 = (char*)arg0 + ((int)var6->unknown_4_ >> 1);
+    void* var7 = (char*)arg0 + ((int)var6->thisAdjustment_4_ >> 1);
     void* var8;
-    if (var6->unknown_4_ & 1) {
-        var8 = *(void**)((char*)*(void**)var7 + var6->unknown_0_);
+    if (var6->thisAdjustment_4_ & 1) {
+        var8 = *(void**)((char*)*(void**)var7 + var6->handlerAddress_0_);
     } else {
-        var8 = (void*)var6->unknown_0_;
+        var8 = (void*)var6->handlerAddress_0_;
     }
     ((void(*)(void*))var8)(var7);
     return 1;

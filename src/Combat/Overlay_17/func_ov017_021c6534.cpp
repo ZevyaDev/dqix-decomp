@@ -24,12 +24,12 @@ struct Struct_ov017_021c6534_2 {
 
 struct Struct_ov017_021c6534_3 {
     unsigned char unknown_0_[4];
-    Struct_ov017_021c6534_2 unknown_4_;
+    Struct_ov017_021c6534_2 body_4_;
 };
 
 struct Struct_ov017_021c6534_4 {
     unsigned char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
     unsigned char unknown_a_[0x2a - 0x0a];
     signed char ownerObjectIndex_2a_;
 };
@@ -68,8 +68,8 @@ extern "C" ARM void func_ov017_021c6534(int arg0, Struct_ov017_021c6534_3* arg1,
     if (!var2) return;
 
     if (var1->ownerObjectIndex_2a_ == GetProtagonistObjectIndex_020100a8(arg2)) return;
-    Struct_ov017_021c6534_2* var3 = &arg1->unknown_4_;
-    if (var1->unknown_8_ != var3->fieldMonsterId_0_) return;
+    Struct_ov017_021c6534_2* var3 = &arg1->body_4_;
+    if (var1->fieldMonsterId_8_ != var3->fieldMonsterId_0_) return;
 
     Struct_ov017_021c6534_6* var4 = (Struct_ov017_021c6534_6*)((char*)var2 + 0x1b0 + 0x8000);
     unsigned char var5[3];

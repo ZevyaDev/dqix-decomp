@@ -87,9 +87,9 @@ struct Struct_ov017_021ca9bc_2 {
 };
 
 struct Struct_ov017_021ca9bc_3 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    struct Struct_ov017_021ca9bc_2 unknown_4_;
+    struct Struct_ov017_021ca9bc_2 body_4_;
 };
 
 struct Struct_ov017_021ca9bc_4 {
@@ -115,8 +115,8 @@ extern "C" ARM void func_ov017_021ca9bc(struct Struct_ov017_021ca9bc_6* arg0) {
                 continue;
             }
             struct Struct_ov017_021ca9bc* var8 = &var1->enemyCurrentStats_158_[var7];
-            struct Struct_ov017_021ca9bc_2* var9 = &var5.unknown_4_;
-            var5.unknown_0_ = 0x5f;
+            struct Struct_ov017_021ca9bc_2* var9 = &var5.body_4_;
+            var5.kind_0_ = 0x5f;
             var9->fieldMonsterId_0_ = var1->fieldMonsterId_8_;
             var9->combatantIndex_2_ = (unsigned short)(var4->unknown_2_[var6] + 0xc0);
             var9->lastActorIndex_4_ = var8->lastActorIndex_32_;

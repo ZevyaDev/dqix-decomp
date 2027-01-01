@@ -28,7 +28,7 @@ struct Struct_ov016_0218caa8_2 {
     const char* unknown_c_;
     unsigned char unknown_10_;
     unsigned char unknown_11_;
-    short unknown_12_;
+    short musicIndex_12_;
 };
 
 struct Struct_ov016_0219d0c0_9 {
@@ -206,13 +206,13 @@ extern "C" ARM void func_ov016_0218caa8(char* arg0, void* arg1, Struct_ov016_021
     data_ov016_0219d0c0.pPlayingMovieEntry_34_ = arg2;
     data_ov016_0219d0c0.startTime_40_[0] = 0;
     data_ov016_0219d0c0.startTime_40_[1] = 0;
-    data_ov016_0219d0c0.isMusicStarted_10_ = arg2->unknown_12_ < 0;
+    data_ov016_0219d0c0.isMusicStarted_10_ = arg2->musicIndex_12_ < 0;
     data_ov016_0219d0c0.unknown_0_ = arg3;
     ClearSoundHandle_020bc078(&data_ov016_0219d0cc);
     if (data_ov016_0219d0c0.pPlayingMovieEntry_34_->unknown_10_ == 0)
     {
         RestoreInitialSoundHeapState_0203aa44(&gMusicManager_02109bf4);
-        LoadSequence_0203aaf8(&gMusicManager_02109bf4, (void*)(int)data_ov016_0219d0c0.pPlayingMovieEntry_34_->unknown_12_, NULL);
+        LoadSequence_0203aaf8(&gMusicManager_02109bf4, (void*)(int)data_ov016_0219d0c0.pPlayingMovieEntry_34_->musicIndex_12_, NULL);
     }
     SetInterruptHandler(1, (const void*)HandleMovieVBlankInterrupt_ov016_0218be1c);
     EnableSpecificInterrupts(0x60078);

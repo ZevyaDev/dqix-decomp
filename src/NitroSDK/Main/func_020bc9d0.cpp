@@ -13,8 +13,8 @@ extern "C" void func_020bcd20(void* arg0);
 extern "C" void func_020bcd30(void* arg0, int arg1);
 
 struct Struct_0210fcf4 {
-    void* unknown_0_;
-    int unknown_4_;
+    void* pBuffer_0_;
+    int volumeOffset_4_;
 };
 
 struct Struct_020bc9d0_2 {
@@ -66,9 +66,9 @@ extern "C" ARM int func_020bc9d0(Struct_020bc9d0_2* arg0, int arg1, void* arg2, 
     for (var4 = 0; var4 < arg0->channelCount_48_; var4++) {
         var3 = arg0->unknown_4c_[var4];
         var0 = &gSoundStreamChannels_0210fcf4[var3];
-        var0->unknown_0_ = (unsigned char*)arg2 + arg0->channelBufferSize_28_ * var4;
-        var0->unknown_4_ = 0;
-        func_020d2038(var3, arg1, (int)var0->unknown_0_, 1, 0, (int)(arg0->channelBufferSize_28_ >> 2), 127, 0,
+        var0->pBuffer_0_ = (unsigned char*)arg2 + arg0->channelBufferSize_28_ * var4;
+        var0->volumeOffset_4_ = 0;
+        func_020d2038(var3, arg1, (int)var0->pBuffer_0_, 1, 0, (int)(arg0->channelBufferSize_28_ >> 2), 127, 0,
                       arg4 << 5, 64);
     }
 

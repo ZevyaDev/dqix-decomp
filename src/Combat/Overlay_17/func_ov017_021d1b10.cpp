@@ -13,8 +13,8 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void UpdateShipPlacement_020a72ac(void* zone, int arg1);
 
 union Struct_ov017_021d1b10_2 {
-    signed short unknown_0_;
-    struct { signed short unknown_0_0_ : 14; signed short unknown_1_6_ : 2; } unknown1_0_;
+    signed short shipFeatureIdBits_0_;
+    struct { signed short unknown_0_0_ : 14; signed short unknown_1_6_ : 2; } shipFeatureId_0_;
 };
 
 struct Struct_ov017_021d1b10_3 {
@@ -48,7 +48,7 @@ struct Struct_ov017_021d1b10 {
     Vector3i shipPosition_2774_;
     int shipRotation_2780_;
     short shipFeatureId_2784_;
-    short unknown_2786_;
+    short shipZoneId_2786_;
     unsigned char unknown_2788_;
 };
 
@@ -62,17 +62,17 @@ extern "C" ARM void func_ov017_021d1b10(int arg0, Struct_ov017_021d1b10_3* arg1,
 
     if (var1->unknown_3_ != 0 && var1->unknown_1_ != 1) {
         var1->shipZoneId_12_ = arg1->unknown_4_;
-        var1->shipFeatureId_14_ = arg1->unknown_6_.unknown_0_;
+        var1->shipFeatureId_14_ = arg1->unknown_6_.shipFeatureIdBits_0_;
         var1->shipPositionX_16_ = arg1->unknown_8_;
         var1->shipPositionY_18_ = arg1->unknown_a_;
         var1->shipPositionZ_1a_ = arg1->unknown_c_;
         var1->shipRotation_1c_ = arg1->unknown_e_;
         var1->unknown_1e_ = arg1->unknown_10_;
     } else {
-        var0->unknown_2786_ = arg1->unknown_4_;
-        short var3 = arg1->unknown_6_.unknown1_0_.unknown_0_0_;
+        var0->shipZoneId_2786_ = arg1->unknown_4_;
+        short var3 = arg1->unknown_6_.shipFeatureId_0_.unknown_0_0_;
         if (var3 != -1) var0->shipFeatureId_2784_ = var3;
-        var0->unknown_2788_ = (unsigned char)arg1->unknown_6_.unknown1_0_.unknown_1_6_;
+        var0->unknown_2788_ = (unsigned char)arg1->unknown_6_.shipFeatureId_0_.unknown_1_6_;
         Vector3i var4 = { (short)arg1->unknown_8_ << 7, (short)arg1->unknown_a_ << 7, (short)arg1->unknown_c_ << 7 };
         var0->shipPosition_2774_ = var4;
         var0->shipRotation_2780_ = arg1->unknown_e_;

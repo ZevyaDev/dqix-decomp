@@ -61,9 +61,9 @@ struct Struct_ov017_021ce524_6 {
 };
 
 struct Struct_ov017_021ce524 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    Struct_ov017_021ce524_6 unknown_4_;
+    Struct_ov017_021ce524_6 body_4_;
     unsigned char unknown_c_[8];
 };
 
@@ -71,8 +71,8 @@ struct Struct_ov017_021ce524 {
 extern "C" ARM void func_ov017_021ce524(short arg0) {
     Struct_ov017_021ce524 var0;
     void* var1 = func_0202ae24();
-    var0.unknown_0_ = 0x29;
-    Struct_ov017_021ce524_6* var2 = &var0.unknown_4_;
+    var0.kind_0_ = 0x29;
+    Struct_ov017_021ce524_6* var2 = &var0.body_4_;
     var2->memberIndex_0_ = arg0;
 
     GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg0);

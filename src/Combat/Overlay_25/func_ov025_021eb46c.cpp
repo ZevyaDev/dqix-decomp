@@ -5,7 +5,7 @@
 
 struct Struct_ov025_021eb46c {
     char unknown_0_[0x20];
-    unsigned short unknown_20_;
+    unsigned short combatantIndex_20_;
 };
 
 struct Struct_ov025_021eb46c_2 {
@@ -28,9 +28,9 @@ struct Struct_ov025_021eb46c_4 {
 };
 
 struct Struct_ov025_021eb46c_5 {
-    unsigned char unknown_0_;
+    unsigned char recordType_0_;
     unsigned char unknown_1_;
-    unsigned short unknown_2_;
+    unsigned short objectIndex_2_;
     unsigned short resourceId_4_;
     char unknown_6_[2];
     Struct_ov025_021eb46c_5* unknown_8_;
@@ -80,7 +80,7 @@ extern "C" ARM int func_ov025_021eb46c(Struct_ov025_021e9778* arg0) {
             Struct_ov025_021eb46c_2* var8 = (Struct_ov025_021eb46c_2*)GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
             arg0->unknown_1cc_ = -1;
             if (var8->actorCount_8_ == 1 && GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var8, 0) != NULL) {
-                int var9 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var8, 0)->unknown_20_;
+                int var9 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var8, 0)->combatantIndex_20_;
                 Struct_ov025_021eb46c_4* var10 = (Struct_ov025_021eb46c_4*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), var9);
                 bool var11;
                 if (var9 >= 0 && var9 <= 3) {
@@ -110,7 +110,7 @@ extern "C" ARM int func_ov025_021eb46c(Struct_ov025_021e9778* arg0) {
             if (var3 != NULL) {
                 void* var13 = GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
                 if (GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var13, 0) != NULL) {
-                    var6 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var13, 0)->unknown_20_;
+                    var6 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var13, 0)->combatantIndex_20_;
                     GameObject* var14 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), var6);
                     if (var14 != NULL) {
                         Struct_ov025_021eb46c_5* var15 = (Struct_ov025_021eb46c_5*)var7->Allocate(sizeof(Struct_ov025_021eb46c_5));
@@ -125,8 +125,8 @@ extern "C" ARM int func_ov025_021eb46c(Struct_ov025_021e9778* arg0) {
                             var2.allocator = var7;
                             var2.packageID = gBACTState_ov025_021ef994->unknown_30_ + 4;
                             var14->obj3D_.LoadFromCCHROrCMOTArchive(&var2, NULL);
-                            var15->unknown_0_ = 0;
-                            var15->unknown_2_ = var6;
+                            var15->recordType_0_ = 0;
+                            var15->objectIndex_2_ = var6;
                             var15->resourceId_4_ = var2.packageID;
                             AddBACTResourceRecord_ov025_021e8bac((Struct_ov025_021e267c_2*)arg0, (Struct_ov025_021e267c_3*)var15);
                         }

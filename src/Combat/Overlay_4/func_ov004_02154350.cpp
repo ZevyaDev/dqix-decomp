@@ -1,9 +1,9 @@
 #include <globaldefs.h>
 #include "Memory/SafeAllocator.h"
 
-struct Struct_ov004_02154350_3 { unsigned int unknown_0_; SafeAllocator unknown_4_; };
+struct Struct_ov004_02154350_3 { unsigned int unknown_0_; SafeAllocator allocator_4_; };
 struct Struct_ov004_02154350 { short category_0_; short subcategory_2_; unsigned char totalCount_4_; unsigned char collectedCount_5_; };
-struct Struct_ov004_02154350_2 { Struct_ov004_02154350 categoryEntries_0_[20]; unsigned short unknown_78_; unsigned short unknown_7a_; unsigned char sortOrder_7c_; };
+struct Struct_ov004_02154350_2 { Struct_ov004_02154350 categoryEntries_0_[20]; unsigned short totalCount_78_; unsigned short collectedCount_7a_; unsigned char sortOrder_7c_; };
 struct ItemTable_0201099c_10;
 struct Struct_ov002_0215b2c8;
 extern "C" Struct_ov004_02154350_3* func_ov011_021845f8(void*, int);
@@ -40,7 +40,7 @@ public:
 extern "C" ARM int func_ov004_02154350(void* arg0) {
     Struct_ov004_02154350_3* var0 = func_ov011_021845f8(arg0, 0);
     if (!var0) return 0;
-    Struct_ov004_02154350_2* var1 = (Struct_ov004_02154350_2*)var0->unknown_4_.Allocate(0x7e);
+    Struct_ov004_02154350_2* var1 = (Struct_ov004_02154350_2*)var0->allocator_4_.Allocate(0x7e);
     gWardrobeCompletion_ov004_021707c0 = var1;
     if (!var1) return 0;
     for (unsigned char var2 = 0; var2 < 20; var2++) {
@@ -49,8 +49,8 @@ extern "C" ARM int func_ov004_02154350(void* arg0) {
         var1->categoryEntries_0_[var2].totalCount_4_ = 0;
         var1->categoryEntries_0_[var2].collectedCount_5_ = 0;
     }
-    var1->unknown_78_ = 0;
-    var1->unknown_7a_ = 0;
+    var1->totalCount_78_ = 0;
+    var1->collectedCount_7a_ = 0;
     var1->sortOrder_7c_ = 0;
     short var3 = 0;
     short var4 = 0;
@@ -70,8 +70,8 @@ extern "C" ARM int func_ov004_02154350(void* arg0) {
     Struct_ov004_02154350_2* var7 = gWardrobeCompletion_ov004_021707c0;
     for (unsigned char var8 = 0; var8 < 20; var8++) {
         Struct_ov004_02154350* var9 = &var7->categoryEntries_0_[var8];
-        var7->unknown_78_ += var9->totalCount_4_;
-        var7->unknown_7a_ += var9->collectedCount_5_;
+        var7->totalCount_78_ += var9->totalCount_4_;
+        var7->collectedCount_7a_ += var9->collectedCount_5_;
     }
     Struct_ov004_02154350_4* var10 = (Struct_ov004_02154350_4*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x2d);
     Struct_ov004_02154350_4* var11 = (Struct_ov004_02154350_4*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x39);

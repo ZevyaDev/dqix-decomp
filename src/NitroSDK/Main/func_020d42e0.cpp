@@ -35,10 +35,10 @@ struct Struct_020d424c_2
     Struct_020d424c* unknown_4_;
     unsigned long* unknown_8_;
     unsigned long* unknown_c_;
-    unsigned long* unknown_10_;
+    unsigned long* pMessageBuffer_10_;
     unsigned short unknown_14_;
     unsigned short unknown_16_;
-    Type_020d42e0 unknown_18_[0x2c];
+    Type_020d42e0 commandCallbacks_18_[0x2c];
     Type_020d42e0 notificationCallback_c8_;
     Type_020d42e0 receiveCallbacks_cc_[16];
     void* receiveCallbackData_10c_[16];
@@ -142,7 +142,7 @@ struct Struct_021142e0_3
     Struct_020d424c_2* pDriver_4_;
     char unknown_8_[0x20];
     void* unknown_28_[10];
-    Struct_02114330 unknown_50_;
+    Struct_02114330 connectionChangeMessage_50_;
 };
 
 extern Struct_021142e0_3 gWirelessIPC_021142e0;
@@ -157,10 +157,10 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
     Struct_020d424c_2* const var1 = gWirelessIPC_021142e0.pDriver_4_;
     if (arg2)
         return;
-    InvalidateDataCacheRange(var1->unknown_10_, 0x100);
+    InvalidateDataCacheRange(var1->pMessageBuffer_10_, 0x100);
     if (!var1->unknown_16_)
         InvalidateDataCacheRange(var1->unknown_4_, sizeof(Struct_020d424c));
-    if ((unsigned long)var0 != (unsigned long)var1->unknown_10_)
+    if ((unsigned long)var0 != (unsigned long)var1->pMessageBuffer_10_)
         InvalidateDataCacheRange(var0, 0x100);
     if (var0->unknown_0_ >= 0x2c)
     {
@@ -200,15 +200,15 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
         }
         if (var0->unknown_0_ == 2 && var0->unknown_2_ == 0)
         {
-            const Type_020d42e0 var5 = var1->unknown_18_[var0->unknown_0_];
+            const Type_020d42e0 var5 = var1->commandCallbacks_18_[var0->unknown_0_];
             ReleaseWirelessDriver_020d3fdc();
             if (var5 != NULL)
                 var5(var0);
             return;
         }
-        if (var1->unknown_18_[var0->unknown_0_] != NULL)
+        if (var1->commandCallbacks_18_[var0->unknown_0_] != NULL)
         {
-            var1->unknown_18_[var0->unknown_0_](var0);
+            var1->commandCallbacks_18_[var0->unknown_0_](var0);
             if (!gWirelessIPC_021142e0.unknown_0_)
                 return;
         }
@@ -254,39 +254,39 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
                     var1->connectedMask_14c_ &= ~(1 << var7);
                 var1->localConsoleIndex_150_ = var8;
                 VectorizedMemset(&data_02114330, 0, sizeof(Struct_02114330));
-                gWirelessIPC_021142e0.unknown_50_.commandId_0_ = 0x82;
-                gWirelessIPC_021142e0.unknown_50_.result_2_ = 0;
-                gWirelessIPC_021142e0.unknown_50_.eventType_4_ = var6;
-                gWirelessIPC_021142e0.unknown_50_.pReceiveBuffer_8_ = NULL;
-                gWirelessIPC_021142e0.unknown_50_.pPacket_c_ = NULL;
-                gWirelessIPC_021142e0.unknown_50_.packetSize_10_ = 0;
-                gWirelessIPC_021142e0.unknown_50_.remoteConsoleIndex_12_ = var7;
-                gWirelessIPC_021142e0.unknown_50_.localConsoleIndex_20_ = var8;
-                gWirelessIPC_021142e0.unknown_50_.connectedMask_22_ = var1->connectedMask_14c_;
-                gWirelessIPC_021142e0.unknown_50_.sequenceNumber_1a_ = 0xffff;
-                gWirelessIPC_021142e0.unknown_50_.unknown_3c_ = var9;
+                gWirelessIPC_021142e0.connectionChangeMessage_50_.commandId_0_ = 0x82;
+                gWirelessIPC_021142e0.connectionChangeMessage_50_.result_2_ = 0;
+                gWirelessIPC_021142e0.connectionChangeMessage_50_.eventType_4_ = var6;
+                gWirelessIPC_021142e0.connectionChangeMessage_50_.pReceiveBuffer_8_ = NULL;
+                gWirelessIPC_021142e0.connectionChangeMessage_50_.pPacket_c_ = NULL;
+                gWirelessIPC_021142e0.connectionChangeMessage_50_.packetSize_10_ = 0;
+                gWirelessIPC_021142e0.connectionChangeMessage_50_.remoteConsoleIndex_12_ = var7;
+                gWirelessIPC_021142e0.connectionChangeMessage_50_.localConsoleIndex_20_ = var8;
+                gWirelessIPC_021142e0.connectionChangeMessage_50_.connectedMask_22_ = var1->connectedMask_14c_;
+                gWirelessIPC_021142e0.connectionChangeMessage_50_.sequenceNumber_1a_ = 0xffff;
+                gWirelessIPC_021142e0.connectionChangeMessage_50_.unknown_3c_ = var9;
                 VectorizedInvertedMemcpy(var10, data_02114344, sizeof(data_02114344));
                 if (var11 != NULL)
                     Memcpy16Bit_020ca3b8(var11, data_02114354, sizeof(data_02114354));
                 else
                     func_020ca390(0, data_02114354, sizeof(data_02114354));
-                gWirelessIPC_021142e0.unknown_50_.unknown_40_ = var8 == 0 ? var12 : var13;
-                gWirelessIPC_021142e0.unknown_50_.unknown_42_ = var8 == 0 ? var13 : var12;
+                gWirelessIPC_021142e0.connectionChangeMessage_50_.unknown_40_ = var8 == 0 ? var12 : var13;
+                gWirelessIPC_021142e0.connectionChangeMessage_50_.unknown_42_ = var8 == 0 ? var13 : var12;
                 for (unsigned short var16 = 0; var16 < 16; var16++)
                 {
-                    gWirelessIPC_021142e0.unknown_50_.receiverIndex_6_ = var16;
+                    gWirelessIPC_021142e0.connectionChangeMessage_50_.receiverIndex_6_ = var16;
                     if (var1->receiveCallbacks_cc_[var16] != NULL)
                     {
-                        gWirelessIPC_021142e0.unknown_50_.pCallbackData_1c_ = var1->receiveCallbackData_10c_[var16];
+                        gWirelessIPC_021142e0.connectionChangeMessage_50_.pCallbackData_1c_ = var1->receiveCallbackData_10c_[var16];
                         var1->receiveCallbacks_cc_[var16](&data_02114330);
                     }
                 }
             }
         }
     }
-    InvalidateDataCacheRange(var1->unknown_10_, 0x100);
+    InvalidateDataCacheRange(var1->pMessageBuffer_10_, 0x100);
     func_020d468c();
-    if ((unsigned long)var0 != (unsigned long)var1->unknown_10_)
+    if ((unsigned long)var0 != (unsigned long)var1->pMessageBuffer_10_)
     {
         var0->unknown_0_ |= 0x8000;
         CleanCacheRange(var0, 0x100);

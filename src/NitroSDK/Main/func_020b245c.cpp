@@ -8,7 +8,7 @@ struct Struct_020b1540 {
 
 struct Struct_020b27c8 {
     unsigned char unknown_0_;
-    signed char unknown_1_;
+    signed char lineHeight_1_;
     unsigned short unknown_2_;
     Struct_020b1540 unknown_4_;
     unsigned char unknown_7_;
@@ -26,8 +26,8 @@ struct Struct_020b23a8 {
 };
 
 struct Struct_020b245c {
-    signed char unknown_0_;
-    signed char unknown_1_;
+    signed char stepX_0_;
+    signed char stepY_1_;
 };
 
 enum {
@@ -39,7 +39,7 @@ extern "C" int func_020b0f00(const Struct_020b1020* arg0, int arg1, const void* 
 extern "C" void func_020b23a8(const Struct_020b23a8* arg0, int arg1, int arg2, int arg3, const void* arg4, const void** arg5, Struct_020b245c arg6);
 
 static inline int inline_020b1020(const Struct_020b1020* arg0) {
-    return arg0->unknown_0_->unknown_1_;
+    return arg0->unknown_0_->lineHeight_1_;
 }
 
 static inline int inline_020b245c(const Struct_020b23a8* arg0, const void* arg1, const void** arg2) {
@@ -55,8 +55,8 @@ extern "C" ARM void func_020b245c(const Struct_020b23a8* arg0, int arg1, int arg
     int var4;
 
     var1 = inline_020b1020(arg0->pFont_4_) + arg0->lineSpacing_c_;
-    var2 = var1 * -arg7.unknown_1_;
-    var3 = var1 * arg7.unknown_0_;
+    var2 = var1 * -arg7.stepY_1_;
+    var3 = var1 * arg7.stepX_0_;
     var0 = arg6;
 
     var4 = 0;
@@ -68,13 +68,13 @@ extern "C" ARM void func_020b245c(const Struct_020b23a8* arg0, int arg1, int arg
         if (arg5 & Enum_020b245c_2048) {
             int var7 = inline_020b245c(arg0, var0, NULL);
             int var8 = arg3 - var7;
-            var5 += var8 * arg7.unknown_0_;
-            var6 += var8 * arg7.unknown_1_;
+            var5 += var8 * arg7.stepX_0_;
+            var6 += var8 * arg7.stepY_1_;
         } else if (arg5 & Enum_020b245c_1024) {
             int var9 = inline_020b245c(arg0, var0, NULL);
             int var10 = (arg3 + 1) / 2 - (var9 + 1) / 2;
-            var5 += var10 * arg7.unknown_0_;
-            var6 += var10 * arg7.unknown_1_;
+            var5 += var10 * arg7.stepX_0_;
+            var6 += var10 * arg7.stepY_1_;
         }
 
         func_020b23a8(arg0, var5, var6, arg4, var0, &var0, arg7);

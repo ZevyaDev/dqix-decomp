@@ -7,8 +7,8 @@ void ZeroInitializeMutex(Mutex*);
 struct Struct_ov031_0224e540 {
     unsigned char unknown_0_;
     char unknown_1_[3];
-    int unknown_4_;
-    int unknown_8_;
+    int firstContext_4_;
+    int lastContext_8_;
     char unknown_c_[0x24 - 0xc];
     int sendResultCode_24_;
 };
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov031_0220ef5c(void) {
     }
     gIsWirelessSendInitialized_ov031_0224e540.unknown_0_ = 1;
     gIsWirelessSendInitialized_ov031_0224e540.sendResultCode_24_ = 0;
-    gIsWirelessSendInitialized_ov031_0224e540.unknown_8_ = 0;
-    gIsWirelessSendInitialized_ov031_0224e540.unknown_4_ = 0;
+    gIsWirelessSendInitialized_ov031_0224e540.lastContext_8_ = 0;
+    gIsWirelessSendInitialized_ov031_0224e540.firstContext_4_ = 0;
     ZeroInitializeMutex((Mutex*)&gWirelessSendMutex_ov031_0224e54c);
 }

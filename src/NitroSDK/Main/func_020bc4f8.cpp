@@ -10,7 +10,7 @@ struct Struct_020bc4f8_2 { unsigned char unknown_0_[0x1c]; int unknown_1c_; };
 
 struct Struct_020bc4f8_3 {
     unsigned char unknown_0_[4];
-    Struct_020bc4f8_2* unknown_4_;
+    Struct_020bc4f8_2* pGroup_4_;
     unsigned char unknown_8_[0x24];
     unsigned char state_2c_;
     unsigned char unknown_2d_[2];
@@ -22,7 +22,7 @@ struct Struct_020bc4f8_3 {
 
 // USA: func_020bc4f8
 extern "C" ARM void func_020bc4f8(Struct_020bc4f8_3* arg0, int arg1, int arg2, int arg3) {
-    Struct_020bc4f8_2* var0 = arg0->unknown_4_;
+    Struct_020bc4f8_2* var0 = arg0->pGroup_4_;
     func_020d1e08(arg0->slotIndex_3c_, arg1, arg2, arg3);
     if (var0->unknown_1c_ != 0) {
         func_020d1ebc(arg0->slotIndex_3c_, 0xffff, var0->unknown_1c_);

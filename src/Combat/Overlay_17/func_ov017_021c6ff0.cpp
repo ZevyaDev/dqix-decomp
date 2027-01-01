@@ -33,9 +33,9 @@ struct Struct_ov017_021c6ff0 {
 };
 
 struct Struct_ov017_021c6ff0_2 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    struct Struct_ov017_021c6ff0 unknown_4_;
+    struct Struct_ov017_021c6ff0 body_4_;
 };
 
 // USA: func_ov017_021c6ff0
@@ -46,8 +46,8 @@ extern "C" ARM void func_ov017_021c6ff0() {
     void* var3 = func_0202ae24();
 
     struct Struct_ov017_021c6ff0_2 var4;
-    var4.unknown_0_ = 0x70;
-    struct Struct_ov017_021c6ff0* var5 = &var4.unknown_4_;
+    var4.kind_0_ = 0x70;
+    struct Struct_ov017_021c6ff0* var5 = &var4.body_4_;
 
     for (int var6 = 0; var6 < 4; var6++) {
         if (!IsPartyMemberInBattle_020a35e0(var2, var6)) {

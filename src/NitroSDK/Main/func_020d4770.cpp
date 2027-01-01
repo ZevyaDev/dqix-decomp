@@ -10,10 +10,10 @@ struct Struct_020d424c_2
     void* unknown_4_;
     unsigned long* unknown_8_;
     unsigned long* unknown_c_;
-    unsigned long* unknown_10_;
+    unsigned long* pMessageBuffer_10_;
     unsigned short unknown_14_;
     unsigned short unknown_16_;
-    Type_020d42e0 unknown_18_[0x2c];
+    Type_020d42e0 commandCallbacks_18_[0x2c];
     Type_020d42e0 notificationCallback_c8_;
     Type_020d42e0 receiveCallbacks_cc_[16];
     void* receiveCallbackData_10c_[16];

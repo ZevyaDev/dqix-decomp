@@ -3899,7 +3899,7 @@ extern "C" ARM int func_ov004_0215c494(void* arg0) {
     return 0;
 }
 
-struct Struct_ov004_0215c50c { short unknown_0_; short unknown_2_; int unknown_4_; };
+struct Struct_ov004_0215c50c { short itemId_0_; short unknown_2_; int stockAndPrice_4_; };
 
 // USA: func_ov004_0215c50c
 extern "C" ARM int func_ov004_0215c50c(void* arg0) {
@@ -3910,10 +3910,10 @@ extern "C" ARM int func_ov004_0215c50c(void* arg0) {
     if (!var1) return 0;
 
     unsigned char var2 = data_ov004_021707e0[0x11];
-    data_ov004_021707e0[0x11] = (unsigned char)((unsigned int)(var1->unknown_4_ << 25) >> 25);
+    data_ov004_021707e0[0x11] = (unsigned char)((unsigned int)(var1->stockAndPrice_4_ << 25) >> 25);
 
     void* var3 = GetParty_02010828(GameState::GetInstance());
-    unsigned int var4 = (unsigned int)var1->unknown_4_ >> 7;
+    unsigned int var4 = (unsigned int)var1->stockAndPrice_4_ >> 7;
     unsigned int var5 = data_ov004_021707e0[0x11] * var4;
     int var6 = *(int*)((char*)var3 + 0xf6c);
     if ((unsigned int)var6 < var5) {
@@ -3930,7 +3930,7 @@ extern "C" ARM int func_ov004_0215c50c(void* arg0) {
     if (!var10) return 0;
 
     int var11 = *(int*)((char*)var10 + 8);
-    int var12 = GetDQVCItemRemainingCapacity_ov004_0215799c(var3, var1->unknown_0_, (unsigned int)(var11 << 28) >> 28, *(short*)(data_ov004_021707e0 + 0x3a));
+    int var12 = GetDQVCItemRemainingCapacity_ov004_0215799c(var3, var1->itemId_0_, (unsigned int)(var11 << 28) >> 28, *(short*)(data_ov004_021707e0 + 0x3a));
 
     if (data_ov004_021707e0[0x11] >= (unsigned int)var12) {
         data_ov004_021707e0[0x11] = (unsigned char)var12;
@@ -4994,7 +4994,7 @@ extern "C" ARM int func_ov004_0215de80(void) {
 struct Struct_ov004_0215de9c;
 extern "C" void SetMenuSpriteTouchRect_ov023_021fb25c(Struct_ov004_0215de9c* menuSprite, unsigned int touchOffsetX, unsigned int touchOffsetY, unsigned int touchWidth, int touchHeight);
 
-struct Struct_ov004_0215de9c_2 { int unknown_0_; int unknown_4_; int unknown_8_; };
+struct Struct_ov004_0215de9c_2 { int x_0_; int y_4_; int unknown_8_; };
 
 class Struct_ov004_0215de9c_3 {
 public:
@@ -5011,31 +5011,31 @@ extern "C" ARM int func_ov004_0215de9c(void* arg0) {
 	if (!var2) return 0;
 	if (func_ov024_021f6f10(var2) != 1) return 0;
 	Struct_ov004_0215de9c_2 var3;
-	var3.unknown_4_ = 0x5a000;
+	var3.y_4_ = 0x5a000;
 	var3.unknown_8_ = 0;
 	switch (func_0200fb08((struct Struct_02000c9c_8*)var0)) {
 	case 1:
-		var3.unknown_0_ = 0x90000;
+		var3.x_0_ = 0x90000;
 		var2->inline_ov004_0215de9c_8(&var3);
 		SetMenuSpriteTouchRect_ov023_021fb25c((struct Struct_ov004_0215de9c*)var2, 0, 0, 0x2c, 0xc);
 		break;
 	case 2:
-		var3.unknown_0_ = 0x90000;
+		var3.x_0_ = 0x90000;
 		var2->inline_ov004_0215de9c_8(&var3);
 		SetMenuSpriteTouchRect_ov023_021fb25c((struct Struct_ov004_0215de9c*)var2, 0, 0, 0x2c, 0xc);
 		break;
 	case 3:
-		var3.unknown_0_ = 0x98000;
+		var3.x_0_ = 0x98000;
 		var2->inline_ov004_0215de9c_8(&var3);
 		SetMenuSpriteTouchRect_ov023_021fb25c((struct Struct_ov004_0215de9c*)var2, 0, 0, 0x20, 0xc);
 		break;
 	case 4:
-		var3.unknown_0_ = 0x8c000;
+		var3.x_0_ = 0x8c000;
 		var2->inline_ov004_0215de9c_8(&var3);
 		SetMenuSpriteTouchRect_ov023_021fb25c((struct Struct_ov004_0215de9c*)var2, 0, 0, 0x32, 0xc);
 		break;
 	case 5:
-		var3.unknown_0_ = 0x8c000;
+		var3.x_0_ = 0x8c000;
 		var2->inline_ov004_0215de9c_8(&var3);
 		SetMenuSpriteTouchRect_ov023_021fb25c((struct Struct_ov004_0215de9c*)var2, 0, 0, 0x32, 0xc);
 		break;

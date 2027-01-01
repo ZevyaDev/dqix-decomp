@@ -9,15 +9,15 @@ extern "C" void func_020ca408(void* dst, void* src, int size);
 extern void* gCurrentSoundArchive_02110370;
 
 struct Struct_020bd368 {
-    int unknown_0_;    // +0x0
+    int fileOffset_0_;    // +0x0
     char unknown_4_[4];
-    void* unknown_8_;   // +0x8
+    void* loadedAddress_8_;   // +0x8
     char unknown_c_[4];
 };
 
 struct Struct_020bd368_2 {
     char unknown_0_[8];
-    unsigned int unknown_8_;        // +0x8
+    unsigned int fileCount_8_;        // +0x8
     struct Struct_020bd368 unknown_c_[1]; // +0xc
 };
 
@@ -45,15 +45,15 @@ extern "C" ARM void func_020bd368(struct Struct_020bd368_3* arg0, char* arg1) {
     arg0->unknown_88_ = arg0->unknown_10_ == 0 ? 0 : arg1 + arg0->unknown_10_;
     arg0->maxReadSize_90_ = 0;
     unsigned int var0 = 0;
-    if (var0 < arg0->pFileTable_84_->unknown_8_) {
+    if (var0 < arg0->pFileTable_84_->fileCount_8_) {
         int var1 = 0;
         do {
             struct Struct_020bd368* var2 = (struct Struct_020bd368*)((char*)arg0->pFileTable_84_ + 0xc + var1);
-            int var3 = var2->unknown_0_;
-            var2->unknown_8_ = var3 == 0 ? 0 : arg1 + var3;
+            int var3 = var2->fileOffset_0_;
+            var2->loadedAddress_8_ = var3 == 0 ? 0 : arg1 + var3;
             var1 += 0x10;
             var0++;
-        } while (var0 < arg0->pFileTable_84_->unknown_8_);
+        } while (var0 < arg0->pFileTable_84_->fileCount_8_);
     }
     arg0->unknown_30_ = 0;
     gCurrentSoundArchive_02110370 = arg0;

@@ -21,9 +21,9 @@ struct Struct_02108cec {
 extern struct Struct_02108cec gNPCPlacementParseState_02108cec;
 
 struct Struct_0206c938_2 {
-    int unknown_0_[3];
+    int position_0_[3];
     int unknown_c_;
-    struct Struct_0206c938_2* unknown_10_;
+    struct Struct_0206c938_2* pNext_10_;
 };
 
 struct Struct_0206c938 {
@@ -71,16 +71,16 @@ extern "C" ARM int func_0206c938(void* arg0, int arg1) {
         if (var4 == 0) {
             return 0;
         }
-        arg0 = (void*)(Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)arg0))->ToVec3fix((Vector3i*)var4->unknown_0_);
+        arg0 = (void*)(Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)arg0))->ToVec3fix((Vector3i*)var4->position_0_);
         var4->unknown_c_ = 0;
         if (var2 == 0) {
             var0->pFirstNode_34_ = var4;
         } else {
-            var2->unknown_10_ = var4;
+            var2->pNext_10_ = var4;
         }
         var2 = var4;
     }
-    var2->unknown_10_ = var0->pFirstNode_34_;
+    var2->pNext_10_ = var0->pFirstNode_34_;
     var2->unknown_c_ = 1;
     return 1;
 }

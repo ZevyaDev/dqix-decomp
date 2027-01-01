@@ -32,9 +32,9 @@ extern int gInteractionMemberIndex_ov017_021d76d8;
 extern int gTalkTargetScriptKey_ov017_021d83a8;
 
 struct Struct_ov017_021a4cf0 {
-    int unknown_0_;
+    int npcId_0_;
     char unknown_4_[0x14 - 0x4];
-    int unknown_14_;
+    int scriptKey_14_;
     char unknown_18_[0x34 - 0x18];
 };
 
@@ -62,8 +62,8 @@ extern "C" ARM void func_ov017_021a4cf0(char* arg0) {
     *(int*)((char*)var7 + 0x5000 + Enum_ov017_021a4cf0_1828) = var8;
     void* var9 = func_0205ec34((char*)var7 + 0x5000);
     struct Struct_ov017_021a4cf0 var10;
-    var10.unknown_0_ = *(unsigned short*)var3;
-    var10.unknown_14_ = *(unsigned short*)&gTalkTargetScriptKey_ov017_021d83a8;
+    var10.npcId_0_ = *(unsigned short*)var3;
+    var10.scriptKey_14_ = *(unsigned short*)&gTalkTargetScriptKey_ov017_021d83a8;
     if (RunTrigger_020649b0(var9, 0, &var10)) {
         RunDeferredTriggerActions_0206f81c(&var10);
         return;

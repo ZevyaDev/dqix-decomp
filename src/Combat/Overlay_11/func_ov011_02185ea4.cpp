@@ -15,7 +15,7 @@ struct ScriptValue_ov011_02184c30 {
 };
 
 struct Struct_ov011_02185ea4_3 {
-    ScriptValue_ov011_02184c30 unknown_0_;
+    ScriptValue_ov011_02184c30 id_0_;
     ScriptValue_ov011_02184c30 heapId_8_;
     int fileNameType_10_;
     int pFileName_14_;
@@ -40,15 +40,15 @@ struct Struct_ov011_02185ea4 {
 };
 
 struct Struct_ov011_02185ea4_2 {
-    void* unknown_0_;
+    void* pVtable_0_;
     char unknown_4_[0x20 - 4];
-    Struct_ov011_02185ea4 unknown_20_;
+    Struct_ov011_02185ea4 sprite_20_;
     char unknown_7c_[0xb4 - 0x20 - 0x5c];
 };
 
 // USA: func_ov011_02185ea4
 extern "C" ARM int func_ov011_02185ea4(struct Struct_ov011_02185ea4_3* arg0) {
-    int var0 = func_ov011_02184c30(&arg0->unknown_0_);
+    int var0 = func_ov011_02184c30(&arg0->id_0_);
     int var1 = func_ov011_02184c30(&arg0->heapId_8_);
     int var2;
     if (arg0->fileNameType_10_ == 2) var2 = arg0->pFileName_14_;
@@ -66,18 +66,18 @@ extern "C" ARM int func_ov011_02185ea4(struct Struct_ov011_02185ea4_3* arg0) {
     if (var6 == 0) return 0;
 
     struct Struct_ov011_02185ea4_2 var7;
-    struct Struct_ov011_02185ea4* var8 = &var7.unknown_20_;
-    var7.unknown_0_ = &gOBJSPRSpriteMenuObjectVtable_ov023_021fee68;
+    struct Struct_ov011_02185ea4* var8 = &var7.sprite_20_;
+    var7.pVtable_0_ = &gOBJSPRSpriteMenuObjectVtable_ov023_021fee68;
     ((SPRSprite::Names*)((struct SPRSpriteNames_0204719c*)((char*)var8 + 0x54)))->Reset();
     memcpy(var6, &var7, sizeof(Struct_ov011_02185ea4_2));
 
     if (InitOBJSPRSpriteMenuObject_ov023_021fb534(var6, var4, var0, var1, var2, var3) == 0) {
-        ((SPRSprite::Names*)(&var7.unknown_20_.animationNames_54_))->Reset();
+        ((SPRSprite::Names*)(&var7.sprite_20_.animationNames_54_))->Reset();
         return 0;
     }
 
     void* var9 = GetMenuObjectList_ov011_021849c8(var4);
     AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)var9, (struct MenuObject_ov004_0215c30c_2*)var6);
-    ((SPRSprite::Names*)(&var7.unknown_20_.animationNames_54_))->Reset();
+    ((SPRSprite::Names*)(&var7.sprite_20_.animationNames_54_))->Reset();
     return 1;
 }

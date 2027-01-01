@@ -14,8 +14,8 @@ extern "C" int StringStartsWithIgnoreCase_020d85dc(const char* arg0, const char*
 extern "C" int func_020d2ff0(const char* string);
 
 struct Struct_020e7f84 {
-    const char* unknown_0_;
-    int (*unknown_4_)(char**, char*);
+    const char* pTagName_0_;
+    int (*pHandler_4_)(char**, char*);
 };
 
 extern struct Struct_020e7f84 gTextTagHandlers_020e7f84[];
@@ -79,10 +79,10 @@ extern "C" ARM void func_02069fec(struct Struct_02069fec_2* arg0, int arg1, char
                 char* var8 = var1 + 1;
                 int var9 = 0;
                 struct Struct_020e7f84* var10 = gTextTagHandlers_020e7f84;
-                while (var10->unknown_0_ != 0 && var10->unknown_4_ != 0) {
-                    if (StringStartsWithIgnoreCase_020d85dc(var8, var10->unknown_0_)) {
-                        int var11 = func_020d2ff0(var10->unknown_0_);
-                        int var12 = var10->unknown_4_(&var2, var8 + var11);
+                while (var10->pTagName_0_ != 0 && var10->pHandler_4_ != 0) {
+                    if (StringStartsWithIgnoreCase_020d85dc(var8, var10->pTagName_0_)) {
+                        int var11 = func_020d2ff0(var10->pTagName_0_);
+                        int var12 = var10->pHandler_4_(&var2, var8 + var11);
                         var2 += var12;
                         var1 = var7 + 1;
                         var9 = 1;

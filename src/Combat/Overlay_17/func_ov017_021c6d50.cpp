@@ -35,9 +35,9 @@ struct Struct_ov017_021c6d50_2 {
 };
 
 struct Struct_ov017_021c6d50_3 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    struct Struct_ov017_021c6d50_2 unknown_4_;
+    struct Struct_ov017_021c6d50_2 body_4_;
 };
 
 static inline struct Struct_ov017_021c6d50* inline_ov017_021c6d50_5(GameObject* arg0) {
@@ -61,8 +61,8 @@ extern "C" ARM void func_ov017_021c6d50() {
     void* var3 = func_0202ae24();
 
     struct Struct_ov017_021c6d50_3 var4;
-    var4.unknown_0_ = 0x6f;
-    struct Struct_ov017_021c6d50_2* var5 = &var4.unknown_4_;
+    var4.kind_0_ = 0x6f;
+    struct Struct_ov017_021c6d50_2* var5 = &var4.body_4_;
 
     for (int var6 = 0; var6 < 4; var6++) {
         if (!IsPartyMemberInBattle_020a35e0(var2, var6)) {

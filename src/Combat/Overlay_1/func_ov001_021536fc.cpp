@@ -3,7 +3,7 @@
 #include "Memory/SafeAllocator.h"
 #include "Resource/Script.h"
 
-struct Struct_ov001_021536fc { int unknown_0_; char* unknown_4_; };
+struct Struct_ov001_021536fc { int messageId_0_; char* pText_4_; };
 struct Struct_ov001_02165800_2 { int entryCount_0_; void* unknown_4_; Struct_ov001_021536fc** unknown_8_; };
 extern Struct_ov001_02165800_2 gEventMessageTableLoad_ov001_02165800;
 
@@ -11,7 +11,7 @@ extern Struct_ov001_02165800_2 gEventMessageTableLoad_ov001_02165800;
 extern "C" ARM int func_ov001_021536fc(void* arg0) {
     int var0 = ((Script::Parameter*)arg0)->ToInt();
     Struct_ov001_021536fc* var1 = *gEventMessageTableLoad_ov001_02165800.unknown_8_;
-    var1[gEventMessageTableLoad_ov001_02165800.entryCount_0_].unknown_0_ = var0;
+    var1[gEventMessageTableLoad_ov001_02165800.entryCount_0_].messageId_0_ = var0;
 
     char* var2 = (char*)(void*)((Script::Parameter*)((char*)arg0 + 8))->ToString();
     if (!var2) {
@@ -20,12 +20,12 @@ extern "C" ARM int func_ov001_021536fc(void* arg0) {
 
     unsigned int var3 = strlen(var2);
     void* var4 = ((SafeAllocator*)gEventMessageTableLoad_ov001_02165800.unknown_4_)->Allocate(var3 + 1);
-    (*gEventMessageTableLoad_ov001_02165800.unknown_8_)[gEventMessageTableLoad_ov001_02165800.entryCount_0_].unknown_4_ = (char*)var4;
-    if ((*gEventMessageTableLoad_ov001_02165800.unknown_8_)[gEventMessageTableLoad_ov001_02165800.entryCount_0_].unknown_4_ == 0) {
+    (*gEventMessageTableLoad_ov001_02165800.unknown_8_)[gEventMessageTableLoad_ov001_02165800.entryCount_0_].pText_4_ = (char*)var4;
+    if ((*gEventMessageTableLoad_ov001_02165800.unknown_8_)[gEventMessageTableLoad_ov001_02165800.entryCount_0_].pText_4_ == 0) {
         return 0;
     }
 
-    strcpy((*gEventMessageTableLoad_ov001_02165800.unknown_8_)[gEventMessageTableLoad_ov001_02165800.entryCount_0_].unknown_4_, var2);
+    strcpy((*gEventMessageTableLoad_ov001_02165800.unknown_8_)[gEventMessageTableLoad_ov001_02165800.entryCount_0_].pText_4_, var2);
     gEventMessageTableLoad_ov001_02165800.entryCount_0_ += 1;
     return 1;
 }

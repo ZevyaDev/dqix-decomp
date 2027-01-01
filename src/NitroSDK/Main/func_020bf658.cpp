@@ -10,14 +10,14 @@ struct Struct_020bf658_2 {
     char unknown_c6_[0x110 - 0xc6];
     unsigned int unknown_110_;
     char unknown_114_[0x13c - 0x114];
-    int (*unknown_13c_)(int, Struct_020bf658*, Struct_020bf658*, int);
+    int (*endCallback_13c_)(int, Struct_020bf658*, Struct_020bf658*, int);
     int pEndCallbackData_140_;
     int streamIndex_144_;
     int playerIndex_148_;
     char unknown_14c_[0x160 - 0x14c];
     int samplePosition_160_;
-    int (*unknown_164_)(void*, unsigned int);
-    void (*unknown_168_)(void*);
+    int (*openFunction_164_)(void*, unsigned int);
+    void (*closeFunction_168_)(void*);
 };
 
 extern "C" void* func_020bd5e4(int arg0);
@@ -36,20 +36,20 @@ extern "C" ARM void func_020bf658(struct Struct_020bf658_2* arg0) {
     var0.unknown_4_ = arg0->streamIndex_144_;
     var1.unknown_0_ = arg0->streamIndex_144_;
     var1.unknown_4_ = 0;
-    if (!arg0->unknown_13c_(0, &var0, &var1, arg0->pEndCallbackData_140_)) return;
+    if (!arg0->endCallback_13c_(0, &var0, &var1, arg0->pEndCallbackData_140_)) return;
 
     var5 = (unsigned int*)func_020bd5e4(var1.unknown_0_);
     if (var5 == 0) return;
 
     var2 = arg0->unknown_c0_;
     var3 = arg0->sampleRate_c4_;
-    arg0->unknown_168_(arg0);
+    arg0->closeFunction_168_(arg0);
 
     var6 = *var5;
     func_020bffc4(arg0, var6);
 
     var6 = *var5;
-    if (!arg0->unknown_164_(arg0, var6)) return;
+    if (!arg0->openFunction_164_(arg0, var6)) return;
 
     var4 = arg0->sampleRate_c4_;
     if (var3 != var4) return;

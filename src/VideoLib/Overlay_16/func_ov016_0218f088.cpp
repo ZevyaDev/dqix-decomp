@@ -12,7 +12,7 @@ struct Struct_ov016_0218f088 {
 	signed char formatVersion_9_;
 	char unknown_a_[0x2a];
 	Struct_ov016_0218f088_2* pDecodeContext_34_;
-	int (*unknown_38_)(Struct_ov016_0218f088_2*);
+	int (*pDecodeFunction_38_)(Struct_ov016_0218f088_2*);
 	char unknown_3c_[0x28];
 	int* unknown_64_;
 	char unknown_68_[0x34];
@@ -49,7 +49,7 @@ extern "C" ARM int func_ov016_0218f088(Struct_ov016_0218f088* arg0) {
 		var0 = 0;
 	}
 
-	arg0->pDecodeContext_34_->pFrameData_0_ += arg0->unknown_38_(arg0->pDecodeContext_34_);
+	arg0->pDecodeContext_34_->pFrameData_0_ += arg0->pDecodeFunction_38_(arg0->pDecodeContext_34_);
 
 	if (arg0->unknown_8_ == 0x4e && arg0->formatVersion_9_ == 0x33) {
 		arg0->pDecodeContext_34_->pFrameData_0_ += var0;

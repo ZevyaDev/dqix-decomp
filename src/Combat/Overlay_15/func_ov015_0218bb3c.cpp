@@ -30,8 +30,8 @@ struct Struct_ov015_02194564
     Matrix4x3* unknown_4_;
     Matrix4x3* pEyeMatrix_8_;
 #endif
-    Matrix4x3 unknown_c_;
-    Matrix4x3 unknown_3c_;
+    Matrix4x3 eyeBoneViewMatrix_c_;
+    Matrix4x3 targetBoneViewMatrix_3c_;
     Matrix4x3 positionBoneViewMatrix_6c_;
 };
 
@@ -54,13 +54,13 @@ extern "C" ARM void func_ov015_0218bb3c(Struct_ov015_0218bb3c* arg0)
     if (data_ov015_02193fe0[1] == func_ov015_0218bc9c((Struct_ov015_0218bb3c_2*)arg0) && data_ov015_02194564.pEyeMatrix_8_ != NULL)
     {
         Nitro3D_GetCurrentPosDirMatrices(data_ov015_02194564.pEyeMatrix_8_, NULL);
-        data_ov015_02194564.unknown_c_ = *data_ov015_02194564.pEyeMatrix_8_;
+        data_ov015_02194564.eyeBoneViewMatrix_c_ = *data_ov015_02194564.pEyeMatrix_8_;
         Mat4x3_Multiply(data_ov015_02194564.pEyeMatrix_8_, Nitro3DRenderConfig::GetInverseViewMatrix(), data_ov015_02194564.pEyeMatrix_8_);
     }
     if (data_ov015_02193fe0[R(0, 2)] == func_ov015_0218bc9c((Struct_ov015_0218bb3c_2*)arg0) && data_ov015_02194564.pTargetMatrix_0_ != NULL)
     {
         Nitro3D_GetCurrentPosDirMatrices(data_ov015_02194564.pTargetMatrix_0_, NULL);
-        data_ov015_02194564.unknown_3c_ = *data_ov015_02194564.pTargetMatrix_0_;
+        data_ov015_02194564.targetBoneViewMatrix_3c_ = *data_ov015_02194564.pTargetMatrix_0_;
         Mat4x3_Multiply(data_ov015_02194564.pTargetMatrix_0_, Nitro3DRenderConfig::GetInverseViewMatrix(), data_ov015_02194564.pTargetMatrix_0_);
     }
     if (data_ov015_02193fe0[R(2, 0)] != func_ov015_0218bc9c((Struct_ov015_0218bb3c_2*)arg0))

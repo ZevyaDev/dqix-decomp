@@ -7,9 +7,9 @@
 typedef unsigned long Type_ov031_02201ef4;
 
 struct Struct_ov031_0224c9e8 {
-    unsigned long long unknown_0_;
-    unsigned long long unknown_8_;
-    unsigned long long unknown_10_;
+    unsigned long long randomState_0_;
+    unsigned long long randomMultiplier_8_;
+    unsigned long long randomIncrement_10_;
 };
 
 struct Struct_ov031_0224ca00 {
@@ -203,17 +203,17 @@ extern "C" void func_ov031_02203c6c(void);
 extern "C" void GetMACAddress_020c99ac(void*);
 
 static inline void inline_ov031_02200298(Struct_ov031_0224c9e8* arg0, Type_020b11c8_2 arg1) {
-    arg0->unknown_0_ = arg1;
-    arg0->unknown_8_ = (1566083941LL << 32) + 1812433253LL;
-    arg0->unknown_10_ = 2531011;
+    arg0->randomState_0_ = arg1;
+    arg0->randomMultiplier_8_ = (1566083941LL << 32) + 1812433253LL;
+    arg0->randomIncrement_10_ = 2531011;
 }
 
 static inline Type_020b11c8 inline_ov031_02200298_2(Struct_ov031_0224c9e8* arg0, Type_020b11c8 arg1) {
-    arg0->unknown_0_ = arg0->unknown_8_ * arg0->unknown_0_ + arg0->unknown_10_;
+    arg0->randomState_0_ = arg0->randomMultiplier_8_ * arg0->randomState_0_ + arg0->randomIncrement_10_;
     if (arg1 == 0) {
-        return (Type_020b11c8)(arg0->unknown_0_ >> 32);
+        return (Type_020b11c8)(arg0->randomState_0_ >> 32);
     } else {
-        return (Type_020b11c8)(((arg0->unknown_0_ >> 32) * arg1) >> 32);
+        return (Type_020b11c8)(((arg0->randomState_0_ >> 32) * arg1) >> 32);
     }
 }
 

@@ -14,15 +14,15 @@ extern "C" void AppendFieldItemSpot_0208e778(struct Struct_0208e0c4*, struct Str
 extern int gFieldItemSpots_02108fe4;
 
 struct Struct_02108ff4 {
-    unsigned short unknown_0_;
-    unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned short respawnTime_0_;
+    unsigned char minItemCount_2_;
+    unsigned char positionCount_3_;
 };
 extern Struct_02108ff4 gFieldItemSpotPresets_02108ff4[];
 
 struct Struct_0208e0c4_3 {
-    unsigned int unknown_0_0_ : 4;
-    unsigned int unknown_0_4_ : 9;
+    unsigned int presetIndex_0_0_ : 4;
+    unsigned int respawnTime_0_4_ : 9;
     unsigned int unknown_1_5_ : 4;
     unsigned int unknown_2_1_ : 4;
     unsigned int unknown_2_5_ : 8;
@@ -39,7 +39,7 @@ struct Struct_0208e0c4_4 {
     union {
         unsigned int unknown_0_;
         struct Struct_0208e0c4_3 unknown1_0_;
-    } unknown_4_;
+    } respawnSettings_4_;
     int pItemSpot_8_;
     int positions_c_[8][3];
     struct Struct_0208e0c4_2* pNext_6c_;
@@ -53,25 +53,25 @@ extern "C" ARM int func_0208e0c4(char* arg0) {
     var1->itemIdAndSpotIndex_0_.unknown_2_0_ = (unsigned short)((Script::Parameter*)((Struct_0201c1c8*)arg0))->ToInt();
     var1->itemIdAndSpotIndex_0_.unknown_0_0_ = (unsigned short)((Script::Parameter*)((Struct_0201c1c8*)(arg0 + 8)))->ToInt();
     var1->itemIdAndSpotIndex_0_.unknown_2_7_ = (unsigned char)((Script::Parameter*)((Struct_0201c1c8*)(arg0 + 0x10)))->ToInt();
-    var1->unknown_4_.unknown1_0_.unknown_0_0_ = (unsigned char)((Script::Parameter*)((Struct_0201c1c8*)(arg0 + 0x20)))->ToInt();
-    if (var1->unknown_4_.unknown1_0_.unknown_0_0_ == 8) {
-        var1->unknown_4_.unknown1_0_.unknown_0_4_ = (unsigned short)((Script::Parameter*)((Struct_0201c1c8*)(arg0 + 0x28)))->ToInt();
-        var1->unknown_4_.unknown1_0_.unknown_1_5_ = (unsigned char)((Script::Parameter*)((Struct_0201c1c8*)(arg0 + 0x30)))->ToInt();
+    var1->respawnSettings_4_.unknown1_0_.presetIndex_0_0_ = (unsigned char)((Script::Parameter*)((Struct_0201c1c8*)(arg0 + 0x20)))->ToInt();
+    if (var1->respawnSettings_4_.unknown1_0_.presetIndex_0_0_ == 8) {
+        var1->respawnSettings_4_.unknown1_0_.respawnTime_0_4_ = (unsigned short)((Script::Parameter*)((Struct_0201c1c8*)(arg0 + 0x28)))->ToInt();
+        var1->respawnSettings_4_.unknown1_0_.unknown_1_5_ = (unsigned char)((Script::Parameter*)((Struct_0201c1c8*)(arg0 + 0x30)))->ToInt();
         Struct_0201c1c8* var2 = (Struct_0201c1c8*)(arg0 + 0x38);
         arg0 += 0x40;
-        var1->unknown_4_.unknown1_0_.unknown_2_1_ = (unsigned char)((Script::Parameter*)var2)->ToInt();
+        var1->respawnSettings_4_.unknown1_0_.unknown_2_1_ = (unsigned char)((Script::Parameter*)var2)->ToInt();
     } else {
         unsigned char* var3 = (unsigned char*)gFieldItemSpotPresets_02108ff4;
-        var1->unknown_4_.unknown1_0_.unknown_0_4_ = *(unsigned short*)(var3 + var1->unknown_4_.unknown1_0_.unknown_0_0_ * 4);
-        var1->unknown_4_.unknown1_0_.unknown_1_5_ = ((Struct_02108ff4*)(var3 + var1->unknown_4_.unknown1_0_.unknown_0_0_ * 4))->unknown_2_;
+        var1->respawnSettings_4_.unknown1_0_.respawnTime_0_4_ = *(unsigned short*)(var3 + var1->respawnSettings_4_.unknown1_0_.presetIndex_0_0_ * 4);
+        var1->respawnSettings_4_.unknown1_0_.unknown_1_5_ = ((Struct_02108ff4*)(var3 + var1->respawnSettings_4_.unknown1_0_.presetIndex_0_0_ * 4))->minItemCount_2_;
         arg0 += 0x40;
-        var1->unknown_4_.unknown1_0_.unknown_2_1_ = ((Struct_02108ff4*)(var3 + var1->unknown_4_.unknown1_0_.unknown_0_0_ * 4))->unknown_3_;
+        var1->respawnSettings_4_.unknown1_0_.unknown_2_1_ = ((Struct_02108ff4*)(var3 + var1->respawnSettings_4_.unknown1_0_.presetIndex_0_0_ * 4))->positionCount_3_;
     }
     for (int var4 = 0; var4 < 8; var4++) {
         arg0 = (char*)(Struct_0201d530*)((Script::Parameter*)((Struct_0201d530*)arg0))->ToVec3fix((Vector3i*)var1->positions_c_[var4]);
     }
     var1->pItemSpot_8_ = 0;
-    var1->unknown_4_.unknown_0_ &= 0xe01fffff;
+    var1->respawnSettings_4_.unknown_0_ &= 0xe01fffff;
     AppendFieldItemSpot_0208e778((Struct_0208e0c4*)&gFieldItemSpots_02108fe4, (Struct_0208e0c4_2*)var1);
     return 1;
 }

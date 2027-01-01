@@ -47,7 +47,7 @@ public:
 
     struct Struct_0201c96c
     {
-        fix32_t unknown_0_[6];
+        fix32_t corners_0_[6];
         int unknown_18_[2];
         fix16_t unknown_20_; 
     };

@@ -11,8 +11,8 @@ struct Struct_ov024_021dc540 {
 
 struct Struct_ov024_021dc540_2 {
     char unknown_0_[0x20];
-    struct Struct_ov024_021dc540 unknown_20_;
-    struct Struct_ov024_021dc540 unknown_24_;
+    struct Struct_ov024_021dc540 messageIds_20_;
+    struct Struct_ov024_021dc540 resultMessageIds_24_;
 };
 
 struct Struct_ov024_021dc540_3 { unsigned char unknown_0_0_ : 7; unsigned char isCriticalHit_0_7_ : 1; };
@@ -20,7 +20,7 @@ struct Struct_ov024_021dc540_3 { unsigned char unknown_0_0_ : 7; unsigned char i
 struct Struct_ov024_021dc540_4 {
     char unknown_0_[0xc];
     void* pTarget_c_;
-    void* unknown_10_;
+    void* pBattle_10_;
 };
 
 struct ActionResult_ov000_021584e8;
@@ -40,9 +40,9 @@ static inline unsigned short inline_ov024_021dc540_2(GameObject* arg0) { SDK_NUL
 
 // USA: func_ov024_021dc540
 extern "C" ARM struct ActionResult_ov000_021584e8* func_ov024_021dc540(struct Struct_ov024_021dc540_4* arg0, int arg1, int arg2, struct Struct_ov024_021dc540_2* arg3, int arg4, int arg5, unsigned char arg6) {
-    GameObject* var0 = GetCombatantByID((int)arg0->unknown_10_, arg1);
+    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg1);
     if (!var0) return 0;
-    GameObject* var1 = GetCombatantByID((int)arg0->unknown_10_, arg2);
+    GameObject* var1 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
     if (!var1) return 0;
     int var2 = var0->currentStats_->primaryStats.currMP;
     if (var2 == 0) arg4 = 0;
@@ -51,22 +51,22 @@ extern "C" ARM struct ActionResult_ov000_021584e8* func_ov024_021dc540(struct St
     if (arg4 > var2) arg4 = var2;
     unsigned short var3;
     if (arg6 && arg4 > 0) {
-        var3 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.thirdMessageId_2_4_, arg3->unknown_24_.firstMessageId_0_0_);
+        var3 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->messageIds_20_.thirdMessageId_2_4_, arg3->resultMessageIds_24_.firstMessageId_0_0_);
     } else {
         arg4 = 0;
-        var3 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_24_.secondMessageId_1_2_, arg3->unknown_24_.thirdMessageId_2_4_);
+        var3 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
     }
-    struct ActionResult_ov000_021584e8* var4 = GetNextActionResult_ov000_0215e958(arg0->unknown_10_);
+    struct ActionResult_ov000_021584e8* var4 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if (!var4) return 0;
-    AddActionResultMessage_ov000_0215a88c(arg0->unknown_10_, var4, var3);
+    AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var4, var3);
     unsigned long long var5 = 0;
     short var6 = 0;
-    short var7 = RestoreCombatantMP_ov000_0215a1d4(arg0->unknown_10_, arg2, arg4, &var6);
+    short var7 = RestoreCombatantMP_ov000_0215a1d4(arg0->pBattle_10_, arg2, arg4, &var6);
     if (var6 != 0) {
-        SetActionResultFlag_ov000_02159eac(arg0->unknown_10_, &var5, 0x22);
+        SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var5, 0x22);
     }
-    ReduceCombatantMP_ov000_0215a124(arg0->unknown_10_, arg1, var6);
+    ReduceCombatantMP_ov000_0215a124(arg0->pBattle_10_, arg1, var6);
     struct Struct_ov024_021dc540_3* var8 = (struct Struct_ov024_021dc540_3*)((char*)arg0->pTarget_c_ + 0x1c);
-    SetActionResult_ov000_0215ccbc(arg0->unknown_10_, var4, var1, -var6, inline_ov024_021dc540(var1), var7, var5, var8->isCriticalHit_0_7_ != 0);
+    SetActionResult_ov000_0215ccbc(arg0->pBattle_10_, var4, var1, -var6, inline_ov024_021dc540(var1), var7, var5, var8->isCriticalHit_0_7_ != 0);
     return var4;
 }

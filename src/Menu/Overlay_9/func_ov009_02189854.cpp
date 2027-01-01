@@ -15,7 +15,7 @@ struct Struct_ov009_02189854_2 {
     int cursorRowCount_bf8_;
     unsigned char unknown_bfc_[0xc2c - 0xbfc];
     Struct_ov009_02189854 cursorLayout_c2c_;
-    short unknown_c4c_, unknown_c4e_, unknown_c50_, cursorHeight_c52_;
+    short cursorX_c4c_, cursorY_c4e_, cursorWidth_c50_, cursorHeight_c52_;
     unsigned char unknown_c54_[4];
     signed char step_c58_;
     unsigned char unknown_c59_[0xd9c - 0xc59];
@@ -87,9 +87,9 @@ extern "C" {
                     int var16 = var15 + var5;
                     if (arg2 >= var15 && arg2 <= var16) {
                         var10 = var12 + var11 * var8;
-                        arg0->unknown_c4c_ = var13;
-                        arg0->unknown_c4e_ = var15;
-                        arg0->unknown_c50_ = var4;
+                        arg0->cursorX_c4c_ = var13;
+                        arg0->cursorY_c4e_ = var15;
+                        arg0->cursorWidth_c50_ = var4;
                         arg0->cursorHeight_c52_ = var5;
                         break;
                     }

@@ -28,7 +28,7 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 extern "C" void* GetMenuObjectBGLayer_ov023_021f79e4(void* object);
 struct BGLayer_02020cb8_5;
 
-struct Struct_ov004_0216e638 { int unknown_0_, unknown_4_, unknown_8_; };
+struct Struct_ov004_0216e638 { int x_0_, y_4_, unknown_8_; };
 class Struct_ov004_0216e638_2 {
 public:
     virtual void inline_ov004_0216e638(); virtual void inline_ov004_0216e638_2(); virtual void inline_ov004_0216e638_3(); virtual void inline_ov004_0216e638_4();
@@ -89,8 +89,8 @@ extern "C" ARM int func_ov004_0216e638(void* arg0) {
 #endif
 
         Struct_ov004_0216e638 var6 = ((Struct_ov004_0216e638_2*)var5)->inline_ov004_0216e638_52();
-        var6.unknown_0_ = var6.unknown_0_ - 0x2000;
-        var6.unknown_4_ = var6.unknown_4_ - 0x4000;
+        var6.x_0_ = var6.x_0_ - 0x2000;
+        var6.y_4_ = var6.y_4_ - 0x4000;
         ((Struct_ov004_0216e638_2*)var5)->inline_ov004_0216e638_51(&var6);
 
         *(short*)((char*)var5 + 0x30) = -2;

@@ -24,9 +24,9 @@ struct Struct_02077500 {
 
 struct Struct_02077500_2 {
     char unknown_0_[4];
-    short unknown_4_;
-    short unknown_6_;
-    short unknown_8_;
+    short positionX_4_;
+    short positionY_6_;
+    short positionZ_8_;
 };
 
 struct Struct_02077500_3 {
@@ -72,9 +72,9 @@ extern "C" ARM int func_02077500(Struct_02077500_3* arg0) {
         if (var3 == 0) {
             return 0;
         }
-        arg0->targetPosition_158_.unknown_0_ = var3->unknown_4_ << 0xc;
-        arg0->targetPosition_158_.unknown_4_ = var3->unknown_6_ << 0xc;
-        arg0->targetPosition_158_.unknown_8_ = var3->unknown_8_ << 0xc;
+        arg0->targetPosition_158_.unknown_0_ = var3->positionX_4_ << 0xc;
+        arg0->targetPosition_158_.unknown_4_ = var3->positionY_6_ << 0xc;
+        arg0->targetPosition_158_.unknown_8_ = var3->positionZ_8_ << 0xc;
         int var4 = ((Object3D*)((Struct_02039df4*)arg0))->GetField06();
         int var5 = arg0->objectIndex_4_ - 0x70;
         int var6 = arg0->monsterId_2_;

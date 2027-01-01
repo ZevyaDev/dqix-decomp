@@ -33,8 +33,8 @@ struct Struct_ov017_021c71a4_2 {
     unsigned char unknown_f_0_ : 7;
     unsigned char unknown_f_7_ : 1;
 };
-struct Struct_ov017_021c71a4_3 { unsigned char unknown_0_; char unknown_1_[3]; unsigned int unknown_4_[4]; };
-struct Struct_ov017_021c71a4_4 { char unknown_0_[8]; unsigned short unknown_8_; };
+struct Struct_ov017_021c71a4_3 { unsigned char unknown_0_; char unknown_1_[3]; unsigned int body_4_[4]; };
+struct Struct_ov017_021c71a4_4 { char unknown_0_[8]; unsigned short fieldMonsterId_8_; };
 static inline unsigned int inline_ov017_021c71a4_2(Struct_ov017_021c71a4* arg0) { return arg0->unknown_3b_.unknown_0_0_; }
 static inline unsigned int inline_ov017_021c71a4_3(Struct_ov017_021c71a4* arg0) { return arg0->unknown_3b_.unknown_0_1_; }
 static inline unsigned int inline_ov017_021c71a4_4(Struct_ov017_021c71a4* arg0) { return arg0->unknown_3b_.unknown_0_2_; }
@@ -56,12 +56,12 @@ extern "C" ARM void func_ov017_021c71a4() {
     void* var2 = func_0202ae24();
     Struct_ov017_021c71a4_3 var3;
     var3.unknown_0_ = 0x71;
-    Struct_ov017_021c71a4_2* var4 = (Struct_ov017_021c71a4_2*)var3.unknown_4_;
+    Struct_ov017_021c71a4_2* var4 = (Struct_ov017_021c71a4_2*)var3.body_4_;
     for (int var5 = 0; var5 < 4; ++var5) {
         if (!IsPartyMemberInBattle_020a35e0((unsigned char*)var1, var5)) continue;
         GameObject* var6 = var0->GetCombatantByIndex(var5);
         if (!var6 || !((Struct_ov017_021c71a4*)var6->currentStats_)->unknown_26_) continue;
-        var4->fieldMonsterId_0_ = var1->unknown_8_;
+        var4->fieldMonsterId_0_ = var1->fieldMonsterId_8_;
         var4->memberIndex_2_ = var5;
         var4->unknown_d_.unknown_0_0_ = (unsigned char)inline_ov017_021c71a4_2((Struct_ov017_021c71a4*)var6->currentStats_);
         var4->unknown_d_.unknown_0_1_ = (unsigned char)inline_ov017_021c71a4_3((Struct_ov017_021c71a4*)var6->currentStats_);
