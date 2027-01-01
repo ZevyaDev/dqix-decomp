@@ -9,7 +9,7 @@ struct Struct_ov031_02220190 {
 };
 extern "C" int PollLocalIPAddress_ov031_02206f3c();
 extern "C" void WriteWordHighestByteFirst_ov031_0220781c(unsigned int value, unsigned char* outBytes);
-extern "C" int func_ov031_02220178(void* arg0, void* arg1, void* arg2, int arg3, int arg4);
+extern "C" int SendSimpleStartDataToAddress_ov031_02220178(void* socket, void* remoteAddress, void* localIPAddressBytes, int bytes, int length);
 
 // USA: func_ov031_02220190
 extern "C" THUMB int func_ov031_02220190(void* arg0, int arg1, int arg2) {
@@ -19,5 +19,5 @@ extern "C" THUMB int func_ov031_02220190(void* arg0, int arg1, int arg2) {
     var0.ipAddress_8_ = -1;
     var0.port_6_ = 0x1e6;
     WriteWordHighestByteFirst_ov031_0220781c(PollLocalIPAddress_ov031_02206f3c(), var0.unknown_0_);
-    return func_ov031_02220178(arg0, &var0.addressLength_4_, var0.unknown_0_, arg1, arg2);
+    return SendSimpleStartDataToAddress_ov031_02220178(arg0, &var0.addressLength_4_, var0.unknown_0_, arg1, arg2);
 }

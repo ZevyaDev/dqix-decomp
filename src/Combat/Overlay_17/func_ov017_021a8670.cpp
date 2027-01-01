@@ -15,18 +15,18 @@ extern "C" void ResetQueueNode_0204693c(struct QueueNode_0204693c* node);
 extern "C" void InitChoiceList_0205c790(char* choiceList);
 struct StringTable_0201099c_14;
 
-// USA: func_ov017_021a8670
-extern "C" ARM void func_ov017_021a8670(char* arg0) {
-	ResetQueueNode_0204693c((struct QueueNode_0204693c*)arg0);
-	arg0[0] = 0x38;
-	*(int*)(arg0 + 0x8) = 0;
-	*(int*)(arg0 + 0x28) = -1;
-	*(int*)(arg0 + 0xc) = 0;
-	*(int*)(arg0 + 0x10) = 0;
-	*(int*)(arg0 + 0x14) = 0;
-	memset(arg0 + 0x18, 0, 5);
-	*(int*)(arg0 + 0x20) = 0;
-	InitChoiceList_0205c790(arg0 + 0x2c);
-	((SafeAllocator*)(arg0 + ALLOC_OFFSET))->ResetAllocatorPointer();
-	((StringList*)((struct StringTable_0201099c_14*)(arg0 + RESET_OFFSET)))->Reset();
+// USA: ResetStarflightStopMenuTask_ov017_021a8670
+extern "C" ARM void ResetStarflightStopMenuTask_ov017_021a8670(char* task) {
+	ResetQueueNode_0204693c((struct QueueNode_0204693c*)task);
+	task[0] = 0x38;
+	*(int*)(task + 0x8) = 0;
+	*(int*)(task + 0x28) = -1;
+	*(int*)(task + 0xc) = 0;
+	*(int*)(task + 0x10) = 0;
+	*(int*)(task + 0x14) = 0;
+	memset(task + 0x18, 0, 5);
+	*(int*)(task + 0x20) = 0;
+	InitChoiceList_0205c790(task + 0x2c);
+	((SafeAllocator*)(task + ALLOC_OFFSET))->ResetAllocatorPointer();
+	((StringList*)((struct StringTable_0201099c_14*)(task + RESET_OFFSET)))->Reset();
 }

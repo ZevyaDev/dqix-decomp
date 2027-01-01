@@ -13,32 +13,32 @@ struct Struct_ov017_021d45e0 {
 
 extern "C" ARM void SpawnFieldMonsterFromPackets_ov017_021d46a4(Struct_ov017_021d45e0* pendingFieldMonsterSpawns, Struct_ov017_021d45e0* pendingFieldMonsterSpawn);
 
-// USA: func_ov017_021d45e0
-extern "C" ARM void func_ov017_021d45e0(Struct_ov017_021d45e0* arg0, Struct_ov017_021c8f3c_3* arg1) {
-    Struct_ov017_021d45e0* var0 = NULL;
-    Struct_ov017_021d45e0* var1 = NULL;
-    int var2 = 0;
-    for (var2 = 0; var2 < 0x30; var2++) {
-        if (arg1->fieldMonsterId_0_ == arg0[var2].id_2_) {
-            var0 = &arg0[var2];
+// USA: StorePendingFieldMonsterPlacement_ov017_021d45e0
+extern "C" ARM void StorePendingFieldMonsterPlacement_ov017_021d45e0(Struct_ov017_021d45e0* pendingFieldMonsterSpawns, Struct_ov017_021c8f3c_3* placement) {
+    Struct_ov017_021d45e0* pendingFieldMonsterSpawn = NULL;
+    Struct_ov017_021d45e0* freeFieldMonsterSpawn = NULL;
+    int i = 0;
+    for (i = 0; i < 0x30; i++) {
+        if (placement->fieldMonsterId_0_ == pendingFieldMonsterSpawns[i].id_2_) {
+            pendingFieldMonsterSpawn = &pendingFieldMonsterSpawns[i];
             break;
         }
-        if (var1 == NULL && arg0[var2].flags_0_ == 0) {
-            var1 = &arg0[var2];
+        if (freeFieldMonsterSpawn == NULL && pendingFieldMonsterSpawns[i].flags_0_ == 0) {
+            freeFieldMonsterSpawn = &pendingFieldMonsterSpawns[i];
         }
     }
-    if (var0 != NULL) {
-        CopyFieldMonsterPlacement_ov017_021c90f8(&var0->placement_12_, arg1);
-        var0->id_2_ = arg1->fieldMonsterId_0_;
-        var0->flags_0_ |= 0x2;
-        SpawnFieldMonsterFromPackets_ov017_021d46a4(arg0, var0);
+    if (pendingFieldMonsterSpawn != NULL) {
+        CopyFieldMonsterPlacement_ov017_021c90f8(&pendingFieldMonsterSpawn->placement_12_, placement);
+        pendingFieldMonsterSpawn->id_2_ = placement->fieldMonsterId_0_;
+        pendingFieldMonsterSpawn->flags_0_ |= 0x2;
+        SpawnFieldMonsterFromPackets_ov017_021d46a4(pendingFieldMonsterSpawns, pendingFieldMonsterSpawn);
         return;
     }
-    if (var1 == NULL) {
+    if (freeFieldMonsterSpawn == NULL) {
         return;
     }
-    CopyFieldMonsterPlacement_ov017_021c90f8(&var1->placement_12_, arg1);
-    var1->id_2_ = arg1->fieldMonsterId_0_;
-    var1->flags_0_ |= 0x2;
-    SpawnFieldMonsterFromPackets_ov017_021d46a4(arg0, var1);
+    CopyFieldMonsterPlacement_ov017_021c90f8(&freeFieldMonsterSpawn->placement_12_, placement);
+    freeFieldMonsterSpawn->id_2_ = placement->fieldMonsterId_0_;
+    freeFieldMonsterSpawn->flags_0_ |= 0x2;
+    SpawnFieldMonsterFromPackets_ov017_021d46a4(pendingFieldMonsterSpawns, freeFieldMonsterSpawn);
 }

@@ -14,44 +14,44 @@ extern const char gDecimalFormat_ov023_021fdb3b[];
 extern "C" void func_02050678(void*, int, short, void*, int, int, void*, void*);
 #endif
 
-// USA: func_ov023_021db3c0
-extern "C" ARM void func_ov023_021db3c0(void* arg0, int arg1, short arg2, float arg3, unsigned char arg4) {
+// USA: DrawRightAlignedOneDecimalNumber_ov023_021db3c0
+extern "C" ARM void DrawRightAlignedOneDecimalNumber_ov023_021db3c0(void* textWindow, int rightX, short y, float value, unsigned char colorIndex) {
 #if defined(jpn)
-    int var0;
-    int var1 = arg4;
-    int var2 = (int)(10.0f * arg3);
-    var0 = var2;
-    var2 %= 10;
-    var0 /= 10;
-    char var3[3];
-    __clear(var3, 3);
-    sprintf(var3, (void*)gDecimalFormat_ov023_021fdb3b, var2);
-    short var4;
-    short var5;
-    func_02050678(arg0, arg1, arg2, var3, 8, var1, &var4, &var5);
-    arg1 = (short)(arg1 - 2);
-    var3[0] = '.';
-    func_02050678(arg0, arg1, arg2, var3, 8, var1, &var4, &var5);
-    arg1 = (short)(arg1 - 7);
+    int integerPart;
+    int color = colorIndex;
+    int tenths = (int)(10.0f * value);
+    integerPart = tenths;
+    tenths %= 10;
+    integerPart /= 10;
+    char fractionText[3];
+    __clear(fractionText, 3);
+    sprintf(fractionText, (void*)gDecimalFormat_ov023_021fdb3b, tenths);
+    short drawnWidth;
+    short drawnHeight;
+    func_02050678(textWindow, rightX, y, fractionText, 8, color, &drawnWidth, &drawnHeight);
+    rightX = (short)(rightX - 2);
+    fractionText[0] = '.';
+    func_02050678(textWindow, rightX, y, fractionText, 8, color, &drawnWidth, &drawnHeight);
+    rightX = (short)(rightX - 7);
     do {
-        int var6 = var0 % 10;
-        var0 /= 10;
-        char var7[2];
-        __clear(var7, 2);
-        sprintf(var7, (void*)gDecimalFormat_ov023_021fdb3b, var6);
-        func_02050678(arg0, arg1, arg2, var7, 8, var1, &var4, &var5);
-        arg1 = (short)(arg1 - 6);
-    } while (var0 != 0);
+        int digit = integerPart % 10;
+        integerPart /= 10;
+        char digitText[2];
+        __clear(digitText, 2);
+        sprintf(digitText, (void*)gDecimalFormat_ov023_021fdb3b, digit);
+        func_02050678(textWindow, rightX, y, digitText, 8, color, &drawnWidth, &drawnHeight);
+        rightX = (short)(rightX - 6);
+    } while (integerPart != 0);
 
 #else
-    char var8[0x40];
-    __clear(var8, 0x40);
-    sprintf(var8, &gOneDecimalPlaceFormat_ov023_021fdb28, (double)arg3);
-    int var9 = func_020420e8(var8, 0);
-    short var10 = (short)(arg1 - var9);
-    short var11;
-    short var12;
-    func_0204f41c(arg0, var10, arg2, var8, 8, arg4, &var11, &var12, 0);
+    char numberText[0x40];
+    __clear(numberText, 0x40);
+    sprintf(numberText, &gOneDecimalPlaceFormat_ov023_021fdb28, (double)value);
+    int textWidth = func_020420e8(numberText, 0);
+    short leftX = (short)(rightX - textWidth);
+    short drawnWidth;
+    short drawnHeight;
+    func_0204f41c(textWindow, leftX, y, numberText, 8, colorIndex, &drawnWidth, &drawnHeight, 0);
 
 #endif
 }

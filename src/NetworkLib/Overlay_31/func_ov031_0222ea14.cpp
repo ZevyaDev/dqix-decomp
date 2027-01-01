@@ -2,7 +2,7 @@
 
 extern void* gConnectionErrorCode_ov031_02290c9c;
 
-// USA: func_ov031_0222ea14
-extern "C" ARM void func_ov031_0222ea14(void* arg0) {
-    gConnectionErrorCode_ov031_02290c9c = arg0;
+// USA: SetConnectionErrorCode_ov031_0222ea14
+extern "C" ARM void SetConnectionErrorCode_ov031_0222ea14(void* errorCode) {
+    gConnectionErrorCode_ov031_02290c9c = errorCode;
 }

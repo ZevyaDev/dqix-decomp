@@ -110,7 +110,7 @@ struct Struct_ov015_02192700_10;
 extern "C" void func_ov015_02193150(Struct_ov015_02192700_10*, int);
 extern "C" void UpdateTextMenuLayout_0202a6c4(struct Struct_ov015_02192700_2* menu);
 extern "C" void OpenTextMenu_0202a8cc(char*, int);
-extern "C" struct Struct_ov015_02192700_7* func_ov015_0218f344(void* arg0);
+extern "C" struct Struct_ov015_02192700_7* GetViewerAnimationPackageList_ov015_0218f344(void* model);
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern const char data_ov015_021942a2[];
@@ -433,14 +433,14 @@ extern "C" ARM void BuildViewerMenu_ov015_02192700(struct Struct_ov015_02192700_
 
         SetTextMenuEntryText_020294cc(&scene->textMenu_2c4_, gMotionMenuLabel_ov015_0219451f);
         i = 0;
-        for (countedPackage = func_ov015_0218f344(scene->pCurrentModel_30_); countedPackage != 0; countedPackage = countedPackage->pNext_28_) {
+        for (countedPackage = GetViewerAnimationPackageList_ov015_0218f344(scene->pCurrentModel_30_); countedPackage != 0; countedPackage = countedPackage->pNext_28_) {
             struct BCFG* countedBCFG = (struct BCFG*)countedPackage->bcfgData_4_;
             if (countedBCFG != 0) {
                 i += countedBCFG->GetNumAnimations();
             }
         }
         scene->pMenuEntries_344_ = (struct Struct_ov015_02192700*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, i * sizeof(struct Struct_ov015_02192700));
-        animationPackage = func_ov015_0218f344(scene->pCurrentModel_30_);
+        animationPackage = GetViewerAnimationPackageList_ov015_0218f344(scene->pCurrentModel_30_);
         entryIndex = 0;
         for (; animationPackage != 0; animationPackage = animationPackage->pNext_28_) {
             struct BCFG* bcfg = (struct BCFG*)animationPackage->bcfgData_4_;

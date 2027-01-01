@@ -14,9 +14,9 @@ struct Struct_ov025_021e8b6c {
 
 extern "C" void ReleaseBACTResourcesFromLevel_ov025_021e8bc4(Struct_ov025_021e8b6c*, unsigned int);
 
-// USA: func_ov025_021e8b6c
-extern "C" ARM void func_ov025_021e8b6c(Struct_ov025_021e8b6c* arg0) {
-    arg0->pAllocators_10_[arg0->resourceLevel_30_]->Reset();
-    ((TextureArena*)(arg0->pTextureArenas_20_[arg0->resourceLevel_30_]))->Reset();
-    ReleaseBACTResourcesFromLevel_ov025_021e8bc4(arg0, arg0->resourceLevel_30_);
+// USA: ResetCurrentBACTResourceLevel_ov025_021e8b6c
+extern "C" ARM void ResetCurrentBACTResourceLevel_ov025_021e8b6c(Struct_ov025_021e8b6c* bactResources) {
+    bactResources->pAllocators_10_[bactResources->resourceLevel_30_]->Reset();
+    ((TextureArena*)(bactResources->pTextureArenas_20_[bactResources->resourceLevel_30_]))->Reset();
+    ReleaseBACTResourcesFromLevel_ov025_021e8bc4(bactResources, bactResources->resourceLevel_30_);
 }

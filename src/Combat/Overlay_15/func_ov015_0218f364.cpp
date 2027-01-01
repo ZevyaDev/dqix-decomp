@@ -7,19 +7,19 @@ struct Struct_ov015_0218f364 {
 	char unknown_1d_[0x24 - 0x1d];
 	void* pModelObjects_24_;
 	char unknown_28_[0x44 - 0x28];
-	int unknown_44_;
+	int animationFlags_44_;
 };
 
-// USA: func_ov015_0218f364
-extern "C" ARM void func_ov015_0218f364(struct Struct_ov015_0218f364* arg0, void* arg1) {
-	unsigned char var0 = arg0->modelType_1c_;
-	switch (var0) {
+// USA: SetViewerModelAnimation_ov015_0218f364
+extern "C" ARM void SetViewerModelAnimation_ov015_0218f364(struct Struct_ov015_0218f364* model, void* animationName) {
+	unsigned char modelType = model->modelType_1c_;
+	switch (modelType) {
 	case 0:
 	case 1:
-		((Object3D*)arg0->pModelObjects_24_)->MaybeSetRegularAnimation((char const*)arg1, arg0->unknown_44_ | 8);
+		((Object3D*)model->pModelObjects_24_)->MaybeSetRegularAnimation((char const*)animationName, model->animationFlags_44_ | 8);
 		return;
 	default:
-		((Object3D*)arg0->pModelObjects_24_)->MaybeSetRegularAnimation((char const*)arg1, arg0->unknown_44_ | 8);
+		((Object3D*)model->pModelObjects_24_)->MaybeSetRegularAnimation((char const*)animationName, model->animationFlags_44_ | 8);
 		return;
 	}
 }

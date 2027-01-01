@@ -19,12 +19,12 @@ extern "C" void DrawMenuLayoutWindows_0207fd00(struct MenuLayout_0207fd00* menuL
 extern "C" void FillBGUnderMenuLayoutWindows_0207fe80(void* menuLayout, int fillBGIndex, int windowBGIndex, int screenEntry);
 struct MenuLayout_0207fd44_2;
 extern "C" void FlushMenuLayoutBGScreenData_0207fd44(struct MenuLayout_0207fd44_2* menuLayout);
-extern "C" void func_ov003_02175fd4(void* arg0);
+extern "C" void DrawShopMenuCursorSprite_ov003_02175fd4(void* shop);
 struct Struct_ov003_0217480c;
-extern "C" void func_ov003_02176098(struct Struct_ov003_0217480c* arg0);
-extern "C" void func_ov003_0217545c(void* arg0);
-extern "C" void func_ov003_02175504(void* arg0);
-extern "C" void func_ov003_0217577c(void* arg0);
+extern "C" void DrawShopYesNoWindow_ov003_02176098(struct Struct_ov003_0217480c* shop);
+extern "C" void DrawShopConfirmCancelButtons_ov003_0217545c(void* shop);
+extern "C" void DrawShopListIcons_ov003_02175504(void* shop);
+extern "C" void DrawShopQuantityArrows_ov003_0217577c(void* shopBytes);
 
 // USA: DrawShopMenu_ov003_0217480c
 extern "C" ARM void DrawShopMenu_ov003_0217480c(void* shop) {
@@ -35,11 +35,11 @@ extern "C" ARM void DrawShopMenu_ov003_0217480c(void* shop) {
         DrawMenuLayoutWindows_0207fd00((struct MenuLayout_0207fd00*)menuLayout);
         FillBGUnderMenuLayoutWindows_0207fe80(menuLayout, 1, 2, 1);
         FlushMenuLayoutBGScreenData_0207fd44((struct MenuLayout_0207fd44_2*)menuLayout);
-        func_ov003_02175fd4(shopBytes);
-        func_ov003_02176098((struct Struct_ov003_0217480c*)shopBytes);
-        func_ov003_0217545c(shopBytes);
-        func_ov003_02175504(shopBytes);
-        func_ov003_0217577c(shopBytes);
+        DrawShopMenuCursorSprite_ov003_02175fd4(shopBytes);
+        DrawShopYesNoWindow_ov003_02176098((struct Struct_ov003_0217480c*)shopBytes);
+        DrawShopConfirmCancelButtons_ov003_0217545c(shopBytes);
+        DrawShopListIcons_ov003_02175504(shopBytes);
+        DrawShopQuantityArrows_ov003_0217577c(shopBytes);
         *(unsigned char*)(shopBytes + Enum_ov003_0217480c_4172) = 0;
         *(unsigned char*)(shopBytes + Enum_ov003_0217480c_4171) = 0;
     }

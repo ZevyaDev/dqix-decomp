@@ -135,7 +135,7 @@ extern "C" int AreObjectsTouching_ov017_02196fc8(GameObject* object, GameObject*
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void SetFieldMonsterState_02076ccc(void* monster, int state);
-extern "C" unsigned short func_ov017_021971c4(Struct_ov017_02196430_8* arg0);
+extern "C" unsigned short FindTouchedMemberBattleId_ov017_021971c4(Struct_ov017_02196430_8* gameResources);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 struct BattleJoinRecord_0207d7f4;
@@ -332,7 +332,7 @@ extern "C" ARM int TryStartFieldBattle_ov017_02196430(GameResources* gameResourc
         }
     }
 
-    unsigned short memberBattleId = func_ov017_021971c4(resourcesView);
+    unsigned short memberBattleId = FindTouchedMemberBattleId_ov017_021971c4(resourcesView);
     if (memberBattleId != 0) {
         ResetInteractionPrompt_ov017_0219a674((unsigned char*)&memberJoinPrompt);
         memberJoinPrompt.kind_0_ = 0xe;

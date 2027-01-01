@@ -3,8 +3,8 @@
 extern "C" int AreKeysPressed_ov031_0223d354(int);
 extern "C" void SetButtonBarChoice_ov031_02222e20(int);
 
-// USA: func_ov031_0222a504
-extern "C" ARM void func_ov031_0222a504(void) {
+// USA: HandleSettingsTransferRetryPageInput_ov031_0222a504
+extern "C" ARM void HandleSettingsTransferRetryPageInput_ov031_0222a504(void) {
     if (AreKeysPressed_ov031_0223d354(1)) {
         SetButtonBarChoice_ov031_02222e20(1);
     }

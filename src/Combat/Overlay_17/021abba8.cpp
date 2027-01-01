@@ -83,7 +83,7 @@ extern "C" void* func_0202ae18(void);
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3* object, int standStill);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5* queue, int type);
-extern "C" void func_ov017_021ac2a8(void* arg0);
+extern "C" void ReleaseEvacTask_ov017_021ac2a8(void* task);
 extern "C" void RemoveFromQueue_02046a8c(void* queue, void* node);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 extern "C" int GetFontLoader_02094a00(void);
@@ -132,7 +132,7 @@ extern "C" ARM void UpdateEvacTask_ov017_021abba8(Struct_ov017_021abba8* task, Q
         DisablePlayerControl_020397cc((Struct_02018300_3*)currentLeader, 1);
         if (IsTypeInQueue_02046b60(queue, 0x4e)) {
             task->isFinished_1_ = 1;
-            func_ov017_021ac2a8(task);
+            ReleaseEvacTask_ov017_021ac2a8(task);
             if (IsTypeInQueue_02046b60(queue, 3)) {
                 RemoveFromQueue_02046a8c(queue, gameResources->unknown_ptr_array_36fc[4]);
             }
@@ -266,7 +266,7 @@ extern "C" ARM void UpdateEvacTask_ov017_021abba8(Struct_ov017_021abba8* task, Q
             RemoveIdleEventTask_ov017_02197528();
             task->isFinished_1_ = 1;
             EnablePlayerControl_020397c0(currentLeader);
-            func_ov017_021ac2a8(task);
+            ReleaseEvacTask_ov017_021ac2a8(task);
             UnloadExtraSoundSet_0205ebec(&gSoundEffectManager_02108760);
             if (IsNotLocalWirelessGuest_0202c508(wireless)) {
                 unsigned char* flagManager = (unsigned char*)func_0205ec34();

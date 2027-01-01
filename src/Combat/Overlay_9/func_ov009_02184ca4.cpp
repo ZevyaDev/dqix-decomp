@@ -7,13 +7,13 @@ struct TextWindowManager_0205d2bc;
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(TextWindowManager_0205d2bc*);
 #if defined(jpn)
 extern "C" void BuildCompanionCreationStepBG_ov009_02184e58(unsigned char*);
-extern "C" void func_ov023_021d9a6c(char*);
+extern "C" void RefreshCompanionCreationSummaryText_ov023_021d9a6c(char*);
 extern "C" void func_ov023_021d9d34(char*);
 extern "C" void func_ov023_021d9e60(char*);
 extern "C" void func_ov023_021da1dc(unsigned char*);
 #else
 extern "C" void BuildCompanionCreationStepBG_ov009_02184e58(unsigned char*);
-extern "C" void func_ov023_021d9a6c(char*);
+extern "C" void RefreshCompanionCreationSummaryText_ov023_021d9a6c(char*);
 extern "C" void func_ov023_021d9d34(char*);
 extern "C" void func_ov023_021d9e60(char*);
 extern "C" void func_ov023_021da1dc(unsigned char*);
@@ -49,12 +49,12 @@ extern "C" ARM void CopyCompanionCreationMenuToVRAM_ov009_02184ca4(unsigned char
         companionCreationMenu->flags_d9c_ &= ~0x2000;
     }
 #if defined(jpn)
-    func_ov023_021d9a6c((char*)menu);
+    RefreshCompanionCreationSummaryText_ov023_021d9a6c((char*)menu);
     func_ov023_021d9d34((char*)menu);
     func_ov023_021d9e60((char*)menu);
     func_ov023_021da1dc(menu);
 #else
-    func_ov023_021d9a6c((char*)menu);
+    RefreshCompanionCreationSummaryText_ov023_021d9a6c((char*)menu);
     func_ov023_021d9d34((char*)menu);
     func_ov023_021d9e60((char*)menu);
     func_ov023_021da1dc(menu);

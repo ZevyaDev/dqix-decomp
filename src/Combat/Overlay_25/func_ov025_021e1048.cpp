@@ -10,7 +10,7 @@ struct Struct_ov025_021dfce0 {
 
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(void* battle, short* indices, int maxCount, int filterFlags);
 extern "C" int CollectAllEnemyCombatantIndices_ov000_0215ec1c(void* battle, short* indices, int maxCount, int arg3);
-extern "C" int func_ov025_021dfbd4(int arg0);
+extern "C" int GetCombatantCellMark_ov025_021dfbd4(int combatantIndex);
 
 // USA: CollectCombatantEntries_ov025_021e1048
 extern "C" ARM int CollectCombatantEntries_ov025_021e1048(void* battle, Struct_ov025_021dfce0* combatants) {
@@ -26,7 +26,7 @@ extern "C" ARM int CollectCombatantEntries_ov025_021e1048(void* battle, Struct_o
             continue;
         }
         combatants[combatantCount].combatantIndex_0_ = combatantIndices[i];
-        combatants[combatantCount].cellMark_1_ = func_ov025_021dfbd4(combatantIndices[i]);
+        combatants[combatantCount].cellMark_1_ = GetCombatantCellMark_ov025_021dfbd4(combatantIndices[i]);
         combatants[combatantCount].pCombatant_8_ = combatant;
         combatantCount++;
     }

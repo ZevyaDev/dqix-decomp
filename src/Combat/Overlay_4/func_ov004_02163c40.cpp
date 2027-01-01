@@ -27,7 +27,7 @@ extern unsigned short gTreasureMapSortOrderStringIds_ov004_0216fef8[3];
 extern "C" void RedrawMenuWindow_ov023_021f809c(void*, void*);
 extern "C" MessageWindow_02021b84* GetMessageWindow_020421a0();
 extern "C" int PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
-extern "C" void func_ov004_02163478(Struct_ov004_02163c40*);
+extern "C" void AdvanceTreasureMapSortOrder_ov004_02163478(Struct_ov004_02163c40*);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" Struct_ov004_02163c40_2* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" short func_ov023_021f6f10(void*);
@@ -126,7 +126,7 @@ extern "C" ARM int SortTreasureMaps_ov004_02163c40(void* menu) {
     for (int i = 0; i < 99; i++) {
         VectorizedInvertedMemcpy(&unsortedMaps[mapIndices[i]], &gTreasureMapScreen_ov004_02171010->maps_0_[i], sizeof(TreasureMapMetadata));
     }
-    func_ov004_02163478(gTreasureMapScreen_ov004_02171010);
+    AdvanceTreasureMapSortOrder_ov004_02163478(gTreasureMapScreen_ov004_02171010);
     Struct_ov004_02163c40_2* sortOrderLabel = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x35);
     if (sortOrderLabel && func_ov023_021f6f10(sortOrderLabel) == 8) sortOrderLabel->stringId_38_ = sortOrderStringId;
 #if defined(jpn)

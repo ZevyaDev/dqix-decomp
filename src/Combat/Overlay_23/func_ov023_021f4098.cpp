@@ -30,7 +30,7 @@ extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 struct LocalWireless_0202b2f0;
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 
-extern "C" int func_ov023_021f5578(void* arg0, void* arg1, int arg2);
+extern "C" int GetExperienceLevelAdjustment_ov023_021f5578(void* experienceAdjustTable, void* experience, int levelAdjustment);
 
 extern "C" int IsExperienceBoostingEquipmentEquipped_0208538c(unsigned char* memberData);
 
@@ -88,7 +88,7 @@ extern "C" ARM int CalculateExperienceShare_ov023_021f4098(void* battleScene, in
 
     float boostedExperience = experience * (1.0f + (playerCount - 1.0f) / 10.0f);
     int wholeExperience = (int)boostedExperience;
-    int levelAdjustment = func_ov023_021f5578((char*)_ZZ21inline_ov023_021f4c04vE1s.pPhaseState_0_ + 0xf4, (void*)wholeExperience, 4);
+    int levelAdjustment = GetExperienceLevelAdjustment_ov023_021f5578((char*)_ZZ21inline_ov023_021f4c04vE1s.pPhaseState_0_ + 0xf4, (void*)wholeExperience, 4);
 
     float fourthMemberWeight = aliveTurnCounts[3] * (levels[3] + (float)levelAdjustment);
     float thirdMemberWeight = aliveTurnCounts[2] * (levels[2] + (float)levelAdjustment);

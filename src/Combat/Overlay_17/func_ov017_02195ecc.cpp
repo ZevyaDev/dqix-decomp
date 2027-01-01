@@ -15,7 +15,7 @@ extern "C" void SetRenderConfigView_ov017_02196048(int*, int*, int*);
 extern "C" Struct_02057a6c* GetEffectManager_02057924(void);
 extern "C" int func_020ca4b4(const void* arg0, void* arg1, int arg2);
 extern "C" void DrawFixedViewEffects_02057a6c(Struct_02057a6c* effectManager);
-extern "C" void func_ov017_021a3af0(int arg0);
+extern "C" void DrawQueuedBattleTransition_ov017_021a3af0(int queue);
 
 extern const Vector3fix gFixedViewCameraEyePosition_ov017_021d6420;
 extern const Vector3fix gFixedViewCameraUpVector_ov017_021d642c;
@@ -59,7 +59,7 @@ extern "C" ARM void DrawWithFixedView_ov017_02195ecc(Struct_ov017_02195ecc* reso
         }
     }
     if (drawFlags & 2) {
-        func_ov017_021a3af0(resources->pTaskQueue_36fc_);
+        DrawQueuedBattleTransition_ov017_021a3af0(resources->pTaskQueue_36fc_);
     }
 
     SetRenderConfigView_ov017_02196048((int*)&savedEye, (int*)&savedUp, (int*)&savedTarget);

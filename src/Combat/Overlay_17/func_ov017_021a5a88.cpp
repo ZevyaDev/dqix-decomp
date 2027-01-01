@@ -3,9 +3,9 @@
 extern int gFieldMenu_ov017_021d83ac;
 extern "C" void HandleMemberRecoveryReply_ov002_0216c2d8(int menu, int memberIndices, int replyEffectResults, int replySecondEffectResults, unsigned char memberCount);
 
-// USA: func_ov017_021a5a88
-extern "C" ARM void func_ov017_021a5a88(int arg0, int arg1, int arg2, int arg3, unsigned char arg4) {
+// USA: HandleFieldMenuMemberRecoveryReply_ov017_021a5a88
+extern "C" ARM void HandleFieldMenuMemberRecoveryReply_ov017_021a5a88(int fieldMenuTask, int memberIndices, int replyEffectResults, int replySecondEffectResults, unsigned char memberCount) {
 	if (gFieldMenu_ov017_021d83ac != 0) {
-		HandleMemberRecoveryReply_ov002_0216c2d8(gFieldMenu_ov017_021d83ac, arg1, arg2, arg3, arg4);
+		HandleMemberRecoveryReply_ov002_0216c2d8(gFieldMenu_ov017_021d83ac, memberIndices, replyEffectResults, replySecondEffectResults, memberCount);
 	}
 }

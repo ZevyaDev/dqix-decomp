@@ -20,23 +20,23 @@ extern "C" struct ItemData_0201099c_9* FindItemData_020dedd0(struct ItemTable_02
 extern "C" unsigned int GetShopItemPrice_ov003_02175898(char* shop, void* item);
 extern "C" void OpenShopGoldWindow_ov003_02176798(void* shop);
 
-// USA: func_ov003_02175924
-extern "C" ARM int func_ov003_02175924(char* arg0) {
-    void* var0 = GetParty_02010828(GameState::GetInstance());
-    short var1 = *(short*)(arg0 + Enum_ov003_02175924_4154);
-    struct ItemData_0201099c_9* var2 = FindItemData_020dedd0((struct ItemTable_0201099c_10*)(arg0 + Enum_ov003_02175924_2164), var1);
-    if (var2 == 0) {
+// USA: PayForShopItem_ov003_02175924
+extern "C" ARM int PayForShopItem_ov003_02175924(char* shop) {
+    void* party = GetParty_02010828(GameState::GetInstance());
+    short itemId = *(short*)(shop + Enum_ov003_02175924_4154);
+    struct ItemData_0201099c_9* item = FindItemData_020dedd0((struct ItemTable_0201099c_10*)(shop + Enum_ov003_02175924_2164), itemId);
+    if (item == 0) {
         return 0;
     }
-    unsigned int var3 = GetShopItemPrice_ov003_02175898(arg0, var2);
-    unsigned int var4 = *(unsigned char*)(arg0 + Enum_ov003_02175924_4156) * var3;
-    unsigned int var5 = *(unsigned int*)((char*)var0 + 0xf6c);
-    if (var5 < var4) {
+    unsigned int unitPrice = GetShopItemPrice_ov003_02175898(shop, item);
+    unsigned int totalPrice = *(unsigned char*)(shop + Enum_ov003_02175924_4156) * unitPrice;
+    unsigned int gold = *(unsigned int*)((char*)party + 0xf6c);
+    if (gold < totalPrice) {
         return 0;
     }
-    var5 = var5 - var4;
-    *(unsigned int*)((char*)var0 + 0xf6c) = var5;
-    OpenShopGoldWindow_ov003_02176798(arg0);
-    *(unsigned char*)(arg0 + Enum_ov003_02175924_4175) = 1;
+    gold = gold - totalPrice;
+    *(unsigned int*)((char*)party + 0xf6c) = gold;
+    OpenShopGoldWindow_ov003_02176798(shop);
+    *(unsigned char*)(shop + Enum_ov003_02175924_4175) = 1;
     return 1;
 }

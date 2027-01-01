@@ -11,7 +11,7 @@ extern "C" void UpdateEffectParticles_02055774(int* effect);
 
 struct Struct_ov015_0218e60c {
     char unknown_0_[0xc];
-    int unknown_c_;
+    int pBeffResource_c_;
 };
 
 struct Struct_ov015_0218e60c_2 {
@@ -19,26 +19,26 @@ struct Struct_ov015_0218e60c_2 {
     void* pModelObjects_24_;
     struct Struct_ov015_0218e60c* pEffectInstance_28_;
     char unknown_2c_[0xe];
-    unsigned char unknown_3a_;
+    unsigned char isPaused_3a_;
 };
 
-// USA: func_ov015_0218e60c
-extern "C" ARM void func_ov015_0218e60c(struct Struct_ov015_0218e60c_2* arg0) {
-    int var0 = 0;
-    if (arg0->unknown_3a_ != 0) {
+// USA: UpdateViewerEffectModel_ov015_0218e60c
+extern "C" ARM void UpdateViewerEffectModel_ov015_0218e60c(struct Struct_ov015_0218e60c_2* model) {
+    int isAdvancing = 0;
+    if (model->isPaused_3a_ != 0) {
         if (g_keyManager.TestKeysPressed(0x100) != 0) {
-            var0 = 1;
+            isAdvancing = 1;
         }
     } else {
-        var0 = 1;
+        isAdvancing = 1;
     }
-    if (var0 == 0) {
+    if (isAdvancing == 0) {
         return;
     }
-    struct Struct_ov015_0218e60c* var1 = arg0->pEffectInstance_28_;
-    if (var1->unknown_c_ != 0) {
-        UpdateEffectParticles_02055774((int*)var1);
+    struct Struct_ov015_0218e60c* effectInstance = model->pEffectInstance_28_;
+    if (effectInstance->pBeffResource_c_ != 0) {
+        UpdateEffectParticles_02055774((int*)effectInstance);
     } else {
-        ((Object3D*)arg0->pModelObjects_24_)->AdvanceEffects();
+        ((Object3D*)model->pModelObjects_24_)->AdvanceEffects();
     }
 }

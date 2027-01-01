@@ -12,14 +12,14 @@ struct Struct_02018300_3;
 extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, int standStill);
 struct Struct_02039df4;
 extern "C" void PlaySafePassageEffect_ov017_021c2b6c(void* task);
-extern "C" void func_ov017_021c2e50(char* arg0);
+extern "C" void StartSafePassageWithSound_ov017_021c2e50(char* task);
 extern "C" void func_ov017_021c2ea4(unsigned char* arg0);
 extern "C" int CountActiveEffectSlots_02058618(void* arg0);
 unsigned long long GetCurrentTimestamp(void);
 extern "C" unsigned long long _ll_udiv(unsigned long long arg0, unsigned int arg1, unsigned int arg2);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" void EnablePlayerControl_020397c0(void* object);
-extern "C" void func_ov017_021c310c(void* arg0);
+extern "C" void ReleaseSafePassageTask_ov017_021c310c(void* task);
 extern "C" void LoadFileTables_020a0c0c(void);
 
 // USA: UpdateSafePassageTask_ov017_021c2f3c
@@ -60,7 +60,7 @@ extern "C" ARM void UpdateSafePassageTask_ov017_021c2f3c(unsigned char* task) {
     }
     if (state == 2) {
         if (task[0x94] == 0) {
-            func_ov017_021c2e50((char*)task);
+            StartSafePassageWithSound_ov017_021c2e50((char*)task);
             return;
         }
         if (task[0x94] == 1) func_ov017_021c2ea4(task);
@@ -77,7 +77,7 @@ extern "C" ARM void UpdateSafePassageTask_ov017_021c2f3c(unsigned char* task) {
     if (elapsedTime < 0x4b0) return;
 
     task[0x1] = 1;
-    func_ov017_021c310c(task);
+    ReleaseSafePassageTask_ov017_021c310c(task);
     if (task[0x96] != 0) LoadFileTables_020a0c0c();
     if (currentLeader != 0) EnablePlayerControl_020397c0(currentLeader);
 }

@@ -7,44 +7,44 @@ extern "C" unsigned int func_ov023_021f5524(struct Struct_ov023_021f5448* arg0);
 
 struct Struct_ov023_021f5448_2 {
     unsigned int unknown_0_0_ : 12;
-    unsigned int unknown_1_4_ : 19;
-    unsigned int unknown_3_7_ : 1;
+    unsigned int trailingBlockSize_1_4_ : 19;
+    unsigned int isResolved_3_7_ : 1;
     void* pEntries_4_;
-    void* unknown_8_;
+    void* pTrailingBlock_8_;
 };
 
-// USA: func_ov023_021f5448
-extern "C" ARM int func_ov023_021f5448(struct Struct_ov023_021f5448_2* arg0, SafeAllocator* arg1, void* arg2, int arg3) {
-    if (arg1 == 0 || arg2 == 0 || arg3 == 0) {
+// USA: LoadExperienceAdjustTable_ov023_021f5448
+extern "C" ARM int LoadExperienceAdjustTable_ov023_021f5448(struct Struct_ov023_021f5448_2* experienceAdjustTable, SafeAllocator* allocator, void* fileData, int fileSize) {
+    if (allocator == 0 || fileData == 0 || fileSize == 0) {
         return 0;
     }
 
-    if (arg1 != 0 && arg2 != 0) {
-        memcpy(arg0, arg2, 4);
+    if (allocator != 0 && fileData != 0) {
+        memcpy(experienceAdjustTable, fileData, 4);
 
-        unsigned int var0 = func_ov023_021f5524((struct Struct_ov023_021f5448*)arg0);
-        unsigned int var1 = arg0->unknown_1_4_;
+        unsigned int entriesSize = func_ov023_021f5524((struct Struct_ov023_021f5448*)experienceAdjustTable);
+        unsigned int trailingBlockSize = experienceAdjustTable->trailingBlockSize_1_4_;
 
-        if (var0 != 0) {
-            arg0->pEntries_4_ = arg1->Allocate(var0);
+        if (entriesSize != 0) {
+            experienceAdjustTable->pEntries_4_ = allocator->Allocate(entriesSize);
         } else {
-            arg0->pEntries_4_ = 0;
+            experienceAdjustTable->pEntries_4_ = 0;
         }
-        if (var1 != 0) {
-            arg0->unknown_8_ = arg1->Allocate(var1);
+        if (trailingBlockSize != 0) {
+            experienceAdjustTable->pTrailingBlock_8_ = allocator->Allocate(trailingBlockSize);
         } else {
-            arg0->unknown_8_ = 0;
+            experienceAdjustTable->pTrailingBlock_8_ = 0;
         }
 
-        if (arg0->pEntries_4_ != 0) {
-            memcpy(arg0->pEntries_4_, (char*)arg2 + 4, var0);
+        if (experienceAdjustTable->pEntries_4_ != 0) {
+            memcpy(experienceAdjustTable->pEntries_4_, (char*)fileData + 4, entriesSize);
         }
-        if (arg0->unknown_8_ != 0) {
-            unsigned int var2 = func_ov023_021f5524((struct Struct_ov023_021f5448*)arg0) + 4;
-            memcpy(arg0->unknown_8_, (char*)arg2 + var2, var1);
+        if (experienceAdjustTable->pTrailingBlock_8_ != 0) {
+            unsigned int trailingBlockOffset = func_ov023_021f5524((struct Struct_ov023_021f5448*)experienceAdjustTable) + 4;
+            memcpy(experienceAdjustTable->pTrailingBlock_8_, (char*)fileData + trailingBlockOffset, trailingBlockSize);
         }
 
-        arg0->unknown_3_7_ = 1;
+        experienceAdjustTable->isResolved_3_7_ = 1;
     }
 
     return 1;

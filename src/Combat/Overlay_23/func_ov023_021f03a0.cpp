@@ -95,7 +95,7 @@ extern "C" Struct_ov023_021eeaac_2* _ZZ21inline_ov023_021f4c04vE1s;
 extern "C" Struct_02092e0c* GetMessageWindow_020421a0();
 extern "C" void* func_0202ae18();
 extern "C" int IsInParty_02086ef0(Party_02048150*, int);
-extern "C" void func_ov023_021ed988(char*, int);
+extern "C" void FadeOutLegacyMapBosses_ov023_021ed988(char*, int);
 extern "C" void SetBattlingPartyMembersVisible_ov000_02163b90(BattleScene_ov000_02160da0*, int);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(BattleScene_ov000_02160da0*, int, int);
 extern "C" void SetCombatantsOpaque_ov000_02163a7c(BattleScene_ov000_02163a7c*);
@@ -155,7 +155,7 @@ extern "C" ARM int UpdateBattleEndExperiencePhase_ov023_021f03a0(BattleScene_ov0
     BackgroundLoader* loader = BackgroundLoader::GetInstance();
     IsInParty_02086ef0((Party_02048150*)GetParty_02010828(gameState), phaseState->memberIndex_18_);
     if (phaseState->state_0_ == 0) {
-        if (battleScene->isExperienceGiven_576c_) func_ov023_021ed988((char*)battleScene, 0);
+        if (battleScene->isExperienceGiven_576c_) FadeOutLegacyMapBosses_ov023_021ed988((char*)battleScene, 0);
         SetBattlingPartyMembersVisible_ov000_02163b90(battleScene, 1);
         SetObjectsVisibleBySelector_ov000_021626a0(battleScene, 4, 0);
         SetCombatantsOpaque_ov000_02163a7c((BattleScene_ov000_02163a7c*)battleScene);

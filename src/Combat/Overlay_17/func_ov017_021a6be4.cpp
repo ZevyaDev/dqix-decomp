@@ -11,15 +11,15 @@ struct StringList_020727d8 {
 };
 extern "C" void ResetStringList_020727d8(struct StringList_020727d8* stringList);
 
-// USA: func_ov017_021a6be4
-extern "C" ARM void func_ov017_021a6be4(unsigned char* arg0) {
-    ResetQueueNode_0204693c((struct QueueNode_0204693c*)arg0);
-    arg0[0] = 0x3e;
-    *(int*)(arg0 + 8) = 0;
-    *(int*)(arg0 + 0x44) = -1;
-    *(int*)(arg0 + 0xc) = 0;
-    arg0[0x10] = 0;
-    ResetStringList_020727d8((struct StringList_020727d8*)(arg0 + 0x14));
-    ((SafeAllocator*)(arg0 + 0x1c))->ResetAllocatorPointer();
-    ((SafeAllocator*)(arg0 + 0x30))->ResetAllocatorPointer();
+// USA: ResetStarflightBoardingTask_ov017_021a6be4
+extern "C" ARM void ResetStarflightBoardingTask_ov017_021a6be4(unsigned char* task) {
+    ResetQueueNode_0204693c((struct QueueNode_0204693c*)task);
+    task[0] = 0x3e;
+    *(int*)(task + 8) = 0;
+    *(int*)(task + 0x44) = -1;
+    *(int*)(task + 0xc) = 0;
+    task[0x10] = 0;
+    ResetStringList_020727d8((struct StringList_020727d8*)(task + 0x14));
+    ((SafeAllocator*)(task + 0x1c))->ResetAllocatorPointer();
+    ((SafeAllocator*)(task + 0x30))->ResetAllocatorPointer();
 }

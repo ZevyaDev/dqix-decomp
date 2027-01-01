@@ -8,12 +8,12 @@ struct Struct_ov017_021a1178 {
 
 extern "C" void InitPartyMemberSlotAllocators_020542b4(PartyMemberSlot_020542b4* slot, SafeAllocator* sourceAllocator, char* textureArena);
 
-// USA: func_ov017_021a1178
-extern "C" ARM void func_ov017_021a1178(GameResources* arg0, int arg1) {
-    GameResources* var0 = arg0;
-    GameResources::Substruct_12C8* var1 = &var0->substruct_array_12c8[arg1];
-    int var2 = arg1 + 1;
-    SafeAllocator* var3 = &var0->allocator_array_38[var2];
-    Struct_ov017_021a1178* var4 = (Struct_ov017_021a1178*)var0->unknown_2cc_;
-    InitPartyMemberSlotAllocators_020542b4((PartyMemberSlot_020542b4*)var1, var3, (char*)&var4[var2]);
+// USA: InitPartyMemberSlotAllocatorsByIndex_ov017_021a1178
+extern "C" ARM void InitPartyMemberSlotAllocatorsByIndex_ov017_021a1178(GameResources* gameResources, int slotIndex) {
+    GameResources* resources = gameResources;
+    GameResources::Substruct_12C8* partyMemberSlot = &resources->substruct_array_12c8[slotIndex];
+    int allocatorIndex = slotIndex + 1;
+    SafeAllocator* sourceAllocator = &resources->allocator_array_38[allocatorIndex];
+    Struct_ov017_021a1178* textureArenas = (Struct_ov017_021a1178*)resources->unknown_2cc_;
+    InitPartyMemberSlotAllocators_020542b4((PartyMemberSlot_020542b4*)partyMemberSlot, sourceAllocator, (char*)&textureArenas[allocatorIndex]);
 }

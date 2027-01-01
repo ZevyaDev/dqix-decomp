@@ -70,71 +70,71 @@ extern "C" void RemoveFieldItemSpotMarker_0208f3b4(Struct_0208f3b4*, int);
 extern "C" int PickRandomFountainItem_0208e7d0(Struct_0208e7d0*);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2*, QueueNode_0201bdac*);
 
-// USA: func_ov017_021986fc
-extern "C" ARM void func_ov017_021986fc(GameResources* arg0) {
-    Zone3D* var0 = GetZone3D_02012fe4();
-    Zone3D_StructPtr_8* var1 = var0->pUnknownStruct_8_;
-    Struct_0208e7d0* var2 = GetFieldItemSpots_0208e0a8();
-    if (!HasFieldItemSpots_0208e824(var2, var1->mapShortName_)) return;
-    GameState* var3 = GameState::GetInstance();
-    GameObject* var4 = var3->GetUnknownGameObject();
-    if (IsPerformingGesture_020535c8((signed char*)var4)) return;
+// USA: UpdateFieldItemSpotInteraction_ov017_021986fc
+extern "C" ARM void UpdateFieldItemSpotInteraction_ov017_021986fc(GameResources* gameResources) {
+    Zone3D* zone = GetZone3D_02012fe4();
+    Zone3D_StructPtr_8* mapListEntry = zone->pUnknownStruct_8_;
+    Struct_0208e7d0* fieldItemSpots = GetFieldItemSpots_0208e0a8();
+    if (!HasFieldItemSpots_0208e824(fieldItemSpots, mapListEntry->mapShortName_)) return;
+    GameState* gameState = GameState::GetInstance();
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    if (IsPerformingGesture_020535c8((signed char*)currentLeader)) return;
     GetFieldItemSpotMarkers_0208e9e8();
-    Struct_ov017_021986fc_2* var5 = var2->unknown_4_;
-    void* var6 = func_020100bc(var3);
+    Struct_ov017_021986fc_2* mapSpot = fieldItemSpots->unknown_4_;
+    void* camera = func_020100bc(gameState);
 
-    int var7 = 0;
-    unsigned int var8 = 0;
-    unsigned char var9 = 0;
-    unsigned char var10 = 0;
-    for (; var5 != NULL; var5 = var5->pNext_6c_, var9++) {
-        if (var5->pItemSpot_8_ != NULL) {
-            for (unsigned int var11 = 0; var11 < var5->positionCount_6_1_; var11++) {
-                unsigned int var12 = 1 << var11;
-                if ((var5->itemMask_6_5_ & var12) == 0) continue;
-                if (var5->positions_c_[var11].x - 2867 >= var4->obj3D_.position_.x) continue;
-                if (var5->positions_c_[var11].x + 2867 <= var4->obj3D_.position_.x) continue;
-                if (var5->positions_c_[var11].z - 2867 >= var4->obj3D_.position_.z) continue;
-                if (var5->positions_c_[var11].z + 2867 <= var4->obj3D_.position_.z) continue;
-                var10 = var11 + var9 * 8;
-                var7 = 1;
-                var8 = var12;
-                Struct_ov017_021986fc_3 var13;
-                ResetInteractionPrompt_ov017_0219a674((unsigned char*)&var13);
-                var13.kind_0_ = 3;
-                SubmitInteractionPrompt_ov017_0219b33c(arg0, &var13);
+    int isNearItemSpot = 0;
+    unsigned int nearPositionBit = 0;
+    unsigned char mapSpotOrdinal = 0;
+    unsigned char markerId = 0;
+    for (; mapSpot != NULL; mapSpot = mapSpot->pNext_6c_, mapSpotOrdinal++) {
+        if (mapSpot->pItemSpot_8_ != NULL) {
+            for (unsigned int i = 0; i < mapSpot->positionCount_6_1_; i++) {
+                unsigned int positionBit = 1 << i;
+                if ((mapSpot->itemMask_6_5_ & positionBit) == 0) continue;
+                if (mapSpot->positions_c_[i].x - 2867 >= currentLeader->obj3D_.position_.x) continue;
+                if (mapSpot->positions_c_[i].x + 2867 <= currentLeader->obj3D_.position_.x) continue;
+                if (mapSpot->positions_c_[i].z - 2867 >= currentLeader->obj3D_.position_.z) continue;
+                if (mapSpot->positions_c_[i].z + 2867 <= currentLeader->obj3D_.position_.z) continue;
+                markerId = i + mapSpotOrdinal * 8;
+                isNearItemSpot = 1;
+                nearPositionBit = positionBit;
+                Struct_ov017_021986fc_3 prompt;
+                ResetInteractionPrompt_ov017_0219a674((unsigned char*)&prompt);
+                prompt.kind_0_ = 3;
+                SubmitInteractionPrompt_ov017_0219b33c(gameResources, &prompt);
                 break;
             }
-            if (var7) break;
+            if (isNearItemSpot) break;
         }
     }
-    if (!var7) return;
+    if (!isNearItemSpot) return;
 
-    int var14 = 0;
-    if (g_keyManager.TestKeysPressed(1)) var14 = 1;
-    int var15 = -1;
-    int var16 = -1;
-    if (g_touchInput.released_ && (unsigned int)g_touchInput.prevTimeHeld_ < 10) { var15 = g_touchInput.prevX_; var16 = g_touchInput.prevY_; }
-    int var17, var18;
-    func_0202ec84(var6, (Struct_02015ef4*)&var4->obj3D_.position_, &var17, &var18);
-    if (var15 > 0x70 && var15 < 0x90 && var16 > 0x28 && var16 < 0x60) var14 = 1;
-    else if (var17 - 12 < var15 && var15 < var17 + 12 && var18 - 12 < var16 && var16 < var18 + 12) var14 = 1;
-    if (!var14) return;
+    int isConfirmed = 0;
+    if (g_keyManager.TestKeysPressed(1)) isConfirmed = 1;
+    int touchX = -1;
+    int touchY = -1;
+    if (g_touchInput.released_ && (unsigned int)g_touchInput.prevTimeHeld_ < 10) { touchX = g_touchInput.prevX_; touchY = g_touchInput.prevY_; }
+    int leaderScreenX, leaderScreenY;
+    func_0202ec84(camera, (Struct_02015ef4*)&currentLeader->obj3D_.position_, &leaderScreenX, &leaderScreenY);
+    if (touchX > 0x70 && touchX < 0x90 && touchY > 0x28 && touchY < 0x60) isConfirmed = 1;
+    else if (leaderScreenX - 12 < touchX && touchX < leaderScreenX + 12 && leaderScreenY - 12 < touchY && touchY < leaderScreenY + 12) isConfirmed = 1;
+    if (!isConfirmed) return;
 
-    SendFieldItemSpotAction_ov017_021d38f8(1, GetOwnProtagonistObjectIndex_0202c1a4(func_0202ae18()), var8, var5->spotIndex_2_0_, var5->pItemSpot_8_);
-    var5->pItemSpot_8_->bits_0_.unknown_2_1_ = ~var8 & var5->pItemSpot_8_->bits_0_.unknown_2_1_;
-    var5->itemMask_6_5_ = ~var8 & var5->itemMask_6_5_;
-    var5->pItemSpot_8_->bits_0_.unknown_0_0_ = var5->pItemSpot_8_->bits_0_.unknown_3_1_ * 30;
-    void* var19 = func_0205ec34();
-    SetFlag_0206df6c(var19, (unsigned char*)var19 + 0x8c, var5->spotIndex_2_0_ + 0xc12, 1);
-    RemoveFieldItemSpotMarker_0208f3b4(GetFieldItemSpotMarkers_0208e9e8(), var10);
-    if (var5->spotIndex_2_0_ >= 0x62) var5->itemId_0_0_ = PickRandomFountainItem_0208e7d0(var2);
-    ResetFieldItemSpotPickupTask_ov017_021ae800(((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11]));
-    ((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11])->itemId_c_ = var5->itemId_0_0_;
-    ((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11])->unknown_14_ = var4->obj3D_.position_;
-    ((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11])->unknown_20_ = 0;
-    ((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11])->unknown_24_ = 0x1f;
-    AppendToQueue_020469b4((Queue_0201bdac_2*)arg0->unknown_ptr_array_36fc[0], (QueueNode_0201bdac*)((Struct_ov017_021986fc*)arg0->unknown_ptr_array_3afc[11]));
+    SendFieldItemSpotAction_ov017_021d38f8(1, GetOwnProtagonistObjectIndex_0202c1a4(func_0202ae18()), nearPositionBit, mapSpot->spotIndex_2_0_, mapSpot->pItemSpot_8_);
+    mapSpot->pItemSpot_8_->bits_0_.unknown_2_1_ = ~nearPositionBit & mapSpot->pItemSpot_8_->bits_0_.unknown_2_1_;
+    mapSpot->itemMask_6_5_ = ~nearPositionBit & mapSpot->itemMask_6_5_;
+    mapSpot->pItemSpot_8_->bits_0_.unknown_0_0_ = mapSpot->pItemSpot_8_->bits_0_.unknown_3_1_ * 30;
+    void* flagManager = func_0205ec34();
+    SetFlag_0206df6c(flagManager, (unsigned char*)flagManager + 0x8c, mapSpot->spotIndex_2_0_ + 0xc12, 1);
+    RemoveFieldItemSpotMarker_0208f3b4(GetFieldItemSpotMarkers_0208e9e8(), markerId);
+    if (mapSpot->spotIndex_2_0_ >= 0x62) mapSpot->itemId_0_0_ = PickRandomFountainItem_0208e7d0(fieldItemSpots);
+    ResetFieldItemSpotPickupTask_ov017_021ae800(((Struct_ov017_021986fc*)gameResources->unknown_ptr_array_3afc[11]));
+    ((Struct_ov017_021986fc*)gameResources->unknown_ptr_array_3afc[11])->itemId_c_ = mapSpot->itemId_0_0_;
+    ((Struct_ov017_021986fc*)gameResources->unknown_ptr_array_3afc[11])->position_14_ = currentLeader->obj3D_.position_;
+    ((Struct_ov017_021986fc*)gameResources->unknown_ptr_array_3afc[11])->riseAngle_20_ = 0;
+    ((Struct_ov017_021986fc*)gameResources->unknown_ptr_array_3afc[11])->fadeTimer_24_ = 0x1f;
+    AppendToQueue_020469b4((Queue_0201bdac_2*)gameResources->unknown_ptr_array_36fc[0], (QueueNode_0201bdac*)((Struct_ov017_021986fc*)gameResources->unknown_ptr_array_3afc[11]));
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

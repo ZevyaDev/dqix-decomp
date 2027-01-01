@@ -17,7 +17,7 @@ struct Struct_ov025_021ded50_2 {
 struct Struct_ov025_021ded50;
 struct Struct_ov000_0215fef0;
 
-extern "C" int func_ov025_021deda0(struct Struct_ov025_021ded50* arg0, struct Struct_ov025_021ded50_2* arg1);
+extern "C" int DequeueMessageAction_ov025_021deda0(struct Struct_ov025_021ded50* battleScene, struct Struct_ov025_021ded50_2* destination);
 extern "C" void InitBattleAction_ov000_02160030(void* action);
 extern "C" void InitActionActor_ov000_0215fe64(void* actor);
 extern "C" void InitActionTarget_ov000_0215fef0(struct Struct_ov000_0215fef0* target);
@@ -54,7 +54,7 @@ struct Struct_ov025_021dee20 {
 // USA: func_ov025_021dee20
 extern "C" ARM void func_ov025_021dee20(void* arg0) {
     struct Struct_ov025_021ded50_2 var0;
-    if (!func_ov025_021deda0((struct Struct_ov025_021ded50*)arg0, &var0)) {
+    if (!DequeueMessageAction_ov025_021deda0((struct Struct_ov025_021ded50*)arg0, &var0)) {
         return;
     }
 

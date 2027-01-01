@@ -41,7 +41,7 @@ void func_ov000_0217f304(void*,int,int,void*);void UpdateBattleMenu_ov000_0217c9
 void RebuildBattleMenuWindowText_ov000_02176e3c(void*,void*,int,int,int,int);
 int IsPartyMemberPanelMenuActive_ov000_0217fd60(void*,int);void func_ov000_021751ac(void*);
 void UpdateSelectedMemberPanelMenu_ov000_0217f00c(void*,int,int);void ExpandSelectedMemberPanel_ov000_02175258(void*);
-void func_ov000_0218099c(void*,int);void func_ov000_02180a64(void*);
+void AdvanceToNextMemberCommand_ov000_0218099c(void*,int);void func_ov000_02180a64(void*);
 }
 extern int data_ov000_02183ff0;extern int data_ov000_02184288[];
 
@@ -90,7 +90,7 @@ extern "C" ARM void UpdateBattleUI_ov000_021735d0(Struct_ov000_021682ec_5* battl
         if(!(battleUI->flags_1d72_&0x200)){
             if(battleUI->windowStack_1d60_[battleUI->windowStackTop_1d68_]==13){if(!(battleUI->flags_1d72_&4))UpdateSelectedMemberPanelMenu_ov000_0217f00c(battleUI,data_ov000_02183ff0,data_ov000_02184288[1]);}
             else UpdateBattleMenu_ov000_0217c908(battleUI,data_ov000_02183ff0,data_ov000_02184288[1]);
-            ExpandSelectedMemberPanel_ov000_02175258(battleUI);func_ov000_0218099c(battleUI,ticks);func_ov000_02180a64(battleUI);
+            ExpandSelectedMemberPanel_ov000_02175258(battleUI);AdvanceToNextMemberCommand_ov000_0218099c(battleUI,ticks);func_ov000_02180a64(battleUI);
         }
     }
 }

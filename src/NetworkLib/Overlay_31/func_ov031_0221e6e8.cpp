@@ -3,56 +3,56 @@
 
 struct Struct_ov031_0221e6e8_2 {
     unsigned int unknown_0_;
-    unsigned char unknown_4_[6];
+    unsigned char address_4_[6];
     unsigned short ssidLength_a_;
-    char unknown_c_[32];
-    unsigned short unknown_2c_;
+    char ssid_c_[32];
+    unsigned short flags_2c_;
     unsigned short unknown_2e_;
     unsigned short unknown_30_;
     unsigned short unknown_32_;
     unsigned short unknown_34_;
-    unsigned short unknown_36_;
+    unsigned short channel_36_;
 };
 struct Struct_ov031_0221e6e8 {
-    unsigned int unknown_0_;
-    char unknown_4_[32];
-    unsigned int unknown_24_;
+    unsigned int ssidLength_0_;
+    char ssid_4_[32];
+    unsigned int channel_24_;
     char unknown_28_[8];
-    unsigned char unknown_30_[6];
+    unsigned char macAddress_30_[6];
     char unknown_36_[2];
-    int unknown_38_;
+    int listedValueCount_38_;
     unsigned char unknown_3c_[16];
     unsigned int unknown_4c_;
     int unknown_50_;
 };
-struct Struct_ov031_0224b0e4 { unsigned short unknown_0_; unsigned char unknown_2_; unsigned char unknown_3_; };
+struct Struct_ov031_0224b0e4 { unsigned short bitMask_0_; unsigned char unknown_2_; unsigned char unknown_3_; };
 extern Struct_ov031_0224b0e4 data_ov031_0224b0e4[12] __attribute__((aligned(4)));
 extern "C" void Memcpy16Bit_020ca3b8(const void*, void*, unsigned int);
 
-// USA: func_ov031_0221e6e8
-extern "C" THUMB void func_ov031_0221e6e8(Struct_ov031_0221e6e8_2* arg0, Struct_ov031_0221e6e8* arg1) {
-    arg1->unknown_0_ = arg0->ssidLength_a_;
-    Memcpy16Bit_020ca3b8(arg0->unknown_c_, arg1->unknown_4_, 32);
-    arg1->unknown_24_ = arg0->unknown_36_;
-    Memcpy16Bit_020ca3b8(arg0->unknown_4_, arg1->unknown_30_, 6);
-    int var0;
-    int var1 = 0;
-    Struct_ov031_0224b0e4* var2 = data_ov031_0224b0e4;
-    var0 = 0;
+// USA: ConvertAccessPointDescription_ov031_0221e6e8
+extern "C" THUMB void ConvertAccessPointDescription_ov031_0221e6e8(Struct_ov031_0221e6e8_2* description, Struct_ov031_0221e6e8* accessPoint) {
+    accessPoint->ssidLength_0_ = description->ssidLength_a_;
+    Memcpy16Bit_020ca3b8(description->ssid_c_, accessPoint->ssid_4_, 32);
+    accessPoint->channel_24_ = description->channel_36_;
+    Memcpy16Bit_020ca3b8(description->address_4_, accessPoint->macAddress_30_, 6);
+    int tableIndex;
+    int listedValueCount = 0;
+    Struct_ov031_0224b0e4* tableEntry = data_ov031_0224b0e4;
+    tableIndex = 0;
     do {
-        if (arg0->unknown_30_ & var2->unknown_0_) {
-            arg1->unknown_3c_[var1] = var2->unknown_2_;
-            if (arg0->unknown_2e_ & var2->unknown_0_)
-                arg1->unknown_3c_[var1] = arg1->unknown_3c_[var1] | 0x80;
-            var1++;
+        if (description->unknown_30_ & tableEntry->bitMask_0_) {
+            accessPoint->unknown_3c_[listedValueCount] = tableEntry->unknown_2_;
+            if (description->unknown_2e_ & tableEntry->bitMask_0_)
+                accessPoint->unknown_3c_[listedValueCount] = accessPoint->unknown_3c_[listedValueCount] | 0x80;
+            listedValueCount++;
         }
-        var0++;
-        var2++;
-    } while (var0 < 12);
-    arg1->unknown_38_ = var1;
-    arg1->unknown_4c_ = arg0->unknown_32_;
-    int var3 = arg0->unknown_2c_ & 3;
-    if (var3 == 1) arg1->unknown_50_ = 1;
-    else if (var3 == 2) arg1->unknown_50_ = 2;
-    else arg1->unknown_50_ = 0;
+        tableIndex++;
+        tableEntry++;
+    } while (tableIndex < 12);
+    accessPoint->listedValueCount_38_ = listedValueCount;
+    accessPoint->unknown_4c_ = description->unknown_32_;
+    int lowFlagBits = description->flags_2c_ & 3;
+    if (lowFlagBits == 1) accessPoint->unknown_50_ = 1;
+    else if (lowFlagBits == 2) accessPoint->unknown_50_ = 2;
+    else accessPoint->unknown_50_ = 0;
 }

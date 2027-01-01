@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" void func_ov017_021adc30(void* arg0);
-extern "C" void func_ov017_021a1880(void* arg0);
+extern "C" void DrawEquipMenuTask2D_ov017_021a1880(void* task);
 extern "C" void func_ov017_021bb930(void* arg0);
 extern "C" void func_ov017_021b9904(char* arg0);
 extern "C" void DrawBattleManager2D_ov017_021b8438(void* battleManager);
@@ -27,10 +27,10 @@ extern "C" void DrawMenuTask2D_ov017_021b2348(void*);
 extern "C" void func_ov017_021c162c(void*);
 extern "C" void func_ov017_021c19f8(void* arg0);
 extern "C" void func_ov017_021bef48(void*);
-extern "C" void func_ov017_021a9248(void* arg0);
+extern "C" void DrawStarflightStopMenuTask2D_ov017_021a9248(void* task);
 struct Struct_ov017_021a3b40;
 extern "C" void func_ov017_021a9998(Struct_ov017_021a3b40* arg0);
-extern "C" void func_ov017_021a7998(void* arg0);
+extern "C" void DrawStarflightPromptTask2D_ov017_021a7998(void* task);
 struct Struct_020dae68;
 extern "C" void func_020dae68(Struct_020dae68* arg0);
 
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov017_021a3b40(void* arg0, void* arg1) {
 		func_ov017_021adc30(arg1);
 		break;
 	case 2:
-		func_ov017_021a1880(arg1);
+		DrawEquipMenuTask2D_ov017_021a1880(arg1);
 		break;
 	case 5:
 		func_ov017_021b9904((char*)arg1);
@@ -113,13 +113,13 @@ extern "C" ARM void func_ov017_021a3b40(void* arg0, void* arg1) {
 		func_ov017_021bef48(arg1);
 		break;
 	case 0x38:
-		func_ov017_021a9248(arg1);
+		DrawStarflightStopMenuTask2D_ov017_021a9248(arg1);
 		break;
 	case 0x3a:
 		func_ov017_021a9998((Struct_ov017_021a3b40*)arg1);
 		break;
 	case 0x3f:
-		func_ov017_021a7998(arg1);
+		DrawStarflightPromptTask2D_ov017_021a7998(arg1);
 		break;
 	case 0x4b:
 		func_020dae68((Struct_020dae68*)arg1);

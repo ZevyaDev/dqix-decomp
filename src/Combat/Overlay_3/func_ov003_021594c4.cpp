@@ -52,7 +52,7 @@ struct TextWindow_0205cf78_2;
 struct Struct_ov003_0215917c;
 
 extern "C" int GetMessageWindow_020421a0();
-extern "C" void func_ov017_021d243c(int arg0);
+extern "C" void SendChurchMenuState_ov017_021d243c(int isMenuOpen);
 extern "C" int ParseDecimal_02005a94(const char* string);
 extern "C" void StartChurchMessage_ov003_02159250(void* church, void* text);
 extern "C" void UpdateChurchFontLoad_ov003_02159464(void* church);
@@ -127,7 +127,7 @@ extern "C" ARM void UpdateChurchMenuLoad_ov003_021594c4(Struct_ov003_021594c4_2*
 
     if (var2 == 0) {
         church->pTextBuffer_7c_ = *(void**)(GetMessageWindow_020421a0() + 0x28);
-        func_ov017_021d243c(1);
+        SendChurchMenuState_ov017_021d243c(1);
         church->unknown_0_[2].Reset();
         void* var3 = church->unknown_0_[2].Allocate(0x4000);
         char var4[0x40];
@@ -280,7 +280,7 @@ extern "C" ARM void UpdateChurchMenuLoad_ov003_021594c4(Struct_ov003_021594c4_2*
 
     if (step == 0) {
         church->pTextBuffer_7c_ = *(void**)(GetMessageWindow_020421a0() + 0x5c);
-        func_ov017_021d243c(1);
+        SendChurchMenuState_ov017_021d243c(1);
         char gp2Path[0x40];
         char innerFileName[0x18];
         sprintf(gp2Path, gChurchStringPathFormat_ov003_0217fe2d, church->stringFileIndex_5a0_);

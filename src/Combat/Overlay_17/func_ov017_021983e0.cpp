@@ -47,29 +47,29 @@ struct Struct_ov017_021983e0 {
     unsigned short unknown_12_;
 };
 
-// USA: func_ov017_021983e0
-extern "C" ARM void func_ov017_021983e0(unsigned char* arg0) {
-    if (IsQueueEmpty_02046b08(*(void***)(arg0 + Enum_ov017_021983e0_14076))) {
-        GameState* var0 = GameState::GetInstance();
-        void* var1 = GetZone3D_02012fe4();
-        func_020100bc(var0);
-        GameObject* var2 = var0->GetUnknownGameObject();
-        if (IsPerformingGesture_020535c8((signed char*)var2) == 0) {
-            struct Struct_ov017_021983e0_2 var3 = *(struct Struct_ov017_021983e0_2*)((char*)var2 + 0x44);
-            struct Struct_ov017_021983e0_3* var4 = (struct Struct_ov017_021983e0_3*)GetFirstZoneFeatureOfType_0201e838((unsigned char*)var1 + Enum_ov017_021983e0_108, 5);
-            while (var4 != NULL) {
-                if (IsInsideZoneFeature_02094b9c(var4, &var3) != 0) {
-                    int var5 = (short)fix32ReduceAngle0To2Pi(var4->facing_20_ + 0x3244);
-                    ScaleLeaderSpeedByInputDirection_ov017_0218da48(arg0, var5, 0xccc, 0x800 - 0xccc, 0);
-                    struct Struct_ov017_021983e0 var6;
-                    ResetInteractionPrompt_ov017_0219a674((unsigned char*)&var6);
-                    var6.kind_0_ = 7;
-                    var6.pZoneFeature_8_ = var4;
-                    var6.angleOffset_10_ = GetAngleToTarget_ov017_021a4700((struct Struct_ov009_0218aa28*)((char*)var2 + 0x44), (short)var2->obj3D_.rotation_.y, (struct Struct_ov009_0218aa28*)((char*)var4 + 8));
-                    SubmitInteractionPrompt_ov017_0219b33c(arg0, &var6);
+// USA: SubmitLootContainerPrompt_ov017_021983e0
+extern "C" ARM void SubmitLootContainerPrompt_ov017_021983e0(unsigned char* gameResources) {
+    if (IsQueueEmpty_02046b08(*(void***)(gameResources + Enum_ov017_021983e0_14076))) {
+        GameState* gameState = GameState::GetInstance();
+        void* zone = GetZone3D_02012fe4();
+        func_020100bc(gameState);
+        GameObject* currentLeader = gameState->GetUnknownGameObject();
+        if (IsPerformingGesture_020535c8((signed char*)currentLeader) == 0) {
+            struct Struct_ov017_021983e0_2 leaderPosition = *(struct Struct_ov017_021983e0_2*)((char*)currentLeader + 0x44);
+            struct Struct_ov017_021983e0_3* containerFeature = (struct Struct_ov017_021983e0_3*)GetFirstZoneFeatureOfType_0201e838((unsigned char*)zone + Enum_ov017_021983e0_108, 5);
+            while (containerFeature != NULL) {
+                if (IsInsideZoneFeature_02094b9c(containerFeature, &leaderPosition) != 0) {
+                    int oppositeAngle = (short)fix32ReduceAngle0To2Pi(containerFeature->facing_20_ + 0x3244);
+                    ScaleLeaderSpeedByInputDirection_ov017_0218da48(gameResources, oppositeAngle, 0xccc, 0x800 - 0xccc, 0);
+                    struct Struct_ov017_021983e0 prompt;
+                    ResetInteractionPrompt_ov017_0219a674((unsigned char*)&prompt);
+                    prompt.kind_0_ = 7;
+                    prompt.pZoneFeature_8_ = containerFeature;
+                    prompt.angleOffset_10_ = GetAngleToTarget_ov017_021a4700((struct Struct_ov009_0218aa28*)((char*)currentLeader + 0x44), (short)currentLeader->obj3D_.rotation_.y, (struct Struct_ov009_0218aa28*)((char*)containerFeature + 8));
+                    SubmitInteractionPrompt_ov017_0219b33c(gameResources, &prompt);
                     return;
                 }
-                var4 = var4->pNext_70_;
+                containerFeature = containerFeature->pNext_70_;
             }
         }
     }

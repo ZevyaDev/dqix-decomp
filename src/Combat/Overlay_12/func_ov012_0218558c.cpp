@@ -13,23 +13,23 @@ struct Struct_ov012_0218558c {
     unsigned char wordCount_1e_;
 };
 
-// USA: func_ov012_0218558c
-extern "C" ARM int func_ov012_0218558c(struct Struct_ov012_0218558c_2* arg0, struct Struct_ov012_0218558c* arg1) {
-    int var0 = 0;
-    while (var0 < arg1->wordCount_1e_) {
-        int var1 = 1;
-        int var2 = (int)(arg1->pWords_0_[var0] - (char*)0);
-        char* var3;
-        if (var2 != -1 && arg0->pTexts_8_ != 0) {
-            var1 = 0;
+// USA: RelocateBannedWordPattern_ov012_0218558c
+extern "C" ARM int RelocateBannedWordPattern_ov012_0218558c(struct Struct_ov012_0218558c_2* patternTable, struct Struct_ov012_0218558c* pattern) {
+    int wordIndex = 0;
+    while (wordIndex < pattern->wordCount_1e_) {
+        int isWordNull = 1;
+        int wordOffset = (int)(pattern->pWords_0_[wordIndex] - (char*)0);
+        char* word;
+        if (wordOffset != -1 && patternTable->pTexts_8_ != 0) {
+            isWordNull = 0;
         }
-        if (var1) {
-            var3 = 0;
+        if (isWordNull) {
+            word = 0;
         } else {
-            var3 = arg0->pTexts_8_ + var2;
+            word = patternTable->pTexts_8_ + wordOffset;
         }
-        arg1->pWords_0_[var0] = var3;
-        var0++;
+        pattern->pWords_0_[wordIndex] = word;
+        wordIndex++;
     }
     return 1;
 }

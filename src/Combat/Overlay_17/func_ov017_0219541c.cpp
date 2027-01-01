@@ -10,22 +10,22 @@ extern "C" void* func_0202ae18(void);
 extern "C" void ClearLocalWirelessPlayerDisconnected_0202c600(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" void CopyJoinRequest_ov017_02195214(void* destination, void* source);
 
-// USA: func_ov017_0219541c
-extern "C" ARM void func_ov017_0219541c(void* arg0, int arg1, char* arg2) {
+// USA: StoreJoinRequest_ov017_0219541c
+extern "C" ARM void StoreJoinRequest_ov017_0219541c(void* gameResources, int joiningPlayerIndex, char* joinRequest) {
 #if defined(jpn)
  enum {Enum_ov017_0219541c_241=0xd1, Enum_ov017_0219541c_16896=0x4000, Enum_ov017_0219541c_1052=0x16c};
 #else
  enum {Enum_ov017_0219541c_241=0xf1, Enum_ov017_0219541c_16896=0x4200, Enum_ov017_0219541c_1052=0x41c};
 #endif
-	void* var0 = func_0202ae18();
-	int var1 = arg1 - 1;
-	unsigned char* var2;
-	if (var1 < 0) return;
-	if (var1 > 2) return;
-	CopyJoinRequest_ov017_02195214((unsigned char*)arg0 + Enum_ov017_0219541c_241 + Enum_ov017_0219541c_16896 + var1 * 15, arg2);
-	ClearLocalWirelessPlayerDisconnected_0202c600((struct LocalWireless_0202b2f0*)var0, arg1);
-	var2 = *(unsigned char**)((char*)arg0 + 0x4000 + Enum_ov017_0219541c_1052);
-	if (var2[0] != 1) return;
-	if (var2[2] != arg1) return;
-	strcpy((char*)var2 + 4, arg2 + 2);
+	void* wireless = func_0202ae18();
+	int requestIndex = joiningPlayerIndex - 1;
+	unsigned char* joinRecord;
+	if (requestIndex < 0) return;
+	if (requestIndex > 2) return;
+	CopyJoinRequest_ov017_02195214((unsigned char*)gameResources + Enum_ov017_0219541c_241 + Enum_ov017_0219541c_16896 + requestIndex * 15, joinRequest);
+	ClearLocalWirelessPlayerDisconnected_0202c600((struct LocalWireless_0202b2f0*)wireless, joiningPlayerIndex);
+	joinRecord = *(unsigned char**)((char*)gameResources + 0x4000 + Enum_ov017_0219541c_1052);
+	if (joinRecord[0] != 1) return;
+	if (joinRecord[2] != joiningPlayerIndex) return;
+	strcpy((char*)joinRecord + 4, joinRequest + 2);
 }

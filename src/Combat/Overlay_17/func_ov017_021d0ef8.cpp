@@ -12,35 +12,35 @@ struct Struct_ov017_021d0ef8 {
     unsigned char targetObjectIndex_0_;
     unsigned char chunkOffset_1_;
     unsigned char chunkSize_2_0_ : 7;
-    unsigned char unknown_2_7_ : 1;
-    unsigned char unknown_3_[12];
+    unsigned char isLastChunk_2_7_ : 1;
+    unsigned char recordChunk_3_[12];
 };
 
 struct Struct_ov017_021d0ef8_2 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    Struct_ov017_021d0ef8 unknown_4_;
+    Struct_ov017_021d0ef8 body_4_;
 };
 
-// USA: func_ov017_021d0ef8
-extern "C" ARM void func_ov017_021d0ef8(int arg0, unsigned char* arg1, int arg2, int arg3, int* arg4) {
-    void* var0 = func_0202ae24();
+// USA: SendGuestRecordChunk_ov017_021d0ef8
+extern "C" ARM void SendGuestRecordChunk_ov017_021d0ef8(int targetObjectIndex, unsigned char* guestRecord, int recordSize, int chunkOffset, int* outChunkSize) {
+    void* packetQueue = func_0202ae24();
 
-    Struct_ov017_021d0ef8_2 var1;
-    Struct_ov017_021d0ef8* var2 = &var1.unknown_4_;
-    var2->targetObjectIndex_0_ = (unsigned char)arg0;
-    var1.unknown_0_ = 0xab;
-    int var3 = arg2 - arg3;
+    Struct_ov017_021d0ef8_2 packet;
+    Struct_ov017_021d0ef8* body = &packet.body_4_;
+    body->targetObjectIndex_0_ = (unsigned char)targetObjectIndex;
+    packet.kind_0_ = 0xab;
+    int remainingSize = recordSize - chunkOffset;
 
-    *arg4 = var3;
-    if (var3 > 12) {
-        *arg4 = 12;
+    *outChunkSize = remainingSize;
+    if (remainingSize > 12) {
+        *outChunkSize = 12;
     } else {
-        var2->unknown_2_7_ = 1;
+        body->isLastChunk_2_7_ = 1;
     }
-    var2->chunkSize_2_0_ = (unsigned char)*arg4;
-    var2->chunkOffset_1_ = (unsigned char)arg3;
-    memcpy(var2->unknown_3_, arg1 + arg3, *arg4);
+    body->chunkSize_2_0_ = (unsigned char)*outChunkSize;
+    body->chunkOffset_1_ = (unsigned char)chunkOffset;
+    memcpy(body->recordChunk_3_, guestRecord + chunkOffset, *outChunkSize);
 
-    QueueOutgoingPacket_0205e330(var0, &var1, 0);
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

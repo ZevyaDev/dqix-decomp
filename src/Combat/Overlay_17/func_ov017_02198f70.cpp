@@ -7,8 +7,8 @@
 
 extern "C" void* func_0205ec34(void);
 
-// USA: func_ov017_02198f70
-extern "C" ARM void func_ov017_02198f70(void* arg0, int arg1) {
-    unsigned char* var0 = (unsigned char*)func_0205ec34();
-    var0[0x491] = arg1;
+// USA: SetCurrentTriggerAreaId_ov017_02198f70
+extern "C" ARM void SetCurrentTriggerAreaId_ov017_02198f70(void* gameResources, int areaId) {
+    unsigned char* flagManager = (unsigned char*)func_0205ec34();
+    flagManager[0x491] = areaId;
 }

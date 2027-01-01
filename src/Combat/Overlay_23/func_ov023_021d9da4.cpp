@@ -13,43 +13,43 @@ extern "C" void OpenTextWindow_0205d304(TextWindowManager_0205d304* windowManage
 );
 
 // USA: 021d9da4; JPN: 021da63c.
-extern "C" ARM void func_ov023_021d9da4(void* arg0) {
-    CompanionCreationMenu_ov009_021842a0* var0 = (CompanionCreationMenu_ov009_021842a0*)arg0;
+extern "C" ARM void OpenCompanionCreationNameWindow_ov023_021d9da4(void* menu) {
+    CompanionCreationMenu_ov009_021842a0* companionCreationMenu = (CompanionCreationMenu_ov009_021842a0*)menu;
 #if defined(jpn)
-    var0->windowManagers_1f8_[1].nextLayout_a0_[0] = 0xa;
-    var0->windowManagers_1f8_[1].nextLayout_a0_[1] = 2;
-    var0->windowManagers_1f8_[1].nextLayout_a0_[2] = 0xb;
-    var0->windowManagers_1f8_[1].nextLayout_a0_[3] = 4;
-    var0->windowManagers_1f8_[1].nextLayout_a0_[4] = 0;
-    var0->windowManagers_1f8_[1].nextLayout_a0_[5] = 2;
-    var0->windowManagers_1f8_[1].nextLayout_a0_[6] = 0x11;
-    var0->windowManagers_1f8_[1].nextLayout_a0_[7] = 0x10;
-    var0->windowManagers_1f8_[1].nextWindowId_b1_ = 3;
-    var0->windowManagers_1f8_[1].fontSize_b7_ = 0xa;
-    var0->windowManagers_1f8_[1].isNextWindowTransparent_b5_ = 1;
-    var0->windowManagers_1f8_[1].isNextWindowFrameless_b6_ = 1;
-    memset(var0->pTextBuffer_f8_, 0, 0x800);
-    int var1 = ((int)((StringList*)(&var0->stringList_e0_))->GetString(0x4274));
-    sprintf(var0->pTextBuffer_f8_, (const char*)var1);
-    OpenTextWindow_0205d304((TextWindowManager_0205d304*)&var0->windowManagers_1f8_[1], var0->pTextBuffer_f8_, 0, 0, 0, 0, 0);
+    companionCreationMenu->windowManagers_1f8_[1].nextLayout_a0_[0] = 0xa;
+    companionCreationMenu->windowManagers_1f8_[1].nextLayout_a0_[1] = 2;
+    companionCreationMenu->windowManagers_1f8_[1].nextLayout_a0_[2] = 0xb;
+    companionCreationMenu->windowManagers_1f8_[1].nextLayout_a0_[3] = 4;
+    companionCreationMenu->windowManagers_1f8_[1].nextLayout_a0_[4] = 0;
+    companionCreationMenu->windowManagers_1f8_[1].nextLayout_a0_[5] = 2;
+    companionCreationMenu->windowManagers_1f8_[1].nextLayout_a0_[6] = 0x11;
+    companionCreationMenu->windowManagers_1f8_[1].nextLayout_a0_[7] = 0x10;
+    companionCreationMenu->windowManagers_1f8_[1].nextWindowId_b1_ = 3;
+    companionCreationMenu->windowManagers_1f8_[1].fontSize_b7_ = 0xa;
+    companionCreationMenu->windowManagers_1f8_[1].isNextWindowTransparent_b5_ = 1;
+    companionCreationMenu->windowManagers_1f8_[1].isNextWindowFrameless_b6_ = 1;
+    memset(companionCreationMenu->pTextBuffer_f8_, 0, 0x800);
+    int blankText = ((int)((StringList*)(&companionCreationMenu->stringList_e0_))->GetString(0x4274));
+    sprintf(companionCreationMenu->pTextBuffer_f8_, (const char*)blankText);
+    OpenTextWindow_0205d304((TextWindowManager_0205d304*)&companionCreationMenu->windowManagers_1f8_[1], companionCreationMenu->pTextBuffer_f8_, 0, 0, 0, 0, 0);
 #else
-    Struct_ov023_021d9c7c* var2 = &var0->windowManagers_1f8_[1];
-    var2->nextLayout_a0_[0] = 0xa;
-    var2->nextLayout_a0_[1] = 2;
-    var2->nextLayout_a0_[2] = 0xb;
-    var2->nextLayout_a0_[3] = 4;
-    var2->nextLayout_a0_[4] = 0;
-    var2->nextLayout_a0_[5] = 2;
-    var2->nextLayout_a0_[6] = 0x11;
-    var2->nextLayout_a0_[7] = 0x10;
-    var2->nextWindowId_b1_ = 3;
-    var2->fontSize_b7_ = 0xa;
-    var2->isNextWindowTransparent_b5_ = 1;
-    var2->isNextWindowFrameless_b6_ = 1;
-    char* var3 = var0->pTextBuffer_f8_;
-    memset(var3, 0, 0x960);
-    int var4 = ((int)((StringList*)(&var0->stringList_e0_))->GetString(0x4274));
-    sprintf(var3, (const char*)var4);
-    OpenTextWindow_0205d304((TextWindowManager_0205d304*)var2, var3, 0, 0, 0, 0, 0, 0);
+    Struct_ov023_021d9c7c* windowManager = &companionCreationMenu->windowManagers_1f8_[1];
+    windowManager->nextLayout_a0_[0] = 0xa;
+    windowManager->nextLayout_a0_[1] = 2;
+    windowManager->nextLayout_a0_[2] = 0xb;
+    windowManager->nextLayout_a0_[3] = 4;
+    windowManager->nextLayout_a0_[4] = 0;
+    windowManager->nextLayout_a0_[5] = 2;
+    windowManager->nextLayout_a0_[6] = 0x11;
+    windowManager->nextLayout_a0_[7] = 0x10;
+    windowManager->nextWindowId_b1_ = 3;
+    windowManager->fontSize_b7_ = 0xa;
+    windowManager->isNextWindowTransparent_b5_ = 1;
+    windowManager->isNextWindowFrameless_b6_ = 1;
+    char* textBuffer = companionCreationMenu->pTextBuffer_f8_;
+    memset(textBuffer, 0, 0x960);
+    int blankText = ((int)((StringList*)(&companionCreationMenu->stringList_e0_))->GetString(0x4274));
+    sprintf(textBuffer, (const char*)blankText);
+    OpenTextWindow_0205d304((TextWindowManager_0205d304*)windowManager, textBuffer, 0, 0, 0, 0, 0, 0);
 #endif
 }

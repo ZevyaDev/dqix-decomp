@@ -61,7 +61,7 @@ extern "C" {
 int IsPartyMemberInBattle_020a35e0(Struct_ov000_0217e870_2* battleSetup, unsigned char partyMemberIndex);
 void RemovePartyMemberFromBattle_020a367c(Struct_ov000_0217e870_2* battleSetup, unsigned char partyMemberIndex);
 void RemoveMemberFromBattleJoinTable_0207da94(void* record, unsigned char memberIndex);
-void func_ov017_02191b40(GameResources* arg0, int arg1);
+void ClearCombatantAppearanceFlags_ov017_02191b40(GameResources* gameResources, int combatantIndex);
 int* func_0202ae18();
 int IsNotLocalWirelessGuest_0202c508(int*);
 void RemovePartyMemberPanel_ov000_02174a50(Struct_ov026_021d8ba0_4*, int);
@@ -88,7 +88,7 @@ extern "C" ARM void RemoveMemberFromBattle_ov026_021dbd1c(BattleScene_ov000_0216
     RemovePartyMemberPanel_ov000_02174a50(battleUI, memberIndex);
     RemovePartyMemberFromBattle_020a367c(battleSetup, memberIndex);
     RemoveMemberFromBattleJoinTable_0207da94(battleJoinTable, memberIndex);
-    func_ov017_02191b40(gameResources, memberIndex);
+    ClearCombatantAppearanceFlags_ov017_02191b40(gameResources, memberIndex);
 
     if (memberIndex == battleSetup->unknown_2a_) {
         if (IsNotLocalWirelessGuest_0202c508(wireless)) {

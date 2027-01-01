@@ -49,7 +49,7 @@ extern "C" void InitPartyMemberNoun_020e4bf4(void*, int);
 extern "C" void InitMemberNoun_020e4c74(void*, GameObject*);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern "C" void StartMessage_0204500c(Struct_02081870*, const char*, int, int);
-extern "C" void func_ov023_021ed7e0(Struct_ov023_021ed7e0*);
+extern "C" void ClearDefeatedMonsterListEntry_ov023_021ed7e0(Struct_ov023_021ed7e0*);
 extern "C" int GetDefeatedMonsterListEntries_020ac020(void*, short*, int*, int);
 extern "C" void SetDefeatedMonsterListEntries_020abe84(void*, short*, Struct_ov023_021ed7e0*, int);
 extern "C" int IsMessageDismissed_ov023_021f4fc8();
@@ -118,7 +118,7 @@ extern "C" ARM int UpdateBattleEndDropPhase_ov023_021f2a48(Struct_ov023_021f2a48
         messageWindow->isOpen_998_ = 1;
         if (battleScene->drops_58d0_[phaseState->dropIndex_e4_].dropSlot_4_) {
             Struct_ov023_021ed7e0 listEntry;
-            func_ov023_021ed7e0(&listEntry);
+            ClearDefeatedMonsterListEntry_ov023_021ed7e0(&listEntry);
             short monsterListId = monsterData->monsterListId_10_;
             if (GetDefeatedMonsterListEntries_020ac020(0, &monsterListId, (int*)&listEntry, 1)) {
                 switch (battleScene->drops_58d0_[phaseState->dropIndex_e4_].dropSlot_4_) {

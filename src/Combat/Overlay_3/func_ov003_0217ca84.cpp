@@ -22,33 +22,33 @@ struct Struct_ov003_0217ca84_2 {
     unsigned short block4NumEightBytes_30_;
 };
 
-// USA: func_ov003_0217ca84
-extern "C" ARM void func_ov003_0217ca84(Struct_ov003_0217ca84* arg0, unsigned short arg1) {
+// USA: FillEnemyAppearanceModelPalette_ov003_0217ca84
+extern "C" ARM void FillEnemyAppearanceModelPalette_ov003_0217ca84(Struct_ov003_0217ca84* legacyBossMapGift, unsigned short color) {
     GameState::GetInstance();
     LockStagedTextureVRAMCopying();
     MemoryMapTexturePalette();
 
-    void* var0 = arg0->pModel_88_;
-    if (var0 != NULL) {
-        Struct_ov003_0217ca84_2* var1 = (Struct_ov003_0217ca84_2*)((Model3D*)var0)->GetTEX0();
-        if (var1 != NULL) {
-            int var2 = var1->block4VRAMLoadOffset_2c_;
-            if (((Object3D*)((unsigned char*)arg0 + 0x80))->GetTexturePaletteOffset()) {
-                var2 = ((Object3D*)((unsigned char*)arg0 + 0x80))->GetTexturePaletteOffset();
+    void* model = legacyBossMapGift->pModel_88_;
+    if (model != NULL) {
+        Struct_ov003_0217ca84_2* textureSet = (Struct_ov003_0217ca84_2*)((Model3D*)model)->GetTEX0();
+        if (textureSet != NULL) {
+            int paletteOffset = textureSet->block4VRAMLoadOffset_2c_;
+            if (((Object3D*)((unsigned char*)legacyBossMapGift + 0x80))->GetTexturePaletteOffset()) {
+                paletteOffset = ((Object3D*)((unsigned char*)legacyBossMapGift + 0x80))->GetTexturePaletteOffset();
             }
 
-            void* var3;
-            unsigned int var4 = (unsigned int)var1->block4NumEightBytes_30_ << 3;
-            int var5 = (unsigned short)var2 << 3;
+            void* filledPalette;
+            unsigned int paletteSize = (unsigned int)textureSet->block4NumEightBytes_30_ << 3;
+            int paletteVRAMOffset = (unsigned short)paletteOffset << 3;
 
-            var3 = arg0->pParentAllocator_0_->Allocate(var4);
-            if (var3 != NULL) {
-                unsigned int var6;
-                for (var6 = 0; var6 < var4 / 2; var6++) {
-                    ((unsigned short*)var3)[var6] = arg1;
+            filledPalette = legacyBossMapGift->pParentAllocator_0_->Allocate(paletteSize);
+            if (filledPalette != NULL) {
+                unsigned int i;
+                for (i = 0; i < paletteSize / 2; i++) {
+                    ((unsigned short*)filledPalette)[i] = color;
                 }
-                CleanInvalidateCacheRange((const void*)(var3), var4);
-                LoadToTexturePalette(var3, var5, var4);
+                CleanInvalidateCacheRange((const void*)(filledPalette), paletteSize);
+                LoadToTexturePalette(filledPalette, paletteVRAMOffset, paletteSize);
             }
         }
     }

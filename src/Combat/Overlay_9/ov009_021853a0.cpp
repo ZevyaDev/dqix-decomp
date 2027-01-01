@@ -729,7 +729,7 @@ extern "C" void func_ov023_021da9b4(CompanionCreationMenu_ov009_021842a0* arg0);
 extern "C" void DrawCharacterModel_ov023_021e5628(void*, void*);
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(TextWindowManager_0205d2bc*);
 extern "C" void BuildCompanionCreationStepBG_ov009_02184e58(Struct_ov009_02184e58_2* menu);
-extern "C" void func_ov023_021d9a6c(char*);
+extern "C" void RefreshCompanionCreationSummaryText_ov023_021d9a6c(char*);
 extern "C" void func_ov023_021d9d34(char*);
 extern "C" void func_ov023_021d9e60(char*);
 extern "C" void func_ov023_021da1dc(unsigned char*);
@@ -758,9 +758,9 @@ extern "C" void ResetKeyboardAndSelectKey_ov003_0215f41c(Struct_ov009_02185634_2
 extern "C" unsigned char* FindKeyByCharacter_ov003_0215f4fc(void*, const char*);
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void*, unsigned int);
 extern "C" void StartCharacterModelLoad_ov023_021e5974(void*, void*, int, int, int);
-extern "C" void func_ov023_021d99a4(void* arg0);
+extern "C" void OpenCompanionCreationSummaryWindow_ov023_021d99a4(void* menu);
 extern "C" void func_ov023_021d9c7c(void* arg0);
-extern "C" void func_ov023_021d9da4(void* arg0);
+extern "C" void OpenCompanionCreationNameWindow_ov023_021d9da4(void* menu);
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c*, int, int);
 extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step);
 extern "C" void func_020e0484(void* arg0, SafeAllocator* arg1, const char* arg2, const void* arg3, int arg4, int arg5);
@@ -1294,7 +1294,7 @@ extern "C" ARM void CopyCompanionCreationMenuToVRAM_ov009_02184ca4(unsigned char
             ((BGLayer*)(&companionCreationMenu->bgLayers_158_[2]))->UploadIndexBuffer((const void*)((int)0));
         companionCreationMenu->flags_d9c_ &= ~0x2000;
     }
-    func_ov023_021d9a6c((char*)menu);
+    RefreshCompanionCreationSummaryText_ov023_021d9a6c((char*)menu);
     func_ov023_021d9d34((char*)menu);
     func_ov023_021d9e60((char*)menu);
     func_ov023_021da1dc(menu);
@@ -1850,9 +1850,9 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
         StartCharacterModelLoad_ov023_021e5974(menu->unknown_7f0_[1], menu->unknown_d88_, (short)menu->unknown_d88_->objectIndex_568_, 0, 0);
         menu->unknown_7f8_ = menu->unknown_7f0_[0];
         menu->unknown_7fc_ = menu->unknown_7f0_[1];
-        func_ov023_021d99a4(menu);
+        OpenCompanionCreationSummaryWindow_ov023_021d99a4(menu);
         func_ov023_021d9c7c(menu);
-        func_ov023_021d9da4(menu);
+        OpenCompanionCreationNameWindow_ov023_021d9da4(menu);
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)&menu->unknown_2b4_, 2, 0);
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)&menu->unknown_2b4_, 3, 0);
         func_ov009_02185888((Struct_ov009_02185888*)menu->unknown_dc_);

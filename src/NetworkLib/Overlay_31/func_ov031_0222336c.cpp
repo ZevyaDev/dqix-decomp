@@ -21,7 +21,7 @@ extern "C" ARM int ShowSubScreenMessage_ov031_0222336c(int messageIndex, int dig
 	LoadFileToVRAM_ov031_022234d8((int)&gSubScreenMessageBGScreenDataFileName_ov031_0224b1dc, (void*)LoadToSubBG0ScreenData);
 	*(int*)0x4001010 = 0x1920000;
 	int textLayer = OpenScreenTextLayer_ov031_0223c560(1, 0);
-	int text = func_ov031_022276cc(gWifiSetupMessages_ov031_02290c4c, messageIndex, digitPosition, digit);
+	int text = GetMessageTextWithDigit_ov031_022276cc(gWifiSetupMessages_ov031_02290c4c, messageIndex, digitPosition, digit);
 	int drawFlags = GetLanguageTextDrawFlags_ov031_022236d0();
 	DrawTextInBox_ov031_0223c980(textLayer, 0x14, 0, 0xd8, 0x40, 2, drawFlags, text);
 	MarkTextLayerForUpload_ov031_0223caec((void*)textLayer);

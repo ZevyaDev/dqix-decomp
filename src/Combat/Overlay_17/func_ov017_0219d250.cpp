@@ -188,9 +188,9 @@ struct NPCManager_0203cfb4;
 extern "C" void ResetNPCManager_0203cfb4(NPCManager_0203cfb4*);
 struct Struct_0205859c;
 extern "C" void ClearEffectsAndUnkeptResources_0205859c(Struct_0205859c*);
-extern "C" void func_ov017_0219e234(Struct_ov017_0219d250_5*, Struct_ov017_0219d250_7*, Struct_ov017_0219d250_6*, void*);
+extern "C" void UpdateCameraTurningForZone_ov017_0219e234(Struct_ov017_0219d250_5*, Struct_ov017_0219d250_7*, Struct_ov017_0219d250_6*, void*);
 extern "C" void SetUpSingleActiveZone_ov017_0219fda0(Struct_ov017_0219d250_5* gameResources);
-extern "C" void func_ov017_0219fec0(void* arg0);
+extern "C" void RecreateActiveZoneAllocators_ov017_0219fec0(void* gameResources);
 extern "C" int IsQuestersRestZone_020981e4(int, int);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(Struct_ov017_0219d250_5* gameResources, int resumeFollowing, int updatePlayerControl, int clearFollowTrails, int recomputeCameraOffset);
@@ -404,7 +404,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
     ResetUnusedZoneMonsters_ov017_0219e0ec(gameResources);
     ResetNPCManager_0203cfb4((NPCManager_0203cfb4*)npcManager);
     ClearEffectsAndUnkeptResources_0205859c((Struct_0205859c*)effectManager);
-    func_ov017_0219e234(gameResources, zoneEntry, previousZoneMap, zoneMap);
+    UpdateCameraTurningForZone_ov017_0219e234(gameResources, zoneEntry, previousZoneMap, zoneMap);
     gameResources->unknown_36f0_ = 0;
     gameResources->unknown_36f4_ = 0;
     gameResources->timeOfDay_42ea_ = gameState->GetTimeOfDay();
@@ -415,7 +415,7 @@ extern "C" ARM void SwitchFieldZone_ov017_0219d250(Struct_ov017_0219d250_5* game
     if ((previousZoneMap == NULL || previousZoneMap->zoneId_0_ != 3) && zoneMap->zoneId_0_ == 3) {
         SetUpSingleActiveZone_ov017_0219fda0(gameResources);
     } else if (previousZoneMap != NULL && previousZoneMap->zoneId_0_ == 3 && zoneMap->zoneId_0_ != 3) {
-        func_ov017_0219fec0(gameResources);
+        RecreateActiveZoneAllocators_ov017_0219fec0(gameResources);
     }
     gameResources->spriteDragState_3658_ = 0;
     ((Zone3D*)zone)->SwitchZone(zoneEntry->zoneId_0_, zoneEntry->unknown_4_);

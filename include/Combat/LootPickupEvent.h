@@ -14,8 +14,8 @@ struct Struct_ov017_021986fc {
     unsigned short stepTimer_a_;
     short itemId_c_, unknown_e_;
     int unknown_10_;
-    Vector3fix unknown_14_;
-    int unknown_20_, unknown_24_;
+    Vector3fix position_14_;
+    int riseAngle_20_, fadeTimer_24_;
     Struct_02012fa4* unknown_28_;
     SafeAllocator spriteAllocator_2c_;
 };

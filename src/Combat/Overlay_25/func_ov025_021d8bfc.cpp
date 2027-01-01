@@ -12,7 +12,7 @@ struct Struct_ov025_021d8bfc {
 extern "C" void DisplayActionResult_ov025_021d8c30(void* battleScene, unsigned int action, unsigned int entryKind, unsigned int listOrder,
                                      unsigned int entryIndex, unsigned int resultIndex, unsigned int isReplay);
 
-// USA: func_ov025_021d8bfc
-extern "C" ARM void func_ov025_021d8bfc(void* arg0, struct Struct_ov025_021d8bfc* arg1) {
-    DisplayActionResult_ov025_021d8c30(arg0, arg1->pAction_0_, arg1->entryKind_4_, arg1->listOrder_8_, arg1->entryIndex_c_, arg1->resultIndex_10_, arg1->isReplay_14_);
+// USA: DisplayDeferredActionResult_ov025_021d8bfc
+extern "C" ARM void DisplayDeferredActionResult_ov025_021d8bfc(void* battleScene, struct Struct_ov025_021d8bfc* deferredCall) {
+    DisplayActionResult_ov025_021d8c30(battleScene, deferredCall->pAction_0_, deferredCall->entryKind_4_, deferredCall->listOrder_8_, deferredCall->entryIndex_c_, deferredCall->resultIndex_10_, deferredCall->isReplay_14_);
 }

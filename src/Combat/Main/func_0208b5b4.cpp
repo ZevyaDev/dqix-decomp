@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_0208b5b4_2 { int unknown_0_, positionY_4_, unknown_8_, width_c_; };
-struct Struct_0208b5b4 { int unknown_0_, unknown_4_, unknown_8_; };
+struct Struct_0208b5b4 { int x_0_, y_4_, z_8_; };
 
 extern "C" void DrawBoxSides_0208b610(struct Struct_0208b5b4 position, unsigned short color, int width, int height, int depth, short rotationY);
 

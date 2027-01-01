@@ -91,7 +91,7 @@ extern "C" struct Struct_ov000_02169b04_2* func_ov000_02169b54(struct Struct_ov0
 extern "C" struct Struct_ov025_021db8d8* GetActionActor_ov000_02160094(struct BattleAction_ov000_0215440c_2*, int);
 extern "C" void MoveAllCombatantsToCellPositions_ov000_02167dd8(unsigned char*);
 extern "C" void SetCombatantsOpaque_ov000_02163a7c(struct BattleScene_ov000_02163a7c*);
-extern "C" int func_ov025_021dfa9c(void* arg0, void* arg1);
+extern "C" int FindSecondHitBACTEntry_ov025_021dfa9c(void* battleScene, void* battle);
 extern "C" void SetObjectsVisibleBySelector_ov000_021626a0(void* battleScene, int selector, int isVisible);
 extern "C" int CollectCombatantIndices_ov000_02153e40(void* battle, short* indices, int maxCount, int filterFlags);
 extern "C" void PlaceCombatantOnCell_02048cf0(GameObject* combatant, int isCurrentCellKept);
@@ -161,7 +161,7 @@ extern "C" ARM void StageBattleAction_ov025_021db8d8(struct Struct_ov025_021db8d
             }
         }
     }
-    if (func_ov025_021dfa9c(battleScene, battleScene->pBattle_29c_)) {
+    if (FindSecondHitBACTEntry_ov025_021dfa9c(battleScene, battleScene->pBattle_29c_)) {
         hasActorPath = 0;
         isCameraScripted = 1;
     }

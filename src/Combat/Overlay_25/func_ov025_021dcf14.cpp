@@ -114,7 +114,7 @@ extern "C" struct Struct_ov025_021dcf14_3* GetActionTarget_ov000_021600f8(Battle
 struct BattleAction_ov000_0215440c_2;
 extern "C" struct Struct_ov025_021dcf14_2* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 struct Struct_ov025_021d8bfc;
-extern "C" void func_ov025_021d8bfc(void*, Struct_ov025_021d8bfc*);
+extern "C" void DisplayDeferredActionResult_ov025_021d8bfc(void*, Struct_ov025_021d8bfc*);
 extern "C" int InsertBattleMessage_ov025_021ed444(void* messageQueue, int messageId, int targetIndex, int messageKind, int result, short actorIndex, unsigned short waitTime);
 extern "C" void ShakeCamera_0202ea10(unsigned char*, int, int);
 extern "C" void StartSlowMotion_ov000_02163440(void* battleScene, short slowMotionSpeed, unsigned short slowMotionTime, unsigned short slowMotionDelay);
@@ -126,12 +126,12 @@ extern "C" int IsCombatantOnBattlefield_02049ee8(unsigned char*);
 extern "C" void SetCombatantInheritedAlphaRestorePending_0204a0c8(unsigned char*);
 extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
 struct Struct_ov025_021dce7c;
-extern "C" int func_ov025_021dce7c(unsigned char*, Struct_ov025_021dce7c*, int);
+extern "C" int TryStageKazammle_ov025_021dce7c(unsigned char*, Struct_ov025_021dce7c*, int);
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" void InitEffectParams_02078484(struct EffectParams_02078398_2* params);
 extern "C" void PlayEffect_02057fb4(void*, int, void*);
 extern "C" void PlayExtraSoundEffect_0205ebfc(void*, int, int);
-extern "C" void func_ov025_021eabd0(void* arg0, bool arg1);
+extern "C" void QueueReflectedActionSideMessage_ov025_021eabd0(void* bactResources, bool isPartySide);
 extern "C" void QueueDefeatMessages_ov025_021ead5c(void* bactResources, bool isPartySide);
 
 extern Vector3fix data_ov025_021eeed4;
@@ -409,7 +409,7 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
             if (!isCounterattack && actor->resultCounts_26_[4] != 0) {
                 battleScene[Enum_ov025_021dcf14_28238] = 6;
             }
-            func_ov025_021d8bfc(battleScene, (Struct_ov025_021d8bfc*)currentDeferredCall);
+            DisplayDeferredActionResult_ov025_021d8bfc(battleScene, (Struct_ov025_021d8bfc*)currentDeferredCall);
             if (battleScene[Enum_ov025_021dcf14_30533] != target->combatantIndices_e_[1] || battleScene[Enum_ov025_021dcf14_30534] != target->combatantIndices_e_[0]) {
                 int messageId = 0x7f;
                 int isOriginalTargetPartyMember = 0;
@@ -571,7 +571,7 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
                 GameObject* focusedCombatant = NULL;
                 int targetCombatantIndex = GetLatestTargetCombatantIndex_ov000_0215ffa0(entry);
                 if (isCounterattack || isReflected) {
-                    if (!func_ov025_021dce7c((unsigned char*)battleScene, (Struct_ov025_021dce7c*)action, targetCombatantIndex)) {
+                    if (!TryStageKazammle_ov025_021dce7c((unsigned char*)battleScene, (Struct_ov025_021dce7c*)action, targetCombatantIndex)) {
                         AimBattleCameraAtCombatant_ov000_0216df00(battleScene + Enum_ov025_021dcf14_3096, targetCombatantIndex, 0, 0, 1.8f);
                     }
                     focusedCombatant = gameState->GetCombatantByIndex(targetCombatantIndex);
@@ -598,7 +598,7 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
                     if (isCounterattack) {
                         currentDeferredCall->entryKind_4_ = 3;
                     }
-                    func_ov025_021d8bfc(battleScene, (Struct_ov025_021d8bfc*)currentDeferredCall);
+                    DisplayDeferredActionResult_ov025_021d8bfc(battleScene, (Struct_ov025_021d8bfc*)currentDeferredCall);
                     currentDeferredCall->entryKind_4_ = 1;
                     if (battleScene[Enum_ov025_021dcf14_28237] <= ++battleScene[Enum_ov025_021dcf14_28236]) {
                         battleScene[Enum_ov025_021dcf14_28238] = 0;
@@ -626,8 +626,8 @@ extern "C" ARM int UpdateRedirectSequence_ov025_021dcf14(unsigned char* battleSc
                 return 0;
             }
             int targetCombatantIndex = GetLatestTargetCombatantIndex_ov000_0215ffa0(entry);
-            func_ov025_021eabd0(battleScene + Enum_ov025_021dcf14_680, inline_ov000_02169850(targetCombatantIndex));
-            func_ov025_021d8bfc(battleScene, (Struct_ov025_021d8bfc*)currentDeferredCall);
+            QueueReflectedActionSideMessage_ov025_021eabd0(battleScene + Enum_ov025_021dcf14_680, inline_ov000_02169850(targetCombatantIndex));
+            DisplayDeferredActionResult_ov025_021d8bfc(battleScene, (Struct_ov025_021d8bfc*)currentDeferredCall);
             QueueDefeatMessages_ov025_021ead5c(battleScene + Enum_ov025_021dcf14_680, inline_ov000_02169850(targetCombatantIndex));
             inline_ov025_021dcf14_2(battleScene, 5, 1000);
         }
@@ -697,7 +697,7 @@ extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* man
 extern "C" int GetTargetCombatantIndex_ov000_0215ff80(char*, int);
 extern "C" void* GetBattleScene_ov000_02160130(void);
 extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
-extern "C" void func_ov025_021eabd0(void* arg0, bool arg1);
+extern "C" void QueueReflectedActionSideMessage_ov025_021eabd0(void* bactResources, bool isPartySide);
 extern "C" void QueueDefeatMessages_ov025_021ead5c(void* bactResources, bool isPartySide);
 extern "C" void SetBattleMessageQueueRemainingWaitTime_ov025_021ed344(void* messageQueue, int remainingWaitTime);
 extern "C" int IsBattleMessageQueueIdle_ov025_021ed2f4(void* messageQueue);
@@ -831,7 +831,7 @@ extern "C" ARM int UpdateReflectSequence_ov025_021de124(unsigned char* battleSce
                     break;
                 }
             }
-            func_ov025_021d8bfc(battleScene, (Struct_ov025_021d8bfc*)currentDeferredCall);
+            DisplayDeferredActionResult_ov025_021d8bfc(battleScene, (Struct_ov025_021d8bfc*)currentDeferredCall);
             if (isCovered) {
                 int messageId = 0x7f;
                 int isCoveringPartyMember = 0;
@@ -882,7 +882,7 @@ extern "C" ARM int UpdateReflectSequence_ov025_021de124(unsigned char* battleSce
                     }
                 }
                 if (sameSideTargetIndex >= 0) {
-                    func_ov025_021eabd0(battleScene + Enum_ov025_021dcf14_680, isTargetPartyMember);
+                    QueueReflectedActionSideMessage_ov025_021eabd0(battleScene + Enum_ov025_021dcf14_680, isTargetPartyMember);
                     QueueDefeatMessages_ov025_021ead5c(battleScene + Enum_ov025_021dcf14_680, isTargetPartyMember);
                     SetBattleMessageQueueRemainingWaitTime_ov025_021ed344(battleScene + Enum_ov025_021dcf14_2192, 0);
                 }
@@ -938,7 +938,7 @@ extern "C" ARM int UpdateReflectSequence_ov025_021de124(unsigned char* battleSce
         InitEffectParams_02078484(&effectParams);
         if (isKazammle || (battleScene[Enum_ov025_021dcf14_3640] != 3 && isSpell != 0 && isKaboomle == 0)) {
             ResetBattleCamera_ov000_0216d370(battleScene + Enum_ov025_021dcf14_3096, 1, 1, 1);
-            if (!func_ov025_021dce7c((unsigned char*)battleScene, (Struct_ov025_021dce7c*)action, *(short*)(battleScene + Enum_ov025_021dcf14_28412))) {
+            if (!TryStageKazammle_ov025_021dce7c((unsigned char*)battleScene, (Struct_ov025_021dce7c*)action, *(short*)(battleScene + Enum_ov025_021dcf14_28412))) {
                 AimBattleCameraAtCombatant_ov000_0216df00(battleScene + Enum_ov025_021dcf14_3096, *(short*)(battleScene + Enum_ov025_021dcf14_28412), 0, 0, 1.8f);
             }
             effectParams.parentObjectIndex_14_ = *(short*)(battleScene + Enum_ov025_021dcf14_28412);
@@ -1030,10 +1030,10 @@ extern "C" ARM int UpdateReflectSequence_ov025_021de124(unsigned char* battleSce
                         }
                         if (isFirstReflection) {
                             bool isReflectTargetPartyMember = inline_ov000_02169850(reflectTargetIndex);
-                            func_ov025_021eabd0(battleScene + Enum_ov025_021dcf14_680, isReflectTargetPartyMember);
+                            QueueReflectedActionSideMessage_ov025_021eabd0(battleScene + Enum_ov025_021dcf14_680, isReflectTargetPartyMember);
                             isFirstReflection = 0;
                         }
-                        func_ov025_021d8bfc(battleScene, (Struct_ov025_021d8bfc*)(battleScene + Enum_ov025_021dcf14_28424 + rowOffset));
+                        DisplayDeferredActionResult_ov025_021d8bfc(battleScene, (Struct_ov025_021d8bfc*)(battleScene + Enum_ov025_021dcf14_28424 + rowOffset));
                     }
                 }
             }

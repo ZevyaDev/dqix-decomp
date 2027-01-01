@@ -38,7 +38,7 @@ extern "C" Struct_ov015_0218bb14* func_ov015_0218bb14(Struct_ov015_0218bb14_2*, 
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*, unsigned int);
 extern "C" void func_02012da4(AllocatorUnion*, void*);
 extern "C" void InitViewerModel_ov015_0218eef0(Struct_ov015_0218eef0*);
-extern "C" int func_ov015_0218f02c(Struct_ov015_0218f02c*, int, int);
+extern "C" int PrepareViewerModelForPresetEntry_ov015_0218f02c(Struct_ov015_0218f02c*, int, int);
 extern "C" void FreeViewerModelBuffers_ov015_0218f0c4(Struct_ov015_0218f02c*);
 extern "C" void LoadViewerModelMotion_ov015_0218f308(Struct_ov015_0218f02c*, int);
 extern "C" int LoadViewerModel_ov015_0218f27c(Struct_ov015_0218f02c*, Struct_ov015_02191c70_4*);
@@ -85,7 +85,7 @@ extern "C" ARM void LoadViewerPreset_ov015_02191c70(Struct_ov015_02191c70_3* sce
                 return;
             }
             InitViewerModel_ov015_0218eef0(model);
-            if (!func_ov015_0218f02c(model, (int)scene, presetEntry->entryKind_6_)) {
+            if (!PrepareViewerModelForPresetEntry_ov015_0218f02c(model, (int)scene, presetEntry->entryKind_6_)) {
                 func_02012da4(&gMainHeap_02114e20, newNode->pModel_0_);
                 newNode->pModel_0_ = 0;
                 func_02012da4(&gMainHeap_02114e20, newNode);

@@ -1,20 +1,20 @@
 #include <globaldefs.h>
 
-// USA: func_ov031_0221e31c
-extern "C" THUMB void func_ov031_0221e31c(int, unsigned int* arg1) {
-    unsigned int var0;
-    int var1;
-    int var2;
-    var1 = 0;
+// USA: BuildCRC32Table_ov031_0221e31c
+extern "C" THUMB void BuildCRC32Table_ov031_0221e31c(int, unsigned int* crc32Table) {
+    unsigned int crc;
+    int tableIndex;
+    int bitIndex;
+    tableIndex = 0;
     do {
-        var0 = var1;
-        var2 = 0;
+        crc = tableIndex;
+        bitIndex = 0;
         do {
-            if (var0 & 1) var0 = (var0 >> 1) ^ 0xEDB88320;
-            else var0 >>= 1;
-            var2++;
-        } while (var2 < 8);
-        *arg1++ = var0;
-        var1++;
-    } while (var1 < 256);
+            if (crc & 1) crc = (crc >> 1) ^ 0xEDB88320;
+            else crc >>= 1;
+            bitIndex++;
+        } while (bitIndex < 8);
+        *crc32Table++ = crc;
+        tableIndex++;
+    } while (tableIndex < 256);
 }

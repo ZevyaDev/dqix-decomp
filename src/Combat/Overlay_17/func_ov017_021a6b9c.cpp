@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Resource/GameResources.h"
 
-extern "C" void func_ov017_021a6be4(unsigned char* arg0);
+extern "C" void ResetStarflightBoardingTask_ov017_021a6be4(unsigned char* task);
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
@@ -17,7 +17,7 @@ extern "C" ARM void QueueStarflightBoardingTask_ov017_021a6b9c(void* gameResourc
     unsigned char* resourcesBytes = (unsigned char*)GetGameResources();
     unsigned char* taskQueue = *(unsigned char**)(resourcesBytes + 0x3000 + kList);
     unsigned char* boardingTask = *(unsigned char**)(resourcesBytes + 0x3000 + kNode);
-    func_ov017_021a6be4(boardingTask);
+    ResetStarflightBoardingTask_ov017_021a6be4(boardingTask);
     boardingTask[0x10] = isSkyDestination;
     AppendToQueue_020469b4((struct Queue_0201bdac_2*)taskQueue, (struct QueueNode_0201bdac*)boardingTask);
     *(unsigned short*)(resourcesBytes + kFirst) = 0;

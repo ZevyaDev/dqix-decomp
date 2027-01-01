@@ -56,7 +56,7 @@ extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagInde
 extern "C" void* InitItemTable_020de824(void* itemTable);
 extern "C" void ResetItemContext_0207cbe8(char* itemContext);
 extern "C" void CollectLoot_0207d538(Struct_ov017_021b5aec* itemContext, int lootType, int itemIdOrGoldAmount, int message, int isNameLoadedById);
-extern "C" void func_ov017_021b6174(int arg0, int arg1, int arg2);
+extern "C" void SetPotOrBarrelBrokenAndLooted_ov017_021b6174(int zoneId, int potOrBarrelIndex, int containerId);
 extern "C" void func_ov017_021cfde0(unsigned short arg0, unsigned short arg1, unsigned short arg2);
 
 // USA: CollectPotOrBarrelLoot_ov017_021b5aec
@@ -102,7 +102,7 @@ extern "C" ARM int CollectPotOrBarrelLoot_ov017_021b5aec(Struct_ov017_021b5aec_2
             }
         }
     }
-    func_ov017_021b6174(zone->unknown_0_, task->potOrBarrelIndex_10_, containerId);
+    SetPotOrBarrelBrokenAndLooted_ov017_021b6174(zone->unknown_0_, task->potOrBarrelIndex_10_, containerId);
     func_ov017_021cfde0(zone->unknown_0_, task->potOrBarrelIndex_10_, containerId);
     if (!isLooted && hasLoot) {
         SetFlags04(GetGameResources(), 0x40);

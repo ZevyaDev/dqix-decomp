@@ -1,29 +1,29 @@
 #include <globaldefs.h>
 
 struct Struct_ov004_021549e4 {
-    void* unknown_0_;
+    void* pFirstSortEntry_0_;
 };
 
 struct Struct_ov023_021e1da4 {
     struct Struct_ov023_021e1da4* pNext_0_;
     char unknown_4_[4];
-    short unknown_8_;
+    short itemId_8_;
 };
 
-// USA: func_ov023_021e1da4
-extern "C" ARM short func_ov023_021e1da4(struct Struct_ov004_021549e4* arg0, int arg1) {
-    struct Struct_ov023_021e1da4* var0 = (struct Struct_ov023_021e1da4*)arg0->unknown_0_;
-    short var1;
-    if (var0 == NULL) {
+// USA: FindItemSortListEntryIndex_ov023_021e1da4
+extern "C" ARM short FindItemSortListEntryIndex_ov023_021e1da4(struct Struct_ov004_021549e4* sortList, int itemId) {
+    struct Struct_ov023_021e1da4* entry = (struct Struct_ov023_021e1da4*)sortList->pFirstSortEntry_0_;
+    short entryIndex;
+    if (entry == NULL) {
         return -1;
     }
-    var1 = 0;
-    while (var0 != NULL) {
-        if (var0->unknown_8_ == arg1) {
-            return var1;
+    entryIndex = 0;
+    while (entry != NULL) {
+        if (entry->itemId_8_ == itemId) {
+            return entryIndex;
         }
-        var1 = var1 + 1;
-        var0 = var0->pNext_0_;
+        entryIndex = entryIndex + 1;
+        entry = entry->pNext_0_;
     }
     return -1;
 }

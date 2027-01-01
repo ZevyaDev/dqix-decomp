@@ -13,22 +13,22 @@ extern int gConnectionSetupMainBGCharacterDataFileName_ov031_0224ba20;
 extern int gConnectionSetupMainBGPaletteFileName_ov031_0224ba38;
 extern int gTextEntryMainBGScreenDataFileName_ov031_0224ba50;
 
-// USA: func_ov031_0222cd14
-extern "C" ARM void func_ov031_0222cd14(void) {
+// USA: SetUpTextEntryPageGraphics_ov031_0222cd14
+extern "C" ARM void SetUpTextEntryPageGraphics_ov031_0222cd14(void) {
     LoadFileToVRAM_ov031_022234d8((int)&gSettingsEntryMainObjPaletteFileName_ov031_0224ba0c, (VRAMLoader_ov031_022234d8)LoadToMainObjStandardPalette);
     LoadFileToVRAM_ov031_022234d8((int)&gConnectionSetupMainBGCharacterDataFileName_ov031_0224ba20, (VRAMLoader_ov031_022234d8)LoadToMainBG2CharacterData);
     LoadFileToVRAM_ov031_022234d8((int)&gConnectionSetupMainBGPaletteFileName_ov031_0224ba38, (VRAMLoader_ov031_022234d8)LoadToMainBGStandardPalette);
     LoadFileToVRAM_ov031_022234d8((int)&gTextEntryMainBGScreenDataFileName_ov031_0224ba50, (VRAMLoader_ov031_022234d8)LoadToMainBG2ScreenData);
 
-    volatile unsigned short* var0 = (volatile unsigned short*)0x4001008;
-    volatile unsigned short* var1 = (volatile unsigned short*)0x400100a;
-    volatile unsigned short* var2 = (volatile unsigned short*)0x4000008;
-    volatile unsigned short* var3 = (volatile unsigned short*)0x400000a;
-    volatile unsigned short* var4 = (volatile unsigned short*)0x400000c;
+    volatile unsigned short* subBG0Control = (volatile unsigned short*)0x4001008;
+    volatile unsigned short* subBG1Control = (volatile unsigned short*)0x400100a;
+    volatile unsigned short* bg0Control = (volatile unsigned short*)0x4000008;
+    volatile unsigned short* bg1Control = (volatile unsigned short*)0x400000a;
+    volatile unsigned short* bg2Control = (volatile unsigned short*)0x400000c;
 
-    *var0 = (*var0 & ~3) | 3;
-    *var1 = (*var1 & ~3) | 3;
-    *var2 = (*var2 & ~3) | 2;
-    *var3 = (*var3 & ~3) | 3;
-    *var4 = (*var4 & ~3) | 3;
+    *subBG0Control = (*subBG0Control & ~3) | 3;
+    *subBG1Control = (*subBG1Control & ~3) | 3;
+    *bg0Control = (*bg0Control & ~3) | 2;
+    *bg1Control = (*bg1Control & ~3) | 3;
+    *bg2Control = (*bg2Control & ~3) | 3;
 }

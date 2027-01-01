@@ -6,21 +6,21 @@ struct Struct_ov015_0218e5c0 {
     char unknown_0_[0x24];
     void* pModelObjects_24_;
     char unknown_28_[0x12];
-    unsigned char unknown_3a_;
+    unsigned char isPaused_3a_;
 };
 
-// USA: func_ov015_0218e5c0
-extern "C" ARM void func_ov015_0218e5c0(struct Struct_ov015_0218e5c0* arg0) {
-    int var0 = 0;
-    if (arg0->unknown_3a_ != 0) {
+// USA: UpdateViewerNPCModel_ov015_0218e5c0
+extern "C" ARM void UpdateViewerNPCModel_ov015_0218e5c0(struct Struct_ov015_0218e5c0* model) {
+    int isAdvancing = 0;
+    if (model->isPaused_3a_ != 0) {
         if (g_keyManager.TestKeysPressed(0x100) != 0) {
-            var0 = 1;
+            isAdvancing = 1;
         }
     } else {
-        var0 = 1;
+        isAdvancing = 1;
     }
-    if (var0 == 0) {
+    if (isAdvancing == 0) {
         return;
     }
-    ((Object3D*)arg0->pModelObjects_24_)->AdvanceEffects();
+    ((Object3D*)model->pModelObjects_24_)->AdvanceEffects();
 }

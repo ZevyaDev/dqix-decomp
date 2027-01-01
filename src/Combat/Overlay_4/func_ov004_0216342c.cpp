@@ -19,18 +19,18 @@ struct Struct_ov004_0216342c {
 };
 
 #if defined(jpn)
-// USA: func_ov004_0216342c
-extern "C" ARM void func_ov004_02163a20(void* arg0) {
+// USA: InitTreasureMapScreen_ov004_0216342c
+extern "C" ARM void InitTreasureMapScreen_ov004_0216342c(void* screen) {
 #else
-// USA: func_ov004_0216342c
-extern "C" ARM void func_ov004_0216342c(void* arg0) {
+// USA: InitTreasureMapScreen_ov004_0216342c
+extern "C" ARM void InitTreasureMapScreen_ov004_0216342c(void* screen) {
 #endif
-    GameResources* var0 = GetGameResources();
-    VectorizedMemset(arg0, 0, sizeof(Struct_ov004_0216342c));
-    Struct_ov004_0216342c* var1 = (Struct_ov004_0216342c*)arg0;
-    var1->sortOrder_18fa_ = ((unsigned char*)var0->unknown_41c8)[0x118];
-    var1->lastSortOrder_18fb_ = 0;
-    var1->isInfoTextHidden_18fc_ = 0;
-    var1->isRefreshSkipped_18fd_ = 0;
-    var1->isOpening_18fe_ = 0;
+    GameResources* gameResources = GetGameResources();
+    VectorizedMemset(screen, 0, sizeof(Struct_ov004_0216342c));
+    Struct_ov004_0216342c* treasureMapScreen = (Struct_ov004_0216342c*)screen;
+    treasureMapScreen->sortOrder_18fa_ = ((unsigned char*)gameResources->unknown_41c8)[0x118];
+    treasureMapScreen->lastSortOrder_18fb_ = 0;
+    treasureMapScreen->isInfoTextHidden_18fc_ = 0;
+    treasureMapScreen->isRefreshSkipped_18fd_ = 0;
+    treasureMapScreen->isOpening_18fe_ = 0;
 }

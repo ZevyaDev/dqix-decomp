@@ -14,17 +14,17 @@ enum { Enum_ov003_02175f20_4116 = 0x1014 };
 extern "C" unsigned char GetEquipmentMenuBagCategory_0207ca94(int categoryIndex);
 extern "C" int GetNthEquipmentBagItemId_0207c6b8(unsigned char* bag, unsigned int category, int itemIndex);
 
-// USA: func_ov003_02175f20
-extern "C" ARM int func_ov003_02175f20(void* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = GetParty_02010828(var0);
-    short var2 = *(short*)((char*)arg0 + Enum_ov003_02175f20_4114);
-    int var3 = (short)(var2 - 286);
-    unsigned char var4 = GetEquipmentMenuBagCategory_0207ca94(var3);
-    short var5 = *(short*)((char*)arg0 + Enum_ov003_02175f20_4110);
-    short var6 = *(short*)((char*)arg0 + Enum_ov003_02175f20_4116);
-    unsigned char* var7 = (unsigned char*)var1 + 0x1d4;
-    short var8 = (short)(var5 - 295);
-    var8 = var6 * 5 + var8;
-    return GetNthEquipmentBagItemId_0207c6b8(var7, var4, var8);
+// USA: GetShopSellEquipmentCursorItemId_ov003_02175f20
+extern "C" ARM int GetShopSellEquipmentCursorItemId_ov003_02175f20(void* shop) {
+    GameState* gameState = GameState::GetInstance();
+    void* party = GetParty_02010828(gameState);
+    short categoryCursorTextId = *(short*)((char*)shop + Enum_ov003_02175f20_4114);
+    int categoryIndex = (short)(categoryCursorTextId - 286);
+    unsigned char category = GetEquipmentMenuBagCategory_0207ca94(categoryIndex);
+    short itemCursorTextId = *(short*)((char*)shop + Enum_ov003_02175f20_4110);
+    short page = *(short*)((char*)shop + Enum_ov003_02175f20_4116);
+    unsigned char* equipmentBag = (unsigned char*)party + 0x1d4;
+    short itemIndex = (short)(itemCursorTextId - 295);
+    itemIndex = page * 5 + itemIndex;
+    return GetNthEquipmentBagItemId_0207c6b8(equipmentBag, category, itemIndex);
 }

@@ -18,13 +18,13 @@ struct Struct_ov025_021ded50 {
 	unsigned short queuedMessageActionCount_770a_;
 };
 
-// USA: func_ov025_021deda0
-extern "C" ARM int func_ov025_021deda0(struct Struct_ov025_021ded50* arg0, struct Struct_ov025_021ded50_2* arg1) {
-	if (arg0->queuedMessageActionCount_770a_ != 0) {
-		CopyQueuedMessageAction_ov025_021ded84(arg1, arg0->queuedMessageActions_76ec_);
-		arg0->queuedMessageActionCount_770a_ = arg0->queuedMessageActionCount_770a_ - 1;
-		for (int var0 = 0; var0 < arg0->queuedMessageActionCount_770a_; var0++) {
-			CopyQueuedMessageAction_ov025_021ded84(&arg0->queuedMessageActions_76ec_[var0], &arg0->queuedMessageActions_76ec_[var0 + 1]);
+// USA: DequeueMessageAction_ov025_021deda0
+extern "C" ARM int DequeueMessageAction_ov025_021deda0(struct Struct_ov025_021ded50* battleScene, struct Struct_ov025_021ded50_2* destination) {
+	if (battleScene->queuedMessageActionCount_770a_ != 0) {
+		CopyQueuedMessageAction_ov025_021ded84(destination, battleScene->queuedMessageActions_76ec_);
+		battleScene->queuedMessageActionCount_770a_ = battleScene->queuedMessageActionCount_770a_ - 1;
+		for (int i = 0; i < battleScene->queuedMessageActionCount_770a_; i++) {
+			CopyQueuedMessageAction_ov025_021ded84(&battleScene->queuedMessageActions_76ec_[i], &battleScene->queuedMessageActions_76ec_[i + 1]);
 		}
 		return 1;
 	}

@@ -166,7 +166,7 @@ extern "C" void AddBattleVictoryCountToSecondRecords_020a0110(Struct_020a0110* s
 extern "C" void AddCompletedGrottoCount_020a0388(Struct_020a0388* records, unsigned int count);
 extern "C" void SetBattleRecords_020ac494(void* records);
 extern "C" void PlayJingle_0209c6d8(void* manager, int jingleIndex);
-extern "C" void func_ov017_021cfc74(unsigned char arg0);
+extern "C" void SendMapBossDefeatState_ov017_021cfc74(unsigned char isMapBossDefeated);
 extern "C" void ResetBattleEndPhaseState_ov023_021eefac(Struct_ov023_021eeaac_2* phaseState);
 extern "C" int func_0201b588(int arg0);
 extern "C" void UpdateFollowedTreasureMap_020117cc(char* gameState, DetailedTreasureMapData* treasureMap);
@@ -404,7 +404,7 @@ extern "C" ARM int UpdateBattleEndResultMessagePhase_ov023_021eefd0(Struct_ov023
             GrottoStruct* grotto = GameState::GetInstance()->GetGrottoStruct();
             battleScene->isMapBossBattle_6e38_ = 1;
             grotto->unknown_0[3] = 1;
-            func_ov017_021cfc74(1);
+            SendMapBossDefeatState_ov017_021cfc74(1);
         }
         ClearMonsterTable_0206efc4(_ZZ21inline_ov023_021f4c04vE1s->monsterTable_10c_);
     }

@@ -7,12 +7,12 @@ struct Struct_ov025_021ea604_4 {
     unsigned char unknown_152_[0x152 - 0x152];
 };
 
-// USA: func_ov025_021ed35c
-extern "C" ARM void func_ov025_021ed35c(char* arg0) {
-    *(unsigned short*)(arg0 + 0x100 + 0x5e) = 0;
-    arg0[0x150] = 0;
-    *(unsigned short*)(arg0 + 0x100 + 0x52) = 0;
-    *(unsigned short*)(arg0 + 0x100 + 0x54) = 0;
-    arg0[0x151] = 0;
-    *(unsigned short*)(arg0 + 0x100 + 0x5c) = 0;
+// USA: ClearBattleMessageQueue_ov025_021ed35c
+extern "C" ARM void ClearBattleMessageQueue_ov025_021ed35c(char* messageQueue) {
+    *(unsigned short*)(messageQueue + 0x100 + 0x5e) = 0;
+    messageQueue[0x150] = 0;
+    *(unsigned short*)(messageQueue + 0x100 + 0x52) = 0;
+    *(unsigned short*)(messageQueue + 0x100 + 0x54) = 0;
+    messageQueue[0x151] = 0;
+    *(unsigned short*)(messageQueue + 0x100 + 0x5c) = 0;
 }

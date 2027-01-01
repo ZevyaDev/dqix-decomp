@@ -200,7 +200,7 @@ extern "C" void StartMessage_0204500c(Struct_ov003_02172e84_3 *window, const cha
 extern "C" Struct_ov003_02172e84_6 *GetZone3D_02012fe4(void);
 extern "C" void __clear(void *arg0, int arg1);
 extern "C" void func_02042764(Struct_ov003_02172e84_9 *arg0, char *arg1, int arg2);
-extern "C" void func_ov003_0217bd38(void *arg0, int arg1);
+extern "C" void AllocateLegacyBossMapGiftBuffers_ov003_0217bd38(void *legacyBossMapGift, int allocator);
 extern "C" unsigned char func_ov017_021b1fa8(void *arg0);
 extern "C" void *func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
@@ -266,7 +266,7 @@ extern "C" ARM void UpdateCanvassingWait_ov003_02172e84(Struct_ov003_02172e84_7 
             canvassingScreen->step_ea_ = 99;
         } else if (canvassingScreen->hasLegacyBossMap_350_ != 0 && !((*(unsigned short *) 0x27fffa8 & 0x8000) >> 15)) {
             canvassingScreen->pScrollingBackground_34c_ = canvassingScreen->unknown_d4_;
-            func_ov003_0217bd38(canvassingScreen->legacyBossMapGift_1ec_, canvassingScreen->pAllocator_1cc_);
+            AllocateLegacyBossMapGiftBuffers_ov003_0217bd38(canvassingScreen->legacyBossMapGift_1ec_, canvassingScreen->pAllocator_1cc_);
             canvassingScreen->legacyBossID_319_ = func_ov017_021b1fa8(var2);
             canvassingScreen->state_e8_ = 5;
             canvassingScreen->step_ea_ = 0;
@@ -390,7 +390,7 @@ extern "C" ARM void UpdateCanvassingWait_ov003_02172e84(Struct_ov003_02172e84_7 
             canvassingScreen->step_ee_ = 99;
         } else if (canvassingScreen->hasLegacyBossMap_344_ != 0 && !((*(unsigned short *) 0x27fffa8 & 0x8000) >> 15)) {
             canvassingScreen->pScrollingBackground_340_ = canvassingScreen->scrollingBackground_d8_;
-            func_ov003_0217bd38(canvassingScreen->legacyBossMapGift_1e0_, canvassingScreen->pAllocator_1c0_);
+            AllocateLegacyBossMapGiftBuffers_ov003_0217bd38(canvassingScreen->legacyBossMapGift_1e0_, canvassingScreen->pAllocator_1c0_);
             canvassingScreen->legacyBossID_30d_ = func_ov017_021b1fa8(wirelessTask);
             canvassingScreen->unknown_d0_->state_0_ = 10;
             void *wireless = func_0202ae18();

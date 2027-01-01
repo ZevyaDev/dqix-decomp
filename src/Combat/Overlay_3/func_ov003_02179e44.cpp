@@ -24,41 +24,41 @@ extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLay
 struct ItemBag_020a0b8c;
 extern "C" int CountUsedBagSlots_020a0b8c(struct ItemBag_020a0b8c* bag);
 
-// USA: func_ov003_02179e44
-extern "C" ARM int func_ov003_02179e44(char* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = GetParty_02010828(var0);
-    int var2 = *(int*)(arg0 + Enum_ov003_02179e44_4144);
-    void* var3 = *(void**)(arg0 + Enum_ov003_02179e44_2204);
-    int var4;
-    switch (var2) {
-        case 1: var4 = 0x11; break;
-        case 2: var4 = 0x12; break;
-        case 3: var4 = 0x13; break;
-        case 4: var4 = 0x14; break;
+// USA: UpdateShopSellOwner_ov003_02179e44
+extern "C" ARM int UpdateShopSellOwner_ov003_02179e44(char* shop) {
+    GameState* gameState = GameState::GetInstance();
+    void* party = GetParty_02010828(gameState);
+    int memberCount = *(int*)(shop + Enum_ov003_02179e44_4144);
+    void* menuLayout = *(void**)(shop + Enum_ov003_02179e44_2204);
+    int windowId;
+    switch (memberCount) {
+        case 1: windowId = 0x11; break;
+        case 2: windowId = 0x12; break;
+        case 3: windowId = 0x13; break;
+        case 4: windowId = 0x14; break;
     }
 
-    *(char*)(arg0 + Enum_ov003_02179e44_4163) = -1;
-    short var5 = GetMenuLayoutWindowFirstSelectableTextId_02080468(var3, var4);
-    short var6 = *(short*)(arg0 + Enum_ov003_02179e44_4112);
-    int var7 = *(int*)(arg0 + Enum_ov003_02179e44_4144);
-    short var8 = (short)(var6 - var5);
-    if (var7 > var8) {
-        int var9 = *(int*)(arg0 + Enum_ov003_02179e44_4124 + var8 * 4);
-        *(char*)(arg0 + Enum_ov003_02179e44_4163) = (char)var9;
-        *(short*)(arg0 + Enum_ov003_02179e44_4116) = 0;
-        *(short*)(arg0 + Enum_ov003_02179e44_4118) = 1;
+    *(char*)(shop + Enum_ov003_02179e44_4163) = -1;
+    short firstSelectableTextId = GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, windowId);
+    short ownerCursorTextId = *(short*)(shop + Enum_ov003_02179e44_4112);
+    int memberRowCount = *(int*)(shop + Enum_ov003_02179e44_4144);
+    short rowIndex = (short)(ownerCursorTextId - firstSelectableTextId);
+    if (memberRowCount > rowIndex) {
+        int memberIndex = *(int*)(shop + Enum_ov003_02179e44_4124 + rowIndex * 4);
+        *(char*)(shop + Enum_ov003_02179e44_4163) = (char)memberIndex;
+        *(short*)(shop + Enum_ov003_02179e44_4116) = 0;
+        *(short*)(shop + Enum_ov003_02179e44_4118) = 1;
         return 1;
     } else {
-        int var10 = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c*)var1);
-        int var11 = (var10 + 7) / 8;
-        *(short*)(arg0 + Enum_ov003_02179e44_4116) = 0;
-        *(short*)(arg0 + Enum_ov003_02179e44_4118) = var11;
-        short var12 = *(short*)(arg0 + Enum_ov003_02179e44_4118);
-        if (var12 == 0) {
-            var12 = 1;
-            *(short*)(arg0 + Enum_ov003_02179e44_4118) = var12;
+        int bagItemCount = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c*)party);
+        int pageCount = (bagItemCount + 7) / 8;
+        *(short*)(shop + Enum_ov003_02179e44_4116) = 0;
+        *(short*)(shop + Enum_ov003_02179e44_4118) = pageCount;
+        short clampedPageCount = *(short*)(shop + Enum_ov003_02179e44_4118);
+        if (clampedPageCount == 0) {
+            clampedPageCount = 1;
+            *(short*)(shop + Enum_ov003_02179e44_4118) = clampedPageCount;
         }
-        return var12;
+        return clampedPageCount;
     }
 }

@@ -38,7 +38,7 @@ extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void** pointer);
 extern "C" void func_ov031_02235194(void);
 
 extern "C" void LoadToMainObjStandardPalette(int, int, unsigned int);
-extern "C" int func_ov031_0221b158(void* arg0);
+extern "C" int CountSubnetMaskBits_ov031_0221b158(void* subnetMask);
 extern "C" char* GetEditedConnectionSettings_ov031_02235c70(void);
 extern "C" void LoadSavedConnectionForEditing_ov031_02236094(int connectionIndex);
 extern "C" void* VectorizedMemset(void* dst, int val, int n);
@@ -114,7 +114,7 @@ extern "C" ARM void CloseConnectionSettingsPage_ov031_0222f6f8(void) {
     }
     case 11: {
         unsigned char* connectionSettings = (unsigned char*)GetEditedConnectionSettings_ov031_02235c70();
-        int maskBitCount = func_ov031_0221b158(connectionSettings + 0xf0);
+        int maskBitCount = CountSubnetMaskBits_ov031_0221b158(connectionSettings + 0xf0);
         connectionSettings[0xd0] = (unsigned char)maskBitCount;
         if (connectionSettings[0xf5] != 0) {
             VectorizedMemset(connectionSettings + 0xc0, 0, 4);

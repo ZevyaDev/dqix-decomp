@@ -17,58 +17,58 @@ extern "C" int func_020d2ff0(const char*);
 extern "C" int CompareStrings_020d3018(const char*, const char*);
 extern "C" const char data_ov023_021fcd20[];
 
-extern "C" ARM void func_ov023_021d9a6c(char* arg0) {
-    CompanionCreationMenu_ov009_021842a0* var0 = (CompanionCreationMenu_ov009_021842a0*)arg0;
-    unsigned int var1 = var0->flags_d9c_;
-    if (!(var1 & 0x100)) return;
-    if (var0->step_c58_ >= 11) {
-        var0->flags_d9c_ = var1 & ~0x100;
+extern "C" ARM void RefreshCompanionCreationSummaryText_ov023_021d9a6c(char* menu) {
+    CompanionCreationMenu_ov009_021842a0* companionCreationMenu = (CompanionCreationMenu_ov009_021842a0*)menu;
+    unsigned int flags = companionCreationMenu->flags_d9c_;
+    if (!(flags & 0x100)) return;
+    if (companionCreationMenu->step_c58_ >= 11) {
+        companionCreationMenu->flags_d9c_ = flags & ~0x100;
         return;
     }
 
-    unsigned char var2 = var0->gender_da3_;
-    short var3 = (short)(var2 * 100);
-    short var4[7];
-    var4[0] = (short)(var3 + 0x2710);
-    var4[1] = (short)(var0->bodyTypes_da4_[var2] + 0x2af8);
-    var4[2] = (short)(var3 + 0x3a98 + var0->hairstyles_dac_[var2]);
-    var4[3] = (short)(var0->hairColors_dae_[var2] + 0x3e80);
-    var4[4] = (short)(var3 + 0x2ee0 + var0->faces_da6_[var2]);
-    var4[5] = (short)(var0->skinColors_daa_[var2] + 0x36b0);
-    var4[6] = (short)(var0->eyeColors_da8_[var2] + 0x32c8);
-    memset(var0->pTextBuffer_f8_, 0, 0x800);
+    unsigned char gender = companionCreationMenu->gender_da3_;
+    short genderStringOffset = (short)(gender * 100);
+    short lineStringIds[7];
+    lineStringIds[0] = (short)(genderStringOffset + 0x2710);
+    lineStringIds[1] = (short)(companionCreationMenu->bodyTypes_da4_[gender] + 0x2af8);
+    lineStringIds[2] = (short)(genderStringOffset + 0x3a98 + companionCreationMenu->hairstyles_dac_[gender]);
+    lineStringIds[3] = (short)(companionCreationMenu->hairColors_dae_[gender] + 0x3e80);
+    lineStringIds[4] = (short)(genderStringOffset + 0x2ee0 + companionCreationMenu->faces_da6_[gender]);
+    lineStringIds[5] = (short)(companionCreationMenu->skinColors_daa_[gender] + 0x36b0);
+    lineStringIds[6] = (short)(companionCreationMenu->eyeColors_da8_[gender] + 0x32c8);
+    memset(companionCreationMenu->pTextBuffer_f8_, 0, 0x800);
 
-    for (int var5 = 0; var5 < var0->furthestSteps_da0_[var0->gender_da3_]; var5++) {
-        if (var5 == var0->step_c58_ - 1)
-            AppendTextColorTag_02041e70(var0->pTextBuffer_f8_, 14);
+    for (int i = 0; i < companionCreationMenu->furthestSteps_da0_[companionCreationMenu->gender_da3_]; i++) {
+        if (i == companionCreationMenu->step_c58_ - 1)
+            AppendTextColorTag_02041e70(companionCreationMenu->pTextBuffer_f8_, 14);
         else
-            AppendTextColorTag_02041e70(var0->pTextBuffer_f8_, 15);
-        if (var5 < 7) {
-            short var6 = var4[var5];
-            AppendXOffsetTag_02041acc(var0->pTextBuffer_f8_, (10 - func_020d2ff0((const char*)((int)((StringList*)(&var0->stringList_e0_))->GetString(var6)))) * 5);
-            AppendText_02042058(var0->pTextBuffer_f8_, (const char*)((int)((StringList*)(&var0->stringList_e0_))->GetString(var6)));
-            AppendText_02042058(var0->pTextBuffer_f8_, (const char*)((int)((StringList*)(&var0->stringList_e0_))->GetString(0x4273)));
-        } else if (var5 == 7) {
-            if (CompareStrings_020d3018(var0->names_d74_[var0->gender_da3_], (const char*)((int)((StringList*)(&var0->stringList_e0_))->GetString(0x4272))) == 0) {
-                AppendText_02042058(var0->pTextBuffer_f8_, (const char*)((int)((StringList*)(&var0->stringList_e0_))->GetString(0x4274)));
+            AppendTextColorTag_02041e70(companionCreationMenu->pTextBuffer_f8_, 15);
+        if (i < 7) {
+            short stringId = lineStringIds[i];
+            AppendXOffsetTag_02041acc(companionCreationMenu->pTextBuffer_f8_, (10 - func_020d2ff0((const char*)((int)((StringList*)(&companionCreationMenu->stringList_e0_))->GetString(stringId)))) * 5);
+            AppendText_02042058(companionCreationMenu->pTextBuffer_f8_, (const char*)((int)((StringList*)(&companionCreationMenu->stringList_e0_))->GetString(stringId)));
+            AppendText_02042058(companionCreationMenu->pTextBuffer_f8_, (const char*)((int)((StringList*)(&companionCreationMenu->stringList_e0_))->GetString(0x4273)));
+        } else if (i == 7) {
+            if (CompareStrings_020d3018(companionCreationMenu->names_d74_[companionCreationMenu->gender_da3_], (const char*)((int)((StringList*)(&companionCreationMenu->stringList_e0_))->GetString(0x4272))) == 0) {
+                AppendText_02042058(companionCreationMenu->pTextBuffer_f8_, (const char*)((int)((StringList*)(&companionCreationMenu->stringList_e0_))->GetString(0x4274)));
             } else {
-                char var7[11] = {};
-                memcpy(var7, var0->names_d74_[var0->gender_da3_], sizeof(var7));
-                char var8[3] = {};
-                for (int var9 = 1; var9 < 5; var9++) {
-                    memcpy(var8, &var7[var9 * 2], 2);
-                    if (memcmp(var8, data_ov023_021fcd20, 2) == 0) {
-                        memset(&var7[var9 * 2], 0, sizeof(var7) - var9 * 2);
+                char name[11] = {};
+                memcpy(name, companionCreationMenu->names_d74_[companionCreationMenu->gender_da3_], sizeof(name));
+                char nameCharacter[3] = {};
+                for (int j = 1; j < 5; j++) {
+                    memcpy(nameCharacter, &name[j * 2], 2);
+                    if (memcmp(nameCharacter, data_ov023_021fcd20, 2) == 0) {
+                        memset(&name[j * 2], 0, sizeof(name) - j * 2);
                         break;
                     }
                 }
-                AppendXOffsetTag_02041acc(var0->pTextBuffer_f8_, (10 - func_020d2ff0(var7)) * 5);
-                AppendText_02042058(var0->pTextBuffer_f8_, var7);
+                AppendXOffsetTag_02041acc(companionCreationMenu->pTextBuffer_f8_, (10 - func_020d2ff0(name)) * 5);
+                AppendText_02042058(companionCreationMenu->pTextBuffer_f8_, name);
             }
         }
     }
-    SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)&var0->windowManagers_1f8_[0], 0, (int)var0->pTextBuffer_f8_, 0);
-    var0->flags_d9c_ &= ~0x100;
+    SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)&companionCreationMenu->windowManagers_1f8_[0], 0, (int)companionCreationMenu->pTextBuffer_f8_, 0);
+    companionCreationMenu->flags_d9c_ &= ~0x100;
 }
 #else
 #include <globaldefs.h>
@@ -83,57 +83,57 @@ extern "C" int func_020420e8(void*, int);
 struct TextWindowManager_0205d5d0;
 extern "C" int SetTextWindowText_0205d5d0(TextWindowManager_0205d5d0*, int, int, int, unsigned char);
 
-// USA: func_ov023_021d9a6c
-extern "C" ARM void func_ov023_021d9a6c(char* arg0) {
-    int var10 = *(int*)(arg0 + 0xd9c);
-    if (!(var10 & 0x100)) return;
+// USA: RefreshCompanionCreationSummaryText_ov023_021d9a6c
+extern "C" ARM void RefreshCompanionCreationSummaryText_ov023_021d9a6c(char* menu) {
+    int flags = *(int*)(menu + 0xd9c);
+    if (!(flags & 0x100)) return;
 
-    if (*(signed char*)(arg0 + 0xc58) >= 0xb) {
-        *(int*)(arg0 + 0xd9c) = var10 & ~0x100;
+    if (*(signed char*)(menu + 0xc58) >= 0xb) {
+        *(int*)(menu + 0xd9c) = flags & ~0x100;
         return;
     }
 
-    unsigned char var11 = *(unsigned char*)(arg0 + 0xda3);
-    char* var12 = *(char**)(arg0 + 0xf8);
-    char* var13 = arg0 + var11;
-    short var14 = (short)(var11 * 100);
+    unsigned char gender = *(unsigned char*)(menu + 0xda3);
+    char* textBuffer = *(char**)(menu + 0xf8);
+    char* genderBase = menu + gender;
+    short genderStringOffset = (short)(gender * 100);
 
-    short var15[7];
-    var15[0] = (short)(var14 + 0x2710);
-    var15[1] = (short)(*(unsigned char*)(var13 + 0xda4) + 0x2af8);
-    var15[2] = (short)(var14 + 0x3a98 + *(unsigned char*)(var13 + 0xdac));
-    var15[3] = (short)(*(unsigned char*)(var13 + 0xdae) + 0x3e80);
-    var15[4] = (short)(var14 + 0x2ee0 + *(unsigned char*)(var13 + 0xda6));
-    var15[5] = (short)(*(unsigned char*)(var13 + 0xdaa) + 0x36b0);
-    var15[6] = (short)(*(unsigned char*)(var13 + 0xda8) + 0x32c8);
+    short lineStringIds[7];
+    lineStringIds[0] = (short)(genderStringOffset + 0x2710);
+    lineStringIds[1] = (short)(*(unsigned char*)(genderBase + 0xda4) + 0x2af8);
+    lineStringIds[2] = (short)(genderStringOffset + 0x3a98 + *(unsigned char*)(genderBase + 0xdac));
+    lineStringIds[3] = (short)(*(unsigned char*)(genderBase + 0xdae) + 0x3e80);
+    lineStringIds[4] = (short)(genderStringOffset + 0x2ee0 + *(unsigned char*)(genderBase + 0xda6));
+    lineStringIds[5] = (short)(*(unsigned char*)(genderBase + 0xdaa) + 0x36b0);
+    lineStringIds[6] = (short)(*(unsigned char*)(genderBase + 0xda8) + 0x32c8);
 
-    memset(var12, 0, 0x960);
+    memset(textBuffer, 0, 0x960);
 
-    int var16;
-    for (var16 = 0; var16 < *(signed char*)(arg0 + *(unsigned char*)(arg0 + 0xda3) + 0xda0); var16++) {
-        signed char var17 = *(signed char*)(arg0 + 0xc58);
-        int var18 = 15;
-        if (var16 == var17 - 1) var18 = 14;
-        AppendTextColorTag_02041e70(var12, var18);
+    int i;
+    for (i = 0; i < *(signed char*)(menu + *(unsigned char*)(menu + 0xda3) + 0xda0); i++) {
+        signed char step = *(signed char*)(menu + 0xc58);
+        int colorIndex = 15;
+        if (i == step - 1) colorIndex = 14;
+        AppendTextColorTag_02041e70(textBuffer, colorIndex);
 
-        if (var16 < 7) {
-            short var19 = var15[var16];
-            AppendXPositionTag_02041a28(var12, 0x32 - func_020420e8((void*)((int)((StringList*)((Struct_0201099c_3*)(arg0 + 0xe0)))->GetString(var19)), 0));
-            AppendText_02042058(var12, (const char*)((int)((StringList*)((Struct_0201099c_3*)(arg0 + 0xe0)))->GetString(var19)));
-            AppendText_02042058(var12, (const char*)((int)((StringList*)((Struct_0201099c_3*)(arg0 + 0xe0)))->GetString(0x4273)));
-        } else if (var16 == 7) {
-            char* var20 = (*(char***)(arg0 + 0xdb0))[*(unsigned char*)(arg0 + 0xda3)];
-            if (*(signed char*)var20 != 0) {
-                AppendXPositionTag_02041a28(var12, 0x32 - func_020420e8(var20, 0));
-                AppendText_02042058(var12, var20);
+        if (i < 7) {
+            short stringId = lineStringIds[i];
+            AppendXPositionTag_02041a28(textBuffer, 0x32 - func_020420e8((void*)((int)((StringList*)((Struct_0201099c_3*)(menu + 0xe0)))->GetString(stringId)), 0));
+            AppendText_02042058(textBuffer, (const char*)((int)((StringList*)((Struct_0201099c_3*)(menu + 0xe0)))->GetString(stringId)));
+            AppendText_02042058(textBuffer, (const char*)((int)((StringList*)((Struct_0201099c_3*)(menu + 0xe0)))->GetString(0x4273)));
+        } else if (i == 7) {
+            char* name = (*(char***)(menu + 0xdb0))[*(unsigned char*)(menu + 0xda3)];
+            if (*(signed char*)name != 0) {
+                AppendXPositionTag_02041a28(textBuffer, 0x32 - func_020420e8(name, 0));
+                AppendText_02042058(textBuffer, name);
             } else {
-                AppendText_02042058(var12, (const char*)((int)((StringList*)((Struct_0201099c_3*)(arg0 + 0xe0)))->GetString(0x4274)));
+                AppendText_02042058(textBuffer, (const char*)((int)((StringList*)((Struct_0201099c_3*)(menu + 0xe0)))->GetString(0x4274)));
             }
         }
     }
 
-    SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)(arg0 + 0x1f8), 0, (int)var12, 0, 0);
-    *(int*)(arg0 + 0xd9c) &= ~0x100;
+    SetTextWindowText_0205d5d0((TextWindowManager_0205d5d0*)(menu + 0x1f8), 0, (int)textBuffer, 0, 0);
+    *(int*)(menu + 0xd9c) &= ~0x100;
 }
 
 #endif

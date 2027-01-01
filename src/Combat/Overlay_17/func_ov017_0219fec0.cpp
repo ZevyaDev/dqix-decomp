@@ -18,21 +18,21 @@ extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigne
 
 extern AllocatorUnion gMainHeap_02114e20;
 
-// USA: func_ov017_0219fec0
-extern "C" ARM void func_ov017_0219fec0(void*) {
+// USA: RecreateActiveZoneAllocators_ov017_0219fec0
+extern "C" ARM void RecreateActiveZoneAllocators_ov017_0219fec0(void*) {
 	GetZone3D_02012fe4();
-	struct ActiveZone_020fdd44* var0 = GetActiveZones_02027ca4();
-	struct ActiveZone_02028bac* var1 = GetActiveZoneByIndex_02028bac((struct ActiveZone_02028bac*)var0, 0);
-	ResetActiveZone_020289c4((struct ActiveZone_020288e0*)var1);
-	void* var2 = (void*)(*(SafeAllocator**)((unsigned char*)var1 + 0x10))->GetSignedAllocator();
-	if (var2) {
-		(*(SafeAllocator**)((unsigned char*)var1 + 0x10))->Destroy();
-		func_02012da4(&gMainHeap_02114e20, var2);
+	struct ActiveZone_020fdd44* activeZones = GetActiveZones_02027ca4();
+	struct ActiveZone_02028bac* firstActiveZone = GetActiveZoneByIndex_02028bac((struct ActiveZone_02028bac*)activeZones, 0);
+	ResetActiveZone_020289c4((struct ActiveZone_020288e0*)firstActiveZone);
+	void* previousHeapBlock = (void*)(*(SafeAllocator**)((unsigned char*)firstActiveZone + 0x10))->GetSignedAllocator();
+	if (previousHeapBlock) {
+		(*(SafeAllocator**)((unsigned char*)firstActiveZone + 0x10))->Destroy();
+		func_02012da4(&gMainHeap_02114e20, previousHeapBlock);
 	}
-	for (int var3 = 0; var3 < 4; var3++) {
-		struct ActiveZone_02028bac* var4 = GetActiveZoneByIndex_02028bac((struct ActiveZone_02028bac*)var0, var3);
-		void* var5 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x28a0);
-		SafeAllocator* var6 = *(SafeAllocator**)((unsigned char*)var4 + 0x10);
-		var6->CreateTypeA(var5, 0x28a0);
+	for (int i = 0; i < 4; i++) {
+		struct ActiveZone_02028bac* activeZone = GetActiveZoneByIndex_02028bac((struct ActiveZone_02028bac*)activeZones, i);
+		void* heapBlock = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x28a0);
+		SafeAllocator* monsterAllocator = *(SafeAllocator**)((unsigned char*)activeZone + 0x10);
+		monsterAllocator->CreateTypeA(heapBlock, 0x28a0);
 	}
 }

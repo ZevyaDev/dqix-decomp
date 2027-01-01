@@ -35,35 +35,35 @@ struct Struct_ov003_0217cd24 {
     SafeAllocator spriteAllocator_b8_;
 };
 
-// USA: func_ov003_0217cd24
-extern "C" ARM void func_ov003_0217cd24(void* arg0, SafeAllocator* arg1) {
-    if (arg1 == 0) return;
-    struct Struct_ov003_0217cd24* var0 = (struct Struct_ov003_0217cd24*)arg0;
+// USA: AllocateRoomSelectMenuBuffers_ov003_0217cd24
+extern "C" ARM void AllocateRoomSelectMenuBuffers_ov003_0217cd24(void* roomSelectMenuAddress, SafeAllocator* allocator) {
+    if (allocator == 0) return;
+    struct Struct_ov003_0217cd24* roomSelectMenu = (struct Struct_ov003_0217cd24*)roomSelectMenuAddress;
 
-    var0->pAllocator_a0_ = arg1;
-    var0->pWindowManager_90_ = var0->pAllocator_a0_->Allocate(0xbc);
-    var0->pBGLayers_94_ = var0->pAllocator_a0_->Allocate(0x40);
-    var0->pTextWindow_98_ = var0->pAllocator_a0_->Allocate(0xe0);
-    InitTextWindowManager_0205cfd4((struct TextWindowManager_0205cfd4*)var0->pWindowManager_90_);
+    roomSelectMenu->pAllocator_a0_ = allocator;
+    roomSelectMenu->pWindowManager_90_ = roomSelectMenu->pAllocator_a0_->Allocate(0xbc);
+    roomSelectMenu->pBGLayers_94_ = roomSelectMenu->pAllocator_a0_->Allocate(0x40);
+    roomSelectMenu->pTextWindow_98_ = roomSelectMenu->pAllocator_a0_->Allocate(0xe0);
+    InitTextWindowManager_0205cfd4((struct TextWindowManager_0205cfd4*)roomSelectMenu->pWindowManager_90_);
 
-    for (int var1 = 0; var1 < 2; var1++) {
-        ((BGLayer*)((struct BGLayer_02020cb8*)((char*)var0->pBGLayers_94_ + var1 * 0x20)))->Reset();
+    for (int i = 0; i < 2; i++) {
+        ((BGLayer*)((struct BGLayer_02020cb8*)((char*)roomSelectMenu->pBGLayers_94_ + i * 0x20)))->Reset();
     }
-    for (int var2 = 0; var2 < 1; var2++) {
-        InitTextWindow_0204c684((char*)var0->pTextWindow_98_ + var2 * 0xe0);
+    for (int i = 0; i < 1; i++) {
+        InitTextWindow_0204c684((char*)roomSelectMenu->pTextWindow_98_ + i * 0xe0);
     }
 
-    var0->pMetatiles_34_ = var0->pAllocator_a0_->Allocate(0x118);
-    var0->pSpriteList_38_ = var0->pAllocator_a0_->Allocate(8);
+    roomSelectMenu->pMetatiles_34_ = roomSelectMenu->pAllocator_a0_->Allocate(0x118);
+    roomSelectMenu->pSpriteList_38_ = roomSelectMenu->pAllocator_a0_->Allocate(8);
 
-    for (int var3 = 0; var3 < 7; var3++) {
-        ((OBJSpriteSet::Metatile*)((struct Metatile_02043368_2*)((char*)var0->pMetatiles_34_ + var3 * 0x28)))->Reset();
+    for (int i = 0; i < 7; i++) {
+        ((OBJSpriteSet::Metatile*)((struct Metatile_02043368_2*)((char*)roomSelectMenu->pMetatiles_34_ + i * 0x28)))->Reset();
     }
-    ((OBJSpriteSet::List*)((struct SpriteList_02043368*)var0->pSpriteList_38_))->Reset();
+    ((OBJSpriteSet::List*)((struct SpriteList_02043368*)roomSelectMenu->pSpriteList_38_))->Reset();
 
-    void* var4 = var0->pAllocator_a0_->Allocate(0x800);
-    var0->stringAllocator_a4_.CreateTypeA(var4, 0x800);
+    void* stringBlock = roomSelectMenu->pAllocator_a0_->Allocate(0x800);
+    roomSelectMenu->stringAllocator_a4_.CreateTypeA(stringBlock, 0x800);
 
-    void* var5 = var0->pAllocator_a0_->Allocate(0x400);
-    var0->spriteAllocator_b8_.CreateTypeA(var5, 0x400);
+    void* spriteBlock = roomSelectMenu->pAllocator_a0_->Allocate(0x400);
+    roomSelectMenu->spriteAllocator_b8_.CreateTypeA(spriteBlock, 0x400);
 }

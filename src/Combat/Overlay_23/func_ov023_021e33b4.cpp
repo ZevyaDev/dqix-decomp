@@ -186,7 +186,7 @@ extern "C" void InitEquipMenuYesNoWindow_ov005_02159c24(Struct_ov005_02159c24*, 
 extern "C" {
 void LoadCommonFieldResources_ov017_0219ba0c(GameResources* gameResources, int isIconsOnly);
 void func_ov005_02153ba4(void* arg0);
-void func_ov005_02153954(void* arg0, SafeAllocator* arg1, void* arg2);
+void AllocateEquipMenuUIBuffers_ov005_02153954(void* equipMenuUI, SafeAllocator* menuAllocator, void* fieldIconAllocator);
 void func_ov004_02154da8(void* arg0, void* arg1, unsigned int arg2);
 void InitEquipMenuUITextureArenas_ov005_02153b20(void* equipMenuUI);
 int LoadEquipMenuUI_ov005_0215436c(void* equipMenuUI);
@@ -200,7 +200,7 @@ void LoadLayout_ov023_021e20f0(void* layout, void* allocator, void* fileData, un
 void func_ov023_021e3d3c(void* arg0, int arg1, int arg2);
 int StartCharacterModelLoad_ov023_021e5974(void* characterModel, void* memberData, int memberIndex, int arg3, int isReloadForced);
 void ConvertEquipMenuMemberTexts_ov023_021e49a4(Struct_ov023_021e33b4* equipMenu);
-void func_ov023_021e2ce8(int arg0, void* arg1);
+void LoadEquipMenuVocationIcon_ov023_021e2ce8(int memberIndex, void* spriteSet);
 }
 
 // USA: LoadEquipMenu_ov023_021e33b4
@@ -258,7 +258,7 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
             {
                 equipMenu->pEquipMenuUI_0_ = equipMenu->pMenuAllocator_10_->Allocate(BATTLE_SIZE_021e33b4);
                 func_ov005_02153ba4(equipMenu->pEquipMenuUI_0_);
-                func_ov005_02153954(equipMenu->pEquipMenuUI_0_, equipMenu->pMenuAllocator_10_, equipMenu->pFieldIconAllocator_c_);
+                AllocateEquipMenuUIBuffers_ov005_02153954(equipMenu->pEquipMenuUI_0_, equipMenu->pMenuAllocator_10_, equipMenu->pFieldIconAllocator_c_);
 #if defined(jpn)
                 func_ov005_02154da8((Struct_ov005_02154da8_2*)equipMenu->pEquipMenuUI_0_, (int)fileData, fileSize);
 #else
@@ -461,7 +461,7 @@ extern "C" ARM void LoadEquipMenu_ov023_021e33b4(Struct_ov023_021e33b4* equipMen
         func_ov023_021e3d3c(equipMenu->layout_d4_, 0x1b, 1);
         func_ov023_021e3d3c(equipMenu->layout_d4_, 0x20, 1);
 #if !defined(jpn)
-        func_ov023_021e2ce8(equipMenu->memberIndex_4fc_, equipMenu->pSpriteSet_c8_);
+        LoadEquipMenuVocationIcon_ov023_021e2ce8(equipMenu->memberIndex_4fc_, equipMenu->pSpriteSet_c8_);
 #endif
         SetEquipMenuState_ov023_021e33a0((char*)equipMenu, equipMenu->mode_4e5_);
         equipMenu->step_4e4_ = 0;

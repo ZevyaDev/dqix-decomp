@@ -56,7 +56,7 @@ extern "C" void UpdateAnchoredBattleCamera_ov000_0216d50c(void*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void PlayJingle_0209c6d8(void*, int);
 extern "C" void UpdateFollowedTreasureMap_020117cc(char*, DetailedTreasureMapData*);
-extern "C" void func_ov023_021ed988(char*, int);
+extern "C" void FadeOutLegacyMapBosses_ov023_021ed988(char*, int);
 extern "C" Struct_ov023_021ef6f4_2* FindActionData_02079e2c(char*, int);
 extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 extern "C" {
@@ -219,7 +219,7 @@ extern "C" ARM int UpdateBattleEndLegacyMapBossPhase_ov023_021ef6f4(Struct_ov023
             else phaseState->state_0_ = 11;
         }
     } else if (phaseState->state_0_ == 8) {
-        func_ov023_021ed988((char*)battleScene, 1500);
+        FadeOutLegacyMapBosses_ov023_021ed988((char*)battleScene, 1500);
         treasureMap->UpdateFollowingCompletion(false, battleScene->turnCount_58cc_);
         UpdateFollowedTreasureMap_020117cc((char*)gameState, treasureMap);
         StoreFollowedTreasureMap_02011744(gameState);

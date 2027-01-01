@@ -8,7 +8,7 @@ enum { Enum_ov017_0219735c_17592 = 0x44b8 };
 
 struct Struct_ov017_021972f8 {
     unsigned short recentBattleIds_0_[4];
-    unsigned char unknown_8_;
+    unsigned char nextSlot_8_;
 };
 
 // USA: func_ov017_0219735c

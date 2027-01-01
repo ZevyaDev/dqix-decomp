@@ -10,7 +10,7 @@ struct Struct_ov024_021fa7ec_7 {
     struct Struct_ov024_021fb460* pCurrentStats_138_;
 };
 
-// USA: func_ov024_021fb460
-extern "C" ARM int func_ov024_021fb460(struct Struct_ov024_021fa7ec_7* arg0) {
-    return (arg0->pCurrentStats_138_->statusFlags_14_ & 0x10000) != 0;
+// USA: HasSpellResistanceBuff_ov024_021fb460
+extern "C" ARM int HasSpellResistanceBuff_ov024_021fb460(struct Struct_ov024_021fa7ec_7* combatant) {
+    return (combatant->pCurrentStats_138_->statusFlags_14_ & 0x10000) != 0;
 }

@@ -14,7 +14,7 @@ struct TextWindowManager_0205d6a0;
 extern "C" void CloseTextWindows_0205d6a0(struct TextWindowManager_0205d6a0* windowManager, int isAll);
 
 struct Struct_ov000_0217c908;
-extern "C" int func_ov000_0217f910(struct Struct_ov000_0217c908* arg0);
+extern "C" int CountShownLivingPartyMemberPanels_ov000_0217f910(struct Struct_ov000_0217c908* battleUI);
 extern "C" int func_ov000_0217f3e4(struct Struct_ov000_0217c908* arg0);
 extern "C" void UpdatePartyCommandMenu_ov000_0217cb5c(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
 extern "C" void UpdateBattleMiscMenu_ov000_0217ce24(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount);
@@ -47,7 +47,7 @@ struct Struct_ov000_0217c908 {
 
 // USA: UpdateBattleMenu_ov000_0217c908
 extern "C" ARM void UpdateBattleMenu_ov000_0217c908(struct Struct_ov000_0217c908* battleUI, int panelCount, int enemyTargetCount) {
-    if (func_ov000_0217f910(battleUI) == 0) {
+    if (CountShownLivingPartyMemberPanels_ov000_0217f910(battleUI) == 0) {
         CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)battleUI->windowManager_188_, 1);
         return;
     }

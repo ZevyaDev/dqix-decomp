@@ -25,7 +25,7 @@ extern "C" ARM void* FindMenuObjectById_ov023_021f6880(void* objectList, int id)
 extern "C" ARM void* func_ov011_021845f8(void* arg0, int arg1);
 
 struct Struct_ov011_02185b10_3;
-extern "C" ARM int func_ov023_021f9ec8(struct Struct_ov011_02185b10_3* arg0, void* arg1, int arg2, int arg3, int arg4);
+extern "C" ARM int InitMenuObjectMover_ov023_021f9ec8(struct Struct_ov011_02185b10_3* objectMover, void* menu, int id, int heapId, int moveCount);
 
 struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
@@ -55,7 +55,7 @@ extern "C" ARM int func_ov011_02185b10(struct Struct_ov011_02185b10_2* arg0) {
     var6.unknown_0_ = &data_ov024_021fe910;
     memcpy(var5, &var6, sizeof(var6));
 
-    if (func_ov023_021f9ec8((struct Struct_ov011_02185b10_3*)var5, var0, 0xffff, var2, var3) == 0) return 0;
+    if (InitMenuObjectMover_ov023_021f9ec8((struct Struct_ov011_02185b10_3*)var5, var0, 0xffff, var2, var3) == 0) return 0;
 
     AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)var1, (struct MenuObject_ov004_0215c30c_2*)var5);
     return 1;

@@ -7,8 +7,8 @@
 #endif
 struct Struct_ov017_02195760 { char unknown_0_[POINTER_OFFSET]; unsigned char* pJoinRecord_41c_; };
 
-// USA: func_ov017_02195760
-extern "C" ARM int func_ov017_02195760(unsigned char* arg0) {
-	Struct_ov017_02195760* var0 = (Struct_ov017_02195760*)(arg0 + 0x4000);
-	return var0->pJoinRecord_41c_[0] == 0;
+// USA: IsJoinRecordClear_ov017_02195760
+extern "C" ARM int IsJoinRecordClear_ov017_02195760(unsigned char* gameResources) {
+	Struct_ov017_02195760* joinRecordHolder = (Struct_ov017_02195760*)(gameResources + 0x4000);
+	return joinRecordHolder->pJoinRecord_41c_[0] == 0;
 }

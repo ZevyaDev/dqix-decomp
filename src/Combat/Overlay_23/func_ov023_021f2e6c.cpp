@@ -67,7 +67,7 @@ extern "C" void StartMessage_0204500c(void* window, char* text, int isDrawnOnBG,
 extern "C" void SetQuestItemSteal_ov000_0215fa70(void* battle, short stealQuestId, short stealMonsterId, short stolenItemId);
 extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
-extern "C" int func_ov023_021ed92c(void);
+extern "C" int AreAllPartyMembersDead_ov023_021ed92c(void);
 struct Struct_ov023_021eeaac_2;
 extern "C" void ResetBattleEndPhaseState_ov023_021eefac(Struct_ov023_021eeaac_2*);
 struct Struct_020d784c;
@@ -229,7 +229,7 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
         if (IsLocalWirelessGuest_0202c540(func_0202ae18()) != 0) {
             return 0xf;
         }
-        if (func_ov023_021ed92c() != 0 && *(short*)(*(char**)(battleScene + Enum_ov023_021f2e6c_668) + 0x8e4a) == 0) {
+        if (AreAllPartyMembersDead_ov023_021ed92c() != 0 && *(short*)(*(char**)(battleScene + Enum_ov023_021f2e6c_668) + 0x8e4a) == 0) {
             return 0xf;
         }
         int acceptedQuestCount = questManager->acceptedQuestCount_0_;
@@ -333,7 +333,7 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
         int acceptedQuestCount = questManager->acceptedQuestCount_0_;
         int isFound = 0;
         for (short i = *(short*)(battleScene + Enum_ov023_021f2e6c_21900) + 1; i < acceptedQuestCount; i++) {
-            if (IsLocalWirelessGuest_0202c540(func_0202ae18()) != 0 || func_ov023_021ed92c() != 0) {
+            if (IsLocalWirelessGuest_0202c540(func_0202ae18()) != 0 || AreAllPartyMembersDead_ov023_021ed92c() != 0) {
                 if (*(short*)(*(char**)(battleScene + Enum_ov023_021f2e6c_668) + 0x8e4a) != acceptedQuests[i].idAndFlags_0_.questId_0_0_) {
                     continue;
                 }

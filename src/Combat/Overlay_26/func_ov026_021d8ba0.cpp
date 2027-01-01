@@ -203,7 +203,7 @@ extern "C" void ClearDelayedStartAnimations_ov000_021637c8(void*);
 
 extern "C" {
 int* func_0202ae18();
-void func_ov026_021d8aac( BattleScene_ov000_02160da0*, int arg1, int arg2);
+void SelectBattleCameraPreset_ov026_021d8aac( BattleScene_ov000_02160da0*, int turnCount, int unwinnableBattleKind);
 void ClearCommandAndEnemyNameTexts_ov000_02181608(void*);
 void ResetBattleCommandWindows_ov000_0218048c(void*);
 void UpdateAllCombatantStatusDisplays_ov000_02162cbc( BattleScene_ov000_02160da0*);
@@ -241,7 +241,7 @@ void StartMessage_0204500c(Struct_ov023_021f4c04*, void*, int, int);
 int IsBattleStateSent_ov026_021d8a40();
 void AddPendingMembersToBattle_ov026_021dce34(int, BattleScene_ov000_02160da0*, Struct_ov000_02161e30*, Struct_ov000_0217e870_2*, void*, void*, void*, void*, void*, void*, void*, void*);
 void StartBattleOpeningMessage_ov026_021dd8a8(Struct_ov000_02161e30*, Struct_ov000_0217e870_2*);
-void func_ov000_0217fbf4(void*, int);
+void ActivatePartyMemberPanelMenus_ov000_0217fbf4(void*, int);
 void ClearMessageParams_02046380(Struct_ov023_021f4c04*);
 void InitEnemyNoun_020e4ce8(void*, char*, int);
 void RefreshPartyMemberPanelHPAndMP_ov000_0216258c( BattleScene_ov000_02160da0*);
@@ -542,7 +542,7 @@ extern "C" ARM void UpdateBattleCommandState_ov026_021d8ba0(BattleScene_ov000_02
     }
     {
         int var50 = battle->turnCount_8e20_;
-        func_ov026_021d8aac(battleScene, var50, GetUnwinnableBattleKind_ov000_0215fc60((char*)battle));
+        SelectBattleCameraPreset_ov026_021d8aac(battleScene, var50, GetUnwinnableBattleKind_ov000_0215fc60((char*)battle));
     }
     if (gameResources->unknown_42e2_ != 0 && backgroundLoader->GetNumQueuedTasks() == 0) {
         SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x2000000);
@@ -955,7 +955,7 @@ state1:
             battleScene->isOpeningMessagePending_eb5_ = 0;
         }
         if (battleScene->unknown_772f_ & (messageWindow->unknown_998_ == 0)) {
-            func_ov000_0217fbf4(battleScene->unknown_3760_, -1);
+            ActivatePartyMemberPanelMenus_ov000_0217fbf4(battleScene->unknown_3760_, -1);
             battleScene->unknown_772f_ = 0;
         }
         RefreshChangedPartyMemberPanels_ov000_02174514(battleScene->unknown_3760_);

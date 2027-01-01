@@ -11,7 +11,7 @@ extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg
 #endif
 
 extern "C" int UpdateTextWindowManager_0205d0e0(void* windowManager, int ticks);
-extern "C" void func_ov017_0219a644(void* arg0, int arg1);
+extern "C" void ResetPartyTrickWindowPalettes_ov017_0219a644(void* gameResources, int arg1);
 
 struct Struct_ov017_021d6448 { short tileValues_0_[4]; };
 struct Struct_ov017_021d6444 { unsigned char windowIds_0_[4]; };
@@ -79,5 +79,5 @@ extern "C" ARM void OpenPartyTrickWindows_ov017_0219a388(unsigned char* gameReso
 
         UpdateTextWindowManager_0205d0e0(windowManager, gameState->GetTickCount());
     }
-    func_ov017_0219a644(gameResources, 0xff);
+    ResetPartyTrickWindowPalettes_ov017_0219a644(gameResources, 0xff);
 }

@@ -93,7 +93,7 @@ extern "C" void UpdateAnchoredBattleCamera_ov000_0216d50c(void*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void PlayJingle_0209c6d8(void*, int);
 extern "C" void UpdateFollowedTreasureMap_020117cc(char*, DetailedTreasureMapData*);
-extern "C" void func_ov023_021ed988(char*, int);
+extern "C" void FadeOutLegacyMapBosses_ov023_021ed988(char*, int);
 extern "C" Struct_ov023_021ef524_2* FindActionData_02079e2c(char*, int);
 extern "C" {
 void* func_0202ae18();
@@ -231,7 +231,7 @@ extern "C" ARM int func_ov023_021ef524(Struct_ov023_021ef524_3* arg0) {
             else var1->state_0_ = 11;
         }
     } else if (var1->state_0_ == 8) {
-        func_ov023_021ed988((char*)arg0, 1500);
+        FadeOutLegacyMapBosses_ov023_021ed988((char*)arg0, 1500);
         var4->UpdateFollowingCompletion(false, arg0->unknown_5abc_);
         UpdateFollowedTreasureMap_020117cc((char*)var0, var4);
         StoreFollowedTreasureMap_02011744(var0);

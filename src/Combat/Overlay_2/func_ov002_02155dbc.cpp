@@ -11,9 +11,9 @@ struct TextWindowManager_0205d274;
 struct YesNoWindow_020e28dc;
 struct YesNoWindow_020e2794_2;
 #if defined(jpn)
-extern "C" void func_ov023_021e7868(void *arg0);
+extern "C" void DrawPlayerInfoPanel_ov023_021e761c(void *panel);
 #else
-extern "C" void func_ov023_021e761c(void *arg0);
+extern "C" void DrawPlayerInfoPanel_ov023_021e761c(void *panel);
 #endif
 extern "C" void DrawAccoladeDisplay_ov023_021eb4b8(void *display);
 extern "C" void DrawSkillPointAllocationWindows_ov013_02184a58(void *allocationWindows);
@@ -40,9 +40,9 @@ extern "C" void DrawBagSortWindowSprites_ov002_0215b138(void *menu);
 extern "C" ARM void DrawFieldMenu_ov002_02155dbc(char *menu) {
     if (*(unsigned char *) (menu + 0x1000 + LOW_REGION(0xb87, 0xcc3)) != 0) {
 #if defined(jpn)
-        func_ov023_021e7868(menu + 0x18 + 0x800);
+        DrawPlayerInfoPanel_ov023_021e761c(menu + 0x18 + 0x800);
 #else
-        func_ov023_021e761c(menu + 0xb4 + 0x800);
+        DrawPlayerInfoPanel_ov023_021e761c(menu + 0xb4 + 0x800);
 #endif
     }
     if (*(void **) (menu + 0x2000 + LOW_REGION(0x298, 0x468)) != NULL) {

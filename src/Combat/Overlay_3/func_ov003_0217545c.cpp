@@ -7,40 +7,40 @@ extern "C" int IsTextWindowReady_0204c7cc(unsigned char* textWindow);
 extern "C" void GetConfirmCancelButtonSpans_ov003_02173f08(char* confirmX, char* cancelX, char* confirmWidth, char* cancelWidth);
 extern "C" void DrawShopMetatileAt_ov003_0217585c(void* shop, int x, int y, int metatileIndex, unsigned char destinationObjIndex);
 
-// USA: func_ov003_0217545c
-extern "C" ARM void func_ov003_0217545c(void* arg0) {
-	struct MenuLayout_0207fdcc_2* var0;
-	struct TextWindow_0207fdcc* var1;
-	short var2;
-	short var3;
-	char var4, var5, var6, var7;
-	short var8;
+// USA: DrawShopConfirmCancelButtons_ov003_0217545c
+extern "C" ARM void DrawShopConfirmCancelButtons_ov003_0217545c(void* shop) {
+	struct MenuLayout_0207fdcc_2* menuLayout;
+	struct TextWindow_0207fdcc* totalPriceWindow;
+	short tileY;
+	short tileX;
+	char confirmX, cancelX, confirmWidth, cancelWidth;
+	short buttonY;
 
 #if defined(jpn)
     enum { Enum_ov003_0217545c_2204 = 0x818 };
 #else
     enum { Enum_ov003_0217545c_2204 = 0x89c };
 #endif
-	var0 = *(struct MenuLayout_0207fdcc_2**)((char*)arg0 + Enum_ov003_0217545c_2204);
-	var1 = FindMenuLayoutWindow_02081da8(var0, 10);
-	if (var1 == NULL) return;
-	if (!IsTextWindowReady_0204c7cc((unsigned char*)var1)) return;
+	menuLayout = *(struct MenuLayout_0207fdcc_2**)((char*)shop + Enum_ov003_0217545c_2204);
+	totalPriceWindow = FindMenuLayoutWindow_02081da8(menuLayout, 10);
+	if (totalPriceWindow == NULL) return;
+	if (!IsTextWindowReady_0204c7cc((unsigned char*)totalPriceWindow)) return;
 
-	var2 = *(short*)((char*)var1 + 0xae);
-	var3 = *(short*)((char*)var1 + 0xac);
+	tileY = *(short*)((char*)totalPriceWindow + 0xae);
+	tileX = *(short*)((char*)totalPriceWindow + 0xac);
 
 #if defined(jpn)
-    var4 = 8;
-    var5 = 0x41;
+    confirmX = 8;
+    cancelX = 0x41;
 #else
-	GetConfirmCancelButtonSpans_ov003_02173f08(&var4, &var5, &var6, &var7);
+	GetConfirmCancelButtonSpans_ov003_02173f08(&confirmX, &cancelX, &confirmWidth, &cancelWidth);
 #endif
 
 	{
-		short var9 = var2 << 3;
-		var8 = (short)(var9 + 0x22);
-		short var10 = var3 << 3;
-		DrawShopMetatileAt_ov003_0217585c(arg0, var4 + var10, var8, 0x1a, 0x78);
-		DrawShopMetatileAt_ov003_0217585c(arg0, var5 + var10, var8, 0x1b, 0x7a);
+		short windowY = tileY << 3;
+		buttonY = (short)(windowY + 0x22);
+		short windowX = tileX << 3;
+		DrawShopMetatileAt_ov003_0217585c(shop, confirmX + windowX, buttonY, 0x1a, 0x78);
+		DrawShopMetatileAt_ov003_0217585c(shop, cancelX + windowX, buttonY, 0x1b, 0x7a);
 	}
 }

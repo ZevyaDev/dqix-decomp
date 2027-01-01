@@ -16,17 +16,17 @@ struct Struct_02028c14;
 extern "C" void MarkActiveZonePotOrBarrelBroken_02028c14(struct Struct_02028c14* activeZone, int potOrBarrelIndex);
 extern "C" void SetFlag_0206df6c(void* flagManager, unsigned char* flags, int flagIndex, int isSet);
 
-// USA: func_ov017_021b6174
-extern "C" ARM void func_ov017_021b6174(int arg0, int arg1, int arg2) {
-	void* var0 = GetZone3D_02012fe4();
-	void* var1 = func_0205ec34();
-	unsigned short var2 = *(unsigned short*)var0;
-	if (arg0 == var2) {
-		BreakPotOrBarrel_02017098(var0, arg1);
+// USA: SetPotOrBarrelBrokenAndLooted_ov017_021b6174
+extern "C" ARM void SetPotOrBarrelBrokenAndLooted_ov017_021b6174(int zoneId, int potOrBarrelIndex, int containerId) {
+	void* zone = GetZone3D_02012fe4();
+	void* flagManager = func_0205ec34();
+	unsigned short currentZoneId = *(unsigned short*)zone;
+	if (zoneId == currentZoneId) {
+		BreakPotOrBarrel_02017098(zone, potOrBarrelIndex);
 	}
-	struct ActiveZone_020fdd44* var3 = FindActiveZone_02028bd0(GetActiveZones_02027ca4(), arg0);
-	if (var3 != NULL) {
-		MarkActiveZonePotOrBarrelBroken_02028c14((struct Struct_02028c14*)var3, arg1);
+	struct ActiveZone_020fdd44* activeZone = FindActiveZone_02028bd0(GetActiveZones_02027ca4(), zoneId);
+	if (activeZone != NULL) {
+		MarkActiveZonePotOrBarrelBroken_02028c14((struct Struct_02028c14*)activeZone, potOrBarrelIndex);
 	}
-	SetFlag_0206df6c(var1, (unsigned char*)var1 + 0x8c, arg2 + 0x9e + 0x700, 1);
+	SetFlag_0206df6c(flagManager, (unsigned char*)flagManager + 0x8c, containerId + 0x9e + 0x700, 1);
 }

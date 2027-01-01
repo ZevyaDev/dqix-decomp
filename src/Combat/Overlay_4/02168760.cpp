@@ -6,7 +6,7 @@
 struct Struct_02011b24;
 extern "C" void MarkInRealmOfTheMighty_02011b24(struct Struct_02011b24* gameState);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
-extern "C" void func_ov017_021cf594(unsigned short, int, int);
+extern "C" void SendZoneEntry_ov017_021cf594(unsigned short, int, int);
 extern "C" void* GetZone3D_02012fe4(void);
 
 // USA: func_ov004_02168760
@@ -49,7 +49,7 @@ extern "C" ARM int func_ov004_02168760(void) {
         if (!var6) continue;
         if (GetCompanionByIndex_0200ff58(var0, var5)) continue;
         if (var6->obj3D_.GetField06() != var4) continue;
-        func_ov017_021cf594(0x1130, var5, 1);
+        SendZoneEntry_ov017_021cf594(0x1130, var5, 1);
     }
     return 0;
 }

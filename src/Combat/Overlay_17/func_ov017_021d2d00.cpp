@@ -15,18 +15,18 @@ struct Struct_ov017_021d2d00 {
     signed char protagonistObjectIndex_e_;
 };
 
-// USA: func_ov017_021d2d00
-extern "C" ARM void func_ov017_021d2d00(Struct_ov017_021d2d00* arg0, Struct_ov017_021d2d00* arg1) {
-    arg0->kind_0_ = arg1->kind_0_;
-    arg0->effectKind_1_ = arg1->effectKind_1_;
-    arg0->secondEffectKind_2_ = arg1->secondEffectKind_2_;
-    arg0->holderIndex_3_ = arg1->holderIndex_3_;
-    arg0->memberIndex_4_ = arg1->memberIndex_4_;
-    arg0->memberIndex_5_ = arg1->memberIndex_5_;
-    arg0->memberIndex_6_ = arg1->memberIndex_6_;
-    arg0->memberCount_7_ = arg1->memberCount_7_;
-    arg0->recoveryAmounts_8_ = arg1->recoveryAmounts_8_;
-    arg0->recoveryAmounts_a_ = arg1->recoveryAmounts_a_;
-    arg0->recoveryAmounts_c_ = arg1->recoveryAmounts_c_;
-    arg0->protagonistObjectIndex_e_ = arg1->protagonistObjectIndex_e_;
+// USA: CopyMemberRecovery_ov017_021d2d00
+extern "C" ARM void CopyMemberRecovery_ov017_021d2d00(Struct_ov017_021d2d00* destination, Struct_ov017_021d2d00* source) {
+    destination->kind_0_ = source->kind_0_;
+    destination->effectKind_1_ = source->effectKind_1_;
+    destination->secondEffectKind_2_ = source->secondEffectKind_2_;
+    destination->holderIndex_3_ = source->holderIndex_3_;
+    destination->memberIndex_4_ = source->memberIndex_4_;
+    destination->memberIndex_5_ = source->memberIndex_5_;
+    destination->memberIndex_6_ = source->memberIndex_6_;
+    destination->memberCount_7_ = source->memberCount_7_;
+    destination->recoveryAmounts_8_ = source->recoveryAmounts_8_;
+    destination->recoveryAmounts_a_ = source->recoveryAmounts_a_;
+    destination->recoveryAmounts_c_ = source->recoveryAmounts_c_;
+    destination->protagonistObjectIndex_e_ = source->protagonistObjectIndex_e_;
 }

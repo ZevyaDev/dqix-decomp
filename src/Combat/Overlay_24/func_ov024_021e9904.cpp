@@ -4,18 +4,18 @@
 
 struct Struct_ov024_021e9904 { char unknown_0_[0x10]; void* pBattle_10_; };
 
-// USA: func_ov024_021e9904
-extern "C" ARM int func_ov024_021e9904(struct Struct_ov024_021e9904* arg0, int arg1, int arg2, int arg3, signed char arg4) {
-    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg1);
-    if (!var0) return 0;
-    if (arg3 == 0) {
-        switch (arg4) {
+// USA: SelectMagicalMightBuffMessage_ov024_021e9904
+extern "C" ARM int SelectMagicalMightBuffMessage_ov024_021e9904(struct Struct_ov024_021e9904* actionRunner, int targetIndex, int actionData, int isLowering, signed char buff) {
+    GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
+    if (!target) return 0;
+    if (isLowering == 0) {
+        switch (buff) {
             case 2: return 0xd0;
             case 0: return 0x1b7;
             default: return 0xd1;
         }
     }
-    switch (arg4) {
+    switch (buff) {
         case -2: return 0x1b6;
         case 0: return 0x1b7;
         default: return 0x1b5;

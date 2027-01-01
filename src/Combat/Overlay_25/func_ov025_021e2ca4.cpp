@@ -19,7 +19,7 @@ extern "C" ActionActor_ov000_02160094* GetActionActor_ov000_02160094(BattleActio
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
 extern "C" void ClearCombatantMotion_ov025_021de110(void*);
 extern "C" void QueueCombatantMotion_ov025_021eee48(Struct_ov025_021dcf14_7*, Struct_ov025_021dcf14_8*);
-extern "C" int func_ov025_021df9f4(GameObject*);
+extern "C" int CanCombatantTurn_ov025_021df9f4(GameObject*);
 extern "C" void FaceGameObject_02033920(GameObject*, int, int);
 
 // USA: RunBACTApproachTargetCommand_ov025_021e2ca4
@@ -79,7 +79,7 @@ extern "C" ARM int RunBACTApproachTargetCommand_ov025_021e2ca4(Struct_ov025_021e
         motion.durationMs_a_ = moveDurationMs;
         motion.goal_c_.unknown1_0_ = fix32_Atan2(direction.x, direction.z);
         QueueCombatantMotion_ov025_021eee48(motionQueue, &motion);
-        if (func_ov025_021df9f4(targetObject)) FaceGameObject_02033920(targetObject, actor->combatantIndex_20_, 1);
+        if (CanCombatantTurn_ov025_021df9f4(targetObject)) FaceGameObject_02033920(targetObject, actor->combatantIndex_20_, 1);
     }
     return 1;
 }

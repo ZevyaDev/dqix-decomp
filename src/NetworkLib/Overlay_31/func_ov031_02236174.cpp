@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory.h"
 
-extern "C" int func_ov031_0221b158(void* arg0);
+extern "C" int CountSubnetMaskBits_ov031_0221b158(void* subnetMask);
 extern "C" void UpdateAndWriteConnectionSettings_ov031_02236570(int connectionIndex);
 
 union Struct_ov031_02236174 {
@@ -41,7 +41,7 @@ extern "C" ARM void SaveEditedConnectionSettings_ov031_02236174(void) {
 	} else {
 		VectorizedInvertedMemcpy(editedSettings->settings_0_.ipAddress_c0_, savedSettings->ipAddress_c0_, 4);
 		VectorizedInvertedMemcpy(editedSettings->settings_0_.gatewayAddress_c4_, savedSettings->gatewayAddress_c4_, 4);
-		savedSettings->subnetMaskBitCount_d0_ = func_ov031_0221b158(editedSettings->subnetMask_f0_);
+		savedSettings->subnetMaskBitCount_d0_ = CountSubnetMaskBits_ov031_0221b158(editedSettings->subnetMask_f0_);
 	}
 
 	if (editedSettings->isAutoDNSAddress_f6_ != 0) {

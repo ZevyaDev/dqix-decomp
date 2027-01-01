@@ -42,7 +42,7 @@ extern "C" int QueueQuestSummaryLoad_02095e90(Struct_02095e90*, SafeAllocator*);
 extern "C" int FinishQuestSummaryLoad_02095ee0(Struct_02095ee0*);
 extern "C" void BuildQuestLists_ov004_02166198();
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void*, int);
-extern "C" int func_ov004_02166b40(void*);
+extern "C" int OpenSelectedQuestList_ov004_02166b40(void*);
 extern "C" short GetSelectedQuestNumber_ov004_021666bc(void*, char*);
 extern "C" void* FindMenuQuestDisplay_ov004_02165e70(void*, int);
 extern "C" void SetQuestDisplayQuest_0208becc(Struct_0208becc*, int, unsigned char);
@@ -104,7 +104,7 @@ extern "C" ARM int UpdateQuestListLoad_ov004_02167068(void* menu) {
         if (questList->questCount_48_ == 0 && questList->extraQuestCount_4a_ == 0) {
             QueueMenuScriptEntry_ov011_021848a0(menu, 0x65);
         } else if (questList->extraQuestCount_4a_ == 0) {
-            func_ov004_02166b40(menu);
+            OpenSelectedQuestList_ov004_02166b40(menu);
             GetSelectedQuestNumber_ov004_021666bc(menu, &isExtraQuest);
         } else {
             QueueMenuScriptEntry_ov011_021848a0(menu, 0x12c);

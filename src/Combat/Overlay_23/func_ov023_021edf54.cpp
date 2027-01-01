@@ -250,7 +250,7 @@ int AddBattleExperienceAndGold_ov023_021f5150(Struct_ov023_021edf54_16* battleSc
 
 extern "C" Struct_ov023_021edf54_20* GetMessageWindow_020421a0();
 extern "C" void StopCombatantSidestep_02049ae4(unsigned char* combatant);
-extern "C" void func_ov023_021f50fc();
+extern "C" void SetPartyFieldAbsenceToBattleOver_ov023_021f50fc();
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
@@ -261,7 +261,7 @@ extern "C" void AddMetalExperienceToSecondRecords_020a0300(Struct_020a0300* seco
 extern "C" int SetBattleRecords_020ac494(void* records);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 extern "C" int func_ov000_02160fd4(void* battleScene, int flags);
-extern "C" void func_ov023_021ed7e0(Struct_ov023_021ed7e0* arg0);
+extern "C" void ClearDefeatedMonsterListEntry_ov023_021ed7e0(Struct_ov023_021ed7e0* listEntry);
 extern "C" int GetDefeatedMonsterListEntries_020ac020(void* arg0, short* monsterIds, int* entries, int count);
 extern "C" unsigned short GetLevel_0202053c(void* gameObject);
 extern "C" int IsDead_02010088(Struct_02010088* object);
@@ -310,7 +310,7 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
                 StopCombatantSidestep_02049ae4((unsigned char*)combatant);
         }
     }
-    func_ov023_021f50fc();
+    SetPartyFieldAbsenceToBattleOver_ov023_021f50fc();
 
     if (!IsLocalWirelessOn_0202b7d8((int*)wireless) || battleScene->pBattleSetup_2a0_->ownerObjectIndex_2a_ == GetOwnProtagonistObjectIndex_0202c1a4((LocalWireless_0202c1a4*)wireless)) {
         {
@@ -438,7 +438,7 @@ extern "C" ARM int UpdateBattleEndRewardsPhase_ov023_021edf54(Struct_ov023_021ed
     for (i = 0; i < entryCount; i++) {
         defeatedMonster = &defeatedMonsters[i];
         Struct_ov023_021ed7e0 entry;
-        func_ov023_021ed7e0(&entry);
+        ClearDefeatedMonsterListEntry_ov023_021ed7e0(&entry);
         short monsterListId = defeatedMonster->monsterListId_4_;
         if (GetDefeatedMonsterListEntries_020ac020(0, &monsterListId, (int*)&entry, 1)) {
             unsigned int totalDefeatCount = entry.unknown_0_0_ + defeatedMonster->defeatCount_0_3_;

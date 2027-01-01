@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov001_021538d4;
-extern "C" void func_ov017_021d4a24(Struct_ov001_021538d4* arg0);
+extern "C" void ClearScriptVMScript_ov017_021d4a24(Struct_ov001_021538d4* scriptVM);
 
 struct Struct_ov001_02165828 {
 	int unknown_0_;
@@ -34,6 +34,6 @@ extern "C" ARM Struct_ov001_02165828* ResetScriptVM_ov017_021d49d0(Struct_ov001_
 	scriptVM->callStackCapacity_20_ = 0;
 	scriptVM->unknown_40_ = 0;
 	scriptVM->unknown_0_ = 1;
-	func_ov017_021d4a24((Struct_ov001_021538d4*)scriptVM);
+	ClearScriptVMScript_ov017_021d4a24((Struct_ov001_021538d4*)scriptVM);
 	return scriptVM;
 }

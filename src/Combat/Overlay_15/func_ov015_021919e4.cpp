@@ -15,7 +15,7 @@ extern "C" void InitViewerModel_ov015_0218eef0(struct Struct_ov015_0218eef0* vie
 struct Struct_ov015_0218ef7c_2;
 struct Struct_ov015_0218ef7c_3;
 struct Struct_ov015_0218ef7c;
-extern "C" int func_ov015_0218ef7c(struct Struct_ov015_0218ef7c_2* arg0, struct Struct_ov015_0218ef7c_3* arg1, struct Struct_ov015_0218ef7c* arg2);
+extern "C" int PrepareViewerModelForMenuEntry_ov015_0218ef7c(struct Struct_ov015_0218ef7c_2* model, struct Struct_ov015_0218ef7c_3* scene, struct Struct_ov015_0218ef7c* menuEntry);
 
 extern "C" int LoadViewerModel_ov015_0218f27c(void* model, void* menuEntry);
 extern "C" void FreeViewerModelBuffers_ov015_0218f0c4(void* model);
@@ -43,7 +43,7 @@ extern "C" ARM void* AddViewerModel_ov015_021919e4(struct Struct_ov015_021919e4_
     void* model = newNode->pModel_0_;
 
     InitViewerModel_ov015_0218eef0((struct Struct_ov015_0218eef0*)model);
-    int hasBuffers = func_ov015_0218ef7c((struct Struct_ov015_0218ef7c_2*)model, (struct Struct_ov015_0218ef7c_3*)scene, (struct Struct_ov015_0218ef7c*)menuEntry);
+    int hasBuffers = PrepareViewerModelForMenuEntry_ov015_0218ef7c((struct Struct_ov015_0218ef7c_2*)model, (struct Struct_ov015_0218ef7c_3*)scene, (struct Struct_ov015_0218ef7c*)menuEntry);
     if (hasBuffers == 0) {
         func_02012da4(&gMainHeap_02114e20, newNode->pModel_0_);
         newNode->pModel_0_ = 0;

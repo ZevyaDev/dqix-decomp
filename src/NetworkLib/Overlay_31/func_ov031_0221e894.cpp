@@ -10,7 +10,7 @@ struct Struct_ov031_0224f4c0_2 {
 
 extern Struct_ov031_0224f4c0_2 gAOSSAllocatorProcs_ov031_0224f4c0;
 extern int gAOSSWirelessEvents_ov031_0224f4e0;
-extern "C" int func_ov031_0221f190();
+extern "C" int RequestAOSSWirelessStop_ov031_0221f190();
 extern "C" int DequeueValue_020c7ea0(void* queue, int* value, int flags);
 
 // USA: func_ov031_0221e894
@@ -18,7 +18,7 @@ extern "C" THUMB int func_ov031_0221e894() {
     int var0 = 1;
     int var1 = -1;
     if (gAOSSAllocatorProcs_ov031_0224f4c0.unknown_c_ == NULL) return var1;
-    if (func_ov031_0221f190() == 0) return -1;
+    if (RequestAOSSWirelessStop_ov031_0221f190() == 0) return -1;
     int var2;
     do {
         DequeueValue_020c7ea0(&gAOSSWirelessEvents_ov031_0224f4e0, &var2, 1);

@@ -2,19 +2,19 @@
 
 struct Struct_ov031_0221a4cc {
 	unsigned int unknown_0_;
-	void (*unknown_4_)(void*, void*, int);
+	void (*pFree_4_)(void*, void*, int);
 };
 
 extern "C" void ReleaseHTTPRequest_ov031_022183b4(void* request);
 extern Struct_ov031_0221a4cc* data_ov031_0224e69c;
 extern void* data_ov031_0224a254;
 
-// USA: func_ov031_0221a4cc
-extern "C" ARM void func_ov031_0221a4cc() {
-	Struct_ov031_0221a4cc* var0 = data_ov031_0224e69c;
-	if (var0 == NULL) return;
-	ReleaseHTTPRequest_ov031_022183b4((char*)var0 + 8);
-	var0 = data_ov031_0224e69c;
-	var0->unknown_4_(&data_ov031_0224a254, var0, 0);
+// USA: ReleaseServiceHostRequest_ov031_0221a4cc
+extern "C" ARM void ReleaseServiceHostRequest_ov031_0221a4cc() {
+	Struct_ov031_0221a4cc* serviceHostRequest = data_ov031_0224e69c;
+	if (serviceHostRequest == NULL) return;
+	ReleaseHTTPRequest_ov031_022183b4((char*)serviceHostRequest + 8);
+	serviceHostRequest = data_ov031_0224e69c;
+	serviceHostRequest->pFree_4_(&data_ov031_0224a254, serviceHostRequest, 0);
 	data_ov031_0224e69c = NULL;
 }

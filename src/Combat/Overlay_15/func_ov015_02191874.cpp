@@ -21,8 +21,8 @@ struct Struct_ov015_02190acc
 };
 
 void Vector3fixMultiplyScalar(const Vector3i* in, int scale, Vector3i* out);
-extern "C" void func_ov015_0218f44c(Struct_ov015_0218f44c_2* arg0, Struct_ov009_0218aa28 arg1);
-extern "C" void func_ov015_0218f5f8(Struct_ov015_0218c03c_2* arg0, int arg1);
+extern "C" void MoveViewerModel_ov015_0218f44c(Struct_ov015_0218f44c_2* model, Struct_ov009_0218aa28 movement);
+extern "C" void RotateViewerModel_ov015_0218f5f8(Struct_ov015_0218c03c_2* model, int turnAngle);
 
 // USA: UpdateViewerModelControl_ov015_02191874
 extern "C" ARM void UpdateViewerModelControl_ov015_02191874(Struct_ov015_02190acc* scene)
@@ -49,9 +49,9 @@ extern "C" ARM void UpdateViewerModelControl_ov015_02191874(Struct_ov015_02190ac
         movement.y += 0x199;
     if (g_keyManager.TestKeysHeld(0x800))
         movement.y -= 0x199;
-    func_ov015_0218f44c((Struct_ov015_0218f44c_2*)scene->unknown_34_, *(Struct_ov009_0218aa28*)&movement);
+    MoveViewerModel_ov015_0218f44c((Struct_ov015_0218f44c_2*)scene->unknown_34_, *(Struct_ov009_0218aa28*)&movement);
     if (g_keyManager.TestKeysHeld(0x200))
-        func_ov015_0218f5f8(scene->unknown_34_, 0x199);
+        RotateViewerModel_ov015_0218f5f8(scene->unknown_34_, 0x199);
     if (g_keyManager.TestKeysHeld(0x100))
-        func_ov015_0218f5f8(scene->unknown_34_, -0x199);
+        RotateViewerModel_ov015_0218f5f8(scene->unknown_34_, -0x199);
 }

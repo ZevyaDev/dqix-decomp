@@ -23,7 +23,7 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int *globalFlags, unsigned int 
 extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205de24_2 *windowManager, unsigned char isSubScreen,
                                                                         unsigned char bgIndex);
 extern "C" void SetTextWindowVisible_0205def8(struct TextWindowManager_0205def8 *windowManager, int isVisible, int windowId);
-extern "C" void func_ov023_021e71b4(void *arg0, SafeAllocator *arg1);
+extern "C" void CreatePlayerInfoPanelAllocators_ov023_021e71b4(void *panel, SafeAllocator *allocator);
 extern "C" void SuspendMapDisplay_020dc2bc();
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
 extern "C" void OpenPlayerInfoPanelPage_ov023_021e7bc4(struct Struct_ov002_021650d4 *panel, unsigned int page, int memberIndex);
@@ -36,7 +36,7 @@ extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(void *menu);
 extern "C" short func_020dc428();
 extern "C" void InitPlayerInfoPanel_ov023_021e7220(void *panel, int page);
 extern "C" int UpdatePlayerInfoPanelLoad_ov023_021e76c4(void *panel);
-extern "C" void func_ov023_021e7b34(void *arg0, int arg1);
+extern "C" void SetPlayerInfoPanelBackgroundPalette_ov023_021e7b34(void *panel, int memberIndex);
 extern "C" void ClosePlayerInfoPanel_ov023_021e7340(void *panel);
 extern "C" unsigned char gWholePartyHiddenWindowIds_ov002_0216cc88[];
 
@@ -60,7 +60,7 @@ extern "C" ARM void UpdateWholePartyWindow_ov002_021650d4(char *menu) {
             *(unsigned char *) (menu + 0x1000 + RG(0xcc3, 0xb87)) = 1;
             ((SafeAllocator *) (menu + RG(0x64, 0x3c8) + RG(0x800, 0x400)))->Reset();
             InitPlayerInfoPanel_ov023_021e7220(menu + RG(0xb4, 0x18) + 0x800, 0);
-            func_ov023_021e71b4(menu + RG(0xb4, 0x18) + 0x800, (SafeAllocator *) (menu + RG(0x64, 0x3c8) + RG(0x800, 0x400)));
+            CreatePlayerInfoPanelAllocators_ov023_021e71b4(menu + RG(0xb4, 0x18) + 0x800, (SafeAllocator *) (menu + RG(0x64, 0x3c8) + RG(0x800, 0x400)));
             *(int *) (menu + 0x1000 + RG(0xbc0, 0xa88)) += 1;
         } else if (step == 6) {
             *(int *) (menu + 0x1000 + RG(0xbc0, 0xa88)) = step + 1;
@@ -79,7 +79,7 @@ extern "C" ARM void UpdateWholePartyWindow_ov002_021650d4(char *menu) {
             *(int *) (menu + 0x1000 + RG(0xbc0, 0xa88)) += 1;
         } else if (step == 2) {
             if (!UpdatePlayerInfoPanelLoad_ov023_021e76c4(menu + RG(0xb4, 0x18) + 0x800)) return;
-            func_ov023_021e7b34(menu + RG(0xb4, 0x18) + 0x800, GetProtagonistObjectIndex_020100a8(gameState));
+            SetPlayerInfoPanelBackgroundPalette_ov023_021e7b34(menu + RG(0xb4, 0x18) + 0x800, GetProtagonistObjectIndex_020100a8(gameState));
             OpenPlayerInfoPanelPage_ov023_021e7bc4((struct Struct_ov002_021650d4 *) (menu + RG(0xb4, 0x18) + 0x800), 0,
                                                                  GetProtagonistObjectIndex_020100a8(gameState));
             *(int *) (menu + 0x1000 + RG(0xbc0, 0xa88)) += 1;

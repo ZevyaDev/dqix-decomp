@@ -5,7 +5,7 @@ extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
 
 struct Struct_ov009_02189a4c_2;
 struct Struct_ov009_02189a4c_3;
-extern "C" int func_ov012_0218558c(Struct_ov009_02189a4c_2*, Struct_ov009_02189a4c_3*);
+extern "C" int RelocateBannedWordPattern_ov012_0218558c(Struct_ov009_02189a4c_2*, Struct_ov009_02189a4c_3*);
 
 struct Struct_ov009_02189a4c_3 {
     char* pWords_0_[5];
@@ -118,8 +118,8 @@ extern "C" ARM int HasBannedWord_ov012_02184d80(Struct_ov012_02184d80* bannedWor
             if (relocatedPattern) {
                 patternCount = inline_ov009_02189a4c_2(patternTable);
                 int (*relocatePattern)(Struct_ov009_02189a4c_2*, Struct_ov009_02189a4c_3*);
-                if (patternCount && (relocatePattern = func_ov012_0218558c) != 0) {
-                    for (patternIndex = 0; patternIndex < patternCount; ++patternIndex, ++relocatedPattern) func_ov012_0218558c(bannedWordChecker->inline_ov012_02184d80(), relocatedPattern);
+                if (patternCount && (relocatePattern = RelocateBannedWordPattern_ov012_0218558c) != 0) {
+                    for (patternIndex = 0; patternIndex < patternCount; ++patternIndex, ++relocatedPattern) RelocateBannedWordPattern_ov012_0218558c(bannedWordChecker->inline_ov012_02184d80(), relocatedPattern);
                 }
             }
             bannedWordChecker->patternTable_18_.header_0_.isRelocated_3_7_ = 1;

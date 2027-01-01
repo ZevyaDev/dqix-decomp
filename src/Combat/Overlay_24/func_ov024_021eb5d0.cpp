@@ -304,7 +304,7 @@ struct BattleAction_ov000_0215440c;
 extern "C" struct Struct_ov024_021eb5d0_5* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
 struct Struct_ov024_021ea4d0_2;
 extern "C" int func_ov024_021ea4d0(Struct_ov024_021ea4d0*, Struct_ov024_021ea4d0_2*);
-extern "C" int func_ov024_021ea500(struct Struct_ov024_021ea4d0* arg0, struct Struct_ov024_021eaa50_2* arg1, int arg2);
+extern "C" int IsWideWeaponAttack_ov024_021ea500(struct Struct_ov024_021ea4d0* actionRunner, struct Struct_ov024_021eaa50_2* actionData, int actorIndex);
 extern "C" int RollCriticalHit_ov000_02156cc4(void* battle, int attackerIndex, struct Struct_ov024_021eaa50_2* actionData, int hitCount);
 struct Struct_02010088;
 extern "C" int IsDead_02010088(Struct_02010088*);
@@ -576,7 +576,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
     int isCriticalRolledOnce = totalDamage;
     struct Struct_ov024_021eaa50_2* messageActionData = actionData;
     if (func_ov024_021ea4d0(actionRunner, (Struct_ov024_021ea4d0_2*)actionData) != 0) isCriticalRolledOnce = 1;
-    if (func_ov024_021ea500(actionRunner, actionData, actorIndex) != 0) isCriticalRolledOnce = 1;
+    if (IsWideWeaponAttack_ov024_021ea500(actionRunner, actionData, actorIndex) != 0) isCriticalRolledOnce = 1;
     if (isCriticalRolledOnce != 0) {
         isCriticalRolledPerTarget = 0;
         if (RollCriticalHit_ov000_02156cc4(actionRunner->pBattle_10_, actorIndex, actionData, targetCount) != 0) {

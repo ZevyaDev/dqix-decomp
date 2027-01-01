@@ -19,12 +19,12 @@ extern "C" int IsPerformingGesture_020535c8(signed char*);
 extern "C" int IsQueueEmpty_02046b08(void**);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState*, int);
 extern "C" int ClearStatusFlags_02048418(unsigned char*, unsigned short);
-extern "C" void func_ov017_021d27a0(int, int, int);
+extern "C" void SendBenedictionMessage_ov017_021d27a0(int, int, int);
 extern "C" void* FindActionData_02079e2c(char*, int);
 struct PartyMember_02048350_2;
 extern "C" int SpendMP_02048350(struct PartyMember_02048350_2*, int);
 
-extern "C" void func_ov017_021a5a68();
+extern "C" void SetFieldMenuReplyStep_ov017_021a5a68();
 typedef void (*Type_ov017_021d27e4)(int tag, int first, int second);
 typedef void (*Type_ov017_021d27e4_2)(void* obj, int arg);
 
@@ -124,12 +124,12 @@ extern "C" ARM void HandleBenedictionPacket_ov017_021d27e4(void* senderIndex, St
                     GameResources* fetchedGameResources = GetGameResources();
                     BackgroundLoader::GetInstance();
                     QueuePartyMemberModelLoad_ov017_0218f5a4(fetchedGameResources, targetIndex, 1, 0, 0);
-                    ((Type_ov017_021d27e4)func_ov017_021d27a0)(2, casterIndex, targetIndex);
+                    ((Type_ov017_021d27e4)SendBenedictionMessage_ov017_021d27a0)(2, casterIndex, targetIndex);
                     return;
                 }
             }
         }
-        ((Type_ov017_021d27e4)func_ov017_021d27a0)(3, casterIndex, targetIndex);
+        ((Type_ov017_021d27e4)SendBenedictionMessage_ov017_021d27a0)(3, casterIndex, targetIndex);
         return;
     }
     case 2: {
@@ -142,12 +142,12 @@ extern "C" ARM void HandleBenedictionPacket_ov017_021d27e4(void* senderIndex, St
                 QueuePartyMemberStatusPacket_ov017_021c9e00(casterIndex, 0, 0, 1);
             }
         }
-        ((Type_ov017_021d27e4_2)func_ov017_021a5a68)(gameResources->unknown_ptr_array_371c[0], 0xb);
+        ((Type_ov017_021d27e4_2)SetFieldMenuReplyStep_ov017_021a5a68)(gameResources->unknown_ptr_array_371c[0], 0xb);
         return;
     }
     case 3:
         if (!isCasterInParty) return;
-        ((Type_ov017_021d27e4_2)func_ov017_021a5a68)(gameResources->unknown_ptr_array_371c[0], 0xc);
+        ((Type_ov017_021d27e4_2)SetFieldMenuReplyStep_ov017_021a5a68)(gameResources->unknown_ptr_array_371c[0], 0xc);
         return;
     }
 }

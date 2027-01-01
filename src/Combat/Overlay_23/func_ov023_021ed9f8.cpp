@@ -19,7 +19,7 @@ extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags)
 extern "C" void func_ov023_021f52c8(void* arg0);
 extern "C" void CloseAndRedrawTextWindows_ov023_021d8b6c(void* panel);
 extern "C" void CloseResultPanel_ov023_021d8af8(void* resultPanel);
-extern "C" void func_ov023_021d8bb4(void* arg0);
+extern "C" void UpdateResultPanel_ov023_021d8bb4(void* resultPanel);
 
 struct Struct_020e6d5c_2 { unsigned int handlerAddress_0_; unsigned int thisAdjustment_4_; };
 extern struct Struct_020e6d5c_2 gNullMemberFunctionPointer_020e6d5c;
@@ -123,5 +123,5 @@ extern "C" ARM void UpdateBattleEndSequence_ov023_021ed9f8(char* battleScene) {
 
     void* resultPanel = *(void**)(battleScene + Enum_ov023_021ed9f8_21896);
     if (resultPanel == NULL) return;
-    func_ov023_021d8bb4(resultPanel);
+    UpdateResultPanel_ov023_021d8bb4(resultPanel);
 }

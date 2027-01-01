@@ -4,7 +4,7 @@
 struct Struct_ov028_021d98b8 {
     float scrollSpeed_0_;
     unsigned int pLines_4_;
-    unsigned short unknown_8_;
+    unsigned short lineCount_8_;
     unsigned short maxLineCount_a_;
 };
 
@@ -36,7 +36,7 @@ struct Struct_ov028_021d8b90 {
 };
 
 extern "C" void InitVRAMBankSwitch_020979c0(VRAMBankSwitch_020979c0* bankSwitch, unsigned char layoutId);
-extern "C" Struct_ov028_021d98b8* func_ov028_021d98b8(Struct_ov028_021d98b8* arg0);
+extern "C" Struct_ov028_021d98b8* ResetStaffRollLineList_ov028_021d98b8(Struct_ov028_021d98b8* lineList);
 
 static inline unsigned int inline_ov017_021a86d0(void) {
     return (*(volatile unsigned int*)0x4000000 & 0x1f00) >> 8;
@@ -48,7 +48,7 @@ static inline unsigned int inline_ov028_021d8b90(void) {
 
 // USA: ResetStaffRollPlayer_ov028_021d8b90
 extern "C" ARM void ResetStaffRollPlayer_ov028_021d8b90(Struct_ov028_021d8b90* staffRollPlayer) {
-    func_ov028_021d98b8(&staffRollPlayer->lineList_0_);
+    ResetStaffRollLineList_ov028_021d98b8(&staffRollPlayer->lineList_0_);
     staffRollPlayer->isMainSaved_1c_ = 0;
     staffRollPlayer->isSubSaved_1d_ = 0;
     InitVRAMBankSwitch_020979c0(&staffRollPlayer->bankSwitch_20_, 0);

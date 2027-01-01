@@ -20,7 +20,7 @@ extern "C" void func_0204f41c(void* arg0, short arg1, short arg2, int arg3, int 
 #if defined(jpn)
 extern "C" void func_02050678(void*,short,short,int,int,int,short*,short*);
 #endif
-extern "C" void func_ov023_021db3c0(void* arg0, int arg1, short arg2, float arg3, unsigned char arg4);
+extern "C" void DrawRightAlignedOneDecimalNumber_ov023_021db3c0(void* textWindow, int rightX, short y, float value, unsigned char colorIndex);
 extern "C" void SetLayoutGroupNumber_ov023_021e24b0(void* layout, int groupId, int number, unsigned char fontSize, unsigned char colorIndex, unsigned char isRightAligned, unsigned char digitCount, unsigned char hasPlusSign, unsigned char isZeroPadded);
 extern "C" void DrawLayoutElements_ov023_021e257c(void* layout);
 extern "C" void* SetLayoutGroupPosition_ov023_021db544(void* layout, void* groupId, int x, int y);
@@ -204,15 +204,15 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
 #endif
 
 #if defined(jpn)
-                    func_ov023_021db3c0(textWindow, (short)(valueX + 8), valueY, statValue, 0xf);
+                    DrawRightAlignedOneDecimalNumber_ov023_021db3c0(textWindow, (short)(valueX + 8), valueY, statValue, 0xf);
 #else
 #if defined(jpn)
-                    func_ov023_021db3c0(textWindow, (short)(p0 + 8), p1, v, 0xf);
+                    DrawRightAlignedOneDecimalNumber_ov023_021db3c0(textWindow, (short)(p0 + 8), p1, v, 0xf);
 #else
 #if defined(jpn)
-                    func_ov023_021db3c0(textWindow, (short)(p0 + 8), p1, v, 0xf);
+                    DrawRightAlignedOneDecimalNumber_ov023_021db3c0(textWindow, (short)(p0 + 8), p1, v, 0xf);
 #else
-                    func_ov023_021db3c0(textWindow, valueX, valueY, statValue, 0xf);
+                    DrawRightAlignedOneDecimalNumber_ov023_021db3c0(textWindow, valueX, valueY, statValue, 0xf);
 #endif
 
 #endif
@@ -319,15 +319,15 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
 #endif
 
 #if defined(jpn)
-                    func_ov023_021db3c0(textWindow, (short)(valueX + 8), valueY, statValue, 0xf);
+                    DrawRightAlignedOneDecimalNumber_ov023_021db3c0(textWindow, (short)(valueX + 8), valueY, statValue, 0xf);
 #else
 #if defined(jpn)
-                    func_ov023_021db3c0(textWindow, (short)(p0 + 8), p1, v, 0xf);
+                    DrawRightAlignedOneDecimalNumber_ov023_021db3c0(textWindow, (short)(p0 + 8), p1, v, 0xf);
 #else
 #if defined(jpn)
-                    func_ov023_021db3c0(textWindow, (short)(p0 + 8), p1, v, 0xf);
+                    DrawRightAlignedOneDecimalNumber_ov023_021db3c0(textWindow, (short)(p0 + 8), p1, v, 0xf);
 #else
-                    func_ov023_021db3c0(textWindow, valueX, valueY, statValue, 0xf);
+                    DrawRightAlignedOneDecimalNumber_ov023_021db3c0(textWindow, valueX, valueY, statValue, 0xf);
 #endif
 
 #endif
@@ -447,15 +447,15 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
 #endif
 
 #if defined(jpn)
-                    func_ov023_021db3c0(textWindow, (short)(valueX + 8), valueY, currentValue, 0xf);
+                    DrawRightAlignedOneDecimalNumber_ov023_021db3c0(textWindow, (short)(valueX + 8), valueY, currentValue, 0xf);
 #else
 #if defined(jpn)
-                    func_ov023_021db3c0(textWindow, (short)(p0 + 8), p1, v, 0xf);
+                    DrawRightAlignedOneDecimalNumber_ov023_021db3c0(textWindow, (short)(p0 + 8), p1, v, 0xf);
 #else
 #if defined(jpn)
-                    func_ov023_021db3c0(textWindow, (short)(p0 + 8), p1, v, 0xf);
+                    DrawRightAlignedOneDecimalNumber_ov023_021db3c0(textWindow, (short)(p0 + 8), p1, v, 0xf);
 #else
-                    func_ov023_021db3c0(textWindow, valueX, valueY, currentValue, 0xf);
+                    DrawRightAlignedOneDecimalNumber_ov023_021db3c0(textWindow, valueX, valueY, currentValue, 0xf);
 #endif
 
 #endif
@@ -491,9 +491,9 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
 #endif
 
 #if defined(jpn)
-                    func_ov023_021db3c0(textWindow, (short)(valueX + 8), valueY, candidateValue, colorIndex);
+                    DrawRightAlignedOneDecimalNumber_ov023_021db3c0(textWindow, (short)(valueX + 8), valueY, candidateValue, colorIndex);
 #else
-                    func_ov023_021db3c0(textWindow, valueX, valueY, candidateValue, colorIndex);
+                    DrawRightAlignedOneDecimalNumber_ov023_021db3c0(textWindow, valueX, valueY, candidateValue, colorIndex);
 #endif
 
                 }

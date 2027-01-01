@@ -13,19 +13,19 @@ extern "C" void ClearCameraFlags_020a28b0(unsigned char* camera, int flags);
 struct Struct_ov017_0219e234 {
 	unsigned char zoneType_0_0_ : 4;
 	unsigned char unknown_0_4_ : 3;
-	unsigned char unknown_0_7_ : 1;
+	unsigned char isCameraTurningAllowed_0_7_ : 1;
 };
 
-// USA: func_ov017_0219e234
-extern "C" ARM void func_ov017_0219e234(Struct_ov017_0219d250_5* arg0, Struct_ov017_0219d250_7* arg1, Struct_ov017_0219d250_6* arg2, void* arg3) {
-	GameState* var0 = GameState::GetInstance();
-	int var1 = GetFollowCamera_020100f8((char*)var0);
-	if (!var1) return;
-	struct Struct_ov017_0219e234* var2 = (struct Struct_ov017_0219e234*)((char*)arg3 + 0xc);
-	if (var2->zoneType_0_0_ == 0 || var2->unknown_0_7_ == 0) {
-		SetCameraFlags_020a28a0((unsigned char*)var1, 0x10);
-		((Type_ov017_0219e234)&func_020a289c)((void*)var1, 2);
+// USA: UpdateCameraTurningForZone_ov017_0219e234
+extern "C" ARM void UpdateCameraTurningForZone_ov017_0219e234(Struct_ov017_0219d250_5* gameResources, Struct_ov017_0219d250_7* zoneEntry, Struct_ov017_0219d250_6* previousZoneMap, void* zoneMap) {
+	GameState* gameState = GameState::GetInstance();
+	int followCamera = GetFollowCamera_020100f8((char*)gameState);
+	if (!followCamera) return;
+	struct Struct_ov017_0219e234* zoneSettings = (struct Struct_ov017_0219e234*)((char*)zoneMap + 0xc);
+	if (zoneSettings->zoneType_0_0_ == 0 || zoneSettings->isCameraTurningAllowed_0_7_ == 0) {
+		SetCameraFlags_020a28a0((unsigned char*)followCamera, 0x10);
+		((Type_ov017_0219e234)&func_020a289c)((void*)followCamera, 2);
 		return;
 	}
-	ClearCameraFlags_020a28b0((unsigned char*)var1, 0x10);
+	ClearCameraFlags_020a28b0((unsigned char*)followCamera, 0x10);
 }

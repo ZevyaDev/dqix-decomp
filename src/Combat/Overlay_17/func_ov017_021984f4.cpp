@@ -38,7 +38,7 @@ struct Struct_ov017_021984f4_3 {
     unsigned char kind_0_;
     unsigned char unknown_1_;
     unsigned short unknown_2_;
-    unsigned char unknown_4_;
+    unsigned char zoneFeatureCount_4_;
     unsigned char unknown_5_[3];
     void* pZoneFeature_8_;
     int unknown_c_;
@@ -46,42 +46,42 @@ struct Struct_ov017_021984f4_3 {
     unsigned short unknown_12_;
 };
 
-// USA: func_ov017_021984f4
-extern "C" ARM void func_ov017_021984f4(void* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = var0->GetUnknownGameObject();
-    if (var1 == NULL) {
+// USA: SubmitBookshelfPrompt_ov017_021984f4
+extern "C" ARM void SubmitBookshelfPrompt_ov017_021984f4(void* gameResources) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    if (currentLeader == NULL) {
         return;
     }
-    if (IsPerformingGesture_020535c8((signed char*)var1) != 0) {
+    if (IsPerformingGesture_020535c8((signed char*)currentLeader) != 0) {
         return;
     }
 
-    void* var2 = GetZone3D_02012fe4();
-    func_020100bc(var0);
-    struct Struct_ov017_021984f4* var3 = (struct Struct_ov017_021984f4*)GetFirstZoneFeatureOfType_0201e838((unsigned char*)var2 + Enum_ov017_021984f4_108, 8);
+    void* zone = GetZone3D_02012fe4();
+    func_020100bc(gameState);
+    struct Struct_ov017_021984f4* shelfFeature = (struct Struct_ov017_021984f4*)GetFirstZoneFeatureOfType_0201e838((unsigned char*)zone + Enum_ov017_021984f4_108, 8);
 
-    struct Struct_ov017_021984f4_2 var4 = *(struct Struct_ov017_021984f4_2*)((char*)var1 + 0x44);
-    int var5 = 0x270f000;
-    unsigned char var6 = 1;
-    unsigned char var7 = 0;
-    while (var3 != NULL) {
-        if (IsInsideZoneFeature_02094b9c(var3, &var4) != 0) {
-            int var8 = (short)fix32ReduceAngle0To2Pi(var3->facing_20_ + 0x3244);
-            ScaleLeaderSpeedByInputDirection_ov017_0218da48(arg0, var8, 0xccc, -819, var7);
-            int var9 = fix32abs(fix32SignedAngleDistance(var1->obj3D_.rotation_.y, var3->facing_20_));
-            if ((float)var9 < 8364.19921875f) {
-                if (var9 < var5) {
-                    var5 = var9;
-                    struct Struct_ov017_021984f4_3 var10;
-                    ResetInteractionPrompt_ov017_0219a674((unsigned char*)&var10);
-                    var10.kind_0_ = 6;
-                    var10.unknown_4_ = var6;
-                    var10.pZoneFeature_8_ = var3;
-                    SubmitInteractionPrompt_ov017_0219b33c(arg0, &var10);
+    struct Struct_ov017_021984f4_2 leaderPosition = *(struct Struct_ov017_021984f4_2*)((char*)currentLeader + 0x44);
+    int smallestAngle = 0x270f000;
+    unsigned char zoneFeatureCount = 1;
+    unsigned char isInputIgnored = 0;
+    while (shelfFeature != NULL) {
+        if (IsInsideZoneFeature_02094b9c(shelfFeature, &leaderPosition) != 0) {
+            int oppositeAngle = (short)fix32ReduceAngle0To2Pi(shelfFeature->facing_20_ + 0x3244);
+            ScaleLeaderSpeedByInputDirection_ov017_0218da48(gameResources, oppositeAngle, 0xccc, -819, isInputIgnored);
+            int angleOffset = fix32abs(fix32SignedAngleDistance(currentLeader->obj3D_.rotation_.y, shelfFeature->facing_20_));
+            if ((float)angleOffset < 8364.19921875f) {
+                if (angleOffset < smallestAngle) {
+                    smallestAngle = angleOffset;
+                    struct Struct_ov017_021984f4_3 prompt;
+                    ResetInteractionPrompt_ov017_0219a674((unsigned char*)&prompt);
+                    prompt.kind_0_ = 6;
+                    prompt.zoneFeatureCount_4_ = zoneFeatureCount;
+                    prompt.pZoneFeature_8_ = shelfFeature;
+                    SubmitInteractionPrompt_ov017_0219b33c(gameResources, &prompt);
                 }
             }
         }
-        var3 = var3->pNext_70_;
+        shelfFeature = shelfFeature->pNext_70_;
     }
 }

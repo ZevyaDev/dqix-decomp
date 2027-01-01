@@ -8,10 +8,10 @@ extern "C" void TryStartLadderClimb_ov017_021975e4(void* gameResources);
 extern "C" void UpdateDoorInteraction_ov017_02197a64(void* gameResources);
 extern "C" void UpdateOccupiedTriggerFeature_ov017_0219814c(void* arg0);
 extern "C" void ApplyZoneCameraFeature_ov017_021982ac(void* gameResources);
-extern "C" void func_ov017_021983e0(void* arg0);
-extern "C" void func_ov017_021984f4(void* arg0);
-extern "C" void func_ov017_02198618(void* arg0);
-extern "C" void func_ov017_021986fc(void* arg0);
+extern "C" void SubmitLootContainerPrompt_ov017_021983e0(void* gameResources);
+extern "C" void SubmitBookshelfPrompt_ov017_021984f4(void* gameResources);
+extern "C" void SubmitShipBoardingPrompt_ov017_02198618(void* gameResources);
+extern "C" void UpdateFieldItemSpotInteraction_ov017_021986fc(void* gameResources);
 extern "C" void UpdateGrottoSpotInteraction_ov017_02198aa0(void* gameResources);
 extern "C" void UpdateCurrentTriggerArea_ov017_02198e30(void* gameResources);
 
@@ -37,10 +37,10 @@ extern "C" ARM void UpdateZoneFeatureInteractions_ov017_0219755c(unsigned char* 
 	UpdateDoorInteraction_ov017_02197a64(gameResources);
 	UpdateOccupiedTriggerFeature_ov017_0219814c(gameResources);
 	ApplyZoneCameraFeature_ov017_021982ac(gameResources);
-	func_ov017_021983e0(gameResources);
-	func_ov017_021984f4(gameResources);
-	func_ov017_02198618(gameResources);
-	func_ov017_021986fc(gameResources);
+	SubmitLootContainerPrompt_ov017_021983e0(gameResources);
+	SubmitBookshelfPrompt_ov017_021984f4(gameResources);
+	SubmitShipBoardingPrompt_ov017_02198618(gameResources);
+	UpdateFieldItemSpotInteraction_ov017_021986fc(gameResources);
 	UpdateGrottoSpotInteraction_ov017_02198aa0(gameResources);
 	UpdateCurrentTriggerArea_ov017_02198e30(gameResources);
 }

@@ -20,7 +20,7 @@ enum { Enum_02010604_2428 = 0x97c, Enum_02010604_396 = 0x18c, Enum_02010604_2432
 
 extern "C" void* func_0202ae18(void);
 extern "C" void* func_0205ec34(void);
-extern "C" void func_ov017_021d2400(void);
+extern "C" void SendPartyWipedOut_ov017_021d2400(void);
 extern "C" void RevivePartyMember_02048150(void* gameObject, int hp, int isPartyOrderRebuildAllowed);
 extern "C" void SendPartyMemberFlags_ov017_021cedf4(int memberIndex, int flags, int isSet);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
@@ -52,7 +52,7 @@ extern "C" ARM void ReviveDeadPartyAtReturnZone_02010604(GameState* gameState, i
 
     if (isFromBattle != 0) {
         if (IsLocalWirelessOn_0202b7d8((int*)wireless)) {
-            func_ov017_021d2400();
+            SendPartyWipedOut_ov017_021d2400();
         }
     }
 

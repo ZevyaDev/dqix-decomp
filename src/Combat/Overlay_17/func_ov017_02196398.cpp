@@ -8,7 +8,7 @@
 #endif
 
 struct Struct_02039df4;
-extern "C" void func_ov017_021973e8(void* arg0);
+extern "C" void DrawEventObjects_ov017_021973e8(void* gameResources);
 extern "C" void DrawPartyMembers_ov017_0218e8c8(void* gameResources, unsigned int zoneId, int drawPass);
 extern "C" void DrawFieldMonsters_ov017_021a1d98(void* gameResources, unsigned int zoneId);
 
@@ -17,7 +17,7 @@ extern "C" ARM void DrawFieldCharacters_ov017_02196398(unsigned int* gameResourc
 	GameState* gameState = GameState::GetInstance();
 	func_020100bc(gameState);
 	unsigned short zoneId = ((Object3D*)((struct Struct_02039df4*)gameState->GetProtagonist()))->GetField06();
-	func_ov017_021973e8(gameResources);
+	DrawEventObjects_ov017_021973e8(gameResources);
 
 	if (!TestFlags04((GameResources*)gameResources, 4)) {
 		DrawPartyMembers_ov017_0218e8c8(gameResources, zoneId, 1);

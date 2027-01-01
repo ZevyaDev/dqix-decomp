@@ -23,7 +23,7 @@ struct Struct_ov003_0217a764 {
 
 struct GameState;
 extern "C" void* GetParty_02010828(GameState*);
-extern "C" void func_ov003_0217a220(unsigned char* arg0);
+extern "C" void UpdateShopSellHeldCursorItem_ov003_0217a220(unsigned char* shop);
 
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void* menuLayout, int windowId);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void* menuLayout, int windowId, int palette);
@@ -73,14 +73,14 @@ extern "C" ARM void UpdateShopSellHeldItem_ov003_0217a764(unsigned char* shop) {
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(shop + (0x88c - Enum_ov003_0217a764_0)));
         *(void**)(shop + (0xff8 - Enum_ov003_0217a764_0)) = 0;
         *(unsigned char*)(shop + (0x1000 + 0x3f - Enum_ov003_0217a764_0)) = 1;
-        func_ov003_0217a220(shop);
+        UpdateShopSellHeldCursorItem_ov003_0217a220(shop);
         OpenShopItemInfoPanel_ov003_021748c4(shop);
         return;
     }
 
     if (step == 1) {
         *(void**)(shop + (0xff8 - Enum_ov003_0217a764_0)) = shop + (0x1000 + 0xe - Enum_ov003_0217a764_0);
-        func_ov003_0217a220(shop);
+        UpdateShopSellHeldCursorItem_ov003_0217a220(shop);
         SetItemInfoPanelItem_ov023_021dcae0((struct ItemInfoPanel_ov003_02178910*)(shop + 0x3c), *(short*)(shop + (0x1000 + 0x3a - Enum_ov003_0217a764_0)));
         if (IsShopConfirmPressed_ov003_021765b4(shop) != 0) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);

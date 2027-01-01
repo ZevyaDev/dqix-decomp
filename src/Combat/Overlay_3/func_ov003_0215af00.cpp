@@ -13,7 +13,7 @@ struct TextWindowManager_0205d6a0;
 extern "C" void CloseTextWindows_0205d6a0(TextWindowManager_0205d6a0*, int);
 struct Struct_0201099c_3;
 extern "C" void StartChurchMessage_ov003_02159250(void*, void*);
-extern "C" void func_ov017_021d243c(int);
+extern "C" void SendChurchMenuState_ov017_021d243c(int);
 extern "C" void RebuildFieldPartyOrder_ov017_02191108(int, int, int, int, int);
 
 // USA: UpdateChurchFarewell_ov003_0215af00
@@ -31,7 +31,7 @@ extern "C" ARM void UpdateChurchFarewell_ov003_0215af00(void* church) {
 
     if (!(step == 1 && *(int*)(messageWindow + Enum_ov003_0215af00_2456) == 0)) return;
 
-    func_ov017_021d243c(0);
+    SendChurchMenuState_ov017_021d243c(0);
     int gameResources = (int)GetGameResources();
     RebuildFieldPartyOrder_ov017_02191108(gameResources, 1, 1, 1, 1);
 

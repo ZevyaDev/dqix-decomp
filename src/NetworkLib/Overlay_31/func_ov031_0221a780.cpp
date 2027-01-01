@@ -2,7 +2,7 @@
 #include "NitroSDK/ProcessorContext.h"
 
 extern "C" void ReleaseHTTPRequest_ov031_022183b4(void* request);
-extern "C" int func_ov031_0221a89c(void);
+extern "C" int ProcessServiceHostResponse_ov031_0221a89c(void);
 extern "C" void SetNetworkError_ov031_02211b08(int errorKind, int errorCode);
 bool IsContextInactive(ProcessorContext* context);
 
@@ -16,7 +16,7 @@ extern "C" ARM int func_ov031_0221a780(void) {
 		int var0 = *(int*)(data_ov031_0224e69c + 0x1028);
 		switch (var0) {
 		case 8:
-			if (func_ov031_0221a89c() == 0) {
+			if (ProcessServiceHostResponse_ov031_0221a89c() == 0) {
 				ReleaseHTTPRequest_ov031_022183b4(data_ov031_0224e69c + 8);
 				return 4;
 			}

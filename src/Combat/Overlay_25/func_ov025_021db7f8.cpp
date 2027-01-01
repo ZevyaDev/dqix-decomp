@@ -23,34 +23,34 @@ struct Struct_ov025_021db7f8_2 {
     char unknown_0_[Enum_ov025_021db7f8_668];
     void* pBattle_29c_;
     char unknown_2a0_[Enum_ov025_021db7f8_3728 - Enum_ov025_021db7f8_672];
-    unsigned char unknown_e90_;
+    unsigned char isCombatantFadeEnabled_e90_;
     char unknown_e91_[3];
     int pAction_e94_;
     char unknown_e98_[Enum_ov025_021db7f8_28668 - Enum_ov025_021db7f8_3736];
-    char unknown_6ffc_[4];
+    char chainDisplay_6ffc_[4];
 };
 
-// USA: func_ov025_021db7f8
-extern "C" ARM void func_ov025_021db7f8(Struct_ov025_021db7f8_2* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    short var1[16];
-    int var2 = 0;
-    var2 = var2 + CollectPartyCombatantIndices_ov000_0215e9fc(arg0->pBattle_29c_, var1, 0x10, var2);
-    var2 = var2 + CollectAllEnemyCombatantIndices_ov000_0215ec1c(arg0->pBattle_29c_, var1 + var2, 0x10 - var2, 0);
-    short* var3 = var1;
-    for (int var4 = 0; var4 < var2; var4++, var3++) {
-        GameObject* var5 = var0->GetCombatantByIndex(*var3);
-        if (var5) {
-            Struct_ov025_021db7f8* var6 = (Struct_ov025_021db7f8*)((char*)var5 + 0xc1);
-            if (var6->idlePose_0_4_ == 1 || var6->idlePose_0_4_ == 6) {
-                var6->idlePose_0_4_ = 0;
+// USA: EndBattleActionState_ov025_021db7f8
+extern "C" ARM void EndBattleActionState_ov025_021db7f8(Struct_ov025_021db7f8_2* battleScene) {
+    GameState* gameState = GameState::GetInstance();
+    short combatantIndices[16];
+    int combatantCount = 0;
+    combatantCount = combatantCount + CollectPartyCombatantIndices_ov000_0215e9fc(battleScene->pBattle_29c_, combatantIndices, 0x10, combatantCount);
+    combatantCount = combatantCount + CollectAllEnemyCombatantIndices_ov000_0215ec1c(battleScene->pBattle_29c_, combatantIndices + combatantCount, 0x10 - combatantCount, 0);
+    short* combatantIndexCursor = combatantIndices;
+    for (int i = 0; i < combatantCount; i++, combatantIndexCursor++) {
+        GameObject* combatant = gameState->GetCombatantByIndex(*combatantIndexCursor);
+        if (combatant) {
+            Struct_ov025_021db7f8* idlePoseBits = (Struct_ov025_021db7f8*)((char*)combatant + 0xc1);
+            if (idlePoseBits->idlePose_0_4_ == 1 || idlePoseBits->idlePose_0_4_ == 6) {
+                idlePoseBits->idlePose_0_4_ = 0;
             }
-            SetCombatantPendingResult_0204a00c((unsigned char*)var5, 0);
+            SetCombatantPendingResult_0204a00c((unsigned char*)combatant, 0);
         }
     }
-    HideChainDisplay_ov000_02182498(arg0->unknown_6ffc_, 1);
+    HideChainDisplay_ov000_02182498(battleScene->chainDisplay_6ffc_, 1);
     func_ov017_02195530((unsigned char*)GetGameResources());
     GetMessageWindow_020421a0()[Enum_ov025_021db7f8_6590] = 0;
-    arg0->unknown_e90_ = 0;
-    arg0->pAction_e94_ = 0;
+    battleScene->isCombatantFadeEnabled_e90_ = 0;
+    battleScene->pAction_e94_ = 0;
 }

@@ -715,9 +715,9 @@ extern "C" void ResetKeyboardAndSelectKey_ov003_0215f41c(Struct_ov009_02185634_2
 extern "C" unsigned char* FindKeyByCharacter_ov003_0215f4fc(Struct_ov009_02185634_2* keyboard, const char* character);
 extern "C" void SetCharacterModelFacing_ov023_021e60e0(void* characterModel, unsigned int angle);
 extern "C" void StartCharacterModelLoad_ov023_021e5974(void* characterModel, Struct_ov008_02187f6c_3* memberData, short memberIndex, int arg3, int isReloadForced);
-extern "C" void func_ov023_021d99a4(void* arg0);
+extern "C" void OpenCompanionCreationSummaryWindow_ov023_021d99a4(void* menu);
 extern "C" void func_ov023_021d9c7c(void* arg0);
-extern "C" void func_ov023_021d9da4(void* arg0);
+extern "C" void OpenCompanionCreationNameWindow_ov023_021d9da4(void* menu);
 extern "C" void SetTextWindowPalette_0205deb4(TextWindowManager_0205d81c* windowManager, int windowId, int palette);
 extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int step);
 
@@ -1221,9 +1221,9 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
         StartCharacterModelLoad_ov023_021e5974(menu->pModels_7f0_[1], menu->pMemberData_d88_, menu->pMemberData_d88_->objectIndex_568_, 0, 0);
         menu->pShownModel_7f8_ = menu->pModels_7f0_[0];
         menu->pNextModel_7fc_ = menu->pModels_7f0_[1];
-        func_ov023_021d99a4(menu);
+        OpenCompanionCreationSummaryWindow_ov023_021d99a4(menu);
         func_ov023_021d9c7c(menu);
-        func_ov023_021d9da4(menu);
+        OpenCompanionCreationNameWindow_ov023_021d9da4(menu);
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)&menu->subWindowManager_2b4_, 2, 0);
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)&menu->subWindowManager_2b4_, 3, 0);
 #if defined(jpn)

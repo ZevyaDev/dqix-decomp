@@ -13,11 +13,11 @@ struct Struct_ov025_021eabd0 {
     char unknown_0_[9];
     unsigned char targetCount_9_;
     char unknown_a_[2];
-    unsigned char unknown_c_0_ : 1;
-    unsigned char unknown_c_1_ : 1;
+    unsigned char hasPartyDamageMessage_c_0_ : 1;
+    unsigned char hasMultiplePartyResults_c_1_ : 1;
     unsigned char unknown_c_2_ : 1;
-    unsigned char unknown_c_3_ : 1;
-    unsigned char unknown_c_4_ : 1;
+    unsigned char hasEnemyDamageMessage_c_3_ : 1;
+    unsigned char hasMultipleEnemyResults_c_4_ : 1;
     char unknown_d_[0xd];
     unsigned short partyMessageId_1a_;
     unsigned short enemyMessageId_1c_;
@@ -27,37 +27,37 @@ static inline int inline_ov000_02156cc4_2(short arg0) {
     return (arg0 >= 0 && arg0 <= 3) ? 1 : 0;
 }
 
-// USA: func_ov025_021eabd0
-extern "C" ARM void func_ov025_021eabd0(char* arg0, int arg1) {
-    Struct_ov025_021eabd0* var0 = (Struct_ov025_021eabd0*)GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
-    int var1 = -1;
-    for (int var2 = 0; var2 < var0->targetCount_9_; var2++) {
-        void* var3 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var0, var2);
-        if (var3 == 0) continue;
-        short var4 = GetLatestTargetCombatantIndex_ov000_0215ffa0(var3);
-        if (arg1 != 0) {
-            if (inline_ov000_02156cc4_2(var4) != 0) {
-                var1 = var4;
+// USA: QueueReflectedActionSideMessage_ov025_021eabd0
+extern "C" ARM void QueueReflectedActionSideMessage_ov025_021eabd0(char* bactResources, int isPartySide) {
+    Struct_ov025_021eabd0* action = (Struct_ov025_021eabd0*)GetCurrentBattleAction_ov000_02160f20(GetBattleScene_ov000_02160130());
+    int targetIndex = -1;
+    for (int i = 0; i < action->targetCount_9_; i++) {
+        void* target = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)action, i);
+        if (target == 0) continue;
+        short combatantIndex = GetLatestTargetCombatantIndex_ov000_0215ffa0(target);
+        if (isPartySide != 0) {
+            if (inline_ov000_02156cc4_2(combatantIndex) != 0) {
+                targetIndex = combatantIndex;
                 break;
             }
         } else {
-            if (inline_ov000_02156cc4_2(var4) == 0) {
-                var1 = var4;
+            if (inline_ov000_02156cc4_2(combatantIndex) == 0) {
+                targetIndex = combatantIndex;
                 break;
             }
         }
     }
-    int var5 = 0;
-    if (arg1 != 0 && (var0->unknown_c_0_ || var0->unknown_c_1_)) {
-        var5 = 5;
-    } else if (arg1 == 0 && (var0->unknown_c_3_ || var0->unknown_c_4_)) {
-        var5 = 5;
+    int messageKind = 0;
+    if (isPartySide != 0 && (action->hasPartyDamageMessage_c_0_ || action->hasMultiplePartyResults_c_1_)) {
+        messageKind = 5;
+    } else if (isPartySide == 0 && (action->hasEnemyDamageMessage_c_3_ || action->hasMultipleEnemyResults_c_4_)) {
+        messageKind = 5;
     }
-    int var6 = (var1 >= 0 && var1 <= 3) ? 1 : 0;
-    int var7 = var6 != 0 ? var0->partyMessageId_1a_ : var0->enemyMessageId_1c_;
-    QueueBattleMessage_ov025_021ed380(arg0 + 0x5e8, var7, var1, var5, 0, -1, 0);
-    arg0[0x5cc] = 1;
-    if (arg1 != 0) {
+    int isTargetPartyMember = (targetIndex >= 0 && targetIndex <= 3) ? 1 : 0;
+    int messageId = isTargetPartyMember != 0 ? action->partyMessageId_1a_ : action->enemyMessageId_1c_;
+    QueueBattleMessage_ov025_021ed380(bactResources + 0x5e8, messageId, targetIndex, messageKind, 0, -1, 0);
+    bactResources[0x5cc] = 1;
+    if (isPartySide != 0) {
         data_ov025_021ef9a4 |= 0x800;
     } else {
         data_ov025_021ef9a4 |= 0x4000;

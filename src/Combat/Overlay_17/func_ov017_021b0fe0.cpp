@@ -29,7 +29,7 @@ extern "C" void QueuePartyMemberSkillPointsPackets_ov017_021ccc34(int memberInde
 extern "C" void func_ov017_021ccdac(int arg0);
 extern "C" void QueuePartyMemberLearnedSkillEntriesPackets_ov017_021ccfd0(int memberIndex);
 extern "C" void SendPartyMemberHeldItems_ov017_021cff8c(int memberIndex, int isForced);
-extern "C" void func_ov017_021d0e00(int arg0);
+extern "C" void SendPartyMemberColor_ov017_021d0e00(int memberIndex);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
 extern "C" void func_ov017_021d25f4(int arg0);
 extern "C" void* func_ov017_021b8468(void* battleManager);
@@ -69,7 +69,7 @@ extern "C" ARM void SendPartyMemberDetails_ov017_021b0fe0(int memberIndex) {
 	SendPartyMemberHeldItems_ov017_021cff8c(memberIndex, 1);
 	func_ov017_021ce32c(memberIndex);
 	SendObjectPosition_ov017_021cee78(memberIndex, 0);
-	func_ov017_021d0e00(memberIndex);
+	SendPartyMemberColor_ov017_021d0e00(memberIndex);
 	QueuePartyMemberStatusPacket_ov017_021c9e00(memberIndex, 1, 0, 1);
 	func_ov017_021d25f4(memberIndex & 0xff);
 

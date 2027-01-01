@@ -108,8 +108,8 @@ extern "C" void ResetGuestGrottoExitTask_ov017_021be40c(Struct_ov017_021be40c*);
 extern "C" void ResetGestureMenu_ov017_021996fc(unsigned char* gameResources);
 extern "C" void ResetPutMapAwayButton_ov017_021a5b48(unsigned char* gameResources);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
-extern "C" void func_ov017_021941ec(unsigned char*);
-extern "C" void func_ov017_02191b70(void* arg0);
+extern "C" void ClearJoinRecord_ov017_021941ec(unsigned char*);
+extern "C" void ClearPendingRevivals_ov017_02191b70(void* gameResources);
 
 // USA: InitializeGameResources_ov030_021d9340
 extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resources) {
@@ -359,7 +359,7 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     resourcesBase[R(0x40c3, (0x4000 + 0x2e3))] = 0;
     *(int*)(resourcesBase + R(0x4124, (0x4000 + 0x344))) = 0;
     *(int*)(resourcesBase + R(0x41e8, (0x4000 + 0x498))) = 0;
-    func_ov017_021941ec((unsigned char*)(*(void**)(resourcesBase + R(0x416c, (0x4000 + 0x41c)))));
+    ClearJoinRecord_ov017_021941ec((unsigned char*)(*(void**)(resourcesBase + R(0x416c, (0x4000 + 0x41c)))));
 
     resourcesBase[R(0x4170, (0x4000 + 0x420))] = 1;
     resourcesBase[R(0x4171, (0x4000 + 0x421))] = 0;
@@ -375,6 +375,6 @@ extern "C" ARM void InitializeGameResources_ov030_021d9340(GameResources* resour
     resourcesBase[R(0x4182, (0x4000 + 0x432))] = 2;
     resourcesBase[R(0x40c5, (0x4000 + 0x2e5))] = 0;
     resourcesBase[R(0x4135, (0x4000 + 0x355))] = 0;
-    func_ov017_02191b70(resourcesBase);
+    ClearPendingRevivals_ov017_02191b70(resourcesBase);
     *(unsigned short*)(resourcesBase + R(0x41fc, (0x4400 + 0xac))) = 0;
 }

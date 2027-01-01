@@ -26,19 +26,19 @@ struct Struct_ov003_02179cfc {
     unsigned int unknown_8_4_ : 28;
 };
 
-// USA: func_ov003_02179cfc
-extern "C" ARM void* func_ov003_02179cfc(char* arg0, int arg1, struct Struct_ov003_02179cfc* arg2) {
-    GameObject* var0 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg1);
-    if (var0 == NULL) return arg2;
+// USA: GetShopMemberEquippedItem_ov003_02179cfc
+extern "C" ARM void* GetShopMemberEquippedItem_ov003_02179cfc(char* shop, int memberIndex, struct Struct_ov003_02179cfc* item) {
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), memberIndex);
+    if (partyMember == NULL) return item;
 
-    struct Struct_ov003_0217fb68 var1 = gItemCategoryEquipmentSlots_ov003_0217fb68;
+    struct Struct_ov003_0217fb68 equipmentSlots = gItemCategoryEquipmentSlots_ov003_0217fb68;
 
-    int var2 = GetEquippedItem_02052df8((struct Struct_02052df8*)var0, var1.equipmentSlots_0_[arg2->category_8_0_]);
-    if (var2 == -1) return arg2;
+    int equippedItemId = GetEquippedItem_02052df8((struct Struct_02052df8*)partyMember, equipmentSlots.equipmentSlots_0_[item->category_8_0_]);
+    if (equippedItemId == -1) return item;
 
-    struct ItemData_0201099c_9* var3 = FindItemData_020dedd0((struct ItemTable_0201099c_10*)(arg0 + Enum_ov003_02179cfc_2164), var2);
-    if (var3 == NULL) return arg2;
+    struct ItemData_0201099c_9* equippedItem = FindItemData_020dedd0((struct ItemTable_0201099c_10*)(shop + Enum_ov003_02179cfc_2164), equippedItemId);
+    if (equippedItem == NULL) return item;
 
-    *(unsigned short*)(arg0 + Enum_ov003_02179cfc_4168) = var2;
-    return var3;
+    *(unsigned short*)(shop + Enum_ov003_02179cfc_4168) = equippedItemId;
+    return equippedItem;
 }

@@ -6,7 +6,7 @@ enum { Enum_ov025_021e6f20_12 = 0x4 };
 enum { Enum_ov025_021e6f20_12 = 0xc };
 #endif
 
-extern "C" int func_ov025_021ed110(void*, int);
+extern "C" int SetResultDisplayMinEffectHeight_ov025_021ed110(void*, int);
 
 struct Struct_ov025_021ef988_27 {
     char unknown_0_[Enum_ov025_021e6f20_12];
@@ -21,6 +21,6 @@ struct Struct_ov025_021e6f20 {
 
 // USA: func_ov025_021e6f20
 extern "C" ARM int func_ov025_021e6f20(struct Struct_ov025_021e6f20* arg0) {
-    func_ov025_021ed110(data_ov025_021ef988.pBACTState_c_ + 0x22c, arg0->minEffectPositionY_8_);
+    SetResultDisplayMinEffectHeight_ov025_021ed110(data_ov025_021ef988.pBACTState_c_ + 0x22c, arg0->minEffectPositionY_8_);
     return 1;
 }

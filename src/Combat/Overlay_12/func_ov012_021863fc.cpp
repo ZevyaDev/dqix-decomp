@@ -142,10 +142,10 @@ extern "C" void func_ov012_02184654(Struct_ov012_021863fc_2* arg0);
 void SetSubBrightness(GameResources* resources, int brightness, int frames);
 int IsSubBrightnessTransitionActive(GameResources* resources);
 extern "C" void InitPlayerInfoPanel_ov023_021e7220(void* panel, int page);
-extern "C" void func_ov023_021e71b4(void* arg0, SafeAllocator* arg1);
+extern "C" void CreatePlayerInfoPanelAllocators_ov023_021e71b4(void* panel, SafeAllocator* allocator);
 extern "C" int UpdatePlayerInfoPanelLoad_ov023_021e76c4(void* panel);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" void func_ov023_021e7b34(void* arg0, int arg1);
+extern "C" void SetPlayerInfoPanelBackgroundPalette_ov023_021e7b34(void* panel, int memberIndex);
 extern "C" void func_ov012_0218adac(Struct_ov012_021863fc_2* arg0, int arg1, int arg2, int arg3);
 extern "C" void* func_0205ec34();
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
@@ -341,7 +341,7 @@ extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_1
             SuspendMapDisplay_020dc2bc();
             profileMenu->unknown_18_[2].Reset();
             InitPlayerInfoPanel_ov023_021e7220(&profileMenu->unknown_d0c_, 2);
-            func_ov023_021e71b4(&profileMenu->unknown_d0c_, &profileMenu->unknown_18_[2]);
+            CreatePlayerInfoPanelAllocators_ov023_021e71b4(&profileMenu->unknown_d0c_, &profileMenu->unknown_18_[2]);
             profileMenu->unknown_d0c_.unknown_5f4_ = &profileMenu->unknown_1314_;
             profileMenu->unknown_d0c_.unknown_5f8_ = &profileMenu->unknown_131c_;
             profileMenu->unknown_d0c_.unknown_5fc_ = profileMenu->unknown_1414_;
@@ -358,7 +358,7 @@ extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_1
     {
         if (func_ov012_02186f3c(&profileMenu->unknown_14d8_) && UpdatePlayerInfoPanelLoad_ov023_021e76c4(&profileMenu->unknown_d0c_))
         {
-            func_ov023_021e7b34(&profileMenu->unknown_d0c_, GetProtagonistObjectIndex_020100a8(var0));
+            SetPlayerInfoPanelBackgroundPalette_ov023_021e7b34(&profileMenu->unknown_d0c_, GetProtagonistObjectIndex_020100a8(var0));
             func_ov012_0218bba0(profileMenu, 1, -1);
             SetSubBrightness(var1, 0, 15);
             void* var9 = func_0205ec34();
@@ -504,7 +504,7 @@ extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_2
             SuspendMapDisplay_020dc2bc();
             profileMenu->allocators_20_[2].Reset();
             InitPlayerInfoPanel_ov023_021e7220(&profileMenu->playerInfoPanel_d28_, 2);
-            func_ov023_021e71b4(&profileMenu->playerInfoPanel_d28_, &profileMenu->allocators_20_[2]);
+            CreatePlayerInfoPanelAllocators_ov023_021e71b4(&profileMenu->playerInfoPanel_d28_, &profileMenu->allocators_20_[2]);
             profileMenu->playerInfoPanel_d28_.pProfileStrings_5f4_ = &profileMenu->stringList_133c_;
             profileMenu->playerInfoPanel_d28_.pAccoladeNames_5f8_ = &profileMenu->accoladeNames_1344_;
             profileMenu->playerInfoPanel_d28_.pProfileText_5fc_ = profileMenu->pProfileText_13bc_;
@@ -518,7 +518,7 @@ extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_2
     {
         if (UpdatePlayerInfoPanelLoad_ov023_021e76c4(&profileMenu->playerInfoPanel_d28_))
         {
-            func_ov023_021e7b34(&profileMenu->playerInfoPanel_d28_, GetProtagonistObjectIndex_020100a8(gameState));
+            SetPlayerInfoPanelBackgroundPalette_ov023_021e7b34(&profileMenu->playerInfoPanel_d28_, GetProtagonistObjectIndex_020100a8(gameState));
             func_ov012_0218adac(profileMenu, 1, -1, 0);
             SetSubBrightness(gameResources, 0, 15);
             void* flagManager = func_0205ec34();

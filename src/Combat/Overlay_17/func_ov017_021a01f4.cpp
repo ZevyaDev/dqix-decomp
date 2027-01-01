@@ -12,33 +12,33 @@ extern "C" void* FindNPCById_0203df78(void* npcManager, int id);
 extern "C" int GetNPCData_02040528(int* npc);
 extern "C" int CollideObjectWithNPC_ov017_0218dd18(void* object, void* npc, int isNPCPushed);
 
-// USA: func_ov017_021a01f4
-extern "C" ARM int func_ov017_021a01f4(void* arg0, int arg1, int arg2, void* arg3, int* arg4) {
-	int* var0 = gLeaderRepositionZoneIds_ov017_021d65f4;
-	for (int var1 = 0; *var0 != -1; var0++, var1++) {
-		if (*var0 != arg1) continue;
+// USA: FindLeaderRepositionPosition_ov017_021a01f4
+extern "C" ARM int FindLeaderRepositionPosition_ov017_021a01f4(void* gameResources, int zoneId, int timeOfDay, void* currentLeader, int* newLeaderPosition) {
+	int* repositionZoneIds = gLeaderRepositionZoneIds_ov017_021d65f4;
+	for (int i = 0; *repositionZoneIds != -1; repositionZoneIds++, i++) {
+		if (*repositionZoneIds != zoneId) continue;
 
-		signed char var2 = gLeaderRepositionTimesOfDay_ov017_021d65ec[var1];
-		if (var2 != arg2 && var2 != 4) continue;
+		signed char repositionTimeOfDay = gLeaderRepositionTimesOfDay_ov017_021d65ec[i];
+		if (repositionTimeOfDay != timeOfDay && repositionTimeOfDay != 4) continue;
 
-		void* var3 = GetNPCManager_0203cf4c();
-		short* var4 = gLeaderRepositionNPCIds_ov017_021d6618 + var1 * 8;
+		void* npcManager = GetNPCManager_0203cf4c();
+		short* repositionNPCIds = gLeaderRepositionNPCIds_ov017_021d6618 + i * 8;
 
-		while (*var4 != -1) {
-			void* var5 = FindNPCById_0203df78(var3, *var4);
-			if (!var5) { var4++; continue; }
+		while (*repositionNPCIds != -1) {
+			void* npc = FindNPCById_0203df78(npcManager, *repositionNPCIds);
+			if (!npc) { repositionNPCIds++; continue; }
 
-			int var6 = GetNPCData_02040528((int*)var5);
-			if (!var6) { var4++; continue; }
+			int npcData = GetNPCData_02040528((int*)npc);
+			if (!npcData) { repositionNPCIds++; continue; }
 
-			if (*((unsigned char*)var6 + 2) == 1) { var4++; continue; }
+			if (*((unsigned char*)npcData + 2) == 1) { repositionNPCIds++; continue; }
 
-			if (CollideObjectWithNPC_ov017_0218dd18(arg3, var5, 0)) {
-				*(Vector3i*)arg4 = gLeaderRepositionPositions_ov017_021d6600[var1];
+			if (CollideObjectWithNPC_ov017_0218dd18(currentLeader, npc, 0)) {
+				*(Vector3i*)newLeaderPosition = gLeaderRepositionPositions_ov017_021d6600[i];
 				return 1;
 			}
 
-			var4++;
+			repositionNPCIds++;
 		}
 	}
 

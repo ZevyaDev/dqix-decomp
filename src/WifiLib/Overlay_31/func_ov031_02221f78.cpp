@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_ov031_022227ec(unsigned int* arg0, const unsigned char* arg1, unsigned int arg2);
+extern "C" void ReadWordsLowestByteFirst_ov031_022227ec(unsigned int* words, const unsigned char* bytes, unsigned int length);
 extern "C" void Memset_ov031_02222830(void* destination, int value, unsigned int length);
 
 #define S11 7
@@ -52,7 +52,7 @@ extern "C" void Memset_ov031_02222830(void* destination, int value, unsigned int
 extern "C" THUMB void func_ov031_02221f78(unsigned int* arg0, const unsigned char* arg1) {
     unsigned int var0 = arg0[0], var1 = arg0[1], var2 = arg0[2], var3 = arg0[3], var4[16];
 
-    func_ov031_022227ec(var4, arg1, 64);
+    ReadWordsLowestByteFirst_ov031_022227ec(var4, arg1, 64);
 
     FF(var0, var1, var2, var3, var4[0], S11, 0xd76aa478);
     FF(var3, var0, var1, var2, var4[1], S12, 0xe8c7b756);

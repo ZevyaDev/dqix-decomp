@@ -88,7 +88,7 @@ void SetBrightness(GameResources*, int, int);
 int IsBrightnessTransitionActive(GameResources*);
 extern "C" int func_02039850(void*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
-extern "C" void func_ov017_021a1178(GameResources*, int);
+extern "C" void InitPartyMemberSlotAllocatorsByIndex_ov017_021a1178(GameResources*, int);
 extern "C" void func_0203983c(unsigned char*, int);
 extern "C" void ResetMessageWindow_02043204(char*);
 extern "C" void SuspendNPCGraphics_0203d008(unsigned char*);
@@ -159,7 +159,7 @@ extern "C" ARM void UpdateEquipMenuTask_ov017_021a1284(Struct_ov017_021a1284* ta
             ((Struct_ov017_021a1284_5*)currentLeader)->unknown_b4_ = 0x189;
             currentLeader->obj3D_.SetHeight(0x1800);
             currentLeader->obj3D_.SetRadius(0x1000);
-            func_ov017_021a1178(resources, GetProtagonistObjectIndex_020100a8(gameState));
+            InitPartyMemberSlotAllocatorsByIndex_ov017_021a1178(resources, GetProtagonistObjectIndex_020100a8(gameState));
             func_0203983c((unsigned char*)currentLeader, 0);
         }
         unsigned char emptyText = 0;

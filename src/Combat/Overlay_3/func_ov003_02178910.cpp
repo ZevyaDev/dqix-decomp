@@ -55,8 +55,8 @@ extern "C" void CloseMenuLayoutWindow_0207fdcc(struct MenuLayout_0207fdcc_2* men
 extern "C" void CloseMenuLayoutWindowsExcept_0207fdf0(struct MenuLayout_0207fdf0_2* menuLayout, int windowId);
 extern "C" signed char GetBagItemCount_020a0b3c(struct ItemBag_0207cf30_3* bag, int itemId);
 extern "C" unsigned int GetShopItemPrice_ov003_02175898(char* shop, void* item);
-extern "C" int func_ov003_021758cc(char* arg0, int arg1);
-extern "C" void func_ov003_02175924(char* arg0);
+extern "C" int IsShopItemAffordable_ov003_021758cc(char* shop, int quantity);
+extern "C" void PayForShopItem_ov003_02175924(char* shop);
 extern "C" int GetItemBuyPrice_020de194(void* item);
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void ResetMessageWindow_02043204(char* window);
@@ -71,18 +71,18 @@ extern "C" void ShowShopEquipComparison_ov003_021769ec(void* shop);
 extern "C" void UpdateShopOwnedCountWindow_ov003_02176ed4(void* shop);
 extern "C" void ShowShopMemberHeldCounts_ov003_02176f94(void* shop);
 extern "C" void OpenShopItemInfoPanel_ov003_021748c4(unsigned char* shop);
-extern "C" void func_ov003_021785d4(unsigned char* arg0);
+extern "C" void UpdateShopBuyPage_ov003_021785d4(unsigned char* shop);
 extern "C" void SetItemInfoPanelItem_ov023_021dcae0(struct ItemInfoPanel_ov003_02178910* panel, int itemId);
 extern "C" void DrawItemInfoPanelStats_ov023_021ddf5c(void* panel);
 extern "C" int IsShopConfirmPressed_ov003_021765b4(void* shop);
 extern "C" int IsShopCancelPressed_ov003_021766e8(void* shop);
 extern "C" ARM int UpdateShopYesNoChoice_ov003_021764f4(unsigned char* shop);
-extern "C" int func_ov003_021784bc(void* arg0, int arg1, unsigned int arg2, int arg3);
+extern "C" int GetShopItemRemainingCapacity_ov003_021784bc(void* party, int itemId, unsigned int category, int memberCount);
 extern "C" void OpenShopYesNoWindow_ov003_02176468(unsigned char* shop);
 extern "C" void OpenShopQuantityWindow_ov003_02177208(char* shop);
 extern "C" void OpenShopTotalPriceWindow_ov003_0217726c(char* shop);
-extern "C" void func_ov003_02177300(char* arg0);
-extern "C" void func_ov003_02177410(void* arg0);
+extern "C" void ShowShopEquipMemberList_ov003_02177300(char* shop);
+extern "C" void ShowShopMemberEquipment_ov003_02177410(void* shop);
 extern "C" void ShowShopMemberEquipComparison_ov003_02177550(void* shop);
 extern "C" void ShowShopMemberList_ov003_02177820(char* shop);
 extern "C" int GetShopQuantityTouchDelta_ov003_02178218(void* shop);
@@ -90,8 +90,8 @@ extern "C" int GetShopQuantityTouchChoice_ov003_021782a0(struct MenuLayout_0207f
 extern "C" void GiveBoughtItem_ov003_02175cb0(char* shop, int isOverflowToHeldItems);
 extern "C" void EquipBoughtItem_ov003_0217599c(void* shop);
 extern "C" int GetEquipRestrictions_020dd4c4(int memberIndex, void* item);
-extern "C" int func_ov003_0217839c(int arg0, void* arg1);
-extern "C" void* func_ov003_02179cfc(char* arg0, int arg1, void* arg2);
+extern "C" int WouldUnequipOtherGenderItems_ov003_0217839c(int memberIndex, void* item);
+extern "C" void* GetShopMemberEquippedItem_ov003_02179cfc(char* shop, int memberIndex, void* item);
 extern "C" void* func_0205ec34(void);
 extern "C" int UpdateKeyRepeat_02081f20(void* keyRepeat, int elapsedFrames);
 extern "C" void AddItemToPartyMember_0207ccf0(void* itemContext, int itemId, int count, int memberIndex, int isBagAllowed, int isOverflowToHeldItems, int arg6);
@@ -147,7 +147,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
     if (step == 2) {
         short previousItemId = *(short*)(shop + (0x1000 + 0x3a - Enum_ov003_02178910_0));
         *(void**)(shop + (0xff8 - Enum_ov003_02178910_0)) = shop + (0x1000 + 6 - Enum_ov003_02178910_0);
-        func_ov003_021785d4(shop);
+        UpdateShopBuyPage_ov003_021785d4(shop);
         signed char memberIndex = -1;
         *(signed char*)(shop + (0x7b6 - Enum_ov003_02178910_0)) = memberIndex;
         SetItemInfoPanelItem_ov023_021dcae0((struct ItemInfoPanel_ov003_02178910*)(shop + 0x3c), *(short*)(shop + (0x1000 + 0x3a - Enum_ov003_02178910_0)));
@@ -161,7 +161,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
             *(void**)(shop + 8) = item;
             if (item == 0) return;
             int category = item->category_8_0_;
-            int remainingCapacity = func_ov003_021784bc(party, *(short*)(shop + (0x1000 + 0x3a - Enum_ov003_02178910_0)), category, *(int*)(shop + (0x1000 + 0x30 - Enum_ov003_02178910_0)));
+            int remainingCapacity = GetShopItemRemainingCapacity_ov003_021784bc(party, *(short*)(shop + (0x1000 + 0x3a - Enum_ov003_02178910_0)), category, *(int*)(shop + (0x1000 + 0x30 - Enum_ov003_02178910_0)));
             if (remainingCapacity == 0) {
                 CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)menuLayout, 0);
                 *(short*)(shop + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 0x1b;
@@ -171,7 +171,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
                 *(unsigned short*)(shop + (0x1000 + 0x46 - Enum_ov003_02178910_0)) |= 0x20;
                 return;
             }
-            int isAffordable = func_ov003_021758cc((char*)shop, *(unsigned char*)(shop + (0x1000 + 0x3c - Enum_ov003_02178910_0)));
+            int isAffordable = IsShopItemAffordable_ov003_021758cc((char*)shop, *(unsigned char*)(shop + (0x1000 + 0x3c - Enum_ov003_02178910_0)));
             if (isAffordable != 0) {
                 struct ItemData_0201099c_9* item = *(struct ItemData_0201099c_9**)(shop + 8);
                 unsigned short pricePercent = *(unsigned short*)(shop + (0x800 + 0x6c - Enum_ov003_02178910_0));
@@ -180,7 +180,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
                 int priceHundredths = pricePercent * buyPrice;
                 void* party = GetParty_02010828((GameState*)(Struct_0203d028_2*)GameState::GetInstance());
                 int category = item->category_8_0_;
-                int remainingCapacity = func_ov003_021784bc(party, *(short*)((char*)item + 0x18), category, memberCount);
+                int remainingCapacity = GetShopItemRemainingCapacity_ov003_021784bc(party, *(short*)((char*)item + 0x18), category, memberCount);
                 int isOnlyOneBuyable;
                 if (remainingCapacity == 1) {
                     isOnlyOneBuyable = 1;
@@ -287,7 +287,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
             struct ItemData_0201099c_9* item = *(struct ItemData_0201099c_9**)(shop + 8);
             int category = 0xa;
             if (item != 0) category = item->category_8_0_;
-            int maxQuantity = func_ov003_021784bc(party, *(short*)(shop + (0x1000 + 0x3a - Enum_ov003_02178910_0)), category, *(int*)(shop + (0x1000 + 0x30 - Enum_ov003_02178910_0)));
+            int maxQuantity = GetShopItemRemainingCapacity_ov003_021784bc(party, *(short*)(shop + (0x1000 + 0x3a - Enum_ov003_02178910_0)), category, *(int*)(shop + (0x1000 + 0x30 - Enum_ov003_02178910_0)));
             if (affordableCount < maxQuantity) maxQuantity = affordableCount;
             if (maxQuantity < newQuantity) newQuantity = maxQuantity;
             if (newQuantity <= 1) newQuantity = 1;
@@ -334,7 +334,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
             if (choice != 1) return;
 
             *(unsigned short*)(shop + (0x1000 + 0x46 - Enum_ov003_02178910_0)) &= ~0x1000;
-            func_ov003_02175924((char*)shop);
+            PayForShopItem_ov003_02175924((char*)shop);
             CloseMenuLayoutWindowsExcept_0207fdf0((struct MenuLayout_0207fdf0_2*)menuLayout, 0);
             struct ItemData_0201099c_9* item = *(struct ItemData_0201099c_9**)(shop + 8);
             if (inline_ov003_02178910_2(item)) {
@@ -388,14 +388,14 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
             if (*(int*)(shop + (0x1000 + 0x30 - Enum_ov003_02178910_0)) == 1) {
                 int protagonistObjectIndex = GetProtagonistObjectIndex_020100a8((GameState*)gameState);
                 *(unsigned char*)(shop + (0x1000 + 0x43 - Enum_ov003_02178910_0)) = protagonistObjectIndex;
-                void* equippedItem = func_ov003_02179cfc((char*)shop, *(signed char*)(shop + (0x1000 + 0x43 - Enum_ov003_02178910_0)), *(void**)(shop + 8));
+                void* equippedItem = GetShopMemberEquippedItem_ov003_02179cfc((char*)shop, *(signed char*)(shop + (0x1000 + 0x43 - Enum_ov003_02178910_0)), *(void**)(shop + 8));
                 int isCursed = (*(unsigned int*)((char*)equippedItem + 8) << 0xd) >> 0x1f;
                 if (isCursed != 0) {
                     GiveBoughtItem_ov003_02175cb0((char*)shop, 0);
                     *(short*)(shop + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 0x1e;
                     *(short*)(shop + (0x1000 + 0x38 - Enum_ov003_02178910_0)) = 9;
                 } else {
-                    int isWearWithAllAwardLost = func_ov003_0217839c(*(signed char*)(shop + (0x1000 + 0x43 - Enum_ov003_02178910_0)), *(void**)(shop + 8));
+                    int isWearWithAllAwardLost = WouldUnequipOtherGenderItems_ov003_0217839c(*(signed char*)(shop + (0x1000 + 0x43 - Enum_ov003_02178910_0)), *(void**)(shop + 8));
                     if (isWearWithAllAwardLost != 0) {
                         *(short*)(shop + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 0x2e;
                         *(unsigned char*)(shop + (0x1000 + 0x3f - Enum_ov003_02178910_0)) = 0x32;
@@ -449,8 +449,8 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
         int memberIndex = ((int*)(shop + (0x1000 + 0x1c - Enum_ov003_02178910_0)))[rowIndex];
         *(unsigned char*)(shop + (0x1000 + 0x43 - Enum_ov003_02178910_0)) = memberIndex;
         *(unsigned char*)(shop + (0x1000 + 0x44 - Enum_ov003_02178910_0)) = *(signed char*)(shop + (0x1000 + 0x43 - Enum_ov003_02178910_0));
-        func_ov003_02177300((char*)shop);
-        func_ov003_02177410(shop);
+        ShowShopEquipMemberList_ov003_02177300((char*)shop);
+        ShowShopMemberEquipment_ov003_02177410(shop);
         ShowShopMemberEquipComparison_ov003_02177550(shop);
         ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(shop + (0x88c - Enum_ov003_02178910_0)));
         *(void**)(shop + (0xff8 - Enum_ov003_02178910_0)) = 0;
@@ -471,7 +471,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
             *(signed char*)(shop + (0x1000 + 0x44 - Enum_ov003_02178910_0)) == *(signed char*)(shop + (0x1000 + 0x43 - Enum_ov003_02178910_0))) {
         } else {
             *(unsigned char*)(shop + (0x1000 + 0x44 - Enum_ov003_02178910_0)) = *(signed char*)(shop + (0x1000 + 0x43 - Enum_ov003_02178910_0));
-            func_ov003_02177410(shop);
+            ShowShopMemberEquipment_ov003_02177410(shop);
             ShowShopMemberEquipComparison_ov003_02177550(shop);
             inline_ov003_02178910(shop, *(signed char*)(shop + (0x1000 + 0x43 - Enum_ov003_02178910_0)));
         }
@@ -489,7 +489,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
                 *(unsigned short*)(shop + (0x1000 + 0x46 - Enum_ov003_02178910_0)) |= 0x20;
                 return;
             }
-            void* equippedItem = func_ov003_02179cfc((char*)shop, *(signed char*)(shop + (0x1000 + 0x43 - Enum_ov003_02178910_0)), *(void**)(shop + 8));
+            void* equippedItem = GetShopMemberEquippedItem_ov003_02179cfc((char*)shop, *(signed char*)(shop + (0x1000 + 0x43 - Enum_ov003_02178910_0)), *(void**)(shop + 8));
             int isCursed = (*(unsigned int*)((char*)equippedItem + 8) << 0xd) >> 0x1f;
             if (isCursed != 0) {
                 *(short*)(shop + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 0x1e;
@@ -497,7 +497,7 @@ extern "C" ARM void UpdateShopBuy_ov003_02178910(unsigned char* shop) {
                 *(unsigned short*)(shop + (0x1000 + 0x46 - Enum_ov003_02178910_0)) |= 0x20;
                 return;
             }
-            int isWearWithAllAwardLost = func_ov003_0217839c(*(signed char*)(shop + (0x1000 + 0x43 - Enum_ov003_02178910_0)), *(void**)(shop + 8));
+            int isWearWithAllAwardLost = WouldUnequipOtherGenderItems_ov003_0217839c(*(signed char*)(shop + (0x1000 + 0x43 - Enum_ov003_02178910_0)), *(void**)(shop + 8));
             if (isWearWithAllAwardLost != 0) {
                 *(short*)(shop + (0x1000 + 0x36 - Enum_ov003_02178910_0)) = 0x2e;
                 *(unsigned char*)(shop + (0x1000 + 0x3f - Enum_ov003_02178910_0)) = 0x32;

@@ -20,7 +20,7 @@ extern "C" void *GetParty_02010828(GameState *gameState);
 
 extern "C" int CountShopSellListItems_ov003_02179f34(char *shop);
 extern "C" short GetMenuLayoutWindowFirstSelectableTextId_02080468(void *menuLayout, int windowId);
-extern "C" int func_ov003_02175f20(void *arg0);
+extern "C" int GetShopSellEquipmentCursorItemId_ov003_02175f20(void *shop);
 extern "C" void ShowShopSellList_ov003_02177dd4(void *shop);
 extern "C" void ShowShopEquipComparison_ov003_021769ec(void *shop);
 extern "C" void SetMenuLayoutWindowCursorMark_02081ea4(struct MenuLayout_0207fdcc_2 *menuLayout, int windowId, int hasCursorMark);
@@ -78,7 +78,7 @@ extern "C" ARM void UpdateShopSellEquipment_ov003_0217b430(unsigned char *shop) 
         if (*(short *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0xe) < 0) {
             *(short *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0xe) = GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, *(short *) (shop + 0xf00 + REGIONAL_OFFSET(0x7a, 0xfe)));
         }
-        *(short *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3a)         = (short) func_ov003_02175f20(shop);
+        *(short *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3a)         = (short) GetShopSellEquipmentCursorItemId_ov003_02175f20(shop);
         *(unsigned char *) (shop + REGIONAL_OFFSET(0xf7c, 0x1000) + 0x3c) = 1;
         ShowShopSellList_ov003_02177dd4(shop);
         ShowShopEquipComparison_ov003_021769ec(shop);

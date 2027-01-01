@@ -4,15 +4,15 @@
 extern "C" void* GetParty_02010828(GameState*);
 extern "C" void SetPartyMemberFieldAbsence_02053ec8(void*, int);
 
-// USA: func_ov023_021f50fc
-extern "C" ARM void func_ov023_021f50fc(void) {
-    GameState* var0 = GameState::GetInstance();
-    unsigned char* var1 = (unsigned char*)GetParty_02010828(var0);
-    for (int var2 = 0; var2 < var1[0xf7c]; var2++) {
-        unsigned char* var3 = var1 + var2;
-        GameObject* var4 = GetPartyMemberBaseByIndex_0200ff1c(var0, var3[0xf78]);
-        if (var4 != 0) {
-            SetPartyMemberFieldAbsence_02053ec8(var4, 2);
+// USA: SetPartyFieldAbsenceToBattleOver_ov023_021f50fc
+extern "C" ARM void SetPartyFieldAbsenceToBattleOver_ov023_021f50fc(void) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned char* party = (unsigned char*)GetParty_02010828(gameState);
+    for (int i = 0; i < party[0xf7c]; i++) {
+        unsigned char* memberIndexBase = party + i;
+        GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndexBase[0xf78]);
+        if (member != 0) {
+            SetPartyMemberFieldAbsence_02053ec8(member, 2);
         }
     }
 }

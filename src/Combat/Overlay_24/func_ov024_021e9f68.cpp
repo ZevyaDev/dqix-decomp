@@ -57,12 +57,12 @@ struct Struct_ov024_021e9f68_2* GetCombatantByID(int, int);
 extern "C" int IsDead_02010088(struct Struct_02010088* object);
 extern "C" int HasLeftBattle_ov024_021e6798(GameObject*);
 struct GameObject;
-extern "C" int func_ov024_021e7ba8(GameObject*);
+extern "C" int HasKnightWatch_ov024_021e7ba8(GameObject*);
 extern "C" void AppendTargetRedirect_ov000_0215ff50(void* target, short combatantIndex, unsigned char redirectKind);
 extern "C" int IsSpellReflectingEquipmentEquipped_02085474(unsigned char* memberData);
 int NextRandomMax(struct Random* random, int maximum);
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(struct Random* battle, int combatantIndex, int isConfusionCounted);
-extern "C" int func_ov024_021ea500(struct Struct_ov024_021e9f68_3* arg0, struct Struct_ov024_021e9f68_4* arg1, int arg2);
+extern "C" int IsWideWeaponAttack_ov024_021ea500(struct Struct_ov024_021e9f68_3* actionRunner, struct Struct_ov024_021e9f68_4* actionData, int actorIndex);
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(struct Random* battle, short* indices, int maxCount, int filterFlags);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(struct Random* battle, short* indices, int maxCount, int filterFlags);
 extern "C" int RollCounterattack_ov000_02156558(struct Random* battle, int combatantIndex);
@@ -96,7 +96,7 @@ extern "C" ARM int RedirectOrCounterAction_ov024_021e9f68(struct Struct_ov024_02
     originalActorIndex = *actorIndex;
     targetRecord = actionRunner->pTarget_c_;
     *isReflected = 0;
-    if (func_ov024_021e7ba8((GameObject*)target)) {
+    if (HasKnightWatch_ov024_021e7ba8((GameObject*)target)) {
         return 0;
     }
     if ((actionData->flags_10_ & 0x400) && actionData->targetSide_9_0_ == 1 && *actorIndex != *targetIndex) {
@@ -143,7 +143,7 @@ extern "C" ARM int RedirectOrCounterAction_ov024_021e9f68(struct Struct_ov024_02
         counterState = &actionRunner->enemyCounterStates_3c_[combatantIndex - 0xc0];
         redirectTarget = &actionRunner->enemyRedirectTargets_28_[combatantIndex - 0xc0];
     }
-    int isWideAttack = func_ov024_021ea500(actionRunner, actionData, *actorIndex);
+    int isWideAttack = IsWideWeaponAttack_ov024_021ea500(actionRunner, actionData, *actorIndex);
     if ((actionData->flags_10_ & 0x80) && isWideAttack == 0) {
         if (inline_ov024_021e9f68(target, 4)) {
             AppendTargetRedirect_ov000_0215ff50(targetRecord, *actorIndex, 3);

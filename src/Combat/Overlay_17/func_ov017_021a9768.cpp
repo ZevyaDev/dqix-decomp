@@ -53,7 +53,7 @@ struct Struct_ov017_021a9768_2 {
     int pGuest_54_;
 };
 
-extern "C" void func_ov017_021a9714(Struct_ov017_021a9768_2* arg0);
+extern "C" void ReleaseBattleRecordsDialogTask_ov017_021a9714(Struct_ov017_021a9768_2* task);
 
 // USA: UpdateBattleRecordsDialogTask_ov017_021a9768
 extern "C" ARM void UpdateBattleRecordsDialogTask_ov017_021a9768(Struct_ov017_021a9768_2* task) {
@@ -131,7 +131,7 @@ extern "C" ARM void UpdateBattleRecordsDialogTask_ov017_021a9768(Struct_ov017_02
     *(volatile unsigned int*)0x4000000 = (task->pBattleRecordsDialog_20_->savedMainScreenLayers_14_ << 8) | (*(volatile unsigned int*)0x4000000 & ~0x1f00);
     task->pBattleRecordsDialog_20_ = NULL;
     PopSubOverlay_020a1f4c(1);
-    func_ov017_021a9714(task);
+    ReleaseBattleRecordsDialogTask_ov017_021a9714(task);
     LoadFileTables_020a0c0c();
     ClearFlags04((GameResources*)gameResources, 0x80);
     task->isFinished_1_ = 1;

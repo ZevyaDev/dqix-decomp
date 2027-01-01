@@ -78,51 +78,51 @@ extern "C" void FillEquipMenuItemGrid_ov005_021555c0(Struct_ov005_02153954* equi
 extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_02153954* equipMenuUI, unsigned int mode, unsigned char selectionIndex);
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 
-// USA: func_ov005_02156ecc
-extern "C" ARM void func_ov005_02156ecc(Struct_ov005_02153954* arg0, int arg1, int arg2) {
-    if (arg0->unknown_3d78_ < 0)
+// USA: DropEquipMenuDraggedItem_ov005_02156ecc
+extern "C" ARM void DropEquipMenuDraggedItem_ov005_02156ecc(Struct_ov005_02153954* equipMenuUI, int touchX, int touchY) {
+    if (equipMenuUI->unknown_3d78_ < 0)
         return;
     GameState::GetInstance();
-    Struct_ov005_02153ba4_2* var0 = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
-    Vector3fix var1 = arg0->unknown_3cf0_.unknown_1c_;
-    Struct_ov005_02155d6c_2* var2 = arg0->itemSlots_2d90_[arg0->unknown_3d78_].pItemSprite_8_;
-    var1.z = 0;
-    SetItemSpritePosition_ov005_02157174((Struct_ov005_02156ecc*)var2, (Struct_ov005_02156ecc_2*)&var1);
-    var2->unknown_82_ = 0;
-    if (arg0->unknown_3d78_ >= 0 && arg0->unknown_3d78_ < 8)
-        var2->unknown_82_ = 0x1f;
-    if (arg1 < 0x80) {
-        if (arg0->unknown_3dc0_ == 0)
-            func_ov005_02157b74(arg0, arg0->itemSlots_2d90_[arg0->unknown_3d78_].itemId_0_, 0);
-    } else if (arg2 > 0x15 && arg2 < 0x2e) {
-        if (arg1 > 0x83 && arg0->unknown_3dc0_ == 0)
-            func_ov005_02157b74(arg0, arg0->itemSlots_2d90_[arg0->unknown_3d78_].itemId_0_, 0);
-    } else if (arg2 > 0x30 && arg0->unknown_3dc0_ == 1) {
-        func_ov005_02157b74(arg0, 0xffff, 0);
+    Struct_ov005_02153ba4_2* equipMenu = GetEquipMenu_ov017_021a193c((int*)GetGameResources()->unknown_ptr_array_36fc[3]);
+    Vector3fix draggedSpritePosition = equipMenuUI->unknown_3cf0_.unknown_1c_;
+    Struct_ov005_02155d6c_2* cellSprite = equipMenuUI->itemSlots_2d90_[equipMenuUI->unknown_3d78_].pItemSprite_8_;
+    draggedSpritePosition.z = 0;
+    SetItemSpritePosition_ov005_02157174((Struct_ov005_02156ecc*)cellSprite, (Struct_ov005_02156ecc_2*)&draggedSpritePosition);
+    cellSprite->unknown_82_ = 0;
+    if (equipMenuUI->unknown_3d78_ >= 0 && equipMenuUI->unknown_3d78_ < 8)
+        cellSprite->unknown_82_ = 0x1f;
+    if (touchX < 0x80) {
+        if (equipMenuUI->unknown_3dc0_ == 0)
+            func_ov005_02157b74(equipMenuUI, equipMenuUI->itemSlots_2d90_[equipMenuUI->unknown_3d78_].itemId_0_, 0);
+    } else if (touchY > 0x15 && touchY < 0x2e) {
+        if (touchX > 0x83 && equipMenuUI->unknown_3dc0_ == 0)
+            func_ov005_02157b74(equipMenuUI, equipMenuUI->itemSlots_2d90_[equipMenuUI->unknown_3d78_].itemId_0_, 0);
+    } else if (touchY > 0x30 && equipMenuUI->unknown_3dc0_ == 1) {
+        func_ov005_02157b74(equipMenuUI, 0xffff, 0);
     }
-    if (arg0->unknown_3dc0_ == 0) {
-        int var3 = GetTouchedEquipmentBagCell_ov005_02155670(arg0, arg1, arg2);
-        if (var3 >= 8 && var3 < 24 && arg0->selectionIndex_3dbb_ != var3) {
-            short var4 = (var3 - 8) + arg0->unknown_3dbd_ * 16;
-            char* var5 = (char*)GetParty_02010828(GameState::GetInstance());
-            short* var6 = GetEquipmentBagItemIds_0207c5f8((unsigned char*)var5 + 0x1d4, data_ov005_0215cd48[arg0->unknown_3dbc_]);
-            signed char* var7 = GetEquipmentBagCounts_0207c60c(var5 + 0x1d4, data_ov005_0215cd48[arg0->unknown_3dbc_]);
-            short var8 = arg0->unknown_3de0_;
-            short var9 = var6[var8];
-            signed char var10 = var7[var8];
-            var6[var8] = var6[var4];
-            var7[arg0->unknown_3de0_] = var7[var4];
-            var6[var4] = var9;
-            var7[var4] = var10;
-            FillEquipMenuItemGrid_ov005_021555c0(arg0);
-            arg0->flags_3dcc_ |= 0x40;
-            arg0->unknown_3daa_ = 0;
-            arg0->unknown_3de0_ = -1;
-            arg0->selectionIndex_3dbb_ = var3;
+    if (equipMenuUI->unknown_3dc0_ == 0) {
+        int touchedCell = GetTouchedEquipmentBagCell_ov005_02155670(equipMenuUI, touchX, touchY);
+        if (touchedCell >= 8 && touchedCell < 24 && equipMenuUI->selectionIndex_3dbb_ != touchedCell) {
+            short targetSlot = (touchedCell - 8) + equipMenuUI->unknown_3dbd_ * 16;
+            char* party = (char*)GetParty_02010828(GameState::GetInstance());
+            short* bagItemIds = GetEquipmentBagItemIds_0207c5f8((unsigned char*)party + 0x1d4, data_ov005_0215cd48[equipMenuUI->unknown_3dbc_]);
+            signed char* bagCounts = GetEquipmentBagCounts_0207c60c(party + 0x1d4, data_ov005_0215cd48[equipMenuUI->unknown_3dbc_]);
+            short draggedSlot = equipMenuUI->unknown_3de0_;
+            short draggedItemId = bagItemIds[draggedSlot];
+            signed char draggedCount = bagCounts[draggedSlot];
+            bagItemIds[draggedSlot] = bagItemIds[targetSlot];
+            bagCounts[equipMenuUI->unknown_3de0_] = bagCounts[targetSlot];
+            bagItemIds[targetSlot] = draggedItemId;
+            bagCounts[targetSlot] = draggedCount;
+            FillEquipMenuItemGrid_ov005_021555c0(equipMenuUI);
+            equipMenuUI->flags_3dcc_ |= 0x40;
+            equipMenuUI->unknown_3daa_ = 0;
+            equipMenuUI->unknown_3de0_ = -1;
+            equipMenuUI->selectionIndex_3dbb_ = touchedCell;
         }
     }
-    PlaceEquipMenuSelectionFrame_ov005_021579ec(arg0, arg0->unknown_3db8_, arg0->selectionIndex_3dbb_);
-    SetMenuCursorIndex_0205bb04(arg0->unknown_19f4_, arg0->selectionIndex_3dbb_ - 8);
-    var0->flags_634_ |= 0x1 | 0x80;
-    arg0->flags_3dcc_ |= 0x4 | 0x8;
+    PlaceEquipMenuSelectionFrame_ov005_021579ec(equipMenuUI, equipMenuUI->unknown_3db8_, equipMenuUI->selectionIndex_3dbb_);
+    SetMenuCursorIndex_0205bb04(equipMenuUI->unknown_19f4_, equipMenuUI->selectionIndex_3dbb_ - 8);
+    equipMenu->flags_634_ |= 0x1 | 0x80;
+    equipMenuUI->flags_3dcc_ |= 0x4 | 0x8;
 }

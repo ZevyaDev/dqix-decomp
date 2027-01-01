@@ -4,7 +4,7 @@
 #include "Graphics/BGLayer.h"
 
 extern "C" int FindTouchedLayoutGroup_ov023_021e29d0(char* layout);
-extern "C" void func_ov023_021e2ce8(int arg0, void* arg1);
+extern "C" void LoadEquipMenuVocationIcon_ov023_021e2ce8(int memberIndex, void* spriteSet);
 struct BGLayer_0204af14;
 extern "C" void LoadPartyMemberColors_020dc7e8(int destination, int partyMemberIndex);
 struct SoundEffectManager_02108760;
@@ -100,7 +100,7 @@ extern "C" ARM void SwitchEquipMenuMember_ov023_021e4c18(struct Struct_ov023_021
 #if defined(jpn)
 
 #else
-    func_ov023_021e2ce8(equipMenu->selectableMembers_4ec_[memberSlot], equipMenu->pSpriteSet_c8_);
+    LoadEquipMenuVocationIcon_ov023_021e2ce8(equipMenu->selectableMembers_4ec_[memberSlot], equipMenu->pSpriteSet_c8_);
 #endif
 
     member = gameState->GetGameObjectByIndex(equipMenu->selectableMembers_4ec_[memberSlot]);

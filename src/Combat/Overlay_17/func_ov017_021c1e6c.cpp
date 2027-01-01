@@ -61,7 +61,7 @@ extern "C" void ClearNPCCompanionTable_020d3c08(char*);
 extern "C" void func_020d3c84(Struct_020d3c28*, Struct_02013fb4*, int);
 extern "C" Struct_ov017_021c1e6c_7* func_020d3d90(Struct_020d3d90*, int);
 extern "C" void CreatePartyMemberObject_ov017_0218f064(GameResources*, int, int, int, int);
-extern "C" unsigned char func_ov017_02191764(int, int);
+extern "C" unsigned char FindFreeFollowerIndex_ov017_02191764(int, int);
 extern "C" void* func_0202ae18();
 extern "C" int IsNotLocalWirelessGuest_0202c508(void*);
 extern "C" void InitPartyMemberData_02082828(void*);
@@ -125,7 +125,7 @@ extern "C" ARM void UpdateNPCCompanionLoadTask_ov017_021c1e6c(Struct_ov017_021c1
             int npcCompanionKind = companionRecord->npcCompanionKind_10_0_;
             companionIndex = 3;
             CreatePartyMemberObject_ov017_0218f064(gameResources, companionIndex, 4, 1, npcCompanionKind);
-            followerIndex = func_ov017_02191764(companionIndex, 0);
+            followerIndex = FindFreeFollowerIndex_ov017_02191764(companionIndex, 0);
             task->isFinished_1_ = 1;
         } else {
             if (IsNotLocalWirelessGuest_0202c508(func_0202ae18())) ((Struct_ov017_021c1e6c_2*)GetParty_02010828(gameState))->npcCompanionKind_f7d_ = task->npcCompanionKind_b_;

@@ -21,38 +21,38 @@ static inline void inline_ov015_0218f5f8_2(Object3D* arg0, const Vector3fix& arg
     arg0->rotation_ = arg1;
 }
 
-// USA: func_ov015_0218f5f8
-extern "C" ARM void func_ov015_0218f5f8(Struct_ov015_0218c03c_2* arg0, int arg1)
+// USA: RotateViewerModel_ov015_0218f5f8
+extern "C" ARM void RotateViewerModel_ov015_0218f5f8(Struct_ov015_0218c03c_2* model, int turnAngle)
 {
-    Vector3fix var0 = {0};
-    switch (arg0->modelType_1c_)
+    Vector3fix rotation = {0};
+    switch (model->modelType_1c_)
     {
     case 0:
-        var0 = inline_ov015_0218f5f8(&arg0->pModelObjects_24_[1]);
-        var0.y = fix32ReduceAngle0To2Pi(var0.y + arg1);
-        inline_ov015_0218f5f8_2(&arg0->pModelObjects_24_[1], var0);
-        var0 = inline_ov015_0218f5f8(&arg0->pModelObjects_24_[0]);
-        var0.y = fix32ReduceAngle0To2Pi(var0.y + arg1);
-        inline_ov015_0218f5f8_2(&arg0->pModelObjects_24_[0], var0);
+        rotation = inline_ov015_0218f5f8(&model->pModelObjects_24_[1]);
+        rotation.y = fix32ReduceAngle0To2Pi(rotation.y + turnAngle);
+        inline_ov015_0218f5f8_2(&model->pModelObjects_24_[1], rotation);
+        rotation = inline_ov015_0218f5f8(&model->pModelObjects_24_[0]);
+        rotation.y = fix32ReduceAngle0To2Pi(rotation.y + turnAngle);
+        inline_ov015_0218f5f8_2(&model->pModelObjects_24_[0], rotation);
         break;
     case 1:
-        var0 = inline_ov015_0218f5f8(&arg0->pModelObjects_24_[6]);
-        var0.y = fix32ReduceAngle0To2Pi(var0.y + arg1);
-        inline_ov015_0218f5f8_2(&arg0->pModelObjects_24_[6], var0);
-        var0 = inline_ov015_0218f5f8(&arg0->pModelObjects_24_[1]);
-        var0.y = fix32ReduceAngle0To2Pi(var0.y + arg1);
-        inline_ov015_0218f5f8_2(&arg0->pModelObjects_24_[1], var0);
-        var0 = inline_ov015_0218f5f8(&arg0->pModelObjects_24_[5]);
-        var0.y = fix32ReduceAngle0To2Pi(var0.y + arg1);
-        inline_ov015_0218f5f8_2(&arg0->pModelObjects_24_[5], var0);
-        var0 = inline_ov015_0218f5f8(&arg0->pModelObjects_24_[0]);
-        var0.y = fix32ReduceAngle0To2Pi(var0.y + arg1);
-        inline_ov015_0218f5f8_2(&arg0->pModelObjects_24_[0], var0);
+        rotation = inline_ov015_0218f5f8(&model->pModelObjects_24_[6]);
+        rotation.y = fix32ReduceAngle0To2Pi(rotation.y + turnAngle);
+        inline_ov015_0218f5f8_2(&model->pModelObjects_24_[6], rotation);
+        rotation = inline_ov015_0218f5f8(&model->pModelObjects_24_[1]);
+        rotation.y = fix32ReduceAngle0To2Pi(rotation.y + turnAngle);
+        inline_ov015_0218f5f8_2(&model->pModelObjects_24_[1], rotation);
+        rotation = inline_ov015_0218f5f8(&model->pModelObjects_24_[5]);
+        rotation.y = fix32ReduceAngle0To2Pi(rotation.y + turnAngle);
+        inline_ov015_0218f5f8_2(&model->pModelObjects_24_[5], rotation);
+        rotation = inline_ov015_0218f5f8(&model->pModelObjects_24_[0]);
+        rotation.y = fix32ReduceAngle0To2Pi(rotation.y + turnAngle);
+        inline_ov015_0218f5f8_2(&model->pModelObjects_24_[0], rotation);
         break;
     default:
-        var0 = inline_ov015_0218f5f8(arg0->pModelObjects_24_);
-        var0.y = fix32ReduceAngle0To2Pi(var0.y + arg1);
-        inline_ov015_0218f5f8_2(arg0->pModelObjects_24_, var0);
+        rotation = inline_ov015_0218f5f8(model->pModelObjects_24_);
+        rotation.y = fix32ReduceAngle0To2Pi(rotation.y + turnAngle);
+        inline_ov015_0218f5f8_2(model->pModelObjects_24_, rotation);
         break;
     }
 }

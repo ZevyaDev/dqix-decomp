@@ -14,16 +14,16 @@ int fix32ReduceAngle0To2Pi(int angle);
 extern "C" void func_020c54a4(int isEnabled, unsigned int type, unsigned int depthShift, unsigned short offset);
 extern "C" void SetCharacterModelRotation_ov023_021e6088(void* characterModel, struct Struct_ov009_02188454* rotation);
 
-// USA: func_ov023_021fcc68
-extern "C" ARM void func_ov023_021fcc68(void* arg0) {
+// USA: RotateMenuCharacterModelLeft_ov023_021fcc68
+extern "C" ARM void RotateMenuCharacterModelLeft_ov023_021fcc68(void* modelObject) {
     func_020c54a4(0, 0, 0, 0);
-    unsigned int var0 = ((struct Struct_ov023_021fcc68_2*)((char*)arg0 + 0x1000))->shownModelIndex_864_0_;
-    void* var1 = (char*)arg0 + 0x20 + var0 * 0xc20;
-    struct Struct_ov023_021fcc68 var2;
-    struct Struct_ov023_021fcc68 var3;
-    GetCharacterModelRotation_ov023_021e613c(&var3, var1);
-    var2.rotation_0_ = var3.rotation_0_;
-    var2.rotation_0_.rotation_0_[1] = var2.rotation_0_.rotation_0_[1] + 0x199u;
-    var2.rotation_0_.rotation_0_[1] = fix32ReduceAngle0To2Pi(var2.rotation_0_.rotation_0_[1]);
-    SetCharacterModelRotation_ov023_021e6088(var1, (struct Struct_ov009_02188454*)&var2);
+    unsigned int shownModelIndex = ((struct Struct_ov023_021fcc68_2*)((char*)modelObject + 0x1000))->shownModelIndex_864_0_;
+    void* characterModel = (char*)modelObject + 0x20 + shownModelIndex * 0xc20;
+    struct Struct_ov023_021fcc68 newRotation;
+    struct Struct_ov023_021fcc68 rotation;
+    GetCharacterModelRotation_ov023_021e613c(&rotation, characterModel);
+    newRotation.rotation_0_ = rotation.rotation_0_;
+    newRotation.rotation_0_.rotation_0_[1] = newRotation.rotation_0_.rotation_0_[1] + 0x199u;
+    newRotation.rotation_0_.rotation_0_[1] = fix32ReduceAngle0To2Pi(newRotation.rotation_0_.rotation_0_[1]);
+    SetCharacterModelRotation_ov023_021e6088(characterModel, (struct Struct_ov009_02188454*)&newRotation);
 }

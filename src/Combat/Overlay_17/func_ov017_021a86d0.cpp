@@ -81,7 +81,7 @@ struct Struct_02046574_2;
 extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
-extern "C" void func_ov017_021a933c(void* arg0, int arg1);
+extern "C" void StartStarflightStopMenuMessage_ov017_021a933c(void* task, int stringId);
 extern "C" void InitChoiceList_0205c790(char*);
 struct MenuCursor_0205ba68;
 extern "C" void SetMenuCursorGrid_0205ba68(MenuCursor_0205ba68*, int, int, int);
@@ -193,7 +193,7 @@ extern "C" ARM void UpdateStarflightStopMenuTask_ov017_021a86d0(Struct_ov017_021
             task->loadTaskId_28_ = -1;
             SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, *(char**)((char*)gameState->GetProtagonist() + 0x134));
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-            func_ov017_021a933c(task, 0x64);
+            StartStarflightStopMenuMessage_ov017_021a933c(task, 0x64);
             *(int*)(messageWindow + Enum_ov017_021a86d0_2456) = 1;
             task->step_8_ = 2;
         }
@@ -282,7 +282,7 @@ extern "C" ARM void UpdateStarflightStopMenuTask_ov017_021a86d0(Struct_ov017_021
         task->currentStopId_c_ = *(unsigned short*)(zone3D + Enum_ov017_021a86d0_10164);
         if (task->selectedStopId_10_ == task->currentStopId_c_) {
             *(int*)(messageWindow + Enum_ov017_021a86d0_2456) = 1;
-            func_ov017_021a933c(task, 0x65);
+            StartStarflightStopMenuMessage_ov017_021a933c(task, 0x65);
             CloseChoiceList_0205ce50(task->choiceList_2c_);
             task->step_8_ = 6;
         } else {
@@ -293,10 +293,10 @@ extern "C" ARM void UpdateStarflightStopMenuTask_ov017_021a86d0(Struct_ov017_021
         if (*(int*)(messageWindow + Enum_ov017_021a86d0_2464) == 0) {
             *(int*)(messageWindow + Enum_ov017_021a86d0_2456) = 1;
             if (GetMessageChoice_020457e0(messageWindow) == 0) {
-                func_ov017_021a933c(task, 0x66);
+                StartStarflightStopMenuMessage_ov017_021a933c(task, 0x66);
                 task->step_8_ = 7;
             } else if (GetMessageChoice_020457e0(messageWindow) == 1) {
-                func_ov017_021a933c(task, 0x67);
+                StartStarflightStopMenuMessage_ov017_021a933c(task, 0x67);
                 task->step_8_ = 2;
             }
         }

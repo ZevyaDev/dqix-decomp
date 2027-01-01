@@ -77,7 +77,7 @@ extern "C" void MoveMenuGridCursorToFilledCell_ov023_021f9d14(MenuGrid_ov004_021
 extern "C" int SetMenuGridCell_ov023_021f9b30(MenuGrid_ov004_02153e20* grid, unsigned short objectId, unsigned int row, unsigned int column);
 extern "C" void SetMenuGridCursorWrapped_ov023_021f9da0(void* grid, unsigned char isCursorWrapped);
 extern "C" void SetMenuWindowPageNumbers_ov023_021f6630(int menu, int id, short page, short pageCount);
-extern "C" int func_ov004_021552b8(void* arg0);
+extern "C" int ShowSelectedItemListItemInfo_ov004_021552b8(void* menu);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 
 // USA: ShowItemListPage_ov004_0215534c
@@ -146,6 +146,6 @@ extern "C" ARM int ShowItemListPage_ov004_0215534c(void* menu) {
     SetMenuGridCursorWrapped_ov023_021f9da0(grid, 1);
     MoveMenuGridCursorToFilledCell_ov023_021f9d14(grid, menu);
     SetMenuWindowPageNumbers_ov023_021f6630((int)menu, 3, page, pageCount);
-    func_ov004_021552b8(menu);
+    ShowSelectedItemListItemInfo_ov004_021552b8(menu);
     return 0;
 }

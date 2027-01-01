@@ -15,15 +15,15 @@ struct Struct_ov025_021e8af8 {
 extern "C" void _ZN13SafeAllocator7DestroyEv(SafeAllocator*, unsigned int);
 extern "C" void ReleaseBACTResourcesFromLevel_ov025_021e8bc4(Struct_ov025_021e8af8*, unsigned int);
 
-// USA: func_ov025_021e8af8
-extern "C" ARM void func_ov025_021e8af8(Struct_ov025_021e8af8* arg0) {
-    if (arg0->resourceLevel_30_ == 0) {
+// USA: PopBACTResourceLevel_ov025_021e8af8
+extern "C" ARM void PopBACTResourceLevel_ov025_021e8af8(Struct_ov025_021e8af8* bactResources) {
+    if (bactResources->resourceLevel_30_ == 0) {
         return;
     }
-    ReleaseBACTResourcesFromLevel_ov025_021e8bc4(arg0, arg0->resourceLevel_30_);
-    void* var0 = arg0->pAllocators_10_[arg0->resourceLevel_30_]->GetSignedAllocator();
-    _ZN13SafeAllocator7DestroyEv(arg0->pAllocators_10_[arg0->resourceLevel_30_], arg0->resourceLevel_30_);
-    arg0->pAllocators_10_[arg0->resourceLevel_30_ - 1]->Free(var0);
-    ((TextureArena*)(arg0->pTextureArenas_20_[arg0->resourceLevel_30_]))->Reset();
-    arg0->resourceLevel_30_--;
+    ReleaseBACTResourcesFromLevel_ov025_021e8bc4(bactResources, bactResources->resourceLevel_30_);
+    void* block = bactResources->pAllocators_10_[bactResources->resourceLevel_30_]->GetSignedAllocator();
+    _ZN13SafeAllocator7DestroyEv(bactResources->pAllocators_10_[bactResources->resourceLevel_30_], bactResources->resourceLevel_30_);
+    bactResources->pAllocators_10_[bactResources->resourceLevel_30_ - 1]->Free(block);
+    ((TextureArena*)(bactResources->pTextureArenas_20_[bactResources->resourceLevel_30_]))->Reset();
+    bactResources->resourceLevel_30_--;
 }

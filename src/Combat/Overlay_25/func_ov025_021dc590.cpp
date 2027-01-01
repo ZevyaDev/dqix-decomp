@@ -8,7 +8,7 @@ enum { Enum_ov025_021dc590_680 = 0x2a8, Enum_ov025_021dc590_16644 = 0x4104, Enum
 
 extern "C" void* GetCurrentBattleAction_ov000_02160f20(void* battleScene);
 extern "C" void UpdateBACTPlayback_ov025_021e9778(void* state);
-extern "C" int func_ov025_021e9528(char* arg0);
+extern "C" int IsBACTPlaybackFinished_ov025_021e9528(char* bactResources);
 extern "C" int TryFinishBattleActionPlayback_ov025_021dc940(void* battleScene);
 extern "C" void ReleaseBACTResources_ov025_021e9558(void* bactResources);
 extern "C" ARM void AdvanceToNextBattleAction_ov025_021def30(unsigned char* battleScene);
@@ -40,7 +40,7 @@ struct Struct_ov025_021dc590_3 {
 extern "C" ARM void func_ov025_021dc590(void* arg0) {
     struct Struct_ov025_021dc590_3* var0 = (struct Struct_ov025_021dc590_3*)GetCurrentBattleAction_ov000_02160f20(arg0);
     UpdateBACTPlayback_ov025_021e9778((char*)arg0 + Enum_ov025_021dc590_680);
-    if (!func_ov025_021e9528((char*)arg0 + Enum_ov025_021dc590_680)) {
+    if (!IsBACTPlaybackFinished_ov025_021e9528((char*)arg0 + Enum_ov025_021dc590_680)) {
         return;
     }
     if (!TryFinishBattleActionPlayback_ov025_021dc940(arg0)) {

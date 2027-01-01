@@ -11,7 +11,7 @@ enum { Enum_ov003_0217a14c_4088 = 0xff8 };
 #endif
 
 
-extern "C" void func_ov003_02179ff0(void* arg0);
+extern "C" void UpdateShopSellCursorItem_ov003_02179ff0(void* shop);
 extern "C" void ShowShopSellList_ov003_02177dd4(void* shop);
 extern "C" void ShowShopEquipComparison_ov003_021769ec(void* shop);
 
@@ -35,13 +35,13 @@ extern "C" ARM void UpdateShopSellPage_ov003_0217a14c(void* shop) {
     }
 
     if (pageDelta != 0) {
-        func_ov003_02179ff0(shopBytes);
+        UpdateShopSellCursorItem_ov003_02179ff0(shopBytes);
         ShowShopSellList_ov003_02177dd4(shopBytes);
         if (*(short*)(shopBytes + Enum_ov003_0217a14c_4096 + 0xc) == 0x77) {
             ShowShopEquipComparison_ov003_021769ec(shopBytes);
         }
     }
-    func_ov003_02179ff0(shopBytes);
+    UpdateShopSellCursorItem_ov003_02179ff0(shopBytes);
 
     if (*(short*)(shopBytes + Enum_ov003_0217a14c_4096) == **(short**)(shopBytes + Enum_ov003_0217a14c_4088)) return;
     ShowShopSellList_ov003_02177dd4(shopBytes);

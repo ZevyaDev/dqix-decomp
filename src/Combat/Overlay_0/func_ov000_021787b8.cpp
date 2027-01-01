@@ -10,7 +10,7 @@ struct Struct_ov000_02178074_4 {
 #else
     char unknown1_0_[0x5c];
 #endif
-    char* unknown_5c_;
+    char* pTextBuffer_5c_;
 };
 struct Struct_ov000_021787b8_2 {
     char unknown_0_[0xa0];
@@ -91,7 +91,7 @@ extern "C" ARM void func_ov000_021787b8(Struct_ov000_021787b8_4* arg0, struct St
     arg0->unknown_244_.pageCount_4_ = 1;
     SetMenuCursorItemCount_0205bacc((struct MenuCursor_0205bacc*)&arg0->unknown_244_, var2);
     SetMenuCursorIndex_0205bb04(&arg0->unknown_244_, var3);
-    char* var5 = GetMessageWindow_020421a0()->unknown_5c_;
+    char* var5 = GetMessageWindow_020421a0()->pTextBuffer_5c_;
 #if defined(jpn)
     memset(var5, 0, 0x800);
 #else

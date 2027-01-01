@@ -120,8 +120,8 @@ extern "C" void OpenBattleTacticsMemberMenu_ov000_0217768c(Struct_ov000_02176634
 extern "C" void OpenBattleTacticsMenu_ov000_021779b4(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
 extern "C" void OpenBattlePartyMemberWeaponMenu_ov000_02177bf0(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
 extern "C" void OpenBattleWeaponTypeMenu_ov000_02177e50(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
-extern "C" void func_ov000_02178074(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
-extern "C" void func_ov000_021784d4(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
+extern "C" void OpenBattleWeaponListMenu_ov000_02178074(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
+extern "C" void OpenBattleLineUpMenu_ov000_021784d4(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
 struct Struct_ov000_02170fd0;
 extern "C" void OpenPanelCommandMenu_ov000_02170fd0(Struct_ov000_02170fd0*, int);
 extern "C" void func_ov000_021787b8(Struct_ov000_02176634_11*, Struct_ov000_02176634*, int, int);
@@ -221,10 +221,10 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
         OpenBattleWeaponTypeMenu_ov000_02177e50(battleUI, panel, panelCount, enemyTargetCount);
         return;
     case 7:
-        func_ov000_02178074(battleUI, panel, panelCount, enemyTargetCount);
+        OpenBattleWeaponListMenu_ov000_02178074(battleUI, panel, panelCount, enemyTargetCount);
         return;
     case 8:
-        func_ov000_021784d4(battleUI, panel, panelCount, enemyTargetCount);
+        OpenBattleLineUpMenu_ov000_021784d4(battleUI, panel, panelCount, enemyTargetCount);
         return;
     case 13:
         OpenPanelCommandMenu_ov000_02170fd0((Struct_ov000_02170fd0*)panel, 0);

@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 #include "Resource/GameResources.h"
 
-extern "C" void func_ov017_021d2738(unsigned char arg0, unsigned char arg1);
+extern "C" void SendMemberVoiceOfVocationFlag_ov017_021d2738(unsigned char memberIndex, unsigned char isMenuOpen);
 
 // USA: SendVoiceOfVocationState_ov017_021c12b0
 extern "C" ARM void SendVoiceOfVocationState_ov017_021c12b0(unsigned char isMenuOpen) {
@@ -21,5 +21,5 @@ extern "C" ARM void SendVoiceOfVocationState_ov017_021c12b0(unsigned char isMenu
 		partyMember = gameState->GetProtagonist();
 	}
 	short objectIndex = partyMember->obj3D_.unknown_4_;
-	func_ov017_021d2738((unsigned char)(objectIndex & 0xff), isMenuOpen);
+	SendMemberVoiceOfVocationFlag_ov017_021d2738((unsigned char)(objectIndex & 0xff), isMenuOpen);
 }

@@ -96,7 +96,7 @@ typedef void (*Type_ov004_021561b0_2)(char*, unsigned short, unsigned short);
 extern "C" void MoveMenuGridCursorToFilledCell_ov023_021f9d14(MenuGrid_ov004_02153e20*, void*);
 extern "C" void SetMenuWindowTextSpacing_ov023_021f8960(char*, short, unsigned short);
 extern "C" void RedrawMenuWindow_ov023_021f809c(void*, void*);
-extern "C" int func_ov004_021560e8(void*);
+extern "C" int ShowSelectedAccoladeFrame_ov004_021560e8(void*);
 
 // USA: RefreshAccoladeList_ov004_021561b0
 extern "C" ARM int RefreshAccoladeList_ov004_021561b0(void* menu) {
@@ -160,6 +160,6 @@ extern "C" ARM int RefreshAccoladeList_ov004_021561b0(void* menu) {
     listWindow->page_104_ = page;
     listWindow->pageCount_106_ = pageCount;
     RedrawMenuWindow_ov023_021f809c(listWindow, menu);
-    func_ov004_021560e8(menu);
+    ShowSelectedAccoladeFrame_ov004_021560e8(menu);
     return 0;
 }

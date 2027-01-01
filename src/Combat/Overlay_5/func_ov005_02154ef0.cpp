@@ -1,8 +1,6 @@
 #if defined(jpn)
 #define R(j,u) (j)
 #define func_ov005_02155d6c func_ov005_0215735c
-#define func_ov005_0215a2c8 func_ov005_0215b81c
-#define func_ov005_0215aa44 func_ov005_0215bf64
 #else
 #define R(j,u) (u)
 #endif
@@ -37,9 +35,9 @@ struct Struct_ov005_02153954 {
 extern "C" void DrawSelectionFrame_ov005_021537bc(void* frame, int cornerKind, int tint);
 extern "C" void DrawEquipMenuEquippedItemArrows_ov005_0215a37c(Struct_ov005_02153954* equipMenuUI);
 extern "C" void DrawEquipMenuItemPanel_ov005_0215a720(Struct_ov005_02153954* equipMenuUI);
-extern "C" void func_ov005_0215a2c8(Struct_ov005_02153954* arg0);
+extern "C" void DrawEquipMenuPageArrows_ov005_0215a2c8(Struct_ov005_02153954* equipMenuUI);
 extern "C" void DrawEquipMenuSortButton_ov005_0215a3bc(Struct_ov005_02153954* equipMenuUI);
-extern "C" void func_ov005_0215aa44(Struct_ov005_02153954* arg0);
+extern "C" void DrawEquipMenuPageNumbers_ov005_0215aa44(Struct_ov005_02153954* equipMenuUI);
 extern "C" void DrawEquipMenuItemCounts_ov005_0215acc0(Struct_ov005_02153954* equipMenuUI);
 extern "C" void ClearTextWindowManagerBGScreenData_0205d1e0(TextWindowManager_0205d1e0* windowManager);
 extern "C" void DrawTextWindows_0205d228(TextWindowManager_0205d228* windowManager);
@@ -89,9 +87,9 @@ extern "C" ARM void DrawEquipMenuUI_ov005_02154ef0(Struct_ov005_02153954* equipM
         if (!(equipMenuUI->flags_3dcc_ & 0x2000))
             DrawEquipMenuEquippedItemArrows_ov005_0215a37c(equipMenuUI);
         DrawEquipMenuItemPanel_ov005_0215a720(equipMenuUI);
-        func_ov005_0215a2c8(equipMenuUI);
+        DrawEquipMenuPageArrows_ov005_0215a2c8(equipMenuUI);
         DrawEquipMenuSortButton_ov005_0215a3bc(equipMenuUI);
-        func_ov005_0215aa44(equipMenuUI);
+        DrawEquipMenuPageNumbers_ov005_0215aa44(equipMenuUI);
         DrawEquipMenuItemCounts_ov005_0215acc0(equipMenuUI);
         ClearTextWindowManagerBGScreenData_0205d1e0((TextWindowManager_0205d1e0*)equipMenuUI->unknown_ee4_);
         DrawTextWindows_0205d228((TextWindowManager_0205d228*)equipMenuUI->unknown_ee4_);

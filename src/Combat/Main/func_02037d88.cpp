@@ -31,7 +31,7 @@ struct Struct_02037d88_11;
 extern "C" void UpdatePartyMemberBase_02052ae8(struct Struct_02037d88_11* partyMember);
 
 extern "C" int IsPerformingGesture_020535c8(signed char* gameObject);
-extern "C" int func_ov017_0219a370(unsigned char* arg0);
+extern "C" int IsGestureMenuLoaded_ov017_0219a370(unsigned char* gameResources);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 
 struct Struct_0203402c;
@@ -162,7 +162,7 @@ extern "C" ARM void UpdateFieldPartyMember_02037d88(struct Struct_02037d88_7* pa
         void* queue = *(void**)((char*)queueResourceWords + Enum_02037d88_1788);
 
         if (isGestureMenuActive != 0
-            && func_ov017_0219a370(gameResources) != 0
+            && IsGestureMenuLoaded_ov017_0219a370(gameResources) != 0
             && IsQueueEmpty_02046b08((void**)queue) != 0
             && g_keyManager.TestKeysHeld(2) != 0
             && IsInPitfall_0203402c((struct Struct_0203402c*)partyMember) == 0
@@ -176,7 +176,7 @@ extern "C" ARM void UpdateFieldPartyMember_02037d88(struct Struct_02037d88_7* pa
             if (ownPartyLeaderObjectIndex == objectIndex) {
                 int camera = GetFollowCamera_020100f8((char*)gameState);
                 if (camera != 0) {
-                    if (func_ov017_0219a370(gameResources) != 0) {
+                    if (IsGestureMenuLoaded_ov017_0219a370(gameResources) != 0) {
                         if (StartFollowCameraZoomIn_020a2c70((struct FollowCamera_02037d88_12*)camera) != 0) {
                             SetFlags04((GameResources*)gameResources, 0x80);
                         }

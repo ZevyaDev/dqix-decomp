@@ -336,7 +336,7 @@ extern "C" void func_02013750(void* arg0, int arg1);
 extern "C" void FreeMapListEntries_020998ac(int*);
 extern "C" void FreeZoneMusicOverrides_0209cd24(Struct_0209cbb8*);
 extern "C" void UnloadFieldIcons_ov017_0219b938(void* gameResources);
-extern "C" void func_ov017_0219bc50(unsigned char*);
+extern "C" void UnloadCommonFieldResources_ov017_0219bc50(unsigned char*);
 extern "C" void func_02012da4(AllocatorUnion*, void*);
 extern "C" void DestroyReleasedAllocators_ov017_021a0790(char*);
 extern "C" void DestroyReleasedAllocators_ov017_021a0964(char*);
@@ -344,7 +344,7 @@ extern "C" void func_ov017_021a0ba8(char*);
 extern "C" void func_ov017_021a0f40(char*);
 extern "C" void FreeLayoutAllocators_ov017_021a1114(char*);
 extern "C" void DestroyReleasedAllocators_ov017_021a0d6c(char*);
-extern "C" void func_ov017_021a0470(void* arg0);
+extern "C" void DestroyGameResourcesAllocators_ov017_021a0470(void* gameResources);
 extern "C" void ClearGameObjects_0200fd58(GameState* gameState);
 extern "C" void ClearSubOverlayStack_020a1edc();
 extern "C" void ClearOverlayStack_020a1de4();
@@ -1022,7 +1022,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     FreeZoneMusicOverrides_0209cd24((Struct_0209cbb8*)overrides);
     ResetBattleJoinTable_0207d798((Struct_0207d798*)battleJoinTable);
     UnloadFieldIcons_ov017_0219b938(gameResources);
-    func_ov017_0219bc50((unsigned char*)gameResources);
+    UnloadCommonFieldResources_ov017_0219bc50((unsigned char*)gameResources);
     if (GetGameMode_0200fb9c((char*)gameState) == 9 && isAllocatorCreated == 1) {
         void* block = gameResources->unknown_c4_.GetSignedAllocator();
         if (block != 0) {
@@ -1046,7 +1046,7 @@ extern "C" ARM void RunGameLoop_ov017_0218b688(Struct_ov017_0218b688_5* gameReso
     } else if (allocatorLayout == 5) {
         DestroyReleasedAllocators_ov017_021a0d6c((char*)gameResources);
     }
-    func_ov017_021a0470(gameResources);
+    DestroyGameResourcesAllocators_ov017_021a0470(gameResources);
     ClearGameObjects_0200fd58(gameState);
     ClearSubOverlayStack_020a1edc();
     ClearOverlayStack_020a1de4();

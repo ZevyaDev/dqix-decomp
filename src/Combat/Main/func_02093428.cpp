@@ -14,7 +14,7 @@ extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void MarkInRealmOfTheMighty_02011b24(struct Struct_02011b24* gameState);
 extern "C" void ResetRealmOfTheMightyFlags_02011af0(void* gameState);
 extern "C" void QueueTeleportTask_ov017_021acd30(char* gameResources, unsigned char arg1, unsigned char arg2, unsigned char isCeilingHit);
-extern "C" void func_ov017_021cf4b0(int arg0, int arg1);
+extern "C" void SendCallToArmsAnswer_ov017_021cf4b0(int protagonistObjectIndex, int answer);
 extern "C" void SendNotice_ov017_021d1810(int, int, signed char);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int GetResources_0200fb8c(int* gameState);
@@ -104,7 +104,7 @@ extern "C" ARM void UpdateCallToArmsReply_02093428(struct Struct_02093428_6* cal
         if (choice != 1) return;
         callToArms->messageIndex_30_ = 3;
         callToArms->subStep_35_ = 4;
-        func_ov017_021cf4b0(protagonistObjectIndex, 3);
+        SendCallToArmsAnswer_ov017_021cf4b0(protagonistObjectIndex, 3);
         SendNotice_ov017_021d1810(10000, -1, (signed char)GetProtagonistObjectIndex_020100a8(gameState));
         return;
     }
@@ -115,7 +115,7 @@ extern "C" ARM void UpdateCallToArmsReply_02093428(struct Struct_02093428_6* cal
             callToArms->subStep_35_ = 4;
             return;
         }
-        func_ov017_021cf4b0(protagonistObjectIndex, 2);
+        SendCallToArmsAnswer_ov017_021cf4b0(protagonistObjectIndex, 2);
         unsigned char isHostInBattle = 0;
         GameObject* host = GetPartyMemberBaseByIndex_0200ff1c(gameState, 0);
         if (host != 0) {

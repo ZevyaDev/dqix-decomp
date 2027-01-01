@@ -194,7 +194,7 @@ extern "C" int IsLocalWirelessGuest_0202c540(struct LocalWireless_0202b2f0* wire
 extern "C" void MarkHostLost_ov017_02195618(unsigned char* gameResources);
 extern "C" void UpdateJoinLock_020e35a0(unsigned char* joinLock);
 extern "C" void ClearGlobalFlags_020466f4(struct GlobalFlags_02038598_4* globalFlags, unsigned int mask);
-extern "C" int func_ov017_0219531c(void* arg0, void* arg1);
+extern "C" int TakeNextJoinRequest_ov017_0219531c(void* gameResources, void* joinRequest);
 extern "C" int GetOwnPartyOrder_02011494(char* gameState, void* outOwnPartyOrder);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" void QueueJoinRequest_ov017_02195250(void* gameResources, void* joiningPlayer);
@@ -207,7 +207,7 @@ extern "C" void ClearLocalWirelessPlayerDisconnectAnnounced_0202c718(struct Loca
 extern "C" void SetLocalWirelessPlayerOutOfParty_0202c660(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
 extern "C" int GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
 extern "C" GameObject* GetPlayerByIndex_0200fee0(GameState* gameState, int index);
-extern "C" void func_ov017_02195494(void* arg0, int arg1, int arg2);
+extern "C" void CopyJoinRequestOfPlayer_ov017_02195494(void* gameResources, int joiningPlayerIndex, int destination);
 extern "C" int IsMemberObjectAbsentOnAllConsoles_0202bd68(struct LocalWireless_0202b2f0* wireless, int memberObjectIndex);
 extern "C" void func_ov003_02167240(void* arg0);
 extern "C" int abs(int arg0);
@@ -352,7 +352,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
         if (IsNotLocalWirelessGuest_0202c508(wireless) != 0) {
             if (var14[1] != 0) goto dispatched;
             ClearGlobalFlags_020466f4((struct GlobalFlags_02038598_4*)globalFlags, 0x800);
-            if (func_ov017_0219531c(gameResources, joinRequest) == 0) goto dispatched;
+            if (TakeNextJoinRequest_ov017_0219531c(gameResources, joinRequest) == 0) goto dispatched;
             int isJoinAccepted = 1;
             int ownPartyCount = GetOwnPartyOrder_02011494((char*)gameState, ownPartyOrder);
             if (ownPartyCount + joinRequest[1] > 4) isJoinAccepted = 0;
@@ -399,7 +399,7 @@ extern "C" ARM void UpdateLocalWirelessPlayers_ov017_021941fc(unsigned char* gam
             }
             (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052))[0] = 1;
             (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052))[1] = (unsigned char)joinMode;
-            func_ov017_02195494(gameResources, joiningPlayerIndex,
+            CopyJoinRequestOfPlayer_ov017_02195494(gameResources, joiningPlayerIndex,
                 (int)(*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052) + 2));
             (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052))[2] = (unsigned char)joiningPlayerIndex;
             (*(unsigned char**)(gameResources + 0x4000 + Enum_ov017_021941fc_1052))[3] = 1;

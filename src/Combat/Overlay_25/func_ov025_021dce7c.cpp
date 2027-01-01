@@ -12,19 +12,19 @@ extern "C" void AimBattleCameraAtObjects_ov000_0216dbf0(void* camera, int* objec
 extern "C" void ShakeCamera_0202ea10(unsigned char* camera, int amplitude, int duration);
 
 struct Struct_ov025_021dce7c {
-    unsigned short unknown_0_;
+    unsigned short actionId_0_;
 };
 
-// USA: func_ov025_021dce7c
-extern "C" ARM int func_ov025_021dce7c(unsigned char* arg0, struct Struct_ov025_021dce7c* arg1, int arg2) {
-    if (arg1) {
+// USA: TryStageKazammle_ov025_021dce7c
+extern "C" ARM int TryStageKazammle_ov025_021dce7c(unsigned char* battleScene, struct Struct_ov025_021dce7c* action, int targetIndex) {
+    if (action) {
         GameState::GetInstance();
-        if (arg1->unknown_0_ == 781 || arg1->unknown_0_ == 582) {
-            int var0 = arg2;
-            PlaceAllCombatantsOnCells_ov000_02167f10(arg0);
-            GatherCombatantsAtCenter_ov025_021def64(arg0, arg1, 0x18);
-            AimBattleCameraAtObjects_ov000_0216dbf0(arg0 + Enum_ov025_021dce7c_3096, &var0, 1, 1);
-            ShakeCamera_0202ea10(arg0 + Enum_ov025_021dce7c_3096, 409, 2000);
+        if (action->actionId_0_ == 781 || action->actionId_0_ == 582) {
+            int aimedObjectIndex = targetIndex;
+            PlaceAllCombatantsOnCells_ov000_02167f10(battleScene);
+            GatherCombatantsAtCenter_ov025_021def64(battleScene, action, 0x18);
+            AimBattleCameraAtObjects_ov000_0216dbf0(battleScene + Enum_ov025_021dce7c_3096, &aimedObjectIndex, 1, 1);
+            ShakeCamera_0202ea10(battleScene + Enum_ov025_021dce7c_3096, 409, 2000);
             return 1;
         }
     }

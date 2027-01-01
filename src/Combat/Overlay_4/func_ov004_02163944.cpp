@@ -25,14 +25,13 @@ extern Struct_ov004_02171010_2 gTreasureMapScreen_ov004_02171010;
 extern char gTreasureMapNounTablePath_ov004_0217055c[];
 extern char gTreasureMapNounTableFileName_ov004_02170572[];
 #if defined(jpn)
-#define func_ov004_0216342c func_ov004_02163a20
 extern "C" {
-void func_ov004_02163a20(void*);
+void InitTreasureMapScreen_ov004_0216342c(void*);
 }
 #endif
 extern "C" Struct_ov004_02162dd8* func_ov011_021845f8(void*, int);
 extern "C" int LoadTreasureMapLanguageData_020a3844(SafeAllocator*);
-extern "C" void func_ov004_0216342c(void*);
+extern "C" void InitTreasureMapScreen_ov004_0216342c(void*);
 extern "C" bool GetTreasureMaps_020ac760(void*);
 extern "C" void VectorizedInvertedMemcpy(const void*, void*, unsigned int);
 extern "C" void UpdateTreasureMapPageCount_ov004_02163530(void*);
@@ -59,7 +58,7 @@ extern "C" ARM int OpenTreasureMapScreen_ov004_02163944(void* menu) {
     LoadTreasureMapLanguageData_020a3844(allocator);
     gTreasureMapScreen_ov004_02171010.pScreen_0_ = (Struct_ov004_021636b0*)allocator->Allocate(sizeof(Struct_ov004_021636b0));
     if (!gTreasureMapScreen_ov004_02171010.pScreen_0_) return 0;
-    func_ov004_0216342c(gTreasureMapScreen_ov004_02171010.pScreen_0_);
+    InitTreasureMapScreen_ov004_0216342c(gTreasureMapScreen_ov004_02171010.pScreen_0_);
     gTreasureMapScreen_ov004_02171010.pScreen_0_->isOpening_18fe_ = 1;
 #if !defined(jpn)
     gTreasureMapScreen_ov004_02171010.pTreasureNameBuffer_4_ = func_ov011_021845f8(menu, 4)->allocator_4_.Allocate(0x333);

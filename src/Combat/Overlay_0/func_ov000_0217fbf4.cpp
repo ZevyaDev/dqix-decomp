@@ -4,7 +4,7 @@ struct Struct_ov000_0217fbf4 {
     char unknown_0_[0xc];
     short currHP_c_;
     char unknown_e_[0x10 - 0xe];
-    signed char unknown_10_[8];
+    signed char windowStack_10_[8];
     signed char windowStackTop_18_;
     char unknown_19_[0x24 - 0x19];
     unsigned char flags_24_;
@@ -19,33 +19,33 @@ struct Struct_ov000_0217fbf4 {
 
 struct Struct_ov000_0217fbf4_2 {
     char unknown_0_[0x6c];
-    signed char unknown_6c_[4];
+    signed char panelOrder_6c_[4];
     char unknown_70_[0x958 - 0x70];
-    struct Struct_ov000_0217fbf4 unknown_958_[4];
+    struct Struct_ov000_0217fbf4 panels_958_[4];
 };
 
-// USA: func_ov000_0217fbf4
-extern "C" ARM void func_ov000_0217fbf4(struct Struct_ov000_0217fbf4_2* arg0, int arg1) {
-    if (arg1 < 0) {
-        int var0;
-        for (var0 = 0; var0 < 4; var0++) {
-            struct Struct_ov000_0217fbf4* var1 = &arg0->unknown_958_[arg0->unknown_6c_[var0]];
-            if (var1->memberIndex_4c_ >= 0) {
-                var1->flags_24_ |= 1;
-                if (var1->currHP_c_ == 0) {
-                    var1->unknown_10_[var1->windowStackTop_18_] = 100;
-                    var1->flags_24_ &= ~4;
-                    var1->flags_24_ &= ~1;
+// USA: ActivatePartyMemberPanelMenus_ov000_0217fbf4
+extern "C" ARM void ActivatePartyMemberPanelMenus_ov000_0217fbf4(struct Struct_ov000_0217fbf4_2* battleUI, int memberIndex) {
+    if (memberIndex < 0) {
+        int i;
+        for (i = 0; i < 4; i++) {
+            struct Struct_ov000_0217fbf4* panel = &battleUI->panels_958_[battleUI->panelOrder_6c_[i]];
+            if (panel->memberIndex_4c_ >= 0) {
+                panel->flags_24_ |= 1;
+                if (panel->currHP_c_ == 0) {
+                    panel->windowStack_10_[panel->windowStackTop_18_] = 100;
+                    panel->flags_24_ &= ~4;
+                    panel->flags_24_ &= ~1;
                 }
             }
         }
         return;
     }
-    int var2;
-    for (var2 = 0; var2 < 4; var2++) {
-        struct Struct_ov000_0217fbf4* var3 = &arg0->unknown_958_[arg0->unknown_6c_[var2]];
-        if (arg1 == var3->memberIndex_4c_) {
-            var3->flags_24_ |= 1;
+    int i;
+    for (i = 0; i < 4; i++) {
+        struct Struct_ov000_0217fbf4* panel = &battleUI->panels_958_[battleUI->panelOrder_6c_[i]];
+        if (memberIndex == panel->memberIndex_4c_) {
+            panel->flags_24_ |= 1;
             return;
         }
     }

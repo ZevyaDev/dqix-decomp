@@ -28,7 +28,7 @@ struct Struct_ov024_021df284_3 {
 };
 
 extern "C" unsigned long long ApplyActionAddedEffect_ov024_021e4b14(struct Struct_ov024_021df284_3* actionRunner, short attackerIndex, int targetIndex, struct Struct_ov024_021df284* actionData, int amount);
-extern "C" int func_ov024_021e9904(struct Struct_ov024_021df284_3* arg0, int arg1, struct Struct_ov024_021df284* arg2, unsigned char arg3, signed char arg4);
+extern "C" int SelectMagicalMightBuffMessage_ov024_021e9904(struct Struct_ov024_021df284_3* actionRunner, int targetIndex, struct Struct_ov024_021df284* actionData, unsigned char isLowering, signed char buff);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(struct Struct_ov024_021df284_3* actionRunner, struct Struct_ov024_021df284_2* target, unsigned short* messageId);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
@@ -51,7 +51,7 @@ extern "C" ARM void* func_ov024_021df284(struct Struct_ov024_021df284_3* arg0, s
             int var6 = ChangeMagicalMightBuff_02087b90((struct Struct_02087b90*)var0->currentStats_, (signed char)var5);
             UpdateCombatantMagicalMight((int)arg0->pBattle_10_, arg2);
             var1 = true;
-            var4 = func_ov024_021e9904(arg0, arg2, arg3, var2, (signed char)var6);
+            var4 = SelectMagicalMightBuffMessage_ov024_021e9904(arg0, arg2, arg3, var2, (signed char)var6);
             arg0->successCount_14_++;
         }
     }

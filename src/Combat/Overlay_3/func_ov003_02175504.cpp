@@ -1,4 +1,4 @@
-// USA: func_ov003_02175504
+// USA: DrawShopListIcons_ov003_02175504
 #include <globaldefs.h>
 
 struct MenuLayout_0207fdcc_2;
@@ -56,66 +56,66 @@ struct Struct_ov003_02175504_2 {
     short page_1014_;
 };
 
-// USA: func_ov003_02175504
-extern "C" ARM void func_ov003_02175504(Struct_ov003_02175504_2 *arg0) {
-    MenuLayout_0207fdcc_2 *var0     = arg0->pMenuLayout_89c_;
-    unsigned char var1  = 6;
-    unsigned char *var2 = FindMenuLayoutWindow_02081da8(var0, 3);
-    if (var2) {
-        if (!IsTextWindowReady_0204c7cc(var2)) return;
-        short var3 = 7;
-        short var4 = (short) (arg0->page_1014_ * 6);
-        for (unsigned char var5 = 0; var5 < 6; var5++) {
-            Struct_020dee58 *var6 = FindItemData_020dedd0(&arg0->itemTable_874_,
-                                                                                arg0->itemIds_848_[var4]);
-            if (var6) {
-                short var7, var8;
-                GetMenuLayoutTextPosition_020809c4(var0, 3, var3, &var7, &var8);
-                int var9 = GetItemIconIndex_020dee58(var6);
-                DrawShopMetatileAt_ov003_0217585c(arg0, var7, var8 - 1, (var9 + 6) & 0xff, var1);
+// USA: DrawShopListIcons_ov003_02175504
+extern "C" ARM void DrawShopListIcons_ov003_02175504(Struct_ov003_02175504_2 *shop) {
+    MenuLayout_0207fdcc_2 *menuLayout     = shop->pMenuLayout_89c_;
+    unsigned char destinationObjIndex  = 6;
+    unsigned char *window = FindMenuLayoutWindow_02081da8(menuLayout, 3);
+    if (window) {
+        if (!IsTextWindowReady_0204c7cc(window)) return;
+        short nameTextId = 7;
+        short itemIndex = (short) (shop->page_1014_ * 6);
+        for (unsigned char i = 0; i < 6; i++) {
+            Struct_020dee58 *item = FindItemData_020dedd0(&shop->itemTable_874_,
+                                                                                shop->itemIds_848_[itemIndex]);
+            if (item) {
+                short nameX, nameY;
+                GetMenuLayoutTextPosition_020809c4(menuLayout, 3, nameTextId, &nameX, &nameY);
+                int iconIndex = GetItemIconIndex_020dee58(item);
+                DrawShopMetatileAt_ov003_0217585c(shop, nameX, nameY - 1, (iconIndex + 6) & 0xff, destinationObjIndex);
             }
-            var1++;
-            var3++;
-            var4++;
+            destinationObjIndex++;
+            nameTextId++;
+            itemIndex++;
         }
         return;
     }
-    if (arg0->sellKindCursorTextId_100c_ == 0x77) {
-        Struct_ov003_02175504 *var10 = 0;
-        var2                   = FindMenuLayoutWindow_02081da8(var0, 0x15);
-        if (var2 && IsTextWindowReady_0204c7cc(var2)) var10 = (Struct_ov003_02175504 *) var2;
-        var2 = FindMenuLayoutWindow_02081da8(var0, 0x16);
-        if (var2 && IsTextWindowReady_0204c7cc(var2)) var10 = (Struct_ov003_02175504 *) var2;
-        var2 = FindMenuLayoutWindow_02081da8(var0, 0x1e);
-        if (var2 && IsTextWindowReady_0204c7cc(var2)) var10 = (Struct_ov003_02175504 *) var2;
-        if (var10) {
-            int var11 = var10->tileX_ac_;
-            int var12 = var10->tileY_ae_;
-            var11     = (short) (var11 << 3) + 3;
-            var12     = (short) (var12 << 3) + 3;
+    if (shop->sellKindCursorTextId_100c_ == 0x77) {
+        Struct_ov003_02175504 *sellListWindow = 0;
+        window                   = FindMenuLayoutWindow_02081da8(menuLayout, 0x15);
+        if (window && IsTextWindowReady_0204c7cc(window)) sellListWindow = (Struct_ov003_02175504 *) window;
+        window = FindMenuLayoutWindow_02081da8(menuLayout, 0x16);
+        if (window && IsTextWindowReady_0204c7cc(window)) sellListWindow = (Struct_ov003_02175504 *) window;
+        window = FindMenuLayoutWindow_02081da8(menuLayout, 0x1e);
+        if (window && IsTextWindowReady_0204c7cc(window)) sellListWindow = (Struct_ov003_02175504 *) window;
+        if (sellListWindow) {
+            int iconX = sellListWindow->tileX_ac_;
+            int iconY = sellListWindow->tileY_ae_;
+            iconX     = (short) (iconX << 3) + 3;
+            iconY     = (short) (iconY << 3) + 3;
 #if defined(jpn)
-            DrawShopMetatileAt_ov003_0217585c(arg0, var11, var12, data_ov003_0217e34d[(arg0->categoryCursorTextId_1012_ + (var1 - 0x124)) & 0xff], var1);
+            DrawShopMetatileAt_ov003_0217585c(shop, iconX, iconY, data_ov003_0217e34d[(shop->categoryCursorTextId_1012_ + (destinationObjIndex - 0x124)) & 0xff], destinationObjIndex);
 #else
-            DrawShopMetatileAt_ov003_0217585c(arg0, var11, var12, gEquipmentCategoryIconMetatiles_ov003_0217fabd[(arg0->categoryCursorTextId_1012_ + (var1 - 0x124)) & 0xff], var1);
+            DrawShopMetatileAt_ov003_0217585c(shop, iconX, iconY, gEquipmentCategoryIconMetatiles_ov003_0217fabd[(shop->categoryCursorTextId_1012_ + (destinationObjIndex - 0x124)) & 0xff], destinationObjIndex);
 #endif
             return;
         }
     }
-    if (arg0->pCursorTextId_ff8_ == 0) return;
-    if (arg0->windowId_ffe_ < 0) return;
-    var2 = FindMenuLayoutWindow_02081da8(var0, 0xe);
-    if (!var2) return;
-    if (!IsTextWindowOpen_0204c7e0(var2)) return;
-    short var13 = 0x68;
-    for (unsigned char var14 = 0; var14 < 8; var14++) {
-        short var15, var16;
-        GetMenuLayoutTextPosition_020809c4(var0, 0xe, var13, &var15, &var16);
+    if (shop->pCursorTextId_ff8_ == 0) return;
+    if (shop->windowId_ffe_ < 0) return;
+    window = FindMenuLayoutWindow_02081da8(menuLayout, 0xe);
+    if (!window) return;
+    if (!IsTextWindowOpen_0204c7e0(window)) return;
+    short equipmentNameTextId = 0x68;
+    for (unsigned char i = 0; i < 8; i++) {
+        short equipmentNameX, equipmentNameY;
+        GetMenuLayoutTextPosition_020809c4(menuLayout, 0xe, equipmentNameTextId, &equipmentNameX, &equipmentNameY);
 #if defined(jpn)
-        DrawShopMetatileAt_ov003_0217585c(arg0, var15, var16 - 1, data_ov003_0217e32c[var14], var1);
+        DrawShopMetatileAt_ov003_0217585c(shop, equipmentNameX, equipmentNameY - 1, data_ov003_0217e32c[i], destinationObjIndex);
 #else
-        DrawShopMetatileAt_ov003_0217585c(arg0, var15, var16 - 1, gEquipmentListIconMetatiles_ov003_0217fa9c[var14], var1);
+        DrawShopMetatileAt_ov003_0217585c(shop, equipmentNameX, equipmentNameY - 1, gEquipmentListIconMetatiles_ov003_0217fa9c[i], destinationObjIndex);
 #endif
-        var13++;
-        var1++;
+        equipmentNameTextId++;
+        destinationObjIndex++;
     }
 }

@@ -20,7 +20,7 @@ extern "C" int func_ov031_0221d79c(int, const char*);
 extern "C" void* AllocateAOSSMemory_ov031_0221c49c(int);
 extern "C" int func_ov031_0221e164(const void*, void*, int, int, const void*, const void*, int);
 extern "C" void FreeAOSSMemory_ov031_0221c4ac(int);
-extern "C" int func_ov031_0221d06c();
+extern "C" int GetAOSSSessionStatus_ov031_0221d06c();
 extern "C" unsigned short SwapBytes16_ov031_0221e5f8(unsigned short);
 extern char gAOSSCipherKey_ov031_0224b0dc[8];
 extern char gAOSSSessionKey_ov031_0224f440[8];
@@ -50,7 +50,7 @@ extern "C" THUMB int CheckAndDecryptAOSSPacket_ov031_0221d6a8(Struct_ov031_0221d
     if (func_ov031_0221e164(body->encryptedMessage_4_, message, messageLength, packet->header_0_.checksum_e_,
                           &body->keyPrefix_2_, gAOSSSessionKey_ov031_0224f440, 8) < 0) {
         FreeAOSSMemory_ov031_0221c4ac((int)message);
-        if (func_ov031_0221d06c() == 2)
+        if (GetAOSSSessionStatus_ov031_0221d06c() == 2)
             return 100;
         return 200;
     }

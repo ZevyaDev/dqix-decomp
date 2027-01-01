@@ -12,10 +12,10 @@ struct Struct_ov017_021d2400 {
     unsigned char unknown_1_[19];
 };
 
-// USA: func_ov017_021d2400
-extern "C" ARM void func_ov017_021d2400(void) {
-    Struct_ov017_021d2400 var0;
-    void* var1 = func_0202ae24();
-    var0.kind_0_ = 0x1b;
-    QueueOutgoingPacket_0205e330(var1, &var0, 0);
+// USA: SendPartyWipedOut_ov017_021d2400
+extern "C" ARM void SendPartyWipedOut_ov017_021d2400(void) {
+    Struct_ov017_021d2400 packet;
+    void* packetQueue = func_0202ae24();
+    packet.kind_0_ = 0x1b;
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

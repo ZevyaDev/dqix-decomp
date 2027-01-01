@@ -16,26 +16,26 @@ extern "C" void SendFieldMonsterDespawn_ov017_021c9544(int zoneId, int slotIndex
 
 struct Struct_ov017_021a33e0 { unsigned char unknown_0_[2]; unsigned short slotIndex_2_0_ : 2; unsigned short unknown_2_2_ : 14; };
 
-// USA: func_ov017_021a33e0
-extern "C" ARM void func_ov017_021a33e0(void* arg0, int arg1) {
-    GameState* var0 = GameState::GetInstance();
+// USA: DespawnZoneFieldMonstersAndResetSpawnTimer_ov017_021a33e0
+extern "C" ARM void DespawnZoneFieldMonstersAndResetSpawnTimer_ov017_021a33e0(void* gameResources, int zoneId) {
+    GameState* gameState = GameState::GetInstance();
     GetZone3D_02012fe4();
-    void* var1 = func_0202ae18();
-    struct ActiveZone_020fdd44* var2 = FindActiveZoneByID_02027ccc(arg1);
-    if (var2 == NULL) return;
+    void* wireless = func_0202ae18();
+    struct ActiveZone_020fdd44* activeZone = FindActiveZoneByID_02027ccc(zoneId);
+    if (activeZone == NULL) return;
 
-    *(int*)((char*)var2 + 8) = 0;
+    *(int*)((char*)activeZone + 8) = 0;
 
-    int var3;
-    for (var3 = 0; var3 < 0xc; var3++) {
-        int var4 = ((struct Struct_ov017_021a33e0*)var2)->slotIndex_2_0_;
-        int var5 = var4 * 0xc + 0x70;
-        GameObject* var6 = var0->GetMaybeFieldMonsterByIndex(var3 + var5);
-        if (var6) {
-            InitFieldMonster_02076a8c(var6);
-            ((Object3D*)((unsigned char*)var6))->MakeHidden();
-            if (IsLocalWirelessOn_0202b7d8((int*)var1) && IsNotLocalWirelessGuest_0202c508(var1)) {
-                SendFieldMonsterDespawn_ov017_021c9544(arg1, var3, var6->obj3D_.unknown_2_, -1);
+    int i;
+    for (i = 0; i < 0xc; i++) {
+        int slotIndex = ((struct Struct_ov017_021a33e0*)activeZone)->slotIndex_2_0_;
+        int firstMonsterIndex = slotIndex * 0xc + 0x70;
+        GameObject* monster = gameState->GetMaybeFieldMonsterByIndex(i + firstMonsterIndex);
+        if (monster) {
+            InitFieldMonster_02076a8c(monster);
+            ((Object3D*)((unsigned char*)monster))->MakeHidden();
+            if (IsLocalWirelessOn_0202b7d8((int*)wireless) && IsNotLocalWirelessGuest_0202c508(wireless)) {
+                SendFieldMonsterDespawn_ov017_021c9544(zoneId, i, monster->obj3D_.unknown_2_, -1);
             }
         }
     }

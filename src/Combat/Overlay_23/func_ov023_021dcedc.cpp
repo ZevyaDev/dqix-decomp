@@ -1,8 +1,5 @@
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_ov023_021dcedc func_ov023_021dd7e0
-#endif
 #include "NitroSDK/Cache.h"
 #include "NitroSDK/LoadToVRAM.h"
 
@@ -12,13 +9,13 @@ struct Struct_ov023_021dcedc {
 #else
     unsigned char unknown1_0_[0x77c];
 #endif
-    signed char unknown_77c_;
+    signed char isSubScreen_77c_;
     signed char shownSpriteSet_77d_;
     unsigned char unknown_77e_[6];
     const char* ingredientNames_784_[3];
-    unsigned char unknown_790_[3];
-    unsigned char unknown_793_[3];
-    unsigned char unknown_796_[3];
+    unsigned char ingredientNeededCounts_790_[3];
+    unsigned char ingredientHeldCounts_793_[3];
+    unsigned char ingredientEquippedCounts_796_[3];
     unsigned char quantity_799_;
 };
 #if defined(jpn)
@@ -58,91 +55,91 @@ static inline void inline_ov023_021dcedc(void* arg0, short arg1, short arg2, con
 #endif
 }
 
-// USA: func_ov023_021dcedc
-extern "C" ARM void func_ov023_021dcedc(Struct_ov023_021dcedc* arg0, void* arg1) {
+// USA: DrawItemInfoPanelIngredientLines_ov023_021dcedc
+extern "C" ARM void DrawItemInfoPanelIngredientLines_ov023_021dcedc(Struct_ov023_021dcedc* panel, void* textWindow) {
     if (!data_ov023_021ff9e0.pCharacterData_4_) return;
-    if (arg0->unknown_77c_ == 0) {
-        unsigned short var0 = 0x110f;
-        unsigned int var1 = data_ov023_021ff9e0.paletteIndex_c_ * 32;
-        CleanInvalidateCacheRange((const void*)(&var0), 2);
-        LoadToMainBGStandardPalette(&var0, var1 + 0x12, 2);
+    if (panel->isSubScreen_77c_ == 0) {
+        unsigned short color = 0x110f;
+        unsigned int paletteOffset = data_ov023_021ff9e0.paletteIndex_c_ * 32;
+        CleanInvalidateCacheRange((const void*)(&color), 2);
+        LoadToMainBGStandardPalette(&color, paletteOffset + 0x12, 2);
     }
-    char var2[64] = {};
+    char text[64] = {};
 #if !defined(jpn)
-    void* var3 = GetMessageWindow_020421a0();
+    void* messageWindow = GetMessageWindow_020421a0();
 #endif
-    for (int var4 = 0; var4 < 3; var4++) {
-        const char* var5 = arg0->ingredientNames_784_[var4];
-        if (!var5) continue;
-        unsigned char var6 = arg0->quantity_799_ * arg0->unknown_790_[var4];
-        unsigned char var7 = arg0->unknown_793_[var4];
-        unsigned char var8 = arg0->unknown_796_[var4];
-        int var9 = 15;
-        if (var6 > var7) var9 = 9;
-        if (!var6) continue;
-        if (arg0->shownSpriteSet_77d_ == 1) {
-            short var10 = var4 * 14 + 7;
+    for (int i = 0; i < 3; i++) {
+        const char* ingredientName = panel->ingredientNames_784_[i];
+        if (!ingredientName) continue;
+        unsigned char neededCount = panel->quantity_799_ * panel->ingredientNeededCounts_790_[i];
+        unsigned char heldCount = panel->ingredientHeldCounts_793_[i];
+        unsigned char equippedCount = panel->ingredientEquippedCounts_796_[i];
+        int colorIndex = 15;
+        if (neededCount > heldCount) colorIndex = 9;
+        if (!neededCount) continue;
+        if (panel->shownSpriteSet_77d_ == 1) {
+            short stockLineY = i * 14 + 7;
 #if defined(jpn)
-            short var11 = var10 + Enum_ov023_021dcedc_1;
-            inline_ov023_021dcedc(arg1, Enum_ov023_021dcedc_5, var10, var5, 10, var9);
+            short stockNumberY = stockLineY + Enum_ov023_021dcedc_1;
+            inline_ov023_021dcedc(textWindow, Enum_ov023_021dcedc_5, stockLineY, ingredientName, 10, colorIndex);
 #else
-            char var12[256] = {};
-            char var13[256] = {};
-            CopyCapitalizedText_0206819c(var5, var12, 0);
-            func_02046608(var3, 10, var12, var13, 0x400, 0, 0);
-            inline_ov023_021dcedc(arg1, Enum_ov023_021dcedc_0_2, var10, var13, 10, var9);
+            char capitalizedName[256] = {};
+            char formattedName[256] = {};
+            CopyCapitalizedText_0206819c(ingredientName, capitalizedName, 0);
+            func_02046608(messageWindow, 10, capitalizedName, formattedName, 0x400, 0, 0);
+            inline_ov023_021dcedc(textWindow, Enum_ov023_021dcedc_0_2, stockLineY, formattedName, 10, colorIndex);
 #endif
-            sprintf(var2, gTimesSignText_ov023_021fdb2d);
+            sprintf(text, gTimesSignText_ov023_021fdb2d);
 #if defined(jpn)
-            inline_ov023_021dcedc(arg1, 0x72, var11, var2, 8, var9);
+            inline_ov023_021dcedc(textWindow, 0x72, stockNumberY, text, 8, colorIndex);
 #else
-            inline_ov023_021dcedc(arg1, 0x72, var10, var2, 8, var9);
+            inline_ov023_021dcedc(textWindow, 0x72, stockLineY, text, 8, colorIndex);
 #endif
-            sprintf(var2, gTwoDigitDecimalFormat_ov023_021fdb31, var6);
+            sprintf(text, gTwoDigitDecimalFormat_ov023_021fdb31, neededCount);
 #if defined(jpn)
-            inline_ov023_021dcedc(arg1, 0x7d, var11, var2, 8, var9);
+            inline_ov023_021dcedc(textWindow, 0x7d, stockNumberY, text, 8, colorIndex);
 #else
-            inline_ov023_021dcedc(arg1, 0x7d, var10, var2, 8, var9);
+            inline_ov023_021dcedc(textWindow, 0x7d, stockLineY, text, 8, colorIndex);
 #endif
-            sprintf(var2, gThreeDigitDecimalFormat_ov023_021fdb35, var7);
+            sprintf(text, gThreeDigitDecimalFormat_ov023_021fdb35, heldCount);
 #if defined(jpn)
-            inline_ov023_021dcedc(arg1, 0xa1, var11, var2, 8, var9);
+            inline_ov023_021dcedc(textWindow, 0xa1, stockNumberY, text, 8, colorIndex);
 #else
-            inline_ov023_021dcedc(arg1, 0xa1, var10, var2, 8, var9);
+            inline_ov023_021dcedc(textWindow, 0xa1, stockLineY, text, 8, colorIndex);
 #endif
-            sprintf(var2, gOpenParenthesisText_ov023_021fdb39);
-            inline_ov023_021dcedc(arg1, Enum_ov023_021dcedc_192, var10, var2, 10, var9);
-            sprintf(var2, gDecimalFormat_ov023_021fdb3b, var8);
+            sprintf(text, gOpenParenthesisText_ov023_021fdb39);
+            inline_ov023_021dcedc(textWindow, Enum_ov023_021dcedc_192, stockLineY, text, 10, colorIndex);
+            sprintf(text, gDecimalFormat_ov023_021fdb3b, equippedCount);
 #if defined(jpn)
-            inline_ov023_021dcedc(arg1, 0xc3, var11, var2, 8, var9);
+            inline_ov023_021dcedc(textWindow, 0xc3, stockNumberY, text, 8, colorIndex);
 #else
-            inline_ov023_021dcedc(arg1, 0xc3, var10, var2, 8, var9);
+            inline_ov023_021dcedc(textWindow, 0xc3, stockLineY, text, 8, colorIndex);
 #endif
-            sprintf(var2, gCloseParenthesisText_ov023_021fdb3e);
-            inline_ov023_021dcedc(arg1, Enum_ov023_021dcedc_200, var10, var2, 10, var9);
+            sprintf(text, gCloseParenthesisText_ov023_021fdb3e);
+            inline_ov023_021dcedc(textWindow, Enum_ov023_021dcedc_200, stockLineY, text, 10, colorIndex);
         } else {
-            short var14 = var4 * 14;
+            short lineY = i * 14;
 #if defined(jpn)
-            short var15 = var14 + Enum_ov023_021dcedc_1;
-            inline_ov023_021dcedc(arg1, Enum_ov023_021dcedc_70, var14, var5, 10, var9);
+            short numberY = lineY + Enum_ov023_021dcedc_1;
+            inline_ov023_021dcedc(textWindow, Enum_ov023_021dcedc_70, lineY, ingredientName, 10, colorIndex);
 #else
-            char var16[256] = {};
-            char var17[256] = {};
-            CopyCapitalizedText_0206819c(var5, var16, 0);
-            func_02046608(var3, 10, var16, var17, 0x400, 0, 0);
-            inline_ov023_021dcedc(arg1, Enum_ov023_021dcedc_64, var14, var17, 10, var9);
+            char capitalizedIngredientName[256] = {};
+            char formattedIngredientName[256] = {};
+            CopyCapitalizedText_0206819c(ingredientName, capitalizedIngredientName, 0);
+            func_02046608(messageWindow, 10, capitalizedIngredientName, formattedIngredientName, 0x400, 0, 0);
+            inline_ov023_021dcedc(textWindow, Enum_ov023_021dcedc_64, lineY, formattedIngredientName, 10, colorIndex);
 #endif
-            sprintf(var2, gTimesSignText_ov023_021fdb2d);
+            sprintf(text, gTimesSignText_ov023_021fdb2d);
 #if defined(jpn)
-            inline_ov023_021dcedc(arg1, Enum_ov023_021dcedc_170, var15, var2, 8, var9);
+            inline_ov023_021dcedc(textWindow, Enum_ov023_021dcedc_170, numberY, text, 8, colorIndex);
 #else
-            inline_ov023_021dcedc(arg1, Enum_ov023_021dcedc_192_2, var14, var2, 8, var9);
+            inline_ov023_021dcedc(textWindow, Enum_ov023_021dcedc_192_2, lineY, text, 8, colorIndex);
 #endif
-            sprintf(var2, gTwoDigitDecimalFormat_ov023_021fdb31, var6);
+            sprintf(text, gTwoDigitDecimalFormat_ov023_021fdb31, neededCount);
 #if defined(jpn)
-            inline_ov023_021dcedc(arg1, Enum_ov023_021dcedc_185, var15, var2, 8, var9);
+            inline_ov023_021dcedc(textWindow, Enum_ov023_021dcedc_185, numberY, text, 8, colorIndex);
 #else
-            inline_ov023_021dcedc(arg1, Enum_ov023_021dcedc_200_2, var14, var2, 8, var9);
+            inline_ov023_021dcedc(textWindow, Enum_ov023_021dcedc_200_2, lineY, text, 8, colorIndex);
 #endif
         }
     }

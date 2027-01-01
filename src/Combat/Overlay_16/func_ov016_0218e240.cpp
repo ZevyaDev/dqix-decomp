@@ -18,7 +18,7 @@ extern "C" struct Struct_ov016_0218e240* GetFontGlyph_020425b4(int glyphIndex, i
 extern "C" int GetFontKerning_020425e4(int previousGlyphIndex, int glyphIndex, int font);
 extern "C" void* __clear(void* arg0, int arg1);
 extern "C" int func_020420e8(char* arg0, int arg1);
-extern "C" void func_ov016_0218e17c(unsigned short* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5);
+extern "C" void DrawMovieSubtitleGlyph_ov016_0218e17c(unsigned short* backBuffer, int x, int y, void* glyph, int color, int font);
 
 // USA: DrawMovieSubtitle_ov016_0218e240
 extern "C" ARM void DrawMovieSubtitle_ov016_0218e240(unsigned short* backBuffer, char* text, unsigned short color, int x, int y, unsigned char isCentered, unsigned short isOutlined, int visibleCharacterCount) {
@@ -84,13 +84,13 @@ extern "C" ARM void DrawMovieSubtitle_ov016_0218e240(unsigned short* backBuffer,
         if (glyphIndex != 0xff) {
                         glyph = GetFontGlyph_020425b4(glyphIndex, 1);
             if (isOutlined != 0) {
-                func_ov016_0218e17c(backBuffer, glyphX - 1, glyphY, glyph, 0, 1);
-                func_ov016_0218e17c(backBuffer, glyphX + 1, glyphY, glyph, 0, 1);
-                func_ov016_0218e17c(backBuffer, glyphX, glyphY - 1, glyph, 0, 1);
-                func_ov016_0218e17c(backBuffer, glyphX, glyphY + 1, glyph, 0, 1);
+                DrawMovieSubtitleGlyph_ov016_0218e17c(backBuffer, glyphX - 1, glyphY, glyph, 0, 1);
+                DrawMovieSubtitleGlyph_ov016_0218e17c(backBuffer, glyphX + 1, glyphY, glyph, 0, 1);
+                DrawMovieSubtitleGlyph_ov016_0218e17c(backBuffer, glyphX, glyphY - 1, glyph, 0, 1);
+                DrawMovieSubtitleGlyph_ov016_0218e17c(backBuffer, glyphX, glyphY + 1, glyph, 0, 1);
             }
             glyphX += GetFontKerning_020425e4(previousGlyphIndex, glyphIndex, 1);
-            func_ov016_0218e17c(backBuffer, glyphX, glyphY, glyph, color, 1);
+            DrawMovieSubtitleGlyph_ov016_0218e17c(backBuffer, glyphX, glyphY, glyph, color, 1);
             previousGlyphIndex = glyphIndex;
                         advance = glyph->width_4_ + 1;
             codeLength = glyph->codeLength_5_0_;

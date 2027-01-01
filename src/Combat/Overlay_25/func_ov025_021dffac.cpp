@@ -41,7 +41,7 @@ extern "C" void PlanCombatantDestination_ov025_021e16c8(Struct_ov025_021dffac_7*
 extern "C" void func_ov025_021e1d54(Struct_ov025_021dffac_7*, unsigned char*);
 extern "C" int func_ov025_021e1f08(unsigned char*, unsigned char*);
 extern "C" int CollectActionActorIndices_ov000_021628c8(void*, int, int*);
-extern "C" int func_ov025_021dfbd4(int);
+extern "C" int GetCombatantCellMark_ov025_021dfbd4(int);
 
 inline int inline_ov025_021dffac(unsigned char arg0) {
     return arg0 >= 0xc0 && arg0 <= 0xc7;
@@ -168,7 +168,7 @@ extern "C" ARM int PlanCombatantDestinations_ov025_021dffac(Struct_ov025_021dffa
             GameObject* earlierActor = gameState->GetCombatantByIndex(earlierActorIndex);
             if (!earlierActor || !earlierActorEntry || !func_ov025_021e1f40(earlierActor, targetIndex)) continue;
             unsigned char reservedCell = GetCombatantReservedCell_020493ec((unsigned char*)earlierActor);
-            if (reservedCell < 81 && (!inline_ov025_021dffac_2(cellMap[reservedCell]) || cellMap[reservedCell] == func_ov025_021dfbd4(earlierActor->obj3D_.unknown_4_)))
+            if (reservedCell < 81 && (!inline_ov025_021dffac_2(cellMap[reservedCell]) || cellMap[reservedCell] == GetCombatantCellMark_ov025_021dfbd4(earlierActor->obj3D_.unknown_4_)))
                 SetCombatantDestinationCell_020493b8((unsigned char*)earlierActor, reservedCell);
             else func_ov025_021e1d54(earlierActorEntry, cellMap);
             SetCombatantReservedCell_020493dc((unsigned char*)earlierActor, 0xff);

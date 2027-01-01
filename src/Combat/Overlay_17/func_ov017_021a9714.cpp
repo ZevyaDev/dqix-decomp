@@ -9,17 +9,17 @@
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern AllocatorUnion gMainHeap_02114e20;
 
-// USA: func_ov017_021a9714
-extern "C" ARM void func_ov017_021a9714(char* arg0) {
-    SafeAllocator* var0 = (SafeAllocator*)(arg0 + 0xc);
-    void* var1 = var0->GetSignedAllocator();
-    if (var1 != NULL) {
-        var0->Destroy();
-        func_02012da4(&gMainHeap_02114e20, var1);
+// USA: ReleaseBattleRecordsDialogTask_ov017_021a9714
+extern "C" ARM void ReleaseBattleRecordsDialogTask_ov017_021a9714(char* task) {
+    SafeAllocator* allocator = (SafeAllocator*)(task + 0xc);
+    void* block = allocator->GetSignedAllocator();
+    if (block != NULL) {
+        allocator->Destroy();
+        func_02012da4(&gMainHeap_02114e20, block);
     }
-    var0->ResetAllocatorPointer();
-    arg0[8] = 0;
-    *(int*)(arg0 + 0x20) = 0;
-    void* var2 = GetGameResources();
-    ClearFlags04((GameResources*)var2, 0xc0);
+    allocator->ResetAllocatorPointer();
+    task[8] = 0;
+    *(int*)(task + 0x20) = 0;
+    void* gameResources = GetGameResources();
+    ClearFlags04((GameResources*)gameResources, 0xc0);
 }

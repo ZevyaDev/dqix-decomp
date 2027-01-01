@@ -16,7 +16,7 @@ extern "C" int func_ov011_02184c30(struct ScriptValue_ov011_02184c30* arg0);
 extern "C" void* GetCurrentMenu_ov017_021b2164(void);
 extern "C" void* func_ov011_021845f8(void* arg0, int arg1);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
-extern "C" int func_ov023_021f8cf4(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" int InitMenuGrid_ov023_021f8cf4(void* grid, void* menu, int id, int heapId, int rowCount, int columnCount);
 
 struct Struct_ov011_0218577c {
     void* pVtable_0_;
@@ -47,7 +47,7 @@ extern "C" ARM int func_ov011_0218577c(struct ScriptValue_ov011_02184c30* arg0) 
     var7.pVtable_0_ = &data_ov024_021fe80c;
     memcpy(var6, &var7, 0x64);
 
-    if (!func_ov023_021f8cf4(var6, var4, var0, var1, var3, var2)) return 0;
+    if (!InitMenuGrid_ov023_021f8cf4(var6, var4, var0, var1, var3, var2)) return 0;
 
     void* var8 = GetMenuObjectList_ov011_021849c8(var4);
     AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)var8, (struct MenuObject_ov004_0215c30c_2*)var6);

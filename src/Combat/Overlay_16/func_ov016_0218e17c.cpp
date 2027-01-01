@@ -16,25 +16,25 @@ struct Struct_ov016_0218e17c {
 
 extern "C" int func_02042638(int arg0);
 
-// USA: func_ov016_0218e17c
-extern "C" ARM void func_ov016_0218e17c(unsigned short* arg0, int arg1, int arg2, struct Struct_ov016_0218e17c* arg3, unsigned short arg4, unsigned char arg5) {
-    struct Struct_ov016_0218e17c_2* var0 = (struct Struct_ov016_0218e17c_2*)func_02042638(arg5);
-    short var1 = arg3->bitmapX_6_;
-    int var2 = var0->bitmapWidth_4_ >> 3;
-    signed char var3 = 7 - (var1 & 7);
-    for (int var4 = 0; var4 < 12; var4++) {
-        signed char var5;
-        unsigned char* var6 = var0->pBitmap_c_ + var2 * var4 + (var1 >> 3);
-        int var7 = (arg2 + var4) << 8;
-        var5 = var3;
-        for (int var8 = 0; var8 < arg3->width_4_; var8++) {
-            if (*var6 & (1 << var5)) {
-                (arg0 + var7 + arg1)[var8] = arg4;
+// USA: DrawMovieSubtitleGlyph_ov016_0218e17c
+extern "C" ARM void DrawMovieSubtitleGlyph_ov016_0218e17c(unsigned short* backBuffer, int x, int y, struct Struct_ov016_0218e17c* glyph, unsigned short color, unsigned char font) {
+    struct Struct_ov016_0218e17c_2* fontBitmap = (struct Struct_ov016_0218e17c_2*)func_02042638(font);
+    short bitmapX = glyph->bitmapX_6_;
+    int bytesPerRow = fontBitmap->bitmapWidth_4_ >> 3;
+    signed char firstBit = 7 - (bitmapX & 7);
+    for (int i = 0; i < 12; i++) {
+        signed char bit;
+        unsigned char* bitmapByte = fontBitmap->pBitmap_c_ + bytesPerRow * i + (bitmapX >> 3);
+        int rowOffset = (y + i) << 8;
+        bit = firstBit;
+        for (int j = 0; j < glyph->width_4_; j++) {
+            if (*bitmapByte & (1 << bit)) {
+                (backBuffer + rowOffset + x)[j] = color;
             }
-            var5--;
-            if (var5 < 0) {
-                var5 = 7;
-                var6++;
+            bit--;
+            if (bit < 0) {
+                bit = 7;
+                bitmapByte++;
             }
         }
     }

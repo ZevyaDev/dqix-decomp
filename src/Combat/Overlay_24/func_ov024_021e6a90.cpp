@@ -122,7 +122,7 @@ struct Struct_ov024_021e6a90_6 {
 
 struct Struct_ov024_021e6a90_11* GetCombatantByID(int, int);
 struct GameObject;
-extern "C" int func_ov024_021e7ba8(GameObject*);
+extern "C" int HasKnightWatch_ov024_021e7ba8(GameObject*);
 struct Struct_ov024_021da670_6;
 extern "C" int HasTension_ov024_021da998(Struct_ov024_021da670_6*);
 struct Struct_ov024_021dd028_5;
@@ -200,7 +200,7 @@ extern "C" ARM int CalculateFinalDamage_ov024_021e6a90(struct Struct_ov024_021e6
     float damage = baseDamage;
     float damageBeforeTension = damage;
 
-    if (actionData->id_4_0_ != 0x150 && func_ov024_021e7ba8((GameObject*)target) &&
+    if (actionData->id_4_0_ != 0x150 && HasKnightWatch_ov024_021e7ba8((GameObject*)target) &&
         actionData->targetSide_9_0_ == 1) {
         actionRunner->pTarget_c_->isKnightWatchProtected_1c_6_ = 1;
         if ((actionData->flags_10_ & 0x2000) &&

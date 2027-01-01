@@ -33,29 +33,29 @@ struct YesNoWindow_020e28f0;
 extern "C" void SetYesNoWindowCursorPosition_020e28f0(struct YesNoWindow_020e28f0* yesNoWindow, short x, short y);
 
 
-// USA: func_ov003_02175fd4
-extern "C" ARM void func_ov003_02175fd4(unsigned char* arg0) {
-    if (*(void**)(arg0 + Enum_ov003_02175fd4_4088) == NULL) {
+// USA: DrawShopMenuCursorSprite_ov003_02175fd4
+extern "C" ARM void DrawShopMenuCursorSprite_ov003_02175fd4(unsigned char* shop) {
+    if (*(void**)(shop + Enum_ov003_02175fd4_4088) == NULL) {
         return;
     }
-    if (*(short*)(arg0 + Enum_ov003_02175fd4_4094) < 0) {
+    if (*(short*)(shop + Enum_ov003_02175fd4_4094) < 0) {
         return;
     }
-    TextWindow_0207fdcc* var0 = FindMenuLayoutWindow_02081da8(*(MenuLayout_0207fdcc_2**)(arg0 + Enum_ov003_02175fd4_2204), *(short*)(arg0 + Enum_ov003_02175fd4_4094));
-    if (var0 == NULL) {
+    TextWindow_0207fdcc* window = FindMenuLayoutWindow_02081da8(*(MenuLayout_0207fdcc_2**)(shop + Enum_ov003_02175fd4_2204), *(short*)(shop + Enum_ov003_02175fd4_4094));
+    if (window == NULL) {
         return;
     }
-    if (IsTextWindowOpen_0204c7e0((unsigned char*)var0) == 0 || *(void**)(arg0 + 0x0) == NULL) {
+    if (IsTextWindowOpen_0204c7e0((unsigned char*)window) == 0 || *(void**)(shop + 0x0) == NULL) {
         return;
     }
-    if (IsYesNoWindowOpen_020e28dc(*(YesNoWindow_020e28dc**)(arg0 + 0x0)) != 0) {
+    if (IsYesNoWindowOpen_020e28dc(*(YesNoWindow_020e28dc**)(shop + 0x0)) != 0) {
         return;
     }
-    short var1, var2;
-    GetMenuLayoutTextPosition_020809c4(*(MenuLayout_0207fdcc_2**)(arg0 + Enum_ov003_02175fd4_2204), *(short*)(arg0 + Enum_ov003_02175fd4_4094), *(short*)*(void**)(arg0 + Enum_ov003_02175fd4_4088), &var1, &var2);
-    UpdateYesNoWindow_020e263c(*(YesNoWindow_020e263c_2**)(arg0 + 0x0), *(int*)(arg0 + Enum_ov003_02175fd4_4064));
-    var1 = var1 - 0x10;
-    var2 = var2 - 3;
-    SetYesNoWindowCursorPosition_020e28f0(*(YesNoWindow_020e28f0**)(arg0 + 0x0), var1, var2);
-    ((OBJSpriteSet*)(arg0 + Enum_ov003_02175fd4_2008))->DrawAll();
+    short x, y;
+    GetMenuLayoutTextPosition_020809c4(*(MenuLayout_0207fdcc_2**)(shop + Enum_ov003_02175fd4_2204), *(short*)(shop + Enum_ov003_02175fd4_4094), *(short*)*(void**)(shop + Enum_ov003_02175fd4_4088), &x, &y);
+    UpdateYesNoWindow_020e263c(*(YesNoWindow_020e263c_2**)(shop + 0x0), *(int*)(shop + Enum_ov003_02175fd4_4064));
+    x = x - 0x10;
+    y = y - 3;
+    SetYesNoWindowCursorPosition_020e28f0(*(YesNoWindow_020e28f0**)(shop + 0x0), x, y);
+    ((OBJSpriteSet*)(shop + Enum_ov003_02175fd4_2008))->DrawAll();
 }

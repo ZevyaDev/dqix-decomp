@@ -2,7 +2,7 @@
 
 struct Struct_ov015_0218f408 {
 	char unknown_0_[0x24];
-	int unknown_24_;
+	int normalizedAnimationTime_24_;
 };
 
 struct Struct_ov015_0218f408_2 {
@@ -12,13 +12,13 @@ struct Struct_ov015_0218f408_2 {
 	struct Struct_ov015_0218f408* pModelObjects_24_;
 };
 
-// USA: func_ov015_0218f408
-extern "C" ARM float func_ov015_0218f408(struct Struct_ov015_0218f408_2* arg0) {
-	switch (arg0->modelType_1c_) {
+// USA: GetViewerNormalizedAnimationTime_ov015_0218f408
+extern "C" ARM float GetViewerNormalizedAnimationTime_ov015_0218f408(struct Struct_ov015_0218f408_2* model) {
+	switch (model->modelType_1c_) {
 	case 0:
 	case 1:
-		return (float)arg0->pModelObjects_24_->unknown_24_ / 4096.0f;
+		return (float)model->pModelObjects_24_->normalizedAnimationTime_24_ / 4096.0f;
 	default:
-		return (float)arg0->pModelObjects_24_->unknown_24_ / 4096.0f;
+		return (float)model->pModelObjects_24_->normalizedAnimationTime_24_ / 4096.0f;
 	}
 }

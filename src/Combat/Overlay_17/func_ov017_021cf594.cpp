@@ -12,17 +12,17 @@ struct Struct_ov017_021cf594 {
 	unsigned char unknown_1_[3];
 	unsigned short zoneId_4_;
 	unsigned char targetObjectIndex_6_;
-	unsigned char unknown_7_;
+	unsigned char isInRealmOfTheMighty_7_;
 	unsigned char unknown_8_[12];
 };
 
-// USA: func_ov017_021cf594
-extern "C" ARM void func_ov017_021cf594(unsigned short arg0, int arg1, int arg2) {
-	Struct_ov017_021cf594 var0;
-	void* var1 = func_0202ae24();
-	var0.kind_0_ = 0x3a;
-	var0.zoneId_4_ = arg0;
-	var0.targetObjectIndex_6_ = arg1;
-	var0.unknown_7_ = arg2;
-	QueueOutgoingPacket_0205e330(var1, &var0, 0);
+// USA: SendZoneEntry_ov017_021cf594
+extern "C" ARM void SendZoneEntry_ov017_021cf594(unsigned short zoneId, int targetObjectIndex, int isInRealmOfTheMighty) {
+	Struct_ov017_021cf594 packet;
+	void* packetQueue = func_0202ae24();
+	packet.kind_0_ = 0x3a;
+	packet.zoneId_4_ = zoneId;
+	packet.targetObjectIndex_6_ = targetObjectIndex;
+	packet.isInRealmOfTheMighty_7_ = isInRealmOfTheMighty;
+	QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

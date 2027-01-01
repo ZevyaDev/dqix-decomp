@@ -68,7 +68,7 @@ extern "C" void SendGrottoInfo_ov017_021cf730(int, int);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void SendNotice_ov017_021d1810(int, int, signed char);
 extern "C" void ClearOpenedChestBits_02011408(void*);
-extern "C" void func_ov017_021d3ec8();
+extern "C" void SendOpenedChestBitsClear_ov017_021d3ec8();
 extern "C" void ResetMessageWindow_02043204(char*);
 extern "C" void EnablePlayerControl_020397c0(void*);
 
@@ -133,7 +133,7 @@ extern "C" ARM void UpdateGrottoDiscoveryTask_ov017_021be0c4(Struct_ov017_021be0
                 SendNotice_ov017_021d1810(0x2713, -1, GetProtagonistObjectIndex_020100a8(gameState));
             }
             ClearOpenedChestBits_02011408(gameState);
-            func_ov017_021d3ec8();
+            SendOpenedChestBitsClear_ov017_021d3ec8();
             task->step_8_ = 5;
         }
     } else if (task->step_8_ == 5) {

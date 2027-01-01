@@ -21,7 +21,7 @@ struct Struct_ov003_02173f70 {
     unsigned char unknown_81c_[8];
     unsigned short metatileCount_824_;
     unsigned char unknown_826_[2];
-    unsigned char unknown_828_;
+    unsigned char isSubScreen_828_;
     unsigned char unknown_829_[3];
     SpriteList_02043368* pSpriteList_82c_;
     Metatile_02043368_2* pMetatiles_830_;
@@ -31,5 +31,5 @@ struct Struct_ov003_02173f70 {
     TextWindow_0207f7f0_2 textWindows_8e0_[8];
 };
 
-extern "C" void func_ov003_02173f70(Struct_ov003_02173f70*, SafeAllocator*);
+extern "C" void AllocateShopBuffers_ov003_02173f70(Struct_ov003_02173f70*, SafeAllocator*);
 extern Struct_ov003_02173f70* gShopMenu_ov017_021d840c;

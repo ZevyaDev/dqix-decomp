@@ -101,14 +101,14 @@ extern "C" void* GetActionTables_020797dc();
 extern "C" void func_ov024_021f8bd8(Struct_ov024_021fdf04_5*, float*, Struct_ov024_021fdf04_8*, Struct_ov024_021fdf04_2*);
 extern "C" void __clear(void*, int);
 struct Struct_ov024_021fa7ec_7;
-extern "C" int func_ov024_021fb460(Struct_ov024_021fa7ec_7*);
+extern "C" int HasSpellResistanceBuff_ov024_021fb460(Struct_ov024_021fa7ec_7*);
 struct Struct_ov024_021fa7ec_8;
 extern "C" int HasBreathResistanceBuff_ov024_021fb478(Struct_ov024_021fa7ec_8*);
 extern "C" float GetSpellResistanceMultiplier_020748d0(int spellResistanceBuff);
 extern "C" float GetBreathResistanceMultiplier_020748a8(int breathResistanceBuff);
 extern "C" float GetStanceDamageMultiplier_02074938(int stance);
 extern "C" int HasPincushion_ov024_021e67b0(GameObject*);
-extern "C" float func_ov024_021f875c(Struct_ov024_021fdf04_5*, Struct_ov024_021fdf04_8*, Struct_ov024_021fdf04_2*, int);
+extern "C" float GetActionAttributeSusceptibility_ov024_021f875c(Struct_ov024_021fdf04_5*, Struct_ov024_021fdf04_8*, Struct_ov024_021fdf04_2*, int);
 extern "C" int IsAsleep_020882f8(unsigned char*);
 struct Struct_ov024_021da670_7;
 extern "C" int IsParalysed_ov024_021da9b0(Struct_ov024_021da670_7*);
@@ -146,7 +146,7 @@ extern "C" ARM void EvaluateEnemyStatusAction_ov024_021fdf04(Struct_ov024_021fdf
         float enemyBaseChance = baseChance;
 
         if (actionData->flags_10_ & 1) {
-            if (func_ov024_021fb460((Struct_ov024_021fa7ec_7*)enemy) && actionData->effectType_18_5_ != 2) {
+            if (HasSpellResistanceBuff_ov024_021fb460((Struct_ov024_021fa7ec_7*)enemy) && actionData->effectType_18_5_ != 2) {
                 chanceFactor = chanceFactor * GetSpellResistanceMultiplier_020748d0((signed char)enemy->pCurrentStats_138_->spellResistanceBuff_5a_2_);
             }
         }
@@ -162,7 +162,7 @@ extern "C" ARM void EvaluateEnemyStatusAction_ov024_021fdf04(Struct_ov024_021fdf
                 chanceFactor = chanceFactor * GetStanceDamageMultiplier_02074938(1);
             }
         }
-        chanceFactor = chanceFactor * func_ov024_021f875c(tacticAI, enemy, actionData, 1);
+        chanceFactor = chanceFactor * GetActionAttributeSusceptibility_ov024_021f875c(tacticAI, enemy, actionData, 1);
         chances[i] = enemyBaseChance * chanceFactor;
     }
 

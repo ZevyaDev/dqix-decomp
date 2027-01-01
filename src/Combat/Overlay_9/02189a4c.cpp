@@ -7,7 +7,7 @@ extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
 
 struct Struct_ov009_02189a4c_2;
 struct Struct_ov009_02189a4c_3;
-extern "C" int func_ov009_0218a420(Struct_ov009_02189a4c_2*, Struct_ov009_02189a4c_3*);
+extern "C" int RelocateBannedWordPattern_ov009_0218a420(Struct_ov009_02189a4c_2*, Struct_ov009_02189a4c_3*);
 
 struct Struct_ov009_02189a4c_3 {
     char* pWords_0_[5];
@@ -74,7 +74,7 @@ extern const char* data_020f285c;
 extern const char* gBannedWordListPath_020f2858;
 extern char gCentSignReplacementText_ov009_0218aca0[];
 extern "C" void InitBannedWordChecker_ov009_021847ec(Struct_ov009_02189a4c_5*);
-extern "C" int func_ov009_0218a420(Struct_ov009_02189a4c_2*, Struct_ov009_02189a4c_3*);
+extern "C" int RelocateBannedWordPattern_ov009_0218a420(Struct_ov009_02189a4c_2*, Struct_ov009_02189a4c_3*);
 extern "C" void __clear(void*, unsigned int);
 extern "C" Struct_ov009_02186e00* FindFontGlyph_0204254c(int, int);
 extern "C" void func_ov009_0218a484(int, char*, char*);
@@ -134,8 +134,8 @@ extern "C" ARM void CheckCompanionCreationName_ov009_02189a4c(Struct_ov009_02184
             if (relocatedPattern) {
                 patternCount = inline_ov009_02189a4c_2(patternTable);
                 int (*relocatePattern)(Struct_ov009_02189a4c_2*, Struct_ov009_02189a4c_3*);
-                if (patternCount && (relocatePattern = func_ov009_0218a420) != 0) {
-                    for (patternIndex = 0; patternIndex < patternCount; ++patternIndex, ++relocatedPattern) func_ov009_0218a420(menu->bannedWordChecker_fc_.inline_ov009_02189a4c_5(), relocatedPattern);
+                if (patternCount && (relocatePattern = RelocateBannedWordPattern_ov009_0218a420) != 0) {
+                    for (patternIndex = 0; patternIndex < patternCount; ++patternIndex, ++relocatedPattern) RelocateBannedWordPattern_ov009_0218a420(menu->bannedWordChecker_fc_.inline_ov009_02189a4c_5(), relocatedPattern);
                 }
             }
             (&menu->bannedWordChecker_fc_.patternTable_18_)->header_0_.isRelocated_3_7_ = 1;

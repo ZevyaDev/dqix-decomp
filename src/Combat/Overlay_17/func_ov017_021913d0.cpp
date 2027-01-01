@@ -13,7 +13,7 @@ enum {Enum_ov017_021913d0_2976=0xba0, Enum_ov017_021913d0_3936=0xf60, Enum_ov017
 extern "C" void func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void);
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void func_ov017_0218f574(int* arg0, int arg1, int arg2, int arg3);
+extern "C" void SetVector3iComponents_ov017_0218f574(int* vec, int x, int y, int z);
 struct Struct_ov017_021913d0;
 extern "C" void func_ov017_021c1e40(struct Struct_ov017_021913d0* arg0);
 struct Queue_0201bdac_2;
@@ -33,7 +33,7 @@ extern "C" ARM void QueueNPCCompanionLoad_ov017_021913d0(unsigned char* gameReso
                 GameObject* firstMember = gameState->GetPartyMemberByIndex(0);
                 struct Struct_ov017_021913d0_2 firstMemberPosition = *(struct Struct_ov017_021913d0_2*)((char*)firstMember + 0x44);
                 int* companionPosition = (int*)((char*)gameState + Enum_ov017_021913d0_3936 + Enum_ov017_021913d0_28672);
-                func_ov017_0218f574(companionPosition, firstMemberPosition.x_0_, firstMemberPosition.y_4_, firstMemberPosition.z_8_);
+                SetVector3iComponents_ov017_0218f574(companionPosition, firstMemberPosition.x_0_, firstMemberPosition.y_4_, firstMemberPosition.z_8_);
             }
             func_ov017_021c1e40((struct Struct_ov017_021913d0*)companionLoadTask);
             companionLoadTask[0xb] = (unsigned char)npcCompanionKind;

@@ -75,7 +75,7 @@ extern "C" void UpdateGrottoEntrance_0208f4e4(unsigned char*);
 extern "C" void* func_0208a9b4();
 extern "C" void UpdateWalkingEffects_0208b088(Struct_0208b088*);
 extern "C" void UpdateNPCs_0203dd20(Struct_0203dd20_2*);
-extern "C" void func_ov017_0218d06c(GameResources*);
+extern "C" void UpdateFieldMembersMonstersAndEventObjects_ov017_0218d06c(GameResources*);
 extern "C" void func_020da2fc(Struct_ov017_021d82fc_6*);
 extern "C" void UpdateEffects_020579b4(EffectManager_020579b4*, int);
 extern "C" void UpdateMemberContactsAndMonsterCollision_ov017_02192700(GameResources*);
@@ -90,7 +90,7 @@ extern "C" void UpdateNoticeQueue_02093b90(int*, unsigned int);
 extern "C" void DecrementInputCooldown_ov017_021a4e48(unsigned char*);
 void UpdateBrightnessTransitions(GameResources*);
 extern "C" void func_020e30f0(void*);
-extern "C" void func_ov017_0218d818(unsigned char*);
+extern "C" void UpdateFieldRecoveryRequest_ov017_0218d818(unsigned char*);
 extern Struct_ov017_021d82fc_6 data_ov017_021d82fc;
 
 // USA: UpdateGameFrame_ov017_0218cbd4
@@ -166,7 +166,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
         if (!((unsigned char*)gameResources->unknown_ptr_array_3afc[13])[2]) UpdateWalkingEffects_0208b088((Struct_0208b088*)func_0208a9b4());
         UpdateNPCs_0203dd20(npcManager);
         if (hasExtraSleeps) SleepOrCycleCurrentContext_020d9834(0);
-        func_ov017_0218d06c(gameResources);
+        UpdateFieldMembersMonstersAndEventObjects_ov017_0218d06c(gameResources);
         if (hasExtraSleeps) SleepOrCycleCurrentContext_020d9834(0);
         if (data_ov017_021d82fc.effectKind_e_) func_020da2fc(&data_ov017_021d82fc);
         UpdateEffects_020579b4(effectManager, ticks);
@@ -191,7 +191,7 @@ extern "C" ARM void UpdateGameFrame_ov017_0218cbd4(GameResources* gameResources)
     UpdateBrightnessTransitions(gameResources);
     if (hasExtraSleeps) SleepOrCycleCurrentContext_020d9834(0);
     func_020e30f0(lockTable);
-    func_ov017_0218d818((unsigned char*)gameResources);
+    UpdateFieldRecoveryRequest_ov017_0218d818((unsigned char*)gameResources);
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

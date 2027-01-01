@@ -74,7 +74,7 @@ extern "C" Struct_ov023_021f2248_3* FindMonsterData_0206f4f0(Struct_0206f01c_2*,
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2*, int);
 extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int);
 extern "C" void StartMessage_0204500c(Struct_02081870*, const char*, int);
-extern "C" void func_ov023_021ed7e0(Struct_ov023_021ed7e0*);
+extern "C" void ClearDefeatedMonsterListEntry_ov023_021ed7e0(Struct_ov023_021ed7e0*);
 extern "C" int IsMessageDismissed_ov023_021f4fc8();
 
 // JPN: func_ov023_021f2248
@@ -119,7 +119,7 @@ extern "C" ARM int func_ov023_021f2248(Struct_ov023_021f2248_6* arg0) {
         var2->unknown_868_ = 1;
         if (arg0->unknown_5ac0_[var1->unknown_e4_].unknown_4_) {
             Struct_ov023_021ed7e0 var15;
-            func_ov023_021ed7e0(&var15);
+            ClearDefeatedMonsterListEntry_ov023_021ed7e0(&var15);
             short var16 = var10->unknown_10_;
             if (GetDefeatedMonsterListEntries_020ac020(0, &var16, (int*)&var15, 1)) {
                 switch (arg0->unknown_5ac0_[var1->unknown_e4_].unknown_4_) {

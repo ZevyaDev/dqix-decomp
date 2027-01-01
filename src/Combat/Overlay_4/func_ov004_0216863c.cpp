@@ -14,7 +14,7 @@ extern "C" int func_ov024_021f6f10(void* arg0);
 #else
 extern "C" int func_ov024_021f6f10(void* arg0);
 #endif
-extern "C" int func_ov023_021fbddc(void*, int, int, int);
+extern "C" int CloseMenuObjectItemInfoPanel_ov023_021fbddc(void*, int, int, int);
 
 // USA: func_ov004_0216863c
 extern "C" ARM int func_ov004_0216863c(void* arg0) {
@@ -22,7 +22,7 @@ extern "C" ARM int func_ov004_0216863c(void* arg0) {
     if (var0) {
         if (func_ov024_021f6f10(var0) == 0x10) {
             typedef void (*Type_ov004_0216863c)(void*);
-            ((Type_ov004_0216863c)&func_ov023_021fbddc)(var0);
+            ((Type_ov004_0216863c)&CloseMenuObjectItemInfoPanel_ov023_021fbddc)(var0);
         }
     }
     return 0;

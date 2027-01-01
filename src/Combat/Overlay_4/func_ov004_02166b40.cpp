@@ -24,29 +24,29 @@ extern struct Struct_ov004_02166b40* gQuestList_ov004_0217101c;
 #define CONTEXT_VALUE gQuestList_ov004_0217101c
 #endif
 
-// USA: func_ov004_02166b40
+// USA: OpenSelectedQuestList_ov004_02166b40
 #pragma optimize_for_size off
-extern "C" ARM int func_ov004_02166b40(void* arg0) {
-    struct Struct_ov004_02166b40* var0 = CONTEXT_VALUE;
-    int var1 = GetMenuGridCursorCell_ov023_021f6558(arg0, 0x5a);
-    short var2;
-    if (var1 != 0xb4 && var1 == 0xb5) {
-        var0->isExtraQuestList_50_6_ = 1;
-        var0->isSortedByStatus_50_7_ = 1;
-        var2 = var0->extraQuestCount_4a_;
+extern "C" ARM int OpenSelectedQuestList_ov004_02166b40(void* menu) {
+    struct Struct_ov004_02166b40* questList = CONTEXT_VALUE;
+    int selectedCell = GetMenuGridCursorCell_ov023_021f6558(menu, 0x5a);
+    short questCount;
+    if (selectedCell != 0xb4 && selectedCell == 0xb5) {
+        questList->isExtraQuestList_50_6_ = 1;
+        questList->isSortedByStatus_50_7_ = 1;
+        questCount = questList->extraQuestCount_4a_;
     } else {
-        var0->isExtraQuestList_50_6_ = 0;
-        var0->isSortedByStatus_50_7_ = 1;
-        var2 = var0->questCount_48_;
+        questList->isExtraQuestList_50_6_ = 0;
+        questList->isSortedByStatus_50_7_ = 1;
+        questCount = questList->questCount_48_;
     }
 
-    if (var2 != 0) {
+    if (questCount != 0) {
         ClearShownQuestList_ov004_021660f4();
         BuildShownQuestList_ov004_02165f2c();
-        ResetQuestListPageNumbers_ov004_02165ef4(arg0);
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x12d);
+        ResetQuestListPageNumbers_ov004_02165ef4(menu);
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x12d);
     } else {
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x66);
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x66);
     }
     return 0;
 }

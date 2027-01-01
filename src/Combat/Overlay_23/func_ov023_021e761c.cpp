@@ -22,46 +22,42 @@ extern "C" void FlushTextWindowManagerBGScreenData_0205d274(TextWindowManager_02
 
 
 #if defined(jpn)
-#define func_ov023_021e761c func_ov023_021e7868
-extern "C" void func_ov023_021e7868(void* arg0);
+extern "C" void DrawPlayerInfoPanel_ov023_021e761c(void* panel);
 #endif
 
-// USA: func_ov023_021e761c
-// JPN: func_ov023_021e7868
-extern "C" ARM void func_ov023_021e761c(void *arg0) {
-	Struct_ov023_021e761c* var0 = static_cast<Struct_ov023_021e761c*>(arg0);
-	if (var0->isLoaded_5dc_ == 0) return;
+// USA: DrawPlayerInfoPanel_ov023_021e761c
+// JPN: DrawPlayerInfoPanel_ov023_021e761c
+extern "C" ARM void DrawPlayerInfoPanel_ov023_021e761c(void *panel) {
+	Struct_ov023_021e761c* playerInfoPanel = static_cast<Struct_ov023_021e761c*>(panel);
+	if (playerInfoPanel->isLoaded_5dc_ == 0) return;
 
-	ClearTextWindowManagerBGScreenData_0205d1e0(((TextWindowManager_0205d1e0*)(&var0->windowManager_78_)));
-	DrawTextWindows_0205d228(((TextWindowManager_0205d228*)(&var0->windowManager_78_)));
-	FlushTextWindowManagerBGScreenData_0205d274(((TextWindowManager_0205d274*)(&var0->windowManager_78_)));
+	ClearTextWindowManagerBGScreenData_0205d1e0(((TextWindowManager_0205d1e0*)(&playerInfoPanel->windowManager_78_)));
+	DrawTextWindows_0205d228(((TextWindowManager_0205d228*)(&playerInfoPanel->windowManager_78_)));
+	FlushTextWindowManagerBGScreenData_0205d274(((TextWindowManager_0205d274*)(&playerInfoPanel->windowManager_78_)));
 
 #if !defined(jpn)
-	char* var1 = static_cast<char*>(arg0);
-	if (*(int*)(var1 + 0x3c) != 2) return;
-	if (*(int*)(var1 + 0x604) == 0) return;
+	char* panelBytes = static_cast<char*>(panel);
+	if (*(int*)(panelBytes + 0x3c) != 2) return;
+	if (*(int*)(panelBytes + 0x604) == 0) return;
 
-	char *var2 = *(char**)(var1 + 0x608);
-	if (var2 == NULL) return;
+	char *metatile = *(char**)(panelBytes + 0x608);
+	if (metatile == NULL) return;
 
-	unsigned char var3 = *(unsigned char*)(var1 + 0x60d);
-	int var4;
-	if (var3 != 0) {
-		unsigned char var5 = *(unsigned char*)(var1 + 0x60c);
-		var2 = var2 + var5 * 0x28;
-		var4 = var5 + 3;
+	unsigned char hasPageTag = *(unsigned char*)(panelBytes + 0x60d);
+	int destinationObjIndex;
+	if (hasPageTag != 0) {
+		unsigned char isSecondPageIconShown = *(unsigned char*)(panelBytes + 0x60c);
+		metatile = metatile + isSecondPageIconShown * 0x28;
+		destinationObjIndex = isSecondPageIconShown + 3;
 	} else {
-		var2 = var2 + 0x50;
-		var4 = 5;
+		metatile = metatile + 0x50;
+		destinationObjIndex = 5;
 	}
-	*(unsigned char*)(var2 + 0x22) = (unsigned char)var4;
-	*(int*)(var2 + 0x14) = 0xd0000;
-	*(int*)(var2 + 0x18) = 0x10000;
+	*(unsigned char*)(metatile + 0x22) = (unsigned char)destinationObjIndex;
+	*(int*)(metatile + 0x14) = 0xd0000;
+	*(int*)(metatile + 0x18) = 0x10000;
 
-	((OBJSpriteSet*)(*(void**)(var1 + 0x604)))->DrawMetatile((OBJSpriteSet::Metatile*)(var2));
+	((OBJSpriteSet*)(*(void**)(panelBytes + 0x604)))->DrawMetatile((OBJSpriteSet::Metatile*)(metatile));
 #endif
 }
 
-#if defined(jpn)
-#undef func_ov023_021e761c
-#endif

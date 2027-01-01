@@ -34,28 +34,28 @@ extern "C" int IsYesNoWindowOpen_020e28dc(struct YesNoWindow_020e28dc* yesNoWind
 extern "C" void CloseYesNoWindow_020e25e8(struct YesNoWindow_020e25e8* yesNoWindow);
 extern "C" void GiveBoughtItem_ov003_02175cb0(char* shop, int isOverflowToHeldItems);
 
-// USA: func_ov003_02174550
-extern "C" ARM void func_ov003_02174550(char* arg0) {
-    if (*(unsigned char*)(arg0 + Enum_ov003_02174550_4174) != 0) return;
-    *(unsigned char*)(arg0 + Enum_ov003_02174550_4174) = 1;
+// USA: CloseShopOnHostDisconnect_ov003_02174550
+extern "C" ARM void CloseShopOnHostDisconnect_ov003_02174550(char* shop) {
+    if (*(unsigned char*)(shop + Enum_ov003_02174550_4174) != 0) return;
+    *(unsigned char*)(shop + Enum_ov003_02174550_4174) = 1;
 
     ResetMessageWindow_02043204((char*)GetMessageWindow_020421a0());
-    ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(arg0 + Enum_ov003_02174550_2188));
+    ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)(shop + Enum_ov003_02174550_2188));
 
-    *(int*)(arg0 + Enum_ov003_02174550_4088) = 0;
-    CloseMenuLayoutWindows_0207fe44(*(struct MenuLayout_0207fe44**)(arg0 + Enum_ov003_02174550_2204));
+    *(int*)(shop + Enum_ov003_02174550_4088) = 0;
+    CloseMenuLayoutWindows_0207fe44(*(struct MenuLayout_0207fe44**)(shop + Enum_ov003_02174550_2204));
 
-    *(unsigned char*)(arg0 + Enum_ov003_02174550_4158) = 9;
-    *(unsigned char*)(arg0 + Enum_ov003_02174550_4159) = 0;
-    if (*(unsigned short*)(arg0 + Enum_ov003_02174550_4166) & 0x80) {
-        CloseShopItemInfoPanel_ov003_021749c0(arg0);
+    *(unsigned char*)(shop + Enum_ov003_02174550_4158) = 9;
+    *(unsigned char*)(shop + Enum_ov003_02174550_4159) = 0;
+    if (*(unsigned short*)(shop + Enum_ov003_02174550_4166) & 0x80) {
+        CloseShopItemInfoPanel_ov003_021749c0(shop);
     }
 
-    if (*(struct YesNoWindow_020e28dc**)arg0 != NULL && IsYesNoWindowOpen_020e28dc(*(struct YesNoWindow_020e28dc**)arg0)) {
-        CloseYesNoWindow_020e25e8((struct YesNoWindow_020e25e8*)(*(void**)arg0));
+    if (*(struct YesNoWindow_020e28dc**)shop != NULL && IsYesNoWindowOpen_020e28dc(*(struct YesNoWindow_020e28dc**)shop)) {
+        CloseYesNoWindow_020e25e8((struct YesNoWindow_020e25e8*)(*(void**)shop));
     }
 
-    if (*(unsigned char*)(arg0 + Enum_ov003_02174550_4175) != 0) {
-        GiveBoughtItem_ov003_02175cb0(arg0, 1);
+    if (*(unsigned char*)(shop + Enum_ov003_02174550_4175) != 0) {
+        GiveBoughtItem_ov003_02175cb0(shop, 1);
     }
 }

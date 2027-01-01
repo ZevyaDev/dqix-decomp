@@ -4,7 +4,7 @@ extern "C" long long func_0200cf24(long long a, long long b);
 extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
 extern "C" int GenerateEncryptionRoundKeys_ov031_022212c4(unsigned int* roundKeys, const unsigned char* cipherKey, int keyBitCount);
 extern "C" void XorEightBytes_ov031_0222127c(const unsigned char* left, const unsigned char* right, unsigned char* output);
-extern "C" void func_ov031_0222170c(const unsigned int* arg0, int arg1, const unsigned char* arg2, unsigned char* arg3);
+extern "C" void EncryptCipherBlock_ov031_0222170c(const unsigned int* roundKeys, int roundCount, const unsigned char* inputBlock, unsigned char* outputBlock);
 
 #define BSWAP64(x) \
     ((((x) & 0x00000000000000ffULL) << 56) | \
@@ -65,7 +65,7 @@ extern "C" THUMB int func_ov031_02220f0c(Struct_ov031_02220f0c* arg0, const unsi
             do {
                 var9 = (Struct_ov031_02220f0c*)((char*)arg0 + var6 * sizeof(Struct_ov031_02220f0c));
                 var1[1] = *var9;
-                func_ov031_0222170c(var0, var8, var1[0].bytes_0_, var1[0].bytes_0_);
+                EncryptCipherBlock_ov031_0222170c(var0, var8, var1[0].bytes_0_, var1[0].bytes_0_);
                 var4 = var6 + var11;
                 var2 = BSWAP64(var4);
                 XorEightBytes_ov031_0222127c(var1[0].bytes_0_, (unsigned char*)&var2, var1[0].bytes_0_);

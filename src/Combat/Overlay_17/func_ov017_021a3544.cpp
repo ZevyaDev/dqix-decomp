@@ -72,7 +72,7 @@ struct Struct_020dbcc4;
 extern "C" void UpdateGuestRecordsSendTask_020dbcc4(struct Struct_020dbcc4* task, void* queue);
 extern "C" void UpdateRoomSelectTask_020dac94(void* task, void*);
 struct Struct_ov017_021a3544_2;
-extern "C" void func_ov017_021a7b38(Struct_ov017_021a3544_2* arg0, void* arg1);
+extern "C" void UpdateBattleRequestTask_ov017_021a7b38(Struct_ov017_021a3544_2* task, void* queue);
 struct Struct_ov017_021a3544_3;
 extern "C" void func_ov017_021aef0c(Struct_ov017_021a3544_3* arg0, void* arg1);
 struct Struct_ov017_021a3544_4;
@@ -246,7 +246,7 @@ extern "C" ARM void UpdateTask_ov017_021a3544(void* queue, void* task) {
         UpdateStarflightPromptTask_ov017_021a7378(task, queue);
         break;
     case 64:
-        func_ov017_021a7b38((Struct_ov017_021a3544_2*)task, queue);
+        UpdateBattleRequestTask_ov017_021a7b38((Struct_ov017_021a3544_2*)task, queue);
         break;
     case 65:
         UpdateItemTransferReceiveTask_ov017_021a7e14(task, queue);

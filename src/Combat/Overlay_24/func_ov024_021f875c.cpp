@@ -4,29 +4,29 @@
 extern "C" int GetAttributeSusceptibility_ov000_02156b38(int battle, int combatantIndex, unsigned int attribute);
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState* gameState, int index);
 
-struct Struct_ov024_021f875c { unsigned short unknown_0_; unsigned short unknown_2_; short objectIndex_4_; };
-struct Struct_ov024_021f875c_2 { char unknown_0_[0x8]; int unknown_8_; char unknown_c_[0x4]; int flags_10_; char unknown_14_[0x4]; int unknown_18_; };
+struct Struct_ov024_021f875c { unsigned short classFlags_0_; unsigned short unknown_2_; short objectIndex_4_; };
+struct Struct_ov024_021f875c_2 { char unknown_0_[0x8]; int damageAttributeWord_8_; char unknown_c_[0x4]; int flags_10_; char unknown_14_[0x4]; int chanceAttributeWord_18_; };
 struct Struct_ov024_021f875c_3 { char unknown_0_[0xa]; unsigned short unknown_a_0_ : 12; unsigned short isMetalMonster_b_4_ : 1; };
 
-// USA: func_ov024_021f875c
-extern "C" ARM int func_ov024_021f875c(int* arg0, struct Struct_ov024_021f875c* arg1, struct Struct_ov024_021f875c_2* arg2, int arg3) {
-	GameState* var0 = GameState::GetInstance();
-	if (arg1->unknown_0_ & 0x400) {
-		GameObject* var1 = GetEnemyByIndex_0200fea4(var0, arg1->objectIndex_4_);
-		if (var1 && *(void**)((char*)var1 + 0x144)) {
-			struct Struct_ov024_021f875c_3* var2 = *(struct Struct_ov024_021f875c_3**)((char*)var1 + 0x144);
-			if (var2->isMetalMonster_b_4_) {
-				if (!(arg2->flags_10_ & 0x1000000)) {
+// USA: GetActionAttributeSusceptibility_ov024_021f875c
+extern "C" ARM int GetActionAttributeSusceptibility_ov024_021f875c(int* tacticAI, struct Struct_ov024_021f875c* enemy, struct Struct_ov024_021f875c_2* actionData, int isChanceAttribute) {
+	GameState* gameState = GameState::GetInstance();
+	if (enemy->classFlags_0_ & 0x400) {
+		GameObject* enemyObject = GetEnemyByIndex_0200fea4(gameState, enemy->objectIndex_4_);
+		if (enemyObject && *(void**)((char*)enemyObject + 0x144)) {
+			struct Struct_ov024_021f875c_3* monsterData = *(struct Struct_ov024_021f875c_3**)((char*)enemyObject + 0x144);
+			if (monsterData->isMetalMonster_b_4_) {
+				if (!(actionData->flags_10_ & 0x1000000)) {
 					return 0;
 				}
 			}
 		}
 	}
-	unsigned int var3;
-	if (arg3 == 1) {
-		var3 = (unsigned int)arg2->unknown_18_ >> 27;
+	unsigned int attribute;
+	if (isChanceAttribute == 1) {
+		attribute = (unsigned int)actionData->chanceAttributeWord_18_ >> 27;
 	} else {
-		var3 = (unsigned int)(arg2->unknown_8_ << 5) >> 27;
+		attribute = (unsigned int)(actionData->damageAttributeWord_8_ << 5) >> 27;
 	}
-	return GetAttributeSusceptibility_ov000_02156b38(*arg0, arg1->objectIndex_4_, var3);
+	return GetAttributeSusceptibility_ov000_02156b38(*tacticAI, enemy->objectIndex_4_, attribute);
 }

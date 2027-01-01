@@ -4,8 +4,8 @@ struct Struct_ov017_021a3ef0 { unsigned char unknown_0_; unsigned char isFinishe
 
 extern "C" void DestroyItemTransferReceiveTask_ov017_021a7dd8(Struct_ov017_021a3ef0*);
 
-// USA: func_ov017_021a85bc
-extern "C" ARM void func_ov017_021a85bc(Struct_ov017_021a3ef0* arg0) {
-	DestroyItemTransferReceiveTask_ov017_021a7dd8(arg0);
-	arg0->isFinished_1_ = 1;
+// USA: EndItemTransferReceiveTask_ov017_021a85bc
+extern "C" ARM void EndItemTransferReceiveTask_ov017_021a85bc(Struct_ov017_021a3ef0* task) {
+	DestroyItemTransferReceiveTask_ov017_021a7dd8(task);
+	task->isFinished_1_ = 1;
 }

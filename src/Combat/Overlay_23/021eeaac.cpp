@@ -25,7 +25,7 @@ extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
 extern "C" void ResetStringList_020727d8(StringList_020727d8* stringList);
 extern "C" void LoadStringList_020728ac(void* stringList, void* allocator, int scriptData, int scriptSize, int idFilter, int idFilterCount, int skippedStringCount);
 extern "C" void GetQuestItemSteal_ov000_0215fa84(void* battle, short* stealQuestId, short* stealMonsterId, short* stolenItemId);
-extern "C" int func_ov023_021ed92c();
+extern "C" int AreAllPartyMembersDead_ov023_021ed92c();
 extern "C" void func_020de848(void* itemTable);
 extern "C" int LoadItemTableByIds_020de9a4(void* itemTable, void* allocator, void* fileData, unsigned int fileSize, void* itemIds, unsigned short itemIdCount);
 extern "C" void* InitItemTable_020de824(void* itemTable);
@@ -144,7 +144,7 @@ extern "C" ARM int UpdateBattleEndLoadPhase_ov023_021eeaac(char* battleScene) {
             GetQuestItemSteal_ov000_0215fa84(*(void**)(battleScene + Enum_ov023_021eeaac_668), &stealQuestId, &stealMonsterId, &stolenItemId);
             itemIds[itemIdCount] = stolenItemId;
             itemIdCount++;
-            if (stealQuestId == 0x18 && func_ov023_021ed92c()) {
+            if (stealQuestId == 0x18 && AreAllPartyMembersDead_ov023_021ed92c()) {
                 *(unsigned char*)(*(char**)(battleScene + Enum_ov023_021eeaac_668) + 0x8e97) = 1;
             }
         }

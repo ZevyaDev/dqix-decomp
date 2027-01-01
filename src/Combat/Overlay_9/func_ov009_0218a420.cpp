@@ -14,16 +14,16 @@ struct Struct_ov009_02189a4c_2 {
     char* pTexts_8_;
 };
 
-// USA: func_ov009_0218a420
-extern "C" ARM int func_ov009_0218a420(Struct_ov009_02189a4c_2* arg0, Struct_ov009_02189a4c_3* arg1)
+// USA: RelocateBannedWordPattern_ov009_0218a420
+extern "C" ARM int RelocateBannedWordPattern_ov009_0218a420(Struct_ov009_02189a4c_2* patternTable, Struct_ov009_02189a4c_3* pattern)
 {
-    for (int var0 = 0; var0 < arg1->wordCount_1e_; var0++)
+    for (int i = 0; i < pattern->wordCount_1e_; i++)
     {
-        bool var1 = true;
-        int var2 = arg1->pWords_0_[var0] - (const char*)0;
-        if (var2 != -1 && arg0->pTexts_8_ != 0)
-            var1 = false;
-        arg1->pWords_0_[var0] = var1 ? 0 : arg0->pTexts_8_ + var2;
+        bool isWordNull = true;
+        int wordOffset = pattern->pWords_0_[i] - (const char*)0;
+        if (wordOffset != -1 && patternTable->pTexts_8_ != 0)
+            isWordNull = false;
+        pattern->pWords_0_[i] = isWordNull ? 0 : patternTable->pTexts_8_ + wordOffset;
     }
     return 1;
 }

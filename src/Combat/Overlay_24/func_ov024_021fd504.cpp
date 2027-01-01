@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 extern "C" void AppendStatusChanceEffect_ov024_021fd088(void* tacticAI, float statusChance, int statusEffect);
-extern "C" void func_ov024_021fd104(void* arg0, int arg1);
+extern "C" void AppendAllyStatusEffect_ov024_021fd104(void* tacticAI, int statusEffect);
 struct Struct_ov024_021fd1bc;
 extern "C" void SetStatusTacticOption_ov024_021fe6b4(struct Struct_ov024_021fd1bc* tacticAI, int statusOption);
 
@@ -33,6 +33,6 @@ extern "C" ARM void func_ov024_021fd504(struct Struct_ov024_021fd504_3* arg0) {
 		SetStatusTacticOption_ov024_021fe6b4((struct Struct_ov024_021fd1bc*)arg0, 0xd);
 		AppendStatusChanceEffect_ov024_021fd088(arg0, var4, 0x12);
 	} else {
-		func_ov024_021fd104(arg0, 0x12);
+		AppendAllyStatusEffect_ov024_021fd104(arg0, 0x12);
 	}
 }

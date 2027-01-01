@@ -9,31 +9,31 @@ extern "C" int IsReflecting_ov024_021eda60(GameObject* combatant);
 
 extern unsigned short gInitialPartyCombatantIndices_ov024_021feaac;
 
-// USA: func_ov024_021f0810
-extern "C" ARM int func_ov024_021f0810(int* arg0, int arg1, int arg2, int* arg3, void* arg4) {
-    unsigned short var0[4];
-    unsigned short* var1 = var0;
-    unsigned short* var2 = &gInitialPartyCombatantIndices_ov024_021feaac;
-    int var3 = 4;
+// USA: SelectPartyTargetsIfMostCanFallAsleep_ov024_021f0810
+extern "C" ARM int SelectPartyTargetsIfMostCanFallAsleep_ov024_021f0810(int* targetSelector, int actorIndex, int actionData, int* count, void* targetIndices) {
+    unsigned short partyIndices[4];
+    unsigned short* destination = partyIndices;
+    unsigned short* source = &gInitialPartyCombatantIndices_ov024_021feaac;
+    int remaining = 4;
     do {
-        unsigned short* var4 = var1++;
-        *var4 = *var2++;
-    } while (--var3);
+        unsigned short* slot = destination++;
+        *slot = *source++;
+    } while (--remaining);
 
-    int var5 = CollectPartyCombatantIndices_ov000_0215e9fc(*arg0, var0, 4, 1);
-    if (var5 <= 0) return 0;
+    int partyCount = CollectPartyCombatantIndices_ov000_0215e9fc(*targetSelector, partyIndices, 4, 1);
+    if (partyCount <= 0) return 0;
 
-    int var6 = 0;
-    for (int var7 = 0; var7 < var5; var7++) {
-        GameObject* var8 = GetCombatantByID(*arg0, *(short*)&var0[var7]);
-        if (var8 && !IsAsleep_020882f8((unsigned char*)var8->currentStats_) && !IsReflecting_ov024_021eda60(var8)) {
-            int var9 = *((unsigned char*)var8->currentStats_ + 0x47);
-            if (var9 > 0) var6++;
+    int sleepableCount = 0;
+    for (int i = 0; i < partyCount; i++) {
+        GameObject* member = GetCombatantByID(*targetSelector, *(short*)&partyIndices[i]);
+        if (member && !IsAsleep_020882f8((unsigned char*)member->currentStats_) && !IsReflecting_ov024_021eda60(member)) {
+            int sleepSusceptibility = *((unsigned char*)member->currentStats_ + 0x47);
+            if (sleepSusceptibility > 0) sleepableCount++;
         }
     }
-    if (var6 * 3 < var5 * 2) return 0;
+    if (sleepableCount * 3 < partyCount * 2) return 0;
 
-    *arg3 = var5;
-    memcpy(arg4, var0, 8);
+    *count = partyCount;
+    memcpy(targetIndices, partyIndices, 8);
     return 1;
 }

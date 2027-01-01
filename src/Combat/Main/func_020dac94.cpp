@@ -16,10 +16,10 @@ enum { Enum_020dac94_228 = 0xe4 };
 
 extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int);
 extern "C" void LoadFileTables_020a0c0c(void);
-extern "C" int func_ov003_0217ce3c(void*);
+extern "C" int UpdateRoomSelectMenu_ov003_0217ce3c(void*);
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4(void);
-extern "C" int func_ov003_0217daf0(void*);
-extern "C" void func_ov003_0217cd24(void*, void*);
+extern "C" int ResetRoomSelectMenu_ov003_0217daf0(void*);
+extern "C" void AllocateRoomSelectMenuBuffers_ov003_0217cd24(void*, void*);
 extern "C" void EndRoomSelectTask_020dae08(void*);
 
 struct AllocatorTypeB_02114e20;
@@ -74,8 +74,8 @@ extern "C" ARM void UpdateRoomSelectTask_020dac94(void* task, void*) {
             return;
         }
         func_020a1df8(3);
-        func_ov003_0217daf0(roomSelectTask->pRoomSelectMenu_c_);
-        func_ov003_0217cd24(roomSelectTask->pRoomSelectMenu_c_, &roomSelectTask->allocator_14_);
+        ResetRoomSelectMenu_ov003_0217daf0(roomSelectTask->pRoomSelectMenu_c_);
+        AllocateRoomSelectMenuBuffers_ov003_0217cd24(roomSelectTask->pRoomSelectMenu_c_, &roomSelectTask->allocator_14_);
         GameObject* currentLeader = gameState->GetUnknownGameObject();
         DisablePlayerControl_020397cc((struct Struct_02018300_3*)currentLeader, 1);
         int camera = GetFollowCamera_020100f8((char*)gameState);
@@ -85,7 +85,7 @@ extern "C" ARM void UpdateRoomSelectTask_020dac94(void* task, void*) {
     }
     if (step == 1) {
         void* roomSelectMenu = roomSelectTask->pRoomSelectMenu_c_;
-        if (func_ov003_0217ce3c(roomSelectMenu) == 0) {
+        if (UpdateRoomSelectMenu_ov003_0217ce3c(roomSelectMenu) == 0) {
             roomSelectTask->step_10_ = 2;
         }
         if (IsLocalWirelessHostDisconnected_ov017_021959b4() != 0) {

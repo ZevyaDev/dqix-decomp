@@ -63,7 +63,7 @@ extern "C" char* GetZone3D_02012fe4();
 extern "C" int IsQuestersRestZone_020981e4(int questersRest, int zoneId);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" int GetLeaderObjectIndex_020546a8(void* companion);
-extern "C" int func_ov017_02190818(int arg0);
+extern "C" int IsPartyMemberInnStaff_ov017_02190818(int memberIndex);
 extern "C" int GetPartyLeaderObjectIndex_02039888(void* object);
 extern "C" int IsControllable_02039820(void* object);
 extern "C" int IsControlRequested_02039828(void* object);
@@ -188,9 +188,9 @@ extern "C" ARM void OrderPartyFollowers_ov017_02190884(int leaderIndex, int* par
         }
     }
 
-    if (isQuestersRest != 0 && func_ov017_02190818(partyOrder[0])) {
+    if (isQuestersRest != 0 && IsPartyMemberInnStaff_ov017_02190818(partyOrder[0])) {
         for (int i = 1; i < *partyCount; i++) {
-            if (!func_ov017_02190818(partyOrder[i])) {
+            if (!IsPartyMemberInnStaff_ov017_02190818(partyOrder[i])) {
                 int memberIndex = partyOrder[i];
                 partyOrder[i] = partyOrder[0];
                 partyOrder[0] = memberIndex;

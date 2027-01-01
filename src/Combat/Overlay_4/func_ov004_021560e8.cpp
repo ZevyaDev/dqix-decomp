@@ -25,29 +25,29 @@ struct Struct_ov004_021707c8 {
  short* unknown_8_; struct AccoladeTable_020a15bc* pAccoladeTable_c_; };
 extern struct Struct_ov004_021707c8 data_ov004_021707c8;
 
-// USA: func_ov004_021560e8
-extern "C" ARM int func_ov004_021560e8(void* arg0) {
-    void* var0 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 3);
-    if (!var0) return 0;
-    if (NODE_KIND_CALL(var0) != 7) return 0;
+// USA: ShowSelectedAccoladeFrame_ov004_021560e8
+extern "C" ARM int ShowSelectedAccoladeFrame_ov004_021560e8(void* menu) {
+    void* grid = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 3);
+    if (!grid) return 0;
+    if (NODE_KIND_CALL(grid) != 7) return 0;
 
-    short var1 = *(short*)((char*)var0 + 0x5c);
+    short page = *(short*)((char*)grid + 0x5c);
     #if defined(jpn)
-    short var2 = (short)(var1 * 16);
+    short pageStartIndex = (short)(page * 16);
 #else
-    short var2 = (short)(var1 * 12);
+    short pageStartIndex = (short)(page * 12);
 #endif
-    int var3 = GetMenuGridCursorIndex_ov023_021f9bc8(var0) + var2;
+    int selectedIndex = GetMenuGridCursorIndex_ov023_021f9bc8(grid) + pageStartIndex;
 
-    short var4 = data_ov004_021707c8.unknown_8_[var3];
-    struct AccoladeEntry_020a15bc_2* var5 = FindAccolade_020a15bc(data_ov004_021707c8.pAccoladeTable_c_, var4);
-    if (!var5) return 0;
+    short accoladeId = data_ov004_021707c8.unknown_8_[selectedIndex];
+    struct AccoladeEntry_020a15bc_2* accolade = FindAccolade_020a15bc(data_ov004_021707c8.pAccoladeTable_c_, accoladeId);
+    if (!accolade) return 0;
 
-    unsigned int var6 = *(unsigned int*)var5 >> 30;
-    switch (var6) {
-        case 0: QueueMenuScriptEntry_ov011_021848a0(arg0, 0x6e); break;
-        case 1: QueueMenuScriptEntry_ov011_021848a0(arg0, 0x6f); break;
-        case 2: QueueMenuScriptEntry_ov011_021848a0(arg0, 0x70); break;
+    unsigned int plateType = *(unsigned int*)accolade >> 30;
+    switch (plateType) {
+        case 0: QueueMenuScriptEntry_ov011_021848a0(menu, 0x6e); break;
+        case 1: QueueMenuScriptEntry_ov011_021848a0(menu, 0x6f); break;
+        case 2: QueueMenuScriptEntry_ov011_021848a0(menu, 0x70); break;
     }
     return 0;
 }

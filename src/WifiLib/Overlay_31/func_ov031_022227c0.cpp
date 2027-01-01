@@ -1,15 +1,15 @@
 #include <globaldefs.h>
 #include "NitroSDK/OverlayMD5.h"
 
-// USA: func_ov031_022227c0
-extern "C" THUMB void func_ov031_022227c0(unsigned char* arg0, const unsigned int* arg1, unsigned int arg2) {
-    unsigned int var0 = 0;
-    if (var0 < arg2) do {
-        unsigned char* var1 = arg0 + var0;
-        var1[0] = *arg1;
-        var1[1] = *arg1 >> 8;
-        var1[2] = *arg1 >> 16;
-        var1[3] = *arg1++ >> 24;
-        var0 += 4;
-    } while (var0 < arg2);
+// USA: WriteWordsLowestByteFirst_ov031_022227c0
+extern "C" THUMB void WriteWordsLowestByteFirst_ov031_022227c0(unsigned char* bytes, const unsigned int* words, unsigned int length) {
+    unsigned int offset = 0;
+    if (offset < length) do {
+        unsigned char* wordBytes = bytes + offset;
+        wordBytes[0] = *words;
+        wordBytes[1] = *words >> 8;
+        wordBytes[2] = *words >> 16;
+        wordBytes[3] = *words++ >> 24;
+        offset += 4;
+    } while (offset < length);
 }

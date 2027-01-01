@@ -31,9 +31,9 @@ struct Struct_ov012_021843d4
     void* pKeyboard_0_;
     void* pKeyList_4_;
 #endif
-    char unknown_8_[0x10];
-    unsigned char unknown_18_;
-    unsigned char unknown_19_;
+    char bgControlSave_8_[0x10];
+    unsigned char isMainSaved_18_;
+    unsigned char isSubSaved_19_;
     char unknown_1a_[2];
     int savedMainScreenLayers_1c_;
 #if defined(jpn)
@@ -41,16 +41,16 @@ struct Struct_ov012_021843d4
 #else
     SafeAllocator allocators_20_[7];
 #endif
-    char unknown_ac_[0xbc];
+    char windowManager_ac_[0xbc];
     Struct_02000c9c_40 bgLayers_168_[3];
     Struct_02000c9c_41 textWindows_1c8_[13];
 #if defined(jpn)
-    char unknown_d28_[0x608];
+    char playerInfoPanel_d28_[0x608];
 #else
-    char unknown_d28_[0x614];
+    char playerInfoPanel_d28_[0x614];
 #endif
-    char unknown_133c_[8];
-    char unknown_1344_[0x18];
+    char stringList_133c_[8];
+    char accoladeNames_1344_[0x18];
     void* pSpriteSet_135c_;
     void* pSpriteList_1360_;
     void* pMetatiles_1364_;
@@ -58,7 +58,7 @@ struct Struct_ov012_021843d4
     void* pSubScreenSpriteSet_1368_;
     void* pSubScreenMetatiles_136c_;
 #endif
-    unsigned char unknown_1370_;
+    unsigned char step_1370_;
     unsigned char activeWindowId_1371_;
     char unknown_1372_[2];
     char* pTextBuffer_1374_;
@@ -70,23 +70,23 @@ struct Struct_ov012_021843d4
     int loadTaskIds_1380_[6];
 #endif
     int cursorChange_1398_;
-    int unknown_139c_;
-    unsigned char unknown_13a0_;
+    int isClosed_139c_;
+    unsigned char isCursorShown_13a0_;
     char unknown_13a1_[3];
     int unknown_13a4_;
     signed char pressedArrowIndex_13a8_;
-    signed char unknown_13a9_;
-    unsigned char unknown_13aa_;
+    signed char arrowRepeatCount_13a9_;
+    unsigned char isLastStepApplied_13aa_;
     unsigned char enabledArrowFlags_13ab_;
 #if defined(jpn)
-    unsigned char unknown1_1374_;
-    unsigned char unknown_1375_;
+    unsigned char keyboardPage_1374_;
+    unsigned char inputTextLength_1375_;
     char unknown_1376_[2];
-    char unknown1_1378_[0x40];
-    int unknown_13b8_;
-    char unknown_13bc_[0x48];
+    char keyCursor_1378_[0x40];
+    int greetingKeyIndex_13b8_;
+    char layout_13bc_[0x48];
 #endif
-    void* unknown_13ac_;
+    void* pSavedGreeting_13ac_;
     char* pName_13b0_;
     void* pProfileScript_13b4_;
     unsigned int profileScriptSize_13b8_;
@@ -106,105 +106,105 @@ struct Struct_ov012_021843d4
     unsigned short birthYear_13fc_;
     unsigned char birthMonth_13fe_;
     unsigned char birthDay_13ff_;
-    char unknown_1400_[0x40];
-    char unknown_1440_[0x40];
+    char titleText_1400_[0x40];
+    char locationText_1440_[0x40];
 #if defined(jpn)
-    unsigned char unknown_1480_[0x20];
+    unsigned char bannedWordChecker_1480_[0x20];
 #else
-    unsigned char unknown_1480_[0x3c];
+    unsigned char bannedWordChecker_1480_[0x3c];
 #endif
-    unsigned char unknown_14bc_;
-    unsigned char unknown_14bd_;
+    unsigned char isReturningToField_14bc_;
+    unsigned char isSecondPage_14bd_;
     char unknown_14be_[2];
 };
 
-// USA: func_ov012_021843d4
-extern "C" ARM void func_ov012_021843d4(Struct_ov012_021843d4* arg0)
+// USA: InitProfileMenu_ov012_021843d4
+extern "C" ARM void InitProfileMenu_ov012_021843d4(Struct_ov012_021843d4* profileMenu)
 {
 #if !defined(jpn)
-    arg0->pKeyboard_0_ = 0;
-    arg0->pKeyList_4_ = 0;
+    profileMenu->pKeyboard_0_ = 0;
+    profileMenu->pKeyList_4_ = 0;
 #endif
-    arg0->unknown_18_ = 0;
-    arg0->unknown_19_ = 0;
-    SaveMainBGControl_02074af4(arg0->unknown_8_);
-    arg0->savedMainScreenLayers_1c_ = (DISPCNT & 0x1f00) >> 8;
+    profileMenu->isMainSaved_18_ = 0;
+    profileMenu->isSubSaved_19_ = 0;
+    SaveMainBGControl_02074af4(profileMenu->bgControlSave_8_);
+    profileMenu->savedMainScreenLayers_1c_ = (DISPCNT & 0x1f00) >> 8;
     DISPCNT = (DISPCNT & ~0x1f00) | 0x100;
-    arg0->unknown_14bc_ = 0;
-    arg0->allocators_20_[0].ResetAllocatorPointer();
-    arg0->allocators_20_[1].ResetAllocatorPointer();
-    arg0->allocators_20_[2].ResetAllocatorPointer();
-    arg0->allocators_20_[3].ResetAllocatorPointer();
+    profileMenu->isReturningToField_14bc_ = 0;
+    profileMenu->allocators_20_[0].ResetAllocatorPointer();
+    profileMenu->allocators_20_[1].ResetAllocatorPointer();
+    profileMenu->allocators_20_[2].ResetAllocatorPointer();
+    profileMenu->allocators_20_[3].ResetAllocatorPointer();
 #if defined(jpn)
-    arg0->allocators_20_[4].ResetAllocatorPointer();
-    arg0->allocators_20_[5].ResetAllocatorPointer();
+    profileMenu->allocators_20_[4].ResetAllocatorPointer();
+    profileMenu->allocators_20_[5].ResetAllocatorPointer();
 #else
-    arg0->allocators_20_[5].ResetAllocatorPointer();
-    arg0->allocators_20_[6].ResetAllocatorPointer();
+    profileMenu->allocators_20_[5].ResetAllocatorPointer();
+    profileMenu->allocators_20_[6].ResetAllocatorPointer();
 #endif
-    InitPlayerInfoPanel_ov023_021e7220(arg0->unknown_d28_, 2);
-    ResetStringList_020727d8((StringList_020727d8*)arg0->unknown_133c_);
-    ((StringList*)((StringTable_0201099c_14*)arg0->unknown_1344_))->Reset();
-    arg0->pSpriteSet_135c_ = 0;
-    arg0->pMetatiles_1364_ = 0;
-    arg0->pSpriteList_1360_ = 0;
+    InitPlayerInfoPanel_ov023_021e7220(profileMenu->playerInfoPanel_d28_, 2);
+    ResetStringList_020727d8((StringList_020727d8*)profileMenu->stringList_133c_);
+    ((StringList*)((StringTable_0201099c_14*)profileMenu->accoladeNames_1344_))->Reset();
+    profileMenu->pSpriteSet_135c_ = 0;
+    profileMenu->pMetatiles_1364_ = 0;
+    profileMenu->pSpriteList_1360_ = 0;
 #if !defined(jpn)
-    arg0->pSubScreenSpriteSet_1368_ = 0;
-    arg0->pSubScreenMetatiles_136c_ = 0;
+    profileMenu->pSubScreenSpriteSet_1368_ = 0;
+    profileMenu->pSubScreenMetatiles_136c_ = 0;
 #endif
-    InitTextWindowManager_0205cfd4((TextWindowManager_0205cfd4*)arg0->unknown_ac_);
-    for (int var0 = 0; var0 < 3; var0++)
-        ((BGLayer*)((BGLayer_02020cb8*)&arg0->bgLayers_168_[var0]))->Reset();
-    for (int var1 = 0; var1 < 13; var1++)
-        InitTextWindow_0204c684(&arg0->textWindows_1c8_[var1]);
-    arg0->unknown_1370_ = 0;
-    arg0->activeWindowId_1371_ = 0;
-    arg0->pTextBuffer_1374_ = 0;
-    arg0->pCharacterData_137c_ = 0;
-    arg0->pNewline_1378_ = 0;
-    arg0->unknown_139c_ = 0;
-    arg0->unknown_13a0_ = 0;
-    arg0->cursorChange_1398_ = 0;
-    for (int var2 = 0; var2 < (int)(sizeof(arg0->loadTaskIds_1380_) / sizeof(arg0->loadTaskIds_1380_[0])); var2++)
-        arg0->loadTaskIds_1380_[var2] = -1;
-    arg0->pressedArrowIndex_13a8_ = -1;
-    arg0->unknown_13a9_ = 0;
-    arg0->unknown_13aa_ = 0;
-    arg0->enabledArrowFlags_13ab_ = 0;
+    InitTextWindowManager_0205cfd4((TextWindowManager_0205cfd4*)profileMenu->windowManager_ac_);
+    for (int i = 0; i < 3; i++)
+        ((BGLayer*)((BGLayer_02020cb8*)&profileMenu->bgLayers_168_[i]))->Reset();
+    for (int i = 0; i < 13; i++)
+        InitTextWindow_0204c684(&profileMenu->textWindows_1c8_[i]);
+    profileMenu->step_1370_ = 0;
+    profileMenu->activeWindowId_1371_ = 0;
+    profileMenu->pTextBuffer_1374_ = 0;
+    profileMenu->pCharacterData_137c_ = 0;
+    profileMenu->pNewline_1378_ = 0;
+    profileMenu->isClosed_139c_ = 0;
+    profileMenu->isCursorShown_13a0_ = 0;
+    profileMenu->cursorChange_1398_ = 0;
+    for (int i = 0; i < (int)(sizeof(profileMenu->loadTaskIds_1380_) / sizeof(profileMenu->loadTaskIds_1380_[0])); i++)
+        profileMenu->loadTaskIds_1380_[i] = -1;
+    profileMenu->pressedArrowIndex_13a8_ = -1;
+    profileMenu->arrowRepeatCount_13a9_ = 0;
+    profileMenu->isLastStepApplied_13aa_ = 0;
+    profileMenu->enabledArrowFlags_13ab_ = 0;
 #if defined(jpn)
-    arg0->unknown1_1374_ = 0;
-    arg0->unknown_1375_ = 0;
-    InitKeyMenuCursor_0205bef8(arg0->unknown1_1378_);
-    arg0->unknown_13b8_ = 0;
-    ResetLayout_ov023_021e20c0(arg0->unknown_13bc_);
+    profileMenu->keyboardPage_1374_ = 0;
+    profileMenu->inputTextLength_1375_ = 0;
+    InitKeyMenuCursor_0205bef8(profileMenu->keyCursor_1378_);
+    profileMenu->greetingKeyIndex_13b8_ = 0;
+    ResetLayout_ov023_021e20c0(profileMenu->layout_13bc_);
 #endif
-    arg0->unknown_13ac_ = 0;
-    arg0->pName_13b0_ = 0;
-    arg0->pProfileScript_13b4_ = 0;
-    arg0->profileScriptSize_13b8_ = 0;
-    arg0->pProfileText_13bc_ = 0;
-    arg0->pDQLocationIds_13c0_ = 0;
-    arg0->dqLocationCount_13c4_0_ = 0;
-    arg0->accoladeCount_13c4_5_ = 0;
-    arg0->pAccoladeIds_13c8_ = 0;
-    arg0->pEarnedAccoladeBits_13cc_ = 0;
-    arg0->pInputText_13d0_ = 0;
-    arg0->cursorIndex_13d4_ = 0;
-    arg0->cursorIndex_13f4_ = 0;
-    arg0->cursorIndex_13f8_ = 0;
-    arg0->birthYear_13fc_ = 0;
-    arg0->birthMonth_13fe_ = 0;
-    arg0->birthDay_13ff_ = 0;
-    arg0->cursorIndices_13d8_[0] = -1;
-    arg0->cursorIndices_13d8_[1] = -1;
-    arg0->cursorIndices_13d8_[2] = -1;
-    arg0->cursorIndices_13d8_[3] = -1;
-    arg0->cursorIndices_13d8_[4] = -1;
-    arg0->cursorIndices_13d8_[5] = -1;
-    memset(arg0->unknown_1400_, 0, sizeof(arg0->unknown_1400_));
-    memset(arg0->unknown_1440_, 0, sizeof(arg0->unknown_1440_));
-    func_ov012_021845f8(arg0->unknown_1480_);
+    profileMenu->pSavedGreeting_13ac_ = 0;
+    profileMenu->pName_13b0_ = 0;
+    profileMenu->pProfileScript_13b4_ = 0;
+    profileMenu->profileScriptSize_13b8_ = 0;
+    profileMenu->pProfileText_13bc_ = 0;
+    profileMenu->pDQLocationIds_13c0_ = 0;
+    profileMenu->dqLocationCount_13c4_0_ = 0;
+    profileMenu->accoladeCount_13c4_5_ = 0;
+    profileMenu->pAccoladeIds_13c8_ = 0;
+    profileMenu->pEarnedAccoladeBits_13cc_ = 0;
+    profileMenu->pInputText_13d0_ = 0;
+    profileMenu->cursorIndex_13d4_ = 0;
+    profileMenu->cursorIndex_13f4_ = 0;
+    profileMenu->cursorIndex_13f8_ = 0;
+    profileMenu->birthYear_13fc_ = 0;
+    profileMenu->birthMonth_13fe_ = 0;
+    profileMenu->birthDay_13ff_ = 0;
+    profileMenu->cursorIndices_13d8_[0] = -1;
+    profileMenu->cursorIndices_13d8_[1] = -1;
+    profileMenu->cursorIndices_13d8_[2] = -1;
+    profileMenu->cursorIndices_13d8_[3] = -1;
+    profileMenu->cursorIndices_13d8_[4] = -1;
+    profileMenu->cursorIndices_13d8_[5] = -1;
+    memset(profileMenu->titleText_1400_, 0, sizeof(profileMenu->titleText_1400_));
+    memset(profileMenu->locationText_1440_, 0, sizeof(profileMenu->locationText_1440_));
+    func_ov012_021845f8(profileMenu->bannedWordChecker_1480_);
 #if !defined(jpn)
-    arg0->unknown_14bd_ = 0;
+    profileMenu->isSecondPage_14bd_ = 0;
 #endif
 }

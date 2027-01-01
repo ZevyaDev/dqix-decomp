@@ -4,7 +4,7 @@
 
 struct Struct_020534ac;
 
-extern "C" void func_ov023_021f5448(void* arg0, int arg1, int arg2, int arg3);
+extern "C" void LoadExperienceAdjustTable_ov023_021f5448(void* experienceAdjustTable, int allocator, int fileData, int fileSize);
 extern "C" int ResetExperienceAdjustTableLoad_ov023_021f5410(void* experienceAdjustTable);
 extern "C" int UpdateExperienceAdjustTableLoad_ov023_021f5340(void* experienceAdjustTable);
 
@@ -27,7 +27,7 @@ extern "C" ARM int UpdateExperienceAdjustTableLoad_ov023_021f5340(void* experien
     case 3: {
         int fileData = 0, fileSize = 0;
         ((BackgroundLoader*)((struct Struct_020534ac*)backgroundLoader))->GetLoadedFileByID((int)(*(int*)(experienceAdjustTableBytes + 0x10)), (void**)(&fileData), (unsigned int*)(&fileSize));
-        func_ov023_021f5448(experienceAdjustTableBytes, *(int*)(experienceAdjustTableBytes + 0x14), fileData, fileSize);
+        LoadExperienceAdjustTable_ov023_021f5448(experienceAdjustTableBytes, *(int*)(experienceAdjustTableBytes + 0x14), fileData, fileSize);
         ResetExperienceAdjustTableLoad_ov023_021f5410(experienceAdjustTableBytes);
         return 1;
     }

@@ -13,34 +13,34 @@ extern "C" void CloneMonsterModelTemplate_02072adc(struct Struct_02072adc* model
 struct Struct_02010604;
 extern "C" int SetMotion_02033b88(struct Struct_02010604* object, int motion);
 
-// USA: func_ov017_021a2b1c
-extern "C" ARM void func_ov017_021a2b1c(void* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    struct ActiveZone_020fdd44* var1 = FindCurrentActiveZone_02027cb0();
-    if (!var1) return;
+// USA: CloneZoneMonsterModelsAndSetMotions_ov017_021a2b1c
+extern "C" ARM void CloneZoneMonsterModelsAndSetMotions_ov017_021a2b1c(void* gameResources) {
+    GameState* gameState = GameState::GetInstance();
+    struct ActiveZone_020fdd44* activeZone = FindCurrentActiveZone_02027cb0();
+    if (!activeZone) return;
 
-    int var2;
-    for (var2 = 0; var2 < 0xc; var2++) {
-        int var3 = var1->unknown_2_0_ * 0xc;
-        var3 = var3 + 0x70;
-        int var4 = var2 + var3;
-        GameObject* var5 = var0->GetMaybeFieldMonsterByIndex(var4);
-        if (!var5) continue;
-        GameObject* var6 = FindMonsterModelTemplate_ov017_021a2738(arg0, var5->obj3D_.unknown_2_);
-        if (!var6) continue;
-        CloneMonsterModelTemplate_02072adc((struct Struct_02072adc*)var6, (struct Struct_02072adc*)var5);
-        switch (*(int*)((char*)var5 + 0x130)) {
+    int i;
+    for (i = 0; i < 0xc; i++) {
+        int firstMonsterIndex = activeZone->unknown_2_0_ * 0xc;
+        firstMonsterIndex = firstMonsterIndex + 0x70;
+        int monsterIndex = i + firstMonsterIndex;
+        GameObject* monster = gameState->GetMaybeFieldMonsterByIndex(monsterIndex);
+        if (!monster) continue;
+        GameObject* modelTemplate = FindMonsterModelTemplate_ov017_021a2738(gameResources, monster->obj3D_.unknown_2_);
+        if (!modelTemplate) continue;
+        CloneMonsterModelTemplate_02072adc((struct Struct_02072adc*)modelTemplate, (struct Struct_02072adc*)monster);
+        switch (*(int*)((char*)monster + 0x130)) {
             case 0:
-                SetMotion_02033b88((struct Struct_02010604*)var5, 5);
+                SetMotion_02033b88((struct Struct_02010604*)monster, 5);
                 break;
             case 2: case 4: case 5: case 6:
-                SetMotion_02033b88((struct Struct_02010604*)var5, 1);
+                SetMotion_02033b88((struct Struct_02010604*)monster, 1);
                 break;
             case 9:
-                SetMotion_02033b88((struct Struct_02010604*)var5, 2);
+                SetMotion_02033b88((struct Struct_02010604*)monster, 2);
                 break;
             default:
-                SetMotion_02033b88((struct Struct_02010604*)var5, 0);
+                SetMotion_02033b88((struct Struct_02010604*)monster, 0);
                 break;
         }
     }

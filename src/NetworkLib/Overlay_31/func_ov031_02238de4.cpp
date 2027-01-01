@@ -57,7 +57,7 @@ extern "C" int func_ov031_02239188(int arg0);
 extern "C" void func_ov031_022389b0(int arg0);
 extern "C" void func_ov031_02238910(int arg0);
 extern "C" void StartChildDownloadOrDropChild_ov031_02238a88(int childId);
-extern "C" void* func_ov027_021d8a68(int arg0);
+extern "C" void* GetMultibootChildConsoleInfo_ov027_021d8a68(int childId);
 extern "C" void func_020c9be0(void);
 
 extern struct Struct_ov031_02238de4_5* gDownloadPlayState_ov031_02290d14;
@@ -116,7 +116,7 @@ extern "C" ARM void func_ov031_02238de4(unsigned short arg0, unsigned int arg1, 
 		}
 		sMbpState.unknown_4_ |= 1 << arg0;
 		func_ov031_02238910(arg0);
-		void* var7 = func_ov027_021d8a68(arg0);
+		void* var7 = GetMultibootChildConsoleInfo_ov027_021d8a68(arg0);
 		if (var7 != NULL) {
 			VectorizedInvertedMemcpy(var7, &sChildInfo[arg0 - 1].unknown_0_, sizeof(struct Struct_ov031_02238de4_2));
 		}

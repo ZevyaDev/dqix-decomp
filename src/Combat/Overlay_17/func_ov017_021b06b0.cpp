@@ -25,7 +25,7 @@ extern "C" Struct_ov031_0224e1d0* GetZone3D_02012fe4();
 extern "C" void* func_0202ae24();
 extern "C" void SendDayTimer_ov017_021cdaa0();
 extern "C" void SendGrottoInfo_ov017_021cf730(int, int);
-extern "C" void func_ov017_021cfc74(unsigned char);
+extern "C" void SendMapBossDefeatState_ov017_021cfc74(unsigned char);
 extern "C" void func_ov017_021d2184(unsigned char);
 extern "C" Struct_ov017_021b06b0_2* GetPitfallZoneIdAndPosition_020120a0(char*, unsigned int);
 extern "C" void SendPitfallEvent_ov017_021d360c(int, unsigned char, unsigned short, Vector3fix16);
@@ -49,7 +49,7 @@ extern "C" ARM unsigned char SendWorldStateToJoiningPlayer_ov017_021b06b0(Struct
     if (joinTask->sendStep_25_ == 0) {
         SendDayTimer_ov017_021cdaa0();
         SendGrottoInfo_ov017_021cf730(joinTask->joiningPlayerIndex_c_, 1);
-        func_ov017_021cfc74(grotto->unknown_0[3]);
+        SendMapBossDefeatState_ov017_021cfc74(grotto->unknown_0[3]);
         func_ov017_021d2184(joinTask->joiningPlayerIndex_c_);
         for (int i = 0; i < 4; ++i) {
             Struct_ov017_021b06b0_2* zoneIdAndPosition = GetPitfallZoneIdAndPosition_020120a0((char*)gameState, i);

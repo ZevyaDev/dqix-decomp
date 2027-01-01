@@ -20,49 +20,49 @@ struct Struct_ov003_0217fbc8 { unsigned int unknown_0_[10]; };
 extern struct Struct_ov003_0217fbc8 gRoomSelectStateHandlers_ov003_0217fbc8;
 struct Struct_020e6d5c_19 { unsigned int handlerAddress_0_; unsigned int thisAdjustment_4_; };
 extern struct Struct_020e6d5c_19 gNullMemberFunctionPointer_020e6d5c;
-struct Struct_ov003_0217ce3c_2 { unsigned int unknown_0_; unsigned int unknown_4_; };
+struct Struct_ov003_0217ce3c_2 { unsigned int handlerAddress_0_; unsigned int thisAdjustment_4_; };
 
 struct Struct_ov003_0217ce3c_3 {
     char unknown_0_[4];
-    signed char unknown_4_;
+    signed char state_4_;
     char unknown_5_[8 - 5];
-    unsigned short unknown_8_;
+    unsigned short flags_8_;
     char unknown_a_[Enum_ov003_0217ce3c_20 - 0xa];
-    int unknown_14_;
+    int cursorChange_14_;
     char unknown_18_[Enum_ov003_0217ce3c_144 - Enum_ov003_0217ce3c_24];
     void* pWindowManager_90_;
 };
 
-// USA: func_ov003_0217ce3c
-extern "C" ARM int func_ov003_0217ce3c(struct Struct_ov003_0217ce3c_3* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    UpdateRoomSelectMenuFontLoad_ov003_0217dc94((struct Struct_ov003_0217ce3c*)arg0);
-    if (arg0->unknown_8_ & 1) return 1;
+// USA: UpdateRoomSelectMenu_ov003_0217ce3c
+extern "C" ARM int UpdateRoomSelectMenu_ov003_0217ce3c(struct Struct_ov003_0217ce3c_3* roomSelectMenu) {
+    GameState* gameState = GameState::GetInstance();
+    UpdateRoomSelectMenuFontLoad_ov003_0217dc94((struct Struct_ov003_0217ce3c*)roomSelectMenu);
+    if (roomSelectMenu->flags_8_ & 1) return 1;
 
-    unsigned int var1 = var0->GetTickCount();
-    if (arg0->pWindowManager_90_ != 0) {
-        arg0->unknown_14_ = UpdateTextWindowManager_0205d0e0(arg0->pWindowManager_90_, var1);
+    unsigned int ticks = gameState->GetTickCount();
+    if (roomSelectMenu->pWindowManager_90_ != 0) {
+        roomSelectMenu->cursorChange_14_ = UpdateTextWindowManager_0205d0e0(roomSelectMenu->pWindowManager_90_, ticks);
     }
 
-    struct Struct_ov003_0217fbc8 var2;
-    var2 = gRoomSelectStateHandlers_ov003_0217fbc8;
-    struct Struct_020e6d5c_19* var3 = &gNullMemberFunctionPointer_020e6d5c;
-    unsigned int var4 = var3->thisAdjustment_4_;
-    unsigned int var5 = var3->handlerAddress_0_;
-    ((struct Struct_ov003_0217ce3c_2*)&var2)[4].unknown_4_ = var4;
-    ((struct Struct_ov003_0217ce3c_2*)&var2)[4].unknown_0_ = var5;
+    struct Struct_ov003_0217fbc8 stateHandlers;
+    stateHandlers = gRoomSelectStateHandlers_ov003_0217fbc8;
+    struct Struct_020e6d5c_19* nullHandler = &gNullMemberFunctionPointer_020e6d5c;
+    unsigned int nullThisAdjustment = nullHandler->thisAdjustment_4_;
+    unsigned int nullHandlerAddress = nullHandler->handlerAddress_0_;
+    ((struct Struct_ov003_0217ce3c_2*)&stateHandlers)[4].thisAdjustment_4_ = nullThisAdjustment;
+    ((struct Struct_ov003_0217ce3c_2*)&stateHandlers)[4].handlerAddress_0_ = nullHandlerAddress;
 
-    signed char var6 = arg0->unknown_4_;
-    struct Struct_ov003_0217ce3c_2* var7 = (struct Struct_ov003_0217ce3c_2*)&var2;
-    if (var7[var6].unknown_0_ == 0) return 0;
-    struct Struct_ov003_0217ce3c_2* var8 = &var7[var6];
-    void* var9 = (char*)arg0 + ((int)var8->unknown_4_ >> 1);
-    void (*var10)(void*);
-    if (var8->unknown_4_ & 1) {
-        var10 = (void(*)(void*))(*(void**)((char*)*(void**)var9 + var8->unknown_0_));
+    signed char state = roomSelectMenu->state_4_;
+    struct Struct_ov003_0217ce3c_2* stateMethods = (struct Struct_ov003_0217ce3c_2*)&stateHandlers;
+    if (stateMethods[state].handlerAddress_0_ == 0) return 0;
+    struct Struct_ov003_0217ce3c_2* stateMethod = &stateMethods[state];
+    void* adjustedThis = (char*)roomSelectMenu + ((int)stateMethod->thisAdjustment_4_ >> 1);
+    void (*handlerFunction)(void*);
+    if (stateMethod->thisAdjustment_4_ & 1) {
+        handlerFunction = (void(*)(void*))(*(void**)((char*)*(void**)adjustedThis + stateMethod->handlerAddress_0_));
     } else {
-        var10 = (void(*)(void*))var8->unknown_0_;
+        handlerFunction = (void(*)(void*))stateMethod->handlerAddress_0_;
     }
-    var10(var9);
+    handlerFunction(adjustedThis);
     return 1;
 }

@@ -80,7 +80,7 @@ extern "C" void PrependToQueue_020469f8(Queue_020469f8*, QueueNode_020469f8_2*);
 extern "C" void QueueStarflightBoardingTask_ov017_021a6b9c(void*, int);
 extern "C" void * FindAcceptedQuestValue_02064904(void*, int, unsigned int);
 extern "C" void ResetFieldMenuTask_ov017_021a5568(void *fieldMenuTask);
-extern "C" void func_ov017_021a55a4(unsigned char*, unsigned char, unsigned char);
+extern "C" void SetFieldMenuTaskItemHandoverFlags_ov017_021a55a4(unsigned char*, unsigned char, unsigned char);
 void *GetBTRandom();
 struct Random;
 int NextRandomBetween(Random*, int, int);
@@ -116,7 +116,7 @@ struct Struct_02061c04_13 { unsigned char unknown_0_0_ : 3; unsigned char unknow
 extern int data_02108844;
 extern "C" void ResetTriggerAreaReplies_ov017_0218b664(char*);
 extern "C" void SendTriggerAreaQueryOrReply_ov017_021d0860(int, int, int);
-extern "C" void func_ov017_02198f70(void*, int);
+extern "C" void SetCurrentTriggerAreaId_ov017_02198f70(void*, int);
 extern "C" void QueueRealmOfTheMightyMenuTask_ov017_0219c520(void);
 extern "C" void func_ov017_0218d7b0(unsigned char*, char*);
 struct Struct_02061c04_14 { unsigned int unknown_0_0_ : 17; unsigned int unknown_2_1_ : 1; };
@@ -996,7 +996,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         void *var122 = *(void **)((char *)var121 + 0x3000 + REGION_VALUE(0x4ec, 0x6fc));
         void *var123 = *(void **)((char *)var121 + 0x3000 + REGION_VALUE(0x50c, 0x71c));
         ResetFieldMenuTask_ov017_021a5568(var123);
-        func_ov017_021a55a4((unsigned char*)var123, 1, ((unsigned char *)action)[2]);
+        SetFieldMenuTaskItemHandoverFlags_ov017_021a55a4((unsigned char*)var123, 1, ((unsigned char *)action)[2]);
         *(unsigned char *)((char *)var123 + 0x24) = 0;
         *(int *)((char *)var123 + 0x28) = 0;
         *(int *)((char *)var123 + 0x2c) = -1;
@@ -1256,7 +1256,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
     }
     case 0xd2: {
         void *var184 = GetGameResources();
-        func_ov017_02198f70(var184, *((signed char *)var184 + REGION_VALUE(0x4196, 0x4446)));
+        SetCurrentTriggerAreaId_ov017_02198f70(var184, *((signed char *)var184 + REGION_VALUE(0x4196, 0x4446)));
         return 1;
     }
     case 0xd3: {

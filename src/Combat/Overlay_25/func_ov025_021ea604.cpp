@@ -36,7 +36,7 @@ extern "C" BattleAction_ov000_0215440c* GetCurrentBattleAction_ov000_02160f20(vo
 extern "C" ActionTarget_ov000_021600f8* GetActionTarget_ov000_021600f8(BattleAction_ov000_0215440c*, int);
 extern "C" short GetLatestTargetCombatantIndex_ov000_0215ffa0(ActionTarget_ov000_021600f8*);
 extern "C" int HasActionResultFlag_ov000_0215fd90(Struct_ov025_021ea604_2*, unsigned int);
-extern "C" void func_ov025_021ed35c(char*);
+extern "C" void ClearBattleMessageQueue_ov025_021ed35c(char*);
 extern "C" void QueueActionSideMessage_ov025_021ea958(Struct_ov025_021ea604_3*, int, int, int);
 extern "C" int QueueBattleMessage_ov025_021ed380(char*, unsigned short, short, int, Struct_ov025_021ea604_2*, short, unsigned short);
 extern "C" void QueueDefeatMessages_ov025_021ead5c(Struct_ov025_021ea604_3*, int);
@@ -82,7 +82,7 @@ extern "C" ARM void func_ov025_021ea604(Struct_ov025_021ea604_3* arg0, int arg1,
         int var15 = 1;
         if (inline_ov025_021dfce0_2(var12) && var1->hasPartyDamageMessage_c_0_ && !HasActionResultFlag_ov000_0215fd90(arg3, 1)) var15 = 0;
         else if (!inline_ov025_021dfce0_2(var12) && var1->hasEnemyDamageMessage_c_3_ && !HasActionResultFlag_ov000_0215fd90(arg3, 1)) var15 = 0;
-        if (var15 && var14) func_ov025_021ed35c(arg0->messageQueue_5e8_);
+        if (var15 && var14) ClearBattleMessageQueue_ov025_021ed35c(arg0->messageQueue_5e8_);
         if (var15 || var3) {
             int var16 = 0;
             if (var3) var16 = 1;

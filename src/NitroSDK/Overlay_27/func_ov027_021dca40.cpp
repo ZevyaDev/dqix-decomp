@@ -52,7 +52,7 @@ struct Struct_ov027_021e33e0_9 {
 
 extern Struct_ov027_021e33e0_9 gMultibootWireless_ov027_021e33e0;
 
-extern "C" void func_ov027_021d8a40(void* arg0);
+extern "C" void SetMultibootParentCallback_ov027_021d8a40(void* callback);
 extern "C" void func_ov027_021dd5a4(int arg0);
 extern "C" void func_ov027_021dd5d4(void* arg0);
 extern "C" void func_ov027_021dadf0(void);
@@ -75,7 +75,7 @@ extern "C" ARM int func_ov027_021dca40(int arg0) {
 	var2 = gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->pCallback_14e4_;
 
 	func_020ca390(0, (void*)((unsigned int)gMultibootWireless_ov027_021e33e0.pMultibootParent_c_ + 0x1340), sizeof(Struct_ov027_021dca40_2) - 0x1340);
-	func_ov027_021d8a40(var2);
+	SetMultibootParentCallback_ov027_021d8a40(var2);
 
 	gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->blockSize_1318_ = gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_500_ - 6;
 

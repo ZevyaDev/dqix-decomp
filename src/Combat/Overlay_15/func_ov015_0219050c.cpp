@@ -67,8 +67,8 @@ extern "C" void func_02045f3c(Struct_0204500c_5* arg0, unsigned short* arg1, int
 extern "C" void* GetTextMenuEntry_0202a9ac(Struct_02029634* menu, int index);
 extern "C" void* GetTextMenuEntryText_02029560(void* entry);
 extern "C" Struct_ov015_0219050c* GetViewerAnimationRecord_ov015_0218f39c(Struct_ov015_0218c03c_2* model, void* animationName);
-extern "C" float func_ov015_0218f3c4(Struct_ov015_0218f3c4_2* arg0);
-extern "C" float func_ov015_0218f408(Struct_ov015_0218f408_2* arg0);
+extern "C" float GetViewerAnimationTime_ov015_0218f3c4(Struct_ov015_0218f3c4_2* model);
+extern "C" float GetViewerNormalizedAnimationTime_ov015_0218f408(Struct_ov015_0218f408_2* model);
 extern "C" void func_ov015_0218f794(Struct_ov015_0218c03c_2* arg0);
 
 extern const char data_ov015_02194256[];
@@ -149,10 +149,10 @@ extern "C" ARM void DrawViewerInfoText_ov015_0219050c(Struct_ov015_0219050c_2* s
         sprintf(text, gAnimationFrameRateFormat_ov015_0219427b, (double)(animationRecord->frameRate_18_ / 4096.0f));
         PREPARE_TEXT();
         DRAW_LINE(0xa0, 0xa0, 0x7fff);
-        sprintf(text, gAnimationFrameFormat_ov015_02194288, (double)(func_ov015_0218f3c4((Struct_ov015_0218f3c4_2*)scene->pCurrentModel_30_)));
+        sprintf(text, gAnimationFrameFormat_ov015_02194288, (double)(GetViewerAnimationTime_ov015_0218f3c4((Struct_ov015_0218f3c4_2*)scene->pCurrentModel_30_)));
         PREPARE_TEXT();
         DRAW_LINE(0xa0, 0xaa, 0x7fff);
-        sprintf(text, gNormalizedAnimationTimeFormat_ov015_02194295, (double)(func_ov015_0218f408((Struct_ov015_0218f408_2*)scene->pCurrentModel_30_)));
+        sprintf(text, gNormalizedAnimationTimeFormat_ov015_02194295, (double)(GetViewerNormalizedAnimationTime_ov015_0218f408((Struct_ov015_0218f408_2*)scene->pCurrentModel_30_)));
         PREPARE_TEXT();
         DRAW_LINE(0xa0, 0xb4, 0x7fff);
     }

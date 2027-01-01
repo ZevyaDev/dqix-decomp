@@ -18,14 +18,14 @@ struct Struct_ov017_021ac2a8 {
 	SafeAllocator allocator_10_;
 };
 
-// USA: func_ov017_021ac2a8
-extern "C" ARM void func_ov017_021ac2a8(struct Struct_ov017_021ac2a8* arg0) {
-	RemoveEffectResource_02057f00(GetEffectManager_02057924(arg0), 5);
+// USA: ReleaseEvacTask_ov017_021ac2a8
+extern "C" ARM void ReleaseEvacTask_ov017_021ac2a8(struct Struct_ov017_021ac2a8* task) {
+	RemoveEffectResource_02057f00(GetEffectManager_02057924(task), 5);
 
-	void* var0 = arg0->allocator_10_.GetSignedAllocator();
-	if (var0 != NULL) {
-		arg0->allocator_10_.Destroy();
-		func_02012da4(&gMainHeap_02114e20, var0);
+	void* block = task->allocator_10_.GetSignedAllocator();
+	if (block != NULL) {
+		task->allocator_10_.Destroy();
+		func_02012da4(&gMainHeap_02114e20, block);
 	}
 
 	LoadFileTables_020a0c0c();

@@ -83,7 +83,7 @@ extern "C" Struct_ov017_02192700* func_0205ec34(void);
 extern "C" struct ActiveZone_020fdd44* GetActiveZones_02027ca4(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(LocalWireless_0202c1a4* wireless);
-extern "C" int func_ov017_02194140(Struct_ov017_02192700_5* arg0, Struct_ov017_02192700_5* arg1);
+extern "C" int AreObjectsTouchingAtOverlappingHeights_ov017_02194140(Struct_ov017_02192700_5* object, Struct_ov017_02192700_5* other);
 extern "C" int IsFadeInOnMove_02039d68(unsigned char* object);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" int IsInParty_02086ef0(Party_02048150* party, int objectIndex);
@@ -142,7 +142,7 @@ extern "C" ARM void UpdateMemberContactsAndMonsterCollision_ov017_02192700(Struc
                 continue;
             }
             if ((member->memberFlags_18c_ & 1) && member->obj3D_0_.GetInheritedAlpha() > 0) {
-                if (!func_ov017_02194140(currentLeader, member)) {
+                if (!AreObjectsTouchingAtOverlappingHeights_ov017_02194140(currentLeader, member)) {
                     continue;
                 }
                 GameState* memberCheckGameState = GameState::GetInstance();
@@ -177,7 +177,7 @@ extern "C" ARM void UpdateMemberContactsAndMonsterCollision_ov017_02192700(Struc
             }
             if (GetMemberVoiceOfVocationFlag_ov017_0218d4ec(gameResources, member->obj3D_0_.unknown_4_) &&
                 func_0206dfb0((int)flagManager, flagManager->flags_8c_, 0x799) &&
-                func_ov017_02194140(currentLeader, member)) {
+                AreObjectsTouchingAtOverlappingHeights_ov017_02194140(currentLeader, member)) {
                 inline_ov017_02192700_3((Struct_ov017_02192700_4*)GetGameResources(), member);
             }
             if (GetFollowedObjectIndex_02039860(member) >= 0) {
@@ -187,7 +187,7 @@ extern "C" ARM void UpdateMemberContactsAndMonsterCollision_ov017_02192700(Struc
                 continue;
             }
             int objectIndex = member->obj3D_0_.unknown_4_;
-            if (func_ov017_02194140(currentLeader, member)) {
+            if (AreObjectsTouchingAtOverlappingHeights_ov017_02194140(currentLeader, member)) {
                 if (!(currentLeader->touchingMemberMask_c2_0_ & (1 << objectIndex))) {
                     currentLeader->touchingMemberMask_c2_0_ |= 1 << objectIndex;
                     currentLeader->moveSpeed_b2_ = 0;

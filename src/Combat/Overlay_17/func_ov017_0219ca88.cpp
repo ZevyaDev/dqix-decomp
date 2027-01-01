@@ -49,7 +49,7 @@ extern "C" void* func_0205ec34(void*);
 extern "C" int IsNodeInQueue_02046b38(Queue_02046b38*, QueueNode_02046b38_2*);
 extern "C" int GetQueueHeadType_02046b24(QueueNode_02015438**);
 extern "C" int IsQueueEmpty_02046b08(void**);
-extern "C" void func_ov017_0219bed0(void*);
+extern "C" void RequestGuestZoneReloadIfNeeded_ov017_0219bed0(void*);
 extern "C" unsigned char GetGameMode_0200fb9c(char*);
 extern "C" int GetTitleState_0201201c(void*);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
@@ -85,7 +85,7 @@ extern "C" ARM void UpdateZoneExits_ov017_0219ca88(GameResources* gameResources)
     if (IsNodeInQueue_02046b38((Queue_02046b38*)gameResources->unknown_ptr_array_36fc[0], (QueueNode_02046b38_2*)gameResources->unknown_ptr_array_371c[0])) return;
     if (IsQueueEmpty_02046b08((void**)gameResources->unknown_ptr_array_36fc[0]) && !IsBrightnessTransitionActive(gameResources) && ((unsigned char*)gameResources->unknown_42e3_)[6]) {
         if (zoneEntry[2]) zoneEntry[0xa] = 0;
-        else func_ov017_0219bed0((void*)1);
+        else RequestGuestZoneReloadIfNeeded_ov017_0219bed0((void*)1);
         gameResources->unknown_42e3_[6] = 0;
     }
     int isExitCheckEnabled = 1;

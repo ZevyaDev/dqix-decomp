@@ -27,36 +27,36 @@ enum { Enum_ov017_021a0dd0_10872 = 0x2868, Enum_ov017_021a0dd0_10960 = 0x28c0, E
 enum { Enum_ov017_021a0dd0_10872 = 0x2a78, Enum_ov017_021a0dd0_10960 = 0x2ad0, Enum_ov017_021a0dd0_10920 = 0x2aa8, Enum_ov017_021a0dd0_3740 = 0xe9c, Enum_ov017_021a0dd0_3852 = 0xf0c, Enum_ov017_021a0dd0_716 = 0x2cc };
 #endif
 
-// USA: func_ov017_021a0dd0
-extern "C" ARM void func_ov017_021a0dd0(char* arg0) {
-    int var0;
-    int var1;
-    for (var0 = 0; (var1 = data_ov017_021d678c[var0].heapSize_0_) != 0; var0++) {
-        void* var2 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var1);
-        int var3 = gLayoutAllocatorSizes_ov017_021d6788[var0].allocatorIndex_0_;
-        SafeAllocator* var4 = (SafeAllocator*)(arg0 + 0x38 + var3 * 0x14);
-        var4->CreateTypeA(var2, var1);
+// USA: CreateLayoutAllocators_ov017_021a0dd0
+extern "C" ARM void CreateLayoutAllocators_ov017_021a0dd0(char* gameResources) {
+    int i;
+    int heapSize;
+    for (i = 0; (heapSize = data_ov017_021d678c[i].heapSize_0_) != 0; i++) {
+        void* heapBlock = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, heapSize);
+        int allocatorIndex = gLayoutAllocatorSizes_ov017_021d6788[i].allocatorIndex_0_;
+        SafeAllocator* allocator = (SafeAllocator*)(gameResources + 0x38 + allocatorIndex * 0x14);
+        allocator->CreateTypeA(heapBlock, heapSize);
     }
 
-    RestoreTextureImageAllocationState((const unsigned int*)((int*)(arg0 + Enum_ov017_021a0dd0_10872)));
-    RestoreTexturePaletteAllocationState((const unsigned int*)((int*)(arg0 + Enum_ov017_021a0dd0_10960)));
+    RestoreTextureImageAllocationState((const unsigned int*)((int*)(gameResources + Enum_ov017_021a0dd0_10872)));
+    RestoreTexturePaletteAllocationState((const unsigned int*)((int*)(gameResources + Enum_ov017_021a0dd0_10960)));
     FrameAllocateTextureImageVRAM(0x20000, 0, 0);
 
-    int var5;
-    for (var0 = 0; (var5 = data_ov017_021d66b4[var0].unknown_0_) != 0; var0++) {
-        int var6 = gLayoutTextureArenaSizes_ov017_021d66b0[var0].unknown_0_;
-        int var7 = data_ov017_021d66b8[var0].unknown_0_;
-        ((TextureArena*)((arg0 + Enum_ov017_021a0dd0_716) + var6 * 0x70))->Initialize(var5, var7);
+    int imageSize;
+    for (i = 0; (imageSize = data_ov017_021d66b4[i].unknown_0_) != 0; i++) {
+        int arenaIndex = gLayoutTextureArenaSizes_ov017_021d66b0[i].unknown_0_;
+        int paletteSize = data_ov017_021d66b8[i].unknown_0_;
+        ((TextureArena*)((gameResources + Enum_ov017_021a0dd0_716) + arenaIndex * 0x70))->Initialize(imageSize, paletteSize);
     }
 
-    RestoreTextureImageAllocationState((const unsigned int*)((int*)(arg0 + Enum_ov017_021a0dd0_10920)));
+    RestoreTextureImageAllocationState((const unsigned int*)((int*)(gameResources + Enum_ov017_021a0dd0_10920)));
 
-    for (var0 = 0; (var5 = data_ov017_021d672c[var0].unknown_0_) != 0; var0++) {
-        int var8 = gLayoutTextureArenaSizes_ov017_021d6728[var0].unknown_0_;
-        int var9 = data_ov017_021d6730[var0].unknown_0_;
-        ((TextureArena*)((arg0 + Enum_ov017_021a0dd0_716) + var8 * 0x70))->Initialize(var5, var9);
+    for (i = 0; (imageSize = data_ov017_021d672c[i].unknown_0_) != 0; i++) {
+        int secondArenaIndex = gLayoutTextureArenaSizes_ov017_021d6728[i].unknown_0_;
+        int secondPaletteSize = data_ov017_021d6730[i].unknown_0_;
+        ((TextureArena*)((gameResources + Enum_ov017_021a0dd0_716) + secondArenaIndex * 0x70))->Initialize(imageSize, secondPaletteSize);
     }
 
-    ((TextureArena*)(arg0 + Enum_ov017_021a0dd0_3740))->Initialize(0x8000, 0x400);
-    ((TextureArena*)(arg0 + Enum_ov017_021a0dd0_3852))->Initialize(0x4000, 0x400);
+    ((TextureArena*)(gameResources + Enum_ov017_021a0dd0_3740))->Initialize(0x8000, 0x400);
+    ((TextureArena*)(gameResources + Enum_ov017_021a0dd0_3852))->Initialize(0x4000, 0x400);
 }

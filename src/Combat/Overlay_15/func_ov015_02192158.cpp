@@ -68,7 +68,7 @@ extern "C" void SaveViewerMotionFrameRate_ov015_021900dc(Struct_ov015_021900dc* 
 extern "C" void func_ov015_0218ffd0(Struct_ov015_0218ffd0* arg0, int arg1);
 extern "C" void func_ov015_0218fff8(Struct_ov015_0218fff8* arg0, int arg1);
 extern "C" void func_ov015_02190020(Struct_ov015_02190020* arg0, unsigned char arg1);
-extern "C" void func_ov015_0218ff7c(Struct_ov015_0218ff7c* arg0, int arg1, int arg2);
+extern "C" void SetViewerModelItem_ov015_0218ff7c(Struct_ov015_0218ff7c* model, int itemSlot, int itemId);
 extern "C" Struct_ov005_021556e4* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" Struct_ov005_021556e4* FindItemWithSameGraphicNumbers_020deda4(int itemTable, int fileNameLetter, Struct_020deda4* item);
 extern "C" void func_ov015_0219005c(Struct_ov015_0219005c* arg0, short arg1, short arg2);
@@ -164,18 +164,18 @@ extern "C" ARM void ApplyViewerCharacterEntry_ov015_02192158(Struct_ov015_02190a
         }
         else if (scene->unknown_1a4_ == 20)
         {
-            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)modelNode->pModel_0_, (unsigned char)itemSlot, menuEntry->entryId_8_);
-            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)modelNode->pModel_0_, 4, menuEntry->entryId_8_);
+            SetViewerModelItem_ov015_0218ff7c((Struct_ov015_0218ff7c*)modelNode->pModel_0_, (unsigned char)itemSlot, menuEntry->entryId_8_);
+            SetViewerModelItem_ov015_0218ff7c((Struct_ov015_0218ff7c*)modelNode->pModel_0_, 4, menuEntry->entryId_8_);
         }
         else if (scene->unknown_1a4_ == 23)
         {
-            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)modelNode->pModel_0_, (unsigned char)itemSlot, menuEntry->entryId_8_);
+            SetViewerModelItem_ov015_0218ff7c((Struct_ov015_0218ff7c*)modelNode->pModel_0_, (unsigned char)itemSlot, menuEntry->entryId_8_);
             Struct_ov005_021556e4* armItem = FindItemWithSameGraphicNumbers_020deda4((int)&scene->unknown_4c_, 0x61,
                 (Struct_020deda4*)FindItemData_020dedd0((ItemTable_0201099c_10*)&scene->unknown_4c_, (short)modelNode->pModel_0_->pItemIds_20_[0]));
             if (armItem != NULL)
-                func_ov015_0218ff7c((Struct_ov015_0218ff7c*)modelNode->pModel_0_, 5, armItem->itemId_18_);
+                SetViewerModelItem_ov015_0218ff7c((Struct_ov015_0218ff7c*)modelNode->pModel_0_, 5, armItem->itemId_18_);
             else
-                func_ov015_0218ff7c((Struct_ov015_0218ff7c*)modelNode->pModel_0_, 5, 0x36b0);
+                SetViewerModelItem_ov015_0218ff7c((Struct_ov015_0218ff7c*)modelNode->pModel_0_, 5, 0x36b0);
         }
         else if (scene->unknown_1a4_ == 16)
         {
@@ -224,7 +224,7 @@ extern "C" ARM void ApplyViewerCharacterEntry_ov015_02192158(Struct_ov015_02190a
         }
         else
         {
-            func_ov015_0218ff7c((Struct_ov015_0218ff7c*)modelNode->pModel_0_, (unsigned char)itemSlot, menuEntry->entryId_8_);
+            SetViewerModelItem_ov015_0218ff7c((Struct_ov015_0218ff7c*)modelNode->pModel_0_, (unsigned char)itemSlot, menuEntry->entryId_8_);
         }
     }
 }

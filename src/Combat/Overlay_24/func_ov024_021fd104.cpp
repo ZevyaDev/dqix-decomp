@@ -14,19 +14,19 @@ struct Struct_ov024_021fd104_2 {
     unsigned char unknown_9_, unknown_a_, unknown_b_;
 };
 union Struct_ov024_021fd104_3 {
-    Struct_ov024_021fd104 unknown_0_;
-    Struct_ov024_021fd104_2 unknown1_0_;
+    Struct_ov024_021fd104 effectWords_0_;
+    Struct_ov024_021fd104_2 effectFields_0_;
 };
 
-// USA: func_ov024_021fd104
-extern "C" ARM void func_ov024_021fd104(char* arg0, unsigned char arg1) {
-    union Struct_ov024_021fd104_3 var0;
-    var0.unknown_0_ = *(Struct_ov024_021fd104*)(arg0 + 0x65c);
-    short var1 = *(short*)(*(char**)(arg0 + 0x64c) + 0x32);
-    float var2 = (float)var1;
-    var0.unknown1_0_.statusEffect_4_ = arg1;
-    var0.unknown1_0_.chance_7_ = 0x64;
-    var0.unknown1_0_.kind_8_ = 7;
-    var0.unknown1_0_.amount_0_ = var2;
-    AppendActionEffect_ov024_021f6a1c(*(struct ActionEffectList_ov024_021f6a1c**)(arg0 + 0x658), &var0);
+// USA: AppendAllyStatusEffect_ov024_021fd104
+extern "C" ARM void AppendAllyStatusEffect_ov024_021fd104(char* tacticAI, unsigned char statusEffect) {
+    union Struct_ov024_021fd104_3 effect;
+    effect.effectWords_0_ = *(Struct_ov024_021fd104*)(tacticAI + 0x65c);
+    short actionAmount = *(short*)(*(char**)(tacticAI + 0x64c) + 0x32);
+    float amount = (float)actionAmount;
+    effect.effectFields_0_.statusEffect_4_ = statusEffect;
+    effect.effectFields_0_.chance_7_ = 0x64;
+    effect.effectFields_0_.kind_8_ = 7;
+    effect.effectFields_0_.amount_0_ = amount;
+    AppendActionEffect_ov024_021f6a1c(*(struct ActionEffectList_ov024_021f6a1c**)(tacticAI + 0x658), &effect);
 }

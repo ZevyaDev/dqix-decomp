@@ -71,7 +71,7 @@ struct Struct_ov017_021d6ce8_2 {
 
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void* GetParty_02010828(GameState* gameState);
-extern "C" void func_ov017_021d2d00(void* arg0, void* arg1);
+extern "C" void CopyMemberRecovery_ov017_021d2d00(void* destination, void* source);
 extern "C" void func_ov017_021d35f8(Struct_ov017_021d2d64_2* arg0);
 extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
 extern "C" int IsInParty_02086ef0(Party_02048150* party, int objectIndex);
@@ -83,7 +83,7 @@ extern "C" int GetMessageWindow_020421a0(void);
 extern "C" int IsTimedMessageShowing_020d805c(Struct_020d805c* queue);
 extern "C" int IsPartyMemberPanelUpdateEnabled_ov017_0218b628(signed char);
 extern "C" void SetPartyMemberPanelUpdateEnabled_ov017_0218b5c0(int isEnabled, signed char memberIndex);
-extern "C" void func_ov017_02191ba0(char*, int, int);
+extern "C" void SetPendingRevival_ov017_02191ba0(char*, int, int);
 extern "C" void DisableInputForDuration_020e1154(void* durationMs);
 extern "C" int ClearStatusFlags_02048418(unsigned char* gameObject, unsigned short statusFlags);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);
@@ -104,7 +104,7 @@ extern "C" void func_02046608(void* arg0, int arg1, char* arg2, char* arg3, int 
 extern "C" void func_020d7e10(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5);
 #endif
 extern "C" void SendMemberRecovery_ov017_021d2cc0(void* body);
-extern "C" void func_ov017_021a5a88(int arg0, int arg1, int arg2, int arg3, unsigned char arg4);
+extern "C" void HandleFieldMenuMemberRecoveryReply_ov017_021a5a88(int fieldMenuTask, int memberIndices, int replyEffectResults, int replySecondEffectResults, unsigned char memberCount);
 
 extern const Struct_ov017_021d6ce8_2 data_ov017_021d6ce8;
 extern char gFieldMenuStringPath_ov017_021d8298[];
@@ -125,7 +125,7 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
     Struct_ov017_021d2d64_4 reply;
     Struct_ov017_021d2d64_2 effectResults[4];
     Struct_ov017_021d2d64_2 secondEffectResults[4];
-    func_ov017_021d2d00(&reply, body);
+    CopyMemberRecovery_ov017_021d2d00(&reply, body);
     unsigned char memberCount = reply.memberCount_7_;
     signed char* memberIndices = reply.memberIndices_4_;
     for (int i = 0; i < 4; i++) {
@@ -230,7 +230,7 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
                     } else {
                         Struct_ov017_021d2d64_6* currentLeader = (Struct_ov017_021d2d64_6*)gameState->GetUnknownGameObject();
                         if (currentLeader != 0 && (currentLeader->fallSpeed_ac_ != 0 || currentLeader->obj3D_0_.GetFlag(0x8000000) != 0)) {
-                            func_ov017_02191ba0((char*)gameResources, memberIndex, recoveryAmount->amount_0_0_);
+                            SetPendingRevival_ov017_02191ba0((char*)gameResources, memberIndex, recoveryAmount->amount_0_0_);
                             hasEffect = 0;
                         } else {
                             RevivePartyMemberFromCoffin_02053fe4(partyMemberBase, recoveryAmount->amount_0_0_, 1);
@@ -340,7 +340,7 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
                 *((unsigned char*)secondEffectResults + byteOffset) = 0;
             }
         }
-        func_ov017_021a5a88(fieldMenuTask, (int)memberIndices, (int)effectResults, (int)secondEffectResults, memberCount);
+        HandleFieldMenuMemberRecoveryReply_ov017_021a5a88(fieldMenuTask, (int)memberIndices, (int)effectResults, (int)secondEffectResults, memberCount);
         break;
     case 4:
         for (int i = 0; i < memberCount; i++) {
@@ -349,7 +349,7 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
             secondEffectResults[i].amount_2_ = 0;
             secondEffectResults[i].result_0_ = 2;
         }
-        func_ov017_021a5a88(fieldMenuTask, (int)memberIndices, (int)effectResults, (int)secondEffectResults, memberCount);
+        HandleFieldMenuMemberRecoveryReply_ov017_021a5a88(fieldMenuTask, (int)memberIndices, (int)effectResults, (int)secondEffectResults, memberCount);
         break;
     }
 }

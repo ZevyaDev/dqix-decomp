@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 extern "C" void* FindCombatantAppearanceFlags_ov017_0219219c(char* gameResources, int combatantIndex);
-extern "C" int func_ov017_021920dc(int arg0, int arg1);
+extern "C" int IsPartyMemberHiddenOrVanished_ov017_021920dc(int gameResources, int objectIndex);
 
 // USA: RequestCombatantStatusLooks_ov017_02191fec
 extern "C" ARM int RequestCombatantStatusLooks_ov017_02191fec(int gameResources, int combatantIndex) {
@@ -18,7 +18,7 @@ extern "C" ARM int RequestCombatantStatusLooks_ov017_02191fec(int gameResources,
         }
         isTintAllowed = 0;
     }
-    if (func_ov017_021920dc(gameResources, combatantIndex) != 0) {
+    if (IsPartyMemberHiddenOrVanished_ov017_021920dc(gameResources, combatantIndex) != 0) {
         if (FindCombatantAppearanceFlags_ov017_0219219c((char*)gameResources, combatantIndex) != 0) {
             unsigned char* vanishUpdateFlags = (unsigned char*)FindCombatantAppearanceFlags_ov017_0219219c((char*)gameResources, combatantIndex);
             if (vanishUpdateFlags) *vanishUpdateFlags |= 1;

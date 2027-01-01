@@ -47,7 +47,7 @@ extern AllocatorUnion gMainHeap_02114e20; extern char gGuestGrottoExitEffectPath
 extern "C" void func_0202ae18(); extern "C" void* GetEffectManager_02057924(); extern "C" unsigned char* GetZone3D_02012fe4();
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3*,int); extern "C" void SetZoneFlag_0201bf98(unsigned char*,int,int);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*,int); extern "C" void MoveTypeToQueueFront_02046b8c(void*,int); extern "C" void RemoveFromQueue_02046a8c(void*,void*);
-extern "C" void func_ov017_021d2738(unsigned char,unsigned char); extern "C" int IsQueueEmpty_02046b08(void**); 
+extern "C" void SendMemberVoiceOfVocationFlag_ov017_021d2738(unsigned char,unsigned char); extern "C" int IsQueueEmpty_02046b08(void**); 
 extern "C" void* GetFontLoader_02094a00(); extern "C" void CancelFontLoad_02094ab0(void*); extern "C" void ReleaseFileTablesForSpace_020a0cc4(unsigned int);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion*,unsigned int);
 extern "C" void AddEffectResource_02057e6c(void*,int,SafeAllocator*,void*,unsigned int,TextureVRAMArea_0203d028*);
@@ -69,7 +69,7 @@ extern "C" ARM void UpdateGuestGrottoExitTask_ov017_021be468(Struct_ov017_021be4
         if(IsTypeInQueue_02046b60(queue,3)) MoveTypeToQueueFront_02046b8c(queue,3);
         else {
             if(IsTypeInQueue_02046b60(queue,0x34)) RemoveFromQueue_02046a8c(queue,gameResources->unknown_ptr_array_3afc[28]);
-            if(IsTypeInQueue_02046b60(queue,0x2e)) { RemoveFromQueue_02046a8c(queue,gameResources->unknown_ptr_array_3afc[21]); func_ov017_021d2738((unsigned char)currentLeader->obj3D_.unknown_4_,0); }
+            if(IsTypeInQueue_02046b60(queue,0x2e)) { RemoveFromQueue_02046a8c(queue,gameResources->unknown_ptr_array_3afc[21]); SendMemberVoiceOfVocationFlag_ov017_021d2738((unsigned char)currentLeader->obj3D_.unknown_4_,0); }
             if(IsQueueEmpty_02046b08((void**)gameResources->unknown_ptr_array_36fc[1])) {
                 SetFlags00(gameResources, 0x10); CancelFontLoad_02094ab0(GetFontLoader_02094a00()); ReleaseFileTablesForSpace_020a0cc4(0x2800);
                 task->loadTaskId_20_=loader->QueueLoadFile(gGuestGrottoExitEffectPath_ov017_021d7e80,0); task->step_8_++;

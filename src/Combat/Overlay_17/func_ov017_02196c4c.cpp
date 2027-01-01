@@ -37,7 +37,7 @@ int NextRandomBetween(struct Random* rng, int lo, int hi);
 extern "C" void ResetBattleManager_ov017_021b6f18(void* battleManager);
 extern "C" void ResetBattleRequest_ov017_02196c08(unsigned char* request);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
-extern "C" unsigned short func_ov017_021a1a20(void);
+extern "C" unsigned short AllocateBattleId_ov017_021a1a20(void);
 extern "C" void* func_02033fa0(void* arg0);
 struct Struct_0204be3c;
 extern "C" unsigned short GetEncounterGroupId_0204be3c(struct Struct_0204be3c* groundAttributes);
@@ -142,7 +142,7 @@ extern "C" ARM int TryStartShipEncounter_ov017_02196c4c(Struct_ov017_02196c4c* g
     ResetBattleRequest_ov017_02196c08((unsigned char*)&request);
     request.unknown_0_ = 1;
     request.protagonistObjectIndex_1_ = GetProtagonistObjectIndex_020100a8(gameState);
-    request.battleId_4_ = func_ov017_021a1a20();
+    request.battleId_4_ = AllocateBattleId_ov017_021a1a20();
     request.monsterIndex_2_ = 0xffff;
     request.isShipEncounter_e_ = 1;
     request.encounterGroupId_10_ = GetEncounterGroupId_0204be3c((struct Struct_0204be3c*)func_02033fa0(ship));

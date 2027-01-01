@@ -71,7 +71,7 @@ extern "C" BattleAction_ov000_0215440c_2* GetCurrentBattleAction_ov000_02160f20(
 extern "C" Struct_ov025_021dbe10_2* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2*, int);
 extern "C" void PlanBattleActionMovement_ov025_021dc0d8(void*);
 extern "C" void* FindCombatantBACTEntry_02048ab4(void*, int);
-extern "C" void* func_ov025_021dfa9c(Struct_ov025_021dbe10_4*, char*);
+extern "C" void* FindSecondHitBACTEntry_ov025_021dfa9c(Struct_ov025_021dbe10_4*, char*);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 extern "C" void* FindBACTEntryById_ov000_02169a58(void*, int);
 extern "C" void ResetBACTResources_ov025_021e88d8(void*);
@@ -123,7 +123,7 @@ extern "C" ARM void StartBattleActionPlayback_ov025_021dbe10(Struct_ov025_021dbe
         int actionId = action->unknown_0_;
         if (actionId == 0x3ae) isCameraFlagCleared = 0;
         void* bactEntry = FindCombatantBACTEntry_02048ab4(actorCombatant, actionId);
-        void* secondHitEntry = func_ov025_021dfa9c(battleScene, battleScene->pBattle_29c_);
+        void* secondHitEntry = FindSecondHitBACTEntry_ov025_021dfa9c(battleScene, battleScene->pBattle_29c_);
         if (secondHitEntry) bactEntry = secondHitEntry;
         if (GetUnwinnableBattleKind_ov000_0215fc60(battle) && actor->combatantIndex_20_ == 0)
             bactEntry = FindBACTEntryById_ov000_02169a58(battleScene->pFirstBACTEntry_5724_, 0xdd);

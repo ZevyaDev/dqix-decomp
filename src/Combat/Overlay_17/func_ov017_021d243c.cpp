@@ -10,15 +10,15 @@ extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, in
 struct Struct_ov017_021d243c {
 	unsigned char kind_0_;
 	unsigned char unknown_1_[3];
-	int unknown_4_;
+	int isMenuOpen_4_;
 	unsigned char unknown_8_[12];
 };
 
-// USA: func_ov017_021d243c
-extern "C" ARM void func_ov017_021d243c(int arg0) {
-	Struct_ov017_021d243c var0;
-	void* var1 = func_0202ae24();
-	var0.kind_0_ = 0x1c;
-	var0.unknown_4_ = arg0;
-	QueueOutgoingPacket_0205e330(var1, &var0, 0);
+// USA: SendChurchMenuState_ov017_021d243c
+extern "C" ARM void SendChurchMenuState_ov017_021d243c(int isMenuOpen) {
+	Struct_ov017_021d243c packet;
+	void* packetQueue = func_0202ae24();
+	packet.kind_0_ = 0x1c;
+	packet.isMenuOpen_4_ = isMenuOpen;
+	QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

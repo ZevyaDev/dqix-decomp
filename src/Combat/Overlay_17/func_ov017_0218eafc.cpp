@@ -28,7 +28,7 @@ struct Struct_ov017_0218eafc {
 
 extern "C" void* GetEffectManager_02057924(void);
 extern "C" void DrawAttachedEffects_02057ab8(void* effectManager, int objectIndex);
-extern "C" int func_ov017_021922ac(void* arg0, unsigned int arg1);
+extern "C" int IsPartyMemberEffectDrawnFirst_ov017_021922ac(void* gameResources, unsigned int memberIndex);
 extern "C" int IsFadeInOnMove_02039d68(unsigned char* object);
 extern "C" int IsPartyMemberRaised_02053cdc(int* partyMember);
 extern "C" int GetPartyMemberHeightOffset_02053cd4(unsigned char* partyMember);
@@ -44,7 +44,7 @@ extern "C" void DrawPartyMemberShadow_ov017_0218dba0(int memberIndex);
 extern "C" ARM void DrawPartyMember_ov017_0218eafc(Struct_ov017_0218eafc* gameResources, int memberIndex) {
     GameState* gameState = GameState::GetInstance();
     void* effectManager = GetEffectManager_02057924();
-    int isEffectDrawnFirst = func_ov017_021922ac(gameResources, (unsigned char)memberIndex);
+    int isEffectDrawnFirst = IsPartyMemberEffectDrawnFirst_ov017_021922ac(gameResources, (unsigned char)memberIndex);
     if (isEffectDrawnFirst) DrawAttachedEffects_02057ab8(effectManager, memberIndex);
     if (func_020100bc(gameState) == 0) return;
 

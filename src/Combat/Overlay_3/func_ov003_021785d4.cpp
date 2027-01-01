@@ -20,41 +20,41 @@ extern "C" void ShowShopEquipComparison_ov003_021769ec(void* shop);
 extern "C" void UpdateShopOwnedCountWindow_ov003_02176ed4(void* shop);
 extern "C" void ShowShopMemberHeldCounts_ov003_02176f94(void* shop);
 
-// USA: func_ov003_021785d4
-extern "C" ARM void func_ov003_021785d4(char* arg0) {
-    int var0 = *(int*)(arg0 + Enum_ov003_021785d4_4068);
-    int var1 = 0;
-    if (var0 & 0x10) {
-        var1 = 1;
-    } else if (var0 & 0x20) {
-        var1 -= 1;
+// USA: UpdateShopBuyPage_ov003_021785d4
+extern "C" ARM void UpdateShopBuyPage_ov003_021785d4(char* shop) {
+    int cursorMoveFlags = *(int*)(shop + Enum_ov003_021785d4_4068);
+    int pageDelta = 0;
+    if (cursorMoveFlags & 0x10) {
+        pageDelta = 1;
+    } else if (cursorMoveFlags & 0x20) {
+        pageDelta -= 1;
     }
 
-    *(short*)(arg0 + Enum_ov003_021785d4_4096 + 0x14) = *(short*)(arg0 + Enum_ov003_021785d4_4096 + 0x14) + var1;
-    if (*(short*)(arg0 + Enum_ov003_021785d4_4096 + 0x16) <= *(short*)(arg0 + Enum_ov003_021785d4_4096 + 0x14)) {
-        *(short*)(arg0 + Enum_ov003_021785d4_4096 + 0x14) = 0;
+    *(short*)(shop + Enum_ov003_021785d4_4096 + 0x14) = *(short*)(shop + Enum_ov003_021785d4_4096 + 0x14) + pageDelta;
+    if (*(short*)(shop + Enum_ov003_021785d4_4096 + 0x16) <= *(short*)(shop + Enum_ov003_021785d4_4096 + 0x14)) {
+        *(short*)(shop + Enum_ov003_021785d4_4096 + 0x14) = 0;
     }
-    if (*(short*)(arg0 + Enum_ov003_021785d4_4096 + 0x14) < 0) {
-        *(short*)(arg0 + Enum_ov003_021785d4_4096 + 0x14) = *(short*)(arg0 + Enum_ov003_021785d4_4096 + 0x16) - 1;
-    }
-
-    if (var1 != 0) {
-        void* var2 = *(void**)(arg0 + Enum_ov003_021785d4_2204);
-        short var3 = GetMenuLayoutWindowFirstSelectableTextId_02080468(var2, 3);
-        *(short*)(*(void**)(arg0 + Enum_ov003_021785d4_4088)) = var3;
-        UpdateShopBuyCursorItem_ov003_02178548(arg0);
-        ShowShopItemList_ov003_021767ec(arg0);
-        ShowShopEquipComparison_ov003_021769ec(arg0);
-        UpdateShopOwnedCountWindow_ov003_02176ed4(arg0);
-        ShowShopMemberHeldCounts_ov003_02176f94(arg0);
+    if (*(short*)(shop + Enum_ov003_021785d4_4096 + 0x14) < 0) {
+        *(short*)(shop + Enum_ov003_021785d4_4096 + 0x14) = *(short*)(shop + Enum_ov003_021785d4_4096 + 0x16) - 1;
     }
 
-    UpdateShopBuyCursorItem_ov003_02178548(arg0);
-    if (*(short*)(arg0 + Enum_ov003_021785d4_4096) == *(short*)(*(void**)(arg0 + Enum_ov003_021785d4_4088))) {
+    if (pageDelta != 0) {
+        void* menuLayout = *(void**)(shop + Enum_ov003_021785d4_2204);
+        short firstSelectableTextId = GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, 3);
+        *(short*)(*(void**)(shop + Enum_ov003_021785d4_4088)) = firstSelectableTextId;
+        UpdateShopBuyCursorItem_ov003_02178548(shop);
+        ShowShopItemList_ov003_021767ec(shop);
+        ShowShopEquipComparison_ov003_021769ec(shop);
+        UpdateShopOwnedCountWindow_ov003_02176ed4(shop);
+        ShowShopMemberHeldCounts_ov003_02176f94(shop);
+    }
+
+    UpdateShopBuyCursorItem_ov003_02178548(shop);
+    if (*(short*)(shop + Enum_ov003_021785d4_4096) == *(short*)(*(void**)(shop + Enum_ov003_021785d4_4088))) {
         return;
     }
-    ShowShopItemList_ov003_021767ec(arg0);
-    ShowShopEquipComparison_ov003_021769ec(arg0);
-    UpdateShopOwnedCountWindow_ov003_02176ed4(arg0);
-    ShowShopMemberHeldCounts_ov003_02176f94(arg0);
+    ShowShopItemList_ov003_021767ec(shop);
+    ShowShopEquipComparison_ov003_021769ec(shop);
+    UpdateShopOwnedCountWindow_ov003_02176ed4(shop);
+    ShowShopMemberHeldCounts_ov003_02176f94(shop);
 }

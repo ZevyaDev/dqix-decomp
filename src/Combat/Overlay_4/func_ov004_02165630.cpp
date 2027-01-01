@@ -16,7 +16,7 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void* objectList, int id);
 extern "C" int func_ov023_021f6f10(void* arg0);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
-extern "C" void func_ov004_02165a1c(void* arg0);
+extern "C" void ChooseCanvassMap_ov004_02165a1c(void* menu);
 extern "C" void* func_0202ae18(void);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
@@ -72,7 +72,7 @@ extern "C" ARM int SelectTreasureMap_ov004_02165630(void* menu) {
         if (*(unsigned char*)(gTreasureMapScreen_ov004_02171010 + canvassedMapRow * Enum_ov004_02165630_452 + 0xad4) != 3) {
             grid->isConfirmSoundEnabled_61_ = 0;
         } else {
-            func_ov004_02165a1c(menu);
+            ChooseCanvassMap_ov004_02165a1c(menu);
         }
     } else {
         void* wireless = func_0202ae18();

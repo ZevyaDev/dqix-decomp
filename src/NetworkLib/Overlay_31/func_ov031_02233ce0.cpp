@@ -3,7 +3,7 @@
 
 extern "C" ARM int GetConnectionSettings_ov031_02236474(void);
 extern "C" int CloseWifiConnection_ov031_022130ac(void);
-extern "C" void* func_ov031_0221b9a4(void);
+extern "C" void* GetPackedWifiCredentials_ov031_0221b9a4(void);
 extern "C" void RemoveWaitIndicator_ov031_02222bdc(void);
 extern "C" ARM void* CloseScreenTextLayer_ov031_0223c7c4(int isSubScreen);
 extern "C" void HideScreenLayers_ov031_0223cbbc(int, int);
@@ -27,8 +27,8 @@ extern "C" ARM void func_ov031_02233ce0(void) {
             return;
         }
     }
-    VectorizedInvertedMemcpy(func_ov031_0221b9a4(), var0 + 0xf0, 0xe);
-    VectorizedInvertedMemcpy(func_ov031_0221b9a4(), var0 + 0x1f0, 0xe);
+    VectorizedInvertedMemcpy(GetPackedWifiCredentials_ov031_0221b9a4(), var0 + 0xf0, 0xe);
+    VectorizedInvertedMemcpy(GetPackedWifiCredentials_ov031_0221b9a4(), var0 + 0x1f0, 0xe);
     RemoveWaitIndicator_ov031_02222bdc();
     CloseScreenTextLayer_ov031_0223c7c4(0);
     HideScreenLayers_ov031_0223cbbc(0, 0x15);

@@ -175,14 +175,14 @@ extern "C" void SetPartyWipedOut_0201075c(char* gameState, unsigned char isWiped
 extern "C" unsigned char IsPartyWipedOut_02010750(char* gameState);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
-extern "C" void func_ov017_021d2400(void);
+extern "C" void SendPartyWipedOut_ov017_021d2400(void);
 extern "C" void StopMusic_0209c678(MusicManager_02109bf4_4* manager, int fadeDuration);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 extern "C" void ClearGlobalFlags_020466f4(GlobalFlags_02038598_4* globalFlags, unsigned int mask);
 extern "C" void ResetStringList_020727d8(StringList_020727d8* stringList);
 extern "C" void LoadStringList_020728ac(void* stringList, void* allocator, void* scriptData, int scriptSize, int idFilter, int idFilterCount,
                               int skippedStringCount);
-extern "C" void func_ov023_021f50fc();
+extern "C" void SetPartyFieldAbsenceToBattleOver_ov023_021f50fc();
 extern "C" int IsMapBossKeptAfterDefeat_ov000_02163c80(void* battleScene, int isBattleMembersOnly);
 extern "C" GameObject* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
 extern "C" void func_ov017_021c9b20(int arg0, int arg1);
@@ -234,7 +234,7 @@ extern "C" ARM void UpdatePartyWipeout_ov023_021f4c04(BattleScene_ov000_02160da0
             SetPartyWipedOut_0201075c((char*)gameState, 0);
         }
         if (IsPartyWipedOut_02010750((char*)gameState) != 0 && IsLocalWirelessOn_0202b7d8((int*)wireless) != 0) {
-            func_ov017_021d2400();
+            SendPartyWipedOut_ov017_021d2400();
         }
         StopMusic_0209c678(&gMusicManager_02109bf4, 0x1e);
         SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x800000);
@@ -257,7 +257,7 @@ extern "C" ARM void UpdatePartyWipeout_ov023_021f4c04(BattleScene_ov000_02160da0
         }
         BackgroundLoader::RemoveLockGlobal();
 #endif
-        func_ov023_021f50fc();
+        SetPartyFieldAbsenceToBattleOver_ov023_021f50fc();
         int fieldMonsterId = battleScene->unknown_2a0_->fieldMonsterId_8_;
         if (IsMapBossKeptAfterDefeat_ov000_02163c80(battleScene, 1)) {
             GameObject* fieldMonster = FindFieldMonsterById_ov017_021a278c((void*)gameResources, fieldMonsterId);

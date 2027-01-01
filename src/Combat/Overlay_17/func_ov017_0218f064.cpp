@@ -81,7 +81,7 @@ extern "C" void SetObject3DRotation_0203db34(unsigned char*, int, int, int);
 extern "C" void SetMotion_02033b88(Struct_02010604*, int);
 extern "C" void AttachPartyMemberData_02053c4c(char*, char*);
 extern "C" void AssignPartyMemberData_02053c74(char*, int);
-extern "C" void func_ov017_0218f57c(void*, int);
+extern "C" void SetPartyMemberNPCCompanionKind_ov017_0218f57c(void*, int);
 extern "C" int QueuePartyMemberModelLoad_ov017_0218f5a4(GameResources*, int, int, int, int);
 extern const char gStandAnimationName_ov017_021d73a4[];
 
@@ -214,7 +214,7 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
 #endif
         if (var23) AttachPartyMemberData_02053c4c((char*)partyMember, var23);
     } else AssignPartyMemberData_02053c74((char*)partyMember, memberIndex);
-    if (arg4 > 0) func_ov017_0218f57c(partyMember, arg4);
+    if (arg4 > 0) SetPartyMemberNPCCompanionKind_ov017_0218f57c(partyMember, arg4);
     if (requestModelLoad) QueuePartyMemberModelLoad_ov017_0218f5a4(gameResources, memberIndex, 0, 0, 0);
 }
 

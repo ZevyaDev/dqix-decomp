@@ -45,7 +45,7 @@ enum {
 #endif
 
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
-extern "C" int func_ov003_02179e44(void *arg0);
+extern "C" int UpdateShopSellOwner_ov003_02179e44(void *shop);
 struct MenuLayout_0207fdcc_2;
 extern "C" void ShowMenuLayoutWindow_02080c20(struct MenuLayout_0207fdcc_2 *menuLayout, int windowId);
 extern "C" void SetMenuLayoutWindowPalette_02080c68(void *menuLayout, int windowId, int palette);
@@ -99,7 +99,7 @@ struct Struct_ov003_02177938 {
 
 // USA: ShowShopSellFirstItems_ov003_02177938
 extern "C" ARM void ShowShopSellFirstItems_ov003_02177938(Struct_ov003_02177938 *shop) {
-    func_ov003_02179e44(shop);
+    UpdateShopSellOwner_ov003_02179e44(shop);
     GameState *gameState       = GameState::GetInstance();
     unsigned char *party     = (unsigned char *) GetParty_02010828(gameState);
     struct MenuLayout_0207fdcc_2 *menuLayout = shop->pMenuLayout_89c_;

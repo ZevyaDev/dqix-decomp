@@ -6,12 +6,12 @@ struct Struct_ov017_0219a370 { char unknown_0_[0xe58]; int gestureMenuLoadStep_7
 struct Struct_ov017_0219a370 { char unknown_0_[0x78]; int gestureMenuLoadStep_78_; };
 #endif
 
-// USA: func_ov017_0219a370
-extern "C" ARM int func_ov017_0219a370(unsigned char* arg0) {
+// USA: IsGestureMenuLoaded_ov017_0219a370
+extern "C" ARM int IsGestureMenuLoaded_ov017_0219a370(unsigned char* gameResources) {
 #if defined(jpn)
-	Struct_ov017_0219a370* var0 = (Struct_ov017_0219a370*)(arg0 + 0x3000);
+	Struct_ov017_0219a370* resourcesView = (Struct_ov017_0219a370*)(gameResources + 0x3000);
 #else
-	Struct_ov017_0219a370* var0 = (Struct_ov017_0219a370*)(arg0 + 0x4000);
+	Struct_ov017_0219a370* resourcesView = (Struct_ov017_0219a370*)(gameResources + 0x4000);
 #endif
-	return var0->gestureMenuLoadStep_78_ >= 4;
+	return resourcesView->gestureMenuLoadStep_78_ >= 4;
 }

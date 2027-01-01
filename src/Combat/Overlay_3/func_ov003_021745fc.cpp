@@ -51,16 +51,16 @@ typedef void (Struct_ov003_021745fc_2::*Type_020200c0)();
 
 extern "C" {
 bool IsLocalWirelessHostDisconnected_ov017_021959b4();
-void func_ov003_02174550(Struct_ov003_021745fc_2* arg0);
-void func_ov003_021749f0(Struct_ov003_021745fc_2* arg0);
+void CloseShopOnHostDisconnect_ov003_02174550(Struct_ov003_021745fc_2* shop);
+void UpdateShopFontLoad_ov003_021749f0(Struct_ov003_021745fc_2* shop);
 void UpdateShopMessage_ov003_021760cc(Struct_ov003_021745fc_2* shop);
 void UpdateKeyRepeat_02081f20(void* keyRepeat, int elapsedFrames);
 int UpdateMenuLayoutCursor_020800fc(Struct_ov003_021745fc* menuLayout, short* cursorTextId, short currentTextId, unsigned short key, unsigned char, bool);
 void OpenMenuLayoutWindow_020813ec(Struct_ov003_021745fc* menuLayout, short windowId);
 }
 
-extern "C" void func_ov003_02174988(char* arg0);
-extern "C" void func_ov003_0217451c(char* arg0);
+extern "C" void UpdateShopItemInfoPanel_ov003_02174988(char* shop);
+extern "C" void SetShopWindowCursorMarkIfRequested_ov003_0217451c(char* shop);
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void UpdateMenuLayoutWindows_0207fc6c(MenuLayout_0207fc6c* menuLayout, int ticks);
@@ -76,10 +76,10 @@ extern Type_020200c0 data_ov003_02180aa4[10];
 extern "C" ARM bool UpdateShop_ov003_021745fc(Struct_ov003_021745fc_2* shop, int ticks) {
     shop->ticks_fe0_ = ticks;
     if (IsLocalWirelessHostDisconnected_ov017_021959b4())
-        func_ov003_02174550(shop);
-    func_ov003_021749f0(shop);
-    func_ov003_02174988((char*)shop);
-    func_ov003_0217451c((char*)shop);
+        CloseShopOnHostDisconnect_ov003_02174550(shop);
+    UpdateShopFontLoad_ov003_021749f0(shop);
+    UpdateShopItemInfoPanel_ov003_02174988((char*)shop);
+    SetShopWindowCursorMarkIfRequested_ov003_0217451c((char*)shop);
 
     if (shop->state_103e_ != 0) {
         if (shop->messageId_1036_ >= 0) {

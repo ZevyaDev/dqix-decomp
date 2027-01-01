@@ -13,7 +13,7 @@ struct Struct_ov025_021e9edc_5 {
 
 struct Struct_ov025_021e9edc {
     char unknown_0_[0x10];
-    Struct_ov025_021e9edc_5* unknown_10_;
+    Struct_ov025_021e9edc_5* pFirstActor_10_;
 };
 
 struct Struct_ov025_021e9edc_2 {
@@ -42,32 +42,32 @@ static inline int inline_ov000_02169850(int arg0) {
     return arg0 >= 0 && arg0 <= 3;
 }
 
-// USA: func_ov025_021e9edc
-extern "C" ARM void func_ov025_021e9edc(void* arg0) {
-    void* var0 = GetBattleScene_ov000_02160130();
-    Struct_ov025_021e9edc* var1 = GetCurrentBattleAction_ov000_02160f20(var0);
-    if (GetMessageAction_ov025_021def24(var0) != 0) {
+// USA: ApplyActorHPResults_ov025_021e9edc
+extern "C" ARM void ApplyActorHPResults_ov025_021e9edc(void* bactResources) {
+    void* battleScene = GetBattleScene_ov000_02160130();
+    Struct_ov025_021e9edc* action = GetCurrentBattleAction_ov000_02160f20(battleScene);
+    if (GetMessageAction_ov025_021def24(battleScene) != 0) {
         return;
     }
-    GameState* var2 = GameState::GetInstance();
-    char* var3 = GetBattleUI_ov000_02160f08(GetBattleScene_ov000_02160130());
-    for (Struct_ov025_021e9edc_5* var4 = var1->unknown_10_; var4 != 0; var4 = var4->pNext_30_) {
-        int var5 = var4->combatantIndex_20_;
-        unsigned short var6 = var4->currHP_22_;
-        Struct_ov025_021e9edc_2* var7 = FindPartyMemberPanel_ov025_021dafd0(var3, var5);
-        Struct_ov025_021e9edc_4* var8 = (Struct_ov025_021e9edc_4*)var2->GetCombatantByIndex(var5);
-        if (var8 == 0) {
+    GameState* gameState = GameState::GetInstance();
+    char* battleUI = GetBattleUI_ov000_02160f08(GetBattleScene_ov000_02160130());
+    for (Struct_ov025_021e9edc_5* actor = action->pFirstActor_10_; actor != 0; actor = actor->pNext_30_) {
+        int combatantIndex = actor->combatantIndex_20_;
+        unsigned short currHP = actor->currHP_22_;
+        Struct_ov025_021e9edc_2* panel = FindPartyMemberPanel_ov025_021dafd0(battleUI, combatantIndex);
+        Struct_ov025_021e9edc_4* combatant = (Struct_ov025_021e9edc_4*)gameState->GetCombatantByIndex(combatantIndex);
+        if (combatant == 0) {
             continue;
         }
-        if (inline_ov000_02169850(var5)) {
-            var6 = var4->currHP_22_;
-            var7 = FindPartyMemberPanel_ov025_021dafd0(var3, var5);
-            var8 = (Struct_ov025_021e9edc_4*)var2->GetCombatantByIndex(var5);
+        if (inline_ov000_02169850(combatantIndex)) {
+            currHP = actor->currHP_22_;
+            panel = FindPartyMemberPanel_ov025_021dafd0(battleUI, combatantIndex);
+            combatant = (Struct_ov025_021e9edc_4*)gameState->GetCombatantByIndex(combatantIndex);
         }
-        if (var7 != 0 && var8 != 0) {
-            SetPartyMemberPanelHP_ov000_02176134((Struct_ov000_02176134*)var7, var6);
-            var7->currHP_c_ = var6;
-            var8->pStatus_130_->currHP_4_ = var6;
+        if (panel != 0 && combatant != 0) {
+            SetPartyMemberPanelHP_ov000_02176134((Struct_ov000_02176134*)panel, currHP);
+            panel->currHP_c_ = currHP;
+            combatant->pStatus_130_->currHP_4_ = currHP;
         }
     }
 }

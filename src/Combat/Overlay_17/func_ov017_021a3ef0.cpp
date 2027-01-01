@@ -45,12 +45,12 @@ extern "C" void func_ov017_021adb08(unsigned char* arg0);
 extern "C" void EndEvacOfferTask_020d9ab0(void* task);
 extern "C" void func_ov017_021c1a10(Struct_ov017_021a3ef0_15* arg0);
 extern "C" void func_ov017_021c30f8(Struct_ov017_021a3ef0_16* arg0);
-extern "C" void func_ov017_021a1924(Struct_ov017_021a1924* arg0);
-extern "C" void func_ov017_021a6b84(Struct_ov017_021a3ef0_18* arg0);
-extern "C" void func_ov017_021a72dc(Struct_ov017_021a3ef0_19* arg0);
-extern "C" void func_ov017_021a7a5c(Struct_ov017_021a3ef0_20* arg0);
-extern "C" void func_ov017_021a85bc(Struct_ov017_021a3ef0* arg0);
-extern "C" void func_ov017_021a9314(Struct_ov017_021a3ef0_2* arg0);
+extern "C" void EndEquipMenuTask_ov017_021a1924(Struct_ov017_021a1924* task);
+extern "C" void EndArrivalEffectTask_ov017_021a6b84(Struct_ov017_021a3ef0_18* task);
+extern "C" void EndStarflightBoardingTask_ov017_021a72dc(Struct_ov017_021a3ef0_19* task);
+extern "C" void EndStarflightPromptTask_ov017_021a7a5c(Struct_ov017_021a3ef0_20* task);
+extern "C" void EndItemTransferReceiveTask_ov017_021a85bc(Struct_ov017_021a3ef0* task);
+extern "C" void EndStarflightStopMenuTask_ov017_021a9314(Struct_ov017_021a3ef0_2* task);
 extern "C" void func_ov017_021b1d24(Struct_ov017_021a3ef0_3* arg0);
 extern "C" void func_ov017_021b2f4c(Struct_ov017_021a3ef0_4* arg0);
 extern "C" void func_ov017_021b83f0(Struct_ov017_021a3ef0_5* arg0);
@@ -110,7 +110,7 @@ extern "C" ARM void EndQueuedTasks_ov017_021a3ef0(Struct_ov017_021a3ef0_14* queu
 	while (node) {
 		switch (node->type_0_) {
 		case 1: func_ov017_021adb08((unsigned char*)node); break;
-		case 2: func_ov017_021a1924((Struct_ov017_021a1924*)node); break;
+		case 2: EndEquipMenuTask_ov017_021a1924((Struct_ov017_021a1924*)node); break;
 		case 3: func_ov017_0219fc84(node); break;
 		case 5: func_ov017_021b98f8(node); break;
 		case 10: func_ov017_021b83f0((Struct_ov017_021a3ef0_5*)node); break;
@@ -150,15 +150,15 @@ extern "C" ARM void EndQueuedTasks_ov017_021a3ef0(Struct_ov017_021a3ef0_14* queu
 		case 53: func_ov017_021bf398((char*)node); break;
 		case 54: EndGrottoBossIntroTask_ov004_0216fa48(node); break;
 		case 55: func_ov017_021c1e34((unsigned char*)node); break;
-		case 56: func_ov017_021a9314((Struct_ov017_021a3ef0_2*)node); break;
+		case 56: EndStarflightStopMenuTask_ov017_021a9314((Struct_ov017_021a3ef0_2*)node); break;
 		case 57: func_ov017_021a9670((unsigned char*)node); break;
 		case 58: func_ov017_021a99c8((unsigned char*)node); break;
 		case 60: func_ov017_021aa3f0(node); break;
-		case 61: func_ov017_021a6b84((Struct_ov017_021a3ef0_18*)node); break;
-		case 62: func_ov017_021a72dc((Struct_ov017_021a3ef0_19*)node); break;
-		case 63: func_ov017_021a7a5c((Struct_ov017_021a3ef0_20*)node); break;
+		case 61: EndArrivalEffectTask_ov017_021a6b84((Struct_ov017_021a3ef0_18*)node); break;
+		case 62: EndStarflightBoardingTask_ov017_021a72dc((Struct_ov017_021a3ef0_19*)node); break;
+		case 63: EndStarflightPromptTask_ov017_021a7a5c((Struct_ov017_021a3ef0_20*)node); break;
 		case 64: func_ov017_021a7c1c((unsigned char*)node); break;
-		case 65: func_ov017_021a85bc((Struct_ov017_021a3ef0*)node); break;
+		case 65: EndItemTransferReceiveTask_ov017_021a85bc((Struct_ov017_021a3ef0*)node); break;
 		case 66: func_ov017_021c235c((char*)node); break;
 		case 67: EndTreasureMapTask_020d8484((Struct_020d80b0_3*)node); break;
 		case 68: func_ov017_021c2710((unsigned char*)node); break;

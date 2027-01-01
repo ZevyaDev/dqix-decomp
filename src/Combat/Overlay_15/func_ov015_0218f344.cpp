@@ -2,7 +2,7 @@
 
 struct Struct_ov015_0218f344 {
 	char unknown_0_[0xc];
-	int unknown_c_;
+	int loadedAnimationPackageList_c_;
 };
 
 struct Struct_ov015_0218f344_2 {
@@ -12,14 +12,14 @@ struct Struct_ov015_0218f344_2 {
 	struct Struct_ov015_0218f344* pModelObjects_24_;
 };
 
-// USA: func_ov015_0218f344
-extern "C" ARM int func_ov015_0218f344(struct Struct_ov015_0218f344_2* arg0) {
-	unsigned char var0 = arg0->modelType_1c_;
-	switch (var0) {
+// USA: GetViewerAnimationPackageList_ov015_0218f344
+extern "C" ARM int GetViewerAnimationPackageList_ov015_0218f344(struct Struct_ov015_0218f344_2* model) {
+	unsigned char modelType = model->modelType_1c_;
+	switch (modelType) {
 	case 0:
 	case 1:
-		return arg0->pModelObjects_24_->unknown_c_;
+		return model->pModelObjects_24_->loadedAnimationPackageList_c_;
 	default:
-		return arg0->pModelObjects_24_->unknown_c_;
+		return model->pModelObjects_24_->loadedAnimationPackageList_c_;
 	}
 }

@@ -20,26 +20,26 @@ struct Struct_ov000_0218099c {
 #endif
 };
 
-// USA: func_ov000_0218099c
-extern "C" ARM void func_ov000_0218099c(void* arg0, int arg1) {
-    char* var0 = (char*)arg0;
-    for (int var1 = 0; var1 < 4; var1++) {
-        struct Struct_ov000_0218099c* var2 = (struct Struct_ov000_0218099c*)(var0 + 0x958) + *(signed char*)(var0 + var1 + 0x6c);
-        if (*(int*)(var0 + 0x17c) == var2->memberIndex_4c_) {
-            if (!(var2->flags_24_ & 0x4)) {
-                if (!OpenNextMemberCommandMenu_ov000_0217f62c(var0)) {
+// USA: AdvanceToNextMemberCommand_ov000_0218099c
+extern "C" ARM void AdvanceToNextMemberCommand_ov000_0218099c(void* battleUI, int ticks) {
+    char* battleUIBytes = (char*)battleUI;
+    for (int i = 0; i < 4; i++) {
+        struct Struct_ov000_0218099c* panel = (struct Struct_ov000_0218099c*)(battleUIBytes + 0x958) + *(signed char*)(battleUIBytes + i + 0x6c);
+        if (*(int*)(battleUIBytes + 0x17c) == panel->memberIndex_4c_) {
+            if (!(panel->flags_24_ & 0x4)) {
+                if (!OpenNextMemberCommandMenu_ov000_0217f62c(battleUIBytes)) {
                     return;
                 }
-                UpdateSlidePositions_ov000_02180594(var0, arg1, 0);
-                *(unsigned short*)(var0 + Enum_ov000_0218099c_7538) &= ~0x8;
-                *(unsigned short*)(var0 + Enum_ov000_0218099c_7538) = (*(unsigned short*)(var0 + Enum_ov000_0218099c_7538) | 0x10) & ~0x20;
+                UpdateSlidePositions_ov000_02180594(battleUIBytes, ticks, 0);
+                *(unsigned short*)(battleUIBytes + Enum_ov000_0218099c_7538) &= ~0x8;
+                *(unsigned short*)(battleUIBytes + Enum_ov000_0218099c_7538) = (*(unsigned short*)(battleUIBytes + Enum_ov000_0218099c_7538) | 0x10) & ~0x20;
                 return;
             }
-            *(int*)(var0 + 0x910) = 0;
-            *(int*)(var0 + 0x914) = 0;
-            *(int*)(var0 + 0x918) = 0;
-            *(int*)(var0 + 0x91c) = 0;
-            *(unsigned short*)(var0 + Enum_ov000_0218099c_7538) &= ~0x38;
+            *(int*)(battleUIBytes + 0x910) = 0;
+            *(int*)(battleUIBytes + 0x914) = 0;
+            *(int*)(battleUIBytes + 0x918) = 0;
+            *(int*)(battleUIBytes + 0x91c) = 0;
+            *(unsigned short*)(battleUIBytes + Enum_ov000_0218099c_7538) &= ~0x38;
             return;
         }
     }

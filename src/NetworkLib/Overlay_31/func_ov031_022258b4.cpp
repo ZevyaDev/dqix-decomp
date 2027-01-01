@@ -95,8 +95,8 @@ extern "C" void func_ov031_02225d98(void* arg0);
 extern "C" void func_ov031_02225e1c(void* arg0);
 extern "C" void func_ov031_02225ea0(void* arg0);
 extern "C" void func_ov031_02225f14(void);
-extern "C" void func_ov031_02225f2c(void);
-extern "C" void func_ov031_02226108(void);
+extern "C" void HandleNumericKeypadTouchPress_ov031_02225f2c(void);
+extern "C" void HandleNumericKeypadTouchRelease_ov031_02226108(void);
 extern "C" void HandleNumericKeypadTouchHold_ov031_022262d8(void);
 extern "C" void SetHighlightedNumericKeypadKey_ov031_022264c8(int);
 extern "C" void HandleNumericKeypadButtonInput_ov031_02226514(void);
@@ -221,8 +221,8 @@ extern const signed char gNumericKeypadNextKeys_ov031_02248d3a[56] = {
     13, 9, 13, 0,  12, -1, 12, -2,
 };
 
-// USA: func_ov031_02225bf0
-extern "C" ARM void func_ov031_02225bf0(void) {
+// USA: CloseNumericKeypad_ov031_02225bf0
+extern "C" ARM void CloseNumericKeypad_ov031_02225bf0(void) {
 	FreeSprite_ov031_0223ba20(gNumericKeypad_ov031_02250c00->pCursorSprite_58_);
 	SetTaskCallback_ov031_0223e2b8(gNumericKeypad_ov031_02250c00->pTask_5c_, (int)func_ov031_02226b10);
 }
@@ -247,8 +247,8 @@ extern "C" ARM void SetNumericKeypadNextKeyEnabled_ov031_02225c60(unsigned char 
 	gNumericKeypad_ov031_02250c00->isNextKeyEnabled_68_ = isEnabled;
 }
 
-// USA: func_ov031_02225c74
-extern "C" ARM int func_ov031_02225c74(void) {
+// USA: IsNumericKeypadOpen_ov031_02225c74
+extern "C" ARM int IsNumericKeypadOpen_ov031_02225c74(void) {
     return gNumericKeypad_ov031_02250c00 != NULL;
 }
 
@@ -338,103 +338,103 @@ extern "C" ARM void func_ov031_02225ea0(void* arg0) {
 
 // USA: func_ov031_02225f14
 extern "C" ARM void func_ov031_02225f14(void) {
-    func_ov031_02225f2c();
-    func_ov031_02226108();
+    HandleNumericKeypadTouchPress_ov031_02225f2c();
+    HandleNumericKeypadTouchRelease_ov031_02226108();
     HandleNumericKeypadTouchHold_ov031_022262d8();
     HandleNumericKeypadButtonInput_ov031_02226514();
 }
 
-// USA: func_ov031_02225f2c
-extern "C" ARM void func_ov031_02225f2c(void) {
-    Struct_ov031_022493b8 var0;
+// USA: HandleNumericKeypadTouchPress_ov031_02225f2c
+extern "C" ARM void HandleNumericKeypadTouchPress_ov031_02225f2c(void) {
+    Struct_ov031_022493b8 touchRect;
     if (!IsTouchPressInRect_ov031_0223d49c(&gFullScreenTouchRect_ov031_022493b8)) return;
     gNumericKeypad_ov031_02250c00->touchedKeyIndex_61_ = -1;
-    const Struct_ov031_022489c4* var1 = gNumericKeypadDigitKeyPositions_ov031_02248cda;
-    int var2 = 0;
+    const Struct_ov031_022489c4* digitKeyPosition = gNumericKeypadDigitKeyPositions_ov031_02248cda;
+    int keyIndexInGroup = 0;
     do {
-        MakeTouchRect_ov031_0223cb34(var1, &data_ov031_02248c88, &var0);
-        if (IsTouchPressInRect_ov031_0223d49c(&var0)) {
+        MakeTouchRect_ov031_0223cb34(digitKeyPosition, &data_ov031_02248c88, &touchRect);
+        if (IsTouchPressInRect_ov031_0223d49c(&touchRect)) {
             if (gNumericKeypad_ov031_02250c00->isDigitEntryEnabled_67_ == 0) {
                 PlayWifiSetupSoundEffect_ov031_02236878(9);
                 return;
             }
             PlayWifiSetupSoundEffect_ov031_02236878(0);
-            gNumericKeypad_ov031_02250c00->touchedKeyIndex_61_ = (signed char)var2;
+            gNumericKeypad_ov031_02250c00->touchedKeyIndex_61_ = (signed char)keyIndexInGroup;
             return;
         }
-        var2++;
-        var1++;
-    } while (var2 < 10);
-    const Struct_ov031_022489c4* var3 = gNumericKeypadSpecialKeyPositions_ov031_02248cb0;
-    var2 = 0;
+        keyIndexInGroup++;
+        digitKeyPosition++;
+    } while (keyIndexInGroup < 10);
+    const Struct_ov031_022489c4* specialKeyPosition = gNumericKeypadSpecialKeyPositions_ov031_02248cb0;
+    keyIndexInGroup = 0;
     do {
-        MakeTouchRect_ov031_0223cb34(var3, &data_ov031_02248c90, &var0);
-        if (IsTouchPressInRect_ov031_0223d49c(&var0)) {
-            if (var2 == 0) {
+        MakeTouchRect_ov031_0223cb34(specialKeyPosition, &data_ov031_02248c90, &touchRect);
+        if (IsTouchPressInRect_ov031_0223d49c(&touchRect)) {
+            if (keyIndexInGroup == 0) {
                 if (gNumericKeypad_ov031_02250c00->isEraseKeyEnabled_66_ == 0) goto call9_l2;
             }
-            if (var2 != 1) goto call0_l2;
+            if (keyIndexInGroup != 1) goto call0_l2;
             if (gNumericKeypad_ov031_02250c00->isNextKeyEnabled_68_ != 0) goto call0_l2;
         call9_l2:
             PlayWifiSetupSoundEffect_ov031_02236878(9);
             return;
         call0_l2:
             PlayWifiSetupSoundEffect_ov031_02236878(0);
-            gNumericKeypad_ov031_02250c00->touchedKeyIndex_61_ = (signed char)(var2 + 0xa);
+            gNumericKeypad_ov031_02250c00->touchedKeyIndex_61_ = (signed char)(keyIndexInGroup + 0xa);
             return;
         }
-        var2++;
-        var3++;
-    } while (var2 < 2);
-    const Struct_ov031_022489c4* var4 = data_ov031_02248cb8;
-    int var5 = 0;
+        keyIndexInGroup++;
+        specialKeyPosition++;
+    } while (keyIndexInGroup < 2);
+    const Struct_ov031_022489c4* buttonPosition = data_ov031_02248cb8;
+    int buttonIndex = 0;
     do {
-        MakeTouchRect_ov031_0223cb34(var4, &gNumericKeypadButtonSize_ov031_02248c94, &var0);
-        if (IsTouchPressInRect_ov031_0223d49c(&var0)) {
+        MakeTouchRect_ov031_0223cb34(buttonPosition, &gNumericKeypadButtonSize_ov031_02248c94, &touchRect);
+        if (IsTouchPressInRect_ov031_0223d49c(&touchRect)) {
             PlayWifiSetupSoundEffect_ov031_02236878(0);
-            gNumericKeypad_ov031_02250c00->touchedKeyIndex_61_ = (signed char)(var5 + 0xc);
+            gNumericKeypad_ov031_02250c00->touchedKeyIndex_61_ = (signed char)(buttonIndex + 0xc);
             return;
         }
-        var5++;
-        var4++;
-    } while (var5 < 2);
+        buttonIndex++;
+        buttonPosition++;
+    } while (buttonIndex < 2);
 }
 
-// USA: func_ov031_02226108
-extern "C" ARM void func_ov031_02226108() {
+// USA: HandleNumericKeypadTouchRelease_ov031_02226108
+extern "C" ARM void HandleNumericKeypadTouchRelease_ov031_02226108() {
     gNumericKeypad_ov031_02250c00->keyCode_60_ = 0;
     if (!IsTouchReleaseInRect_ov031_0223d5ac(&gFullScreenTouchRect_ov031_022493b8)) return;
-    Struct_ov031_022493b8 var0;
-    int var1;
-    for (var1 = 0; var1 < 10; var1++) {
-        MakeTouchRect_ov031_0223cb34(&gNumericKeypadDigitKeyPositions_ov031_02248cda[var1], &data_ov031_02248c88, &var0);
-        if (IsTouchReleaseInRect_ov031_0223d5ac(&var0)) {
-            NumericKeypad_ov031_022258b4* var2 = gNumericKeypad_ov031_02250c00;
-            if (var2->touchedKeyIndex_61_ != var1) return;
-            var2->keyCode_60_ = gNumericKeypadDigitCharacters_ov031_02248d74[var1];
-            gNumericKeypad_ov031_02250c00->cursorKeyIndex_63_ = var1;
+    Struct_ov031_022493b8 touchRect;
+    int i;
+    for (i = 0; i < 10; i++) {
+        MakeTouchRect_ov031_0223cb34(&gNumericKeypadDigitKeyPositions_ov031_02248cda[i], &data_ov031_02248c88, &touchRect);
+        if (IsTouchReleaseInRect_ov031_0223d5ac(&touchRect)) {
+            NumericKeypad_ov031_022258b4* keypad = gNumericKeypad_ov031_02250c00;
+            if (keypad->touchedKeyIndex_61_ != i) return;
+            keypad->keyCode_60_ = gNumericKeypadDigitCharacters_ov031_02248d74[i];
+            gNumericKeypad_ov031_02250c00->cursorKeyIndex_63_ = i;
             ShowNumericKeypadCursor_ov031_022269d8();
             return;
         }
     }
-    for (var1 = 0; var1 < 2; var1++) {
-        MakeTouchRect_ov031_0223cb34(&gNumericKeypadSpecialKeyPositions_ov031_02248cb0[var1], &data_ov031_02248c90, &var0);
-        if (IsTouchReleaseInRect_ov031_0223d5ac(&var0)) {
-            NumericKeypad_ov031_022258b4* var3 = gNumericKeypad_ov031_02250c00;
-            if (var3->touchedKeyIndex_61_ != var1 + 10) return;
-            var3->keyCode_60_ = data_ov031_02248c84[var1];
-            gNumericKeypad_ov031_02250c00->cursorKeyIndex_63_ = var1 + 10;
+    for (i = 0; i < 2; i++) {
+        MakeTouchRect_ov031_0223cb34(&gNumericKeypadSpecialKeyPositions_ov031_02248cb0[i], &data_ov031_02248c90, &touchRect);
+        if (IsTouchReleaseInRect_ov031_0223d5ac(&touchRect)) {
+            NumericKeypad_ov031_022258b4* specialKeyKeypad = gNumericKeypad_ov031_02250c00;
+            if (specialKeyKeypad->touchedKeyIndex_61_ != i + 10) return;
+            specialKeyKeypad->keyCode_60_ = data_ov031_02248c84[i];
+            gNumericKeypad_ov031_02250c00->cursorKeyIndex_63_ = i + 10;
             ShowNumericKeypadCursor_ov031_022269d8();
             return;
         }
     }
-    for (var1 = 0; var1 < 2; var1++) {
-        MakeTouchRect_ov031_0223cb34(&data_ov031_02248cb8[var1], &gNumericKeypadButtonSize_ov031_02248c94, &var0);
-        if (IsTouchReleaseInRect_ov031_0223d5ac(&var0)) {
-            NumericKeypad_ov031_022258b4* var4 = gNumericKeypad_ov031_02250c00;
-            if (var4->touchedKeyIndex_61_ != var1 + 12) return;
-            var4->keyCode_60_ = data_ov031_02248c80[var1];
-            gNumericKeypad_ov031_02250c00->cursorKeyIndex_63_ = var1 + 12;
+    for (i = 0; i < 2; i++) {
+        MakeTouchRect_ov031_0223cb34(&data_ov031_02248cb8[i], &gNumericKeypadButtonSize_ov031_02248c94, &touchRect);
+        if (IsTouchReleaseInRect_ov031_0223d5ac(&touchRect)) {
+            NumericKeypad_ov031_022258b4* buttonKeypad = gNumericKeypad_ov031_02250c00;
+            if (buttonKeypad->touchedKeyIndex_61_ != i + 12) return;
+            buttonKeypad->keyCode_60_ = data_ov031_02248c80[i];
+            gNumericKeypad_ov031_02250c00->cursorKeyIndex_63_ = i + 12;
             ShowNumericKeypadCursor_ov031_022269d8();
             return;
         }

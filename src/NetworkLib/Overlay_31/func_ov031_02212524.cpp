@@ -3,7 +3,7 @@
 
 extern "C" int func_ov031_0221a434(void*, void*);
 extern "C" int func_ov031_0221a518(void*, void*);
-extern "C" void func_ov031_0221a4cc(void);
+extern "C" void ReleaseServiceHostRequest_ov031_0221a4cc(void);
 extern "C" void* AllocateNetworkMemory_ov031_02211b54(void*, void*);
 extern "C" void* FreeNetworkMemory_ov031_02211b98(void*, void*, int);
 extern char gDefaultServiceCode_ov031_02249a80;
@@ -18,6 +18,6 @@ extern "C" ARM int StartServiceHostRequest_ov031_02212524(char* serviceCode, voi
 		isStarted = func_ov031_0221a518(serviceCode, serviceInfo);
 	}
 	if (isStarted != 0) return 1;
-	func_ov031_0221a4cc();
+	ReleaseServiceHostRequest_ov031_0221a4cc();
 	return 0;
 }

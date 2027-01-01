@@ -7,11 +7,11 @@ struct Struct_020e3b08 {
     unsigned char unknown_7_;
 };
 
-// USA: func_020e3b08
-extern "C" ARM void func_020e3b08(struct Struct_020e3b08* arg0, int arg1) {
-    int var0;
-    for (var0 = 0; var0 < 4; var0++, arg0++) {
-        arg0->playerMask_5_ &= ~(1 << arg1);
-        arg0->finishedPlayerMask_6_ &= ~(1 << arg1);
+// USA: RemovePlayerFromEventSyncTable_020e3b08
+extern "C" ARM void RemovePlayerFromEventSyncTable_020e3b08(struct Struct_020e3b08* entry, int protagonistObjectIndex) {
+    int i;
+    for (i = 0; i < 4; i++, entry++) {
+        entry->playerMask_5_ &= ~(1 << protagonistObjectIndex);
+        entry->finishedPlayerMask_6_ &= ~(1 << protagonistObjectIndex);
     }
 }

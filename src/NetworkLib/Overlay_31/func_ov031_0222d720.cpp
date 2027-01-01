@@ -21,7 +21,7 @@ extern unsigned char data_ov031_0224ba7c[];
 
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int size, int alignAndDir);
 extern "C" void GetWifiSetupPageArguments_ov031_02227520(int*, int*);
-extern "C" void func_ov031_0222d894(void);
+extern "C" void SetUpAddressEntryPageGraphics_ov031_0222d894(void);
 extern "C" void ShowPageTitle_ov031_02223998(int);
 extern "C" void ShowSubScreenMessage_ov031_0222336c(int, int, int);
 extern "C" void ShowStepIndicator_ov031_02223518(int);
@@ -54,7 +54,7 @@ extern "C" ARM void func_ov031_0222d720(void) {
         VectorizedMemset(var3->unknown_8_, 0, 0xc);
         gAddressEntryPage_ov031_02290c98->octetIndex_14_ = 0;
     }
-    func_ov031_0222d894();
+    SetUpAddressEntryPageGraphics_ov031_0222d894();
     ShowPageTitle_ov031_02223998(var2 + 0xb);
     ShowSubScreenMessage_ov031_0222336c(var1[var2], -1, 0);
     ShowStepIndicator_ov031_02223518(2);

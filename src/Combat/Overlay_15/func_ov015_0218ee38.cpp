@@ -6,31 +6,31 @@ struct Struct_020577cc;
 extern "C" ARM void CountBeffEmitterPolygons_020577cc(struct Struct_020577cc* emitter, unsigned short* outTriangleCount, unsigned short* outQuadCount);
 extern "C" void _ZN8Object3D4DrawEb(void* arg0);
 
-// USA: func_ov015_0218ee38
-extern "C" ARM void func_ov015_0218ee38(void* arg0) {
-    *(unsigned short*)((char*)arg0 + 0x34) = *(unsigned short*)((char*)arg0 + 0x36) = 0;
-    if (*(int*)((char*)*(void**)((char*)arg0 + 0x28) + 0xc) != 0) {
+// USA: DrawViewerEffectModel_ov015_0218ee38
+extern "C" ARM void DrawViewerEffectModel_ov015_0218ee38(void* model) {
+    *(unsigned short*)((char*)model + 0x34) = *(unsigned short*)((char*)model + 0x36) = 0;
+    if (*(int*)((char*)*(void**)((char*)model + 0x28) + 0xc) != 0) {
         *(volatile unsigned int*)0x04000444 = 0;
-        DrawEffectParticles_0205578c((int*)*(void**)((char*)arg0 + 0x28));
+        DrawEffectParticles_0205578c((int*)*(void**)((char*)model + 0x28));
         *(volatile unsigned int*)0x04000448 = 1;
-        void* var0 = *(void**)((char*)*(void**)((char*)arg0 + 0x28) + 4);
-        if (var0 == 0) {
-            *(unsigned short*)((char*)arg0 + 0x34) = 0;
-            *(unsigned short*)((char*)arg0 + 0x36) = 0;
+        void* emitter = *(void**)((char*)*(void**)((char*)model + 0x28) + 4);
+        if (emitter == 0) {
+            *(unsigned short*)((char*)model + 0x34) = 0;
+            *(unsigned short*)((char*)model + 0x36) = 0;
             return;
         }
-        CountBeffEmitterPolygons_020577cc((struct Struct_020577cc*)var0, (unsigned short*)((char*)arg0 + 0x34), (unsigned short*)((char*)arg0 + 0x36));
+        CountBeffEmitterPolygons_020577cc((struct Struct_020577cc*)emitter, (unsigned short*)((char*)model + 0x34), (unsigned short*)((char*)model + 0x36));
         return;
     }
     *(volatile unsigned int*)0x04000444 = 0;
-    _ZN8Object3D4DrawEb(*(void**)((char*)arg0 + 0x24));
+    _ZN8Object3D4DrawEb(*(void**)((char*)model + 0x24));
     *(volatile unsigned int*)0x04000448 = 1;
-    void* var1 = *(void**)((char*)arg0 + 0x24);
-    var1 = *(void**)((char*)var1 + 8);
-    var1 = *(void**)((char*)var1 + 0x54);
-    *(unsigned short*)((char*)arg0 + 0x34) = *(unsigned short*)((char*)var1 + 0x28);
-    void* var2 = *(void**)((char*)arg0 + 0x24);
-    var2 = *(void**)((char*)var2 + 8);
-    var2 = *(void**)((char*)var2 + 0x54);
-    *(unsigned short*)((char*)arg0 + 0x36) = *(unsigned short*)((char*)var2 + 0x2a);
+    void* triangleCountSource = *(void**)((char*)model + 0x24);
+    triangleCountSource = *(void**)((char*)triangleCountSource + 8);
+    triangleCountSource = *(void**)((char*)triangleCountSource + 0x54);
+    *(unsigned short*)((char*)model + 0x34) = *(unsigned short*)((char*)triangleCountSource + 0x28);
+    void* quadCountSource = *(void**)((char*)model + 0x24);
+    quadCountSource = *(void**)((char*)quadCountSource + 8);
+    quadCountSource = *(void**)((char*)quadCountSource + 0x54);
+    *(unsigned short*)((char*)model + 0x36) = *(unsigned short*)((char*)quadCountSource + 0x2a);
 }

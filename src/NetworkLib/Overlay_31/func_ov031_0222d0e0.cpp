@@ -9,7 +9,7 @@ struct Struct_ov031_02248eb4 {
 extern struct Struct_ov031_02248eb4 gTextEntryMessageIds_ov031_02248eb4;
 extern void* gTextEntryPage_ov031_02290c94;
 
-extern "C" int func_ov031_02223fdc(void);
+extern "C" int IsKeyboardOpen_ov031_02223fdc(void);
 extern "C" void SetWifiSetupFrameHandler_ov031_022274c0(int);
 extern "C" void func_ov031_0222d1b8(void);
 extern "C" int OpenDialog_ov031_02237b2c(int, int, int, int, int);
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov031_0222d0e0(void) {
 	var0[0] = gTextEntryMessageIds_ov031_02248eb4.unknown_8_;
 	var0[1] = gTextEntryMessageIds_ov031_02248eb4.unknown_c_;
 
-	if (func_ov031_02223fdc() != 0) return;
+	if (IsKeyboardOpen_ov031_02223fdc() != 0) return;
 
 	unsigned char var1 = *((unsigned char*)gTextEntryPage_ov031_02290c94 + 0x2a);
 	if (var1 == 0) {

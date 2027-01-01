@@ -36,7 +36,7 @@ struct Struct_ov000_02178074_4 {
 #else
     char unknown1_0_[0x5c];
 #endif
-    char* unknown_5c_;
+    char* pTextBuffer_5c_;
 };
 
 extern "C" Struct_ov000_02178074_4* GetMessageWindow_020421a0();
@@ -49,54 +49,54 @@ extern "C" void OpenTextWindow_0205d304(struct Struct_ov000_021784d4* windowMana
 extern "C" void OpenTextWindow_0205d304(struct Struct_ov000_021784d4* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
 
-// USA: func_ov000_021784d4
-extern "C" ARM void func_ov000_021784d4(struct Struct_ov000_021784d4_2* arg0, struct Struct_ov000_021784d4_3* arg1, int arg2, int arg3) {
-    if (arg1 == 0) {
+// USA: OpenBattleLineUpMenu_ov000_021784d4
+extern "C" ARM void OpenBattleLineUpMenu_ov000_021784d4(struct Struct_ov000_021784d4_2* battleUI, struct Struct_ov000_021784d4_3* panel, int panelCount, int enemyTargetCount) {
+    if (panel == 0) {
         return;
     }
-    int var0 = arg1->x_44_;
-    int var1 = arg1->y_48_;
+    int panelX = panel->x_44_;
+    int panelY = panel->y_48_;
     GetParty_02010828(GameState::GetInstance());
-    unsigned char var2 = arg0->lineUpMemberCount_79_;
-    ConfigureBattleMenuCursors_ov000_0217c638(arg0, arg2, arg3);
-    struct Struct_ov000_021784d4* var3 = &arg0->windowManager_188_;
+    unsigned char lineUpMemberCount = battleUI->lineUpMemberCount_79_;
+    ConfigureBattleMenuCursors_ov000_0217c638(battleUI, panelCount, enemyTargetCount);
+    struct Struct_ov000_021784d4* windowManager = &battleUI->windowManager_188_;
 #if defined(jpn)
-    var3->nextWidth_a0_ = 0xa;
+    windowManager->nextWidth_a0_ = 0xa;
 #else
-    var3->nextWidth_a0_ = 0x10;
+    windowManager->nextWidth_a0_ = 0x10;
 #endif
-    var3->nextHeight_a2_ = 1;
-    var3->nextX_a4_ = (var0 >> 3) + 9;
-    var3->nextY_a6_ = (var1 >> 3) + 1;
-    var3->nextTextX_a8_ = 0xc;
-    var3->nextTextY_aa_ = 0xa;
-    var3->nextCharacterAdvance_ac_ = 0xa;
-    var3->nextLineHeight_ae_ = 0xd;
-    if (var2 == 2) {
-        var3->nextTextX_a8_ = 0xc;
-        var3->nextTextY_aa_ = 0xa;
+    windowManager->nextHeight_a2_ = 1;
+    windowManager->nextX_a4_ = (panelX >> 3) + 9;
+    windowManager->nextY_a6_ = (panelY >> 3) + 1;
+    windowManager->nextTextX_a8_ = 0xc;
+    windowManager->nextTextY_aa_ = 0xa;
+    windowManager->nextCharacterAdvance_ac_ = 0xa;
+    windowManager->nextLineHeight_ae_ = 0xd;
+    if (lineUpMemberCount == 2) {
+        windowManager->nextTextX_a8_ = 0xc;
+        windowManager->nextTextY_aa_ = 0xa;
     }
-    if (var2 == 3) {
-        var3->nextTextX_a8_ = 0xc;
-        var3->nextTextY_aa_ = 8;
+    if (lineUpMemberCount == 3) {
+        windowManager->nextTextX_a8_ = 0xc;
+        windowManager->nextTextY_aa_ = 8;
     }
-    if (var2 == 4) {
-        var3->nextTextX_a8_ = 0xc;
-        var3->nextTextY_aa_ = 4;
-        var3->nextCharacterAdvance_ac_ = 0xa;
-        var3->nextLineHeight_ae_ = 0xb;
+    if (lineUpMemberCount == 4) {
+        windowManager->nextTextX_a8_ = 0xc;
+        windowManager->nextTextY_aa_ = 4;
+        windowManager->nextCharacterAdvance_ac_ = 0xa;
+        windowManager->nextLineHeight_ae_ = 0xb;
     }
-    var3->nextWindowId_b1_ = 8;
-    char* var4 = GetMessageWindow_020421a0()->unknown_5c_;
+    windowManager->nextWindowId_b1_ = 8;
+    char* textBuffer = GetMessageWindow_020421a0()->pTextBuffer_5c_;
 #if defined(jpn)
-    memset(var4, 0, 0x800);
+    memset(textBuffer, 0, 0x800);
 #else
-    memset(var4, 0, 0x960);
+    memset(textBuffer, 0, 0x960);
 #endif
-    BuildBattleLineUpMenuText_ov000_02178648(arg0, var4);
+    BuildBattleLineUpMenuText_ov000_02178648(battleUI, textBuffer);
 #if defined(jpn)
-    OpenTextWindow_0205d304(&arg0->windowManager_188_, var4, 0, 1, 0, 1, 0);
+    OpenTextWindow_0205d304(&battleUI->windowManager_188_, textBuffer, 0, 1, 0, 1, 0);
 #else
-    OpenTextWindow_0205d304(var3, var4, 0, 1, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(windowManager, textBuffer, 0, 1, 0, 1, 0, 0);
 #endif
 }

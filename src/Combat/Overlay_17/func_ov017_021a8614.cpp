@@ -9,8 +9,8 @@
 #endif
 
 
-extern "C" ARM void func_ov017_021a8670(char* arg0);
-extern "C" ARM void func_ov017_021a932c(void* arg0, int arg1);
+extern "C" ARM void ResetStarflightStopMenuTask_ov017_021a8670(char* task);
+extern "C" ARM void SetStarflightStopMenuTaskIsSterling_ov017_021a932c(void* task, int isSterling);
 struct QueueNode_0201bdac;
 struct Queue_0201bdac_2;
 extern "C" void AppendToQueue_020469b4(struct Queue_0201bdac_2* queue, struct QueueNode_0201bdac* node);
@@ -20,8 +20,8 @@ extern "C" ARM void QueueStarflightStopMenuTask_ov017_021a8614(void* gameResourc
 	char* resourcesBase = (char*)(int)GetGameResources() + 0x3000;
 	struct Queue_0201bdac_2* queue = *(struct Queue_0201bdac_2**)(resourcesBase + REGION_FIELD_0);
 	char* stopMenuTask = *(char**)(resourcesBase + REGION_FIELD_1);
-	func_ov017_021a8670(stopMenuTask);
-	func_ov017_021a932c(stopMenuTask, isSterling);
+	ResetStarflightStopMenuTask_ov017_021a8670(stopMenuTask);
+	SetStarflightStopMenuTaskIsSterling_ov017_021a932c(stopMenuTask, isSterling);
 	stopMenuTask[0x18] = firstStopId;
 	stopMenuTask[0x19] = secondStopId;
 	stopMenuTask[0x1a] = thirdStopId;

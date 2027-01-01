@@ -37,7 +37,7 @@ extern "C" void* FindFieldMonsterData_0206ef18(void*, int);
 extern "C" void RecordErrorCode_0209953c(unsigned short);
 extern "C" void InitMonsterModelTemplate_02072ac4(void*);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState*, int, GameObject*);
-extern "C" void func_ov017_021a2b1c(void*);
+extern "C" void CloneZoneMonsterModelsAndSetMotions_ov017_021a2b1c(void*);
 extern char gEnemyModelArchivePath_ov017_021d7668[];
 extern char gFieldMonsterFileNameFormat_ov017_021d7680[];
 extern char gCCHRExtension_ov017_021d7689[];
@@ -104,7 +104,7 @@ extern "C" ARM void LoadZoneMonsterModelTemplates_ov017_021a28a8(Struct_ov017_02
     }
     BackgroundLoader::RemoveLockGlobal();
     ((TextureArena*)(textureArena))->Save();
-    func_ov017_021a2b1c(gameResources);
+    CloneZoneMonsterModelsAndSetMotions_ov017_021a2b1c(gameResources);
     gpcReadPair.Reset();
     ZeroDestroyGPCPointer(&gpcReadPair.pGPCFile);
 }

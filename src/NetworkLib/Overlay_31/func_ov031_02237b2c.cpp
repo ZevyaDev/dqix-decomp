@@ -55,7 +55,7 @@ extern "C" ARM void OpenDialog_ov031_02237b2c(int messageIndex, int layout, unsi
         data_ov031_022492d8.unknown_4_[2], data_ov031_022492d8.unknown_4_[3],
         data_ov031_022492d8.unknown_4_[4], data_ov031_022492d8.unknown_4_[5]
     };
-    int text = func_ov031_022276cc(gWifiSetupMessages_ov031_02290c4c, messageIndex, digitPosition, digit);
+    int text = GetMessageTextWithDigit_ov031_022276cc(gWifiSetupMessages_ov031_02290c4c, messageIndex, digitPosition, digit);
     gDialog_ov031_02290d10 = (Dialog_ov031_02237b2c*)AllocateZeroedMemory_ov031_0223cf4c(sizeof(Dialog_ov031_02237b2c), 4);
     gDialog_ov031_02290d10->layout_1c_ = layout;
     gDialog_ov031_02290d10->choice_1b_ = -2;

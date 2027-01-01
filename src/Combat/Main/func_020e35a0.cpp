@@ -9,7 +9,7 @@
 extern "C" int* func_0202ae18(void);
 extern "C" int IsLocalWirelessOn_0202b7d8(int* wireless);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
-extern "C" int func_ov017_02195760(int arg0);
+extern "C" int IsJoinRecordClear_ov017_02195760(int gameResources);
 extern "C" void GrantJoinLock_020e3778(unsigned char* joinLock);
 extern "C" void SendJoinLockCommand_ov017_021ced48(int command, unsigned char playerIndex);
 struct LocalWireless_0202b2f0;
@@ -24,7 +24,7 @@ extern "C" ARM void UpdateJoinLock_020e35a0(unsigned char* joinLock) {
 
     if (IsNotLocalWirelessGuest_0202c508(wireless)) {
         int i;
-        if (func_ov017_02195760(gameResources)) {
+        if (IsJoinRecordClear_ov017_02195760(gameResources)) {
             for (i = 0; i < 4; i++) {
                 if (joinLock[0] & (1 << i)) {
                     if (i == 0) {

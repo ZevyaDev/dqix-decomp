@@ -21,20 +21,20 @@ struct Struct_ov017_021d0e00 {
     unsigned char unknown_6_[14];
 };
 
-// USA: func_ov017_021d0e00
-extern "C" ARM void func_ov017_021d0e00(int arg0) {
-    void* var0 = func_0202ae24();
-    struct Struct_ov017_021d0e00 var1;
-    var1.kind_0_ = 0x18;
-    unsigned char* var2 = &var1.memberIndex_4_;
+// USA: SendPartyMemberColor_ov017_021d0e00
+extern "C" ARM void SendPartyMemberColor_ov017_021d0e00(int memberIndex) {
+    void* packetQueue = func_0202ae24();
+    struct Struct_ov017_021d0e00 packet;
+    packet.kind_0_ = 0x18;
+    unsigned char* body = &packet.memberIndex_4_;
 
-    GameState* var3 = GameState::GetInstance();
-    GameObject* var4 = var3->GetPartyMemberByIndex(arg0);
-    if (!var4) return;
-    int var5 = func_02053c6c((unsigned char*)var4);
-    if (!var5) return;
+    GameState* gameState = GameState::GetInstance();
+    GameObject* member = gameState->GetPartyMemberByIndex(memberIndex);
+    if (!member) return;
+    int memberData = func_02053c6c((unsigned char*)member);
+    if (!memberData) return;
 
-    var2[0] = (unsigned char)arg0;
-    var2[1] = *(unsigned char*)((char*)var5 + 0x56a);
-    QueueOutgoingPacket_0205e330(var0, &var1, 0);
+    body[0] = (unsigned char)memberIndex;
+    body[1] = *(unsigned char*)((char*)memberData + 0x56a);
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

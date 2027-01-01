@@ -43,7 +43,7 @@ struct Struct_ov000_02178074_4 {
 #else
     char unknown1_0_[0x5c];
 #endif
-    char* unknown_5c_;
+    char* pTextBuffer_5c_;
 };
 
 extern "C" Struct_ov000_02178074_4* GetMessageWindow_020421a0();
@@ -58,66 +58,66 @@ extern "C" void OpenTextWindow_0205d304(struct Struct_ov000_02178074* windowMana
 extern "C" void OpenTextWindow_0205d304(struct Struct_ov000_02178074* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins, int font);
 #endif
 
-// USA: func_ov000_02178074
-extern "C" ARM void func_ov000_02178074(struct Struct_ov000_02178074_2* arg0, struct Struct_ov000_02178074_3* arg1, int arg2, int arg3) {
-    if (arg1 == 0) {
+// USA: OpenBattleWeaponListMenu_ov000_02178074
+extern "C" ARM void OpenBattleWeaponListMenu_ov000_02178074(struct Struct_ov000_02178074_2* battleUI, struct Struct_ov000_02178074_3* panel, int panelCount, int enemyTargetCount) {
+    if (panel == 0) {
         return;
     }
-    int var0 = arg1->x_44_;
-    int var1 = arg1->y_48_;
-    ShowItemDescriptionWindow_ov000_021781f8(arg0, arg1);
-    ConfigureBattleMenuCursors_ov000_0217c638(arg0, arg2, arg3);
-    struct Struct_ov000_02178074* var2 = &arg0->windowManager_188_;
+    int panelX = panel->x_44_;
+    int panelY = panel->y_48_;
+    ShowItemDescriptionWindow_ov000_021781f8(battleUI, panel);
+    ConfigureBattleMenuCursors_ov000_0217c638(battleUI, panelCount, enemyTargetCount);
+    struct Struct_ov000_02178074* windowManager = &battleUI->windowManager_188_;
 #if defined(jpn)
-    var2->nextWidth_a0_ = 0x10;
+    windowManager->nextWidth_a0_ = 0x10;
 #else
-    var2->nextWidth_a0_ = 0x12;
+    windowManager->nextWidth_a0_ = 0x12;
 #endif
-    var2->nextHeight_a2_ = 9;
+    windowManager->nextHeight_a2_ = 9;
 #if defined(jpn)
-    var2->nextX_a4_ = (var0 >> 3) + 9;
+    windowManager->nextX_a4_ = (panelX >> 3) + 9;
 #else
-    var2->nextX_a4_ = (var0 >> 3) + 0xe;
+    windowManager->nextX_a4_ = (panelX >> 3) + 0xe;
 #endif
-    var2->nextY_a6_ = var1 >> 3;
-    var2->nextTextX_a8_ = 0xc;
-    var2->nextTextY_aa_ = 8;
-    var2->nextCharacterAdvance_ac_ = 0xa;
-    var2->nextLineHeight_ae_ = 0xc;
-    var2->nextWindowId_b1_ = 7;
+    windowManager->nextY_a6_ = panelY >> 3;
+    windowManager->nextTextX_a8_ = 0xc;
+    windowManager->nextTextY_aa_ = 8;
+    windowManager->nextCharacterAdvance_ac_ = 0xa;
+    windowManager->nextLineHeight_ae_ = 0xc;
+    windowManager->nextWindowId_b1_ = 7;
 #if defined(jpn)
-    char* var4;
+    char* textBuffer;
 #endif
-    int var3 = var2->pageCount_58_;
+    int pageCount = windowManager->pageCount_58_;
 #if defined(jpn)
-    var4 = GetMessageWindow_020421a0()->unknown_5c_;
+    textBuffer = GetMessageWindow_020421a0()->pTextBuffer_5c_;
 #else
-    char* var4 = GetMessageWindow_020421a0()->unknown_5c_;
+    char* textBuffer = GetMessageWindow_020421a0()->pTextBuffer_5c_;
 #endif
 #if defined(jpn)
-    memset(var4, 0, 0x800);
+    memset(textBuffer, 0, 0x800);
 #else
-    memset(var4, 0, 0x960);
+    memset(textBuffer, 0, 0x960);
 #endif
-    BuildBattleWeaponListText_ov000_0217831c(arg0, var4);
-    int var5 = (var3 > 1) ? 1 : 0;
+    BuildBattleWeaponListText_ov000_0217831c(battleUI, textBuffer);
+    int hasPageArrows = (pageCount > 1) ? 1 : 0;
 #if defined(jpn)
-    OpenTextWindow_0205d304(&arg0->windowManager_188_, var4, 0, 0, var5, 1, 0);
+    OpenTextWindow_0205d304(&battleUI->windowManager_188_, textBuffer, 0, 0, hasPageArrows, 1, 0);
 #else
-    OpenTextWindow_0205d304(var2, var4, 0, 0, var5, 1, 0, 0);
+    OpenTextWindow_0205d304(windowManager, textBuffer, 0, 0, hasPageArrows, 1, 0, 0);
 #endif
-    struct TextWindow_0205d0e0* var6 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)var2, 0x21);
-    if (var6 != 0) {
-        var6->palette_c2_ = 0;
+    struct TextWindow_0205d0e0* descriptionWindow = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)windowManager, 0x21);
+    if (descriptionWindow != 0) {
+        descriptionWindow->palette_c2_ = 0;
     }
 #if defined(jpn)
-    PositionAttachedWindowPair_ov000_02176210(&arg0->windowManager_188_, 7, 0x21);
+    PositionAttachedWindowPair_ov000_02176210(&battleUI->windowManager_188_, 7, 0x21);
 #else
-    PositionAttachedWindowPair_ov000_02176210(var2, 7, 0x21);
+    PositionAttachedWindowPair_ov000_02176210(windowManager, 7, 0x21);
 #endif
 #if defined(jpn)
-    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)&arg0->windowManager_188_, 7, (int)var4, 1);
+    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)&battleUI->windowManager_188_, 7, (int)textBuffer, 1);
 #else
-    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)var2, 7, (int)var4, 1, 0);
+    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)windowManager, 7, (int)textBuffer, 1, 0);
 #endif
 }

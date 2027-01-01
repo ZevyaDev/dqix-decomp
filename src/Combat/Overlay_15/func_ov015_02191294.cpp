@@ -61,7 +61,7 @@ extern "C" void func_ov015_0219011c(Struct_ov015_0219011c* arg0, int arg1);
 extern "C" int GetTextMenuCursorRow_ov015_02191284(Struct_02029988_2* menu);
 extern "C" void* GetTextMenuEntry_0202a9ac(Struct_02029634* menu, int index);
 extern "C" const char* GetTextMenuEntryText_02029560(void* entry);
-extern "C" void func_ov015_0218f364(Struct_ov015_0218c03c_2* arg0, const char* arg1);
+extern "C" void SetViewerModelAnimation_ov015_0218f364(Struct_ov015_0218c03c_2* model, const char* animationName);
 extern "C" void SaveViewerMotionFrameRate_ov015_021900dc(Struct_ov015_021900dc* model);
 extern "C" void BuildViewerMenu_ov015_02192700(Struct_ov015_02190acc* scene, int textColor);
 extern "C" void func_ov015_0219015c(Struct_ov015_0219015c_2* arg0, int arg1);
@@ -117,11 +117,11 @@ extern "C" ARM void UpdateViewerMotionMenu_ov015_02191294(Struct_ov015_02190acc*
             if (scene->unknown_19f_)
             {
                 for (Struct_ov015_02190e88* modelNode = scene->unknown_2c_; modelNode != NULL; modelNode = modelNode->pNext_4_)
-                    func_ov015_0218f364(modelNode->pModel_0_, GetTextMenuEntryText_02029560(textMenuEntry));
+                    SetViewerModelAnimation_ov015_0218f364(modelNode->pModel_0_, GetTextMenuEntryText_02029560(textMenuEntry));
             }
             else
             {
-                func_ov015_0218f364(scene->unknown_30_, GetTextMenuEntryText_02029560(textMenuEntry));
+                SetViewerModelAnimation_ov015_0218f364(scene->unknown_30_, GetTextMenuEntryText_02029560(textMenuEntry));
             }
         }
         SaveViewerMotionFrameRate_ov015_021900dc((Struct_ov015_021900dc*)scene->unknown_30_);

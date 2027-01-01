@@ -35,25 +35,25 @@ struct Struct_ov003_02179ff0 {
     short itemId_103a_;
 };
 
-// USA: func_ov003_02179ff0
-extern "C" ARM void func_ov003_02179ff0(Struct_ov003_02179ff0* arg0) {
-    void* var0 = arg0->pMenuLayout_89c_;
-    unsigned char* var1 = (unsigned char*)GetParty_02010828(GameState::GetInstance());
-    if (arg0->sellKindCursorTextId_100c_ == 0x77) {
-        short var2 = arg0->categoryCursorTextId_1012_ - GetMenuLayoutWindowFirstSelectableTextId_02080468(var0, 0x1d);
-        unsigned int var3 =GetEquipmentMenuBagCategory_0207ca94(var2);
-        int var4 = CountUsedEquipmentBagSlots_0207c638(var1 + 0x1d4, var3);
-        short var5 = arg0->itemCursorTextId_100e_ - GetMenuLayoutWindowFirstSelectableTextId_02080468(var0, 0x1e);
-        short var6 = var5 + arg0->page_1014_ * 5;
-        if (var4 <= var6) var6 = var4 - 1;
-        arg0->itemId_103a_ = GetNthEquipmentBagItemId_0207c6b8(var1 + 0x1d4, var3, var6);
-        arg0->itemCursorTextId_100e_ = var6 % 5 + GetMenuLayoutWindowFirstSelectableTextId_02080468(var0, 0x1e);
+// USA: UpdateShopSellCursorItem_ov003_02179ff0
+extern "C" ARM void UpdateShopSellCursorItem_ov003_02179ff0(Struct_ov003_02179ff0* shop) {
+    void* menuLayout = shop->pMenuLayout_89c_;
+    unsigned char* party = (unsigned char*)GetParty_02010828(GameState::GetInstance());
+    if (shop->sellKindCursorTextId_100c_ == 0x77) {
+        short categoryIndex = shop->categoryCursorTextId_1012_ - GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, 0x1d);
+        unsigned int category =GetEquipmentMenuBagCategory_0207ca94(categoryIndex);
+        int equipmentCount = CountUsedEquipmentBagSlots_0207c638(party + 0x1d4, category);
+        short rowIndex = shop->itemCursorTextId_100e_ - GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, 0x1e);
+        short itemIndex = rowIndex + shop->page_1014_ * 5;
+        if (equipmentCount <= itemIndex) itemIndex = equipmentCount - 1;
+        shop->itemId_103a_ = GetNthEquipmentBagItemId_0207c6b8(party + 0x1d4, category, itemIndex);
+        shop->itemCursorTextId_100e_ = itemIndex % 5 + GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, 0x1e);
     } else {
-        int var7 = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c*)var1);
-        short var8 = arg0->itemCursorTextId_100e_ - GetMenuLayoutWindowFirstSelectableTextId_02080468(var0, 0x16);
-        short var9 = var8 + arg0->page_1014_ * 8;
-        if (var7 <= var9) var9 = var7 - 1;
-        arg0->itemId_103a_ = ((short*)(var1 + 0xc))[var9];
-        arg0->itemCursorTextId_100e_ = var9 % 8 + GetMenuLayoutWindowFirstSelectableTextId_02080468(var0, 0x16);
+        int bagItemCount = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c*)party);
+        short rowIndex = shop->itemCursorTextId_100e_ - GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, 0x16);
+        short itemIndex = rowIndex + shop->page_1014_ * 8;
+        if (bagItemCount <= itemIndex) itemIndex = bagItemCount - 1;
+        shop->itemId_103a_ = ((short*)(party + 0xc))[itemIndex];
+        shop->itemCursorTextId_100e_ = itemIndex % 8 + GetMenuLayoutWindowFirstSelectableTextId_02080468(menuLayout, 0x16);
     }
 }

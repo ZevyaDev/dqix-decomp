@@ -124,7 +124,7 @@ extern "C" int HasSuperHighTension_ov024_021dd260(Struct_ov024_021dd028_5*);
 extern "C" float GetTensionMultiplier_02074738(int tensionStage, int isNotPartyMember);
 extern "C" int GetLevel_0202053c(void*);
 float CalculateTensionBonus(int tension, int level);
-extern "C" float func_ov024_021f875c(struct Struct_ov024_021fa7ec_3* arg0, struct Struct_ov024_021fa7ec_11* arg1, struct Struct_ov024_021fa7ec* arg2, int arg3);
+extern "C" float GetActionAttributeSusceptibility_ov024_021f875c(struct Struct_ov024_021fa7ec_3* tacticAI, struct Struct_ov024_021fa7ec_11* enemy, struct Struct_ov024_021fa7ec* actionData, int isChanceAttribute);
 extern "C" int HasEnemyTrait_ov000_02156068(struct Struct_ov024_021fa7ec_2* battle, int combatantIndex, int kind, int traitType);
 extern "C" float GetAttributeSusceptibility_ov000_02156b38(struct Struct_ov024_021fa7ec_2* battle, int combatantIndex, int attribute);
 struct Struct_020886b0;
@@ -158,7 +158,7 @@ extern "C" int HasFireBarrier_ov024_021fb430(Struct_ov024_021fa7ec_5*);
 struct Struct_ov024_021fa7ec_6;
 extern "C" int HasIceBarrier_ov024_021fb448(Struct_ov024_021fa7ec_6*);
 struct Struct_ov024_021fa7ec_7;
-extern "C" int func_ov024_021fb460(Struct_ov024_021fa7ec_7*);
+extern "C" int HasSpellResistanceBuff_ov024_021fb460(Struct_ov024_021fa7ec_7*);
 struct Struct_ov024_021fa7ec_8;
 extern "C" int HasBreathResistanceBuff_ov024_021fb478(Struct_ov024_021fa7ec_8*);
 extern "C" float GetSpellResistanceMultiplier_020748d0(int spellResistanceBuff);
@@ -248,7 +248,7 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
         isCriticalClaim = 1;
     }
 
-    damageMultiplier = func_ov024_021f875c(tacticAI, enemy, actionData, 0);
+    damageMultiplier = GetActionAttributeSusceptibility_ov024_021f875c(tacticAI, enemy, actionData, 0);
     int combatantIndex = enemy->objectIndex_4_;
 
     if (member && (actionData->flags_10_ & 0x40000)) {
@@ -348,7 +348,7 @@ extern "C" ARM void EstimateActionDamage_ov024_021fa7ec(struct Struct_ov024_021f
         damageMultiplier = 0.75f * damageMultiplier;
     }
     if (actionData->flags_10_ & 1) {
-        if (func_ov024_021fb460((Struct_ov024_021fa7ec_7*)enemy) && actionData->effect_18_5_ != 2) {
+        if (HasSpellResistanceBuff_ov024_021fb460((Struct_ov024_021fa7ec_7*)enemy) && actionData->effect_18_5_ != 2) {
             damageMultiplier = damageMultiplier * GetSpellResistanceMultiplier_020748d0((signed char)enemy->pCurrentStats_138_->spellResistanceBuff_5a_2_);
         }
     }

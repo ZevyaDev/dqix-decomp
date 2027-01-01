@@ -119,7 +119,7 @@ extern "C" void func_ov025_021dc590(Struct_ov000_021537b8*);
 extern "C" void StartLoadedBACTEntry_ov025_021dc694(Struct_ov000_021537b8*);
 extern "C" void func_ov025_021dc880(Struct_ov000_021537b8*);
 extern "C" void SeparateSidesteppingCombatants_ov025_021db458(Struct_ov000_021537b8*);
-extern "C" void func_ov025_021db7f8(Struct_ov000_021537b8*);
+extern "C" void EndBattleActionState_ov025_021db7f8(Struct_ov000_021537b8*);
 extern "C" void SetBattleSceneState_ov000_02160d80(void*, int);
 inline unsigned int inline_ov025_021db038(unsigned int arg0) { return (arg0 + 3) & ~3; }
 
@@ -221,7 +221,7 @@ extern "C" ARM void UpdateBattleActionState_ov025_021db038(Struct_ov000_021537b8
     if (battleScene->step_eac_ == 5) func_ov025_021dc880(battleScene);
     SeparateSidesteppingCombatants_ov025_021db458(battleScene);
     if (battleScene->actionIndex_55d8_ != battle->unknown_8e24_) return;
-    func_ov025_021db7f8(battleScene);
+    EndBattleActionState_ov025_021db7f8(battleScene);
     if (battleScene->pBattle_29c_->unknown_8e14_ == 2) SetBattleSceneState_ov000_02160d80(battleScene, 10);
     else if (battleScene->pBattle_29c_->unknown_8e14_ == 1) SetBattleSceneState_ov000_02160d80(battleScene, 9);
     else {

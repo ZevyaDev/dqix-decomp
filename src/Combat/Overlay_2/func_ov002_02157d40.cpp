@@ -100,7 +100,7 @@ extern "C" int CountTreasureMarkersWithLootLeft_02026abc(struct Struct_ov002_021
 extern "C" void func_ov017_021c2688(unsigned char* arg0);
 extern "C" void StartTreasureMarkerLoad_02026678(char* subScreenDisplay);
 extern "C" int CanHideFromMonstersInZone_0201bc94(struct Struct_ov002_02157d40_4* zone);
-extern "C" void func_ov017_021d27a0(int, int, int);
+extern "C" void SendBenedictionMessage_ov017_021d27a0(int, int, int);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void QueueTeleportTask_ov017_021acd30(char* gameResources, unsigned char arg1, unsigned char arg2, unsigned char isCeilingHit);
 extern "C" int UpdateAllTreasureMarkersLootLeft_02026a78(char* subScreenDisplay);
@@ -813,7 +813,7 @@ extern "C" ARM void UseFieldAction_ov002_02157d40(struct Struct_ov002_02157634_2
                 }
                 if (isTargetNotInList) {
                     func_ov016_0218b5c0(0, -1);
-                    func_ov017_021d27a0(1, menu->holderIndex_1c20_, menu->targetIndex_1c21_);
+                    SendBenedictionMessage_ov017_021d27a0(1, menu->holderIndex_1c20_, menu->targetIndex_1c21_);
                     PlaySoundEffect_0205eaa0((struct Struct_ov002_02157d40_7*)&gSoundEffectManager_02108760, 0x64, 0);
                     menu->messageId_1c28_ = 0x7536;
                     menu->secondMessageId_1c2a_ = -1;

@@ -123,7 +123,7 @@ struct Struct_ov000_02157d14;
 extern "C" void InitActionActor_ov000_02157d14(Struct_ov000_02157d14*);
 extern "C" void InitActionTarget_ov000_02157cdc(void* target);
 extern "C" int IsCombatantIncapacitated_ov000_02155f9c(void* battle, int combatantIndex, int isConfusionCounted);
-extern "C" void func_ov024_021f73b8(Struct_ov000_0215767c_3* arg0);
+extern "C" void ClearTacticAI_ov024_021f73b8(Struct_ov000_0215767c_3* tacticAI);
 extern "C" void func_ov024_021f9030(Struct_ov000_0215767c_3* arg0, void* arg1, int arg2, Struct_ov000_0215767c_10* arg3);
 extern "C" int GetEnemyActionChoiceTiming_ov000_02159d94(void*, int);
 extern "C" void ResetActionChooser_0208a910(int* actionChooser);
@@ -333,7 +333,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                         continue;
                     }
                     Struct_ov000_0215767c_3 var36;
-                    func_ov024_021f73b8(&var36);
+                    ClearTacticAI_ov024_021f73b8(&var36);
                     func_ov024_021f9030(&var36, arg0, var3.combatantIndices_0_[var26], var27);
                     if (var27->unknown_0_ == 0x92) {
                         int var37 = var35->unknown_2_;

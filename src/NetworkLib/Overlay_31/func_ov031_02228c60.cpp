@@ -19,40 +19,40 @@ struct Struct_ov031_02228c60 {
     unsigned short unknown_12_;
 };
 
-// USA: func_ov031_02228c60
-extern "C" ARM void func_ov031_02228c60(void) {
-    void* var0;
-    Struct_ov031_02228c60 var1;
-    unsigned long long var2;
-    unsigned int var3[4];
-    int var4;
-    unsigned short var5[20];
-    char var6[20];
-    unsigned char var7[6] __attribute__((aligned(4)));
+// USA: DrawMACAddressAndWifiConnectionId_ov031_02228c60
+extern "C" ARM void DrawMACAddressAndWifiConnectionId_ov031_02228c60(void) {
+    void* textLayer;
+    Struct_ov031_02228c60 credentials;
+    unsigned long long remainingUserId;
+    unsigned int connectionIdGroups[4];
+    int i;
+    unsigned short wideText[20];
+    char formattedText[20];
+    unsigned char macAddress[6] __attribute__((aligned(4)));
 
-    var0 = OpenScreenTextLayer_ov031_0223c560(0, 0);
-    GetMACAddress_020c99ac(var7);
-    FormatToSizedBuffer_020c7170(var6, 20, gMACAddressTextFormat_ov031_0224b8ac, var7[0], var7[1], var7[2], var7[3], var7[4], var7[5]);
-    WidenTextTo16Bit_ov031_0223dd60(var5, var6, 20);
-    DrawTextInBox_ov031_0223c980(var0, 8, 0x40, 0xf0, 0x1c, 2, 0x480, var5);
+    textLayer = OpenScreenTextLayer_ov031_0223c560(0, 0);
+    GetMACAddress_020c99ac(macAddress);
+    FormatToSizedBuffer_020c7170(formattedText, 20, gMACAddressTextFormat_ov031_0224b8ac, macAddress[0], macAddress[1], macAddress[2], macAddress[3], macAddress[4], macAddress[5]);
+    WidenTextTo16Bit_ov031_0223dd60(wideText, formattedText, 20);
+    DrawTextInBox_ov031_0223c980(textLayer, 8, 0x40, 0xf0, 0x1c, 2, 0x480, wideText);
 
-    UnpackWifiCredentials_ov031_0221ae00(&var1);
-    var2 = var1.userId_0_;
-    if (var2 != 0) {
-        var3[3] = (var2 % 10) * 1000;
-        var2 /= 10;
-        var4 = 0;
+    UnpackWifiCredentials_ov031_0221ae00(&credentials);
+    remainingUserId = credentials.userId_0_;
+    if (remainingUserId != 0) {
+        connectionIdGroups[3] = (remainingUserId % 10) * 1000;
+        remainingUserId /= 10;
+        i = 0;
         do {
-            var3[2 - var4] = var2 % 10000;
-            var2 /= 10000;
-            var4++;
-        } while (var4 < 3);
-        FormatToSizedBuffer_020c7170(var6, 20, gWifiConnectionIdTextFormat_ov031_0224b8cc, var3[0], var3[1], var3[2], var3[3]);
-        WidenTextTo16Bit_ov031_0223dd60(var5, var6, 20);
+            connectionIdGroups[2 - i] = remainingUserId % 10000;
+            remainingUserId /= 10000;
+            i++;
+        } while (i < 3);
+        FormatToSizedBuffer_020c7170(formattedText, 20, gWifiConnectionIdTextFormat_ov031_0224b8cc, connectionIdGroups[0], connectionIdGroups[1], connectionIdGroups[2], connectionIdGroups[3]);
+        WidenTextTo16Bit_ov031_0223dd60(wideText, formattedText, 20);
     } else {
-        FormatToSizedBuffer_020c7170(var6, 20, gEmptyWifiConnectionIdText_ov031_0224b8e0);
-        WidenTextTo16Bit_ov031_0223dd60(var5, var6, 20);
+        FormatToSizedBuffer_020c7170(formattedText, 20, gEmptyWifiConnectionIdText_ov031_0224b8e0);
+        WidenTextTo16Bit_ov031_0223dd60(wideText, formattedText, 20);
     }
-    DrawTextInBox_ov031_0223c980(var0, 8, 0x78, 0xf0, 0x1c, 2, 0x480, var5);
-    MarkTextLayerForUpload_ov031_0223caec(var0);
+    DrawTextInBox_ov031_0223c980(textLayer, 8, 0x78, 0xf0, 0x1c, 2, 0x480, wideText);
+    MarkTextLayerForUpload_ov031_0223caec(textLayer);
 }

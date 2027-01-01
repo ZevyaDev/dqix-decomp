@@ -39,10 +39,10 @@ extern "C" void CancelBattleJoin_ov017_021b86f8(void* battleManager, int battleI
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" BattleJoinRecord_0207d7f4* GetBattleJoinTable_0207d78c(void);
 extern "C" void RemoveBattleJoinRecord_0207da7c(BattleJoinRecord_0207d7f4* battleJoinTable, unsigned short battleId);
-extern "C" void func_ov017_021a33e0(void* arg0, int arg1);
+extern "C" void DespawnZoneFieldMonstersAndResetSpawnTimer_ov017_021a33e0(void* gameResources, int zoneId);
 extern "C" void SetPartyMemberBattleId_02053f7c(PartyMember_02053f7c_3* member, unsigned short battleId, int isForced);
 extern "C" void LinkPartyFollowers_ov017_021907dc(int gameResources, int leaderIndex, int resumeFollowing, int updatePlayerControl, int clearFollowTrails);
-extern "C" void func_ov017_02197324(unsigned char* arg0, unsigned short arg1);
+extern "C" void RemoveRecentBattleId_ov017_02197324(unsigned char* gameResources, unsigned short battleId);
 
 // USA: HandleBattleReturnPacket_ov017_021c8c44
 extern "C" ARM void HandleBattleReturnPacket_ov017_021c8c44(int protagonistObjectIndex, Struct_ov017_021c8c44* packet, GameState* gameState, unsigned char* gameResources, void* wireless) {
@@ -91,7 +91,7 @@ extern "C" ARM void HandleBattleReturnPacket_ov017_021c8c44(int protagonistObjec
                 }
             }
             if (memberCount == 1 && memberIndicesInZone.memberIndices_0_[0] != 0) {
-                func_ov017_021a33e0(gameResources, zoneId);
+                DespawnZoneFieldMonstersAndResetSpawnTimer_ov017_021a33e0(gameResources, zoneId);
             }
         }
     }
@@ -111,5 +111,5 @@ extern "C" ARM void HandleBattleReturnPacket_ov017_021c8c44(int protagonistObjec
     }
 
     LinkPartyFollowers_ov017_021907dc((int)gameResources, protagonistObjectIndex, 1, 1, 1);
-    func_ov017_02197324(gameResources, fieldMonsterId);
+    RemoveRecentBattleId_ov017_02197324(gameResources, fieldMonsterId);
 }

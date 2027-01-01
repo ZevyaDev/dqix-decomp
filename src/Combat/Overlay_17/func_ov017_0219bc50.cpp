@@ -12,10 +12,10 @@ static const int kModel=0x34b8, kObject=0x34bc, kFields=0x51c;
 static const int kModel=0x36c8, kObject=0x36cc, kFields=0x56c;
 #endif
 
-// USA: func_ov017_0219bc50
-extern "C" ARM void func_ov017_0219bc50(unsigned char* arg0) {
-	((Model3D*)(*(unsigned char**)(arg0 + kModel)))->Clear();
-	((Object3D*)(*(void**)(arg0 + kObject)))->Initialize();
-	((SafeAllocator*)(arg0 + 0xb0))->Reset();
-	((TextureArena*)((struct TextureVRAMArea_0203d028*)(arg0 + kFields)))->Reset();
+// USA: UnloadCommonFieldResources_ov017_0219bc50
+extern "C" ARM void UnloadCommonFieldResources_ov017_0219bc50(unsigned char* gameResources) {
+	((Model3D*)(*(unsigned char**)(gameResources + kModel)))->Clear();
+	((Object3D*)(*(void**)(gameResources + kObject)))->Initialize();
+	((SafeAllocator*)(gameResources + 0xb0))->Reset();
+	((TextureArena*)((struct TextureVRAMArea_0203d028*)(gameResources + kFields)))->Reset();
 }

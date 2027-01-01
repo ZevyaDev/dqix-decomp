@@ -66,10 +66,10 @@ extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760* manager, i
 extern "C" void SetEquipMenuMode_ov005_0215792c(Struct_ov005_02153954* equipMenuUI, unsigned char mode);
 extern "C" void ChangeEquipMenuCategoryOrPageByTouch_ov005_02156658(Struct_ov005_02153954* equipMenuUI, int touchX, int touchY);
 extern "C" void func_ov005_021567ac(Struct_ov005_02153954* arg0, int arg1, int arg2);
-extern "C" void func_ov005_0215690c(Struct_ov005_02153954* arg0, int arg1, int arg2);
+extern "C" void PickUpEquippedItemOrChangeCategoryByTouch_ov005_0215690c(Struct_ov005_02153954* equipMenuUI, int touchX, int touchY);
 extern "C" void PlaceEquipMenuSelectionFrame_ov005_021579ec(Struct_ov005_02153954* equipMenuUI, unsigned int mode, unsigned char selectionIndex);
 extern "C" void MoveEquipMenuDraggedItemToTouch_ov005_02156e1c(Struct_ov005_02153954* equipMenuUI, int touchX, int touchY);
-extern "C" void func_ov005_02156ecc(Struct_ov005_02153954* arg0, int arg1, int arg2);
+extern "C" void DropEquipMenuDraggedItem_ov005_02156ecc(Struct_ov005_02153954* equipMenuUI, int touchX, int touchY);
 
 // USA: UpdateEquipMenuTouchInput_ov005_021562b8
 extern "C" ARM void UpdateEquipMenuTouchInput_ov005_021562b8(Struct_ov005_02153954* equipMenuUI) {
@@ -97,7 +97,7 @@ extern "C" ARM void UpdateEquipMenuTouchInput_ov005_021562b8(Struct_ov005_021539
         if (equipMenuUI->unknown_3dc0_ != -1)
             return;
         func_ov005_021567ac(equipMenuUI, touchX, touchY);
-        func_ov005_0215690c(equipMenuUI, touchX, touchY);
+        PickUpEquippedItemOrChangeCategoryByTouch_ov005_0215690c(equipMenuUI, touchX, touchY);
         if (touchX > 0x83 && touchY > 0x15 && touchY < 0x2e) {
             SetEquipMenuMode_ov005_0215792c(equipMenuUI, 3);
             equipMenuUI->selectionIndex_3dbb_ = equipMenuUI->unknown_3dbc_;
@@ -149,7 +149,7 @@ extern "C" ARM void UpdateEquipMenuTouchInput_ov005_021562b8(Struct_ov005_021539
             equipMenuUI->unknown_3e08_ = -1;
             equipMenuUI->unknown_3e0a_ = -1;
         }
-        func_ov005_02156ecc(equipMenuUI, touchX, touchY);
+        DropEquipMenuDraggedItem_ov005_02156ecc(equipMenuUI, touchX, touchY);
         ((SPRSprite*)((Struct_02012fa4*)equipMenuUI->unknown_3cf0_))->Release();
         equipMenuUI->unknown_3d78_ = -1;
         equipMenuUI->unknown_3dc0_ = -1;

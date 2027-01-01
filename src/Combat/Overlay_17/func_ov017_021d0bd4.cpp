@@ -7,8 +7,8 @@ extern "C" void func_ov017_0219558c(unsigned char* arg0, int arg1);
 
 struct LocalWireless_0202c1a4;
 extern "C" signed char GetOwnProtagonistObjectIndex_0202c1a4(struct LocalWireless_0202c1a4* wireless);
-extern "C" void func_ov017_021954c4(void* arg0, int arg1);
-extern "C" void func_ov017_0219541c(void* arg0, int arg1, char* arg2);
+extern "C" void ClearOldJoinAndMarkPlayerJoining_ov017_021954c4(void* gameResources, int joiningPlayerIndex);
+extern "C" void StoreJoinRequest_ov017_0219541c(void* gameResources, int joiningPlayerIndex, char* joinRequest);
 extern "C" void SetJoinPlayerPrepared_ov017_021afae8(unsigned char* joinTask, int senderIndex);
 extern "C" void SetJoinPlayerStatesApplied_ov017_021afafc(unsigned char* joinTask, int senderIndex);
 extern "C" void func_ov017_021afb10(void* arg0);
@@ -41,12 +41,12 @@ extern "C" ARM void HandleJoinLeaveProgressPacket_ov017_021d0bd4(int senderIndex
     unsigned char* joinTask = *(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021d0bd4_2864);
     switch (packet->progressCode_4_) {
     case 0: {
-        func_ov017_021954c4(gameResources, packet->joiningPlayerIndex_6_);
+        ClearOldJoinAndMarkPlayerJoining_ov017_021954c4(gameResources, packet->joiningPlayerIndex_6_);
         Struct_ov017_021d0bd4 joinRequest;
         joinRequest.joiningPlayerIndex_0_ = packet->joiningPlayerIndex_6_;
         joinRequest.memberCount_1_ = 1;
         strcpy(joinRequest.joiningPlayerName_2_, packet->joiningPlayerName_8_);
-        func_ov017_0219541c(gameResources, packet->joiningPlayerIndex_6_, (char*)&joinRequest);
+        StoreJoinRequest_ov017_0219541c(gameResources, packet->joiningPlayerIndex_6_, (char*)&joinRequest);
         unsigned char* storedName = gameResources + Enum_ov017_021d0bd4_860 + 0x4000 + packet->joiningPlayerIndex_6_ * Enum_ov017_021d0bd4_48;
         if (storedName == 0) break;
 #if defined(jpn)

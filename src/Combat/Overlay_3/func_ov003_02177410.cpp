@@ -29,7 +29,7 @@ extern "C" void CapitalizeMenuLayoutText_020805f4(void* menuLayout, int textId);
 extern "C" void OpenMenuLayoutWindow_020813ec(void* menuLayout, int windowId);
 
 struct Struct_ov003_0217faa4 {
-    unsigned char unknown_0_[8];
+    unsigned char recordIndices_0_[8];
 };
 extern Struct_ov003_0217faa4 gEquipmentListEntryIndices_ov003_0217faa4;
 
@@ -60,48 +60,48 @@ struct Struct_ov003_02177410_4 {
     signed char memberIndex_1043_;
 };
 
-// USA: func_ov003_02177410
-extern "C" ARM void func_ov003_02177410(Struct_ov003_02177410_4* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    struct MenuLayout_0207fdcc_2* var1 = arg0->pMenuLayout_89c_;
-    ShowMenuLayoutWindow_02080c20(var1, 0xe);
-    SetMenuLayoutWindowPalette_02080c68(var1, 0xe, 0);
+// USA: ShowShopMemberEquipment_ov003_02177410
+extern "C" ARM void ShowShopMemberEquipment_ov003_02177410(Struct_ov003_02177410_4* shop) {
+    GameState* gameState = GameState::GetInstance();
+    struct MenuLayout_0207fdcc_2* menuLayout = shop->pMenuLayout_89c_;
+    ShowMenuLayoutWindow_02080c20(menuLayout, 0xe);
+    SetMenuLayoutWindowPalette_02080c68(menuLayout, 0xe, 0);
 
-    Struct_ov003_02177410_3* var2 = (Struct_ov003_02177410_3*)GetPartyMemberBaseByIndex_0200ff1c(var0, arg0->memberIndex_1043_);
-    if (var2 == NULL) {
+    Struct_ov003_02177410_3* partyMember = (Struct_ov003_02177410_3*)GetPartyMemberBaseByIndex_0200ff1c(gameState, shop->memberIndex_1043_);
+    if (partyMember == NULL) {
         return;
     }
 
-    Struct_ov003_0217faa4 var3 = gEquipmentListEntryIndices_ov003_0217faa4;
+    Struct_ov003_0217faa4 recordIndices = gEquipmentListEntryIndices_ov003_0217faa4;
 #if !defined(jpn)
-    int var4 = (int)FindMenuLayoutString_02081214((struct MenuLayout_02081214*)var1, 0x14);
+    int noEquipmentText = (int)FindMenuLayoutString_02081214((struct MenuLayout_02081214*)menuLayout, 0x14);
 #endif
-    for (short var5 = 0; var5 < 8; var5++) {
-        short var6 = var5 + 0x68;
+    for (short i = 0; i < 8; i++) {
+        short textId = i + 0x68;
 #if defined(jpn)
-        int var7 = (int)data_ov003_0217ece0;
+        int rowText = (int)data_ov003_0217ece0;
 #else
-        int var7 = var4;
+        int rowText = noEquipmentText;
 #endif
-        int var8 = 3;
-        unsigned char var9 = var3.unknown_0_[var5];
-        if (var9 != 0xff) {
-            Struct_ov003_02177410* var10 = &var2->pPartyMemberData_150_->equipment_194_[var9];
-            if (var10 == NULL) {
+        int color = 3;
+        unsigned char recordIndex = recordIndices.recordIndices_0_[i];
+        if (recordIndex != 0xff) {
+            Struct_ov003_02177410* equippedItem = &partyMember->pPartyMemberData_150_->equipment_194_[recordIndex];
+            if (equippedItem == NULL) {
                 continue;
             }
-            if (var10->itemId_18_ > 0 && var10->category_8_0_ != 0xb) {
-                var7 = var10->pName_4_;
-                var8 = 0xf;
+            if (equippedItem->itemId_18_ > 0 && equippedItem->category_8_0_ != 0xb) {
+                rowText = equippedItem->pName_4_;
+                color = 0xf;
             }
         }
-        SetMenuLayoutTextOffsetX_0208077c(var1, var6, Enum_ov003_02177410_13);
-        SetMenuLayoutTextColor_02080cc0((struct MenuLayout_02080cc0*)var1, var6, var8);
-        SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c*)var1, var6, var7);
+        SetMenuLayoutTextOffsetX_0208077c(menuLayout, textId, Enum_ov003_02177410_13);
+        SetMenuLayoutTextColor_02080cc0((struct MenuLayout_02080cc0*)menuLayout, textId, color);
+        SetMenuLayoutTextString_02080f8c((struct MenuLayout_02080f8c*)menuLayout, textId, rowText);
 #if !defined(jpn)
-        CapitalizeMenuLayoutText_020805f4(var1, var6);
+        CapitalizeMenuLayoutText_020805f4(menuLayout, textId);
 #endif
     }
 
-    OpenMenuLayoutWindow_020813ec(var1, 0xe);
+    OpenMenuLayoutWindow_020813ec(menuLayout, 0xe);
 }

@@ -13,10 +13,10 @@ struct Struct_ov025_021ef988_7 {
 };
 extern Struct_ov025_021ef988_7 data_ov025_021ef988;
 
-extern "C" void func_ov025_021e8b6c(void* arg0);
+extern "C" void ResetCurrentBACTResourceLevel_ov025_021e8b6c(void* bactResources);
 
 // USA: func_ov025_021e4ee4
 extern "C" ARM int func_ov025_021e4ee4(void) {
-    func_ov025_021e8b6c(data_ov025_021ef988.pBACTState_c_);
+    ResetCurrentBACTResourceLevel_ov025_021e8b6c(data_ov025_021ef988.pBACTState_c_);
     return 1;
 }

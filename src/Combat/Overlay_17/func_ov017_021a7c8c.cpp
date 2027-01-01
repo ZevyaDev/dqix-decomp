@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_ov017_021a7c8c
-extern "C" ARM void *func_ov017_021a7c8c(void *arg0) {
-	return (char*)arg0 + 0xc;
+// USA: GetBattleRequestFromTask_ov017_021a7c8c
+extern "C" ARM void *GetBattleRequestFromTask_ov017_021a7c8c(void *task) {
+	return (char*)task + 0xc;
 }

@@ -40,9 +40,9 @@ extern "C" Struct_0207da94* GetBattleJoinTable_0207d78c(void);
 extern "C" void ClearVoiceOfVocationFlags_ov017_0218d500(void* gameResources);
 extern "C" void RemoveMemberFromBattleJoinTable_0207da94(Struct_0207da94* record, int memberIndex);
 extern "C" Struct_020e3544* GetWirelessLockTable_020e2ff8(void);
-extern "C" void func_020e3544(Struct_020e3544* arg0, int arg1);
+extern "C" void ResetWirelessLocksOfOwner_020e3544(Struct_020e3544* locks, int ownerObjectIndex);
 extern "C" Struct_020e3b08* GetEventSyncTable_020e3808(void);
-extern "C" void func_020e3b08(Struct_020e3b08* arg0, int arg1);
+extern "C" void RemovePlayerFromEventSyncTable_020e3b08(Struct_020e3b08* entry, int protagonistObjectIndex);
 extern "C" int IsFieldMonsterSummonedByMember_0207959c(Struct_0207959c* monster, int memberIndex);
 extern "C" void ClearFieldMonsterSummoner_0207958c(Struct_0207958c* monster);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
@@ -121,7 +121,7 @@ extern "C" ARM void RemovePlayerFromSession_ov017_021905b8(GameResources* gameRe
         }
     }
 
-    func_020e3544(GetWirelessLockTable_020e2ff8(), playerIndex);
+    ResetWirelessLocksOfOwner_020e3544(GetWirelessLockTable_020e2ff8(), playerIndex);
 
     Struct_ov017_021905b8_3* battleManager = (Struct_ov017_021905b8_3*)gameResources->unknown_ptr_3718;
     if (battleManager->isQueued_2_ != 0) {
@@ -151,5 +151,5 @@ extern "C" ARM void RemovePlayerFromSession_ov017_021905b8(GameResources* gameRe
         }
     }
 
-    func_020e3b08(GetEventSyncTable_020e3808(), playerIndex);
+    RemovePlayerFromEventSyncTable_020e3b08(GetEventSyncTable_020e3808(), playerIndex);
 }

@@ -47,7 +47,7 @@ extern "C" void ResetMessageWindow_02043204(char *window);
 extern "C" void LoadEnemyAppearanceModel_ov003_0217c974(Struct_ov003_0217bf78_2 *legacyBossMapGift);
 extern "C" void SetCameraOrbitFromArray_0202e694(void *camera, int *orbit);
 extern "C" void SetGameObjectByIndex_0200fd38(GameState *gameState, int index, GameObject *object);
-extern "C" void func_ov003_0217ca84(Struct_ov003_0217bf78_2 *arg0, unsigned short arg1);
+extern "C" void FillEnemyAppearanceModelPalette_ov003_0217ca84(Struct_ov003_0217bf78_2 *legacyBossMapGift, unsigned short color);
 extern "C" void ClearSubBG1_020a64e8(void);
 extern "C" void Set3DClearColorAndDepth_020c5588(int color, int alpha, int depth, int polygonId, int isFogEnabled);
 extern "C" int SetMainScreenOnTop_ov003_0217c2a0(int isOnTop);
@@ -96,7 +96,7 @@ extern "C" ARM void SetUpEnemyAppearance_ov003_0217bf78(Struct_ov003_0217bf78_2 
         sceneCamera->target_10_       = data_ov003_02180ce0;
         SetCameraOrbitFromArray_0202e694(sceneCamera, data_ov003_02180cec);
         SetGameObjectByIndex_0200fd38(sceneGameState, 0xa0, (GameObject *) legacyBossMapGift->enemyModel_80_);
-        func_ov003_0217ca84(legacyBossMapGift, 0);
+        FillEnemyAppearanceModelPalette_ov003_0217ca84(legacyBossMapGift, 0);
         legacyBossMapGift->step_141_++;
     } else if (legacyBossMapGift->step_141_ == 2) {
         if (!backgroundLoader->GetTaskStatus(legacyBossMapGift->enemyAppearanceBGLoadTaskId_134_)) return;

@@ -14,20 +14,20 @@ struct Struct_ov017_021d27a0 {
 };
 
 struct Struct_ov017_021d27a0_2 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
-    Struct_ov017_021d27a0 unknown_4_;
+    Struct_ov017_021d27a0 body_4_;
     unsigned char unknown_7_[13];
 };
 
-// USA: func_ov017_021d27a0
-extern "C" ARM void func_ov017_021d27a0(int arg0, int arg1, int arg2) {
-    Struct_ov017_021d27a0_2 var0;
-    void* var1 = func_0202ae24();
-    var0.unknown_0_ = 0x22;
-    Struct_ov017_021d27a0* var2 = &var0.unknown_4_;
-    var2->messageKind_0_ = arg0;
-    var2->casterIndex_1_ = arg1;
-    var2->targetIndex_2_ = arg2;
-    QueueOutgoingPacket_0205e330(var1, &var0, 0);
+// USA: SendBenedictionMessage_ov017_021d27a0
+extern "C" ARM void SendBenedictionMessage_ov017_021d27a0(int messageKind, int casterIndex, int targetIndex) {
+    Struct_ov017_021d27a0_2 packet;
+    void* packetQueue = func_0202ae24();
+    packet.kind_0_ = 0x22;
+    Struct_ov017_021d27a0* body = &packet.body_4_;
+    body->messageKind_0_ = messageKind;
+    body->casterIndex_1_ = casterIndex;
+    body->targetIndex_2_ = targetIndex;
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

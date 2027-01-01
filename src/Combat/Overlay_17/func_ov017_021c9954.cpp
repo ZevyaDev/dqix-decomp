@@ -74,7 +74,7 @@ extern "C" void AttachPartyMemberWeapon_ov017_021917f0(int memberIndex, int isHe
 extern "C" Struct_ov017_021c9954* FindFieldMonsterById_ov017_021a278c(void* gameResources, int fieldMonsterId);
 extern "C" void ClearPartyBattleId_ov017_021c98f4(int battleId, int isForced);
 extern "C" void SetFieldMonsterState_02076ccc(void* monster, int state);
-extern "C" Struct_ov017_021c9954_4* func_ov017_021a7c8c(void* arg0);
+extern "C" Struct_ov017_021c9954_4* GetBattleRequestFromTask_ov017_021a7c8c(void* task);
 extern "C" void func_ov017_021a7c1c(unsigned char* arg0);
 
 // USA: EndBattle_ov017_021c9954
@@ -113,7 +113,7 @@ extern "C" ARM void EndBattle_ov017_021c9954(int battleId, int arg1, int isField
 
     Struct_ov017_021c9954_5* battleRequestTask = gameResources->pBattleRequestTask_3b98_;
     if (battleRequestTask->isQueued_2_ != 0) {
-        Struct_ov017_021c9954_4* request = func_ov017_021a7c8c(battleRequestTask);
+        Struct_ov017_021c9954_4* request = GetBattleRequestFromTask_ov017_021a7c8c(battleRequestTask);
         if (request->battleId_4_ == battleId) {
             func_ov017_021a7c1c((unsigned char*)battleRequestTask);
         }

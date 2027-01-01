@@ -25,7 +25,7 @@ extern "C" void func_ov004_0216dcf0(void* arg0);
 extern "C" void DrawInnReceptionSaveIcon_ov003_0216ddfc(void* reception);
 extern "C" void DrawGuestList_ov003_0217019c(void* guestList);
 extern "C" void DrawInnWindows_ov003_0215ca1c(void* inn);
-extern "C" void func_ov003_02173ea8(unsigned char* arg0);
+extern "C" void DrawCanvassingScreen2D_ov003_02173ea8(unsigned char* canvassingScreen);
 
 // USA: DrawInnReception2D_ov003_0216d468
 extern "C" ARM void DrawInnReception2D_ov003_0216d468(void* reception) {
@@ -60,9 +60,9 @@ extern "C" ARM void DrawInnReception2D_ov003_0216d468(void* reception) {
     }
     if (state == 5 && *(short*)(receptionBytes + 6) == 6) {
 #if defined(jpn)
-        func_ov003_02173ea8((unsigned char*)(receptionBytes + 0xda0));
+        DrawCanvassingScreen2D_ov003_02173ea8((unsigned char*)(receptionBytes + 0xda0));
 #else
-        func_ov003_02173ea8((unsigned char*)(receptionBytes + 0x31c + 0xc00));
+        DrawCanvassingScreen2D_ov003_02173ea8((unsigned char*)(receptionBytes + 0x31c + 0xc00));
 #endif
     }
 }

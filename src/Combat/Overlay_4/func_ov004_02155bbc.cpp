@@ -40,8 +40,8 @@ public:
     virtual void* inline_ov004_02155bbc_60();
 };
 
-struct Struct_ov004_021549e4 { void* unknown_0_; };
-extern "C" short func_ov023_021e1da4(struct Struct_ov004_021549e4* arg0, int arg1);
+struct Struct_ov004_021549e4 { void* pFirstSortEntry_0_; };
+extern "C" short FindItemSortListEntryIndex_ov023_021e1da4(struct Struct_ov004_021549e4* sortList, int itemId);
 
 struct MenuGrid_ov004_021549e4_5;
 extern "C" void SetMenuGridCursorIndex_ov023_021f9bdc(struct MenuGrid_ov004_021549e4_5* grid, int index);
@@ -69,7 +69,7 @@ extern "C" ARM int ToggleItemListSortOrder_ov004_02155bbc(void* menu) {
     void* sortList = ((Struct_ov004_02155bbc*)sortListObject)->inline_ov004_02155bbc_60();
     if (!sortList) return 0;
 
-    short sortedIndex = func_ov023_021e1da4((struct Struct_ov004_021549e4*)sortList, *(short*)((char*)selectedItem + 0x18));
+    short sortedIndex = FindItemSortListEntryIndex_ov023_021e1da4((struct Struct_ov004_021549e4*)sortList, *(short*)((char*)selectedItem + 0x18));
     if (sortedIndex < 0) return 0;
 
     void* gridObjectList = GetMenuObjectList_ov011_021849c8(menu);

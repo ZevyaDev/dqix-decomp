@@ -3,8 +3,8 @@
 extern "C" int AreKeysPressed_ov031_0223d354(int);
 extern "C" void SetButtonBarChoice_ov031_02222e20(int);
 
-// USA: func_ov031_02228730
-extern "C" ARM void func_ov031_02228730(void) {
+// USA: HandleWifiEraseConfirmationPageInput_ov031_02228730
+extern "C" ARM void HandleWifiEraseConfirmationPageInput_ov031_02228730(void) {
 	if (AreKeysPressed_ov031_0223d354(1)) {
 		SetButtonBarChoice_ov031_02222e20(1);
 	}

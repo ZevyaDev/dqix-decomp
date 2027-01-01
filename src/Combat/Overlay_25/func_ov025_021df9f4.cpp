@@ -16,28 +16,28 @@ extern "C" int CanTurnInIdlePose_02049ec0(unsigned char*);
 extern "C" int IsCombatantFacingFixed_02048c10(unsigned char*);
 extern "C" int IsCombatantShownIncapacitated_02048c68(unsigned char*);
 
-// USA: func_ov025_021df9f4
-extern "C" ARM int func_ov025_021df9f4(GameObject* arg0) {
-    if (arg0 == 0) {
+// USA: CanCombatantTurn_ov025_021df9f4
+extern "C" ARM int CanCombatantTurn_ov025_021df9f4(GameObject* combatant) {
+    if (combatant == 0) {
         return 0;
     }
-    int var0 = 0;
-    if (arg0->obj3D_.IsVisible() && CanTurnInIdlePose_02049ec0((unsigned char*)arg0) &&
-        !IsCombatantFacingFixed_02048c10((unsigned char*)arg0)) {
-        if (!IsCombatantShownIncapacitated_02048c68((unsigned char*)arg0)) {
-            var0 = 1;
+    int isTurnAllowed = 0;
+    if (combatant->obj3D_.IsVisible() && CanTurnInIdlePose_02049ec0((unsigned char*)combatant) &&
+        !IsCombatantFacingFixed_02048c10((unsigned char*)combatant)) {
+        if (!IsCombatantShownIncapacitated_02048c68((unsigned char*)combatant)) {
+            isTurnAllowed = 1;
         }
     }
-    bool var1 = false;
-    if (arg0->obj3D_.unknown_4_ >= 0 && arg0->obj3D_.unknown_4_ <= 3) {
-        var1 = true;
+    bool isPartyMember = false;
+    if (combatant->obj3D_.unknown_4_ >= 0 && combatant->obj3D_.unknown_4_ <= 3) {
+        isPartyMember = true;
     }
-    if (var1) {
-        GameState* var2 = GameState::GetInstance();
-        Struct_ov025_021df9f4* var3 = (Struct_ov025_021df9f4*)GetPartyMemberBaseByIndex_0200ff1c(var2, arg0->obj3D_.unknown_4_);
-        if (var3 != 0 && ((var3->memberFlags_18c_ & 1) || var3->animationIndex_c0_ == 8)) {
-            var0 = 0;
+    if (isPartyMember) {
+        GameState* gameState = GameState::GetInstance();
+        Struct_ov025_021df9f4* partyMember = (Struct_ov025_021df9f4*)GetPartyMemberBaseByIndex_0200ff1c(gameState, combatant->obj3D_.unknown_4_);
+        if (partyMember != 0 && ((partyMember->memberFlags_18c_ & 1) || partyMember->animationIndex_c0_ == 8)) {
+            isTurnAllowed = 0;
         }
     }
-    return var0;
+    return isTurnAllowed;
 }

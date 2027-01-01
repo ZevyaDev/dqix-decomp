@@ -3,15 +3,15 @@
 struct Struct_ov028_021d98b8 {
     float scrollSpeed_0_;
     unsigned int pLines_4_;
-    unsigned short unknown_8_;
+    unsigned short lineCount_8_;
     unsigned short maxLineCount_a_;
 };
 
-// USA: func_ov028_021d98b8
-extern "C" ARM Struct_ov028_021d98b8* func_ov028_021d98b8(Struct_ov028_021d98b8* arg0) {
-    arg0->pLines_4_ = 0;
-    arg0->unknown_8_ = 0;
-    arg0->maxLineCount_a_ = 0;
-    arg0->scrollSpeed_0_ = 1.0f;
-    return arg0;
+// USA: ResetStaffRollLineList_ov028_021d98b8
+extern "C" ARM Struct_ov028_021d98b8* ResetStaffRollLineList_ov028_021d98b8(Struct_ov028_021d98b8* lineList) {
+    lineList->pLines_4_ = 0;
+    lineList->lineCount_8_ = 0;
+    lineList->maxLineCount_a_ = 0;
+    lineList->scrollSpeed_0_ = 1.0f;
+    return lineList;
 }

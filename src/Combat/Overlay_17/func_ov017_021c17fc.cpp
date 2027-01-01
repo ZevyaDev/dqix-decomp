@@ -29,12 +29,12 @@ extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigne
 extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
 extern "C" void func_020a1df8(int overlayEntry);
 extern "C" void PushSubOverlay_020a1ef0(int subOverlayEntry);
-extern "C" void func_ov012_021843d4(void* arg0);
+extern "C" void InitProfileMenu_ov012_021843d4(void* profileMenu);
 extern "C" void AllocateProfileMenuBuffers_ov012_02184884(void* profileMenu, SafeAllocator* allocator);
 extern "C" int UpdateProfileMenu_ov012_02184acc(void* profileMenu, unsigned int ticks);
 extern "C" void CloseProfileMenu_ov012_02185af0(void* profileMenu);
 extern "C" void RestartMapDisplay_020dc2d0(int modeOverride);
-extern "C" void func_ov017_021a5530(char* arg0);
+extern "C" void OpenFieldMenu_ov017_021a5530(char* gameResources);
 extern "C" void QueueInnReceptionTask_ov017_0218d77c(GameResources* gameResources, int entryMode);
 extern AllocatorUnion gMainHeap_02114e20;
 
@@ -85,7 +85,7 @@ extern "C" ARM void UpdateProfileSettingsTask_ov017_021c17fc(Struct_ov017_021c17
         LoadOverlay_020a1940(OVERLAY_ID(12));
         PushSubOverlay_020a1ef0(1);
         task->pProfileMenu_20_ = (Struct_ov017_021c17fc*)task->allocator_8_.Allocate(Enum_ov017_021c17fc_5312);
-        func_ov012_021843d4(task->pProfileMenu_20_);
+        InitProfileMenu_ov012_021843d4(task->pProfileMenu_20_);
         AllocateProfileMenuBuffers_ov012_02184884(task->pProfileMenu_20_, &task->allocator_8_);
         task->step_1c_++;
         return;
@@ -114,7 +114,7 @@ extern "C" ARM void UpdateProfileSettingsTask_ov017_021c17fc(Struct_ov017_021c17
             ClearCameraFlags_020a28b0(camera, 3);
             ClearFlags04(gameResources, 0xc0);
         } else {
-            func_ov017_021a5530((char*)gameResources);
+            OpenFieldMenu_ov017_021a5530((char*)gameResources);
         }
     } else {
         QueueInnReceptionTask_ov017_0218d77c(gameResources, 1);

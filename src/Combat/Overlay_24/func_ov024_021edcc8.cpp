@@ -34,27 +34,27 @@ struct Struct_ov024_021edcc8_2 {
 
 struct Struct_ov024_021edcc8 { int pBattle_0_; };
 
-// USA: func_ov024_021edcc8
-extern "C" ARM int func_ov024_021edcc8(struct Struct_ov024_021edcc8* arg0, int arg1) {
-	GameObject* var0 = GetCombatantByID(arg0->pBattle_0_, arg1);
-	if (!var0) return 0;
-	if (IsAsleep_020882f8((unsigned char*)var0->currentStats_)) return 1;
-	if (IsConfused_ov024_021de25c((struct Struct_ov024_021de124*)var0)) return 1;
-	if (IsParalysed_ov024_021da9b0((struct Struct_ov024_021da670_7*)var0)) return 1;
-	if (IsInactive_ov024_021da9c8((struct Struct_ov024_021da670_8*)var0)) return 1;
-	if (IsPoisoned_020885b4((struct Struct_020885b4*)var0->currentStats_)) return 1;
-	if (IsEnvenomated_02088514((struct Struct_02088514*)var0->currentStats_)) return 1;
-	if (IsDazzled_ov024_021df6ec((struct Struct_ov024_021df454_2*)var0)) return 1;
-	if (IsSpellcastingBlocked_ov024_021dd010((struct Struct_ov024_021dced0_2*)var0)) return 1;
-	struct Struct_ov024_021edcc8_2* var1 = (struct Struct_ov024_021edcc8_2*)var0->currentStats_;
-	if (var1->attackBuff_58_0_ < 0) return 1;
-	if (var1->defenseBuff_58_3_ < 0) return 1;
-	if (var1->agilityBuff_58_6_ < 0) return 1;
-	if (var1->charmBuff_59_1_ < 0) return 1;
-	if (var1->magicalMightBuff_59_4_ < 0) return 1;
-	if (var1->magicalMendingBuff_59_7_ < 0) return 1;
-	if (var1->spellResistanceBuff_5a_2_ < 0) return 1;
-	if (var1->breathResistanceBuff_5a_5_ < 0) return 1;
-	if (var1->evasionBuff_5b_3_ < 0) return 1;
-	return var1->blockChanceBuff_5b_0_ < 0;
+// USA: HasAilmentOrDebuff_ov024_021edcc8
+extern "C" ARM int HasAilmentOrDebuff_ov024_021edcc8(struct Struct_ov024_021edcc8* targetSelector, int combatantIndex) {
+	GameObject* combatant = GetCombatantByID(targetSelector->pBattle_0_, combatantIndex);
+	if (!combatant) return 0;
+	if (IsAsleep_020882f8((unsigned char*)combatant->currentStats_)) return 1;
+	if (IsConfused_ov024_021de25c((struct Struct_ov024_021de124*)combatant)) return 1;
+	if (IsParalysed_ov024_021da9b0((struct Struct_ov024_021da670_7*)combatant)) return 1;
+	if (IsInactive_ov024_021da9c8((struct Struct_ov024_021da670_8*)combatant)) return 1;
+	if (IsPoisoned_020885b4((struct Struct_020885b4*)combatant->currentStats_)) return 1;
+	if (IsEnvenomated_02088514((struct Struct_02088514*)combatant->currentStats_)) return 1;
+	if (IsDazzled_ov024_021df6ec((struct Struct_ov024_021df454_2*)combatant)) return 1;
+	if (IsSpellcastingBlocked_ov024_021dd010((struct Struct_ov024_021dced0_2*)combatant)) return 1;
+	struct Struct_ov024_021edcc8_2* currentStats = (struct Struct_ov024_021edcc8_2*)combatant->currentStats_;
+	if (currentStats->attackBuff_58_0_ < 0) return 1;
+	if (currentStats->defenseBuff_58_3_ < 0) return 1;
+	if (currentStats->agilityBuff_58_6_ < 0) return 1;
+	if (currentStats->charmBuff_59_1_ < 0) return 1;
+	if (currentStats->magicalMightBuff_59_4_ < 0) return 1;
+	if (currentStats->magicalMendingBuff_59_7_ < 0) return 1;
+	if (currentStats->spellResistanceBuff_5a_2_ < 0) return 1;
+	if (currentStats->breathResistanceBuff_5a_5_ < 0) return 1;
+	if (currentStats->evasionBuff_5b_3_ < 0) return 1;
+	return currentStats->blockChanceBuff_5b_0_ < 0;
 }
