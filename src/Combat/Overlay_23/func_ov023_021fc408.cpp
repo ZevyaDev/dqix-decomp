@@ -13,7 +13,7 @@ struct Struct_ov004_0216b120 {
     unsigned short y_28_;
     unsigned short width_2a_;
     unsigned short height_2c_;
-    unsigned char unknown_2e_;
+    unsigned char colorIndex_2e_;
 };
 
 extern "C" void InitMenuObjectBase_ov023_021f6ed8(void*);
@@ -30,6 +30,6 @@ extern "C" ARM int func_ov023_021fc408(struct Struct_ov004_0216b120* arg0, int a
     arg0->y_28_ = arg6;
     arg0->width_2a_ = arg7;
     arg0->height_2c_ = arg8;
-    arg0->unknown_2e_ = arg9;
+    arg0->colorIndex_2e_ = arg9;
     return 1;
 }

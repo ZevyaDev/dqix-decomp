@@ -15,7 +15,7 @@ struct Struct_020bdce8 {
 extern "C" Struct_020bdce8* func_020bd710(int arg0);
 extern "C" int func_020bddec(int arg0, int arg1, int arg2, int arg3, int* arg4);
 extern "C" int func_020bde70(int arg0, int arg1, int arg2, int arg3, int* arg4);
-extern "C" int func_020bded0(int arg0, int arg1, int arg2, int arg3, int* arg4);
+extern "C" int LoadSoundRecordWithLinkedFiles_020bded0(int recordIndex, int loadFlags, int heap, int isLoadedAddressStored, int* outLoadedAddress);
 extern "C" int func_020be010(int, unsigned int, int, int, int*);
 
 // USA: func_020bdce8
@@ -46,7 +46,7 @@ extern "C" ARM int func_020bdce8(int arg0, int arg1) {
                 if (var7 != 0) return var7;
                 break;
             case 1:
-                var7 = func_020bded0(var6->recordIndex_4_, var6->loadFlags_1_, arg1, 1, var3);
+                var7 = LoadSoundRecordWithLinkedFiles_020bded0(var6->recordIndex_4_, var6->loadFlags_1_, arg1, 1, var3);
                 if (var7 != 0) return var7;
                 break;
             case 2:

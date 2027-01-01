@@ -16,37 +16,37 @@ extern "C" struct NPC_0203dce4* GetNPCByIndex_0203dce4(struct NPCManager_0203dce
 struct Struct_ov001_02165880_10 { void* unknown_0_; char* pEventObjectSlots_4_; };
 extern Struct_ov001_02165880_10 data_ov001_02165880;
 
-// USA: func_ov001_0215bdd0
-extern "C" ARM int func_ov001_0215bdd0(char* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    int var1;
-    int var2 = GetScriptValueAsInt_ov017_021d60f4(arg0);
-    var1 = GetScriptValueAsInt_ov017_021d60f4(arg0 + 0x8);
-    int var3 = GetScriptValueAsInt_ov017_021d60f4(arg0 + 0x10);
-    var1 = ResolveEventObjectIndex_ov001_0215ad2c(var1);
+// USA: RunSetEventObjectSlotScriptCommand_ov001_0215bdd0
+extern "C" ARM int RunSetEventObjectSlotScriptCommand_ov001_0215bdd0(char* args) {
+    GameState* gameState = GameState::GetInstance();
+    int objectIndex;
+    int actorIndex = GetScriptValueAsInt_ov017_021d60f4(args);
+    objectIndex = GetScriptValueAsInt_ov017_021d60f4(args + 0x8);
+    int objectType = GetScriptValueAsInt_ov017_021d60f4(args + 0x10);
+    objectIndex = ResolveEventObjectIndex_ov001_0215ad2c(objectIndex);
 
-    ResetEventObjectSlot_ov001_0215acb4(data_ov001_02165880.pEventObjectSlots_4_ + (var2 << 4));
+    ResetEventObjectSlot_ov001_0215acb4(data_ov001_02165880.pEventObjectSlots_4_ + (actorIndex << 4));
 
-    if (var3 == 0 || var3 == 1 || (unsigned)(var3 - 4) <= 1) {
-        GameObject* var4 = NULL;
-        if (var3 == 0) {
-            var4 = var0->GetGameObjectByIndex(GetProtagonistObjectIndex_020100a8(var0));
-        } else if (var3 == 1) {
-            var4 = var0->GetGameObjectByIndex(var1);
-        } else if (var3 == 4) {
-            var4 = var0->GetGameObjectByIndex(0);
-        } else if (var3 == 5) {
-            var4 = var0->GetGameObjectByIndex(var1);
+    if (objectType == 0 || objectType == 1 || (unsigned)(objectType - 4) <= 1) {
+        GameObject* object = NULL;
+        if (objectType == 0) {
+            object = gameState->GetGameObjectByIndex(GetProtagonistObjectIndex_020100a8(gameState));
+        } else if (objectType == 1) {
+            object = gameState->GetGameObjectByIndex(objectIndex);
+        } else if (objectType == 4) {
+            object = gameState->GetGameObjectByIndex(0);
+        } else if (objectType == 5) {
+            object = gameState->GetGameObjectByIndex(objectIndex);
         }
-        if (var4 == NULL) return 0;
-        return SetEventObjectSlotObject_ov001_02164214(data_ov001_02165880.pEventObjectSlots_4_, var2, var3, var1, (int)var4);
+        if (object == NULL) return 0;
+        return SetEventObjectSlotObject_ov001_02164214(data_ov001_02165880.pEventObjectSlots_4_, actorIndex, objectType, objectIndex, (int)object);
     }
 
-    if (var3 == 2 || var3 == 6) {
-        struct NPC_0203dce4* var5 = GetNPCByIndex_0203dce4((struct NPCManager_0203dce4_2*)GetNPCManager_0203cf4c(), var1);
-        if (var5 == NULL) return 0;
-        var5->flags_0_ |= 0x10000;
-        return SetEventObjectSlotNPC_ov001_02164248(data_ov001_02165880.pEventObjectSlots_4_, var2, var3, var1, (int)var5);
+    if (objectType == 2 || objectType == 6) {
+        struct NPC_0203dce4* npc = GetNPCByIndex_0203dce4((struct NPCManager_0203dce4_2*)GetNPCManager_0203cf4c(), objectIndex);
+        if (npc == NULL) return 0;
+        npc->flags_0_ |= 0x10000;
+        return SetEventObjectSlotNPC_ov001_02164248(data_ov001_02165880.pEventObjectSlots_4_, actorIndex, objectType, objectIndex, (int)npc);
     }
     return 0;
 }

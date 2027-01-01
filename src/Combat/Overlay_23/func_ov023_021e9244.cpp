@@ -11,11 +11,11 @@ struct Struct_ov023_021e9244 {
 struct Struct_0209ffe0;
 extern "C" void AppendSelectionScriptId_0209ffe0(Struct_0209ffe0*, short);
 
-// USA: func_ov023_021e9244
-extern "C" ARM int func_ov023_021e9244(void* arg0) {
-	struct Struct_ov023_021e9244* var0 = (struct Struct_ov023_021e9244*)GetSelectionScript_0209fe8c();
-	if (var0 != NULL) {
-		AppendSelectionScriptId_0209ffe0((Struct_0209ffe0*)var0, GetScriptValueAsInt_ov017_021d60f4(arg0));
+// USA: AppendSelectionScriptIdFromScript_ov023_021e9244
+extern "C" ARM int AppendSelectionScriptIdFromScript_ov023_021e9244(void* params) {
+	struct Struct_ov023_021e9244* selectionScript = (struct Struct_ov023_021e9244*)GetSelectionScript_0209fe8c();
+	if (selectionScript != NULL) {
+		AppendSelectionScriptId_0209ffe0((Struct_0209ffe0*)selectionScript, GetScriptValueAsInt_ov017_021d60f4(params));
 	}
 	return 1;
 }

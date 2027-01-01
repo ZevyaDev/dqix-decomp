@@ -8,13 +8,13 @@ extern "C" void* QueueCameraEyeCommand_ov001_02158efc(void* cameraCommandPlayer,
 struct Struct_ov001_02165880_20 { char unknown_0_[0x24]; void* pCameraCommandPlayer_24_; };
 extern Struct_ov001_02165880_20 data_ov001_02165880;
 
-// USA: func_ov001_0215d19c
-extern "C" ARM int func_ov001_0215d19c(void* arg0) {
-    Struct_ov001_02158efc var0;
-    memset(&var0, 0, 0xc);
-    var0.x_0_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110(arg0));
-    var0.y_4_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x8));
-    var0.z_8_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x10));
-    QueueCameraEyeCommand_ov001_02158efc(data_ov001_02165880.pCameraCommandPlayer_24_, var0);
+// USA: RunSetCameraEyeScriptCommand_ov001_0215d19c
+extern "C" ARM int RunSetCameraEyeScriptCommand_ov001_0215d19c(void* args) {
+    Struct_ov001_02158efc eye;
+    memset(&eye, 0, 0xc);
+    eye.x_0_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110(args));
+    eye.y_4_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)args + 0x8));
+    eye.z_8_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)args + 0x10));
+    QueueCameraEyeCommand_ov001_02158efc(data_ov001_02165880.pCameraCommandPlayer_24_, eye);
     return 1;
 }

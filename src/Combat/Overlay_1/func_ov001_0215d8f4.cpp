@@ -8,13 +8,13 @@ extern "C" void* QueueCameraShakeCommand_ov001_021591d0(void* cameraCommandPlaye
 struct Struct_ov001_02165880_31 { char unknown_0_[0x24]; void* pCameraCommandPlayer_24_; };
 extern Struct_ov001_02165880_31 data_ov001_02165880;
 
-// USA: func_ov001_0215d8f4
-extern "C" ARM int func_ov001_0215d8f4(void* arg0) {
-	Struct_ov001_02158efc var0;
-	var0.x_0_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110(arg0));
-	var0.y_4_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x8));
-	var0.z_8_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)arg0 + 0x10));
-	int var1 = GetScriptValueAsInt_ov017_021d60f4((char*)arg0 + 0x18);
-	QueueCameraShakeCommand_ov001_021591d0(data_ov001_02165880.pCameraCommandPlayer_24_, var0, var1);
+// USA: RunShakeCameraScriptCommand_ov001_0215d8f4
+extern "C" ARM int RunShakeCameraScriptCommand_ov001_0215d8f4(void* args) {
+	Struct_ov001_02158efc offset;
+	offset.x_0_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110(args));
+	offset.y_4_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)args + 0x8));
+	offset.z_8_ = (int)(4096.0f * GetScriptValueAsFloat_ov017_021d6110((char*)args + 0x10));
+	int duration = GetScriptValueAsInt_ov017_021d60f4((char*)args + 0x18);
+	QueueCameraShakeCommand_ov001_021591d0(data_ov001_02165880.pCameraCommandPlayer_24_, offset, duration);
 	return 1;
 }

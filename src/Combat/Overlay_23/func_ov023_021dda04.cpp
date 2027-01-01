@@ -23,38 +23,38 @@ struct Struct_ov023_021dda04 {
     signed char isEmbedded_77b_;
 };
 
-// USA: func_ov023_021dda04
-extern "C" ARM void func_ov023_021dda04(struct Struct_ov023_021dda04* arg0) {
+// USA: UpdateItemInfoPanelClose_ov023_021dda04
+extern "C" ARM void UpdateItemInfoPanelClose_ov023_021dda04(struct Struct_ov023_021dda04* panel) {
     GetResources_0200fb8c((int*)GameState::GetInstance());
 
-    if (arg0->step_777_ == 0) {
-        DrawItemInfoPanelSprites_ov023_021dc520(arg0);
-        DrawItemInfoPanelRecipeFrame_ov023_021dd404(arg0);
-        if (!(arg0->flags_774_ & 0x40)) {
-            arg0->state_776_ = 3;
+    if (panel->step_777_ == 0) {
+        DrawItemInfoPanelSprites_ov023_021dc520(panel);
+        DrawItemInfoPanelRecipeFrame_ov023_021dd404(panel);
+        if (!(panel->flags_774_ & 0x40)) {
+            panel->state_776_ = 3;
             return;
         }
-        SetItemInfoPanelBrightness_ov023_021ddbb8(arg0, ~0xf, 8);
-        arg0->step_777_ = arg0->step_777_ + 1;
+        SetItemInfoPanelBrightness_ov023_021ddbb8(panel, ~0xf, 8);
+        panel->step_777_ = panel->step_777_ + 1;
     }
 
-    if (arg0->step_777_ == 1) {
-        DrawItemInfoPanelSprites_ov023_021dc520(arg0);
-        DrawItemInfoPanelRecipeFrame_ov023_021dd404(arg0);
-        if (IsItemInfoPanelBrightnessTransitionActive_ov023_021ddbf8((struct Struct_ov023_021dd59c*)arg0) == 0) {
-            arg0->step_777_ = arg0->step_777_ + 1;
+    if (panel->step_777_ == 1) {
+        DrawItemInfoPanelSprites_ov023_021dc520(panel);
+        DrawItemInfoPanelRecipeFrame_ov023_021dd404(panel);
+        if (IsItemInfoPanelBrightnessTransitionActive_ov023_021ddbf8((struct Struct_ov023_021dd59c*)panel) == 0) {
+            panel->step_777_ = panel->step_777_ + 1;
         }
     }
 
-    if (arg0->step_777_ != 2) return;
+    if (panel->step_777_ != 2) return;
 
-    ReleaseItemInfoPanel_ov023_021dc354(arg0);
-    if (arg0->flags_774_ & 0x200) {
-        arg0->state_776_ = 3;
+    ReleaseItemInfoPanel_ov023_021dc354(panel);
+    if (panel->flags_774_ & 0x200) {
+        panel->state_776_ = 3;
         return;
     }
-    if (arg0->isEmbedded_77b_ != 1) {
+    if (panel->isEmbedded_77b_ != 1) {
         RestartMapDisplay_020dc2d0(0);
     }
-    arg0->state_776_ = 3;
+    panel->state_776_ = 3;
 }

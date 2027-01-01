@@ -17,8 +17,8 @@ void InitializeCardReading(void);
 extern "C" void InitializePowerControl_020ce270(void);
 extern "C" void func_020c8348(void);
 
-// USA: func_020c8368
-extern "C" ARM void func_020c8368(void) {
+// USA: InitializeCoreSystems_020c8368
+extern "C" ARM void InitializeCoreSystems_020c8368(void) {
     func_020c83b0();
     InitializeInterProcessorCommunication();
     InitializeGamecardBusOwnership();

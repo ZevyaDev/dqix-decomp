@@ -11,8 +11,8 @@ struct BGLayer_0204b010;
 
 struct Struct_ov023_021f7864 { char unknown_0_[0xc]; unsigned char flags_c_; };
 
-// USA: func_ov023_021f7864
-extern "C" ARM void func_ov023_021f7864(struct Struct_ov023_021f7864* arg0) {
-	if (arg0->flags_c_ & 1) return;
-	((BGLayer*)((struct BGLayer_0204b010*)((char*)arg0 + Enum_ov023_021f7864_40)))->PrepareIndexBuffer((void*)(NULL));
+// USA: PrepareBackgroundMenuObjectIndexBuffer_ov023_021f7864
+extern "C" ARM void PrepareBackgroundMenuObjectIndexBuffer_ov023_021f7864(struct Struct_ov023_021f7864* object) {
+	if (object->flags_c_ & 1) return;
+	((BGLayer*)((struct BGLayer_0204b010*)((char*)object + Enum_ov023_021f7864_40)))->PrepareIndexBuffer((void*)(NULL));
 }

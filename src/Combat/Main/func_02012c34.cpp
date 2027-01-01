@@ -5,7 +5,7 @@
 struct AllocatorUnion;
 
 extern "C" {
-    void func_020c8368(void);
+    void InitializeCoreSystems_020c8368(void);
     void func_020c36ec(void);
     void InitDisplayHardware_020c36f0(void);
     void InitializePowerControl_020ce270(void);
@@ -33,7 +33,7 @@ extern int data_02114e50;
 
 // USA: InitSystem_02012c34
 extern "C" ARM void InitSystem_02012c34(void) {
-    func_020c8368();
+    InitializeCoreSystems_020c8368();
     func_020c36ec();
     data_020f2270 = 0;
     InitDisplayHardware_020c36f0();

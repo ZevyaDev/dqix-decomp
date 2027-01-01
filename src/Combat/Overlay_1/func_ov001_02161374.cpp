@@ -13,12 +13,12 @@ struct Struct_ov001_02161374 {
 	unsigned int unknown_fb_3_ : 5;
 };
 
-// USA: func_ov001_02161374
-extern "C" ARM int func_ov001_02161374(void* arg0, int arg1) {
-	Struct_ov001_02161374* var0 = (Struct_ov001_02161374*)GetGameResources()->unknown_ptr_array_371c[6];
-	for (int var1 = 0; var1 < arg1; var1++) {
-		var0->scriptFlags_f8_0_ |= GetScriptValueAsInt_ov017_021d60f4(arg0);
-		arg0 = (char*)arg0 + 8;
+// USA: RunAddEventScriptFlagsScriptCommand_ov001_02161374
+extern "C" ARM int RunAddEventScriptFlagsScriptCommand_ov001_02161374(void* args, int argCount) {
+	Struct_ov001_02161374* eventTask = (Struct_ov001_02161374*)GetGameResources()->unknown_ptr_array_371c[6];
+	for (int i = 0; i < argCount; i++) {
+		eventTask->scriptFlags_f8_0_ |= GetScriptValueAsInt_ov017_021d60f4(args);
+		args = (char*)args + 8;
 	}
 	return 1;
 }

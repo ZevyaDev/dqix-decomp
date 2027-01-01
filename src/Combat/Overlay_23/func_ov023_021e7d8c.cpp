@@ -1,8 +1,5 @@
 #include <globaldefs.h>
 
-#if defined(jpn)
-#define func_ov023_021e7d8c func_ov023_021e7f74
-#endif
 #include <std_library_functions.h>
 
 struct TextWindowManager_0205d81c;
@@ -10,7 +7,7 @@ struct MessageWindow_02021b84;
 
 struct Struct_ov023_021e7d8c {
     char unknown_0_[0x78];
-    char unknown_78_[0x5d8 - 0x78];
+    char windowManager_78_[0x5d8 - 0x78];
     char* pText_5d8_;
 };
 
@@ -56,35 +53,35 @@ void OpenTextWindow_0205d304(void* windowManager, char* text, int arg2, int isVe
 #endif
 }
 
-// USA: func_ov023_021e7d8c
-// JPN: func_ov023_021e7f74
-extern "C" ARM void func_ov023_021e7d8c(Struct_ov023_021e7d8c* arg0)
+// USA: OpenPlayerInfoPanelFirstPage_ov023_021e7d8c
+// JPN: OpenPlayerInfoPanelFirstPage_ov023_021e7d8c
+extern "C" ARM void OpenPlayerInfoPanelFirstPage_ov023_021e7d8c(Struct_ov023_021e7d8c* panel)
 {
-    MessageWindow_02021b84* var0 = GetMessageWindow_020421a0();
-    Type_ov023_021e7d8c var1[3];
-    *(Struct_ov023_021fd7cc*)var1 = gPlayerInfoPanelFirstPageOpenTextMethods_ov023_021fd7cc;
-    short var2[3];
+    MessageWindow_02021b84* messageWindow = GetMessageWindow_020421a0();
+    Type_ov023_021e7d8c textMethods[3];
+    *(Struct_ov023_021fd7cc*)textMethods = gPlayerInfoPanelFirstPageOpenTextMethods_ov023_021fd7cc;
+    short windowYs[3];
 #if defined(jpn)
-    *(Struct_ov023_021e7d8c_2*)var2 = data_ov023_021fd75c.unknown_8_;
+    *(Struct_ov023_021e7d8c_2*)windowYs = data_ov023_021fd75c.unknown_8_;
 #else
-    *(Struct_ov023_021e7d8c_2*)var2 = data_ov023_021fd75c.windowYs_32_;
+    *(Struct_ov023_021e7d8c_2*)windowYs = data_ov023_021fd75c.windowYs_32_;
 #endif
-    for (unsigned char var3 = 0; var3 < 3; var3++)
+    for (unsigned char i = 0; i < 3; i++)
     {
-        ClearMessageParams_02046380(var0);
-        SetNextPlayerInfoPanelTextWindow_ov023_021e7cec(arg0, var3, 2, var2[var3]);
+        ClearMessageParams_02046380(messageWindow);
+        SetNextPlayerInfoPanelTextWindow_ov023_021e7cec(panel, i, 2, windowYs[i]);
 #if defined(jpn)
-        memset(arg0->pText_5d8_, 0, 0x800);
+        memset(panel->pText_5d8_, 0, 0x800);
 #else
-        memset(arg0->pText_5d8_, 0, 0x960);
+        memset(panel->pText_5d8_, 0, 0x960);
 #endif
-        (arg0->*var1[var3])();
+        (panel->*textMethods[i])();
 #if defined(jpn)
-        OpenTextWindow_0205d304(arg0->unknown_78_, arg0->pText_5d8_, 0, 0, 0, 1, 0);
+        OpenTextWindow_0205d304(panel->windowManager_78_, panel->pText_5d8_, 0, 0, 0, 1, 0);
 #else
-        OpenTextWindow_0205d304(arg0->unknown_78_, arg0->pText_5d8_, 0, 0, 0, 1, 0, 0);
+        OpenTextWindow_0205d304(panel->windowManager_78_, panel->pText_5d8_, 0, 0, 0, 1, 0, 0);
 #endif
     }
-    for (int var4 = 0; var4 < 3; var4++)
-        SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)arg0->unknown_78_, (unsigned char)var4, 0);
+    for (int i = 0; i < 3; i++)
+        SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)panel->windowManager_78_, (unsigned char)i, 0);
 }
