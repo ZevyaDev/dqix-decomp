@@ -2,12 +2,12 @@
 
 extern "C" void DrawBattleTransitionTask_ov017_021b65bc(char* task);
 
-// USA: func_ov017_021a3b00
-extern "C" ARM void func_ov017_021a3b00(int arg0, char* arg1) {
-	if (arg1 == NULL) return;
-	if ((unsigned char)arg1[1] != 0) goto ret1;
-	if ((signed char)arg1[0] != 0x16) goto ret2;
-	DrawBattleTransitionTask_ov017_021b65bc(arg1);
+// USA: DrawUnfinishedBattleTransition_ov017_021a3b00
+extern "C" ARM void DrawUnfinishedBattleTransition_ov017_021a3b00(int queue, char* task) {
+	if (task == NULL) return;
+	if ((unsigned char)task[1] != 0) goto ret1;
+	if ((signed char)task[0] != 0x16) goto ret2;
+	DrawBattleTransitionTask_ov017_021b65bc(task);
 	return;
 ret1:
 	return;

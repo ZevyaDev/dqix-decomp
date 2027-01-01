@@ -25,32 +25,32 @@ struct Struct_ov006_0215b0fc {
     unsigned char bgSpriteIndex_397_;
 };
 
-// USA: func_ov006_0215b0fc
-extern "C" ARM void func_ov006_0215b0fc(struct Struct_ov006_0215b0fc* arg0) {
-    int var0 = GetResources_0200fb8c((int*)GameState::GetInstance());
-    unsigned char var1 = arg0->step_390_;
-    if (var1 == 0) {
-        unsigned short var2 = *(unsigned short*)((char*)arg0->pKrakPotMainScreen_10_ + Enum_ov006_0215b0fc_2786);
+// USA: UpdateKrakPotMenuFadeIn_ov006_0215b0fc
+extern "C" ARM void UpdateKrakPotMenuFadeIn_ov006_0215b0fc(struct Struct_ov006_0215b0fc* menu) {
+    int gameResources = GetResources_0200fb8c((int*)GameState::GetInstance());
+    unsigned char step = menu->step_390_;
+    if (step == 0) {
+        unsigned short var2 = *(unsigned short*)((char*)menu->pKrakPotMainScreen_10_ + Enum_ov006_0215b0fc_2786);
         if (var2 & 0x1008) {
-            arg0->step_390_ = var1 + 1;
+            menu->step_390_ = step + 1;
         }
         return;
     }
-    if (var1 == 1) {
-        SetBrightness((GameResources*)var0, 0, 8);
-        arg0->step_390_ = arg0->step_390_ + 1;
+    if (step == 1) {
+        SetBrightness((GameResources*)gameResources, 0, 8);
+        menu->step_390_ = menu->step_390_ + 1;
         return;
     }
-    if (var1 != 2) {
+    if (step != 2) {
         return;
     }
-    if (IsBrightnessTransitionActive((GameResources*)var0) != 0) {
+    if (IsBrightnessTransitionActive((GameResources*)gameResources) != 0) {
         return;
     }
-    arg0->state_38f_ = 4;
-    arg0->step_390_ = 0;
-    if (arg0->flags_394_ & 2) {
-        arg0->bgSpriteIndex_397_ = 2;
-        arg0->state_38f_ = 2;
+    menu->state_38f_ = 4;
+    menu->step_390_ = 0;
+    if (menu->flags_394_ & 2) {
+        menu->bgSpriteIndex_397_ = 2;
+        menu->state_38f_ = 2;
     }
 }

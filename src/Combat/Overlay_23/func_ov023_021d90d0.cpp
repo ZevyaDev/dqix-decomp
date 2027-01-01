@@ -15,63 +15,63 @@ struct TextWindow_0205d0e0;
 extern "C" struct TextWindow_0205d0e0* FindTextWindow_0205d81c(struct TextWindowManager_0205d81c* windowManager, int windowId);
 
 struct TextWindowManager_0205d5d0;
-// USA: func_ov023_021d90d0
-extern "C" ARM int func_ov023_021d90d0(char* arg0) {
+// USA: UpdateAttributeIncreaseResultPanel_ov023_021d90d0
+extern "C" ARM int UpdateAttributeIncreaseResultPanel_ov023_021d90d0(char* resultPanel) {
 #if defined(jpn)
  enum {Enum_ov023_021d90d0_2400=0x800};
 #else
  enum {Enum_ov023_021d90d0_2400=0x960};
 #endif
-    int var0 = GameState::GetInstance()->GetTickCount();
-    if (var0 == 0) var0 = 1;
-    unsigned char var1 = *(unsigned char*)(arg0 + 0x11c);
+    int ticks = GameState::GetInstance()->GetTickCount();
+    if (ticks == 0) ticks = 1;
+    unsigned char step = *(unsigned char*)(resultPanel + 0x11c);
 
-    if (var1 == 0) {
-        CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)(arg0 + 0x20), 1);
-        int var2 = *(unsigned char*)(arg0 + 0x11c) + 1;
-        *(unsigned char*)(arg0 + 0x11c) = (unsigned char)var2;
-        return var2;
+    if (step == 0) {
+        CloseTextWindows_0205d6a0((struct TextWindowManager_0205d6a0*)(resultPanel + 0x20), 1);
+        int nextStep = *(unsigned char*)(resultPanel + 0x11c) + 1;
+        *(unsigned char*)(resultPanel + 0x11c) = (unsigned char)nextStep;
+        return nextStep;
     }
-    if (var1 == 1) {
-        *(unsigned char*)(arg0 + 0x118) = 0;
-        *(unsigned char*)(arg0 + 0x11d) = 5;
-        memset(*(void**)(arg0 + 0x4), 0, Enum_ov023_021d90d0_2400);
-        BuildAttributesIncreasedText_ov023_021d94e4(arg0, *(void**)(arg0 + 4), *(unsigned char*)(arg0 + 0x118));
-        OpenResultPanelWindow_ov023_021d921c(arg0, *(int*)(arg0 + 4), 0x1a, 0x14);
-        int var3 = *(unsigned char*)(arg0 + 0x11c) + 1;
-        *(unsigned char*)(arg0 + 0x11c) = (unsigned char)var3;
-        return var3;
+    if (step == 1) {
+        *(unsigned char*)(resultPanel + 0x118) = 0;
+        *(unsigned char*)(resultPanel + 0x11d) = 5;
+        memset(*(void**)(resultPanel + 0x4), 0, Enum_ov023_021d90d0_2400);
+        BuildAttributesIncreasedText_ov023_021d94e4(resultPanel, *(void**)(resultPanel + 4), *(unsigned char*)(resultPanel + 0x118));
+        OpenResultPanelWindow_ov023_021d921c(resultPanel, *(int*)(resultPanel + 4), 0x1a, 0x14);
+        int nextStep = *(unsigned char*)(resultPanel + 0x11c) + 1;
+        *(unsigned char*)(resultPanel + 0x11c) = (unsigned char)nextStep;
+        return nextStep;
     }
-    if (var1 != 2) return var0;
+    if (step != 2) return ticks;
 
-    signed char var4 = *(signed char*)(arg0 + 0x11d);
-    if (var4 > 0) {
-        int var5 = var4 - (signed char)var0;
-        *(unsigned char*)(arg0 + 0x11d) = (unsigned char)var5;
-        return var5;
+    signed char rowDelay = *(signed char*)(resultPanel + 0x11d);
+    if (rowDelay > 0) {
+        int newRowDelay = rowDelay - (signed char)ticks;
+        *(unsigned char*)(resultPanel + 0x11d) = (unsigned char)newRowDelay;
+        return newRowDelay;
     }
 
-    *(unsigned char*)(arg0 + 0x11d) = 5;
-    *(unsigned char*)(arg0 + 0x118) = *(unsigned char*)(arg0 + 0x118) + 1;
-    memset(*(void**)(arg0 + 0x4), 0, Enum_ov023_021d90d0_2400);
-    BuildAttributesIncreasedText_ov023_021d94e4(arg0, *(void**)(arg0 + 4), *(unsigned char*)(arg0 + 0x118));
+    *(unsigned char*)(resultPanel + 0x11d) = 5;
+    *(unsigned char*)(resultPanel + 0x118) = *(unsigned char*)(resultPanel + 0x118) + 1;
+    memset(*(void**)(resultPanel + 0x4), 0, Enum_ov023_021d90d0_2400);
+    BuildAttributesIncreasedText_ov023_021d94e4(resultPanel, *(void**)(resultPanel + 4), *(unsigned char*)(resultPanel + 0x118));
 
 #if defined(jpn)
-    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)(arg0 + 0x20), 0, *(int*)(arg0 + 4), 1);
+    SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)(resultPanel + 0x20), 0, *(int*)(resultPanel + 4), 1);
 
 #else
-    unsigned char* var6 = (unsigned char*)FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)(arg0 + 0x20), 0);
-    if (var6 != NULL) {
-        var6[0xd8] |= 4;
-        SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)(arg0 + 0x20), 0, *(int*)(arg0 + 4), 1, 0);
-        var6[0xd8] &= ~4;
+    unsigned char* textWindow = (unsigned char*)FindTextWindow_0205d81c((struct TextWindowManager_0205d81c*)(resultPanel + 0x20), 0);
+    if (textWindow != NULL) {
+        textWindow[0xd8] |= 4;
+        SetTextWindowText_0205d5d0((struct TextWindowManager_0205d5d0*)(resultPanel + 0x20), 0, *(int*)(resultPanel + 4), 1, 0);
+        textWindow[0xd8] &= ~4;
     }
 
 #endif
-    if (*(unsigned char*)(arg0 + 0x118) == 9) {
-        int var7 = *(unsigned char*)(arg0 + 0x11c) + 1;
-        *(unsigned char*)(arg0 + 0x11c) = (unsigned char)var7;
-        return var7;
+    if (*(unsigned char*)(resultPanel + 0x118) == 9) {
+        int nextStep = *(unsigned char*)(resultPanel + 0x11c) + 1;
+        *(unsigned char*)(resultPanel + 0x11c) = (unsigned char)nextStep;
+        return nextStep;
     }
-    return *(unsigned char*)(arg0 + 0x118);
+    return *(unsigned char*)(resultPanel + 0x118);
 }

@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 #include "Resource/GameResources.h"
 
-// USA: func_ov001_0215fef4
-extern "C" ARM int func_ov001_0215fef4(void) {
+// USA: RunClearEventSpriteScriptCommand_ov001_0215fef4
+extern "C" ARM int RunClearEventSpriteScriptCommand_ov001_0215fef4(void) {
 #if defined(jpn)
     enum { Enum_ov001_0215fef4_1584 = 0x420 };
 #else

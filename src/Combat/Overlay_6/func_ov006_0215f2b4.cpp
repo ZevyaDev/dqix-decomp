@@ -30,25 +30,25 @@ struct Struct_ov006_0215f2b4 {
 	unsigned short flags_394_;
 };
 
-// USA: func_ov006_0215f2b4
-extern "C" ARM void func_ov006_0215f2b4(struct Struct_ov006_0215f2b4* arg0) {
-	int var0 = GetResources_0200fb8c((int*)GameState::GetInstance());
-	if (arg0->step_390_ == 0) {
-		if (arg0->pYesNoWindow_18_ != 0) {
-			CloseYesNoWindow_020e25e8(arg0->pYesNoWindow_18_);
+// USA: UpdateKrakPotMenuFadeOut_ov006_0215f2b4
+extern "C" ARM void UpdateKrakPotMenuFadeOut_ov006_0215f2b4(struct Struct_ov006_0215f2b4* menu) {
+	int gameResources = GetResources_0200fb8c((int*)GameState::GetInstance());
+	if (menu->step_390_ == 0) {
+		if (menu->pYesNoWindow_18_ != 0) {
+			CloseYesNoWindow_020e25e8(menu->pYesNoWindow_18_);
 		}
-		SetBrightness((GameResources*)var0, -16, 16);
-		if ((arg0->flags_394_ & 2) == 0) {
+		SetBrightness((GameResources*)gameResources, -16, 16);
+		if ((menu->flags_394_ & 2) == 0) {
 			StopMusic_0209c678((struct MusicManager_02109bf4_4*)&gMusicManager_02109bf4, 0xf);
 		}
-		arg0->step_390_ += 1;
+		menu->step_390_ += 1;
 		return;
 	}
-	if (arg0->step_390_ != 1) {
+	if (menu->step_390_ != 1) {
 		return;
 	}
-	if (IsBrightnessTransitionActive((GameResources*)var0) == 0) {
-		arg0->state_38f_ = 0xd;
-		arg0->step_390_ = 0;
+	if (IsBrightnessTransitionActive((GameResources*)gameResources) == 0) {
+		menu->state_38f_ = 0xd;
+		menu->step_390_ = 0;
 	}
 }

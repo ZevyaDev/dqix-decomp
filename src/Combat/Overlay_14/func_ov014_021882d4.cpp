@@ -12,17 +12,17 @@ struct Struct_ov014_021882d4 {
 	unsigned char stateStep_17b_;
 };
 
-// USA: func_ov014_021882d4
-extern "C" ARM void func_ov014_021882d4(struct Struct_ov014_021882d4* arg0) {
-	int var0 = GetResources_0200fb8c((int*)GameState::GetInstance());
-	if (arg0->stateStep_17b_ == 0) {
-		SetBrightness((GameResources*)var0, -16, 8);
-		arg0->stateStep_17b_++;
+// USA: UpdateDefeatedMonsterListFadeOut_ov014_021882d4
+extern "C" ARM void UpdateDefeatedMonsterListFadeOut_ov014_021882d4(struct Struct_ov014_021882d4* defeatedMonsterList) {
+	int gameResources = GetResources_0200fb8c((int*)GameState::GetInstance());
+	if (defeatedMonsterList->stateStep_17b_ == 0) {
+		SetBrightness((GameResources*)gameResources, -16, 8);
+		defeatedMonsterList->stateStep_17b_++;
 		return;
 	}
-	if (arg0->stateStep_17b_ != 1) return;
-	if (!IsBrightnessTransitionActive((GameResources*)var0)) {
-		arg0->state_17a_ = 6;
-		arg0->stateStep_17b_ = 0;
+	if (defeatedMonsterList->stateStep_17b_ != 1) return;
+	if (!IsBrightnessTransitionActive((GameResources*)gameResources)) {
+		defeatedMonsterList->state_17a_ = 6;
+		defeatedMonsterList->stateStep_17b_ = 0;
 	}
 }

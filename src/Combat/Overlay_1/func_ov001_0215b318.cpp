@@ -7,26 +7,26 @@ extern "C" void* GetResources_0200fb8c(int*);
 struct GameResources;
 void SetBrightness(GameResources*, int, int);
 
-// USA: func_ov001_0215b318
-extern "C" ARM int func_ov001_0215b318(void* arg0, int arg1) {
+// USA: RunSetBrightnessScriptCommand_ov001_0215b318
+extern "C" ARM int RunSetBrightnessScriptCommand_ov001_0215b318(void* args, int argCount) {
 #if defined(jpn)
     enum { Enum_ov001_0215b318_1844 = 0x524, Enum_ov001_0215b318_258 = 0xfe };
 #else
     enum { Enum_ov001_0215b318_1844 = 0x734, Enum_ov001_0215b318_258 = 0x102 };
 #endif
-    int var0;
-    int var1 = GetScriptValueAsInt_ov017_021d60f4(arg0);
-    var0 = -16;
-    if (arg1 >= 2) {
-        var0 = GetScriptValueAsInt_ov017_021d60f4((char*)arg0 + 0x8);
+    int brightness;
+    int duration = GetScriptValueAsInt_ov017_021d60f4(args);
+    brightness = -16;
+    if (argCount >= 2) {
+        brightness = GetScriptValueAsInt_ov017_021d60f4((char*)args + 0x8);
     }
-    void* var2 = GameState::GetInstance();
-    void* var3 = GetResources_0200fb8c((int*)var2);
-    if (var3 != NULL) {
-        SetBrightness((GameResources*)var3, var0, var1);
-        char* var4 = *(char**)(((char*)GetGameResources()) + 0x3000 + Enum_ov001_0215b318_1844);
-        if (*(unsigned short*)(var4 + 0xa) <= 3) {
-            *(unsigned char*)(var4 + Enum_ov001_0215b318_258) = 1;
+    void* gameState = GameState::GetInstance();
+    void* resources = GetResources_0200fb8c((int*)gameState);
+    if (resources != NULL) {
+        SetBrightness((GameResources*)resources, brightness, duration);
+        char* eventTask = *(char**)(((char*)GetGameResources()) + 0x3000 + Enum_ov001_0215b318_1844);
+        if (*(unsigned short*)(eventTask + 0xa) <= 3) {
+            *(unsigned char*)(eventTask + Enum_ov001_0215b318_258) = 1;
         }
     }
     return 1;

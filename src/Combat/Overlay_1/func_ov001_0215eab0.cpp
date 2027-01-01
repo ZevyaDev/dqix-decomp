@@ -16,39 +16,39 @@ struct TextureVRAMArea_0203d028 {
     struct TexturePaletteVRAMState_0207df50_2 savedPaletteState_60_;
 };
 
-// USA: func_ov001_0215eab0
-extern "C" ARM int func_ov001_0215eab0(void* arg0, int arg1) {
+// USA: RunRestoreTextureArenaScriptCommand_ov001_0215eab0
+extern "C" ARM int RunRestoreTextureArenaScriptCommand_ov001_0215eab0(void* args, int argCount) {
 #if defined(jpn)
  enum { Enum_ov001_0215eab0_716 = 0x27c };
 #else
  enum { Enum_ov001_0215eab0_716 = 0x2cc };
 #endif
-    GameState* var0 = GameState::GetInstance();
-    if (var0 == NULL) {
+    GameState* gameState = GameState::GetInstance();
+    if (gameState == NULL) {
         return 0;
     }
-    int var1 = GetResources_0200fb8c((int*)var0);
-    if (var1 == 0) {
+    int resources = GetResources_0200fb8c((int*)gameState);
+    if (resources == 0) {
         return 0;
     }
-    int var2 = GetScriptValueAsInt_ov017_021d60f4(arg0);
-    int var3;
-    if (var2 < 0) {
-        var3 = var1 + Enum_ov001_0215eab0_716;
-        var3 = var3 + 0xbd0;
+    int arenaIndex = GetScriptValueAsInt_ov017_021d60f4(args);
+    int textureArena;
+    if (arenaIndex < 0) {
+        textureArena = resources + Enum_ov001_0215eab0_716;
+        textureArena = textureArena + 0xbd0;
     } else {
-        var3 = var1 + Enum_ov001_0215eab0_716 + var2 * 0x70;
+        textureArena = resources + Enum_ov001_0215eab0_716 + arenaIndex * 0x70;
     }
-    if (var3 == 0) {
+    if (textureArena == 0) {
         return 0;
     }
-    int var4 = 1;
-    if (arg1 >= 2) {
-        var4 = GetScriptValueAsInt_ov017_021d60f4((char*)arg0 + 0x8);
+    int isReset = 1;
+    if (argCount >= 2) {
+        isReset = GetScriptValueAsInt_ov017_021d60f4((char*)args + 0x8);
     }
-    if (var4 != 0) {
-        ((TextureArena*)((struct TextureVRAMArea_0203d028*)var3))->Reset();
+    if (isReset != 0) {
+        ((TextureArena*)((struct TextureVRAMArea_0203d028*)textureArena))->Reset();
     }
-    ((TextureArena*)((char*)var3))->Restore();
+    ((TextureArena*)((char*)textureArena))->Restore();
     return 1;
 }

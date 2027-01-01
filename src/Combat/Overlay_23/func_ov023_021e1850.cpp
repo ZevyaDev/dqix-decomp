@@ -9,8 +9,8 @@
 struct Struct_ov023_021ffa34 {
     short idFilterCount_0_;
     int pIdFilter_4_;
-    int unknown_8_;
-    int unknown_c_;
+    int pAllocator_8_;
+    int pSortList_c_;
 };
 
 extern Struct_ov023_021ffa34 gItemSortListScriptContext_ov023_021ffa34;
@@ -23,8 +23,8 @@ extern "C" ARM void func_ov023_021e1850(int arg0, int arg1, const char* arg2, in
     BackgroundLoader::AddLockGlobal();
     void* var2 = LoadFileIntoMemory(arg2, g_fileScratchSpace,&var0);
     if (var2 != NULL) {
-        gItemSortListScriptContext_ov023_021ffa34.unknown_c_ = arg0;
-        gItemSortListScriptContext_ov023_021ffa34.unknown_8_ = arg1;
+        gItemSortListScriptContext_ov023_021ffa34.pSortList_c_ = arg0;
+        gItemSortListScriptContext_ov023_021ffa34.pAllocator_8_ = arg1;
         gItemSortListScriptContext_ov023_021ffa34.pIdFilter_4_ = arg3;
         gItemSortListScriptContext_ov023_021ffa34.idFilterCount_0_ = arg4;
         var1.Initialize();

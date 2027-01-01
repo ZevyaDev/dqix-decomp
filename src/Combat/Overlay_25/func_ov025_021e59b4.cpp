@@ -11,15 +11,15 @@ struct Struct_ov025_021e59b4 {
     unsigned short duration_a_;
 };
 
-// USA: func_ov025_021e59b4
-extern "C" ARM int func_ov025_021e59b4(struct Struct_ov025_021e59b4* arg0, int arg1, int arg2, void* arg3) {
-    GameState* var0 = GameState::GetInstance();
-    int var1[8];
-    int var2 = CollectObjectIndicesBySelector_ov000_021820bc(arg3, arg1, arg0->selector_8_, (int)var1);
-    for (int var3 = 0; var3 < var2; var3++) {
-        GameObject* var4 = var0->GetGameObjectByIndex(var1[var3]);
-        if (var4) {
-            ((Object3D*)((struct Struct_02037d88_9*)var4))->TransitionInheritedAlpha(arg0->alpha_9_, arg0->duration_a_);
+// USA: RunBACTFadeObjectsCommand_ov025_021e59b4
+extern "C" ARM int RunBACTFadeObjectsCommand_ov025_021e59b4(struct Struct_ov025_021e59b4* command, int action, int motionQueue, void* battle) {
+    GameState* gameState = GameState::GetInstance();
+    int objectIndices[8];
+    int objectCount = CollectObjectIndicesBySelector_ov000_021820bc(battle, action, command->selector_8_, (int)objectIndices);
+    for (int i = 0; i < objectCount; i++) {
+        GameObject* object = gameState->GetGameObjectByIndex(objectIndices[i]);
+        if (object) {
+            ((Object3D*)((struct Struct_02037d88_9*)object))->TransitionInheritedAlpha(command->alpha_9_, command->duration_a_);
         }
     }
     return 1;
