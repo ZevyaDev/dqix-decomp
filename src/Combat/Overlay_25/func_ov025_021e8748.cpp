@@ -19,13 +19,13 @@ struct Struct_ov025_021e8748_2 {
     Vector3i effectOffset_8_;
 };
 
-// USA: func_ov025_021e8748
-extern "C" ARM int func_ov025_021e8748(struct Struct_ov025_021e8748_2* arg0) {
-    Struct_ov025_021e8748* var0 = GetBattleScene_ov000_02160130();
-    if (var0) {
-        Vector3i var1 = arg0->effectOffset_8_;
-        var0->effectOffset_6fdc_ = var1;
-        var0->hasEffectOffset_6fe8_ = 1;
+// USA: RunBACTSetEffectOffsetCommand_ov025_021e8748
+extern "C" ARM int RunBACTSetEffectOffsetCommand_ov025_021e8748(struct Struct_ov025_021e8748_2* command) {
+    Struct_ov025_021e8748* battleScene = GetBattleScene_ov000_02160130();
+    if (battleScene) {
+        Vector3i effectOffset = command->effectOffset_8_;
+        battleScene->effectOffset_6fdc_ = effectOffset;
+        battleScene->hasEffectOffset_6fe8_ = 1;
     }
     return 1;
 }

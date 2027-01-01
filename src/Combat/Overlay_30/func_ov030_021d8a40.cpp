@@ -8,13 +8,13 @@ extern "C" void __cxa_vec_ctor(void* arg0, int arg1, int arg2, void* arg3, void*
 extern "C" void* ConstructSPRSprite_0201c0e8(void* element);
 extern "C" void* DestroySPRSprite_0201c108(void* element);
 extern "C" void InitializeGameResources_ov030_021d9340(GameResources* resources);
-extern "C" void* func_ov030_021d9250(void* arg0);
+extern "C" void* ConstructQueueNode_ov030_021d9250(void* node);
 extern "C" void* func_ov030_021d9264(void* arg0);
-extern "C" void* func_ov030_021d9278(void* arg0);
+extern "C" void* ConstructQueueNode_ov030_021d9278(void* node);
 extern "C" void* func_ov030_021d928c(void* arg0);
-extern "C" void* func_ov030_021d92a0(void* arg0);
+extern "C" void* ConstructQueueNode_ov030_021d92a0(void* node);
 extern "C" void* func_ov030_021d92b4(void* arg0);
-extern "C" void* func_ov030_021d92c8(void* arg0);
+extern "C" void* ConstructQueueNode_ov030_021d92c8(void* node);
 extern "C" void* func_ov030_021d92dc(void* arg0);
 
 #if defined(jpn)
@@ -318,8 +318,8 @@ extern "C" ARM Struct_ov030_021d8a40_2* func_ov030_021d8a40(AllocatorUnion* arg0
         var0->unknown_36fc_[13] = var19;
         var0->unknown_36fc_[14] = var20;
         var0->unknown_36fc_[15] = var21;
-        __cxa_vec_ctor(var0->unknown_373c_, 0xc, 0x48, (void*)func_ov030_021d9250, (void*)func_ov030_021d9264);
-        __cxa_vec_ctor(var0->unknown_3a9c_, 4, Enum_ov030_021d8a40_24, (void*)func_ov030_021d9278, (void*)func_ov030_021d928c);
+        __cxa_vec_ctor(var0->unknown_373c_, 0xc, 0x48, (void*)ConstructQueueNode_ov030_021d9250, (void*)func_ov030_021d9264);
+        __cxa_vec_ctor(var0->unknown_3a9c_, 4, Enum_ov030_021d8a40_24, (void*)ConstructQueueNode_ov030_021d9278, (void*)func_ov030_021d928c);
 
         var0->pTasks_3afc_[0] = var22;
         var0->pTasks_3afc_[1] = var23;
@@ -372,8 +372,8 @@ extern "C" ARM Struct_ov030_021d8a40_2* func_ov030_021d8a40(AllocatorUnion* arg0
         var0->pTasks_3afc_[48] = var70;
         var0->pTasks_3afc_[49] = var71;
         var0->pTasks_3afc_[50] = var72;
-        __cxa_vec_ctor(var0->unknown_3bc8_, 3, 0x14, (void*)func_ov030_021d92a0, (void*)func_ov030_021d92b4);
-        __cxa_vec_ctor(var0->unknown_3c04_, 4, 0x28, (void*)func_ov030_021d92c8, (void*)func_ov030_021d92dc);
+        __cxa_vec_ctor(var0->unknown_3bc8_, 3, 0x14, (void*)ConstructQueueNode_ov030_021d92a0, (void*)func_ov030_021d92b4);
+        __cxa_vec_ctor(var0->unknown_3c04_, 4, 0x28, (void*)ConstructQueueNode_ov030_021d92c8, (void*)func_ov030_021d92dc);
 
         var0->unknown_3ca4_ = var83;
         var0->pSavedBG1Control_3ca8_ = var73;

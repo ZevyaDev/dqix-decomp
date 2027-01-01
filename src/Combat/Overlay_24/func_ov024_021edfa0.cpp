@@ -11,37 +11,37 @@ extern "C" int IsDazzled_ov024_021df6ec(struct Struct_ov024_021df454_2* combatan
 
 extern unsigned short gInitialCandidateCombatantIndices_ov024_021feb2c;
 
-// USA: func_ov024_021edfa0
-extern "C" ARM int func_ov024_021edfa0(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
-	GameObject* var0 = GetCombatantByID(*arg0, arg1);
-	if (!var0) return 0;
-	if (IsDazzled_ov024_021df6ec((struct Struct_ov024_021df454_2*)var0)) return 0;
+// USA: SelectPartyTargetsDamageableByAttack_ov024_021edfa0
+extern "C" ARM int SelectPartyTargetsDamageableByAttack_ov024_021edfa0(int* targetSelector, int actorIndex, int actionData, int* count, short* targetIndices) {
+	GameObject* actor = GetCombatantByID(*targetSelector, actorIndex);
+	if (!actor) return 0;
+	if (IsDazzled_ov024_021df6ec((struct Struct_ov024_021df454_2*)actor)) return 0;
 
-	short var1[4];
-	short* var2 = var1;
-	unsigned short* var3 = &gInitialCandidateCombatantIndices_ov024_021feb2c;
-	int var4 = 4;
+	short candidateIndices[4];
+	short* destination = candidateIndices;
+	unsigned short* source = &gInitialCandidateCombatantIndices_ov024_021feb2c;
+	int remaining = 4;
 	do {
-		short* var5 = var2++;
-		*var5 = *var3++;
-	} while (--var4);
+		short* slot = destination++;
+		*slot = *source++;
+	} while (--remaining);
 
-	int var6 = GetEnragedTarget_ov024_021edf00(arg0, arg1, var1);
-	if (var6 <= 0) {
-		var6 = CollectPartyCombatantIndices_ov000_0215e9fc(*arg0, var1, 4, 1);
-		if (var6 <= 0) return 0;
+	int candidateCount = GetEnragedTarget_ov024_021edf00(targetSelector, actorIndex, candidateIndices);
+	if (candidateCount <= 0) {
+		candidateCount = CollectPartyCombatantIndices_ov000_0215e9fc(*targetSelector, candidateIndices, 4, 1);
+		if (candidateCount <= 0) return 0;
 	}
 
-	*arg3 = 0;
-	for (int var7 = 0; var7 < var6; var7++) {
-		GameObject* var8 = GetCombatantByID(*arg0, var1[var7]);
-		if (!var8) continue;
-		if (var0->currentStats_->primaryStats.attack * 2 <= var8->currentStats_->primaryStats.defense) continue;
-		arg4[*arg3] = var1[var7];
-		(*arg3)++;
+	*count = 0;
+	for (int i = 0; i < candidateCount; i++) {
+		GameObject* candidate = GetCombatantByID(*targetSelector, candidateIndices[i]);
+		if (!candidate) continue;
+		if (actor->currentStats_->primaryStats.attack * 2 <= candidate->currentStats_->primaryStats.defense) continue;
+		targetIndices[*count] = candidateIndices[i];
+		(*count)++;
 	}
-	if (*arg3 <= 0) return 0;
+	if (*count <= 0) return 0;
 
-	ChooseEnemyActionTargets_ov024_021ed8c0(arg0, arg1, arg2, arg3, arg4);
-	return arg4[0] >= 0;
+	ChooseEnemyActionTargets_ov024_021ed8c0(targetSelector, actorIndex, actionData, count, targetIndices);
+	return targetIndices[0] >= 0;
 }

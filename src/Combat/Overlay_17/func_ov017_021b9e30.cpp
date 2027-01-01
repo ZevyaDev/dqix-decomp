@@ -29,50 +29,50 @@ static inline int inline_ov017_021b9e30(FlagManager_0205faf4_3* arg0, int arg1, 
     return GetQuestState_0206e120(arg0, arg1) == arg2;
 }
 
-// USA: func_ov017_021b9e30
-extern "C" ARM int func_ov017_021b9e30(Script::Parameter* arg0, int arg1) {
+// USA: RunSetQuestTalkTextCommand_ov017_021b9e30
+extern "C" ARM int RunSetQuestTalkTextCommand_ov017_021b9e30(Script::Parameter* params, int numParams) {
     if (gTalkScriptState_ov017_021d8438.pOverrideText_10_) return 1;
     if (gTalkScriptState_ov017_021d8438.unknown_1_) return 1;
     if (gTalkScriptMatchedQuestIds_ov017_021d7c54.unknown_1_ > -1) return 1;
-    FlagManager_0205faf4_3* var0 = func_0205ec34(GameState::GetInstance());
-    int var1 = arg0->ToInt();
-    if (!IsQuestAvailableToPlayer_0206e31c((int)var0, var1)) return 1;
-    if (gTalkScriptMatchedQuestIds_ov017_021d7c54.questId_0_ != var1 && gTalkScriptMatchedQuestIds_ov017_021d7c54.questId_0_ > -1 && !inline_ov017_021b9e30(var0, var1, 1) && !inline_ov017_021b9e30(var0, var1, 2)) {
-        if (!inline_ov017_021b9e30(var0, gTalkScriptMatchedQuestIds_ov017_021d7c54.questId_0_, 3) || !inline_ov017_021b9e30(var0, var1, 3) || gTalkScriptMatchedQuestIds_ov017_021d7c54.questId_0_ > var1) return 1;
+    FlagManager_0205faf4_3* flagManager = func_0205ec34(GameState::GetInstance());
+    int questId = params->ToInt();
+    if (!IsQuestAvailableToPlayer_0206e31c((int)flagManager, questId)) return 1;
+    if (gTalkScriptMatchedQuestIds_ov017_021d7c54.questId_0_ != questId && gTalkScriptMatchedQuestIds_ov017_021d7c54.questId_0_ > -1 && !inline_ov017_021b9e30(flagManager, questId, 1) && !inline_ov017_021b9e30(flagManager, questId, 2)) {
+        if (!inline_ov017_021b9e30(flagManager, gTalkScriptMatchedQuestIds_ov017_021d7c54.questId_0_, 3) || !inline_ov017_021b9e30(flagManager, questId, 3) || gTalkScriptMatchedQuestIds_ov017_021d7c54.questId_0_ > questId) return 1;
     }
-    Script::Parameter* var2 = arg0 + 1;
-    arg0 += 2;
-    switch (var2->ToInt()) {
+    Script::Parameter* stateParam = params + 1;
+    params += 2;
+    switch (stateParam->ToInt()) {
     case -1:
-        if (!inline_ov017_021b9e30(var0, var1, 0)) return 1;
+        if (!inline_ov017_021b9e30(flagManager, questId, 0)) return 1;
         break;
     case 0:
-        if (!inline_ov017_021b9e30(var0, var1, 2)) return 1;
+        if (!inline_ov017_021b9e30(flagManager, questId, 2)) return 1;
         break;
     case 1:
-        if (!IsQuestMarkedCancelled_0206e260((Struct_0205faf4_4*)var0, var1)) return 1;
+        if (!IsQuestMarkedCancelled_0206e260((Struct_0205faf4_4*)flagManager, questId)) return 1;
         break;
     case 2:
-        if (!inline_ov017_021b9e30(var0, var1, 3)) return 1;
+        if (!inline_ov017_021b9e30(flagManager, questId, 3)) return 1;
         break;
     case 3:
-        if (!inline_ov017_021b9e30(var0, var1, 1)) return 1;
+        if (!inline_ov017_021b9e30(flagManager, questId, 1)) return 1;
         break;
     case 4:
-        if (!IsQuestUnlocked_0206e2dc((FlagManager_0205faf4_13*)var0, var1) || !inline_ov017_021b9e30(var0, var1, 0)) return 1;
+        if (!IsQuestUnlocked_0206e2dc((FlagManager_0205faf4_13*)flagManager, questId) || !inline_ov017_021b9e30(flagManager, questId, 0)) return 1;
         break;
     }
-    if (arg1 >= 5) {
-        int var3 = arg0->ToInt();
-        arg0++;
+    if (numParams >= 5) {
+        int var3 = params->ToInt();
+        params++;
         if (var3) {
             if (GameState::GetInstance()->IsMorningDayOrEvening()) return 1;
             gTalkScriptState_ov017_021d8438.unknown_2_ = 1;
         }
     } else if (gTalkScriptState_ov017_021d8438.unknown_2_) return 0;
-    int var4 = arg0->ToInt();
-    const char* var5 = arg0[1].ToString();
-    if (!var5) return 0;
-    if (SetTalkTextIfKeyMatches_ov017_021b9bcc(var4, var5)) gTalkScriptMatchedQuestIds_ov017_021d7c54.questId_0_ = var1;
+    int lineKey = params->ToInt();
+    const char* text = params[1].ToString();
+    if (!text) return 0;
+    if (SetTalkTextIfKeyMatches_ov017_021b9bcc(lineKey, text)) gTalkScriptMatchedQuestIds_ov017_021d7c54.questId_0_ = questId;
     return 1;
 }

@@ -20,54 +20,54 @@ extern "C" {
     void AppendBACTCommand_ov000_02169b78(Struct_ov000_0216cad0*);
 }
 
-// USA: func_ov000_0216cad0
-extern "C" ARM int func_ov000_0216cad0(Script::Parameter* arg0, int arg1)
+// USA: AppendBACTSetResultEffectOffsetCommand_ov000_0216cad0
+extern "C" ARM int AppendBACTSetResultEffectOffsetCommand_ov000_0216cad0(Script::Parameter* params, int numParams)
 {
-    Struct_ov000_0216cad0* var0 = static_cast<Struct_ov000_0216cad0*>(
+    Struct_ov000_0216cad0* command = static_cast<Struct_ov000_0216cad0*>(
         gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(Struct_ov000_0216cad0)));
-    if (var0 == NULL) {
+    if (command == NULL) {
         return 0;
     }
-    memset(var0, 0, sizeof(Struct_ov000_0216cad0));
-    int var1 = arg0->ToInt();
-    arg0++;
-    var0->unknown_e_ = var1;
+    memset(command, 0, sizeof(Struct_ov000_0216cad0));
+    int var1 = params->ToInt();
+    params++;
+    command->unknown_e_ = var1;
     switch (var1 & 0xff) {
     case 0:
     case 2:
-        var0->unknown_8_ = 4096.0f * arg0[0].ToFloat();
-        var0->unknown_a_ = 4096.0f * arg0[1].ToFloat();
-        var0->unknown_c_ = 4096.0f * arg0[2].ToFloat();
+        command->unknown_8_ = 4096.0f * params[0].ToFloat();
+        command->unknown_a_ = 4096.0f * params[1].ToFloat();
+        command->unknown_c_ = 4096.0f * params[2].ToFloat();
         break;
     case 1:
     case 4:
-        var0->unknown_8_ = 0x28f;
-        var0->unknown_a_ = 0x1000;
-        var0->unknown_c_ = 0;
-        if (arg1 >= 2) {
-            float var2 = arg0->ToFloat();
-            arg0++;
-            var0->unknown_8_ = FIX32_MULTIPLY(var0->unknown_8_, (int)(4096.0f * var2));
+        command->unknown_8_ = 0x28f;
+        command->unknown_a_ = 0x1000;
+        command->unknown_c_ = 0;
+        if (numParams >= 2) {
+            float distanceMultiplier = params->ToFloat();
+            params++;
+            command->unknown_8_ = FIX32_MULTIPLY(command->unknown_8_, (int)(4096.0f * distanceMultiplier));
         }
-        if (arg1 >= 3) {
-            float var3 = arg0->ToFloat();
-            arg0++;
-            var0->unknown_a_ = 4096.0f * var3;
+        if (numParams >= 3) {
+            float sizeThreshold = params->ToFloat();
+            params++;
+            command->unknown_a_ = 4096.0f * sizeThreshold;
         }
-        if (arg1 >= 4) {
-            var0->unknown_c_ = arg0->ToInt() << 12;
+        if (numParams >= 4) {
+            command->unknown_c_ = params->ToInt() << 12;
         }
         break;
     case 3:
-        var0->unknown_8_ = 1;
-        var0->unknown_a_ = 0;
-        var0->unknown_c_ = 0;
-        if (arg1 >= 2) {
-            var0->unknown_8_ = 4096.0f * arg0->ToFloat();
+        command->unknown_8_ = 1;
+        command->unknown_a_ = 0;
+        command->unknown_c_ = 0;
+        if (numParams >= 2) {
+            command->unknown_8_ = 4096.0f * params->ToFloat();
         }
         break;
     }
-    var0->opcode_0_ = 0x76;
-    AppendBACTCommand_ov000_02169b78(var0);
+    command->opcode_0_ = 0x76;
+    AppendBACTCommand_ov000_02169b78(command);
     return 1;
 }

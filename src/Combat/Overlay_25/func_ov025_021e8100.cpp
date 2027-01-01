@@ -14,11 +14,11 @@ struct Struct_ov025_021e8100 {
 extern "C" unsigned char* func_020100bc(GameState* gameState);
 extern "C" void ShakeCamera_0202ea10(unsigned char* camera, int amplitude, int duration);
 
-// USA: func_ov025_021e8100
-extern "C" ARM int func_ov025_021e8100(Struct_ov025_021e8100* arg0) {
-    unsigned char* var0 = func_020100bc(GameState::GetInstance());
-    if (var0 != 0) {
-        ShakeCamera_0202ea10(var0, arg0->amplitude_a_, arg0->duration_8_);
+// USA: RunBACTShakeCameraCommand_ov025_021e8100
+extern "C" ARM int RunBACTShakeCameraCommand_ov025_021e8100(Struct_ov025_021e8100* command) {
+    unsigned char* camera = func_020100bc(GameState::GetInstance());
+    if (camera != 0) {
+        ShakeCamera_0202ea10(camera, command->amplitude_a_, command->duration_8_);
     }
     return 1;
 }

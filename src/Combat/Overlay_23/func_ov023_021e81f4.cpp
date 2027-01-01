@@ -14,18 +14,18 @@ struct Struct_ov023_021e802c;
 extern "C" void AppendPlayerInfoPanelProfileText_ov023_021e8cc0(struct Struct_ov023_021e802c* panel);
 extern "C" void BuildPlayerInfoPanelGreetingText_ov023_021e8cdc(void* panel);
 
-// USA: func_ov023_021e81f4
+// USA: RefreshPlayerInfoPanelGreetingPageText_ov023_021e81f4
 // JPN: func_ov023_021e83a0
-extern "C" ARM void func_ov023_021e81f4(void* arg0) {
-    Struct_ov023_021e81f4* var0 = static_cast<Struct_ov023_021e81f4*>(arg0);
+extern "C" ARM void RefreshPlayerInfoPanelGreetingPageText_ov023_021e81f4(void* panel) {
+    Struct_ov023_021e81f4* playerInfoPanel = static_cast<Struct_ov023_021e81f4*>(panel);
 #if defined(jpn)
-    const int var1 = 0x800;
+    const int textBufferSize = 0x800;
 #else
-    const int var1 = 0x960;
+    const int textBufferSize = 0x960;
 #endif
-    memset(var0->pText_5d8_, 0, var1);
-    AppendPlayerInfoPanelProfileText_ov023_021e8cc0(static_cast<Struct_ov023_021e802c*>(arg0));
-    SetTextWindowText_0205d5d0(((TextWindowManager_0205d5d0*)(&var0->windowManager_78_)), 0xc, ((int)(var0->pText_5d8_)),
+    memset(playerInfoPanel->pText_5d8_, 0, textBufferSize);
+    AppendPlayerInfoPanelProfileText_ov023_021e8cc0(static_cast<Struct_ov023_021e802c*>(panel));
+    SetTextWindowText_0205d5d0(((TextWindowManager_0205d5d0*)(&playerInfoPanel->windowManager_78_)), 0xc, ((int)(playerInfoPanel->pText_5d8_)),
 #if defined(jpn)
                               1
 #else
@@ -33,9 +33,9 @@ extern "C" ARM void func_ov023_021e81f4(void* arg0) {
 #endif
     );
 
-    memset(var0->pText_5d8_, 0, var1);
-    BuildPlayerInfoPanelGreetingText_ov023_021e8cdc(arg0);
-    SetTextWindowText_0205d5d0(((TextWindowManager_0205d5d0*)(&var0->windowManager_78_)), 0xd, ((int)(var0->pText_5d8_)),
+    memset(playerInfoPanel->pText_5d8_, 0, textBufferSize);
+    BuildPlayerInfoPanelGreetingText_ov023_021e8cdc(panel);
+    SetTextWindowText_0205d5d0(((TextWindowManager_0205d5d0*)(&playerInfoPanel->windowManager_78_)), 0xd, ((int)(playerInfoPanel->pText_5d8_)),
 #if defined(jpn)
                               1
 #else
