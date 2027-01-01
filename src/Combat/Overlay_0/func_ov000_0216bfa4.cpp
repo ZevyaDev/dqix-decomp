@@ -21,16 +21,16 @@ struct Struct_ov000_0216bfa4 {
     int motionParams_14_[3];
 };
 
-// USA: func_ov000_0216bfa4
-extern "C" ARM int func_ov000_0216bfa4(struct Struct_0201c1c8* arg0) {
-    struct Struct_ov000_0216bfa4* var0 = (struct Struct_ov000_0216bfa4*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216bfa4));
-    var0->opcode_0_ = 0;
-    var0->pNext_4_ = 0;
-    var0->opcode_0_ = 0x58;
-    struct Struct_0201d530* var1 = (extern Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)arg0))->ToVec3fix((Vector3i*)var0->target_8_);
-    var0->motionParams_14_[0] = (int)(4096.0f * ((Script::Parameter*)(var1 + 0))->ToFloat());
-    var0->motionParams_14_[1] = (int)(4096.0f * ((Script::Parameter*)(var1 + 1))->ToFloat());
-    var0->motionParams_14_[2] = (int)(4096.0f * ((Script::Parameter*)(var1 + 2))->ToFloat());
-    AppendBACTCommand_ov000_02169b78(var0);
+// USA: AppendBACTMoveCameraTargetCommand_ov000_0216bfa4
+extern "C" ARM int AppendBACTMoveCameraTargetCommand_ov000_0216bfa4(struct Struct_0201c1c8* params) {
+    struct Struct_ov000_0216bfa4* command = (struct Struct_ov000_0216bfa4*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216bfa4));
+    command->opcode_0_ = 0;
+    command->pNext_4_ = 0;
+    command->opcode_0_ = 0x58;
+    struct Struct_0201d530* nextParam = (extern Struct_0201d530*)((Script::Parameter*)((struct Struct_0201d530*)params))->ToVec3fix((Vector3i*)command->target_8_);
+    command->motionParams_14_[0] = (int)(4096.0f * ((Script::Parameter*)(nextParam + 0))->ToFloat());
+    command->motionParams_14_[1] = (int)(4096.0f * ((Script::Parameter*)(nextParam + 1))->ToFloat());
+    command->motionParams_14_[2] = (int)(4096.0f * ((Script::Parameter*)(nextParam + 2))->ToFloat());
+    AppendBACTCommand_ov000_02169b78(command);
     return 1;
 }

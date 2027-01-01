@@ -12,7 +12,7 @@
 
 extern "C" void ReferenceLibraryTag_02000b9c(unsigned int);
 extern "C" void func_020c9be0(void);
-extern "C" void func_020d0fc4(CardReadManager* arg0, int arg1, int arg2);
+extern "C" void SendCardRequest_020d0fc4(CardReadManager* cardReadManager, int request, int maxAttemptCount);
 
 // USA: func_020d06fc
 extern "C" ARM int func_020d06fc(void* arg0) {
@@ -44,13 +44,13 @@ extern "C" ARM int func_020d06fc(void* arg0) {
 
     data_021118e0.currentTaskExecutionContext = gContextScheduler_02111304.activeContext;
 
-    func_020d0fc4(var0, 2, 1);
+    SendCardRequest_020d0fc4(var0, 2, 1);
 
     var0->pSharedData->unknown_4[2] = 0;
     var0->pSharedData->unknown_4[3] = (int)&var0->unknown[0];
     var0->pSharedData->unknown_4[4] = 1;
 
-    func_020d0fc4(var0, 6, 1);
+    SendCardRequest_020d0fc4(var0, 6, 1);
 
     var4 = var0->onComplete;
     var3 = var0->handle;

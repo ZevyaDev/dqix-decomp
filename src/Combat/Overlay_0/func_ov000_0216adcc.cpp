@@ -18,13 +18,13 @@ struct Struct_ov000_0216adcc {
     unsigned char selector_8_;
 };
 
-// USA: func_ov000_0216adcc
-extern "C" ARM int func_ov000_0216adcc(struct Struct_0201c1c8* arg0) {
-    struct Struct_ov000_0216adcc* var0 = (struct Struct_ov000_0216adcc*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216adcc));
-    var0->opcode_0_ = 0;
-    var0->pNext_4_ = 0;
-    var0->opcode_0_ = 0x27;
-    var0->selector_8_ = (unsigned char)((Script::Parameter*)arg0)->ToInt();
-    AppendBACTCommand_ov000_02169b78(var0);
+// USA: AppendBACTSetCameraAnchorCommand_ov000_0216adcc
+extern "C" ARM int AppendBACTSetCameraAnchorCommand_ov000_0216adcc(struct Struct_0201c1c8* params) {
+    struct Struct_ov000_0216adcc* command = (struct Struct_ov000_0216adcc*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216adcc));
+    command->opcode_0_ = 0;
+    command->pNext_4_ = 0;
+    command->opcode_0_ = 0x27;
+    command->selector_8_ = (unsigned char)((Script::Parameter*)params)->ToInt();
+    AppendBACTCommand_ov000_02169b78(command);
     return 1;
 }

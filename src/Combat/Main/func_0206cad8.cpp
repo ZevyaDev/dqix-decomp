@@ -23,23 +23,23 @@ struct Struct_0206cad8 {
     struct Struct_0206cad8* pNextForNPC_70_;
 };
 
-// USA: func_0206cad8
-extern "C" ARM int func_0206cad8(void* arg0) {
-    struct Struct_0206cad8* var0;
-    int var1 = ((Script::Parameter*)((struct Struct_0201c1c8*)arg0))->ToInt();
-    var0 = (Struct_0206cad8*)FindNPCPlacement_0206db20(gNPCPlacementParseState_02108cec.pPlacementList_10_, var1);
-    if (var0 == 0) {
+// USA: RunSetLinkedNPCCommand_0206cad8
+extern "C" ARM int RunSetLinkedNPCCommand_0206cad8(void* params) {
+    struct Struct_0206cad8* placement;
+    int npcId = ((Script::Parameter*)((struct Struct_0201c1c8*)params))->ToInt();
+    placement = (Struct_0206cad8*)FindNPCPlacement_0206db20(gNPCPlacementParseState_02108cec.pPlacementList_10_, npcId);
+    if (placement == 0) {
         return 0;
     }
-    while (var0 != 0) {
-        if (var0->scriptOrder_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
+    while (placement != 0) {
+        if (placement->scriptOrder_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
             break;
         }
-        var0 = var0->pNextForNPC_70_;
+        placement = placement->pNextForNPC_70_;
     }
-    if (var0 == 0) {
+    if (placement == 0) {
         return 0;
     }
-    var0->linkedNPCId_b_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 8)))->ToInt();
+    placement->linkedNPCId_b_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 8)))->ToInt();
     return 1;
 }

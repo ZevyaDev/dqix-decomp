@@ -35,27 +35,27 @@ struct Struct_0201f3b4_2 {
     struct Struct_0201d530 mapZ_18_;
 };
 
-// USA: func_0201f3b4
-extern "C" ARM int func_0201f3b4(struct Struct_0201f3b4_2* arg0) {
-    float var0;
-    int var1 = ((Script::Parameter*)&arg0->zoneId_0_)->ToInt();
-    int var2 = ((Script::Parameter*)&arg0->locationType_8_)->ToInt();
-    var0 = ((Script::Parameter*)&arg0->mapX_10_)->ToFloat();
-    float var3 = ((Script::Parameter*)&arg0->mapZ_18_)->ToFloat();
+// USA: RunAddWorldMapEntryCommand_0201f3b4
+extern "C" ARM int RunAddWorldMapEntryCommand_0201f3b4(struct Struct_0201f3b4_2* params) {
+    float mapX;
+    int zoneId = ((Script::Parameter*)&params->zoneId_0_)->ToInt();
+    int locationType = ((Script::Parameter*)&params->locationType_8_)->ToInt();
+    mapX = ((Script::Parameter*)&params->mapX_10_)->ToFloat();
+    float mapZ = ((Script::Parameter*)&params->mapZ_18_)->ToFloat();
     GetZone3D_02012fe4();
-    if (var2 == 0) return 1;
-    float var4;
-    if (var3 > 0.0f) {
-        var4 = 4096.0f * var3 + 0.5f;
+    if (locationType == 0) return 1;
+    float fixedMapZ;
+    if (mapZ > 0.0f) {
+        fixedMapZ = 4096.0f * mapZ + 0.5f;
     } else {
-        var4 = 4096.0f * var3 - 0.5f;
+        fixedMapZ = 4096.0f * mapZ - 0.5f;
     }
-    float var5;
-    if (var0 > 0.0f) {
-        var5 = 4096.0f * var0 + 0.5f;
+    float fixedMapX;
+    if (mapX > 0.0f) {
+        fixedMapX = 4096.0f * mapX + 0.5f;
     } else {
-        var5 = 4096.0f * var0 - 0.5f;
+        fixedMapX = 4096.0f * mapX - 0.5f;
     }
-    AddWorldMapEntry_02027b5c((struct Struct_0201f3b4*)data_020fdc4c.pSubScreenDisplay_10_, (unsigned short)(var1 / 100), (unsigned char)var2, (int)var5, (int)var4);
+    AddWorldMapEntry_02027b5c((struct Struct_0201f3b4*)data_020fdc4c.pSubScreenDisplay_10_, (unsigned short)(zoneId / 100), (unsigned char)locationType, (int)fixedMapX, (int)fixedMapZ);
     return 1;
 }

@@ -12,30 +12,30 @@ struct Struct_0202d840 {
     unsigned short bratio_a_;
 };
 
-// USA: func_0202d840
-extern "C" ARM void func_0202d840(struct Struct_0202d840* arg0) {
-    if (arg0->errorCode_2_ != 0) {
-        SetLocalWirelessLinkError_0202c848(arg0->errorCode_2_);
+// USA: HandleWirelessChannelMeasurement_0202d840
+extern "C" ARM void HandleWirelessChannelMeasurement_0202d840(struct Struct_0202d840* result) {
+    if (result->errorCode_2_ != 0) {
+        SetLocalWirelessLinkError_0202c848(result->errorCode_2_);
         *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 9;
         return;
     }
-    unsigned short var0 = *(unsigned short*)(&gLocalWirelessLink_021015a0 + 0x6);
-    unsigned short var1 = arg0->bratio_a_;
-    unsigned short var2 = arg0->channel_8_;
-    if (var0 > var1) {
-        *(unsigned short*)(&gLocalWirelessLink_021015a0 + 0x6) = var1;
-        *(unsigned short*)(&gLocalWirelessLink_021015a0 + 0xc) = 1 << (var2 - 1);
-    } else if (var0 == var1) {
+    unsigned short lowestBratio = *(unsigned short*)(&gLocalWirelessLink_021015a0 + 0x6);
+    unsigned short bratio = result->bratio_a_;
+    unsigned short channel = result->channel_8_;
+    if (lowestBratio > bratio) {
+        *(unsigned short*)(&gLocalWirelessLink_021015a0 + 0x6) = bratio;
+        *(unsigned short*)(&gLocalWirelessLink_021015a0 + 0xc) = 1 << (channel - 1);
+    } else if (lowestBratio == bratio) {
         unsigned short var3 = *(unsigned short*)(&gLocalWirelessLink_021015a0 + 0xc);
-        *(unsigned short*)(&gLocalWirelessLink_021015a0 + 0xc) = var3 | (1 << (var2 - 1));
+        *(unsigned short*)(&gLocalWirelessLink_021015a0 + 0xc) = var3 | (1 << (channel - 1));
     }
-    unsigned short var4 = (unsigned short)(var2 + 1);
-    int var5 = MeasureNextWirelessChannel_0202d788(var4);
-    if (var5 == 0x18) {
+    unsigned short nextChannel = (unsigned short)(channel + 1);
+    int requestResult = MeasureNextWirelessChannel_0202d788(nextChannel);
+    if (requestResult == 0x18) {
         *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 7;
         return;
     }
-    if (var5 != 2) {
+    if (requestResult != 2) {
         *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 9;
     }
 }

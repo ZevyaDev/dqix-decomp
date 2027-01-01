@@ -22,13 +22,13 @@ struct Struct_ov000_0216b26c {
     int eye_8_[3];
 };
 
-// USA: func_ov000_0216b26c
-extern "C" ARM int func_ov000_0216b26c(struct Struct_0201d530* arg0) {
-    struct Struct_ov000_0216b26c* var0 = (struct Struct_ov000_0216b26c*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(0x14);
-    var0->opcode_0_ = 0;
-    var0->pNext_4_ = 0;
-    var0->opcode_0_ = 0x30;
-    (Struct_0201d530*)((Script::Parameter*)arg0)->ToVec3fix((Vector3i*)var0->eye_8_);
-    AppendBACTCommand_ov000_02169b78(var0);
+// USA: AppendBACTSetCameraEyeCommand_ov000_0216b26c
+extern "C" ARM int AppendBACTSetCameraEyeCommand_ov000_0216b26c(struct Struct_0201d530* params) {
+    struct Struct_ov000_0216b26c* command = (struct Struct_ov000_0216b26c*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(0x14);
+    command->opcode_0_ = 0;
+    command->pNext_4_ = 0;
+    command->opcode_0_ = 0x30;
+    (Struct_0201d530*)((Script::Parameter*)params)->ToVec3fix((Vector3i*)command->eye_8_);
+    AppendBACTCommand_ov000_02169b78(command);
     return 1;
 }

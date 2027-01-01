@@ -24,43 +24,43 @@ struct Struct_0206ed44_3 {
     short monsterId_0_;
     unsigned char unknown_2_;
     unsigned char unknown_3_;
-    int unknown_4_;
+    int packedBehavior_4_;
     short size_8_;
     short attack_a_;
     short defense_c_;
 };
 
-// USA: func_0206ed44
-extern "C" ARM int func_0206ed44(void* arg0) {
-    struct Struct_0206ed44_3* var0;
-    int var1;
-    short* var2;
-    int var3;
-    var3 = ((Script::Parameter*)((struct Struct_0201c1c8*)arg0))->ToInt();
-    var2 = (short*)gFieldMonsterDataScriptContext_02108d04.pMonsterIds_8_;
-    if (var2 != 0) {
-        for (var1 = 0; var1 < gFieldMonsterDataScriptContext_02108d04.monsterIdCount_0_; var1++) {
-            if (var2[var1] == var3) break;
+// USA: RunAddFieldMonsterDataCommand_0206ed44
+extern "C" ARM int RunAddFieldMonsterDataCommand_0206ed44(void* params) {
+    struct Struct_0206ed44_3* fieldMonsterData;
+    int i;
+    short* monsterIds;
+    int monsterId;
+    monsterId = ((Script::Parameter*)((struct Struct_0201c1c8*)params))->ToInt();
+    monsterIds = (short*)gFieldMonsterDataScriptContext_02108d04.pMonsterIds_8_;
+    if (monsterIds != 0) {
+        for (i = 0; i < gFieldMonsterDataScriptContext_02108d04.monsterIdCount_0_; i++) {
+            if (monsterIds[i] == monsterId) break;
         }
-        if (var1 == gFieldMonsterDataScriptContext_02108d04.monsterIdCount_0_) {
+        if (i == gFieldMonsterDataScriptContext_02108d04.monsterIdCount_0_) {
             return 1;
         }
     }
-    var0 = (struct Struct_0206ed44_3*)((SafeAllocator*)gFieldMonsterDataScriptContext_02108d04.pMonsterAllocator_4_)->Allocate(0x14);
-    if (var0 == 0) {
+    fieldMonsterData = (struct Struct_0206ed44_3*)((SafeAllocator*)gFieldMonsterDataScriptContext_02108d04.pMonsterAllocator_4_)->Allocate(0x14);
+    if (fieldMonsterData == 0) {
         RecordErrorCode_0209953c(2);
         return 0;
     }
-    var0->monsterId_0_ = (short)var3;
-    var0->unknown_2_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 8)))->ToInt();
-    var0->unknown_3_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x10)))->ToInt();
-    var0->unknown_4_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x18)))->ToInt();
-    var0->size_8_ = (short)(int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x20)))->ToFloat());
-    var0->attack_a_ = (short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x28)))->ToInt();
-    var0->defense_c_ = (short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x30)))->ToInt();
-    if (((unsigned int)var0->unknown_4_ << 26 >> 29) == 0) {
-        var0->unknown_4_ &= ~7;
+    fieldMonsterData->monsterId_0_ = (short)monsterId;
+    fieldMonsterData->unknown_2_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 8)))->ToInt();
+    fieldMonsterData->unknown_3_ = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 0x10)))->ToInt();
+    fieldMonsterData->packedBehavior_4_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 0x18)))->ToInt();
+    fieldMonsterData->size_8_ = (short)(int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)params + 0x20)))->ToFloat());
+    fieldMonsterData->attack_a_ = (short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 0x28)))->ToInt();
+    fieldMonsterData->defense_c_ = (short)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 0x30)))->ToInt();
+    if (((unsigned int)fieldMonsterData->packedBehavior_4_ << 26 >> 29) == 0) {
+        fieldMonsterData->packedBehavior_4_ &= ~7;
     }
-    AddFieldMonsterData_0206eeec((struct Struct_0206ed44*)gFieldMonsterDataScriptContext_02108d04.pFieldMonsterList_c_, (struct Struct_0206ed44_2*)var0);
+    AddFieldMonsterData_0206eeec((struct Struct_0206ed44*)gFieldMonsterDataScriptContext_02108d04.pFieldMonsterList_c_, (struct Struct_0206ed44_2*)fieldMonsterData);
     return 1;
 }

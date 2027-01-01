@@ -23,29 +23,29 @@ struct Struct_0206ca3c {
     struct Struct_0206ca3c* pNextForNPC_70_;
 };
 
-// USA: func_0206ca3c
-extern "C" ARM int func_0206ca3c(void* arg0, int arg1) {
-    struct Struct_0206ca3c* var0;
-    void* var1 = arg0;
-    int var2;
-    arg0 = (char*)arg0 + 8;
-    int var3 = ((Script::Parameter*)((struct Struct_0201c1c8*)var1))->ToInt();
-    var0 = (Struct_0206ca3c*)FindNPCPlacement_0206db20(gNPCPlacementParseState_02108cec.pPlacementList_10_, var3);
-    if (var0 == 0) {
+// USA: RunAddNPCPlacementFlagsCommand_0206ca3c
+extern "C" ARM int RunAddNPCPlacementFlagsCommand_0206ca3c(void* params, int numParams) {
+    struct Struct_0206ca3c* placement;
+    void* npcIdParam = params;
+    int i;
+    params = (char*)params + 8;
+    int npcId = ((Script::Parameter*)((struct Struct_0201c1c8*)npcIdParam))->ToInt();
+    placement = (Struct_0206ca3c*)FindNPCPlacement_0206db20(gNPCPlacementParseState_02108cec.pPlacementList_10_, npcId);
+    if (placement == 0) {
         return 0;
     }
-    while (var0 != 0) {
-        if (var0->scriptOrder_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
+    while (placement != 0) {
+        if (placement->scriptOrder_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
             break;
         }
-        var0 = var0->pNextForNPC_70_;
+        placement = placement->pNextForNPC_70_;
     }
-    if (var0 == 0) {
+    if (placement == 0) {
         return 0;
     }
-    for (var2 = 0; var2 < arg1 - 1; var2++) {
-        var0->flags_c_ |= ((Script::Parameter*)((struct Struct_0201c1c8*)arg0))->ToInt();
-        arg0 = (char*)arg0 + 8;
+    for (i = 0; i < numParams - 1; i++) {
+        placement->flags_c_ |= ((Script::Parameter*)((struct Struct_0201c1c8*)params))->ToInt();
+        params = (char*)params + 8;
     }
     return 1;
 }

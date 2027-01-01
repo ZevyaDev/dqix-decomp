@@ -93,7 +93,7 @@ extern "C" int HasLearnedSkillEntry_02083b00(unsigned char*, int);
 extern "C" int CollectLearnedSpellIds_020839dc(PartyMemberData_020839dc*, unsigned char*, int);
 extern "C" SpellEntry_0209a9dc_3* FindSpellEntry_0209a9dc(SpellTable_0209a9dc_2*, int);
 extern "C" Struct_ov026_021dc8fc_5* FindActionData_02079e2c(char*, int);
-extern "C" void func_ov000_02171640(Struct_ov000_02171640*, int, int);
+extern "C" void SetPanelSpell_ov000_02171640(Struct_ov000_02171640*, int, int);
 extern "C" void SetPanelAbility_ov000_02171968(Struct_ov000_02171968*, int, int);
 extern "C" int CountHeldItems_02083960(PartyMemberData_0207d300*);
 extern "C" void ClearPartyMemberPanelItems_ov000_02171b3c(Struct_ov000_02171b3c*);
@@ -171,7 +171,7 @@ extern "C" ARM void FillPartyMemberPanel_ov026_021dc8fc(void*, void*, void*, Str
         Struct_ov026_021dc8fc_5* actionData = actionDataPointers[actionIndex];
         if (actionData && (actionData->usableContexts_9_2_ & 2)) {
             if (actionData->actionType_19_4_ == 2) {
-                func_ov000_02171640((Struct_ov000_02171640*)panel, spellIndex, (int)actionData);
+                SetPanelSpell_ov000_02171640((Struct_ov000_02171640*)panel, spellIndex, (int)actionData);
                 ++spellIndex;
             } else if (actionData->actionType_19_4_ == 1) {
                 SetPanelAbility_ov000_02171968((Struct_ov000_02171968*)panel, abilityIndex, (int)actionData);

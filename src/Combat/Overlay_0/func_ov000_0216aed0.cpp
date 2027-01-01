@@ -25,54 +25,54 @@ extern "C" {
     void __clear(void* arg0, unsigned int arg1);
 }
 
-// USA: func_ov000_0216aed0
-extern "C" ARM int func_ov000_0216aed0(Script::Parameter* arg0, int arg1)
+// USA: AppendBACTPlaceObjectsCommand_ov000_0216aed0
+extern "C" ARM int AppendBACTPlaceObjectsCommand_ov000_0216aed0(Script::Parameter* params, int numParams)
 {
-    Struct_ov000_0216aed0* var0 = static_cast<Struct_ov000_0216aed0*>(
+    Struct_ov000_0216aed0* command = static_cast<Struct_ov000_0216aed0*>(
         gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(Struct_ov000_0216aed0)));
-    var0->opcode_0_ = 0;
-    var0->pNext_4_ = 0;
-    var0->opcode_0_ = 0x2a;
-    var0->selector_8_ = arg0[0].ToInt();
-    Script::Parameter* var1 = &arg0[1];
-    arg0 += 2;
-    var0->placement_9_ = var1->ToInt();
-    Vector3fix var2;
-    __clear(&var2, sizeof(var2));
-    int var3 = 0;
-    var0->unknown_b_ = 0;
-    var0->minHeight_10_ = 0x666;
-    var0->maxHeight_c_ = 0x1266;
-    if (var0->placement_9_ == 7) {
-        var3 = arg0->ToInt();
-    } else if (var0->placement_9_ == 8) {
-        if (arg1 >= 3) {
-            arg0 = arg0->ToVec3fix(&var2);
+    command->opcode_0_ = 0;
+    command->pNext_4_ = 0;
+    command->opcode_0_ = 0x2a;
+    command->selector_8_ = params[0].ToInt();
+    Script::Parameter* placementParam = &params[1];
+    params += 2;
+    command->placement_9_ = placementParam->ToInt();
+    Vector3fix offsetOrPosition;
+    __clear(&offsetOrPosition, sizeof(offsetOrPosition));
+    int referenceSelectorOrAxis = 0;
+    command->unknown_b_ = 0;
+    command->minHeight_10_ = 0x666;
+    command->maxHeight_c_ = 0x1266;
+    if (command->placement_9_ == 7) {
+        referenceSelectorOrAxis = params->ToInt();
+    } else if (command->placement_9_ == 8) {
+        if (numParams >= 3) {
+            params = params->ToVec3fix(&offsetOrPosition);
         }
-        if (arg1 >= 4) {
-            var3 = arg0->ToInt();
+        if (numParams >= 4) {
+            referenceSelectorOrAxis = params->ToInt();
         }
-    } else if (var0->placement_9_ == 9) {
-        Script::Parameter* var4 = arg0->ToVec3fix(&var2);
-        var0->unknown_20_ = 0;
-        if (arg1 >= 6) {
-            var0->unknown_20_ = var4->ToInt() != 0;
+    } else if (command->placement_9_ == 9) {
+        Script::Parameter* nextParam = params->ToVec3fix(&offsetOrPosition);
+        command->unknown_20_ = 0;
+        if (numParams >= 6) {
+            command->unknown_20_ = nextParam->ToInt() != 0;
         }
-    } else if (var0->placement_9_ == 11) {
-        arg0 = arg0->ToVec3fix(&var2);
-        if (arg1 >= 6) {
-            var0->unknown_b_ = arg0->ToInt();
-            if (arg1 >= 7) {
-                var0->minHeight_10_ = 4096.0f * arg0[1].ToFloat();
-                var0->maxHeight_c_ = 4096.0f * arg0[2].ToFloat();
+    } else if (command->placement_9_ == 11) {
+        params = params->ToVec3fix(&offsetOrPosition);
+        if (numParams >= 6) {
+            command->unknown_b_ = params->ToInt();
+            if (numParams >= 7) {
+                command->minHeight_10_ = 4096.0f * params[1].ToFloat();
+                command->maxHeight_c_ = 4096.0f * params[2].ToFloat();
             }
         }
-    } else if (arg1 >= 3) {
-        arg0->ToVec3fix(&var2);
+    } else if (numParams >= 3) {
+        params->ToVec3fix(&offsetOrPosition);
     }
-    var0->referenceSelectorOrAxis_a_ = var3;
-    var0->offsetOrPosition_14_ = var2;
-    AppendBACTCommand_ov000_02169b78(var0);
+    command->referenceSelectorOrAxis_a_ = referenceSelectorOrAxis;
+    command->offsetOrPosition_14_ = offsetOrPosition;
+    AppendBACTCommand_ov000_02169b78(command);
     return 1;
 }
 

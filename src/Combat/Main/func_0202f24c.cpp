@@ -17,26 +17,26 @@ struct Struct_0202f24c {
     class SafeAllocator* pAllocator_444_;
 };
 
-// USA: func_0202f24c
-extern "C" ARM void func_0202f24c(struct Struct_0202f24c* arg0) {
-    if (arg0->pAllocator_444_ == 0) {
-        arg0->pAllocator_444_ = (class SafeAllocator*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x14);
-        arg0->pAllocator_444_->ResetAllocatorPointer();
-        void* var0 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0xf08);
-        arg0->pAllocator_444_->CreateTypeA(var0, 0xf08);
-        arg0->pAllocator_444_->Reset();
+// USA: LoadMessageWindowSpritesFromFile_0202f24c
+extern "C" ARM void LoadMessageWindowSpritesFromFile_0202f24c(struct Struct_0202f24c* sprites) {
+    if (sprites->pAllocator_444_ == 0) {
+        sprites->pAllocator_444_ = (class SafeAllocator*)AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x14);
+        sprites->pAllocator_444_->ResetAllocatorPointer();
+        void* memory = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0xf08);
+        sprites->pAllocator_444_->CreateTypeA(memory, 0xf08);
+        sprites->pAllocator_444_->Reset();
     } else {
-        arg0->pAllocator_444_->Reset();
+        sprites->pAllocator_444_->Reset();
     }
     BackgroundLoader::AddLockGlobal();
 
-    unsigned int var1;
-    void* var2 = LoadFileIntoMemory(gIconArchivePath_020ef7ac, g_fileScratchSpace, &var1);
-    if (var2 != 0) {
-        NarcHandle var3;
-        if (var3.Initialize(gArchiveMountName_020ef7c0, (const unsigned char*)var2)) {
-            LoadMessageWindowSprites_0202f310((char*)arg0, arg0->pAllocator_444_, var2);
-            var3.Destroy();
+    unsigned int fileSize;
+    void* iconArchiveFile = LoadFileIntoMemory(gIconArchivePath_020ef7ac, g_fileScratchSpace, &fileSize);
+    if (iconArchiveFile != 0) {
+        NarcHandle narc;
+        if (narc.Initialize(gArchiveMountName_020ef7c0, (const unsigned char*)iconArchiveFile)) {
+            LoadMessageWindowSprites_0202f310((char*)sprites, sprites->pAllocator_444_, iconArchiveFile);
+            narc.Destroy();
         }
     }
     BackgroundLoader::RemoveLockGlobal();

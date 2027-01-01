@@ -8,9 +8,9 @@ struct Struct_020bd914 {
     SignedAllocatorList allocationLists_4_;   /* 0x04 */
 };
 
-// USA: func_020bdbf0
-extern "C" ARM int func_020bdbf0(struct Struct_020bd914* arg0, HMRFAllocator* arg1) {
-    arg0->allocationLists_4_.Initialize(0xc);
-    arg0->pAllocator_0_ = arg1;
-    return AddSoundHeapAllocationList_020bdc24(arg0) != 0;
+// USA: InitSoundHeap_020bdbf0
+extern "C" ARM int InitSoundHeap_020bdbf0(struct Struct_020bd914* heap, HMRFAllocator* allocator) {
+    heap->allocationLists_4_.Initialize(0xc);
+    heap->pAllocator_0_ = allocator;
+    return AddSoundHeapAllocationList_020bdc24(heap) != 0;
 }

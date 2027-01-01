@@ -32,52 +32,52 @@ short* data_02109da0;
 
 extern const char gStringFormat_020f1914[];
 
-// USA: func_020a1180
-extern "C" ARM int func_020a1180(Script::Parameter* arg0, int arg1) {
-    struct Struct_020a1180 var0;
-    ClearAccoladeEntry_020a1380(&var0);
-    ClearAccoladeEntry_020a1380(&var0);
+// USA: RunAppendAccoladeEntryCommand_020a1180
+extern "C" ARM int RunAppendAccoladeEntryCommand_020a1180(Script::Parameter* params, int numParams) {
+    struct Struct_020a1180 entry;
+    ClearAccoladeEntry_020a1380(&entry);
+    ClearAccoladeEntry_020a1380(&entry);
 
-    var0.id_0_0_ = arg0[0].ToInt();
+    entry.id_0_0_ = params[0].ToInt();
 
     if (data_02109da0 != 0 && data_02109d96 != 0) {
-        bool var1 = false;
-        for (int var2 = 0; var2 < data_02109d96; var2++) {
-            if (var0.id_0_0_ == data_02109da0[var2]) {
-                var1 = true;
+        bool isInIdFilter = false;
+        for (int i = 0; i < data_02109d96; i++) {
+            if (entry.id_0_0_ == data_02109da0[i]) {
+                isInIdFilter = true;
                 break;
             }
         }
-        if (!var1) {
+        if (!isInIdFilter) {
             return 1;
         }
     }
 
-    var0.maleNameSortIndex_1_1_ = arg0[1].ToInt();
-    var0.femaleNameSortIndex_2_2_ = arg0[2].ToInt();
-    var0.category_3_3_ = arg0[3].ToInt();
+    entry.maleNameSortIndex_1_1_ = params[1].ToInt();
+    entry.femaleNameSortIndex_2_2_ = params[2].ToInt();
+    entry.category_3_3_ = params[3].ToInt();
 
     if (!(data_02109d94 & 1)) {
-        if (var0.category_3_3_ == 0 || var0.category_3_3_ == 1) return 1;
+        if (entry.category_3_3_ == 0 || entry.category_3_3_ == 1) return 1;
     }
     if (!(data_02109d94 & 2)) {
-        if (var0.category_3_3_ == 2) return 1;
+        if (entry.category_3_3_ == 2) return 1;
     }
     if (!(data_02109d94 & 4)) {
-        if (var0.category_3_3_ == 7) return 1;
+        if (entry.category_3_3_ == 7) return 1;
     }
     if (!(data_02109d94 & 8)) {
-        if (var0.category_3_3_ == 3 || var0.category_3_3_ == 4 || var0.category_3_3_ == 5 || var0.category_3_3_ == 6) return 1;
+        if (entry.category_3_3_ == 3 || entry.category_3_3_ == 4 || entry.category_3_3_ == 5 || entry.category_3_3_ == 6) return 1;
     }
 
-    var0.plateType_3_6_ = arg0[4].ToInt();
+    entry.plateType_3_6_ = params[4].ToInt();
 
-    const char* var3 = arg0[5].ToString();
-    int var4 = func_020d2ff0(var3);
-    var0.pText_4_ = (int)data_02109d9c->Allocate(var4 + 1);
-    sprintf((char*)var0.pText_4_, gStringFormat_020f1914, var3);
-    ((char*)var0.pText_4_)[var4] = 0;
-    AppendAccoladeEntry_020a1568(data_02109d98, (struct Struct_020a1180_2*)&var0);
+    const char* text = params[5].ToString();
+    int textLength = func_020d2ff0(text);
+    entry.pText_4_ = (int)data_02109d9c->Allocate(textLength + 1);
+    sprintf((char*)entry.pText_4_, gStringFormat_020f1914, text);
+    ((char*)entry.pText_4_)[textLength] = 0;
+    AppendAccoladeEntry_020a1568(data_02109d98, (struct Struct_020a1180_2*)&entry);
 
     return 1;
 }

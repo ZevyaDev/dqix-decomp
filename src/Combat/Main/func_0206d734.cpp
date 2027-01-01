@@ -27,29 +27,29 @@ struct Struct_0206d734 {
     struct Struct_0206d734* pNextForNPC_70_;
 };
 
-// USA: func_0206d734
-extern "C" ARM int func_0206d734(void* arg0, int arg1) {
-    struct Struct_0206d734* var0;
-    int var1 = ((Script::Parameter*)((struct Struct_0201c1c8*)arg0))->ToInt();
-    var0 = (Struct_0206d734*)FindNPCPlacement_0206db20(gNPCPlacementParseState_02108cec.pPlacementList_10_, var1);
-    if (var0 == 0) {
+// USA: RunSetNPCTalkPromptCommand_0206d734
+extern "C" ARM int RunSetNPCTalkPromptCommand_0206d734(void* params, int numParams) {
+    struct Struct_0206d734* placement;
+    int npcId = ((Script::Parameter*)((struct Struct_0201c1c8*)params))->ToInt();
+    placement = (Struct_0206d734*)FindNPCPlacement_0206db20(gNPCPlacementParseState_02108cec.pPlacementList_10_, npcId);
+    if (placement == 0) {
         return 0;
     }
-    while (var0 != 0) {
-        if (var0->scriptOrder_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
+    while (placement != 0) {
+        if (placement->scriptOrder_44_ == gNPCPlacementParseState_02108cec.placementCount_a_) {
             break;
         }
-        var0 = var0->pNextForNPC_70_;
+        placement = placement->pNextForNPC_70_;
     }
-    if (var0 == 0) {
+    if (placement == 0) {
         return 0;
     }
     {
-        unsigned char var2 = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 8)))->ToInt();
-        var0->unknown_a_ = (var0->unknown_a_ & ~0x38) | ((var2 & 7) << 3);
+        unsigned char promptMode = (unsigned char)((Script::Parameter*)((struct Struct_0201c1c8*)((char*)params + 8)))->ToInt();
+        placement->unknown_a_ = (placement->unknown_a_ & ~0x38) | ((promptMode & 7) << 3);
     }
-    if (arg1 > 2) {
-        var0->promptHeightOffset_60_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)arg0 + 0x10)))->ToFloat());
+    if (numParams > 2) {
+        placement->promptHeightOffset_60_ = (int)(4096.0f * ((Script::Parameter*)((struct Struct_0201d530*)((char*)params + 0x10)))->ToFloat());
     }
     return 1;
 }
