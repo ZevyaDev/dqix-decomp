@@ -26,7 +26,7 @@ extern "C" void func_020dcf7c(int arg0, void* arg1);
 
 struct Struct_ov004_02170010_2 {
     short medalsNeeded_0_;
-    short unknown_2_;
+    short itemId_2_;
 };
 extern struct Struct_ov004_02170010_2 gMiniMedalRewards_ov004_02170010[];
 
@@ -86,7 +86,7 @@ extern "C" ARM int func_ov004_02167b78(void* arg0, struct Struct_ov004_02170010_
         }
         if (arg1 != 0) {
 #if defined(jpn)
-            ItemData_0201099c_9* var6 = FindItemData_020dedd0(var4, arg1->unknown_2_);
+            ItemData_0201099c_9* var6 = FindItemData_020dedd0(var4, arg1->itemId_2_);
             if (var6 != 0) {
                 SetMessageString_02046574((struct Struct_02046574_2*)var2, 1, *(char**)((char*)var6 + 4));
             }
@@ -98,7 +98,7 @@ extern "C" ARM int func_ov004_02167b78(void* arg0, struct Struct_ov004_02170010_
                 memset(gItemNounBuffers_ov004_02171024.pSingularText_0_, 0, 0x80);
                 memset(gItemNounBuffers_ov004_02171024.pPluralText_8_, 0, 0x80);
             }
-            func_020dcf7c(arg1->unknown_2_, gItemNounBuffers_ov004_02171024.pNoun_4_);
+            func_020dcf7c(arg1->itemId_2_, gItemNounBuffers_ov004_02171024.pNoun_4_);
             *(void**)((char*)var2 + 0x18) = gItemNounBuffers_ov004_02171024.pNoun_4_;
 #endif
             SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var2, 2, arg1->medalsNeeded_0_);

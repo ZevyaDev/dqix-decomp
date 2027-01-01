@@ -3,7 +3,7 @@
 struct Struct_ov023_021f9f78_2
 {
     unsigned short unknown_0_;
-    unsigned char unknown_2_;
+    unsigned char moveType_2_;
     unsigned char unknown_3_;
     int unknown_4_;
     int unknown_8_;
@@ -35,7 +35,7 @@ typedef void (Struct_ov023_021f9f78::*Type_ov023_021f9f78)(void* script, Struct_
 
 struct Struct_ov023_021fd92c
 {
-    Type_ov023_021f9f78 unknown_0_[3];
+    Type_ov023_021f9f78 moveMethods_0_[3];
 };
 
 extern Struct_ov023_021fd92c data_ov023_021fd92c;
@@ -46,11 +46,11 @@ extern "C" ARM void func_ov023_021f9f78(Struct_ov023_021f9f78* arg0, void* arg1)
 {
     Struct_ov023_021fd92c var0 = data_ov023_021fd92c;
     Type_ov023_021f9f78 var1 = gNullMemberFunctionPointer_020e6d5c;
-    var0.unknown_0_[0] = var1;
-    var0.unknown_0_[2] = var1;
+    var0.moveMethods_0_[0] = var1;
+    var0.moveMethods_0_[2] = var1;
     for (int var2 = 0; var2 < arg0->moveCapacity_20_; var2++)
     {
-        if (arg0->pMoves_24_[var2].unknown_2_ != 0)
-            (arg0->*var0.unknown_0_[arg0->pMoves_24_[var2].unknown_2_])(arg1, &arg0->pMoves_24_[var2]);
+        if (arg0->pMoves_24_[var2].moveType_2_ != 0)
+            (arg0->*var0.moveMethods_0_[arg0->pMoves_24_[var2].moveType_2_])(arg1, &arg0->pMoves_24_[var2]);
     }
 }

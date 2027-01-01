@@ -16,7 +16,7 @@ struct Struct_020bf520_2 {
     int unknown_c_;
     int channelCount_10_;
     void* pBuffers_14_[6];
-    unsigned int unknown_2c_;
+    unsigned int bufferSize_2c_;
 };
 
 struct Struct_02110560 {
@@ -50,7 +50,7 @@ extern "C" ARM void func_020bf520(int arg0, int arg1, void* arg2[], unsigned int
         }
 
         for (var3 = 0; var3 < var1->channelCount_10_; var3++) {
-            VectorizedMemset(var1->pBuffers_14_[var3], 0, var1->unknown_2c_);
+            VectorizedMemset(var1->pBuffers_14_[var3], 0, var1->bufferSize_2c_);
         }
 
         data_02110a40.Remove((SignedAllocatorHeader*)var1);
@@ -66,7 +66,7 @@ extern "C" ARM void func_020bf520(int arg0, int arg1, void* arg2[], unsigned int
     for (var3 = 0; var3 < arg1; var3++) {
         var1->pBuffers_14_[var3] = arg2[var3];
     }
-    var1->unknown_2c_ = arg3;
+    var1->bufferSize_2c_ = arg3;
 
     var2 = &gStreamWorker_02110560;
     if (arg0 == 0 && gStreamPlayerState_021103b0.unknown_4_)

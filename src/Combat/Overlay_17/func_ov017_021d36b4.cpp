@@ -13,8 +13,8 @@ struct Struct_ov017_021d36b4 {
 };
 
 struct Struct_ov017_021d36b4_2 {
-    unsigned short unknown_0_;
-    Vector3s unknown_2_;
+    unsigned short zoneId_0_;
+    Vector3s position_2_;
 };
 
 extern "C" void* GetPitfallZoneIdAndPosition_020120a0(char* gameState, unsigned int diggerObjectIndex);
@@ -34,12 +34,12 @@ extern "C" ARM void func_ov017_021d36b4(int arg0, struct Struct_ov017_021d36b4* 
 
     if (arg1->eventKind_4_ == 0) {
         if (IsNotLocalWirelessGuest_0202c508(arg4)) {
-            var0->unknown_0_ = arg1->zoneIdOrObjectIndex_6_;
-            Vector3fix16Copy(&var0->unknown_2_, &arg1->pitPosition_8_);
+            var0->zoneId_0_ = arg1->zoneIdOrObjectIndex_6_;
+            Vector3fix16Copy(&var0->position_2_, &arg1->pitPosition_8_);
             SendPitfallEvent_ov017_021d360c(arg1->eventKind_4_, arg1->diggerObjectIndex_5_, arg1->zoneIdOrObjectIndex_6_, arg1->pitPosition_8_);
         } else if (arg0 == 0) {
-            var0->unknown_0_ = arg1->zoneIdOrObjectIndex_6_;
-            Vector3fix16Copy(&var0->unknown_2_, &arg1->pitPosition_8_);
+            var0->zoneId_0_ = arg1->zoneIdOrObjectIndex_6_;
+            Vector3fix16Copy(&var0->position_2_, &arg1->pitPosition_8_);
         }
     } else if (arg1->eventKind_4_ == 1) {
         int var1 = arg1->zoneIdOrObjectIndex_6_ <= 3;
@@ -53,14 +53,14 @@ extern "C" ARM void func_ov017_021d36b4(int arg0, struct Struct_ov017_021d36b4* 
         if (var3 == 0) return;
 
         if (IsNotLocalWirelessGuest_0202c508(arg4)) {
-            if (var0->unknown_0_ == 0) return;
+            if (var0->zoneId_0_ == 0) return;
             int var5 = 0;
             if (var3->obj3D_.unknown_4_ >= 0 && var3->obj3D_.unknown_4_ <= 3) var5 = 1;
             if (!var5) {
                 SetPitfallTime_02034044((unsigned char*)var3, 5000);
                 if (var4 != 0) EnablePlayerControl_020397c0(var4);
             }
-            var0->unknown_0_ = 0;
+            var0->zoneId_0_ = 0;
             SendPitfallEvent_ov017_021d360c(arg1->eventKind_4_, arg1->diggerObjectIndex_5_, arg1->zoneIdOrObjectIndex_6_, arg1->pitPosition_8_);
         } else if (arg0 == 0) {
             short var6;
@@ -76,7 +76,7 @@ extern "C" ARM void func_ov017_021d36b4(int arg0, struct Struct_ov017_021d36b4* 
                 SetPitfallTime_02034044((unsigned char*)var3, 5000);
                 if (var4 != 0) EnablePlayerControl_020397c0(var4);
             }
-            var0->unknown_0_ = 0;
+            var0->zoneId_0_ = 0;
         }
     }
 }

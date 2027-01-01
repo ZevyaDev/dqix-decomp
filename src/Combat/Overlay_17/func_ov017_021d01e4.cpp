@@ -23,7 +23,7 @@ struct Struct_ov017_021d01e4_2 {
 #else
     unsigned char unknown1_0_[0x371c];
 #endif
-    void* unknown_371c_;
+    void* pFieldMenuTask_371c_;
 #if defined(jpn)
     unsigned char unknown_3510_[0x397c - 0x3510];
 #else
@@ -54,7 +54,7 @@ extern "C" ARM void func_ov017_021d01e4(int arg0, struct Struct_ov017_021d01e4* 
     }
 
     struct Struct_ov017_021a85d4* var10 = arg3->pItemTransferReceiveTask_3b9c_;
-    void* var11 = arg3->unknown_371c_;
+    void* var11 = arg3->pFieldMenuTask_371c_;
     switch (arg1->messageKind_4_) {
     case 0:
         break;

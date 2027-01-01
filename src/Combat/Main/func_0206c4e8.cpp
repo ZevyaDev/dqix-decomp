@@ -29,7 +29,7 @@ struct Struct_0206c4e8_2 {
 
 struct Struct_0206c4e8 {
     unsigned char unknown_0_[0x40];
-    struct Struct_0206c4e8_2* unknown_40_;
+    struct Struct_0206c4e8_2* pTalkAreas_40_;
     unsigned short scriptOrder_44_;
     unsigned char unknown_46_[0x70 - 0x46];
     struct Struct_0206c4e8* pNextForNPC_70_;
@@ -62,12 +62,12 @@ extern "C" ARM int func_0206c4e8(void* arg0) {
     var1->scriptKey_0_ = ((Script::Parameter*)((struct Struct_0201c1c8*)((char*)arg0 + 0x28)))->ToInt();
     var1->pNext_14_ = 0;
 
-    if (var0->unknown_40_ == 0) {
-        var0->unknown_40_ = var1;
+    if (var0->pTalkAreas_40_ == 0) {
+        var0->pTalkAreas_40_ = var1;
         return 1;
     }
     {
-        struct Struct_0206c4e8_2* var3 = var0->unknown_40_;
+        struct Struct_0206c4e8_2* var3 = var0->pTalkAreas_40_;
         while (var3->pNext_14_ != 0) {
             var3 = var3->pNext_14_;
         }

@@ -8,7 +8,7 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 
 struct Struct_ov011_02185ac0 {
     char unknown_0_[0x3c];
-    void (*unknown_3c_)(void*, int);
+    void (*pSetConfirmScriptEntry_3c_)(void*, int);
 };
 struct Struct_ov011_02185ac0_2 {
     struct Struct_ov011_02185ac0* pVtable_0_;
@@ -21,6 +21,6 @@ extern "C" ARM int func_ov011_02185ac0(struct ScriptValue_ov011_02184c30* arg0) 
     int var1 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 8));
     struct Struct_ov011_02185ac0_2* var2 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(GetCurrentMenu_ov017_021b2164()), var0);
     if (!var2) return 0;
-    var2->pVtable_0_->unknown_3c_(var2, var1);
+    var2->pVtable_0_->pSetConfirmScriptEntry_3c_(var2, var1);
     return 1;
 }

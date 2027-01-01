@@ -20,7 +20,7 @@ struct Vector3s;
 void Vector3fix16Copy(Vector3s*, Vector3s const*);
 
 struct Struct_020341e0_2 {
-    int unknown_0_[3];
+    int components_0_[3];
 };
 
 struct Struct_020341e0_3 {
@@ -44,9 +44,9 @@ extern "C" ARM void func_020341e0(Struct_020341e0_2* arg0, void* arg1) {
                     Struct_020341e0 var5;
                     Vector3fix16Copy((Vector3s*)&var5, (Vector3s const*)((char*)var4 + 8));
                     Struct_020341e0_2 var6;
-                    var6.unknown_0_[0] = var5.x_0_ << 7;
-                    var6.unknown_0_[1] = var5.y_2_ << 7;
-                    var6.unknown_0_[2] = var5.z_4_ << 7;
+                    var6.components_0_[0] = var5.x_0_ << 7;
+                    var6.components_0_[1] = var5.y_2_ << 7;
+                    var6.components_0_[2] = var5.z_4_ << 7;
                     *arg0 = var6;
                     return;
                 }

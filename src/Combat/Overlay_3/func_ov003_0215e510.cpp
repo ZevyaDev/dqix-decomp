@@ -60,7 +60,7 @@ struct Struct_ov003_0215e510_2 {
 };
 
 struct Struct_ov003_02180cb8 {
-    void* unknown_0_;
+    void* pAllocator_0_;
     struct Struct_ov003_0215e790* unknown_4_;
 };
 extern struct Struct_ov003_02180cb8 gKeyListScriptContext_ov003_02180cb8;
@@ -78,7 +78,7 @@ extern "C" ARM int func_ov003_0215e510(struct Struct_ov003_0215e510_2* arg0) {
     if (var1 != NULL) {
         int var2 = func_020d2ff0(var1);
         if (var2 != 0) {
-            char* var3 = (char*)((SafeAllocator*)gKeyListScriptContext_ov003_02180cb8.unknown_0_)->Allocate(var2 + 1);
+            char* var3 = (char*)((SafeAllocator*)gKeyListScriptContext_ov003_02180cb8.pAllocator_0_)->Allocate(var2 + 1);
             var0.pLabel_4_ = (int)var3;
             sprintf(var3, var1);
         }
@@ -88,7 +88,7 @@ extern "C" ARM int func_ov003_0215e510(struct Struct_ov003_0215e510_2* arg0) {
     if (var4 != NULL) {
         int var5 = func_020d2ff0(var4);
         if (var5 != 0) {
-            char* var6 = (char*)((SafeAllocator*)gKeyListScriptContext_ov003_02180cb8.unknown_0_)->Allocate(var5 + 1);
+            char* var6 = (char*)((SafeAllocator*)gKeyListScriptContext_ov003_02180cb8.pAllocator_0_)->Allocate(var5 + 1);
             var0.pShiftedLabel_8_ = (int)var6;
             sprintf(var6, var4);
         }

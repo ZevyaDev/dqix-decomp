@@ -10,7 +10,7 @@ extern "C" Struct_020c8768* func_020c8768(Struct_020c8768* arg0, Struct_020c8768
 struct Struct_020c87ac {
     struct Struct_020c87ac* pPrevious_0_;
     struct Struct_020c87ac* pNext_4_;
-    unsigned int unknown_8_;
+    unsigned int size_8_;
 };
 
 struct Struct_020c8854 {
@@ -47,7 +47,7 @@ extern "C" ARM void* func_020c8854(int arg0, int arg1, int arg2) {
     arg2 = (arg2 + 0x3f) & ~0x1f;
     if (var2 != 0) {
         do {
-            if (arg2 <= (int)var2->unknown_8_) break;
+            if (arg2 <= (int)var2->size_8_) break;
             var2 = var2->pNext_4_;
         } while (var2 != 0);
     }
@@ -55,13 +55,13 @@ extern "C" ARM void* func_020c8854(int arg0, int arg1, int arg2) {
         SetIRQInterruptState(var3);
         return 0;
     }
-    unsigned int var4 = var2->unknown_8_ - arg2;
+    unsigned int var4 = var2->size_8_ - arg2;
     if (var4 < 0x40) {
         var1->unknown_4_ = (struct Struct_020c87ac*)func_020c8784((struct Struct_020c8784*)var1->unknown_4_, (struct Struct_020c8784*)var2);
     } else {
-        var2->unknown_8_ = arg2;
+        var2->size_8_ = arg2;
         struct Struct_020c87ac* var5 = (struct Struct_020c87ac*)((char*)var2 + arg2);
-        var5->unknown_8_ = var4;
+        var5->size_8_ = var4;
         var5->pPrevious_0_ = var2->pPrevious_0_;
         var5->pNext_4_ = var2->pNext_4_;
         if (var5->pNext_4_ != 0) {

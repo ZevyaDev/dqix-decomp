@@ -20,7 +20,7 @@ struct Struct_02000c9c_84;
 extern "C" void AddKeyGrid_ov003_0215e898(struct Struct_02000c9c_84* keyList, struct Struct_ov003_0215e4c8* keyGrid);
 
 struct Struct_ov003_02180cb8 {
-    void* unknown_0_;
+    void* pAllocator_0_;
     struct Struct_02000c9c_84* unknown_4_;
 };
 extern struct Struct_ov003_02180cb8 gKeyListScriptContext_ov003_02180cb8;
@@ -36,7 +36,7 @@ extern "C" ARM int func_ov003_0215e628(struct Struct_0201c1c8* arg0) {
     var0.rowCount_2_ = ((Script::Parameter*)var1)->ToInt();
     var0.cellCount_3_ = var0.columnCount_1_ * var0.rowCount_2_;
     signed char var2 = var0.cellCount_3_;
-    short* var3 = (short*)((SafeAllocator*)gKeyListScriptContext_ov003_02180cb8.unknown_0_)->Allocate(var2 * 2);
+    short* var3 = (short*)((SafeAllocator*)gKeyListScriptContext_ov003_02180cb8.pAllocator_0_)->Allocate(var2 * 2);
     var0.unknown_4_ = var3;
     if (var3 != NULL) {
         for (int var4 = 0; var4 < var2; var4++) {

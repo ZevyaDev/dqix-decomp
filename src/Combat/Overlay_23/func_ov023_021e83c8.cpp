@@ -14,14 +14,14 @@ struct Struct_ov023_021e83c8 {
     unsigned char unknown_0_[0x4c];
     Struct_0201099c_3 stringList_4c_;
     unsigned char unknown_54_[0x5d8 - 0x54];
-    char* unknown_5d8_;
+    char* pText_5d8_;
     unsigned char unknown_5dc_[Enum_ov023_021e83c8_1550 - 0x5dc];
     unsigned short playTimeHours_60e_;
     unsigned char playTimeMinutes_610_;
 };
 struct Struct_ov023_021fd75c_2 {
     unsigned char unknown_0_[Enum_ov023_021e83c8_56];
-    int unknown_38_;
+    int firstNumberWidth_38_;
     int secondNumberWidth_3c_;
 };
 }
@@ -65,7 +65,7 @@ extern "C" ARM void func_ov023_021e83c8(void* arg0) {
     int var5[2];
     var4[0] = var0->playTimeHours_60e_;
     var4[1] = var0->playTimeMinutes_610_;
-    var5[0] = data_ov023_021fd75c.unknown_38_;
+    var5[0] = data_ov023_021fd75c.firstNumberWidth_38_;
     var5[1] = data_ov023_021fd75c.secondNumberWidth_3c_;
 
     var2 = var5;
@@ -78,12 +78,12 @@ extern "C" ARM void func_ov023_021e83c8(void* arg0) {
 
     int var6 = ((int)((StringList*)(&var0->stringList_4c_))->GetString(0));
 #if defined(jpn)
-    func_020474a8(((void*)(var1)), 0xa, ((const char*)(var6)), var0->unknown_5d8_);
+    func_020474a8(((void*)(var1)), 0xa, ((const char*)(var6)), var0->pText_5d8_);
 #else
-    func_02046608(((void*)(var1)), 0xa, ((void*)(var6)), var0->unknown_5d8_, 0x100, 0, 0);
+    func_02046608(((void*)(var1)), 0xa, ((void*)(var6)), var0->pText_5d8_, 0x100, 0, 0);
 
     int var7, var8;
-    char* var9 = strstr(var0->unknown_5d8_, &gXPositionTagPrefix_ov023_021fddb0);
+    char* var9 = strstr(var0->pText_5d8_, &gXPositionTagPrefix_ov023_021fddb0);
     char* var10 = strstr(var9 + 1, &gXPositionTagPrefix_ov023_021fddb0);
     var7 = 0x82; var8 = 0xb4;
     int var11 = func_0200fb08((struct Struct_02000c9c_8*)GameState::GetInstance());

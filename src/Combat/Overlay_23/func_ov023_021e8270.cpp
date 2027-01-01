@@ -19,13 +19,13 @@ void CleanCacheRange(void const*, unsigned int);
 
 struct Struct_ov023_021ffa44 {
     int unknown_0_;
-    void (*unknown_4_)(void*, void*, unsigned);
+    void (*pLoadProc_4_)(void*, void*, unsigned);
 };
 extern struct Struct_ov023_021ffa44 gCachedCharVRAMLoadProc_ov023_021ffa44;
 
 struct Struct_ov023_021e8270 {
-    unsigned char unknown_0_0_ : 4;
-    unsigned char unknown_0_4_ : 4;
+    unsigned char isSubScreen_0_0_ : 4;
+    unsigned char bgIndex_0_4_ : 4;
 };
 
 // USA: func_ov023_021e8270
@@ -61,10 +61,10 @@ extern "C" ARM void func_ov023_021e8270(char* arg0) {
 
     if (!(gCachedCharVRAMLoadProc_ov023_021ffa44.unknown_0_ & 1)) {
         struct Struct_ov023_021e8270* var10 = (struct Struct_ov023_021e8270*)((char*)var6 + 0x1c);
-        gCachedCharVRAMLoadProc_ov023_021ffa44.unknown_4_ = (void(*)(void*, void*, unsigned))((void*)GetCharVRAMLoadProc(var10->unknown_0_0_, var10->unknown_0_4_));
+        gCachedCharVRAMLoadProc_ov023_021ffa44.pLoadProc_4_ = (void(*)(void*, void*, unsigned))((void*)GetCharVRAMLoadProc(var10->isSubScreen_0_0_, var10->bgIndex_0_4_));
         gCachedCharVRAMLoadProc_ov023_021ffa44.unknown_0_ |= 1;
     }
     CleanInvalidateCacheRange((const void*)(var2), var4);
-    gCachedCharVRAMLoadProc_ov023_021ffa44.unknown_4_(var2, (void*)var3, var4);
+    gCachedCharVRAMLoadProc_ov023_021ffa44.pLoadProc_4_(var2, (void*)var3, var4);
     CleanCacheRange(var2, var4);
 }

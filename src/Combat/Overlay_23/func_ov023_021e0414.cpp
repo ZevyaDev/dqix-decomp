@@ -5,7 +5,7 @@
 struct ItemTable_0201099c_10;
 struct Struct_ov023_021e0414 {
     char unknown_0_[8];
-    unsigned int unknown_8_0_ : 4;
+    unsigned int category_8_0_ : 4;
     unsigned int unknown_8_4_ : 28;
 };
 extern "C" Struct_ov023_021e0414* FindItemData_020dedd0(struct ItemTable_0201099c_10*, int);
@@ -41,14 +41,14 @@ extern "C" ARM int func_ov023_021e0414(struct Struct_ov023_021e0414_2* arg0) {
     }
     Struct_ov023_021e0414* var1 = arg0->pItemData_4c_;
     if (var1 != NULL) {
-        unsigned int var2 = var1->unknown_8_0_;
+        unsigned int var2 = var1->category_8_0_;
         int var3 = (var2 <= 7);
         signed char var4 = (var3 != 0);
         signed char var5 = arg0->unknown_79a_;
         if (var5 != var4) {
             ResetLayout_ov023_021e20c0((char*)arg0 + 0xcc);
             var1 = arg0->pItemData_4c_;
-            unsigned int var6 = var1->unknown_8_0_;
+            unsigned int var6 = var1->category_8_0_;
             int var7 = (var6 <= 7);
             if (var7) {
                 arg0->loadTaskId_73c_ = ((BackgroundLoader*)(var0))->QueueLoadFile((const char*)((int)&gEquipmentItemInfoLayoutPath_ov023_021fdc4c), (SafeAllocator*)(0));

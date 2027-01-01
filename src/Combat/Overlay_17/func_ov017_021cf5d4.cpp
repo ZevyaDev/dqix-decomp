@@ -17,8 +17,8 @@ struct Struct_ov017_021cf5d4 {
 };
 
 struct Struct_ov017_021cf5d4_2 {
-    short unknown_0_;
-    char unknown_2_;
+    short zoneId_0_;
+    char isZoneChangeRequested_2_;
     char unknown_3_[0x70 - 3];
 };
 
@@ -39,8 +39,8 @@ extern "C" ARM void func_ov017_021cf5d4(void* arg0, struct Struct_ov017_021cf5d4
     }
     struct Struct_ov017_021cf5d4_2 var2;
     InitZoneEntry_02070378((char*)&var2);
-    var2.unknown_0_ = arg1->zoneId_4_;
-    var2.unknown_2_ = 1;
+    var2.zoneId_0_ = arg1->zoneId_4_;
+    var2.isZoneChangeRequested_2_ = 1;
     if (arg1->unknown_7_ != 0) {
         MarkInRealmOfTheMighty_02011b24((struct Struct_02011b24*)arg2);
     }

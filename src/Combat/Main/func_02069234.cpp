@@ -62,7 +62,7 @@ struct Struct_02069234_3 {
 };
 
 struct Struct_020e7f04 {
-    Struct_02069234_3 unknown_0_[16];
+    Struct_02069234_3 tags_0_[16];
 };
 
 extern Struct_020e7e8c data_020e7e8c[];
@@ -123,7 +123,7 @@ extern "C" ARM void func_02069234(Struct_02069234* arg0, char* arg1, char* arg2,
             var13 = 0;
             struct Struct_020e7f04 var14 = data_020e7f04;
             var3 = 0;
-            struct Struct_02069234_3* var15 = var14.unknown_0_;
+            struct Struct_02069234_3* var15 = var14.tags_0_;
             for (;;) {
                 char* var16 = var15->unknown_0_;
                 if (var16 == 0) {

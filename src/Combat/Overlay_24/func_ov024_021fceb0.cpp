@@ -5,7 +5,7 @@ extern "C" int TrySelectTacticOption_ov024_021fe698(void* tacticAI, int option);
 extern "C" void RankCandidateAction_ov024_021f9874(void* tacticAI, void* effects, int targetGroup, int targetIndex);
 
 struct Struct_ov024_021fceb0 { char unknown_0_[8]; int unknown_8_; };
-struct Struct_ov024_021fceb0_2 { char unknown_0_[0x148]; Struct_ov024_021fceb0* unknown_148_; };
+struct Struct_ov024_021fceb0_2 { char unknown_0_[0x148]; Struct_ov024_021fceb0* pMonsterBattleData_148_; };
 
 struct Struct_ov024_021fceb0_3 {
     void* pBattle_0_;                     // 0x0
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov024_021fceb0(Struct_ov024_021fceb0_3* arg0) {
 
     int var3 = 0;
     for (int var4 = 0; var4 < arg0->enemyCount_9c_; var4++) {
-        Struct_ov024_021fceb0* var5 = arg0->enemies_7c_[var4]->unknown_148_;
+        Struct_ov024_021fceb0* var5 = arg0->enemies_7c_[var4]->pMonsterBattleData_148_;
         if (var5 && var5->unknown_8_) {
             var3 = 1;
             break;

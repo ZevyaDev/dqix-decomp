@@ -7,11 +7,11 @@ struct Struct_020bec98_2
     char unknown_c6_[0x9a];
     unsigned int unknown_160_;
 };
-struct Struct_020bec98 { Struct_020bec98_2* unknown_0_; };
+struct Struct_020bec98 { Struct_020bec98_2* pPlayer_0_; };
 
 static inline bool inline_020bec98(const Struct_020bec98* arg0)
 {
-    return arg0->unknown_0_ != NULL;
+    return arg0->pPlayer_0_ != NULL;
 }
 
 // USA: func_020bec98
@@ -22,7 +22,7 @@ extern "C" ARM unsigned int func_020bec98(void* arg0)
     unsigned long long var2;
     if (!inline_020bec98(var0))
         return 0;
-    var1 = var0->unknown_0_;
+    var1 = var0->pPlayer_0_;
     var2 = var1->unknown_160_;
     var2 *= 1000;
     var2 /= (unsigned int)var1->sampleRate_c4_;

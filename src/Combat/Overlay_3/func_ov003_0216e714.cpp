@@ -43,7 +43,7 @@ struct Struct_01ff8b48_17 {
 #if defined(jpn)
 struct Struct_ov003_0216e714 {
     unsigned char unknown_0_[0x1000];
-    struct Struct_01ff8b48_17 unknown_1840_;
+    struct Struct_01ff8b48_17 questersRest_1840_;
 };
 
 struct Struct_ov003_0216e714_2 {
@@ -54,11 +54,11 @@ extern "C" struct Struct_ov003_0216e714_2 *GetZone3D_02012fe4(void);
 #else
 struct Struct_ov003_0216e714 {
     unsigned char unknown_0_[0x1840];
-    struct Struct_01ff8b48_17 unknown_1840_;
+    struct Struct_01ff8b48_17 questersRest_1840_;
 };
 #endif
 
-static inline struct Struct_01ff8b48_17 *inline_ov003_0216e714_2(struct Struct_ov003_0216e714 *arg0) { return &arg0->unknown_1840_; }
+static inline struct Struct_01ff8b48_17 *inline_ov003_0216e714_2(struct Struct_ov003_0216e714 *arg0) { return &arg0->questersRest_1840_; }
 static inline int inline_ov003_0216e714(struct Struct_01ff8b48_17 *arg0) { return arg0->occupiedSlotCount_b38_; }
 
 struct Struct_ov003_0216e714_3 {

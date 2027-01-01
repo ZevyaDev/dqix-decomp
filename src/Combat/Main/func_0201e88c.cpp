@@ -11,7 +11,7 @@ ARM void Struct_020134e0::func_0201e88c(const Struct_0201dfcc& arg0) {
     var0 = unknown_80_;
     unknown_80_ = var0 + 1;
     var1 = &pFacingBoxes_84_[var0];
-    var1->unknown_0_ = arg0.unknown_0_;
+    var1->center_0_ = arg0.center_0_;
     var1->size_c_ = arg0.size_c_;
     var1->rotationY_18_ = arg0.rotationY_18_;
     var1->minX_1c_ = arg0.minX_1c_;

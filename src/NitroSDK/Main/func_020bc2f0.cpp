@@ -18,7 +18,7 @@ struct Struct_020bc2f0_3
     SignedAllocatorList unknown_c_;
     unsigned long unknown_18_;
     unsigned long unknown_1c_;
-    unsigned char unknown_20_;
+    unsigned char volume_20_;
     unsigned char unknown_21_;
     unsigned short unknown_22_;
 };
@@ -113,7 +113,7 @@ extern "C" ARM void func_020bc2f0()
         AdvanceVolumeFade_020c0260(&var0->unknown_1c_);
 
         var3 = inline_020bc2f0(var0->unknown_40_) + inline_020bc2f0(var0->unknown_41_)
-            + inline_020bc2f0(var0->pGroup_4_->unknown_20_)
+            + inline_020bc2f0(var0->pGroup_4_->volume_20_)
             + inline_020bc2f0(GetVolumeFadeValue_020c022c(&var0->unknown_1c_) >> 8);
 
         if (var3 < -32768)

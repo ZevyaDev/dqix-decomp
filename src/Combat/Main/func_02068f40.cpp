@@ -16,7 +16,7 @@ struct Struct_02068f40 {
     signed char unknown_4_[4];
     signed char unknown_8_[4];
     signed char unknown_c_[4];
-    int (*unknown_10_)(void*, void*, int);
+    int (*pHandler_10_)(void*, void*, int);
 };
 
 // USA: func_02068f40
@@ -35,11 +35,11 @@ extern "C" ARM int func_02068f40(void* arg0, char* arg1, char* arg2, unsigned ch
             && func_020424ac(arg1) != 0) {
             char* var6 = arg1;
             Struct_02068f40* var7 = (Struct_02068f40*)gConditionTagHandlers_020e833c;
-            while (var7->unknown_10_ != 0) {
+            while (var7->pHandler_10_ != 0) {
                 __clear(var0, 0x30);
                 func_02068ea0(var7->unknown_0_, var0);
                 if (StringStartsWithIgnoreCase_020d85dc(arg1, var0) != 0) {
-                    int var8 = var7->unknown_10_(var4, arg0, arg3);
+                    int var8 = var7->pHandler_10_(var4, arg0, arg3);
                     __clear(var1, 0x30);
                     __clear(var2, 0x30);
                     __clear(var3, 0x30);

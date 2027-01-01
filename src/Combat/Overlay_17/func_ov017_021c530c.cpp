@@ -135,7 +135,7 @@ struct Struct_ov017_021c530c_8 {
 };
 
 struct Struct_ov017_021c530c_9 {
-    unsigned short unknown_0_;
+    unsigned short currentZoneID_0_;
 };
 
 static inline int inline_ov017_021c530c(int arg0) {
@@ -143,7 +143,7 @@ static inline int inline_ov017_021c530c(int arg0) {
 }
 
 static inline unsigned short inline_ov004_02163304(Struct_ov017_021c530c_9* arg0) {
-    return arg0->unknown_0_;
+    return arg0->currentZoneID_0_;
 }
 
 // USA: HandleBattleRequestPacket_ov017_021c530c

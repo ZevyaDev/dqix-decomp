@@ -13,8 +13,8 @@ extern "C" void ClearMessageOfAvoidedEffect_ov024_021e8bf0(void* actionRunner, v
 extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result, int messageId);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, unsigned long long flags, int isCriticalHit);
 
-struct Struct_ov024_021dd828_2 { unsigned char unknown_0_0_ : 7; unsigned char unknown_0_7_ : 1; };
-struct Struct_ov024_021dd828_3 { char unknown_0_[0x14]; int unknown_14_; };
+struct Struct_ov024_021dd828_2 { unsigned char unknown_0_0_ : 7; unsigned char isCriticalHit_0_7_ : 1; };
+struct Struct_ov024_021dd828_3 { char unknown_0_[0x14]; int statusFlags_14_; };
 struct Struct_ov024_021dd828_4 { char unknown_0_[0xc]; void* pTarget_c_; void* pBattle_10_; int successCount_14_; char unknown_18_[0x75 - 0x18]; unsigned char unknown_75_; };
 
 // USA: func_ov024_021dd828
@@ -32,7 +32,7 @@ extern "C" ARM void* func_ov024_021dd828(struct Struct_ov024_021dd828_4* arg0, i
 	var3.unknown_0_ = 0;
 	var3.unknown_4_ = 0;
 	if (var1) {
-		if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((struct Struct_ov024_021dd828_3*)var0->currentStats_)->unknown_14_, 0x20)) {
+		if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((struct Struct_ov024_021dd828_3*)var0->currentStats_)->statusFlags_14_, 0x20)) {
 			SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var3, 0x2b);
 		}
 		SetConfusion_020883cc((unsigned char*)var0->currentStats_);
@@ -44,6 +44,6 @@ extern "C" ARM void* func_ov024_021dd828(struct Struct_ov024_021dd828_4* arg0, i
 	ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var2);
 	AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var4, var2);
 	struct Struct_ov024_021dd828_2* var5 = (struct Struct_ov024_021dd828_2*)((char*)arg0->pTarget_c_ + 0x1c);
-	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var4, var0, 0, var3.unknown1_0_, var5->unknown_0_7_ != 0);
+	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var4, var0, 0, var3.unknown1_0_, var5->isCriticalHit_0_7_ != 0);
 	return var4;
 }

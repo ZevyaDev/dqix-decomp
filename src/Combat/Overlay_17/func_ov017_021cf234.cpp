@@ -9,7 +9,7 @@ extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" void CalculatePartyMemberStats_02083e28(void* memberData, int outStats);
 
 struct Struct_ov017_021cf234 {
-    unsigned int unknown_0_0_ : 8;
+    unsigned int vocation_0_0_ : 8;
     unsigned int unknown_1_0_ : 24;
 };
 
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov017_021cf234(int arg0, struct Struct_ov017_021cf234_3
     unsigned char* var2 = (unsigned char*)func_02053c6c((unsigned char*)var1);
     if (!var2) return;
 
-    unsigned int var3 = ((struct Struct_ov017_021cf234*)&arg1->vocationMemberIndexAndRecalculateStats_10_)->unknown_0_0_;
+    unsigned int var3 = ((struct Struct_ov017_021cf234*)&arg1->vocationMemberIndexAndRecalculateStats_10_)->vocation_0_0_;
     unsigned char var4 = (unsigned char)var3;
     unsigned char* var5 = var2 + Enum_ov017_021cf234_2128 + var4 * 0xc;
     ((struct Struct_ov017_021cf234_2*)(var5 + 0))->unknown_0_0_ = arg1->strengthAgilityAndResilienceBonuses_4_.unknown_0_0_;

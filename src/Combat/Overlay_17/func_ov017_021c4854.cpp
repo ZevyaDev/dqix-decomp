@@ -10,7 +10,7 @@ extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, in
 extern "C" void UpdateGameObjectCollisionAtCurrentPosition_ov017_02193428(void* object, void* isWallAttributeUpdateEnabled);
 
 struct Struct_ov017_021c4854 {
-	unsigned short unknown_0_;
+	unsigned short zoneId_0_;
 };
 
 struct Struct_ov017_021c4854_2 {
@@ -32,7 +32,7 @@ struct Struct_ov017_021c4854_3 {
 
 // USA: func_ov017_021c4854
 extern "C" ARM void func_ov017_021c4854(struct Struct_ov017_021c4854* arg0, unsigned char arg1, unsigned short arg2, struct Struct_ov017_021c4854_2* arg3, short arg4, unsigned char arg5) {
-	unsigned short var0 = arg0->unknown_0_;
+	unsigned short var0 = arg0->zoneId_0_;
 	void* var1 = func_0202ae24();
 	unsigned char var2[0x14];
 	var2[0] = 0x37;

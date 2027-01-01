@@ -13,7 +13,7 @@ extern "C" void AppendActorResult_ov000_0215fe84(void* actor, void* result, int 
 
 struct Struct_ov024_021e5ec4 { char unknown_0_[0x2d]; unsigned char unknown_2d_; };
 struct Struct_ov024_021e5ec4_2 { char unknown_0_[8]; struct Struct_ov024_021e5ec4* pActor_8_; char unknown_c_[4]; unsigned char* pBattle_10_; };
-struct Struct_ov024_021e5ec4_3 { char unknown_0_[0x24]; unsigned char unknown_24_; };
+struct Struct_ov024_021e5ec4_3 { char unknown_0_[0x24]; unsigned char tensionStage_24_; };
 
 // USA: func_ov024_021e5ec4
 extern "C" ARM void func_ov024_021e5ec4(struct Struct_ov024_021e5ec4_2* arg0, int arg1) {
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov024_021e5ec4(struct Struct_ov024_021e5ec4_2* arg0, in
 
     int var1;
     int var2 = 0;
-    var1 = ((struct Struct_ov024_021e5ec4_3*)var0->currentStats_)->unknown_24_;
+    var1 = ((struct Struct_ov024_021e5ec4_3*)var0->currentStats_)->tensionStage_24_;
     switch (var1 + 1) {
     case 1: var2 = 0x31; break;
     case 2: var2 = 0x32; break;

@@ -22,7 +22,7 @@ extern char gZoneMonsterIdsScriptPath_ov017_021d7b3a;
 
 struct Struct_ov017_021b498c {
     char unknown_0_[8];
-    void* unknown_8_;
+    void* pActiveZone_8_;
     int loadTaskId_c_;
     unsigned char step_10_;
     char unknown_11_[3];
@@ -45,10 +45,10 @@ extern "C" ARM void func_ov017_021b498c(struct Struct_ov017_021b498c* arg0) {
             const void* var4;
             FindFilesInNarcBySubstring((const void*)var2, &gNodeGraphExtension_ov017_021d7b4f, &var4, &var3, 1);
             if (var4 != 0) {
-                char* var5 = (char*)arg0->unknown_8_;
+                char* var5 = (char*)arg0->pActiveZone_8_;
                 ResetNodeGraph_020280b0((struct Struct_0201a300_5*)(var5 + Enum_ov017_021b498c_24));
-                LoadNodeGraph_02028104((struct Struct_02028104*)(var5 + Enum_ov017_021b498c_24), *(int*)((char*)arg0->unknown_8_ + 0x10), (int)var4, (int)var3);
-                LinkNodeGraphNodes_02028214(var5 + Enum_ov017_021b498c_24, *(int*)((char*)arg0->unknown_8_ + 0x10));
+                LoadNodeGraph_02028104((struct Struct_02028104*)(var5 + Enum_ov017_021b498c_24), *(int*)((char*)arg0->pActiveZone_8_ + 0x10), (int)var4, (int)var3);
+                LinkNodeGraphNodes_02028214(var5 + Enum_ov017_021b498c_24, *(int*)((char*)arg0->pActiveZone_8_ + 0x10));
                 var5[0xc] = 1;
             }
         }

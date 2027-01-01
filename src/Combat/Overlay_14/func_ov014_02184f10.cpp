@@ -5,7 +5,7 @@ struct Struct_ov014_02184f10 {
     int pMonsterListItem_48_;
     int pPreviousMonsterListItem_4c_;
     int pMonsterListEntry_50_;
-    int unknown_54_;
+    int pPreviousMonsterListEntry_54_;
     char unknown_58_[0x7c - 0x58];
     unsigned char unknown_7c_;
     char unknown_7d_[0x81 - 0x7d];
@@ -21,7 +21,7 @@ extern "C" ARM void func_ov014_02184f10(struct Struct_ov014_02184f10* arg0, int 
     }
     if (arg0->pPreviousMonsterListItem_4c_ != arg0->pMonsterListItem_48_) {
         arg0->pPreviousMonsterListItem_4c_ = arg0->pMonsterListItem_48_;
-        arg0->unknown_54_ = arg0->pMonsterListEntry_50_;
+        arg0->pPreviousMonsterListEntry_54_ = arg0->pMonsterListEntry_50_;
         arg0->unknown_81_ |= 0x20;
     }
     if (arg1 == 0 || arg2 == 0) {

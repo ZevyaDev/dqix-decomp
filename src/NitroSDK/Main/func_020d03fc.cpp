@@ -24,7 +24,7 @@ struct Struct_020d03fc_2 {
     int request_2c_;
     int maxAttemptCount_30_;
     int unknown_34_;
-    void (*unknown_38_)(void*);
+    void (*onComplete_38_)(void*);
     void* pHandle_3c_;
     unsigned int unknown_40_;
     ProcessorContext cartridgeReadContext_48_;
@@ -37,7 +37,7 @@ struct Struct_020d03fc_2 {
 };
 
 struct Struct_021118e0 {
-    Struct_020d03fc* unknown_0_;
+    Struct_020d03fc* pSharedData_0_;
 };
 
 extern Struct_021118e0 data_021118e0;
@@ -52,7 +52,7 @@ static inline bool inline_020d03fc(const Struct_020d03fc_2* arg0) {
 }
 
 static inline void inline_020d03fc_2(Struct_020d03fc_2* arg0, int arg1) {
-    void (*const var0)(void*) = arg0->unknown_38_;
+    void (*const var0)(void*) = arg0->onComplete_38_;
     void* const var1 = arg0->pHandle_3c_;
     {
         const int var2 = DisableIRQInterrupts();
@@ -74,7 +74,7 @@ extern "C" ARM void func_020d03fc(Struct_020d03fc_2* arg0) {
     if (var0 == 11) {
         var3 = func_020d06e8();
     } else if (var0 == 15) {
-        var3 = data_021118e0.unknown_0_->unknown_20_;
+        var3 = data_021118e0.pSharedData_0_->unknown_20_;
     }
     do {
         const unsigned int var4 = var3 < arg0->writeLength_24_ ? var3 : arg0->writeLength_24_;

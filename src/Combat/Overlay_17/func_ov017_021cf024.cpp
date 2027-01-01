@@ -28,7 +28,7 @@ struct Struct_ov017_021cf024 {
 
 struct Struct_ov017_021cf024_2 {
     unsigned char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
 };
 
 struct Struct_ov017_021cf024_3 {
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov017_021cf024(int arg0, Struct_ov017_021cf024* arg1, i
     if (var2 == NULL) {
         return;
     }
-    if (var1->unknown_8_ != arg1->fieldMonsterId_4_) {
+    if (var1->fieldMonsterId_8_ != arg1->fieldMonsterId_4_) {
         return;
     }
     SetFleeResult_ov000_02163338((unsigned char*)var2, arg1->unknown_6_);

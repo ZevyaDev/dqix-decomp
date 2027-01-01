@@ -2,7 +2,7 @@
 
 struct Struct_020b0fac_2 {
     void* unknown_0_;
-    int (*unknown_4_)(const char** cursor);
+    int (*pReadCharacter_4_)(const char** cursor);
 };
 
 struct Struct_020b0fac {
@@ -20,7 +20,7 @@ extern "C" ARM int func_020b0fac(struct Struct_020b0fac_2* arg0, int arg1, const
     var1[1] = 0;
 
     int var2 = 1;
-    int (*var3)(const char**) = arg0->unknown_4_;
+    int (*var3)(const char**) = arg0->pReadCharacter_4_;
     int var4 = var3(&var0.pText_8_);
     if (var4 != 0) {
         do {

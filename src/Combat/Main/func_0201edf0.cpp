@@ -3,7 +3,7 @@
 
 struct Struct_0201edf0_3 { int unknown_0_; union { int unknown_0_; float unknown1_0_; } unknown_4_; };
 
-struct Struct_0201edf0 { unsigned int unknown_0_[3]; };
+struct Struct_0201edf0 { unsigned int components_0_[3]; };
 
 struct Struct_0201edf0_2 {
     short id_0_;
@@ -94,9 +94,9 @@ extern "C" ARM int func_0201edf0(struct Struct_0201edf0_3* arg0, int arg1) {
     var0.id_0_ = var11;
     var0.resourceId_2_ = var12;
     var0.parentId_4_ = var13;
-    var0.position_8_.unknown_0_[0] = (int)(4096.0f * var1);
-    var0.position_8_.unknown_0_[1] = (int)(4096.0f * var2);
-    var0.position_8_.unknown_0_[2] = (int)(4096.0f * var3);
+    var0.position_8_.components_0_[0] = (int)(4096.0f * var1);
+    var0.position_8_.components_0_[1] = (int)(4096.0f * var2);
+    var0.position_8_.components_0_[2] = (int)(4096.0f * var3);
     var0.rotationX_14_ = (int)(4096.0f * var6);
     var0.rotationY_16_ = (int)(4096.0f * var8);
     var0.rotationZ_18_ = (int)(4096.0f * var9);

@@ -15,7 +15,7 @@ extern "C" ARM void AdvanceToNextBattleAction_ov025_021def30(unsigned char* batt
 
 struct Struct_ov025_021dc590 {
     char unknown_0_[0x20];
-    unsigned short unknown_20_;
+    unsigned short combatantIndex_20_;
 };
 
 struct Struct_ov025_021dc590_2 {
@@ -50,7 +50,7 @@ extern "C" ARM void func_ov025_021dc590(void* arg0) {
 
     struct Struct_ov025_021dc590* var1 = var0->pFirstActor_10_;
     if (var1 != NULL) {
-        int var2 = var1->unknown_20_;
+        int var2 = var1->combatantIndex_20_;
         int var3 = (var2 >= 0 && var2 <= 3) ? 1 : 0;
         if (var3) {
             void* var4;

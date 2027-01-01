@@ -14,12 +14,12 @@ struct Struct_ov025_021e87f4 {
 };
 
 struct Struct_ov025_021e87f4_2 {
-    unsigned int unknown_0_[3];
+    unsigned int angles_0_[3];
 };
 
 struct Struct_ov025_021e87f4_3 {
     char unknown_0_[0x50];
-    struct Struct_ov025_021e87f4_2 unknown_50_;
+    struct Struct_ov025_021e87f4_2 rotation_50_;
 };
 
 struct Struct_ov025_021e87f4_4 {
@@ -44,9 +44,9 @@ extern "C" ARM int func_ov025_021e87f4(struct Struct_ov025_021e87f4* arg0, int a
             return 1;
         }
         struct Struct_ov025_021e87f4_3* var3 = (struct Struct_ov025_021e87f4_3*)var2;
-        var1.rotation_0_ = var3->unknown_50_;
-        var1.rotation_0_.unknown_0_[1] = arg0->angle_c_;
-        *(Vector3i*)((int*)&var3->unknown_50_) = *(Vector3i const*)((int*)&var1.rotation_0_);
+        var1.rotation_0_ = var3->rotation_50_;
+        var1.rotation_0_.angles_0_[1] = arg0->angle_c_;
+        *(Vector3i*)((int*)&var3->rotation_50_) = *(Vector3i const*)((int*)&var1.rotation_0_);
     }
     return 1;
 }

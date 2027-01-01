@@ -28,7 +28,7 @@ struct Struct_ov017_021d2184 {
 };
 
 struct Struct_ov017_021d2184_2 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
     struct Struct_ov017_021d2184 body_4_;
 };
@@ -39,7 +39,7 @@ extern "C" ARM void func_ov017_021d2184(unsigned short arg0) {
         struct Struct_ov017_021d2184_2 var0;
         void* var1 = func_0202ae24();
         struct Struct_ov017_021d2184* var2 = &var0.body_4_;
-        var0.unknown_0_ = 0x9c;
+        var0.kind_0_ = 0x9c;
         var2->joiningPlayerIndex_e_4_ = arg0;
         char* var3 = (char*)func_0205ec34() + 0x2cc;
         int var4 = 0x66;

@@ -21,13 +21,13 @@ struct Struct_ov017_021d3c08 {
 
 struct Struct_ov017_021d3c08_2 {
     unsigned char unknown_0_[8];
-    unsigned int unknown_8_0_:7;
+    unsigned int remainingStock_8_0_:7;
     unsigned int unknown_8_7_:25;
     unsigned char unknown_c_[0x1c];
 };
 
 struct Struct_ov017_021d3c08_3 {
-    unsigned int unknown_0_0_:7;
+    unsigned int remainingStock_0_0_:7;
     unsigned int unknown_0_7_:25;
     unsigned char unknown_4_[0x24];
 };
@@ -36,10 +36,10 @@ struct Struct_ov017_021d3c08_3 {
 extern "C" ARM void func_ov017_021d3c08(int arg0, struct Struct_ov017_021d3c08* arg1, int arg2, int arg3, struct LocalWireless_0202c1a4* arg4) {
     struct Struct_ov017_021d3c08_2* var0 = (struct Struct_ov017_021d3c08_2*)((char*)arg2 + Enum_ov017_021d3c08_620 + 0x5c00);
     if (arg1->messageKind_4_ == 3 && IsNotLocalWirelessGuest_0202c508(arg4)) {
-        if (arg1->purchaseCount_6_ <= var0[arg1->entryIndex_7_].unknown_8_0_) {
+        if (arg1->purchaseCount_6_ <= var0[arg1->entryIndex_7_].remainingStock_8_0_) {
             SendDQVCPurchaseStatus_ov017_021d3bbc(arg1->entryIndex_7_, arg1->purchaseCount_6_, 1, arg0);
             struct Struct_ov017_021d3c08_3* var1 = (struct Struct_ov017_021d3c08_3*)((char*)var0 + 8);
-            var1[arg1->entryIndex_7_].unknown_0_0_ = var1[arg1->entryIndex_7_].unknown_0_0_ - arg1->purchaseCount_6_;
+            var1[arg1->entryIndex_7_].remainingStock_0_0_ = var1[arg1->entryIndex_7_].remainingStock_0_0_ - arg1->purchaseCount_6_;
             return;
         }
         SendDQVCPurchaseStatus_ov017_021d3bbc(arg1->entryIndex_7_, arg1->purchaseCount_6_, 2, arg0);
@@ -52,7 +52,7 @@ extern "C" ARM void func_ov017_021d3c08(int arg0, struct Struct_ov017_021d3c08* 
             return;
         }
         struct Struct_ov017_021d3c08_3* var3 = (struct Struct_ov017_021d3c08_3*)((char*)var0 + 8);
-        var3[arg1->entryIndex_7_].unknown_0_0_ = var3[arg1->entryIndex_7_].unknown_0_0_ - arg1->purchaseCount_6_;
+        var3[arg1->entryIndex_7_].remainingStock_0_0_ = var3[arg1->entryIndex_7_].remainingStock_0_0_ - arg1->purchaseCount_6_;
         return;
     }
     if (arg1->messageKind_4_ == 2) {

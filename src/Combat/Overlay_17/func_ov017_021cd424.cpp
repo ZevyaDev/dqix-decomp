@@ -25,7 +25,7 @@ typedef void (*Type_ov017_021cd424)(void*, int);
 
 struct Struct_ov017_021cd424 {
     unsigned char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
 };
 
 struct Struct_ov017_021cd424_2 {
@@ -47,7 +47,7 @@ extern "C" ARM void func_ov017_021cd424(int arg0, Struct_ov017_021cd424_2* arg1,
 #endif
     unsigned char* var0 = *(unsigned char**)(arg3 + 0x3000 + Enum_ov017_021cd424_1816);
     Struct_ov017_021cd424* var1 = (Struct_ov017_021cd424*)func_ov017_021b8478(var0);
-    if (var1->unknown_8_ != arg1->fieldMonsterId_4_) return;
+    if (var1->fieldMonsterId_8_ != arg1->fieldMonsterId_4_) return;
     unsigned char* var2 = (unsigned char*)func_ov017_021b8468(var0);
     if (!var2) return;
     Struct_ov000_021633b8 var3;

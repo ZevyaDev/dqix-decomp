@@ -24,7 +24,7 @@ struct Struct_ov017_021d25f4 {
 };
 
 struct Struct_ov017_021d25f4_2 {
-    unsigned char unknown_0_;
+    unsigned char kind_0_;
     unsigned char unknown_1_[3];
     struct Struct_ov017_021d25f4 body_4_;
 };
@@ -34,7 +34,7 @@ extern "C" ARM void func_ov017_021d25f4(int arg0) {
     int var0 = ((int)GetGameResources());
     void* var1 = func_0202ae24();
     struct Struct_ov017_021d25f4_2 var2;
-    var2.unknown_0_ = 0x20;
+    var2.kind_0_ = 0x20;
     struct Struct_ov017_021d25f4* var3 = &var2.body_4_;
 
     GameState* var4 = GameState::GetInstance();

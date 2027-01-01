@@ -19,7 +19,7 @@ struct Struct_020d49c4
 {
     unsigned short unknown_0_;
     unsigned short unknown_2_;
-    unsigned short unknown_4_;
+    unsigned short childId_4_;
     unsigned short unknown_6_;
     unsigned short unknown_8_;
     unsigned char unknown_a_[2];
@@ -57,7 +57,7 @@ extern "C" ARM const Struct_020d49c4* func_020d49c4(const void* arg0, unsigned s
     int var3 = 0;
     do
     {
-        if (var1[var3]->unknown_4_ == arg1)
+        if (var1[var3]->childId_4_ == arg1)
             return var1[var3];
         var3++;
         var1[var3] = (Struct_020d49c4*)((unsigned long)var1[var3 - 1] + var0->entrySize_6_);

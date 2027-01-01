@@ -4,7 +4,7 @@
 struct Struct_020cd494
 {
     Struct_020cd494* pNext_0_;
-    void (*unknown_4_)(void* object);
+    void (*pDestructor_4_)(void* object);
     void* pObject_8_;
 };
 
@@ -32,7 +32,7 @@ extern "C" ARM void func_020cd494(const OverlayMetadata& arg0)
             while (var7)
             {
                 Struct_020cd494* var8 = var7->pNext_0_;
-                const unsigned int var9 = (unsigned int)var7->unknown_4_;
+                const unsigned int var9 = (unsigned int)var7->pDestructor_4_;
                 const unsigned int var10 = (unsigned int)var7->pObject_8_;
 
                 if (var10 == 0 && var9 >= var2 && var9 < var3 ||
@@ -73,9 +73,9 @@ extern "C" ARM void func_020cd494(const OverlayMetadata& arg0)
         do
         {
             Struct_020cd494* var11 = var0->pNext_0_;
-            if (var0->unknown_4_)
+            if (var0->pDestructor_4_)
             {
-                var0->unknown_4_(var0->pObject_8_);
+                var0->pDestructor_4_(var0->pObject_8_);
             }
             var0 = var11;
         } while (var0);

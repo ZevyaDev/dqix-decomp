@@ -11,13 +11,13 @@ struct Struct_ov025_021e66cc {
 
 struct Struct_ov025_021e66cc_2 {
     char unknown_0_[0x10];
-    struct Struct_ov025_021e66cc* unknown_10_;
+    struct Struct_ov025_021e66cc* pFirstActor_10_;
 };
 
 struct Struct_ov025_021e66cc_3 {
     char unknown_0_[8];
     unsigned int unknown_8_0_ : 4;
-    unsigned int unknown_8_4_ : 5;
+    unsigned int subcategory_8_4_ : 5;
 };
 
 struct Struct_ov025_021e267c_3 {
@@ -69,7 +69,7 @@ extern "C" ARM int func_ov025_021e66cc(void* arg0, struct Struct_ov025_021e66cc_
     BackgroundLoader* var1 = BackgroundLoader::GetInstance();
 
     if (data_ov025_021ef988.commandStep_20_ == 0) {
-        GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg1->unknown_10_->combatantIndex_20_);
+        GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var0, arg1->pFirstActor_10_->combatantIndex_20_);
         if (var2 == NULL) {
             ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
             return 1;
@@ -79,9 +79,9 @@ extern "C" ARM int func_ov025_021e66cc(void* arg0, struct Struct_ov025_021e66cc_
             ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);
             return 1;
         }
-        if (var3->unknown_8_4_ == 4) {
+        if (var3->subcategory_8_4_ == 4) {
             data_ov025_021ef988.loadTaskId_28_ = QueueBACTFileLoadInGP2_ov025_021e2628((int)gCharacterAnimationArchivePath_ov025_021ef7be, (int)gWhipAnimationFileName_ov025_021ef811);
-        } else if (var3->unknown_8_4_ == 0xb) {
+        } else if (var3->subcategory_8_4_ == 0xb) {
             data_ov025_021ef988.loadTaskId_28_ = QueueBACTFileLoadInGP2_ov025_021e2628((int)gCharacterAnimationArchivePath_ov025_021ef7be, (int)gBowAnimationFileName_ov025_021ef81e);
         } else {
             ResetBACTCommandState_ov025_021e3158(&data_ov025_021ef9a8);

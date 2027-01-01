@@ -21,7 +21,7 @@ struct Struct_ov017_021d0a18_2 {
     unsigned char unknown_0_[0x10];
     unsigned char unknown_10_;
     unsigned char unknown_11_;
-    unsigned short unknown_12_;
+    unsigned short spawnedFieldMonsterId_12_;
 };
 
 // USA: func_ov017_021d0a18
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov017_021d0a18(int arg0, struct Struct_ov017_021d0a18* 
     struct Struct_ov017_021d0a18_2* var2 = *(struct Struct_ov017_021d0a18_2**)(arg3 + 0x3000 + Enum_ov017_021d0a18_2988);
     if (arg1->spawnedFieldMonsterId_4_ != 0) {
         var2->unknown_10_ = 5;
-        var2->unknown_12_ = arg1->spawnedFieldMonsterId_4_;
+        var2->spawnedFieldMonsterId_12_ = arg1->spawnedFieldMonsterId_4_;
     } else {
         var2->unknown_10_ = 2;
     }

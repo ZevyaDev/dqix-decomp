@@ -4,7 +4,7 @@ unsigned int DisableIRQInterrupts(void);
 unsigned int SetIRQInterruptState(int mask);
 
 struct Struct_020d217c_2 {
-    Struct_020d217c_2* unknown_0_;   /* 0x0 */
+    Struct_020d217c_2* pNext_0_;   /* 0x0 */
 };
 struct Struct_02112780_3 {
     int unknown_0_[2];             /* 0x0,0x4 */
@@ -21,9 +21,9 @@ extern "C" ARM void func_020d248c(Struct_020d217c_2* arg0) {
         gSoundCommandQueue_02112780.pPendingHead_8_ = arg0;
         gSoundCommandQueue_02112780.pPendingTail_c_ = arg0;
     } else {
-        var1->unknown_0_ = arg0;
+        var1->pNext_0_ = arg0;
         gSoundCommandQueue_02112780.pPendingTail_c_ = arg0;
     }
-    arg0->unknown_0_ = 0;
+    arg0->pNext_0_ = 0;
     SetIRQInterruptState(var0);
 }

@@ -10,12 +10,12 @@ extern "C" unsigned short SelectPartyOrEnemyMessage_ov024_021da644(int,int,int);
 extern "C" void* GetNextActionResult_ov000_0215e958(void*);
 extern "C" void AddActionResultMessage_ov000_0215a88c(void*,void*,int);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void*,void*,GameObject*,int,unsigned long long,unsigned char);
-struct Struct_ov024_021dd278_3 {char unknown_0_[0x1c];unsigned char unknown_1c_0_:7;unsigned char unknown_1c_7_:1;};
+struct Struct_ov024_021dd278_3 {char unknown_0_[0x1c];unsigned char unknown_1c_0_:7;unsigned char isCriticalHit_1c_7_:1;};
 struct Struct_ov024_021dd278_4 {char unknown_0_[0xc];Struct_ov024_021dd278_3* pTarget_c_;void* pBattle_10_;int successCount_14_;};
 struct Struct_ov024_021dd278_5 {unsigned int id_0_0_:12;unsigned int minScalingStat_1_4_:10;unsigned int maxScalingStat_2_6_:10;};
 struct Struct_ov024_021dd278_6 {unsigned int firstMessageId_0_0_:10;unsigned int secondMessageId_1_2_:10;unsigned int thirdMessageId_2_4_:10;unsigned int unknown_3_6_:2;};
 struct Struct_ov024_021dd278_7 {char unknown_0_[4];Struct_ov024_021dd278_5 idWord_4_;char unknown_8_[0x18];Struct_ov024_021dd278_6 messageIds_20_;Struct_ov024_021dd278_6 resultMessageIds_24_;};
-struct Struct_ov024_021dd278 {unsigned int unknown_0_0_:20;unsigned int unknown_2_4_:10;unsigned int unknown_3_6_:2;};
+struct Struct_ov024_021dd278 {unsigned int unknown_0_0_:20;unsigned int magicalMending_2_4_:10;unsigned int unknown_3_6_:2;};
 struct Struct_ov024_021dd278_2 {char unknown_0_[0x10];Struct_ov024_021dd278 unknown_10_;char unknown_14_[0x26];unsigned char unknown_3a_;unsigned char unknown_3b_0_:1;unsigned char unknown_3b_1_:7;};
 static inline int inline_ov000_021537b8(int arg0){return arg0>=0 && arg0<=3;}
 // USA: func_ov024_021dd278
@@ -37,7 +37,7 @@ extern "C" ARM void* func_ov024_021dd278(Struct_ov024_021dd278_4* arg0,int arg1,
         case 0x26:
         case 0x54:
             if(inline_ov000_021537b8(arg1)){
-                unsigned short var7=((Struct_ov024_021dd278_2*)var0->currentStats_)->unknown_10_.unknown_2_4_;
+                unsigned short var7=((Struct_ov024_021dd278_2*)var0->currentStats_)->unknown_10_.magicalMending_2_4_;
                 if(var7<=arg3->idWord_4_.minScalingStat_1_4_)var6=0.25f;
                 else if(var7>=arg3->idWord_4_.maxScalingStat_2_6_)var6=0.5f;
                 else var6=(25.0f+(float)(int)((25.0f/(arg3->idWord_4_.maxScalingStat_2_6_-arg3->idWord_4_.minScalingStat_1_4_))*(var7-arg3->idWord_4_.minScalingStat_1_4_)))/100.0f;
@@ -61,6 +61,6 @@ extern "C" ARM void* func_ov024_021dd278(Struct_ov024_021dd278_4* arg0,int arg1,
     void* var10=GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
     if(!var10)return 0;
     AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_,var10,var5);
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_,var10,var1,0,var4.unknown1_0_,arg0->pTarget_c_->unknown_1c_7_!=0);
+    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_,var10,var1,0,var4.unknown1_0_,arg0->pTarget_c_->isCriticalHit_1c_7_!=0);
     return var10;
 }

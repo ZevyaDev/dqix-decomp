@@ -26,7 +26,7 @@ extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern int gFontLoadMenuObjectVtable_ov023_021ff7c4;
 
 struct Struct_ov011_02186548_4 {
-    void* unknown_0_;
+    void* pVtable_0_;
     char unknown_4_[0x2c - 4];
 };
 
@@ -52,7 +52,7 @@ extern "C" ARM int func_ov011_02186548(char* arg0) {
     if (var6 == 0) return 0;
 
     struct Struct_ov011_02186548_4 var7;
-    var7.unknown_0_ = &gFontLoadMenuObjectVtable_ov023_021ff7c4;
+    var7.pVtable_0_ = &gFontLoadMenuObjectVtable_ov023_021ff7c4;
     memcpy(var6, &var7, 0x2c);
 
     if (func_ov023_021fd1e0((struct Struct_ov011_02186548*)var6, (int)var4, var0, var1, &var2, &var3) == 0) return 0;

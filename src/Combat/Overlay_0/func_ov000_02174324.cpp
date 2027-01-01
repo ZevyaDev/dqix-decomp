@@ -24,7 +24,7 @@ struct Struct_ov000_02174324_2 {
 struct Struct_ov000_02174324_3 {
     char unknown_0_[0x11c];
     char unknown_11c_[0x170 - 0x11c];
-    struct Struct_ov000_02174324_2* unknown_170_;
+    struct Struct_ov000_02174324_2* pMetatiles_170_;
 };
 
 extern "C" struct Struct_ov000_02174324* FindPartyMemberPanel_ov000_02161318(struct Struct_ov000_02174324_3* battleUI, int memberIndex);
@@ -73,7 +73,7 @@ extern "C" ARM int func_ov000_02174324(struct Struct_ov000_02174324_3* arg0, int
 
     if (!var2) return 0;
 
-    struct Struct_ov000_02174324_2* var7 = &arg0->unknown_170_[var4];
+    struct Struct_ov000_02174324_2* var7 = &arg0->pMetatiles_170_[var4];
     var7->positionX_14_ = arg2 << 12;
     var7->positionY_18_ = arg3 << 12;
     var7->destinationObjIndex_22_ = var5;

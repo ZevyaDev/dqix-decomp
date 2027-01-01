@@ -3,7 +3,7 @@
 struct Struct_020c87ac {
     struct Struct_020c87ac* pPrevious_0_;
     struct Struct_020c87ac* pNext_4_;
-    unsigned int unknown_8_;
+    unsigned int size_8_;
 };
 
 // USA: func_020c87ac
@@ -22,8 +22,8 @@ extern "C" ARM struct Struct_020c87ac* func_020c87ac(struct Struct_020c87ac* arg
     arg1->pNext_4_ = var1;
     if (var1 != NULL) {
         var1->pPrevious_0_ = arg1;
-        if ((struct Struct_020c87ac*)((char*)arg1 + arg1->unknown_8_) == var1) {
-            arg1->unknown_8_ += var1->unknown_8_;
+        if ((struct Struct_020c87ac*)((char*)arg1 + arg1->size_8_) == var1) {
+            arg1->size_8_ += var1->size_8_;
             var1 = var1->pNext_4_;
             arg1->pNext_4_ = var1;
             if (var1 != NULL) {
@@ -33,8 +33,8 @@ extern "C" ARM struct Struct_020c87ac* func_020c87ac(struct Struct_020c87ac* arg
     }
     if (var0 != NULL) {
         var0->pNext_4_ = arg1;
-        if ((struct Struct_020c87ac*)((char*)var0 + var0->unknown_8_) == arg1) {
-            var0->unknown_8_ += arg1->unknown_8_;
+        if ((struct Struct_020c87ac*)((char*)var0 + var0->size_8_) == arg1) {
+            var0->size_8_ += arg1->size_8_;
             var0->pNext_4_ = var1;
             if (var1 != NULL) {
                 var1->pPrevious_0_ = var0;

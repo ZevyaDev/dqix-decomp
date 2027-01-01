@@ -23,7 +23,7 @@ extern "C" void ShowBattleMemberPanels_ov017_021c6034(signed char* memberJoinFla
 
 struct Struct_ov017_021c616c {
     unsigned char unknown_0_[8];
-    unsigned short unknown_8_;
+    unsigned short fieldMonsterId_8_;
 };
 
 struct Struct_ov017_021c616c_2 {
@@ -40,7 +40,7 @@ extern "C" ARM void func_ov017_021c616c(int arg0, unsigned char* arg1, GameState
     void* var0 = *(void**)(arg3 + 0x3000 + Enum_ov017_021c616c_1816);
     Struct_ov017_021c616c* var1 = (Struct_ov017_021c616c*)func_ov017_021b8478(var0);
     Struct_ov017_021c616c_2* var2 = (Struct_ov017_021c616c_2*)(arg1 + 4);
-    if (var1 != NULL && var1->unknown_8_ == var2->battleId_0_) {
+    if (var1 != NULL && var1->fieldMonsterId_8_ == var2->battleId_0_) {
         StartBattleWithMembers_ov017_021b848c(var0, var2->unknown_4_, var2->ownerObjectIndex_8_, 0, var2->battleZoneId_2_, var2->unknown_9_, 1, var2->scriptedBattleId_a_);
     } else {
         void* var3 = GetGameResources();

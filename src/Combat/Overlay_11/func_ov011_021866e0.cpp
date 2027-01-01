@@ -30,7 +30,7 @@ struct Struct_ov011_021866e0 {
 };
 
 struct Struct_ov011_021866e0_2 {
-    void* unknown_0_;
+    void* pVtable_0_;
     char unknown_4_[0x24 - 4];
 };
 
@@ -49,7 +49,7 @@ extern "C" ARM int func_ov011_021866e0(struct ScriptValue_ov011_02184c30* arg0, 
         return 0;
 
     Struct_ov011_021866e0_2 var5;
-    var5.unknown_0_ = &gMapDisplayMenuObjectVtable_ov023_021fef74;
+    var5.pVtable_0_ = &gMapDisplayMenuObjectVtable_ov023_021fef74;
     memcpy(var4, &var5, sizeof(Struct_ov011_021866e0_2));
     if (!func_ov023_021fba80(var4, (int)var2, var0, var1))
         return 0;

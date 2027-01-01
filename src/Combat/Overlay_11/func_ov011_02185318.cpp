@@ -13,7 +13,7 @@ struct ScriptValue_ov011_02184c30 {
 };
 
 struct Struct_ov011_02185318_2 {
-    ScriptValue_ov011_02184c30 unknown_0_;
+    ScriptValue_ov011_02184c30 id_0_;
     ScriptValue_ov011_02184c30 heapId_8_;
     ScriptValue_ov011_02184c30 bgLayerObjectId_10_;
     ScriptValue_ov011_02184c30 unknown_18_;
@@ -40,7 +40,7 @@ struct Struct_ov011_02185318 { void* unknown_0_; char unknown_4_[0x110 - 4]; };
 
 // USA: func_ov011_02185318
 extern "C" ARM int func_ov011_02185318(struct Struct_ov011_02185318_2* arg0) {
-    int var0 = func_ov011_02184c30(&arg0->unknown_0_);
+    int var0 = func_ov011_02184c30(&arg0->id_0_);
     int var1 = func_ov011_02184c30(&arg0->heapId_8_);
     int var2 = func_ov011_02184c30(&arg0->bgLayerObjectId_10_);
     int var3 = func_ov011_02184c30(&arg0->unknown_18_);

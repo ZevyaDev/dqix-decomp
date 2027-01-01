@@ -14,7 +14,7 @@ struct Struct_ov023_021e7eb0 {
 
 class Struct_ov023_021e7eb0_2 { public: virtual void inline_ov023_021e7eb0(); };
 typedef void (Struct_ov023_021e7eb0_2::*Type_0200f3a4_4)();
-struct Struct_ov023_021fd7e4 { Type_0200f3a4_4 unknown_0_[3]; };
+struct Struct_ov023_021fd7e4 { Type_0200f3a4_4 methods_0_[3]; };
 extern const Struct_ov023_021fd7e4 gPlayerInfoPanelFirstPageRefreshTextMethods_ov023_021fd7e4;
 
 extern "C" void ClearMessageParams_02046380(void*);
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov023_021e7eb0(Struct_ov023_021e7eb0_2 *arg0) {
 #else
 		memset(var0->pText_5d8_, 0, 0x960);
 #endif
-		(arg0->*var1.unknown_0_[var3])();
+		(arg0->*var1.methods_0_[var3])();
 		SetTextWindowText_0205d5d0(((TextWindowManager_0205d5d0*)(&var0->windowManager_78_)), var3, ((int)(var0->pText_5d8_)), 1
 #if !defined(jpn)
 			, 0

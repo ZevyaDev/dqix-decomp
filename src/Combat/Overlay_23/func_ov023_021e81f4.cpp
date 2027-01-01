@@ -5,9 +5,9 @@
 
 struct Struct_ov023_021e81f4 {
     unsigned char unknown_0_[0x78];
-    Struct_ov023_021d9c7c unknown_78_;
+    Struct_ov023_021d9c7c windowManager_78_;
     unsigned char unknown_134_[0x5d8 - 0x78 - sizeof(Struct_ov023_021d9c7c)];
-    void* unknown_5d8_;
+    void* pText_5d8_;
 };
 
 struct Struct_ov023_021e802c;
@@ -23,9 +23,9 @@ extern "C" ARM void func_ov023_021e81f4(void* arg0) {
 #else
     const int var1 = 0x960;
 #endif
-    memset(var0->unknown_5d8_, 0, var1);
+    memset(var0->pText_5d8_, 0, var1);
     AppendPlayerInfoPanelProfileText_ov023_021e8cc0(static_cast<Struct_ov023_021e802c*>(arg0));
-    SetTextWindowText_0205d5d0(((TextWindowManager_0205d5d0*)(&var0->unknown_78_)), 0xc, ((int)(var0->unknown_5d8_)),
+    SetTextWindowText_0205d5d0(((TextWindowManager_0205d5d0*)(&var0->windowManager_78_)), 0xc, ((int)(var0->pText_5d8_)),
 #if defined(jpn)
                               1
 #else
@@ -33,9 +33,9 @@ extern "C" ARM void func_ov023_021e81f4(void* arg0) {
 #endif
     );
 
-    memset(var0->unknown_5d8_, 0, var1);
+    memset(var0->pText_5d8_, 0, var1);
     BuildPlayerInfoPanelGreetingText_ov023_021e8cdc(arg0);
-    SetTextWindowText_0205d5d0(((TextWindowManager_0205d5d0*)(&var0->unknown_78_)), 0xd, ((int)(var0->unknown_5d8_)),
+    SetTextWindowText_0205d5d0(((TextWindowManager_0205d5d0*)(&var0->windowManager_78_)), 0xd, ((int)(var0->pText_5d8_)),
 #if defined(jpn)
                               1
 #else
