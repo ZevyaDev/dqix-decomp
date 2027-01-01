@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov000_02184288_5 { int unknown_0_; int listedEnemyCount_4_; };
-extern struct Struct_ov000_02184288_5 data_ov000_02184288;
+extern struct Struct_ov000_02184288_5 gBattleUIContext_ov000_02184288;
 
 #if defined(jpn)
 enum { Enum_ov000_021753d8_7452 = 0x1f54 };
@@ -15,7 +15,7 @@ extern "C" ARM int GetListedEnemyGroupRow_ov000_021753d8(void* battleUI, int ene
     int groupRow = -1;
     int previousGroupIndex = -1;
     int i;
-    for (i = 0; i < data_ov000_02184288.listedEnemyCount_4_; i++) {
+    for (i = 0; i < gBattleUIContext_ov000_02184288.listedEnemyCount_4_; i++) {
         int groupIndex = *(int*)(battleUIBytes + i * 4 + Enum_ov000_021753d8_7452);
         if (previousGroupIndex != groupIndex) {
             previousGroupIndex = groupIndex;

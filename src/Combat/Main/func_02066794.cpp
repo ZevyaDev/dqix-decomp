@@ -713,12 +713,12 @@ extern char data_020f0a00[];
 extern char data_020f0a08[];
 extern char data_020f0a14[];
 extern char data_020f0a23[];
-extern const char data_020f0a2c[];
+extern const char gKeepNPCFacingTag_020f0934[];
 extern char data_020f0a35[];
 extern char data_020f0a42[];
 extern char data_020f0a4b[];
-extern const char data_020f0a54[];
-extern const char data_020f0a5a[];
+extern const char gExclamationMarkTag_020f093d[];
+extern const char gQuestionMarkTag_020f0943[];
 extern char data_020f0a60[];
 extern char data_020f0a66[];
 extern char data_020f0a6b[];
@@ -733,15 +733,15 @@ extern char data_020f0aa9[];
 extern char data_020f0ab2[];
 extern char data_020f0ab5[];
 extern char data_020f0ab8[];
-extern const char data_020f0a2c[], data_020f0a54[], data_020f0a5a[], data_020f0abb[];
-extern const char data_020f0ac2[], data_020f0ac8[], data_020f0ace[], data_020f0ad5[];
-extern const char data_020f0adc[], data_020f0ae4[];
+extern const char gKeepNPCFacingTag_020f0934[], gExclamationMarkTag_020f093d[], gQuestionMarkTag_020f0943[], gMessageWindowRectTag_020f0949[];
+extern const char gHideWindowFrameTag_020f0950[], gCenterTextTag_020f0956[], gLineCountTag_020f095c[], data_020f0ad5[];
+extern const char gMessageTextColorTag_020f096a[], data_020f0ae4[];
 extern const char data_020f0aeb[];
 
 static const short data_020e8824[4] = {1, 0, 2, 1};
 static const short data_020e881c[4] = {0, 1, 1, 2};
-static const signed char data_020e7e10[4] = {-2, 0, 0, 0};
-static const signed char data_020e7e1c[4] = {0, 0, -3, 0};
+static const signed char gMessageWindowShakeXOffsets_020e7e10[4] = {-2, 0, 0, 0};
+static const signed char gMessageWindowShakeYOffsets_020e7e1c[4] = {0, 0, -3, 0};
 
 extern "C" ARM void func_02066794(void* arg0, int arg1, int arg2, char* arg3, short arg4, short arg5, unsigned char arg6) {
     const int var99 = 0x3000;
@@ -1750,7 +1750,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
 }
 
 extern "C" ARM void DrawTalkingNPCMark_020675fc(Struct_020675fc_2* window) {
-    static const unsigned char data_020e7e08[2] = {0xd, 0xe};
+    static const unsigned char gTalkingNPCMarkSpriteIndices_020e7e08[2] = {0xd, 0xe};
     if (!window->isOpen_998_) return;
     NPC_0203dce4* npc = GetNPCByIndex_0203dce4(GetNPCManager_0203cf4c(), window->npcIndex_1838_);
     if (npc && window->isMarkVisible_19b7_) {
@@ -1766,7 +1766,7 @@ extern "C" ARM void DrawTalkingNPCMark_020675fc(Struct_020675fc_2* window) {
         spriteLeft -= 12;
         spriteTop -= 62;
         int fixedLeft = spriteLeft << 12;
-        Struct_02012fa4* markSprite = &gameResources->substruct_array_2b90[data_020e7e08[window->isQuestionMark_195c_]];
+        Struct_02012fa4* markSprite = &gameResources->substruct_array_2b90[gTalkingNPCMarkSpriteIndices_020e7e08[window->isQuestionMark_195c_]];
         int fixedTop = spriteTop << 12;
         markSprite->unknown_1c_[0] = fixedLeft;
         markSprite->unknown_1c_[1] = fixedTop;
@@ -2853,7 +2853,7 @@ extern "C" ARM void func_02069ecc(Struct_02069ecc* arg0, char* arg1, char* arg2)
                 arg2 += 2;
                 continue;
             }
-            if (StringStartsWith_020d857c(var140, data_020f0a2c)) {
+            if (StringStartsWith_020d857c(var140, gKeepNPCFacingTag_020f0934)) {
                 inline_02069ecc(arg2, 0xff2d);
                 var140 += 8;
                 arg2 += 2;
@@ -2877,13 +2877,13 @@ extern "C" ARM void func_02069ecc(Struct_02069ecc* arg0, char* arg1, char* arg2)
                 arg2 += 2;
                 continue;
             }
-            if (StringStartsWith_020d857c(var140, data_020f0a54)) {
+            if (StringStartsWith_020d857c(var140, gExclamationMarkTag_020f093d)) {
                 inline_02069ecc(arg2, 0xff30);
                 var140 += 5;
                 arg2 += 2;
                 continue;
             }
-            if (StringStartsWith_020d857c(var140, data_020f0a5a)) {
+            if (StringStartsWith_020d857c(var140, gQuestionMarkTag_020f0943)) {
                 inline_02069ecc(arg2, 0xff31);
                 var140 += 5;
                 arg2 += 2;
@@ -3054,13 +3054,13 @@ extern "C" ARM const char* ApplyMessageStartTags_0206a3c0(Struct_0206a3c0_2* arg
     arg0->unknown_1000_.isMarkVisible_9b7_ = 0;
     while (var0)
     {
-        if (StringStartsWith_020d857c(arg1, data_020f0a2c))
+        if (StringStartsWith_020d857c(arg1, gKeepNPCFacingTag_020f0934))
         {
             arg0->unknown_1000_.npcTargetFacing_844_ = arg0->unknown_1000_.savedNPCFacing_83c_;
             arg0->unknown_1000_.isTurningNPC_9b6_ = 0;
             arg1 += 8;
         }
-        else if (StringStartsWith_020d857c(arg1, data_020f0a54))
+        else if (StringStartsWith_020d857c(arg1, gExclamationMarkTag_020f093d))
         {
             arg0->unknown_1000_.markTicksLeft_959_ = 60;
             arg0->unknown_1000_.isMarkVisible_9b7_ = 1;
@@ -3068,7 +3068,7 @@ extern "C" ARM const char* ApplyMessageStartTags_0206a3c0(Struct_0206a3c0_2* arg
             arg1 += 5;
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 6, 0);
         }
-        else if (StringStartsWith_020d857c(arg1, data_020f0a5a))
+        else if (StringStartsWith_020d857c(arg1, gQuestionMarkTag_020f0943))
         {
             arg0->unknown_1000_.markTicksLeft_959_ = 60;
             arg0->unknown_1000_.isMarkVisible_9b7_ = 1;
@@ -3076,7 +3076,7 @@ extern "C" ARM const char* ApplyMessageStartTags_0206a3c0(Struct_0206a3c0_2* arg
             arg1 += 5;
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 28, 0);
         }
-        else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f0abb))
+        else if (StringStartsWithIgnoreCase_020d85dc(arg1, gMessageWindowRectTag_020f0949))
         {
             unsigned char var6;
             int var7 = 6;
@@ -3137,17 +3137,17 @@ extern "C" ARM const char* ApplyMessageStartTags_0206a3c0(Struct_0206a3c0_2* arg
             SetMessageWindowRect_02042b98(arg0, var9, var10, var11, var12);
             arg1 += var8 + 1;
         }
-        else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f0ac2))
+        else if (StringStartsWithIgnoreCase_020d85dc(arg1, gHideWindowFrameTag_020f0950))
         {
             arg0->unknown_1000_.isFrameVisible_9b1_ = 0;
             arg1 += 5;
         }
-        else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f0ac8))
+        else if (StringStartsWithIgnoreCase_020d85dc(arg1, gCenterTextTag_020f0956))
         {
             arg0->unknown_1000_.isTextCentered_9b8_ = 1;
             arg1 += 5;
         }
-        else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f0ace))
+        else if (StringStartsWithIgnoreCase_020d85dc(arg1, gLineCountTag_020f095c))
         {
             int var13 = 6;
             int var14 = ParseDecimal_02005a94(arg1 + 6);
@@ -3186,7 +3186,7 @@ extern "C" ARM const char* ApplyMessageStartTags_0206a3c0(Struct_0206a3c0_2* arg
             arg0->unknown_1000_.lineHeight_864_ = var18;
             arg1 += var16 + 1;
         }
-        else if (StringStartsWithIgnoreCase_020d85dc(arg1, data_020f0adc))
+        else if (StringStartsWithIgnoreCase_020d85dc(arg1, gMessageTextColorTag_020f096a))
         {
             int var19 = 7;
             int var20 = var19;
@@ -3631,8 +3631,8 @@ extern "C" ARM void GetMessageWindowShakeOffset_0206b804(char* messageWindow, in
         *(unsigned char*)(messageWindow + Enum_0206b804_6605) = 1;
         *(int*)(messageWindow + Enum_0206b804_64) = 0;
         shakeStep = *(unsigned char*)(messageWindow + Enum_0206b804_6493) & 3;
-        *offsetX = data_020e7e10[shakeStep];
-        *offsetY = data_020e7e1c[shakeStep];
+        *offsetX = gMessageWindowShakeXOffsets_020e7e10[shakeStep];
+        *offsetY = gMessageWindowShakeYOffsets_020e7e1c[shakeStep];
     }
 }
 #endif

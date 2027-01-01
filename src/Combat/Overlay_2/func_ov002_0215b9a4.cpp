@@ -4,7 +4,6 @@
 
 #if defined(jpn)
 enum { Enum_ov002_0215b9a4_3784 = 0xe20, Enum_ov002_0215b9a4_6808 = 0x1a98, Enum_ov002_0215b9a4_7116 = 0x1a94, Enum_ov002_0215b9a4_7096 = 0x1a80, Enum_ov002_0215b9a4_2400 = 0x800, Enum_ov002_0215b9a4_44 = 47 };
-#define data_ov002_0216cfac data_ov002_0216d618
 #else
 enum { Enum_ov002_0215b9a4_3784 = 0xec8, Enum_ov002_0215b9a4_7120 = 0x1bd0, Enum_ov002_0215b9a4_7116 = 0x1bcc, Enum_ov002_0215b9a4_7096 = 0x1bb8, Enum_ov002_0215b9a4_2400 = 0x960, Enum_ov002_0215b9a4_44 = 44 };
 #endif
@@ -27,7 +26,7 @@ struct Struct_ov002_0216cae8 {
     int unknown_4_;
 };
 
-extern Type_ov002_0215b9a4 data_ov002_0216cfac[Enum_ov002_0215b9a4_44];
+extern Type_ov002_0215b9a4 gMenuTextBuilderMethods_ov002_0216cfac[Enum_ov002_0215b9a4_44];
 extern unsigned int gMenuTextBuilderInitFlags_ov002_0216d3b0[2];
 extern Type_ov002_0215b9a4 gNullMemberFunctionPointer_020e6d5c;
 extern Struct_ov002_0216cae8 gLinkedRedrawActiveWindowIds_ov002_0216cae8[];
@@ -62,32 +61,32 @@ extern "C" ARM void RebuildMenuWindowText_ov002_0215b9a4(Struct_ov002_0215b9a4 *
     memset(menu->pTextBuffer_1bd0_, 0, Enum_ov002_0215b9a4_2400);
     if (!(gMenuTextBuilderInitFlags_ov002_0216d3b0[1] & 1)) {
         Type_ov002_0215b9a4 nullBuilder      = gNullMemberFunctionPointer_020e6d5c;
-        data_ov002_0216cfac[0]  = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216cfac[0]  = nullBuilder;
 #if defined(jpn)
-        data_ov002_0216cfac[24] = nullBuilder;
-        data_ov002_0216cfac[31] = nullBuilder;
-        data_ov002_0216cfac[34] = nullBuilder;
-        data_ov002_0216cfac[35] = nullBuilder;
-        data_ov002_0216cfac[39] = nullBuilder;
-        data_ov002_0216cfac[43] = nullBuilder;
-        data_ov002_0216cfac[44] = nullBuilder;
-        data_ov002_0216cfac[45] = nullBuilder;
-        data_ov002_0216cfac[46] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216cfac[24] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216cfac[31] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216cfac[34] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216cfac[35] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216cfac[39] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216cfac[43] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216cfac[44] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216cfac[45] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216cfac[46] = nullBuilder;
 #else
-        data_ov002_0216cfac[23] = nullBuilder;
-        data_ov002_0216cfac[30] = nullBuilder;
-        data_ov002_0216cfac[36] = nullBuilder;
-        data_ov002_0216cfac[40] = nullBuilder;
-        data_ov002_0216cfac[41] = nullBuilder;
-        data_ov002_0216cfac[42] = nullBuilder;
-        data_ov002_0216cfac[43] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216cfac[23] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216cfac[30] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216cfac[36] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216cfac[40] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216cfac[41] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216cfac[42] = nullBuilder;
+        gMenuTextBuilderMethods_ov002_0216cfac[43] = nullBuilder;
 #endif
         gMenuTextBuilderInitFlags_ov002_0216d3b0[1] |= 1;
     }
-    if (data_ov002_0216cfac[windowId] == 0) {
+    if (gMenuTextBuilderMethods_ov002_0216cfac[windowId] == 0) {
         return;
     }
-    (menu->*data_ov002_0216cfac[windowId])(menu->pTextBuffer_1bd0_, hasFrame);
+    (menu->*gMenuTextBuilderMethods_ov002_0216cfac[windowId])(menu->pTextBuffer_1bd0_, hasFrame);
     SetTextWindowText_0205d5d0(((TextWindowManager_0205d5d0*)(&menu->windowManager_ec8_)), windowId, ((int)(menu->pTextBuffer_1bd0_)),
 #if defined(jpn)
                              1);
@@ -101,10 +100,10 @@ extern "C" ARM void RebuildMenuWindowText_ov002_0215b9a4(Struct_ov002_0215b9a4 *
         if (menu->activeWindowId_1bb8_ == gLinkedRedrawActiveWindowIds_ov002_0216cae8[i].windowId_0_) {
             int linkedWindowId = gLinkedRedrawWindowIds_ov002_0216caec[i].windowId_0_;
             memset(menu->pTextBuffer_1bd0_, 0, Enum_ov002_0215b9a4_2400);
-            if (data_ov002_0216cfac[linkedWindowId] == 0) {
+            if (gMenuTextBuilderMethods_ov002_0216cfac[linkedWindowId] == 0) {
                 break;
             }
-            (menu->*data_ov002_0216cfac[linkedWindowId])(menu->pTextBuffer_1bd0_, hasFrame);
+            (menu->*gMenuTextBuilderMethods_ov002_0216cfac[linkedWindowId])(menu->pTextBuffer_1bd0_, hasFrame);
             SetTextWindowText_0205d5d0(((TextWindowManager_0205d5d0*)(&menu->windowManager_ec8_)), static_cast<unsigned char>(linkedWindowId), ((int)(menu->pTextBuffer_1bd0_)),
 #if defined(jpn)
                                      1);
@@ -116,6 +115,3 @@ extern "C" ARM void RebuildMenuWindowText_ov002_0215b9a4(Struct_ov002_0215b9a4 *
     menu->isLinkedRedrawPending_1bcc_ = 0;
 }
 
-#if defined(jpn)
-#undef data_ov002_0216cfac
-#endif

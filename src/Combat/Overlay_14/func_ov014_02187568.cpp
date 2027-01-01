@@ -137,13 +137,13 @@ extern const char data_ov014_0218a534[];
 extern const char data_ov014_0218a551[];
 extern const char data_ov014_0218a567[];
 #else
-extern const char data_ov014_0218970c[];
-extern const char data_ov014_02189722[];
-extern const char data_ov014_02189734[];
-extern const char data_ov014_0218974d[];
-extern const char data_ov014_02189754[];
-extern const char data_ov014_0218976a[];
-extern const char data_ov014_02189784[];
+extern const char gMonsterListPath_ov014_0218970c[];
+extern const char gMonsterListFileName_ov014_02189722[];
+extern const char gDefeatedMonsterListMenuLayoutPath_ov014_02189734[];
+extern const char gDefeatedMonsterListMenuLayoutFileNamePrefix_ov014_0218974d[];
+extern const char gDefeatedMonsterListSpritePath_ov014_02189754[];
+extern const char gDefeatedMonsterListStringPath_ov014_0218976a[];
+extern const char gDefeatedMonsterListStringFileName_ov014_02189784[];
 #endif
 
 // USA: LoadDefeatedMonsterListMenu_ov014_02187568
@@ -173,7 +173,7 @@ extern "C" ARM void LoadDefeatedMonsterListMenu_ov014_02187568(Struct_ov014_0218
 #if defined(jpn)
         defeatedMonsterList->loadTaskId_168_ = backgroundLoader->QueueLoadFile(data_ov014_0218a51c, NULL);
 #else
-        defeatedMonsterList->loadTaskId_168_ = backgroundLoader->QueueLoadFileInGP2(data_ov014_0218970c, data_ov014_02189722, NULL);
+        defeatedMonsterList->loadTaskId_168_ = backgroundLoader->QueueLoadFileInGP2(gMonsterListPath_ov014_0218970c, gMonsterListFileName_ov014_02189722, NULL);
 #endif
         defeatedMonsterList->stateStep_17b_++;
     }
@@ -221,7 +221,7 @@ extern "C" ARM void LoadDefeatedMonsterListMenu_ov014_02187568(Struct_ov014_0218
 #if defined(jpn)
             func_02080654((Struct_0207f914*)defeatedMonsterList->pMenuLayout_c0_, (int)&layoutAllocators[2], (int)data_ov014_0218a534);
 #else
-            func_0207f914((Struct_0207f914*)defeatedMonsterList->pMenuLayout_c0_, (int)&layoutAllocators[2], (int)data_ov014_02189734, (int)data_ov014_0218974d);
+            func_0207f914((Struct_0207f914*)defeatedMonsterList->pMenuLayout_c0_, (int)&layoutAllocators[2], (int)gDefeatedMonsterListMenuLayoutPath_ov014_02189734, (int)gDefeatedMonsterListMenuLayoutFileNamePrefix_ov014_0218974d);
 #endif
             defeatedMonsterList->stateStep_17b_++;
         }
@@ -245,7 +245,7 @@ extern "C" ARM void LoadDefeatedMonsterListMenu_ov014_02187568(Struct_ov014_0218
 #if defined(jpn)
         defeatedMonsterList->loadTaskId_168_ = backgroundLoader->QueueLoadFile(data_ov014_0218a551, NULL);
 #else
-        defeatedMonsterList->loadTaskId_168_ = backgroundLoader->QueueLoadFile(data_ov014_02189754, NULL);
+        defeatedMonsterList->loadTaskId_168_ = backgroundLoader->QueueLoadFile(gDefeatedMonsterListSpritePath_ov014_02189754, NULL);
 #endif
         defeatedMonsterList->stateStep_17b_++;
     }
@@ -279,7 +279,7 @@ extern "C" ARM void LoadDefeatedMonsterListMenu_ov014_02187568(Struct_ov014_0218
 #if defined(jpn)
         defeatedMonsterList->loadTaskId_168_ = backgroundLoader->QueueLoadFile(data_ov014_0218a567, NULL);
 #else
-        defeatedMonsterList->loadTaskId_168_ = backgroundLoader->QueueLoadFileInGP2(data_ov014_0218976a, data_ov014_02189784, NULL);
+        defeatedMonsterList->loadTaskId_168_ = backgroundLoader->QueueLoadFileInGP2(gDefeatedMonsterListStringPath_ov014_0218976a, gDefeatedMonsterListStringFileName_ov014_02189784, NULL);
 #endif
         defeatedMonsterList->stateStep_17b_++;
     }

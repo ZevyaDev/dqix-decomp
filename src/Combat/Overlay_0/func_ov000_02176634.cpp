@@ -173,7 +173,7 @@ struct Struct_ov000_0218352a {
     short unknown_2_;
 };
 
-extern Struct_ov000_0218352a data_ov000_0218352a[];
+extern Struct_ov000_0218352a gPanelAbilityMessageTable_ov000_0218352a[];
 extern Struct_ov000_0218352a data_ov000_0218352c[];
 extern char gMusicManager_02109bf4[];
 
@@ -324,8 +324,8 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
         short stringId = 0x18;
         Struct_ov000_02176634_2* ability = GetPanelAbility_ov000_0217199c(panel, panel->abilityIndex_1e_);
         if (ability != NULL) {
-            for (int i = 0; data_ov000_0218352a[i].id_0_ != 0; i++) {
-                if (data_ov000_0218352a[i].id_0_ == ability->id_4_0_) {
+            for (int i = 0; gPanelAbilityMessageTable_ov000_0218352a[i].id_0_ != 0; i++) {
+                if (gPanelAbilityMessageTable_ov000_0218352a[i].id_0_ == ability->id_4_0_) {
                     stringId = data_ov000_0218352c[i].id_0_;
                     break;
                 }
@@ -493,8 +493,8 @@ extern "C" ARM void OpenPanelMenu_ov000_02176634(Struct_ov000_02176634_11* battl
         stringId = 0x18;
         Struct_ov000_02176634_2* ability = GetPanelAbility_ov000_0217199c(panel, panel->abilityIndex_1e_);
         if (ability != NULL) {
-            for (int i = 0; data_ov000_0218352a[i].id_0_ != 0; i++) {
-                if (data_ov000_0218352a[i].id_0_ == ability->id_4_0_) {
+            for (int i = 0; gPanelAbilityMessageTable_ov000_0218352a[i].id_0_ != 0; i++) {
+                if (gPanelAbilityMessageTable_ov000_0218352a[i].id_0_ == ability->id_4_0_) {
                     stringId = data_ov000_0218352c[i].id_0_;
                     break;
                 }

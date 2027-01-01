@@ -158,7 +158,7 @@ extern "C" int AddPattyMember_02086778(Struct_02086f24_4* party, PattyMember_020
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
 extern const signed char gPresetEquipmentSlots_020e8a94[10];
-extern const char data_020f102e[];
+extern const char gSpellTablePath_020f102e[];
 #if defined(jpn)
 extern "C" void* func_020e0968(const char* arg0, unsigned int* arg1);
 extern const char data_020f1150[];
@@ -283,7 +283,7 @@ extern "C" ARM int AddPresetPattyMember_02086f24(Struct_02086f24_4* party, unsig
     ResetPresetTable_02089ddc(&presetTable);
     allocator.Reset();
     if (result) {
-        void* scriptData = LoadFileIntoMemory(data_020f102e, g_fileScratchSpace, &scriptSize);
+        void* scriptData = LoadFileIntoMemory(gSpellTablePath_020f102e, g_fileScratchSpace, &scriptSize);
         if (scriptData != NULL) {
             ClearSpellTable_0209a804((int*)&spellTable);
             BuildSpellTable_0209a8b4(&spellTable, &allocator, (Struct_02013fb4*)scriptData, scriptSize);

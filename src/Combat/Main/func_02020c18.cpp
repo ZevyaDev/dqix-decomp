@@ -17,10 +17,7 @@ char* data_020fdc50;
 Struct_020fdc4c_6 data_020fdc4c;
 char* data_020fdc5c;
 
-#if defined(jpn)
-#define data_020ef510 data_020ef3f4
-#endif
-extern Script::OpcodeLookupEntry data_020ef510[];
+extern Script::OpcodeLookupEntry gMinimapScriptOpcodes_020ef510[];
 
 // USA: RunMinimapScript_02020c18
 extern "C" ARM void RunMinimapScript_02020c18(Struct_02020554* subScreenDisplay, Type_02020aec loadTaskId, SafeAllocator* allocator) {
@@ -40,7 +37,7 @@ extern "C" ARM void RunMinimapScript_02020c18(Struct_02020554* subScreenDisplay,
     fileData = loadedData;
     data_020fdc54 = allocator;
     runner.Initialize();
-    runner.SetOpcodeLookup(data_020ef510);
+    runner.SetOpcodeLookup(gMinimapScriptOpcodes_020ef510);
     runner.Load(fileData, fileSize);
     runner.Execute();
 #if defined(jpn)

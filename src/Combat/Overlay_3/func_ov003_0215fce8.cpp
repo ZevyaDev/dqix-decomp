@@ -13,10 +13,6 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-#if defined(jpn)
-#define data_ov003_02180cc0 data_ov003_0217ef38
-#define data_ov003_0217ff68 data_ov003_0217e758
-#endif
 
 class Struct_ov003_0215fce8_3 {
 public:
@@ -33,9 +29,9 @@ union Struct_ov003_0215fce8_4 {
     Type_01ff91ac_4 *pHandler_0_;
 };
 
-extern int data_ov003_02180cc0;
+extern int gIsPattyPavoMenuStateHandlersInitialized_ov003_02180cc0;
 extern struct Struct_020e6d5c_14 gNullMemberFunctionPointer_020e6d5c;
-extern struct Struct_020e6d5c_14 data_ov003_0217ff68[];
+extern struct Struct_020e6d5c_14 gPattyPavoMenuStateHandlers_ov003_0217ff68[];
 
 extern "C" int IsLocalWirelessHostDisconnected_ov017_021959b4();
 extern "C" void *func_020d6c00(void);
@@ -176,12 +172,12 @@ extern "C" ARM int UpdatePattyPavoMenu_ov003_0215fce8(unsigned char *pattyMenu, 
         }
     }
     *(unsigned int *) (pattyMenu + SO(0x464)) &= ~1u;
-    if (!(data_ov003_02180cc0 & 1)) {
-        *(unsigned long long *) ((char *) data_ov003_0217ff68 + 0x80) = *(const unsigned long long *) &gNullMemberFunctionPointer_020e6d5c;
-        data_ov003_02180cc0 |= 1;
+    if (!(gIsPattyPavoMenuStateHandlersInitialized_ov003_02180cc0 & 1)) {
+        *(unsigned long long *) ((char *) gPattyPavoMenuStateHandlers_ov003_0217ff68 + 0x80) = *(const unsigned long long *) &gNullMemberFunctionPointer_020e6d5c;
+        gIsPattyPavoMenuStateHandlersInitialized_ov003_02180cc0 |= 1;
     }
     unsigned char state         = pattyMenu[SO(0x4a3)];
-    struct Struct_020e6d5c_14 *stateHandlers = data_ov003_0217ff68;
+    struct Struct_020e6d5c_14 *stateHandlers = gPattyPavoMenuStateHandlers_ov003_0217ff68;
     if (stateHandlers[state].handlerAddress_0_ == 0) {
         return 1;
     }

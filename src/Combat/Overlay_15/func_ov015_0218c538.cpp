@@ -1,8 +1,4 @@
 #include <globaldefs.h>
-#if defined(jpn)
-#define data_ov015_02194052 data_ov015_02194b92
-#define data_ov015_02194078 data_ov015_02194bb8
-#endif
 #include "std_library_functions.h"
 #include "Filesystem/GPC.h"
 #include "Filesystem/FileIO.h"
@@ -21,9 +17,9 @@ extern char gCharacterAnimationArchivePath_ov015_02194020[27] __attribute__((ali
 extern char gCharacterAnimationFileNameFormat_ov015_0219403b[7];
 extern char gViewerAttackAnimationFileNameFormat_ov015_02194042[8];
 extern char gViewerMagicAnimationFileNameFormat_ov015_0219404a[8];
-extern char data_ov015_02194052[17];
+extern char gViewerCharacterFilePathFormat_ov015_02194052[17];
 extern char gViewerGestureAnimationPathFormat_ov015_02194064[20];
-extern char data_ov015_02194078[22];
+extern char gViewerEventFilePathFormat_ov015_02194078[22];
 extern char gStandAnimationName_ov015_0219408e[6];
 
 // USA: LoadViewerPCAnimations_ov015_0218c538
@@ -118,11 +114,11 @@ magicLoadInfo.allocator = &animationAllocator;
         if (model->gender_3b_ == 0)
             genderLetter = 'm';
         if (*(int*)((char*)model->pScene_0_ + 0x1a4) == 0x1f) {
-            sprintf(filePath, data_ov015_02194052, motionFileName);
+            sprintf(filePath, gViewerCharacterFilePathFormat_ov015_02194052, motionFileName);
         } else if (*(int*)((char*)model->pScene_0_ + 0x1a4) == 0x20) {
             sprintf(filePath, gViewerGestureAnimationPathFormat_ov015_02194064, motionFileName, genderLetter);
         } else {
-            sprintf(filePath, data_ov015_02194078, motionFileName);
+            sprintf(filePath, gViewerEventFilePathFormat_ov015_02194078, motionFileName);
         }
         if (LoadFileIntoMemory(filePath, g_fileScratchSpace, &fileSize)) {
             ObjectArchiveLoadInfo motionLoadInfo;

@@ -70,13 +70,13 @@ struct Struct_ov000_0217b8a4_3 {
     Struct_ov000_0217b8a4_2* items_3f0_[21];
     unsigned char isTargetListReopening_444_;
 };
-extern Struct_ov000_02184294_6 data_ov000_02184294;
+extern Struct_ov000_02184294_6 gBattleMenuContext_ov000_02184294;
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 // USA: UpdatePanelItemMenu_ov000_0217b8a4
 extern "C" ARM int UpdatePanelItemMenu_ov000_0217b8a4(Struct_ov000_0217b8a4_3* panel, int panelCount, int enemyTargetCount) {
     signed char page;
-    data_ov000_02184294.pBattleUI_8_->flags_1d72_ |= 0x100;
+    gBattleMenuContext_ov000_02184294.pBattleUI_8_->flags_1d72_ |= 0x100;
     Struct_ov000_0217b8a4* windowManager = panel->pWindowManager_38_;
     signed char previousIndex = panel->itemIndex_22_;
     signed char itemIndex = GetCursorIndex_0205d794((Struct_0205c570*)panel->pWindowManager_38_);
@@ -98,7 +98,7 @@ extern "C" ARM int UpdatePanelItemMenu_ov000_0217b8a4(Struct_ov000_0217b8a4_3* p
     }
     panel->itemIndex_22_ = itemIndex;
     panel->itemId_2c_ = -1;
-    Struct_ov000_0217b8a4_4* battleUI = data_ov000_02184294.pBattleUI_8_;
+    Struct_ov000_0217b8a4_4* battleUI = gBattleMenuContext_ov000_02184294.pBattleUI_8_;
     SetTextWindowVisible_0205def8((TextWindowManager_0205def8*)battleUI->windowManager_188_, 1, 0x24);
     if (previousIndex != itemIndex) return -1;
     int isConfirmKeyPressed = g_keyManager.TestKeysPressed(0x601);
@@ -125,7 +125,7 @@ extern "C" ARM int UpdatePanelItemMenu_ov000_0217b8a4(Struct_ov000_0217b8a4_3* p
         panel->windowStackTop_18_--;
         panel->itemIndex_22_ = -1;
         ConfigurePanelMenuCursors_ov000_0217ab8c(panel, panelCount, enemyTargetCount);
-        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.pBattleUI_8_, panel, panel->windowStack_10_[panel->windowStackTop_18_], data_ov000_02184294.panelCount_4_, data_ov000_02184294.enemyTargetCount_0_, 0);
+        RebuildBattleMenuWindowText_ov000_02176e3c(gBattleMenuContext_ov000_02184294.pBattleUI_8_, panel, panel->windowStack_10_[panel->windowStackTop_18_], gBattleMenuContext_ov000_02184294.panelCount_4_, gBattleMenuContext_ov000_02184294.enemyTargetCount_0_, 0);
     }
     return -1;
 }

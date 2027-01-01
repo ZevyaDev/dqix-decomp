@@ -106,7 +106,7 @@ extern "C" void HandleVBlankInterrupt_02012bd8();
 extern AllocatorUnion gMainHeap_02114e20;
 extern char gMusicManager_02109bf4[];
 extern char gSoundEffectManager_02108760[];
-extern char data_02114ec4[];
+extern char gStartupAllocatorMemory_02114ec4[];
 
 #if defined(jpn)
 #define TITLE_SCENE_SIZE 0x2d0
@@ -251,7 +251,7 @@ extern "C" ARM void main() {
     InitSoundEffectManager_0205e88c((SoundEffectManager_02000c9c_17*)gSoundEffectManager_02108760);
     LoadSoundEffectSet_0205ea20(gSoundEffectManager_02108760, 100);
     SafeAllocator var3;
-    var3.CreateTypeA(data_02114ec4, STARTUP_ALLOCATOR_SIZE);
+    var3.CreateTypeA(gStartupAllocatorMemory_02114ec4, STARTUP_ALLOCATOR_SIZE);
     var3.Reset();
     CreateMessageWindow_020421c4(&var3);
     InitEventDoneFlagBases_02071688();

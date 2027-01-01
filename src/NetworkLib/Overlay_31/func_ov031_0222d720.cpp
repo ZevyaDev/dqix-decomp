@@ -17,7 +17,7 @@ struct Struct_ov031_0222d720_2 {
 extern Struct_ov031_02248ef8 data_ov031_02248ef8;
 extern Struct_ov031_02248ee0 gAddressEntryPageParameters_ov031_02248ee0;
 extern Struct_ov031_0222d720_2* gAddressEntryPage_ov031_02290c98;
-extern unsigned char data_ov031_0224ba7c[];
+extern unsigned char gZeroOctetText_ov031_0224ba7c[];
 
 extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int size, int alignAndDir);
 extern "C" void GetWifiSetupPageArguments_ov031_02227520(int*, int*);
@@ -48,7 +48,7 @@ extern "C" ARM void func_ov031_0222d720(void) {
     var0.unknown_0_[var2](gAddressEntryPage_ov031_02290c98->unknown_8_);
 
     Struct_ov031_0222d720_2* var3 = gAddressEntryPage_ov031_02290c98;
-    if (memcmp(var3->unknown_8_, data_ov031_0224ba7c, 3) != 0) {
+    if (memcmp(var3->unknown_8_, gZeroOctetText_ov031_0224ba7c, 3) != 0) {
         var3->octetIndex_14_ = 3;
     } else {
         VectorizedMemset(var3->unknown_8_, 0, 0xc);

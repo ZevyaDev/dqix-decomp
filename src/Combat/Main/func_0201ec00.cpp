@@ -37,7 +37,7 @@ struct Struct_020fdc40_2 {
     struct Struct_0201f0f0* unknown_8_;
     char unknown_c_[16];
 };
-extern struct Struct_020fdc40_2 data_020fdc40;
+extern struct Struct_020fdc40_2 gBMDJScriptContext_020fdc40;
 
 // USA: func_0201ec00
 extern "C" ARM int func_0201ec00(Script::Parameter* arg0, int arg1) {
@@ -48,7 +48,7 @@ extern "C" ARM int func_0201ec00(Script::Parameter* arg0, int arg1) {
     if (var1 == NULL) {
         return 0;
     }
-    var0.unknown_4_ = (char*)data_020fdc40.pAllocator_4_->Allocate(strlen(var1) + 1);
+    var0.unknown_4_ = (char*)gBMDJScriptContext_020fdc40.pAllocator_4_->Allocate(strlen(var1) + 1);
     strcpy(var0.unknown_4_, var1);
     var0.flags_2_ = 0;
     if (arg1 >= 3) {
@@ -61,7 +61,7 @@ extern "C" ARM int func_0201ec00(Script::Parameter* arg0, int arg1) {
         var0.textureFileMask_3_ = arg0->ToInt();
     }
     var0.pNextVariant_8_ = 0;
-    AddBMDJResourceRecord_0201f0f0(data_020fdc40.unknown_8_, &var0);
-    data_020fdc40.pCurrentEntry_0_ = FindBMDJResourceRecord_0201f170((struct Struct_0201ec00*)data_020fdc40.unknown_8_, var0.recordId_0_);
+    AddBMDJResourceRecord_0201f0f0(gBMDJScriptContext_020fdc40.unknown_8_, &var0);
+    gBMDJScriptContext_020fdc40.pCurrentEntry_0_ = FindBMDJResourceRecord_0201f170((struct Struct_0201ec00*)gBMDJScriptContext_020fdc40.unknown_8_, var0.recordId_0_);
     return 1;
 }

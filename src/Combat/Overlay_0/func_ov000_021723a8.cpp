@@ -147,7 +147,7 @@ struct Struct_ov000_02184288_3 {
     int unknown_4_;
     struct Struct_ov000_021723a8* pBattleUI_8_;
 };
-extern struct Struct_ov000_02184288_3 data_ov000_02184288;
+extern struct Struct_ov000_02184288_3 gBattleUIContext_ov000_02184288;
 
 // USA: InitBattleUI_ov000_021723a8
 extern "C" ARM void InitBattleUI_ov000_021723a8(struct Struct_ov000_021723a8* battleUI, int allocator) {
@@ -161,7 +161,7 @@ extern "C" ARM void InitBattleUI_ov000_021723a8(struct Struct_ov000_021723a8* ba
     battleUI->allocator_1af8_.ResetAllocatorPointer();
     func_020de848(battleUI->itemTable_d0_);
     func_020de848(battleUI->dropItemTable_e8_);
-    data_ov000_02184288.pBattleUI_8_ = battleUI;
+    gBattleUIContext_ov000_02184288.pBattleUI_8_ = battleUI;
     battleUI->weaponTypeMask_68_ = 0;
     battleUI->pCharacterData_178_ = 0;
     battleUI->selectedMemberIndex_17c_ = -1;

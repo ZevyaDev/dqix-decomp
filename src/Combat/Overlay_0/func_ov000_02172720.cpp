@@ -47,7 +47,7 @@ struct Struct_ov000_02184288 {
     int listedEnemyCount_4_;
     int pBattleUI_8_;
 };
-extern struct Struct_ov000_02184288 data_ov000_02184288;
+extern struct Struct_ov000_02184288 gBattleUIContext_ov000_02184288;
 
 extern "C" void RestoreSubScreenFromBattleUI_ov000_02172850(Struct_ov000_02172720* battleUI);
 
@@ -105,5 +105,5 @@ extern "C" ARM void UnloadBattleUI_ov000_02172720(Struct_ov000_02172720* battleU
     }
     RestoreSubScreenFromBattleUI_ov000_02172850(battleUI);
     battleUI->flags_1d72_ &= 0x40;
-    data_ov000_02184288.pBattleUI_8_ = 0;
+    gBattleUIContext_ov000_02184288.pBattleUI_8_ = 0;
 }

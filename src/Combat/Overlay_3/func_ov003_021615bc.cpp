@@ -84,7 +84,7 @@ extern char gPattyPavoMenuBGFileName_ov003_0218005a[];
 extern char gPattyPavoMenuLayoutPath_ov003_0218006a[];
 extern char gPattyPavoMenuLayoutName_ov003_02180083[];
 extern short gPattyPavoWrappedTextIds_ov003_0217f46c[];
-extern char data_ov003_0218008a[];
+extern char gPattyPavoMenuSpritePath_ov003_0218008a[];
 
 struct Struct_ov003_021615bc {
     char unknown_0_[0x28];
@@ -339,7 +339,7 @@ extern "C" ARM void UpdatePattyPavoMenuLoad_ov003_021615bc(Struct_ov003_021615bc
         pattyMenu->yesNoWindowAllocator_2c8_.Reset();
         pattyMenu->pYesNoWindow_390_ = pattyMenu->yesNoWindowAllocator_2c8_.Allocate(0x24);
         InitYesNoWindow_020e2490((YesNoWindow_020e2490*)pattyMenu->pYesNoWindow_390_, 0, 1, pattyMenu->pAllocatedSpriteList_38c_, &pattyMenu->yesNoWindowAllocator_2c8_, Enum_ov003_021615bc_4, 0x40);
-        pattyMenu->loadTaskId_46c_ = backgroundLoader->QueueLoadFile(data_ov003_0218008a, NULL);
+        pattyMenu->loadTaskId_46c_ = backgroundLoader->QueueLoadFile(gPattyPavoMenuSpritePath_ov003_0218008a, NULL);
         pattyMenu->step_4a4_ = pattyMenu->step_4a4_ + 1;
     }
     if (pattyMenu->step_4a4_ == 7) {

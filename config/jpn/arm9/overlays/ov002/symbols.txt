@@ -211,7 +211,7 @@ data_ov002_0216cfc0 kind:data(any) addr:0x0216cfc0
 gMenuItemTableCategories_ov002_0216c96e kind:data(any) addr:0x0216cfc2
 gPartyStatsChangeWindowIds_ov002_0216c984 kind:data(any) addr:0x0216cfe0
 gColorSwatchOffsets_ov002_0216c98a kind:data(any) addr:0x0216cfe6
-data_ov002_0216c992 kind:data(any) addr:0x0216cfee
+gCurseRemovalSlots_ov002_0216c992 kind:data(any) addr:0x0216cfee
 gPairedMenuWindowIds_ov002_0216c99d kind:data(any) addr:0x0216cff9
 gPairedMenuWindowCompanionIds_ov002_0216c99e kind:data(any) addr:0x0216cffa
 gInitialMiscMenuEntryIds_ov002_0216c9ae kind:data(any) addr:0x0216d00a
@@ -228,7 +228,7 @@ gPartyTrickEntryYPositions_ov002_0216caa4 kind:data(any) addr:0x0216d0d0
 gLinkedRedrawActiveWindowIds_ov002_0216cae8 kind:data(any) addr:0x0216d0f0
 gLinkedRedrawWindowIds_ov002_0216caec kind:data(any) addr:0x0216d0f4
 gLinkedRedrawActiveWindowIds_ov002_0216cb18 kind:data(any) addr:0x0216d120
-data_ov002_0216d124 kind:data(any) addr:0x0216d124
+gLinkedRedrawWindowIds_ov002_0216cb1c kind:data(any) addr:0x0216d124
 gTextWindowEntries_ov002_0216cb48 kind:data(any) addr:0x0216d150
 gPartyMemberCardPaletteColor_ov002_0216cc86 kind:data(any) addr:0x0216d2a2
 gWholePartyHiddenWindowIds_ov002_0216cc88 kind:data(any) addr:0x0216d2a4
@@ -244,8 +244,8 @@ data_ov002_0216d520 kind:data(any) addr:0x0216d520
 data_ov002_0216d539 kind:data(any) addr:0x0216d539
 gSpellTablePath_ov002_0216cf21 kind:data(any) addr:0x0216d554
 gSkillTablePath_ov002_0216cf39 kind:data(any) addr:0x0216d56c
-data_ov002_0216cf51 kind:data(any) addr:0x0216d584
-data_ov002_0216cf66 kind:data(any) addr:0x0216d599
+gVocationLevelDataPathFormat_ov002_0216cf51 kind:data(any) addr:0x0216d584
+gTreasureArchivePath_ov002_0216cf66 kind:data(any) addr:0x0216d599
 data_ov002_0216d5b6 kind:data(any) addr:0x0216d5b6
 data_ov002_0216d5d0 kind:data(any) addr:0x0216d5d0
 data_ov002_0216d5d7 kind:data(any) addr:0x0216d5d7
@@ -254,7 +254,7 @@ data_ov002_0216d5e5 kind:data(any) addr:0x0216d5e5
 data_ov002_0216d5ee kind:data(any) addr:0x0216d5ee
 data_ov002_0216d5f7 kind:data(any) addr:0x0216d5f7
 data_ov002_0216d600 kind:data(any) addr:0x0216d600
-data_ov002_0216d618 kind:data(any) addr:0x0216d618
+gMenuTextBuilderMethods_ov002_0216cfac kind:data(any) addr:0x0216d618
 gMenuTextBuilderMethods_ov002_0216d10c kind:data(any) addr:0x0216d790
 data_ov002_0216d908 kind:data(any) addr:0x0216d908
 data_ov002_0216d91f kind:data(any) addr:0x0216d91f

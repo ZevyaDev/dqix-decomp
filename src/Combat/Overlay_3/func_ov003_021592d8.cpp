@@ -66,7 +66,7 @@ extern "C" void SetMessageNumber_020465c0(struct MessageWindow_020465c0* window,
 extern "C" void SetMessageNumberWidth_020465f0(unsigned char* window, int index, unsigned char width);
 extern "C" void func_02046608(void* arg0, int arg1, const char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
 
-extern char data_ov003_0217fe18[];
+extern char gVocationLevelDataPathFormat_ov003_0217fe18[];
 
 // USA: BuildChurchNextLevelText_ov003_021592d8
 extern "C" ARM void BuildChurchNextLevelText_ov003_021592d8(struct Struct_ov003_021592d8_6* church, struct Struct_ov003_021592d8_2* partyMember,
@@ -93,7 +93,7 @@ extern "C" ARM void BuildChurchNextLevelText_ov003_021592d8(struct Struct_ov003_
     } else {
         char path[0x28];
         unsigned int scriptSize;
-        sprintf(path, data_ov003_0217fe18, memberData->vocation_950_);
+        sprintf(path, gVocationLevelDataPathFormat_ov003_0217fe18, memberData->vocation_950_);
         BackgroundLoader::AddLockGlobal();
         void* scriptData = LoadFileIntoMemory(path, g_fileScratchSpace, &scriptSize);
         struct Struct_ov003_021592d8_4 levelEntries;

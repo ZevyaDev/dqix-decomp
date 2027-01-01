@@ -69,7 +69,7 @@ extern "C" int func_020420e8(char* arg0, int arg1);
 extern "C" void DrawCanvasText_0205b234(struct Struct_ov000_02174738_6* canvas, short x, int y, void* text, unsigned char arg4, unsigned char arg5);
 
 extern char gDecimalFormat_ov000_0218405b;
-extern int data_ov000_02183ff0;
+extern int gPartyMemberPanelCount_ov000_02183ff0;
 
 #if defined(jpn)
 // JPN: AddPartyMemberPanel_ov000_02174738
@@ -110,10 +110,10 @@ checkvalid:
         SetPartyMemberPanelMember_ov000_021710ac(panel, memberIndex, memberIndex == GetProtagonistObjectIndex_020100a8(gameState));
         SetPartyMemberPanelExpanded_ov000_02174a38(panel, memberIndex == GetProtagonistObjectIndex_020100a8(gameState));
         RefreshPartyMemberPanel_ov000_02171138(panel);
-        data_ov000_02183ff0 = data_ov000_02183ff0 + 1;
+        gPartyMemberPanelCount_ov000_02183ff0 = gPartyMemberPanelCount_ov000_02183ff0 + 1;
         PositionPartyMemberPanels_ov000_02174b14(battleUI);
-        if (data_ov000_02183ff0 > 4) {
-            data_ov000_02183ff0 = 4;
+        if (gPartyMemberPanelCount_ov000_02183ff0 > 4) {
+            gPartyMemberPanelCount_ov000_02183ff0 = 4;
         }
         return;
     }
@@ -218,10 +218,10 @@ checkvalid:
         SetPartyMemberPanelMember_ov000_021710ac(panel, memberIndex, memberIndex == GetProtagonistObjectIndex_020100a8(gameState));
         SetPartyMemberPanelExpanded_ov000_02174a38(panel, memberIndex == GetProtagonistObjectIndex_020100a8(gameState));
         RefreshPartyMemberPanel_ov000_02171138(panel);
-        data_ov000_02183ff0 = data_ov000_02183ff0 + 1;
+        gPartyMemberPanelCount_ov000_02183ff0 = gPartyMemberPanelCount_ov000_02183ff0 + 1;
         PositionPartyMemberPanels_ov000_02174b14(battleUI);
-        if (data_ov000_02183ff0 > 4) {
-            data_ov000_02183ff0 = 4;
+        if (gPartyMemberPanelCount_ov000_02183ff0 > 4) {
+            gPartyMemberPanelCount_ov000_02183ff0 = 4;
         }
         return;
     }

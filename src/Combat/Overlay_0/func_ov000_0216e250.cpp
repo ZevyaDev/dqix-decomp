@@ -16,8 +16,8 @@ extern "C" void SetCameraOrbitFromArray_0202e694(void* camera, int* orbit);
 
 extern int gBattleCameraYawSpeedTable_ov000_0218323c[];
 extern int gBattleCameraPartyYawTable_ov000_02183244[];
-extern int data_ov000_0218324c[];
-extern int data_ov000_02183254[];
+extern int gBattleCameraPartyYawSpeedTable_ov000_0218324c[];
+extern int gBattleCameraEnemyYawTable_ov000_02183254[];
 
 struct Struct_ov000_0216e250_2 {
     char unknown_0_[0x10];
@@ -53,10 +53,10 @@ extern "C" ARM void AimBattleCameraAtTargets_ov000_0216e250(struct Struct_ov000_
     if (isEnemy == 0) {
         int randomSlot = NextRandomMax(camera->pBattle_21c_, 2);
         yaw = gBattleCameraPartyYawTable_ov000_02183244[randomSlot];
-        yawSpeed = data_ov000_0218324c[randomSlot];
+        yawSpeed = gBattleCameraPartyYawSpeedTable_ov000_0218324c[randomSlot];
     } else {
         int randomSlot = NextRandomMax(camera->pBattle_21c_, 2);
-        yaw = data_ov000_02183254[randomSlot];
+        yaw = gBattleCameraEnemyYawTable_ov000_02183254[randomSlot];
         yawSpeed = gBattleCameraYawSpeedTable_ov000_0218323c[randomSlot];
     }
     int orbit[3];

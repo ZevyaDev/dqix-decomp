@@ -23,7 +23,7 @@ struct Struct_ov004_021707c8 {
  char unknown1_0_[8];
 #endif
  short* unknown_8_; struct AccoladeTable_020a15bc* pAccoladeTable_c_; };
-extern struct Struct_ov004_021707c8 data_ov004_021707c8;
+extern struct Struct_ov004_021707c8 gAccoladeList_ov004_021707c8;
 
 // USA: ShowSelectedAccoladeFrame_ov004_021560e8
 extern "C" ARM int ShowSelectedAccoladeFrame_ov004_021560e8(void* menu) {
@@ -39,8 +39,8 @@ extern "C" ARM int ShowSelectedAccoladeFrame_ov004_021560e8(void* menu) {
 #endif
     int selectedIndex = GetMenuGridCursorIndex_ov023_021f9bc8(grid) + pageStartIndex;
 
-    short accoladeId = data_ov004_021707c8.unknown_8_[selectedIndex];
-    struct AccoladeEntry_020a15bc_2* accolade = FindAccolade_020a15bc(data_ov004_021707c8.pAccoladeTable_c_, accoladeId);
+    short accoladeId = gAccoladeList_ov004_021707c8.unknown_8_[selectedIndex];
+    struct AccoladeEntry_020a15bc_2* accolade = FindAccolade_020a15bc(gAccoladeList_ov004_021707c8.pAccoladeTable_c_, accoladeId);
     if (!accolade) return 0;
 
     unsigned int plateType = *(unsigned int*)accolade >> 30;

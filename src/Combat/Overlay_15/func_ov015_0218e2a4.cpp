@@ -1,15 +1,9 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov008_0218b490 data_ov008_0218c0f1
 #define data_ov014_021896d4 data_ov014_0218a4e4
 #define data_ov014_0218981c data_ov014_0218a5fc
 #define data_ov015_02193d20 data_ov015_02194850
 #define data_ov015_02193fe0 data_ov015_02194b20
-#define data_ov015_02194052 data_ov015_02194b92
-#define data_ov015_02194078 data_ov015_02194bb8
-#define data_ov015_0219415c data_ov015_02194c9c
-#define data_ov015_02194160 data_ov015_02194ca0
-#define data_ov015_02194167 data_ov015_02194ca7
 #define func_ov008_0218aee4 func_ov008_0218bb50
 #else
 #define R(j,u) (u)
@@ -34,11 +28,11 @@ extern "C" void InitKeyControlledCamera_020a2cf0(Struct_0204a120_2*);
 extern "C" void SetKeyControlledCameraMode_020a3568(KeyControlledCamera_020a3568*, int);
 Nitro3DRenderContext* GetModel3DContext(Model3D*);
 extern "C" void func_ov015_0218bb3c(Nitro3DRenderCommandHandler*);
-extern char data_ov015_02194078[];
-extern char data_ov015_02194052[];
-extern char data_ov015_0219415c[];
-extern char data_ov015_02194160[];
-extern char data_ov015_02194167[];
+extern char gViewerEventFilePathFormat_ov015_02194078[];
+extern char gViewerCharacterFilePathFormat_ov015_02194052[];
+extern char gCameraEyeBoneName_ov015_0219415c[];
+extern char gCameraTargetBoneName_ov015_02194160[];
+extern char gCameraPositionBoneName_ov015_02194167[];
 extern Vector3i data_ov015_02193d20;
 #if defined(jpn)
 struct Struct_ov015_02193fe0 { unsigned char targetBoneIndex_2_; unsigned char eyeBoneIndex_1_; unsigned char positionBoneIndex_0_; };
@@ -71,8 +65,8 @@ extern "C" ARM int LoadViewerCameraModel_ov015_0218e2a4(Struct_ov015_0218e2a4_2*
     TextureVRAMArea_0203d028* textureArena = model->pTextureArenaSlot_4_->pTextureArenas_0_;
     ((TextureArena*)(textureArena))->Reset();
     ((TextureArena*)((char*)textureArena))->Restore();
-    if (model->modelType_1c_ == 5) sprintf(chrPath, data_ov015_02194078, menuEntry->pFileName_4_);
-    else sprintf(chrPath, data_ov015_02194052, menuEntry->pFileName_4_);
+    if (model->modelType_1c_ == 5) sprintf(chrPath, gViewerEventFilePathFormat_ov015_02194078, menuEntry->pFileName_4_);
+    else sprintf(chrPath, gViewerCharacterFilePathFormat_ov015_02194052, menuEntry->pFileName_4_);
     BackgroundLoader::AddLockGlobal();
     unsigned int chrFileSize = 0;
     if (!LoadFileIntoMemory(chrPath, g_fileScratchSpace, &chrFileSize)) isLoaded = 0;
@@ -89,9 +83,9 @@ extern "C" ARM int LoadViewerCameraModel_ov015_0218e2a4(Struct_ov015_0218e2a4_2*
         loadInfo.unk_10 = isCopiedToAllocator;
         model->pModelObjects_24_->LoadFromCHRArchive(&loadInfo);
         Model3D* cameraModel = model->pModelObjects_24_->pModel_;
-        data_ov015_02193fe0.eyeBoneIndex_1_ = cameraModel->GetBoneIndex(data_ov015_0219415c);
-        data_ov015_02193fe0.targetBoneIndex_2_ = cameraModel->GetBoneIndex(data_ov015_02194160);
-        data_ov015_02193fe0.positionBoneIndex_0_ = cameraModel->GetBoneIndex(data_ov015_02194167);
+        data_ov015_02193fe0.eyeBoneIndex_1_ = cameraModel->GetBoneIndex(gCameraEyeBoneName_ov015_0219415c);
+        data_ov015_02193fe0.targetBoneIndex_2_ = cameraModel->GetBoneIndex(gCameraTargetBoneName_ov015_02194160);
+        data_ov015_02193fe0.positionBoneIndex_0_ = cameraModel->GetBoneIndex(gCameraPositionBoneName_ov015_02194167);
         Nitro3DRenderContext* renderContext = GetModel3DContext(cameraModel);
         Nitro3D_SetRenderHook(renderContext, func_ov015_0218bb3c, 0, 6, 3);
         renderContext->flags |= 4;

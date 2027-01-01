@@ -10,7 +10,7 @@ struct Struct_02028a20 {
     int unknown_c_;
 };
 
-extern Struct_02028a20 data_020ef74c[];
+extern Struct_02028a20 gPrintSettings_020ef74c[];
 extern int data_020e7cb4[];
 
 extern "C" void func_02028ce4(const unsigned char* arg0, int* arg1, int* arg2);
@@ -54,14 +54,14 @@ extern "C" ARM void DrawScreenText_02029140(int arg0, int arg1, const unsigned c
     var5 = 0;
     var6 = 10;
     var7 = 11;
-    if ((unsigned int)(data_020ef74c[0].unknown_c_ - 3) <= 1) {
+    if ((unsigned int)(gPrintSettings_020ef74c[0].unknown_c_ - 3) <= 1) {
         Struct_0203bebc* var8 = GetFontSetForFontSize_020429bc(var6);
         if (var8 == NULL) {
             return;
         }
         var4 = var8->glyphWidth_2_;
         var5 = var8->glyphHeight_3_;
-    } else if ((unsigned int)(data_020ef74c[0].unknown_c_ - 5) <= 1) {
+    } else if ((unsigned int)(gPrintSettings_020ef74c[0].unknown_c_ - 5) <= 1) {
         Struct_0203bebc* var8 = GetFontSetForFontSize_020429bc(12);
         if (var8 == NULL) {
             return;

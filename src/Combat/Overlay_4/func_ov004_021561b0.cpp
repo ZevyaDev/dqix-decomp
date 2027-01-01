@@ -80,7 +80,7 @@ struct Struct_ov004_021707c8 {
     void* pAccoladeTable_c_;
 };
 struct StringList_02072a68_2;
-extern Struct_ov004_021707c8 data_ov004_021707c8;
+extern Struct_ov004_021707c8 gAccoladeList_ov004_021707c8;
 extern char gNewlineText_ov004_02170398[];
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
@@ -111,10 +111,10 @@ extern "C" ARM int RefreshAccoladeList_ov004_021561b0(void* menu) {
     if (!stringListObject) return 0;
     if (func_ov023_021f6f10(stringListObject) != 4) return 0;
     StringList_02072a68_2* stringList = GetMenuObjectStringList_ov023_021fa598(stringListObject);
-    memset(data_ov004_021707c8.unknown_0_, 0, 0x1000);
+    memset(gAccoladeList_ov004_021707c8.unknown_0_, 0, 0x1000);
     short pageStartIndex = page * 12;
     int shownCount = 0;
-    Struct_ov004_021561b0_3* textBuffers = data_ov004_021707c8.unknown_0_;
+    Struct_ov004_021561b0_3* textBuffers = gAccoladeList_ov004_021707c8.unknown_0_;
     int cursorShift;
     for (short i = 0; i < 12; i++) {
         int labelId = i + 0x6e;
@@ -123,10 +123,10 @@ extern "C" ARM int RefreshAccoladeList_ov004_021561b0(void* menu) {
         nameLabel->pText_20_ = NULL;
         nameLabel->flags_c_ &= ~8;
         int listIndex = i + pageStartIndex;
-        if (data_ov004_021707c8.unknown_8_[listIndex] > 0) {
+        if (gAccoladeList_ov004_021707c8.unknown_8_[listIndex] > 0) {
             void* messageWindow = GetMessageWindow_020421a0();
             memset(textBuffers->formatBuffer_f00_.text_0_, 0, 0x100);
-            void* accoladeName = FindStringInList_02072a68(stringList, data_ov004_021707c8.unknown_8_[listIndex]);
+            void* accoladeName = FindStringInList_02072a68(stringList, gAccoladeList_ov004_021707c8.unknown_8_[listIndex]);
             func_02046608(messageWindow, 0, accoladeName, textBuffers->formatBuffer_f00_.text_0_, 0x60, 0, 0);
             Vector3fix labelPosition = nameLabel->inline_ov004_021561b0_32();
             Vector3fix cursorOffset = nameLabel->inline_ov004_021561b0_25();
@@ -140,7 +140,7 @@ extern "C" ARM int RefreshAccoladeList_ov004_021561b0(void* menu) {
             nameLabel->inline_ov004_021561b0_31(&labelPosition);
             cursorOffset.y = cursorShift - 0x3000;
             nameLabel->inline_ov004_021561b0_23(&cursorOffset);
-            char* nameBuffer = data_ov004_021707c8.unknown_0_->nameBuffers_0_[i].text_0_;
+            char* nameBuffer = gAccoladeList_ov004_021707c8.unknown_0_->nameBuffers_0_[i].text_0_;
             memcpy(nameBuffer, textBuffers->formatBuffer_f00_.text_0_, 0x100);
             ((Type_ov004_021561b0)SetMenuGridCell_ov023_021f9b30)(grid, (unsigned short)labelId, (unsigned short)(i >> 1), i & 1);
             nameLabel->pText_20_ = nameBuffer;

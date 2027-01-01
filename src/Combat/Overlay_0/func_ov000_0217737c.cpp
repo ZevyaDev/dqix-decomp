@@ -11,7 +11,7 @@ extern "C" int AppendMenuEntry_02041b70(char* buffer, int entryIndex, const char
 
 struct Struct_0201099c_3;
 
-extern short data_ov000_021834c4[4];
+extern short gBattlePartyCommandNameIds_ov000_021834c4[4];
 
 #if defined(jpn)
 struct Struct_ov000_021845c6 { char names_0_[4][9]; };
@@ -53,7 +53,7 @@ extern "C" ARM void BuildBattlePartyCommandMenuText_ov000_0217737c(void* battleU
 #if defined(jpn)
         char* commandName = commandNames.names_0_[command];
 #else
-        int commandName = ((int)GetGameString((eGameString)(data_ov000_021834c4[command])));
+        int commandName = ((int)GetGameString((eGameString)(gBattlePartyCommandNameIds_ov000_021834c4[command])));
 #endif
         AppendMenuEntry_02041b70(textBuffer, entryCount, (const char*)commandName);
         entryCount++;

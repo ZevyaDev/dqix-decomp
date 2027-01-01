@@ -26,6 +26,6 @@ struct LevelEntries_0201099c_2 {
     unsigned char attributeSusceptibilities_3c_[0x16];
 };
 
-extern Script::OpcodeLookupEntry data_020f0ff8[];
+extern Script::OpcodeLookupEntry gLevelEntryScriptOpcodes_020f0ff8[];
 
 extern "C" int ReadLevelEntries_02082490(void *destination, void *scriptData, unsigned int scriptSize, int level, int experience);

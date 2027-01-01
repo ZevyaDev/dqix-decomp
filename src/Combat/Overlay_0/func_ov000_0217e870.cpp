@@ -38,11 +38,11 @@ struct Struct_ov000_0217e870_2 {
 };
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 #if defined(jpn)
-extern int data_ov000_02184294[3];
-#define G02184294(i) data_ov000_02184294[(i) + 1]
+extern int gBattleMenuContext_ov000_02184294[3];
+#define G02184294(i) gBattleMenuContext_ov000_02184294[(i) + 1]
 #else
-extern int data_ov000_02184294[2];
-#define G02184294(i) data_ov000_02184294[i]
+extern int gBattleMenuContext_ov000_02184294[2];
+#define G02184294(i) gBattleMenuContext_ov000_02184294[i]
 #endif
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570*);

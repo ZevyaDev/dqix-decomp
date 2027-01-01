@@ -146,7 +146,7 @@ extern char data_020f1234[], data_020f129b[];
 extern "C" void func_0204f41c(Struct_0208bf78_2*, short, short, const char*, int, unsigned char, short*, short*, int);
 extern "C" void func_02046608(MessageWindow_020465c0*, int, const char*, char*, int, int, unsigned char);
 extern "C" int func_020420e8(char*, int);
-extern char gQuestMessagePath_020f1120[], gQuestMessageFileName_020f113b[], data_020f1197[];
+extern char gQuestMessagePath_020f1120[], gQuestMessageFileName_020f113b[], gQuestDateFormat_020f1197[];
 #endif
 
 extern char gQuestRecordsPath_020f114d[], gEmptyQuestDisplayBGPath_020f116b[], gQuestDisplayBGPath_020f117f[], gQuestNumberFormat_020f1192[];
@@ -372,7 +372,7 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
             if (idx) {
                 Struct_0208bf78_6 timestamp = inline_0208bf78_3(questManager, inline_0208bf78_2(questManager, questNumber));
                 char dateText[0x100] = {0};
-                sprintf(dateText, data_020f1197, timestamp.day_1_3_, ((int)((StringList*)(&display->stringList_4_))->GetString((short)(timestamp.month_0_7_ + 4))), timestamp.year_0_0_ + 2000);
+                sprintf(dateText, gQuestDateFormat_020f1197, timestamp.day_1_3_, ((int)((StringList*)(&display->stringList_4_))->GetString((short)(timestamp.month_0_7_ + 4))), timestamp.year_0_0_ + 2000);
                 func_0204f41c(&textWindow, 0xc6 - func_020420e8(dateText, 0), 0xa8, dateText, 8, 0xf, &textWidth, &textHeight, 0);
                 DrawQuestDisplayNumber_0208d42c(display, &textWindow, 0xd7, 0xa8, timestamp.hour_2_0_, 0xf, 2, 1, 1);
                 DrawQuestDisplayNumber_0208d42c(display, &textWindow, 0xda, 0xa8, timestamp.minute_2_5_, 0xf, 2, 0, 1);

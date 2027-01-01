@@ -215,7 +215,7 @@ data_ov002_0216c96c kind:data(any) addr:0x0216c96c
 gMenuItemTableCategories_ov002_0216c96e kind:data(any) addr:0x0216c96e
 gPartyStatsChangeWindowIds_ov002_0216c984 kind:data(any) addr:0x0216c984
 gColorSwatchOffsets_ov002_0216c98a kind:data(any) addr:0x0216c98a
-data_ov002_0216c992 kind:data(any) addr:0x0216c992
+gCurseRemovalSlots_ov002_0216c992 kind:data(any) addr:0x0216c992
 gPairedMenuWindowIds_ov002_0216c99d kind:data(any) addr:0x0216c99d
 gPairedMenuWindowCompanionIds_ov002_0216c99e kind:data(any) addr:0x0216c99e
 gInitialMiscMenuEntryIds_ov002_0216c9ae kind:data(any) addr:0x0216c9ae
@@ -237,7 +237,7 @@ data_ov002_0216cac5 kind:data(any) addr:0x0216cac5
 gLinkedRedrawActiveWindowIds_ov002_0216cae8 kind:data(any) addr:0x0216cae8
 gLinkedRedrawWindowIds_ov002_0216caec kind:data(any) addr:0x0216caec
 gLinkedRedrawActiveWindowIds_ov002_0216cb18 kind:data(any) addr:0x0216cb18
-data_ov002_0216cb1c kind:data(any) addr:0x0216cb1c
+gLinkedRedrawWindowIds_ov002_0216cb1c kind:data(any) addr:0x0216cb1c
 gTextWindowEntries_ov002_0216cb48 kind:data(any) addr:0x0216cb48
 gPartyMemberCardPaletteColor_ov002_0216cc86 kind:data(any) addr:0x0216cc86
 gWholePartyHiddenWindowIds_ov002_0216cc88 kind:data(any) addr:0x0216cc88
@@ -254,11 +254,11 @@ gFieldMenuStringPath_ov002_0216cef8 kind:data(any) addr:0x0216cef8
 gFieldMenuStringFileName_ov002_0216cf11 kind:data(any) addr:0x0216cf11
 gSpellTablePath_ov002_0216cf21 kind:data(any) addr:0x0216cf21
 gSkillTablePath_ov002_0216cf39 kind:data(any) addr:0x0216cf39
-data_ov002_0216cf51 kind:data(any) addr:0x0216cf51
-data_ov002_0216cf66 kind:data(any) addr:0x0216cf66
+gVocationLevelDataPathFormat_ov002_0216cf51 kind:data(any) addr:0x0216cf51
+gTreasureArchivePath_ov002_0216cf66 kind:data(any) addr:0x0216cf66
 gItemSortListPath_ov002_0216cf83 kind:data(any) addr:0x0216cf83
 gItemSortListFileName_ov002_0216cf99 kind:data(any) addr:0x0216cf99
-data_ov002_0216cfac kind:data(any) addr:0x0216cfac
+gMenuTextBuilderMethods_ov002_0216cfac kind:data(any) addr:0x0216cfac
 gMenuTextBuilderMethods_ov002_0216d10c kind:data(any) addr:0x0216d10c
 gBlankMessageText_ov002_0216d26c kind:data(any) addr:0x0216d26c
 gNewlineText_ov002_0216d26e kind:data(any) addr:0x0216d26e

@@ -88,7 +88,7 @@ struct Struct_ov000_0217b6d0_3 {
 #endif
 };
 
-extern Struct_ov000_02184294_5 data_ov000_02184294;
+extern Struct_ov000_02184294_5 gBattleMenuContext_ov000_02184294;
 extern char gSoundEffectManager_02108760;
 
 #if defined(jpn)
@@ -97,12 +97,12 @@ extern "C" ARM int UpdatePanelAbilityMenu_ov000_0217b6d0(Struct_ov000_0217b6d0_3
     Struct_ov000_0217b6d0_4* battleUI;
     enum Enum_ov000_0217b518 { Enum_ov000_0217b518_m32768 = -32768, Enum_ov000_0217b518_32767 = 32767 };
     Enum_ov000_0217b518 abilityIndex;
-    data_ov000_02184294.pBattleUI_0_->flags_1d72_ |= 0x100;
+    gBattleMenuContext_ov000_02184294.pBattleUI_0_->flags_1d72_ |= 0x100;
     const short previousIndex = panel->inline_ov000_0217b6d0_2();
     abilityIndex = (Enum_ov000_0217b518)(short)GetCursorIndex_0205d794((struct Struct_0205c570*)panel->pWindowManager_38_);
     panel->abilityIndex_1e_ = abilityIndex;
     {
-    battleUI = data_ov000_02184294.inline_ov000_0217b6d0();
+    battleUI = gBattleMenuContext_ov000_02184294.inline_ov000_0217b6d0();
     SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)battleUI->windowManager_188_, 1, 0x23);
     if (previousIndex != abilityIndex) {
         return -1;
@@ -135,7 +135,7 @@ extern "C" ARM int UpdatePanelAbilityMenu_ov000_0217b6d0(Struct_ov000_0217b6d0_3
         panel->abilityIndex_1e_ = -1;
         panel->actionId_26_ = 0;
         ConfigurePanelMenuCursors_ov000_0217ab8c(panel, panelCount, enemyTargetCount);
-        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.pBattleUI_0_, panel, panel->windowStack_10_[panel->windowStackTop_18_], data_ov000_02184294.panelCount_8_, data_ov000_02184294.enemyTargetCount_4_, 0);
+        RebuildBattleMenuWindowText_ov000_02176e3c(gBattleMenuContext_ov000_02184294.pBattleUI_0_, panel, panel->windowStack_10_[panel->windowStackTop_18_], gBattleMenuContext_ov000_02184294.panelCount_8_, gBattleMenuContext_ov000_02184294.enemyTargetCount_4_, 0);
     }
     return -1;
     }
@@ -145,11 +145,11 @@ extern "C" ARM int UpdatePanelAbilityMenu_ov000_0217b6d0(Struct_ov000_0217b6d0_3
 extern "C" ARM int UpdatePanelAbilityMenu_ov000_0217b6d0(Struct_ov000_0217b6d0_3* panel, int panelCount, int enemyTargetCount) {
     Struct_ov000_0217b6d0_4* battleUI;
     short abilityIndex;
-    data_ov000_02184294.pBattleUI_8_->flags_1d72_ |= 0x100;
+    gBattleMenuContext_ov000_02184294.pBattleUI_8_->flags_1d72_ |= 0x100;
     short previousIndex = panel->abilityIndex_1e_;
     abilityIndex = GetCursorIndex_0205d794((struct Struct_0205c570*)panel->pWindowManager_38_);
     panel->abilityIndex_1e_ = abilityIndex;
-    battleUI = data_ov000_02184294.pBattleUI_8_;
+    battleUI = gBattleMenuContext_ov000_02184294.pBattleUI_8_;
     SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)battleUI->windowManager_188_, 1, 0x23);
     if (previousIndex != abilityIndex) {
         return -1;
@@ -182,7 +182,7 @@ extern "C" ARM int UpdatePanelAbilityMenu_ov000_0217b6d0(Struct_ov000_0217b6d0_3
         panel->abilityIndex_1e_ = -1;
         panel->actionId_26_ = 0;
         ConfigurePanelMenuCursors_ov000_0217ab8c(panel, panelCount, enemyTargetCount);
-        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.pBattleUI_8_, panel, panel->windowStack_10_[panel->windowStackTop_18_], data_ov000_02184294.panelCount_4_, data_ov000_02184294.enemyTargetCount_0_, 0);
+        RebuildBattleMenuWindowText_ov000_02176e3c(gBattleMenuContext_ov000_02184294.pBattleUI_8_, panel, panel->windowStack_10_[panel->windowStackTop_18_], gBattleMenuContext_ov000_02184294.panelCount_4_, gBattleMenuContext_ov000_02184294.enemyTargetCount_0_, 0);
     }
     return -1;
 }

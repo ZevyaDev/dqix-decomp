@@ -144,9 +144,9 @@ extern "C" void LearnSpell_02083b60(unsigned char* memberData, int spellId);
 extern "C" void* func_0202ae18(void);
 extern "C" void QueuePartyMemberModelLoad_ov017_0218f5a4(void* gameResources, int memberIndex, int isForced, int useAlternateAnimationPackage, int isFullReload);
 
-extern const unsigned char data_ov003_0217f2c4[];
-extern const unsigned char data_ov003_0217f2b4[];
-extern const unsigned char data_ov003_0217f2bc[];
+extern const unsigned char gVocationChangeEquipmentRecordIndices_ov003_0217f2c4[];
+extern const unsigned char gVocationEquipmentCategories_ov003_0217f2b4[];
+extern const unsigned char gVocationEquipmentSlots_ov003_0217f2bc[];
 
 static inline int inline_ov003_0215582c(unsigned int arg0) {
     return arg0 <= 7;
@@ -189,8 +189,8 @@ extern "C" ARM void ApplyVocationChange_ov003_0215582c(struct Struct_ov003_02155
         savedEquipment[7] = equippedItems[9];
     }
 
-    for (unsigned short i = 0; data_ov003_0217f2c4[i] != 0xff; i++) {
-        struct Struct_ov003_0215582c_8* equippedItem = &partyMember->pPartyMemberData_150_->equipment_194_[data_ov003_0217f2c4[i]];
+    for (unsigned short i = 0; gVocationChangeEquipmentRecordIndices_ov003_0217f2c4[i] != 0xff; i++) {
+        struct Struct_ov003_0215582c_8* equippedItem = &partyMember->pPartyMemberData_150_->equipment_194_[gVocationChangeEquipmentRecordIndices_ov003_0217f2c4[i]];
         if (equippedItem != NULL && inline_ov003_0215582c(equippedItem->category_8_0_)) {
             AddEquipmentToBag_0207c378(party->equipmentBag_1d4_, equippedItem->itemId_18_, 1, equippedItem->category_8_0_);
         }
@@ -256,14 +256,14 @@ extern "C" ARM void ApplyVocationChange_ov003_0215582c(struct Struct_ov003_02155
     for (unsigned char i = 0; i < 8; i++) {
         int isEquipped = 0;
         int itemId = savedEquipment[i];
-        int category = data_ov003_0217f2b4[i];
+        int category = gVocationEquipmentCategories_ov003_0217f2b4[i];
         if (itemId > 0 && GetEquipmentBagItemCount_0207c7a0(party->equipmentBag_1d4_, itemId, category) >= 1) {
-            if (data_ov003_0217f2bc[i] != 0xff) {
-                SetEquippedItem_02052d7c(partyMember, data_ov003_0217f2bc[i], itemId);
+            if (gVocationEquipmentSlots_ov003_0217f2bc[i] != 0xff) {
+                SetEquippedItem_02052d7c(partyMember, gVocationEquipmentSlots_ov003_0217f2bc[i], itemId);
             }
             RemoveEquipmentFromBag_0207c484((struct EquipmentBag_0207c484*)party->equipmentBag_1d4_, itemId, 1, category);
             isEquipped = 1;
-            if (data_ov003_0217f2bc[i] == 4) {
+            if (gVocationEquipmentSlots_ov003_0217f2bc[i] == 4) {
                 short* appearance = GetAppearance_02052e2c((struct Struct_02052e2c*)partyMember);
                 appearance[0xb] = -1;
                 if (equippedItems[0] > 0) {
@@ -272,18 +272,18 @@ extern "C" ARM void ApplyVocationChange_ov003_0215582c(struct Struct_ov003_02155
             }
         }
         if (isEquipped == 0) {
-            if (data_ov003_0217f2bc[i] != 0xff) {
-                if (data_ov003_0217f2bc[i] == 0) {
+            if (gVocationEquipmentSlots_ov003_0217f2bc[i] != 0xff) {
+                if (gVocationEquipmentSlots_ov003_0217f2bc[i] == 0) {
                     GetAppearance_02052e2c((struct Struct_02052e2c*)partyMember)[0xb] = -1;
                 }
-                if (data_ov003_0217f2bc[i] == 4) {
+                if (gVocationEquipmentSlots_ov003_0217f2bc[i] == 4) {
                     short* appearance = GetAppearance_02052e2c((struct Struct_02052e2c*)partyMember);
                     appearance[0xb] = -1;
                     if (equippedItems[0] > 0) {
                         appearance[0xb] = equippedItems[0] % 1000 + 14000;
                     }
                 }
-                if (equippedItems[data_ov003_0217f2bc[i]] != -1) {
+                if (equippedItems[gVocationEquipmentSlots_ov003_0217f2bc[i]] != -1) {
                     struct Struct_ov003_0215582c* unequippedMemberData = func_02053c6c((unsigned char*)partyMember);
                     UnequipCategory_02083738(unequippedMemberData, category);
                     unequippedMemberData->battleParams_2f4_[i].unknown_0_[0] = 0;
@@ -298,7 +298,7 @@ extern "C" ARM void ApplyVocationChange_ov003_0215582c(struct Struct_ov003_02155
                     unequippedMemberData->battleParams_2f4_[i].unknown_0_[9] = 0;
                     unequippedMemberData->battleParams_2f4_[i].itemId_28_ = -1;
                 }
-                SetEquippedItem_02052d7c(partyMember, data_ov003_0217f2bc[i], -1);
+                SetEquippedItem_02052d7c(partyMember, gVocationEquipmentSlots_ov003_0217f2bc[i], -1);
             }
         }
     }

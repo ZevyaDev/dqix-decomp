@@ -2,7 +2,6 @@
 #include "Input/Input.h"
 
 #if defined(jpn)
-#define data_ov002_0216cb1c data_ov002_0216d124
 #define RG(u, j) (j)
 #define OBJ (menuBytes + 0xe20)
 #define PAGES 47
@@ -28,7 +27,7 @@ extern Type_ov002_0215bba8 gMenuTextBuilderMethods_ov002_0216d10c[PAGES];
 extern unsigned int gMenuTextBuilderInitFlags_ov002_0216d3b0[2];
 extern Type_ov002_0215bba8 gNullMemberFunctionPointer_020e6d5c;
 extern Struct_ov002_0216cb18 gLinkedRedrawActiveWindowIds_ov002_0216cb18[];
-extern Struct_ov002_0216cb18 data_ov002_0216cb1c[];
+extern Struct_ov002_0216cb18 gLinkedRedrawWindowIds_ov002_0216cb1c[];
 
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 extern "C" unsigned char *FindTextWindow_0205d81c(char *windowManager, unsigned char windowId);
@@ -105,7 +104,7 @@ extern "C" ARM void RefreshMenuWindowText_ov002_0215bba8(Struct_ov002_0215bba8_2
     }
     for (int i = 0; gLinkedRedrawActiveWindowIds_ov002_0216cb18[i].windowId_0_ >= 0; i++) {
         if (*(int *) (menuBytes + 0x1000 + RG(0xbb8, 0xa80)) == gLinkedRedrawActiveWindowIds_ov002_0216cb18[i].windowId_0_) {
-            int linkedWindowId = data_ov002_0216cb1c[i].windowId_0_;
+            int linkedWindowId = gLinkedRedrawWindowIds_ov002_0216cb1c[i].windowId_0_;
             memset(*(void **) (menuBytes + 0x1000 + RG(0xbd0, 0xa98)), 0, RG(0x960, 0x800));
             if (gMenuTextBuilderMethods_ov002_0216d10c[linkedWindowId] == 0) {
                 break;

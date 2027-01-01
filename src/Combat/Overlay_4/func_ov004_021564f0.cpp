@@ -42,7 +42,7 @@ extern "C" void SetMenuWindowTextSpacing_ov023_021f8960(char* window, short char
 #else
 struct Struct_ov004_021707c8 { char unknown_0_[8]; short* pAccoladeIds_8_; struct AccoladeTable_020a15bc* pAccoladeTable_c_; };
 #endif
-extern Struct_ov004_021707c8 data_ov004_021707c8;
+extern Struct_ov004_021707c8 gAccoladeList_ov004_021707c8;
 
 // USA: ShowSelectedAccolade_ov004_021564f0
 extern "C" ARM int ShowSelectedAccolade_ov004_021564f0(void* menu) {
@@ -68,15 +68,15 @@ extern "C" ARM int ShowSelectedAccolade_ov004_021564f0(void* menu) {
     }
 
     struct StringList_02072a68_2* stringList = (struct StringList_02072a68_2*)GetMenuObjectStringList_ov023_021fa598(stringListObject);
-    if (!data_ov004_021707c8.pAccoladeIds_8_) {
+    if (!gAccoladeList_ov004_021707c8.pAccoladeIds_8_) {
         return 0;
     }
 
 #if defined(jpn)
     int selectedIndex = GetMenuGridCursorIndex_ov023_021f9bc8(grid) + (short)(page * 16);
-    short accoladeId = data_ov004_021707c8.pAccoladeIds_8_[selectedIndex];
+    short accoladeId = gAccoladeList_ov004_021707c8.pAccoladeIds_8_[selectedIndex];
 
-    struct AccoladeEntry_020a15bc_2* accolade = FindAccolade_020a15bc(data_ov004_021707c8.unknown_8_, accoladeId);
+    struct AccoladeEntry_020a15bc_2* accolade = FindAccolade_020a15bc(gAccoladeList_ov004_021707c8.unknown_8_, accoladeId);
     if (accolade != NULL) {
 
     void* messageWindow = (void*)GetMessageWindow_020421a0();
@@ -146,9 +146,9 @@ extern "C" ARM int ShowSelectedAccolade_ov004_021564f0(void* menu) {
     }
 #else
     int selectedIndex = GetMenuGridCursorIndex_ov023_021f9bc8(grid) + (short)(page * 12);
-    short accoladeId = data_ov004_021707c8.pAccoladeIds_8_[selectedIndex];
+    short accoladeId = gAccoladeList_ov004_021707c8.pAccoladeIds_8_[selectedIndex];
 
-    struct AccoladeEntry_020a15bc_2* accolade = FindAccolade_020a15bc(data_ov004_021707c8.pAccoladeTable_c_, accoladeId);
+    struct AccoladeEntry_020a15bc_2* accolade = FindAccolade_020a15bc(gAccoladeList_ov004_021707c8.pAccoladeTable_c_, accoladeId);
     if (accolade != NULL) {
 
     void* messageWindow = (void*)GetMessageWindow_020421a0();

@@ -26,8 +26,8 @@ struct Struct_ov000_0215767c_2 {
 struct Struct_ov000_02182c74 { short combatantIndices_0_[16]; };
 struct Struct_ov000_02182b04 { short unknown_0_[8]; };
 
-extern Struct_ov000_02182c74 data_ov000_02182cf4;
-extern Struct_ov000_02182b04 data_ov000_02182bc4;
+extern Struct_ov000_02182c74 gInitialCombatantIndices_ov000_02182cf4;
+extern Struct_ov000_02182b04 gInitialPartyCombatantIndices_ov000_02182bc4;
 
 struct GameState;
 extern "C" Struct_ov000_0215ab88* GetEnemyByIndex_0200fea4(GameState*, int);
@@ -44,7 +44,7 @@ extern "C" void UpdateAliveEnemyCounts_ov000_02155e94(Struct_ov000_0215767c_2* b
 // USA: EndBattleRound_ov000_0215e6e8
 extern "C" ARM void EndBattleRound_ov000_0215e6e8(Struct_ov000_0215767c_2* battle) {
     int combatantCount;
-    Struct_ov000_02182c74 combatantIndices = data_ov000_02182cf4;
+    Struct_ov000_02182c74 combatantIndices = gInitialCombatantIndices_ov000_02182cf4;
     if (battle->battleOutcome_8e14_ == 0) {
         combatantCount = CollectCombatantIndices_ov000_02153e40(battle, combatantIndices.combatantIndices_0_, 0x10, 1);
         for (int i = 0; i < combatantCount; i++) {
@@ -76,7 +76,7 @@ extern "C" ARM void EndBattleRound_ov000_0215e6e8(Struct_ov000_0215767c_2* battl
             UpdateRoundEndEffectWearOff_ov000_02157e1c(battle);
         }
         UpdateAliveEnemyCounts_ov000_02155e94(battle);
-        Struct_ov000_02182b04 partyIndices = data_ov000_02182bc4;
+        Struct_ov000_02182b04 partyIndices = gInitialPartyCombatantIndices_ov000_02182bc4;
         if (CollectPartyCombatantIndices_ov000_0215e9fc(battle, partyIndices.unknown_0_, 8, 9) <= 0) {
             battle->battleOutcome_8e14_ = 2;
         } else if (battle->aliveEnemyCount_81b1_0_ == 0) {

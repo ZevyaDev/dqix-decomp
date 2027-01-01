@@ -55,11 +55,11 @@ extern "C" void LoadPartyMemberColors_020dc7e8(int destination, int partyMemberI
 extern "C" void InitItemInfoPanel_ov023_021dc134(void* panel, int itemId, int isEmbedded);
 extern "C" void AllocateItemInfoPanelBuffers_ov023_021dbfd0(void* panel, void* allocator);
 
-extern char data_ov005_0215cdb4[];
-extern char data_ov005_0215cdcd[];
+extern char gEquipMenuStringPath_ov005_0215cdb4[];
+extern char gEquipMenuStringFileName_ov005_0215cdcd[];
 extern unsigned int data_ov005_0215cd68[3];
-extern char data_ov005_0215cddd[];
-extern char data_ov005_0215cdf3[];
+extern char gItemSortListPath_ov005_0215cddd[];
+extern char gItemSortListFileName_ov005_0215cdf3[];
 #if defined(jpn)
 extern char data_ov005_0215e194[];
 extern char data_ov005_0215e1ad[];
@@ -184,7 +184,7 @@ extern "C" ARM int LoadEquipMenuUI_ov005_0215436c(Struct_ov005_0215436c_3* equip
 #else
         BackgroundLoader::AddLockGlobal();
         BackgroundLoader::FreeAllocationsGlobal();
-        void* stringFileData = ExtractFileFromGP2((const char*)(data_ov005_0215cdb4), (const char*)(data_ov005_0215cdcd), (unsigned int*)(&stringFileSize));
+        void* stringFileData = ExtractFileFromGP2((const char*)(gEquipMenuStringPath_ov005_0215cdb4), (const char*)(gEquipMenuStringFileName_ov005_0215cdcd), (unsigned int*)(&stringFileSize));
         equipMenuUI->stringListAllocator_21c_.Reset();
         ((StringList*)(equipMenuUI->stringList_df8_))->LoadFromMemory((SafeAllocator*)(&equipMenuUI->stringListAllocator_21c_), (const void*)(stringFileData), stringFileSize);
         BackgroundLoader::RemoveLockGlobal();
@@ -320,7 +320,7 @@ extern "C" ARM int LoadEquipMenuUI_ov005_0215436c(Struct_ov005_0215436c_3* equip
             }
             backgroundLoader->RemoveTask(equipMenuUI->loadTaskId_3dc8_);
             equipMenuUI->loadTaskId_3dc8_ = -1;
-            equipMenuUI->loadTaskId_3dc8_ = backgroundLoader->QueueLoadFileInGP2(data_ov005_0215cddd, data_ov005_0215cdf3, 0);
+            equipMenuUI->loadTaskId_3dc8_ = backgroundLoader->QueueLoadFileInGP2(gItemSortListPath_ov005_0215cddd, gItemSortListFileName_ov005_0215cdf3, 0);
 #endif
             equipMenuUI->step_3dc4_++;
         }

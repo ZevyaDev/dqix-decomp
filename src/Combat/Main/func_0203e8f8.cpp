@@ -22,13 +22,7 @@
 
 #if defined(jpn)
 #define func_020d8524 func_020d9e88
-#define data_020e7968 data_020e82c4
-#define data_020e7974 data_020e82d0
-#define data_020e7980 data_020e82dc
-#define data_020e7990 data_020e82ec
 #define data_020e9a50 data_020e9b5c
-#define data_020efda4 data_020efcbc
-#define data_020efdad data_020efcc5
 #define data_020efdb8 data_020efcd0
 #endif
 
@@ -133,17 +127,17 @@ static float data_021075d8 = data_021075e4 + data_020efd8c;
 float data_021075e4;
 static float data_021075f0 = data_021075d8 + data_020efd90;
 static float data_021075ec = data_021075f0 + data_020efd94;
-static char data_020efda4[] = "stand_up";
-static char data_020efdad[] = "stand_down";
+static char gStandUpAnimationName_020efda4[] = "stand_up";
+static char gStandDownAnimationName_020efdad[] = "stand_down";
 static char data_020efdb8[] = "stand_left";
 Struct_021075f4 gNPCManager_021075f4;
-const Vector3i data_020e7968 = { 0, 0, 0 };
-const Vector3i data_020e7974 = { 0, 0x1000, 0 };
-const Struct_020e7980 data_020e7980 = { { 0x18c8, 0x18c8, 0x18c8, 0x18c8, 0x18c8, 0x18c8, 0x18c8, 0x18c8 } };
-const Struct_020e7990 data_020e7990[] = {
-    { data_020efdad, 0x00, 0x00, 0x60, 0x16, 0x40, 0x00 },
+const Vector3i gZeroVector_020e7968 = { 0, 0, 0 };
+const Vector3i gCameraUpVector_020e7974 = { 0, 0x1000, 0 };
+const Struct_020e7980 gNPCSpriteEdgeColors_020e7980 = { { 0x18c8, 0x18c8, 0x18c8, 0x18c8, 0x18c8, 0x18c8, 0x18c8, 0x18c8 } };
+const Struct_020e7990 gNPCSpriteRenderViews_020e7990[] = {
+    { gStandDownAnimationName_020efdad, 0x00, 0x00, 0x60, 0x16, 0x40, 0x00 },
     { data_020efdb8, 0x40, 0x00, 0x20, 0x16, 0x20, 0x30 },
-    { data_020efda4, 0x80, 0x00, -0x20, 0x16, -0x40, 0x00 },
+    { gStandUpAnimationName_020efda4, 0x80, 0x00, -0x20, 0x16, -0x40, 0x00 },
 };
 extern const short data_020e9a50[];
 
@@ -198,7 +192,7 @@ extern "C" ARM int RenderGameObjectToNPCSprite_0203e8f8(void* unused, Struct_020
     }
     resources = GetGameResources();
     GetCurrentTimestamp();
-    edgeColorTable = data_020e7980;
+    edgeColorTable = gNPCSpriteEdgeColors_020e7980;
     func_020c555c(edgeColorTable.edgeColors_0_);
     Set3DClearColorAndDepth_020c5588(0x7c00, 0, 0x7fff, 0, 0);
     Swap3DBuffers_020d86d0(0, 0);
@@ -225,12 +219,12 @@ extern "C" ARM int RenderGameObjectToNPCSprite_0203e8f8(void* unused, Struct_020
     SetFlags04(resources, 0x1000);
     DrawPartyMember_ov017_0218eafc(resources, npc->pGameObject_1c_->unknown_4_);
     ClearFlags04(resources, 0x1000);
-    npc->pGameObject_1c_->position_ = data_020e7968;
-    npc->pGameObject_1c_->rotation_ = data_020e7968;
+    npc->pGameObject_1c_->position_ = gZeroVector_020e7968;
+    npc->pGameObject_1c_->rotation_ = gZeroVector_020e7968;
     Nitro3DRenderConfig::SubmitToFifo();
     Vector3i eye;
     {
-        const Struct_020e7990* view = data_020e7990;
+        const Struct_020e7990* view = gNPCSpriteRenderViews_020e7990;
         unsigned int i;
         for (i = 0; i < 3; i++, view++)
         {
@@ -248,9 +242,9 @@ extern "C" ARM int RenderGameObjectToNPCSprite_0203e8f8(void* unused, Struct_020
             Mat4x4_WriteProjectionUnknown((-(view->windowY_8_ - 0x60)) * 0x78, (-(view->windowY_8_ + 0x60)) * 0x78, (view->windowX_6_ - 0x80) * 0x78, (view->windowX_6_ + 0x80) * 0x78, 0x1000, 0x64000, 0x1000, &g_nitro3DRenderConfig.projectionMatrix);
             g_nitro3DRenderConfig.flags &= ~0x50;
             g_nitro3DRenderConfig.eyeVector = eye;
-            g_nitro3DRenderConfig.upVector = data_020e7974;
-            g_nitro3DRenderConfig.targetVector = data_020e7968;
-            Mat4x3_WriteViewMatrix(&eye, &data_020e7974, &data_020e7968, &g_nitro3DRenderConfig.viewMatrix);
+            g_nitro3DRenderConfig.upVector = gCameraUpVector_020e7974;
+            g_nitro3DRenderConfig.targetVector = gZeroVector_020e7968;
+            Mat4x3_WriteViewMatrix(&eye, &gCameraUpVector_020e7974, &gZeroVector_020e7968, &g_nitro3DRenderConfig.viewMatrix);
             g_nitro3DRenderConfig.flags &= ~0xe8;
             Nitro3DRenderConfig::SubmitToFifo();
             DrawPartyMember_ov017_0218eafc(resources, npc->pGameObject_1c_->unknown_4_);
@@ -275,7 +269,7 @@ extern "C" ARM int RenderGameObjectToNPCSprite_0203e8f8(void* unused, Struct_020
             LoadToTexturePalette(paletteColors, slot->paletteVRAMOffset_24_, slot->paletteColorCount_1c_ * 2);
             MemoryUnmapTexturePalette();
             CleanInvalidateCacheRange((const void*)(bitmap), 0x8000);
-            view = data_020e7990;
+            view = gNPCSpriteRenderViews_020e7990;
             for (i = 0; i < 3; i++, view++)
             {
                 unsigned int animationIndex = FindNPCSpriteDataAnimation_02040184(&slot->spriteData_10_, view->animationName_0_);

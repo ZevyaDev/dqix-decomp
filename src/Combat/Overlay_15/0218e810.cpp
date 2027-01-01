@@ -54,7 +54,7 @@ extern const char gHeadBoneName_ov015_0219416b[];
 extern const char gLeftLowerArmBoneName_ov015_021940e7[];
 extern const char gRightLowerArmBoneName_ov015_021940e1[];
 extern const char gLeftLowerLegBoneName_ov015_02194170[];
-extern const char data_ov015_02194176[];
+extern const char gRightLowerLegBoneName_ov015_02194176[];
 
 // USA: DrawViewerPCModel_ov015_0218e810
 extern "C" ARM void DrawViewerPCModel_ov015_0218e810(void* model)
@@ -87,7 +87,7 @@ extern "C" ARM void DrawViewerPCModel_ov015_0218e810(void* model)
     leftLowerArmBoneIndex = clothesModel->GetBoneIndex(gLeftLowerArmBoneName_ov015_021940e7);
     rightLowerArmBoneIndex = clothesModel->GetBoneIndex(gRightLowerArmBoneName_ov015_021940e1);
     clothesModel->GetBoneIndex(gLeftLowerLegBoneName_ov015_02194170);
-    clothesModel->GetBoneIndex(data_ov015_02194176);
+    clothesModel->GetBoneIndex(gRightLowerLegBoneName_ov015_02194176);
     Struct_ov015_02193dc0 partBoneTable = data_ov015_02193dc0;
     partBoneTable.partBones_0_[0].boneIndex_4_ = headBoneIndex;
     partBoneTable.partBones_0_[1].boneIndex_4_ = headBoneIndex;

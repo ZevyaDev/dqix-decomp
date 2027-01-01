@@ -21,7 +21,7 @@ struct Struct_ov004_021707c8 {
     short* unknown_4_;
 };
 struct StringList_02072a68_2;
-extern Struct_ov004_021707c8 data_ov004_021707c8;
+extern Struct_ov004_021707c8 gAccoladeList_ov004_021707c8;
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" int func_ov023_021f6f10(void*);
@@ -54,9 +54,9 @@ extern "C" ARM int RefreshAccoladeList_ov004_021561b0(void* arg0) {
         var10->unknown_20_ = NULL;
         var10->unknown_c_ &= ~8;
         int var11 = var8 + var7;
-        if (data_ov004_021707c8.unknown_4_[var11] > 0) {
+        if (gAccoladeList_ov004_021707c8.unknown_4_[var11] > 0) {
             SetMenuGridCell_ov023_021f9b30(var1, (unsigned short)var9, (unsigned short)(var8 >> 1), var8 & 1);
-            var10->unknown_20_ = FindStringInList_02072a68(var5, data_ov004_021707c8.unknown_4_[var11]);
+            var10->unknown_20_ = FindStringInList_02072a68(var5, gAccoladeList_ov004_021707c8.unknown_4_[var11]);
             var6++;
         } else {
             SetMenuGridCell_ov023_021f9b30(var1, 0, (unsigned short)(var8 >> 1), var8 & 1);

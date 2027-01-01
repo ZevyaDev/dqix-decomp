@@ -98,11 +98,11 @@ struct Struct_ov004_021707e8_2 {
 
 extern Struct_ov004_021707e8_2 data_ov004_021707e8;
 #if defined(jpn)
-extern int data_ov004_021705c4[];
+extern int gAttributesVocationOrder_ov004_0216fe5c[];
 extern unsigned char data_ov004_021710d5[];
 extern "C" void CollectTakenVocations_ov004_0215ef14();
 #else
-extern int data_ov004_0216fe5c[];
+extern int gAttributesVocationOrder_ov004_0216fe5c[];
 #endif
 extern int data_ov004_02170854[];
 extern unsigned char gUnlockedVocationFlags_ov004_02170838[];
@@ -199,9 +199,9 @@ extern "C" ARM int ShowNextMemberAttributes_ov004_0215fdfc(void* menu) {
     unsigned char vocationSlot = 2;
     while (vocationSlot < 0xd) {
 #if defined(jpn)
-        int listedVocation = data_ov004_021705c4[vocationOrderIndex];
+        int listedVocation = gAttributesVocationOrder_ov004_0216fe5c[vocationOrderIndex];
 #else
-        int listedVocation = data_ov004_0216fe5c[vocationOrderIndex];
+        int listedVocation = gAttributesVocationOrder_ov004_0216fe5c[vocationOrderIndex];
 #endif
         data_ov004_02170854[vocationSlot] = listedVocation;
         if (currentVocation != listedVocation) {
@@ -222,10 +222,10 @@ extern "C" ARM int ShowNextMemberAttributes_ov004_0215fdfc(void* menu) {
         if (HasTakenVocation_ov004_0215eb20(member, data_ov004_02170854[i]) != 0) gUnlockedVocationFlags_ov004_02170838[i] = 1;
         else gUnlockedVocationFlags_ov004_02170838[i] = 0;
 #if defined(jpn)
-        if (HasTakenVocation_ov004_0215eb20(member, data_ov004_021705c4[i]) != 0) data_ov004_021710d5[i] = 1;
+        if (HasTakenVocation_ov004_0215eb20(member, gAttributesVocationOrder_ov004_0216fe5c[i]) != 0) data_ov004_021710d5[i] = 1;
         else data_ov004_021710d5[i] = 0;
 #else
-        if (HasTakenVocation_ov004_0215eb20(member, data_ov004_0216fe5c[i]) != 0) data_ov004_02170845[i] = 1;
+        if (HasTakenVocation_ov004_0215eb20(member, gAttributesVocationOrder_ov004_0216fe5c[i]) != 0) data_ov004_02170845[i] = 1;
         else data_ov004_02170845[i] = 0;
 #endif
     }

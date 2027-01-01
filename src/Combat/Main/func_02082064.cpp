@@ -96,7 +96,7 @@ extern "C" ARM int ReadLevelEntries_02082490(void *destination, void *scriptData
     gRequestedLevel_02108ef0 = level;
     gIsHigherLevelReached_02108ee8 = 0;
     script.Initialize();
-    script.SetOpcodeLookup(data_020f0ff8);
+    script.SetOpcodeLookup(gLevelEntryScriptOpcodes_020f0ff8);
     script.Load(scriptData, scriptSize);
     script.Execute();
     if (gIsHigherLevelReached_02108ee8 != 0) {
@@ -129,7 +129,7 @@ extern "C" ARM int ReadLevelEntry_0208274c(void *levelEntries, Struct_02013fb4 *
     gLevelEntries_02108ef4 = (LevelEntries_0201099c_2 *) levelEntries;
     gIsHigherLevelReached_02108ee8 = 0;
     script.Initialize();
-    script.SetOpcodeLookup(data_020f0ff8);
+    script.SetOpcodeLookup(gLevelEntryScriptOpcodes_020f0ff8);
     script.Load(scriptData, (unsigned int) scriptSize);
     script.Execute();
     return 0;

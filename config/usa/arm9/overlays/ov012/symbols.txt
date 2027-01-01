@@ -92,7 +92,7 @@ gTopMenuBGPath_ov012_0218b29a kind:data(any) addr:0x0218b29a
 gProfileSpritePath_ov012_0218b2ad kind:data(any) addr:0x0218b2ad
 gProfileSpriteFileName_ov012_0218b2c2 kind:data(any) addr:0x0218b2c2
 gProfileSharedSpritePath_ov012_0218b2d3 kind:data(any) addr:0x0218b2d3
-data_ov012_0218b2ea kind:data(any) addr:0x0218b2ea
+gProfileGreetingKeyListPath_ov012_0218b2ea kind:data(any) addr:0x0218b2ea
 data_ov012_0218b303 kind:data(any) addr:0x0218b303
 gProfileBirthdayFormat_ov012_0218b305 kind:data(any) addr:0x0218b305
 gSpaceText_ov012_0218b310 kind:data(any) addr:0x0218b310

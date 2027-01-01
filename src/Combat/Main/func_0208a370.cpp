@@ -7,7 +7,7 @@ struct Struct_0208a370_2 { char unknown_0_[0x148]; Struct_0208a370* pMonsterBatt
 extern "C" GameObject* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" int TryChooseEnemyActionSlot_0208a03c(Struct_0208a370_3*, unsigned char, int, int*, int);
 extern "C" int CollectEnemyActionTargets_ov000_02154a04(Random*, int, int, int);
-extern unsigned char data_020e8caa[];
+extern unsigned char gEnemyActionSlotWeights_020e8caa[];
 // USA: ChooseWeightedEnemyAction_0208a370
 extern "C" ARM int ChooseWeightedEnemyAction_0208a370(Struct_0208a370_3* actionChooser, int weightRow, int actorIndex, int* targetCount, int targetIndices) {
     unsigned char* slotWeights;
@@ -15,7 +15,7 @@ extern "C" ARM int ChooseWeightedEnemyAction_0208a370(Struct_0208a370_3* actionC
     Struct_0208a370* monsterBattleData;
     int j;
     monsterBattleData = ((Struct_0208a370_2*)GetEnemyByIndex_0200fea4(GameState::GetInstance(), actorIndex))->pMonsterBattleData_148_;
-    slotWeights = data_020e8caa + weightRow * 6;
+    slotWeights = gEnemyActionSlotWeights_020e8caa + weightRow * 6;
     int roll = NextRandomMax(actionChooser->pBattle_0_, 256) + 1;
     for (i = 0; i < 6; i++) {
         if (slotWeights[i] >= roll) break;

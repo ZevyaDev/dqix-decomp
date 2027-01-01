@@ -25,7 +25,6 @@ struct Struct_ov017_02196430_7 {
 enum { Enum_ov017_02196430_14072 = 0x34e8, Enum_ov017_02196430_14080 = 0x34f0, Enum_ov017_02196430_14104 = 0x3508,
        Enum_ov017_02196430_17122 = 0x40c2, Enum_ov017_02196430_17126 = 0x40c6, Enum_ov017_02196430_17582 = 0x41fe,
        Enum_ov017_02196430_396 = 0x180 };
-#define data_ov017_021d6438 data_ov017_021d6888
 #else
 enum { Enum_ov017_02196430_14072 = 0x36f8, Enum_ov017_02196430_14080 = 0x3700, Enum_ov017_02196430_14104 = 0x3718,
        Enum_ov017_02196430_17122 = 0x42e2, Enum_ov017_02196430_17126 = 0x42e6, Enum_ov017_02196430_17582 = 0x44ae,
@@ -148,7 +147,7 @@ extern "C" int RollSurpriseSide_ov017_021970a0(int surpriseSide);
 extern "C" void ApplyBattleRequest_ov017_021b7104(void* battleManager, Struct_ov017_02196430_5* request);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
 
-extern Struct_ov017_021d6438 data_ov017_021d6438;
+extern Struct_ov017_021d6438 gNoSurpriseMonsterIds_ov017_021d6438;
 
 // USA: TryStartFieldBattle_ov017_02196430
 // JPN: func_ov017_02196ff8
@@ -384,7 +383,7 @@ extern "C" ARM int TryStartFieldBattle_ov017_02196430(GameResources* gameResourc
         }
         GameObject* battleMonster = gameState->GetMaybeFieldMonsterByIndex(monsterIndex);
         if (battleMonster != NULL) {
-            noSurpriseMonsterIds = data_ov017_021d6438;
+            noSurpriseMonsterIds = gNoSurpriseMonsterIds_ov017_021d6438;
             unsigned char* exemptMonsterId = noSurpriseMonsterIds.monsterIds_0_;
             for (int j = 0; j < 3; j++, exemptMonsterId++) {
                 if (*exemptMonsterId == battleMonster->obj3D_.unknown_2_) {

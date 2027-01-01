@@ -167,10 +167,10 @@ extern "C" void AppendRageActionsToTurn_ov000_0215ab88(void* battle);
 extern "C" void AppendSuperHighTensionAndCoupDeGraceActionsToTurn_ov000_0215b198(void* battle);
 extern "C" void EndRageAtGoneTargets_ov000_0215c4cc(void* battle);
 
-extern Struct_ov000_02182c74 data_ov000_02182d34;
-extern Struct_ov000_02182a60 data_ov000_02182a60;
-extern Struct_ov000_02182b04 data_ov000_02182ba4;
-extern Struct_ov000_02182b04 data_ov000_02182b04;
+extern Struct_ov000_02182c74 gInitialCombatantIndices_ov000_02182d34;
+extern Struct_ov000_02182a60 gInitialGroupMemberIndices_ov000_02182a60;
+extern Struct_ov000_02182b04 gInitialActionTargetIndices_ov000_02182ba4;
+extern Struct_ov000_02182b04 gInitialExtraActionTargetIndices_ov000_02182b04;
 
 static inline Struct_ov000_0215ab88* inline_ov000_02153aa4(int arg0) {
     GameState* var0 = GameState::GetInstance();
@@ -187,7 +187,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
     long var0;
     void* var1 = GameState::GetInstance();
     ActionTables_02108e10* var2 = GetActionTables_020797dc();
-    Struct_ov000_02182c74 var3 = data_ov000_02182d34;
+    Struct_ov000_02182c74 var3 = gInitialCombatantIndices_ov000_02182d34;
     long var4 = CollectCombatantIndices_ov000_02153e40(arg0, var3.combatantIndices_0_, 0x10, 1);
 
     for (long var5 = 0; var5 < var4; var5++) {
@@ -273,7 +273,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
             if (var19 != 0) {
                 Struct_ov000_0215d63c* var20 = GetBattleCommand_02053dc0((Struct_02053dc0*)var19);
                 if (var20 != 0 && (var20->unknown_4_ & 1)) {
-                    Struct_ov000_02182a60 var21 = data_ov000_02182a60;
+                    Struct_ov000_02182a60 var21 = gInitialGroupMemberIndices_ov000_02182a60;
                     signed char var22 = 0;
                     GetLeaderGroupOfMember_020dc548(var3.combatantIndices_0_[var17], var21.unknown_0_, &var22);
                     for (unsigned int var23 = 0; var23 < var22; var23++) {
@@ -298,7 +298,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
         InitActionActor_ov000_02157d14((Struct_ov000_02157d14*)var27->pFirstActor_10_);
         var27->pFirstActor_10_->unknown_20_ = var3.combatantIndices_0_[var26];
 
-        Struct_ov000_02182b04 var28 = data_ov000_02182ba4;
+        Struct_ov000_02182b04 var28 = gInitialActionTargetIndices_ov000_02182ba4;
         int var29 = 0;
         int var30 = 0;
         if (var3.combatantIndices_0_[var26] >= 0 && var3.combatantIndices_0_[var26] <= 3) {
@@ -403,7 +403,7 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
             InitActionActor_ov000_02157d14((Struct_ov000_02157d14*)var50->pFirstActor_10_);
             var50->pFirstActor_10_->unknown_20_ = var3.combatantIndices_0_[var26];
 
-            Struct_ov000_02182b04 var51 = data_ov000_02182b04;
+            Struct_ov000_02182b04 var51 = gInitialExtraActionTargetIndices_ov000_02182b04;
             int var52 = 0;
             if (IsCombatantIncapacitated_ov000_02155f9c(arg0, var3.combatantIndices_0_[var26], 1) != 0) {
                 var50->unknown_0_ = 0x1f7;

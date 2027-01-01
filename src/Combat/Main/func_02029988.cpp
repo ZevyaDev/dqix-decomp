@@ -51,7 +51,6 @@ struct Struct_020ef74c_2 {
 
 #if defined(jpn)
 #define data_020ef75f data_020ef653
-#define data_020ef763 data_020ef655
 #endif
 
 struct Struct_020fe9a4 {
@@ -78,11 +77,11 @@ extern "C" int DrawTextMenuFrame_02029384(int, int, int, int);
 extern "C" void SetPolygonAttributes_02029470(int, int, int, int, int, int);
 extern "C" void DrawRect_020292ec(int x, int y, int width, int height, int color);
 
-extern Struct_020ef74c_2 data_020ef74c;
+extern Struct_020ef74c_2 gPrintSettings_020ef74c;
 extern Struct_020fe9a4 gScreenBitmap_020fe9a4;
 extern const char gStringFormat_020ef75c[];
 extern const char data_020ef75f[];
-extern const char data_020ef763[];
+extern const char gNonCursorMenuItemPrefix_020ef763[];
 extern const char gCheckedMenuItemPrefix_020ef767[];
 extern const char gUncheckedMenuItemPrefix_020ef76b[];
 extern const char gHexFormat_020ef76f[];
@@ -140,7 +139,7 @@ extern "C" ARM void UpdateTextMenu_02029988(Struct_02029988_2* menu, int ticks) 
                 g_touchInput.GetTouchPoint(&touchX, &touchY);
                 if (menu->x_50_ < touchX && touchX < menu->x_50_ + menu->width_54_ - 12 &&
                     menu->y_52_ < touchY && touchY < menu->y_52_ + menu->height_56_) {
-                    int touchedRow = (touchY - menu->y_52_) / data_020ef74c.lineHeight_4_ - 1;
+                    int touchedRow = (touchY - menu->y_52_) / gPrintSettings_020ef74c.lineHeight_4_ - 1;
                     if (firstSelectableIndex <= touchedRow && touchedRow <= firstSelectableIndex + visibleSpan) {
                         int touchedIndex = menu->firstVisibleIndex_64_ + (touchedRow - firstSelectableIndex);
                         if (menu->firstSelectableIndex_5c_ <= touchedIndex && touchedIndex <= menu->lastSelectableIndex_5e_) {
@@ -167,7 +166,7 @@ extern "C" ARM void UpdateTextMenu_02029988(Struct_02029988_2* menu, int ticks) 
                 if (menu->isTouchingList_73_ &&
                     menu->x_50_ < releaseX && releaseX < menu->x_50_ + menu->width_54_ - 12 &&
                     menu->y_52_ < releaseY && releaseY < menu->y_52_ + menu->height_56_) {
-                    int releasedRow = (releaseY - menu->y_52_) / data_020ef74c.lineHeight_4_ - 1;
+                    int releasedRow = (releaseY - menu->y_52_) / gPrintSettings_020ef74c.lineHeight_4_ - 1;
                     if (firstSelectableIndex <= releasedRow && releasedRow <= firstSelectableIndex + visibleSpan) {
                         int releasedIndex = menu->firstVisibleIndex_64_ + (releasedRow - firstSelectableIndex);
                         if (menu->firstSelectableIndex_5c_ <= releasedIndex && releasedIndex <= menu->lastSelectableIndex_5e_) {
@@ -199,11 +198,11 @@ extern "C" ARM void UpdateTextMenu_02029988(Struct_02029988_2* menu, int ticks) 
             menu->lastVisibleIndex_66_ = menu->cursorIndex_60_ + visibleSpan;
         }
 
-        if (data_020ef74c.mode_c_ == 0) {
+        if (gPrintSettings_020ef74c.mode_c_ == 0) {
             PrintFormattedTextToScreenBuffer_0202ad98(menu->x_50_ / 8 + 1, menu->y_52_ / 8 + 1, 7, menu->title_4_);
-        } else if (data_020ef74c.mode_c_ >= 3 && data_020ef74c.mode_c_ <= 6) {
+        } else if (gPrintSettings_020ef74c.mode_c_ >= 3 && gPrintSettings_020ef74c.mode_c_ <= 6) {
             gScreenBitmap_020fe9a4.textColorIndex_4_ = 0;
-            DrawFormattedScreenText_020290e8(menu->x_50_ + data_020ef74c.charWidth_8_, menu->y_52_ + data_020ef74c.lineHeight_4_, menu->title_4_);
+            DrawFormattedScreenText_020290e8(menu->x_50_ + gPrintSettings_020ef74c.charWidth_8_, menu->y_52_ + gPrintSettings_020ef74c.lineHeight_4_, menu->title_4_);
         }
 
         {
@@ -214,11 +213,11 @@ extern "C" ARM void UpdateTextMenu_02029988(Struct_02029988_2* menu, int ticks) 
                 sprintf(lineText, gStringFormat_020ef75c, entry->text_4_);
                 gScreenBitmap_020fe9a4.textColorIndex_4_ = 0;
                 if (entry->unknown_38_) gScreenBitmap_020fe9a4.textColorIndex_4_ = 1;
-                if (data_020ef74c.mode_c_ == 0) {
+                if (gPrintSettings_020ef74c.mode_c_ == 0) {
                     PrintFormattedTextToScreenBuffer_0202ad98(menu->x_50_ / 8 + 1, menu->y_52_ / 8 + 2 + i, 7, lineText);
-                } else if (data_020ef74c.mode_c_ >= 3 && data_020ef74c.mode_c_ <= 6) {
-                    int textX = menu->x_50_ + data_020ef74c.charWidth_8_;
-                    int lineOffsetY = data_020ef74c.lineHeight_4_ * (i + 2);
+                } else if (gPrintSettings_020ef74c.mode_c_ >= 3 && gPrintSettings_020ef74c.mode_c_ <= 6) {
+                    int textX = menu->x_50_ + gPrintSettings_020ef74c.charWidth_8_;
+                    int lineOffsetY = gPrintSettings_020ef74c.lineHeight_4_ * (i + 2);
                     DrawFormattedScreenText_020290e8(textX, lineOffsetY + menu->y_52_, lineText);
                 }
                 entry = entry->pNext_34_;
@@ -233,11 +232,11 @@ extern "C" ARM void UpdateTextMenu_02029988(Struct_02029988_2* menu, int ticks) 
                 sprintf(lineText, gStringFormat_020ef75c, entry->text_4_);
                 gScreenBitmap_020fe9a4.textColorIndex_4_ = 0;
                 if (entry->unknown_38_) gScreenBitmap_020fe9a4.textColorIndex_4_ = 1;
-                if (data_020ef74c.mode_c_ == 0) {
+                if (gPrintSettings_020ef74c.mode_c_ == 0) {
                     PrintFormattedTextToScreenBuffer_0202ad98(menu->x_50_ / 8 + 1, menu->y_52_ / 8 + 2 + i, 7, lineText);
-                } else if (data_020ef74c.mode_c_ >= 3 && data_020ef74c.mode_c_ <= 6) {
-                    int textX = menu->x_50_ + data_020ef74c.charWidth_8_;
-                    int lineOffsetY = data_020ef74c.lineHeight_4_ * (i + 2);
+                } else if (gPrintSettings_020ef74c.mode_c_ >= 3 && gPrintSettings_020ef74c.mode_c_ <= 6) {
+                    int textX = menu->x_50_ + gPrintSettings_020ef74c.charWidth_8_;
+                    int lineOffsetY = gPrintSettings_020ef74c.lineHeight_4_ * (i + 2);
                     DrawFormattedScreenText_020290e8(textX, lineOffsetY + menu->y_52_, lineText);
                 }
                 entry = entry->pNext_34_;
@@ -257,7 +256,7 @@ extern "C" ARM void UpdateTextMenu_02029988(Struct_02029988_2* menu, int ticks) 
                     if (menu->cursorIndex_60_ == i) {
                         sprintf(lineText, data_020ef75f);
                     } else {
-                        sprintf(lineText, data_020ef763);
+                        sprintf(lineText, gNonCursorMenuItemPrefix_020ef763);
                     }
 #if defined(jpn)
                     enum { Enum_02029988_3 = 1 };
@@ -351,11 +350,11 @@ extern "C" ARM void UpdateTextMenu_02029988(Struct_02029988_2* menu, int ticks) 
                         sprintf(lineText + textLength, gStringFormat_020ef75c, valueText);
                         textLength += strlen(valueText);
                     }
-                    if (data_020ef74c.mode_c_ == 0) {
+                    if (gPrintSettings_020ef74c.mode_c_ == 0) {
                         PrintFormattedTextToScreenBuffer_0202ad98(menu->x_50_ / 8 + 1, menu->y_52_ / 8 + 2 + (firstSelectableIndex + (i - menu->firstVisibleIndex_64_)), 7, lineText);
-                    } else if (data_020ef74c.mode_c_ >= 3 && data_020ef74c.mode_c_ <= 6) {
-                        int textX = menu->x_50_ + data_020ef74c.charWidth_8_;
-                        int lineOffsetY = data_020ef74c.lineHeight_4_ * (firstSelectableIndex + (i - menu->firstVisibleIndex_64_) + 2);
+                    } else if (gPrintSettings_020ef74c.mode_c_ >= 3 && gPrintSettings_020ef74c.mode_c_ <= 6) {
+                        int textX = menu->x_50_ + gPrintSettings_020ef74c.charWidth_8_;
+                        int lineOffsetY = gPrintSettings_020ef74c.lineHeight_4_ * (firstSelectableIndex + (i - menu->firstVisibleIndex_64_) + 2);
                         DrawFormattedScreenText_020290e8(textX, lineOffsetY + menu->y_52_, lineText);
                     }
                 }

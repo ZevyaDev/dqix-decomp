@@ -33,16 +33,16 @@ struct Struct_02108db0_4 {
     int allocator_c_;
     void* pStringList_10_;
 };
-extern struct Struct_02108db0_4 data_02108db0;
+extern struct Struct_02108db0_4 gStringListScriptContext_02108db0;
 
 // USA: LoadStringById_02072928
 extern "C" ARM void LoadStringById_02072928(void* stringList, struct Struct_02013fb4* scriptData, int scriptSize, int stringId, void* destination, unsigned char skippedStringCount) {
-    data_02108db0.pStringList_10_ = stringList;
-    data_02108db0.allocator_c_ = 0;
-    data_02108db0.pIdFilter_8_ = &stringId;
-    data_02108db0.idFilterCount_2_ = 1;
-    data_02108db0.pDestination_4_ = destination;
-    data_02108db0.skippedStringCount_0_ = skippedStringCount;
+    gStringListScriptContext_02108db0.pStringList_10_ = stringList;
+    gStringListScriptContext_02108db0.allocator_c_ = 0;
+    gStringListScriptContext_02108db0.pIdFilter_8_ = &stringId;
+    gStringListScriptContext_02108db0.idFilterCount_2_ = 1;
+    gStringListScriptContext_02108db0.pDestination_4_ = destination;
+    gStringListScriptContext_02108db0.skippedStringCount_0_ = skippedStringCount;
 
     struct Struct_0201f040 script;
     ((Script*)&script)->Initialize();

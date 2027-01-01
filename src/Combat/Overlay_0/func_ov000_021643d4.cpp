@@ -236,9 +236,9 @@ extern "C" void SendPartyGold_ov017_021c8654();
 extern "C" void SendPartyTacticsAndPositions_ov017_021c847c();
 extern "C" void ClearActionLine_02048994();
 
-extern Struct_ov000_02183034 data_ov000_02183034;
-extern float data_ov000_021838e8[5];
-extern float data_ov000_0218423c[5];
+extern Struct_ov000_02183034 gBattleAllocatorTable_ov000_02183034;
+extern float gTimeOfDayDurations_ov000_021838e8[5];
+extern float gTimeOfDayStartTimes_ov000_0218423c[5];
 
 // USA: SwitchFieldToBattle_ov000_021643d4
 extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* battleScene) {
@@ -385,7 +385,7 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
         CreateLayoutAllocators_ov017_021a07f4(gameResources);
         SetAllocatorLayout_ov017_0219dffc((void*)gameResources, 1);
     }
-    Struct_ov000_02183034 allocatorTable = data_ov000_02183034;
+    Struct_ov000_02183034 allocatorTable = gBattleAllocatorTable_ov000_02183034;
     int bufferSize;
     for (int i = 0; (bufferSize = allocatorTable.entries_0_[i].bufferSize_4_) > 0; i++) {
         int allocatorIndex = allocatorTable.entries_0_[i].allocatorIndex_0_;
@@ -429,17 +429,17 @@ extern "C" ARM void SwitchFieldToBattle_ov000_021643d4(Struct_ov000_021643d4_7* 
     }
     Struct_ov000_021643d4_4* lightingManager = (Struct_ov000_021643d4_4*)LightingManager::GetInstance();
     float dayNightTimer = lightingManager->dayNightTimer_94_;
-    if (data_ov000_0218423c[3] - data_ov000_021838e8[4] < dayNightTimer && dayNightTimer < data_ov000_0218423c[3]) {
-        lightingManager->dayNightTimer_94_ = data_ov000_0218423c[3];
+    if (gTimeOfDayStartTimes_ov000_0218423c[3] - gTimeOfDayDurations_ov000_021838e8[4] < dayNightTimer && dayNightTimer < gTimeOfDayStartTimes_ov000_0218423c[3]) {
+        lightingManager->dayNightTimer_94_ = gTimeOfDayStartTimes_ov000_0218423c[3];
         lightingManager->timeOfDayIndex_98_ = 1;
-    } else if (data_ov000_0218423c[2] - data_ov000_021838e8[4] < dayNightTimer && dayNightTimer < data_ov000_0218423c[2]) {
-        lightingManager->dayNightTimer_94_ = data_ov000_0218423c[2];
+    } else if (gTimeOfDayStartTimes_ov000_0218423c[2] - gTimeOfDayDurations_ov000_021838e8[4] < dayNightTimer && dayNightTimer < gTimeOfDayStartTimes_ov000_0218423c[2]) {
+        lightingManager->dayNightTimer_94_ = gTimeOfDayStartTimes_ov000_0218423c[2];
         lightingManager->timeOfDayIndex_98_ = 2;
-    } else if (data_ov000_0218423c[1] - data_ov000_021838e8[4] < dayNightTimer && dayNightTimer < data_ov000_0218423c[1]) {
-        lightingManager->dayNightTimer_94_ = data_ov000_0218423c[1];
+    } else if (gTimeOfDayStartTimes_ov000_0218423c[1] - gTimeOfDayDurations_ov000_021838e8[4] < dayNightTimer && dayNightTimer < gTimeOfDayStartTimes_ov000_0218423c[1]) {
+        lightingManager->dayNightTimer_94_ = gTimeOfDayStartTimes_ov000_0218423c[1];
         lightingManager->timeOfDayIndex_98_ = 3;
-    } else if ((data_ov000_0218423c[1] + data_ov000_021838e8[1]) - data_ov000_021838e8[4] < dayNightTimer) {
-        lightingManager->dayNightTimer_94_ = data_ov000_0218423c[0];
+    } else if ((gTimeOfDayStartTimes_ov000_0218423c[1] + gTimeOfDayDurations_ov000_021838e8[1]) - gTimeOfDayDurations_ov000_021838e8[4] < dayNightTimer) {
+        lightingManager->dayNightTimer_94_ = gTimeOfDayStartTimes_ov000_0218423c[0];
         lightingManager->timeOfDayIndex_98_ = 0;
     }
     SendDayTimer_ov017_021cdaa0();

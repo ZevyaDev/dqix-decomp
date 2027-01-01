@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/Matrix.h"
 
-extern "C" const short data_020ed450[128 + 1];
+extern "C" const short gArctanRadianTable_020ed450[128 + 1];
 
 // KEEP-NAME: the ROM symbol here is the mangled C++ name, not a func_ tag.
 // USA: func_020c338c
@@ -130,10 +130,10 @@ extern "C" ARM fix32_t fix32_Atan2(fix32_t arg0, fix32_t arg1)
 
     if (var3)
     {
-        return (short)(var2 + data_020ed450[fix32_Divide(var0, var1) >> 5]);
+        return (short)(var2 + gArctanRadianTable_020ed450[fix32_Divide(var0, var1) >> 5]);
     }
     else
     {
-        return (short)(var2 - data_020ed450[fix32_Divide(var0, var1) >> 5]);
+        return (short)(var2 - gArctanRadianTable_020ed450[fix32_Divide(var0, var1) >> 5]);
     }
 }

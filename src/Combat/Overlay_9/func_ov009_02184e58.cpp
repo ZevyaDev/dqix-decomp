@@ -52,8 +52,8 @@ static const signed char data_ov009_0218a966[3] = {2, 1, 0};
 static const unsigned char data_ov009_0218a963[3] = {1, 2, 3};
 static const signed char data_ov009_0218a969[3] = {3, 1, 0};
 extern const signed char data_ov009_0218aa54[];
-extern char data_ov009_0218aca6[];
-extern char data_ov009_0218acab[];
+extern char gPaletteFileTag_ov009_0218aca6[];
+extern char gScreenDataFileTag_ov009_0218acab[];
 
 struct Struct_ov009_021842a0_2 {
     SafeAllocator unknown_0_[9];
@@ -391,7 +391,7 @@ extern "C" ARM void BuildCompanionCreationStepBG_ov009_02184e58(Struct_ov009_021
             continue;
         char fileTag[5] = {};
         memcpy(fileTag, subFile, 4);
-        if (memcmp(fileTag, data_ov009_0218aca6, 4) == 0 && data_ov009_0218a95d[paletteFileCount++] == menu->isCompanion_d95_)
+        if (memcmp(fileTag, gPaletteFileTag_ov009_0218aca6, 4) == 0 && data_ov009_0218a95d[paletteFileCount++] == menu->isCompanion_d95_)
             continue;
         if (step == 8)
         {
@@ -409,7 +409,7 @@ extern "C" ARM void BuildCompanionCreationStepBG_ov009_02184e58(Struct_ov009_021
             {
                 if (i != lastFileIndex)
                     ((BGLayer*)((BGLayer_02020cb8_6*)targetLayer))->StageGraphicsFileBuffer((const void*)((char*)subFile));
-                if (memcmp(fileTag, data_ov009_0218acab, 4) == 0)
+                if (memcmp(fileTag, gScreenDataFileTag_ov009_0218acab, 4) == 0)
                     ((BGLayer*)targetLayer)->ProcessGraphicsFile((const void*)subFile, (SafeAllocator*)(&menu->unknown_0_[1]), subFileSize);
             }
         }
@@ -729,7 +729,7 @@ extern "C" void SetCompanionCreationStep_ov009_021855dc(unsigned char* menu, int
 #endif
 
 extern const char gCharacterCreationStringPath_ov009_0218acb0[];
-extern const char data_ov009_0218acc9[];
+extern const char gCharacterCreationStringFileName_ov009_0218acc9[];
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
 extern const char gCompanionCreationItemIds_ov009_0218ab48[];
@@ -742,8 +742,8 @@ extern const unsigned char gCompanionCreationBGIndices_ov009_0218a994[];
 extern const signed char data_ov009_0218a998[];
 extern const signed char data_ov009_0218a99c[];
 extern const unsigned short data_ov009_0218a9a4[];
-extern const char data_ov009_0218acf4[];
-extern const char data_ov009_0218ad0d[];
+extern const char gProtagonistCreationKeyListPath_ov009_0218acf4[];
+extern const char gCompanionCreationKeyListPath_ov009_0218ad0d[];
 extern const char data_ov009_0218ad26[];
 extern const char data_ov009_0218ad28[];
 
@@ -791,7 +791,7 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
         BackgroundLoader::AddLockGlobal();
         BackgroundLoader::FreeAllocationsGlobal();
         unsigned int stringFileSize;
-        void* stringFile = ExtractFileFromGP2((const char*)(gCharacterCreationStringPath_ov009_0218acb0), (const char*)(data_ov009_0218acc9), (unsigned int*)(&stringFileSize));
+        void* stringFile = ExtractFileFromGP2((const char*)(gCharacterCreationStringPath_ov009_0218acb0), (const char*)(gCharacterCreationStringFileName_ov009_0218acc9), (unsigned int*)(&stringFileSize));
         menu->allocators_0_[5].Reset();
         ((StringList*)(menu->stringList_e0_))->LoadFromMemory((SafeAllocator*)(&menu->allocators_0_[5]), (const void*)(stringFile), stringFileSize);
         BackgroundLoader::RemoveLockGlobal();
@@ -1185,9 +1185,9 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
     else if (subStep == 3)
     {
         if (menu->isCompanion_d95_ == 0)
-            menu->loadTaskId_d90_ = loader->QueueLoadFile(data_ov009_0218acf4, NULL);
+            menu->loadTaskId_d90_ = loader->QueueLoadFile(gProtagonistCreationKeyListPath_ov009_0218acf4, NULL);
         else
-            menu->loadTaskId_d90_ = loader->QueueLoadFile(data_ov009_0218ad0d, NULL);
+            menu->loadTaskId_d90_ = loader->QueueLoadFile(gCompanionCreationKeyListPath_ov009_0218ad0d, NULL);
         menu->subStep_c59_++;
     }
     else if (subStep == 4)

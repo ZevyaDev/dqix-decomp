@@ -3,7 +3,7 @@
 
 extern "C" void* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, unsigned int category);
 extern "C" signed short GetEquipmentBagCapacity_0207c620(unsigned char* bag, unsigned int category);
-extern short data_020f29dc[];
+extern short gWeaponTypeBaseItemIds_020f29dc[];
 
 // USA: CountBagWeaponsOfTypes_020dd300
 extern "C" ARM int CountBagWeaponsOfTypes_020dd300(int weaponTypeMask) {
@@ -18,7 +18,7 @@ extern "C" ARM int CountBagWeaponsOfTypes_020dd300(int weaponTypeMask) {
             itemTypeId -= itemTypeId % 100;
             for (unsigned char j = 0; j < 12; j++) {
                 if (weaponTypeMask & (1 << j)) {
-                    if (itemTypeId == data_020f29dc[j]) {
+                    if (itemTypeId == gWeaponTypeBaseItemIds_020f29dc[j]) {
                         count++;
                         break;
                     }

@@ -1,7 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov001_02164ca4 data_ov001_02166270
-#define data_ov028_021d9aa0 data_ov028_021da400
 #define func_ov015_02191f04 func_ov015_02192a48
 #else
 #define R(j,u) (u)
@@ -34,7 +32,7 @@ struct BGLayer_02020cb8_6;
 extern "C" void func_ov028_021d98e0(void*, void*, int, int);
 int IsBrightnessTransitionActive(GameResources*);
 
-extern int data_ov028_021d9aa0;
+extern int gStaffRollScriptPath_ov028_021d9aa0;
 
 // USA: UpdateStaffRollLoad_ov028_021d8dd0
 extern "C" ARM void UpdateStaffRollLoad_ov028_021d8dd0(unsigned char* staffRollPlayer) {
@@ -111,7 +109,7 @@ extern "C" ARM void UpdateStaffRollLoad_ov028_021d8dd0(unsigned char* staffRollP
 
         staffRollPlayer[0x81] = staffRollPlayer[0x81] + 1;
     } else if (step == 3) {
-        int loadTaskId = ((BackgroundLoader*)((int)backgroundLoader))->QueueLoadFile((const char*)((int)&data_ov028_021d9aa0), (SafeAllocator*)(0));
+        int loadTaskId = ((BackgroundLoader*)((int)backgroundLoader))->QueueLoadFile((const char*)((int)&gStaffRollScriptPath_ov028_021d9aa0), (SafeAllocator*)(0));
         *(int*)(staffRollPlayer + 0x70) = loadTaskId;
         staffRollPlayer[0x81] = staffRollPlayer[0x81] + 1;
     } else if (step == 4) {

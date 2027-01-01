@@ -64,9 +64,9 @@ extern "C" void UpdatePartyMapIcons_02026bdc(void* subScreenDisplay, int isInval
 extern "C" int QueueMinimapScript_02020b98(void* subScreenDisplay);
 
 extern char data_020ef5c0[];
-extern char data_020ef5d8[];
-extern int data_020ef460;
-extern char data_020ef5df[];
+extern char gTreasureMapImageFileNameFormat_020ef5d8[];
+extern int gSubScreenMapFilePaths_020ef460;
+extern char gTreasureMapMinimapSpritePath_020ef5df[];
 
 static inline SafeAllocator* inline_02021b84(GameResources* arg0, int arg1) {
     return &arg0->allocator_array_38[arg1];
@@ -111,15 +111,15 @@ extern "C" ARM void LoadTreasureMapDisplay_02021b84(Struct_02020554* subScreenDi
 #if defined(jpn)
             data_020ef4c9,
 #else
-            data_020ef5d8,
+            gTreasureMapImageFileNameFormat_020ef5d8,
 #endif
             grotto->activeMapImageName);
         subScreenDisplay->treasureMapImageLoadTaskId_a00_ = loader->QueueLoadFileInGP2(
 
 #if defined(jpn)
-            *(const char**)&data_020ef460,
+            *(const char**)&gSubScreenMapFilePaths_020ef460,
 #else
-            *(const char**)((char*)&data_020ef460 + 0xc),
+            *(const char**)((char*)&gSubScreenMapFilePaths_020ef460 + 0xc),
 #endif
             imageInnerFile, (SafeAllocator*)0);
         strcpy((char*)subScreenDisplay->treasureMapImageName_a45_, grotto->activeMapImageName);
@@ -128,7 +128,7 @@ extern "C" ARM void LoadTreasureMapDisplay_02021b84(Struct_02020554* subScreenDi
 #if defined(jpn)
             data_020ef4d0,
 #else
-            data_020ef5df,
+            gTreasureMapMinimapSpritePath_020ef5df,
 #endif
             (SafeAllocator*)0);
         subScreenDisplay->step_9c2_ = subScreenDisplay->step_9c2_ + 1;

@@ -90,7 +90,7 @@ extern "C" FontGlyph_0204254c* FindFontGlyph_0204254c(int, int);
 extern "C" int GetFontDefaultWidth_02042648(int);
 struct Struct_0204500c_4;
 extern "C" void ReleaseMessageTextGlyph_0206b198(Struct_0204500c_4*, unsigned short);
-extern char data_020f08dc[];
+extern char gSlashSpeakerMark_020f08dc[];
 extern char gAsteriskSpeakerMark_020f0979[];
 extern char gFrenchAsteriskSpeakerMark_020f097c[];
 extern "C" void __clear(void*, int);
@@ -138,7 +138,7 @@ extern "C" ARM void ParseMessageSpeakerName_0206ad74(Struct_0206ad74* window) {
     unsigned char defaultWidth;
     char* nameCursor;
     char* textCursor = window->pGlyphText_50_;
-    char* openingMark = strstr(textCursor, data_020f08dc);
+    char* openingMark = strstr(textCursor, gSlashSpeakerMark_020f08dc);
     char* asteriskMark = strstr(textCursor, gAsteriskSpeakerMark_020f0979);
     char* frenchAsteriskMark = strstr(textCursor, gFrenchAsteriskSpeakerMark_020f097c);
     defaultWidth = GetFontDefaultWidth_02042648(window->font_19dc_);
@@ -152,7 +152,7 @@ extern "C" ARM void ParseMessageSpeakerName_0206ad74(Struct_0206ad74* window) {
             textCursor++;
         }
         char* nameStart = openingMark + 2;
-        char* closingMark = strstr(nameStart, data_020f08dc);
+        char* closingMark = strstr(nameStart, gSlashSpeakerMark_020f08dc);
         if (closingMark) {
             nameSize = closingMark - nameStart;
             memcpy(speakerName, nameStart, nameSize);

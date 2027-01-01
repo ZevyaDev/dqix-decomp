@@ -12,8 +12,6 @@
 #endif
 
 #if defined(jpn)
-#define data_ov017_021d7c90 data_ov017_021d846c
-#define data_ov017_021d7c95 data_ov017_021d8471
 enum {
     Enum_ov017_021b8e8c_2112 = 0x860, Enum_ov017_021b8e8c_4 = 0x10, Enum_ov017_021b8e8c_6200 = 0x1708, Enum_ov017_021b8e8c_92 = 0x28, Enum_ov017_021b8e8c_96 = 0x2c,
     Enum_ov017_021b8e8c_2456 = 0x868, Enum_ov017_021b8e8c_2460 = 0x86c, Enum_ov017_021b8e8c_2464 = 0x870, Enum_ov017_021b8e8c_140 = 0x4c, Enum_ov017_021b8e8c_6578 = 0x17e2,
@@ -148,9 +146,9 @@ extern "C" void func_ov017_021bd38c(void* arg0, int arg1, int arg2);
 extern "C" void __clear(void* arg0, int arg1);
 
 extern char gSoundEffectManager_02108760;
-extern char data_ov017_021d7c90;
-extern char data_ov017_021d7c95;
-extern char data_ov017_021d7cad;
+extern char gTalkSpriteNPCResourceName_ov017_021d7c90;
+extern char gNPCTalkTextPathFormat_ov017_021d7c95;
+extern char gNPCTalkTextFileNameFormat_ov017_021d7cad;
 extern AllocatorUnion gMainHeap_02114e20;
 
 // USA: UpdateTalkTask_ov017_021b8e8c
@@ -212,7 +210,7 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
         *(int*)(messageWindow + Enum_ov017_021b8e8c_6200) = FindNPCIndexById_0203dfdc(npcManager, talkTask->pNPCData_114_->npcId_0_);
         *(int*)(messageWindow + Enum_ov017_021b8e8c_6200 + 4) = GetNPCFacingAfterTurn_02040a90((Struct_02040a90*)npc);
         char* npcData = (char*)GetNPCData_02040528((int*)npc);
-        if (npcData != NULL && strstr(npcData + Enum_ov017_021b8e8c_4, &data_ov017_021d7c90) != NULL && !(npc->flags_0_ & 0x4000) &&
+        if (npcData != NULL && strstr(npcData + Enum_ov017_021b8e8c_4, &gTalkSpriteNPCResourceName_ov017_021d7c90) != NULL && !(npc->flags_0_ & 0x4000) &&
             npc->pSprite_14_ != NULL) {
             SetNPCSpriteTalkAnimation_0203cedc(npc->pSprite_14_, 1, 0);
         }
@@ -233,7 +231,7 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
             break;
         }
         char gp2[0x50];
-        sprintf(gp2, &data_ov017_021d7c95, areaCode, GetChapterFileLetter_ov017_0218d2c4(storyChapter));
+        sprintf(gp2, &gNPCTalkTextPathFormat_ov017_021d7c95, areaCode, GetChapterFileLetter_ov017_0218d2c4(storyChapter));
         if (camera != NULL) {
             DisableCameraTurning_020a27b8((unsigned char*)camera);
         }
@@ -242,7 +240,7 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
 #else
         char innerFile[0x10];
         __clear(innerFile, sizeof(innerFile));
-        sprintf(innerFile, &data_ov017_021d7cad, *(unsigned short*)npcData);
+        sprintf(innerFile, &gNPCTalkTextFileNameFormat_ov017_021d7cad, *(unsigned short*)npcData);
         talkTask->loadTaskId_120_ = loader->QueueLoadFileInGP2(gp2, innerFile, NULL);
 #endif
         talkTask->step_11c_ = 1;
@@ -435,7 +433,7 @@ extern "C" ARM void UpdateTalkTask_ov017_021b8e8c(Struct_ov017_021b8e8c_5* talkT
             break;
         }
         char* npcData = (char*)GetNPCData_02040528((int*)npc);
-        if (npcData != NULL && strstr(npcData + Enum_ov017_021b8e8c_4, &data_ov017_021d7c90) != NULL && !(npc->flags_0_ & 0x4000) &&
+        if (npcData != NULL && strstr(npcData + Enum_ov017_021b8e8c_4, &gTalkSpriteNPCResourceName_ov017_021d7c90) != NULL && !(npc->flags_0_ & 0x4000) &&
             npc->pSprite_14_ != NULL) {
             SetNPCSpriteTalkAnimation_0203cedc(npc->pSprite_14_, 1, 1);
         }

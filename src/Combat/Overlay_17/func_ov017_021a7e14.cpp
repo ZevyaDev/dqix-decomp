@@ -150,7 +150,7 @@ extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 extern const char gItemTransferStringPath_ov017_021d77c4[];
 extern const char gItemTransferStringFileName_ov017_021d77de[];
 extern const char* data_020f2a18;
-extern const char* data_020f2a0c;
+extern const char* gNonEquipmentItemDataFileName_020f2a0c;
 #endif
 
 // USA: UpdateItemTransferReceiveTask_ov017_021a7e14
@@ -218,7 +218,7 @@ extern "C" ARM void UpdateItemTransferReceiveTask_ov017_021a7e14(Struct_ov017_02
 #if defined(jpn)
         void* fileData = func_020e08f0(8, &fileSize);
 #else
-        void* fileData = ExtractFileFromGP2((const char*)(data_020f2a18), (const char*)(data_020f2a0c), (unsigned int*)(&fileSize));
+        void* fileData = ExtractFileFromGP2((const char*)(data_020f2a18), (const char*)(gNonEquipmentItemDataFileName_020f2a0c), (unsigned int*)(&fileSize));
 #endif
         task->pItemTable_2c_ = (ItemTable_0201099c_10*)task->allocator_8_.Allocate(0x18);
         func_020de848(task->pItemTable_2c_);

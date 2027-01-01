@@ -12,7 +12,7 @@ struct Struct_02099d34 {
     unsigned short edgeColor_128_;
 };
 
-extern unsigned short data_02109928[10][2] __attribute__((aligned(4)));
+extern unsigned short gHairColorPalettes_02109928[10][2] __attribute__((aligned(4)));
 
 // USA: ApplyModelSkinColor_02099d34
 extern "C" ARM void ApplyModelSkinColor_02099d34(Model3D* model, int skinColorPairCount, unsigned int skinColor, int skinPaletteOffset) {
@@ -37,7 +37,7 @@ extern "C" ARM void ApplyModelSkinColor_02099d34(Model3D* model, int skinColorPa
 
     skinPalette = NULL;
     skinColorCount = 0;
-    characterPalettes = (Struct_02099d34*)data_02109928;
+    characterPalettes = (Struct_02099d34*)gHairColorPalettes_02109928;
 
     switch (skinColorPairCount) {
     case 1:

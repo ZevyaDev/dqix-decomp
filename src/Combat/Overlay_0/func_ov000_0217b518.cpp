@@ -65,7 +65,7 @@ struct Struct_ov000_0217b518_3 {
 #endif
 };
 
-extern Struct_ov000_02184294_4 data_ov000_02184294;
+extern Struct_ov000_02184294_4 gBattleMenuContext_ov000_02184294;
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570* windowManager);
@@ -87,12 +87,12 @@ extern "C" ARM int UpdatePanelSpellMenu_ov000_0217b518(Struct_ov000_0217b518_3* 
     Struct_ov000_0217b518* battleUI;
     enum Enum_ov000_0217b518 { Enum_ov000_0217b518_m128 = -128, Enum_ov000_0217b518_127 = 127 };
     Enum_ov000_0217b518 spellIndex;
-    data_ov000_02184294.pBattleUI_0_->flags_1d72_ |= 0x100;
+    gBattleMenuContext_ov000_02184294.pBattleUI_0_->flags_1d72_ |= 0x100;
     const signed char previousIndex = panel->inline_ov000_0217b518();
     spellIndex = (Enum_ov000_0217b518)(signed char)GetCursorIndex_0205d794((struct Struct_0205c570*)panel->pWindowManager_38_);
     panel->spellIndex_20_ = spellIndex;
     {
-    battleUI = data_ov000_02184294.inline_ov000_0217b518_2();
+    battleUI = gBattleMenuContext_ov000_02184294.inline_ov000_0217b518_2();
     SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)battleUI->windowManager_188_, 1, 0x22);
     if (previousIndex != spellIndex) {
         return -1;
@@ -122,8 +122,8 @@ extern "C" ARM int UpdatePanelSpellMenu_ov000_0217b518(Struct_ov000_0217b518_3* 
         panel->spellIndex_20_ = -1;
         panel->actionId_26_ = 0;
         ConfigurePanelMenuCursors_ov000_0217ab8c(panel, panelCount, enemyTargetCount);
-        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.pBattleUI_0_, panel, panel->windowStack_10_[panel->windowStackTop_18_],
-                            data_ov000_02184294.panelCount_8_, data_ov000_02184294.enemyTargetCount_4_, 0);
+        RebuildBattleMenuWindowText_ov000_02176e3c(gBattleMenuContext_ov000_02184294.pBattleUI_0_, panel, panel->windowStack_10_[panel->windowStackTop_18_],
+                            gBattleMenuContext_ov000_02184294.panelCount_8_, gBattleMenuContext_ov000_02184294.enemyTargetCount_4_, 0);
     }
     return -1;
     }
@@ -135,11 +135,11 @@ extern "C" ARM int UpdatePanelSpellMenu_ov000_0217b518(Struct_ov000_0217b518_3* 
     signed char spellIndex;
     Struct_ov000_0217b518* battleUI;
     signed char previousIndex;
-    data_ov000_02184294.pBattleUI_8_->flags_1d72_ |= 0x100;
+    gBattleMenuContext_ov000_02184294.pBattleUI_8_->flags_1d72_ |= 0x100;
     previousIndex = panel->spellIndex_20_;
     spellIndex = GetCursorIndex_0205d794((struct Struct_0205c570*)panel->pWindowManager_38_);
     panel->spellIndex_20_ = spellIndex;
-    battleUI = data_ov000_02184294.pBattleUI_8_;
+    battleUI = gBattleMenuContext_ov000_02184294.pBattleUI_8_;
     SetTextWindowVisible_0205def8((struct TextWindowManager_0205def8*)battleUI->windowManager_188_, 1, 0x22);
     if (previousIndex != spellIndex) {
         return -1;
@@ -169,8 +169,8 @@ extern "C" ARM int UpdatePanelSpellMenu_ov000_0217b518(Struct_ov000_0217b518_3* 
         panel->spellIndex_20_ = -1;
         panel->actionId_26_ = 0;
         ConfigurePanelMenuCursors_ov000_0217ab8c(panel, panelCount, enemyTargetCount);
-        RebuildBattleMenuWindowText_ov000_02176e3c(data_ov000_02184294.pBattleUI_8_, panel, panel->windowStack_10_[panel->windowStackTop_18_],
-                            data_ov000_02184294.panelCount_4_, data_ov000_02184294.enemyTargetCount_0_, 0);
+        RebuildBattleMenuWindowText_ov000_02176e3c(gBattleMenuContext_ov000_02184294.pBattleUI_8_, panel, panel->windowStack_10_[panel->windowStackTop_18_],
+                            gBattleMenuContext_ov000_02184294.panelCount_4_, gBattleMenuContext_ov000_02184294.enemyTargetCount_0_, 0);
     }
     return -1;
 }

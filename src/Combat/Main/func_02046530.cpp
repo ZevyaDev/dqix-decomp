@@ -15,7 +15,7 @@ struct Struct_02107800_4 {
     unsigned char* pScreenBuffer_30_;
 };
 
-extern Struct_02107800_4 data_02107800;
+extern Struct_02107800_4 gMessageWindowBuffers_02107800;
 extern const short data_020e843e[];
 extern const short data_020e8406[];
 extern const short data_020e8418[];
@@ -40,7 +40,7 @@ extern "C" ARM int func_02046530(MessageWindow_02021b84* arg0, const char* arg1,
     }
     unsigned char var1 = var0->glyphWidth_2_ >> 1;
     unsigned char var2 = var0->glyphHeight_3_;
-    unsigned char* var3 = data_02107800.pScreenBuffer_30_;
+    unsigned char* var3 = gMessageWindowBuffers_02107800.pScreenBuffer_30_;
     unsigned char* var4 = arg0->glyphSlotUseCounts_17b8_;
     Struct_0204166c* var5 = arg0->glyphSlots_9b8_;
     int var6 = arg0->func_02042a90(arg0->unknown_2cc_, 4);

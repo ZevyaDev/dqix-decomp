@@ -108,8 +108,8 @@ SmoothMovieFrameBlockEdges_ov016_0219c514 kind:function(arm,size=0x54c,unknown) 
 data_ov016_0219ca60 kind:data(any) addr:0x0219ca5c
 data_ov016_0219cbe0 kind:data(any) addr:0x0219cbdc
 data_ov016_0219cee0 kind:data(any) addr:0x0219cee0
-data_ov016_0219cee9 kind:data(any) addr:0x0219cee9
-data_ov016_0219ceef kind:data(any) addr:0x0219ceef
+gMovieMenuEntryFormat_ov016_0219cfc6 kind:data(any) addr:0x0219cee9
+gMovieFilePathFormat_ov016_0219d022 kind:data(any) addr:0x0219ceef
 gTitleBGPath_ov016_jpn_0219cf00 kind:data(any) addr:0x0219cf00
 gMovieListScriptOpcodes_ov016_0219d044 kind:data(any) addr:0x0219cf14
 gMovieListPath_ov016_0219d054 kind:data(any) addr:0x0219cf24

@@ -9,7 +9,7 @@ enum { Enum_ov004_02156a00_12 = 16, Enum_ov004_02156a00_0 = -0xc };
 struct Struct_ov004_021707c8 { void* unknown_0_; void* unknown_4_; void* unknown_8_; void* pAccoladeTable_c_; };
 enum { Enum_ov004_02156a00_12 = 12, Enum_ov004_02156a00_0 = 0 };
 #endif
-extern Struct_ov004_021707c8 data_ov004_021707c8;
+extern Struct_ov004_021707c8 gAccoladeList_ov004_021707c8;
 extern int gSoundEffectManager_02108760;
 
 struct Struct_020a1698;
@@ -58,31 +58,31 @@ extern "C" ARM int ToggleAccoladeSortOrder_ov004_02156a00(void* menu) {
     short pageStartIndex = grid->page_5c_ * Enum_ov004_02156a00_12;
     pageCount = grid->pageCount_5e_;
     int selectedIndex = GetMenuGridCursorIndex_ov023_021f9bc8(grid) + pageStartIndex;
-    short selectedAccoladeId = ((short*)data_ov004_021707c8.unknown_8_)[selectedIndex];
+    short selectedAccoladeId = ((short*)gAccoladeList_ov004_021707c8.unknown_8_)[selectedIndex];
 
     struct Struct_ov004_02156a00_5* protagonist = (struct Struct_ov004_02156a00_5*)GameState::GetInstance()->GetProtagonist();
-    if (((struct Struct_ov004_02156a00_2*)data_ov004_021707c8.pAccoladeTable_c_)->sortOrder_10_ == 0 || ((struct Struct_ov004_02156a00_2*)data_ov004_021707c8.pAccoladeTable_c_)->sortOrder_10_ == 1) {
-        SortAccoladesByName_020a1698((struct Struct_020a1698*)data_ov004_021707c8.pAccoladeTable_c_, (void*)(unsigned int)protagonist->pPartyMemberData_150_->gender_49c_0_);
-    } else if (((struct Struct_ov004_02156a00_2*)data_ov004_021707c8.pAccoladeTable_c_)->sortOrder_10_ == 2) {
-        SortAccoladesByNumber_020a1614(data_ov004_021707c8.pAccoladeTable_c_, ((struct Struct_ov004_02156a00_2*)data_ov004_021707c8.pAccoladeTable_c_)->sortOrder_10_);
+    if (((struct Struct_ov004_02156a00_2*)gAccoladeList_ov004_021707c8.pAccoladeTable_c_)->sortOrder_10_ == 0 || ((struct Struct_ov004_02156a00_2*)gAccoladeList_ov004_021707c8.pAccoladeTable_c_)->sortOrder_10_ == 1) {
+        SortAccoladesByName_020a1698((struct Struct_020a1698*)gAccoladeList_ov004_021707c8.pAccoladeTable_c_, (void*)(unsigned int)protagonist->pPartyMemberData_150_->gender_49c_0_);
+    } else if (((struct Struct_ov004_02156a00_2*)gAccoladeList_ov004_021707c8.pAccoladeTable_c_)->sortOrder_10_ == 2) {
+        SortAccoladesByNumber_020a1614(gAccoladeList_ov004_021707c8.pAccoladeTable_c_, ((struct Struct_ov004_02156a00_2*)gAccoladeList_ov004_021707c8.pAccoladeTable_c_)->sortOrder_10_);
     }
 
-    memset(data_ov004_021707c8.unknown_4_, 0, 0x3c0);
+    memset(gAccoladeList_ov004_021707c8.unknown_4_, 0, 0x3c0);
     __clear(earnedBits, 0x3c);
     GetEarnedAccoladeBits_020ac460(earnedBits);
 
     int sortedCount = 0;
-    for (struct Struct_ov004_02156a00* entry = ((struct Struct_ov004_02156a00_2*)data_ov004_021707c8.pAccoladeTable_c_)->pSortedEntries_8_; entry != 0; entry = entry->pNext_8_) {
+    for (struct Struct_ov004_02156a00* entry = ((struct Struct_ov004_02156a00_2*)gAccoladeList_ov004_021707c8.pAccoladeTable_c_)->pSortedEntries_8_; entry != 0; entry = entry->pNext_8_) {
         int accoladeId = entry->id_0_0_;
         if (earnedBits[accoladeId / 32] & (1 << (accoladeId % 32))) {
-            ((short*)data_ov004_021707c8.unknown_4_)[sortedCount++] = (short)accoladeId;
+            ((short*)gAccoladeList_ov004_021707c8.unknown_4_)[sortedCount++] = (short)accoladeId;
         }
     }
 
-    memcpy(data_ov004_021707c8.unknown_8_, data_ov004_021707c8.unknown_4_, 0x3c0);
+    memcpy(gAccoladeList_ov004_021707c8.unknown_8_, gAccoladeList_ov004_021707c8.unknown_4_, 0x3c0);
     int sortedIndex = 0;
     for (int i = 0; i < 0x1e0; i++) {
-        if (selectedAccoladeId == ((short*)data_ov004_021707c8.unknown_8_)[i]) {
+        if (selectedAccoladeId == ((short*)gAccoladeList_ov004_021707c8.unknown_8_)[i]) {
             sortedIndex = i;
             break;
         }
@@ -110,7 +110,7 @@ extern "C" ARM int ToggleAccoladeSortOrder_ov004_02156a00(void* menu) {
     if (func_ov023_021f6f10(sortOrderLabel) != 8) {
         return 0;
     }
-    ((struct Struct_ov004_02156a00_6*)sortOrderLabel)->pText_20_ = FindStringInList_02072a68((struct StringList_02072a68_2*)stringList, (short)(((struct Struct_ov004_02156a00_2*)data_ov004_021707c8.pAccoladeTable_c_)->sortOrder_10_ + 0x3e7));
+    ((struct Struct_ov004_02156a00_6*)sortOrderLabel)->pText_20_ = FindStringInList_02072a68((struct StringList_02072a68_2*)stringList, (short)(((struct Struct_ov004_02156a00_2*)gAccoladeList_ov004_021707c8.pAccoladeTable_c_)->sortOrder_10_ + 0x3e7));
 
     void* sortOrderWindow = FindMenuObjectById_ov023_021f6880(objectList, 0x34);
     if (sortOrderWindow == 0) {

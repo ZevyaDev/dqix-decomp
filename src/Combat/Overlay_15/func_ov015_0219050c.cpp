@@ -71,7 +71,7 @@ extern "C" float GetViewerAnimationTime_ov015_0218f3c4(Struct_ov015_0218f3c4_2* 
 extern "C" float GetViewerNormalizedAnimationTime_ov015_0218f408(Struct_ov015_0218f408_2* model);
 extern "C" void DrawViewerMemoryUsage_ov015_0218f794(Struct_ov015_0218c03c_2* model);
 
-extern const char data_ov015_02194256[];
+extern const char gViewerFPSFormat_ov015_02194256[];
 extern const char gTriangleCountFormat_ov015_02194261[];
 extern const char gQuadCountFormat_ov015_0219426a[];
 extern const char gBracketedAnimationNameFormat_ov015_02194273[];
@@ -109,7 +109,7 @@ extern "C" ARM void DrawViewerInfoText_ov015_0219050c(Struct_ov015_0219050c_2* s
     unsigned short glyphCodes[0x20];
 
     Struct_0204500c_5* messageWindow = GetMessageWindow_020421a0();
-    sprintf(text, data_ov015_02194256, (double)(scene->fps_24c_));
+    sprintf(text, gViewerFPSFormat_ov015_02194256, (double)(scene->fps_24c_));
     PREPARE_TEXT();
     DRAW_LINE(0, 0xa0, 0x7fff);
     unsigned short triangleCount = 0;

@@ -61,10 +61,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" int GetFollowLineIndex_02039874(void*);
 extern "C" int func_0206dfb0(int, unsigned char*, int);
 extern "C" int FindShipMapPosition_02021394(Struct_02021394_2*, int, int, short*, short*);
-#if defined(jpn)
-#define data_020e704c data_020e78e8
-#endif
-extern unsigned short data_020e704c[];
+extern unsigned short gCompanionMarkerHiddenZoneGroupIds_020e704c[];
 
 struct Struct_020236dc_4 {
     Struct_020236dc* pMarkers_0_;
@@ -91,8 +88,8 @@ extern "C" ARM int CollectMinimapMarkers_020236dc(Struct_020236dc* markers, unsi
             unsigned char j = 0;
             unsigned short zoneGroupId = zone->unknown_4_;
             int isZoneListed = 0;
-            for (; data_020e704c[j]; ++j) {
-                if (zoneGroupId == data_020e704c[j]) {
+            for (; gCompanionMarkerHiddenZoneGroupIds_020e704c[j]; ++j) {
+                if (zoneGroupId == gCompanionMarkerHiddenZoneGroupIds_020e704c[j]) {
                     isZoneListed = 1;
                     break;
                 }

@@ -18,7 +18,7 @@ struct Struct_020fdc40_7 {
     void* pAllocator_4_;
     void* pBMDJData_8_;
 };
-extern struct Struct_020fdc40_7 data_020fdc40;
+extern struct Struct_020fdc40_7 gBMDJScriptContext_020fdc40;
 
 // USA: RunBMDJScript_0201f040
 extern "C" ARM void RunBMDJScript_0201f040(void* bmdjData, void* allocator, struct Struct_02013fb4* fileData, unsigned int fileSize) {
@@ -35,14 +35,14 @@ extern "C" ARM void RunBMDJScript_0201f040(void* bmdjData, void* allocator, stru
         scriptData = (struct Struct_02013fb4*)LoadFileIntoMemory((const char*)path, &g_fileScratchSpace, &loadSize);
     }
     if (scriptData != NULL) {
-        data_020fdc40.pAllocator_4_ = allocator;
-        data_020fdc40.pBMDJData_8_ = bmdjData;
+        gBMDJScriptContext_020fdc40.pAllocator_4_ = allocator;
+        gBMDJScriptContext_020fdc40.pBMDJData_8_ = bmdjData;
         ((Script*)((struct Struct_0201f040*)script))->Initialize();
         ((Script*)script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gBMDJScriptOpcodes_020ef418);
         ((Script*)((struct Struct_0201f040_2*)script))->Load(scriptData, loadSize);
         ((Script*)((struct Struct_0201f040_3*)script))->Execute();
-        data_020fdc40.pBMDJData_8_ = 0;
-        data_020fdc40.pAllocator_4_ = 0;
+        gBMDJScriptContext_020fdc40.pBMDJData_8_ = 0;
+        gBMDJScriptContext_020fdc40.pAllocator_4_ = 0;
     }
     if (isLoaderLocked) {
         BackgroundLoader::RemoveLockGlobal();

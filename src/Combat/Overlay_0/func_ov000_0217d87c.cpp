@@ -63,8 +63,8 @@ struct Struct_ov000_02178d28_2 {
 };
 
 extern struct SoundEffectManager_02108760 gSoundEffectManager_02108760;
-extern const char* data_020f2a34;
-extern const char* data_020f2a2c;
+extern const char* gWeaponItemDataPath_020f2a34;
+extern const char* gWeaponItemDataFileName_020f2a2c;
 
 extern "C" int GetCursorIndex_0205d794(Struct_0205c570*);
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
@@ -115,7 +115,7 @@ extern "C" ARM void UpdateBattleWeaponTypeMenu_ov000_0217d87c(Struct_ov000_02178
 #if defined(jpn)
         void* fileData = func_020e08f0(0, &fileSize);
 #else
-        void* fileData = ExtractFileFromGP2((const char*)(data_020f2a34), (const char*)(data_020f2a2c), (unsigned int*)(&fileSize));
+        void* fileData = ExtractFileFromGP2((const char*)(gWeaponItemDataPath_020f2a34), (const char*)(gWeaponItemDataFileName_020f2a2c), (unsigned int*)(&fileSize));
 #endif
         if (fileData != NULL) {
 #if defined(jpn)

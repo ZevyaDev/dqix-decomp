@@ -68,15 +68,13 @@ extern "C" void SetFadeInOnMove_02039d48(unsigned char*);
 extern "C" void RequestCombatantStatusLooks_ov017_02191fec(void* gameResources, int combatantIndex);
 
 #if defined(jpn)
-#define data_ov017_021d7a78 data_ov017_021d81c8
-#define data_ov017_021d7a9c data_ov017_021d81dc
 enum { Enum_ov017_021b2fac_184 = 0xa4, Enum_ov017_021b2fac_36 = 0x20, Enum_ov017_021b2fac_17 = 0xc };
 #else
 enum { Enum_ov017_021b2fac_184 = 0xb8, Enum_ov017_021b2fac_36 = 0x24, Enum_ov017_021b2fac_17 = 0x11 };
 #endif
-extern char data_ov017_021d7a78[];
+extern char gNPCCompanionTablePath_ov017_021d7a78[];
 extern char gNPCCompanionTableFileName_ov017_021d7a8c[];
-extern char data_ov017_021d7a9c[];
+extern char gCompanionModelPathFormat_ov017_021d7a9c[];
 
 // USA: UpdatePartyMemberModelLoadTask_ov017_021b2fac
 // JPN: func_ov017_021b36bc
@@ -124,9 +122,9 @@ extern "C" ARM void UpdatePartyMemberModelLoadTask_ov017_021b2fac(struct Struct_
             ((SafeAllocator*)((char*)clearedModelMemory + 4))->Reset();
             ((SafeAllocator*)((char*)clearedModelMemory + 0x18))->Reset();
 #if defined(jpn)
-            task->loadTaskId_10_ = loader->QueueLoadFile(data_ov017_021d7a78, 0);
+            task->loadTaskId_10_ = loader->QueueLoadFile(gNPCCompanionTablePath_ov017_021d7a78, 0);
 #else
-            task->loadTaskId_10_ = loader->QueueLoadFileInGP2(data_ov017_021d7a78, gNPCCompanionTableFileName_ov017_021d7a8c, 0);
+            task->loadTaskId_10_ = loader->QueueLoadFileInGP2(gNPCCompanionTablePath_ov017_021d7a78, gNPCCompanionTableFileName_ov017_021d7a8c, 0);
 #endif
             task->step_a_ = 4;
         } else if (func_ov017_021b3444(task) != 0) {
@@ -194,7 +192,7 @@ extern "C" ARM void UpdatePartyMemberModelLoadTask_ov017_021b2fac(struct Struct_
             attachedRecord = partyMemberBase->pNPCCompanionRecord_1c4_;
             chrModelMemory = partyMemberBase->pModelMemory_154_;
             if (attachedRecord != 0) {
-                sprintf(chrPath, data_ov017_021d7a9c, attachedRecord[Enum_ov017_021b2fac_17]);
+                sprintf(chrPath, gCompanionModelPathFormat_ov017_021d7a9c, attachedRecord[Enum_ov017_021b2fac_17]);
                 task->loadTaskId_10_ = loader->QueueLoadFile(chrPath, (SafeAllocator*)((char*)chrModelMemory + 4));
             }
             task->step_a_ = 5;
@@ -231,7 +229,3 @@ extern "C" ARM void UpdatePartyMemberModelLoadTask_ov017_021b2fac(struct Struct_
     }
 }
 
-#if defined(jpn)
-#undef data_ov017_021d7a78
-#undef data_ov017_021d7a9c
-#endif

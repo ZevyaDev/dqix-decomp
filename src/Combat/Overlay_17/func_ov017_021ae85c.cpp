@@ -89,10 +89,7 @@ extern "C" void* func_020100bc(GameState*);
 extern "C" void func_0202ec84(void*, Struct_02015ef4*, int*, int*);
 extern "C" void SetSPRSpritePosition_0203a46c(SPRSprite_0203a46c*, int, int, int);
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
-#if defined(jpn)
-#define data_ov017_021d79a8 data_ov017_021d80dc
-#endif
-extern const char data_ov017_021d79a8[];
+extern const char gItemSpritePathFormat_ov017_021d79a8[];
 extern AllocatorUnion gMainHeap_02114e20;
 static inline Struct_ov017_021ae85c_4* inline_ov017_021ae85c(GameResources* arg0) {
     return (Struct_ov017_021ae85c_4*)arg0->unknown_2cc_;
@@ -136,7 +133,7 @@ extern "C" ARM void UpdateFieldItemSpotPickupTask_ov017_021ae85c(Struct_ov017_02
             task->pSprite_28_ = &zone->sprites_600_[GetProtagonistObjectIndex_020100a8(gameState)];
             ((SPRSprite*)(task->pSprite_28_))->Release();
             char path[0x80];
-            sprintf(path, data_ov017_021d79a8, (signed char)item->unknown_12_4_, GetItemGraphicNumber_020de234(item, 0));
+            sprintf(path, gItemSpritePathFormat_ov017_021d79a8, (signed char)item->unknown_12_4_, GetItemGraphicNumber_020de234(item, 0));
             task->loadTaskId_10_ = loader->QueueLoadFile(path, 0);
         } else {
             FreeFieldItemSpotPickupAllocator_ov017_021aeea8(task); task->isFinished_1_ = 1;

@@ -6,10 +6,6 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-#if defined(jpn)
-#define data_ov000_02182ff8 data_ov000_021840b0
-#define data_ov000_02182fd4 data_ov000_0218408c
-#endif
 
 struct Struct_02070b6c_3;
 struct Struct_0206f01c_2;
@@ -137,8 +133,8 @@ extern "C" void SetEnemyMonsterData_02048850(Struct_02048850* enemy, Struct_0204
 extern "C" void BuildEnemyName_020488ec(char* enemy);
 extern "C" void SetCombatantOffBattlefield_02049f3c(unsigned char* combatant);
 
-extern const short data_ov000_02182ff8[][3];
-extern const signed char data_ov000_02182fd4[][3];
+extern const short gFormationMonsterIds_ov000_02182ff8[][3];
+extern const signed char gFormationEnemyCounts_ov000_02182fd4[][3];
 
 // USA: ReplaceEnemiesWithFormation_ov000_021620f0
 extern "C" ARM void ReplaceEnemiesWithFormation_ov000_021620f0(Struct_ov000_021620f0_6* battleScene, int formationIndex) {
@@ -161,8 +157,8 @@ extern "C" ARM void ReplaceEnemiesWithFormation_ov000_021620f0(Struct_ov000_0216
     for (int i = 0; i < 4; i++) {
         ClearMonsterKind_ov000_021620d8((Struct_ov000_02161e30_3*)&encounter->monsterKinds_4c_[i]);
     }
-    const short* monsterIds = data_ov000_02182ff8[formationIndex];
-    const signed char* enemyCounts = data_ov000_02182fd4[formationIndex];
+    const short* monsterIds = gFormationMonsterIds_ov000_02182ff8[formationIndex];
+    const signed char* enemyCounts = gFormationEnemyCounts_ov000_02182fd4[formationIndex];
     int groupIndex;
     for (groupIndex = 0, enemySlot = 0; monsterIds[groupIndex] != -1; groupIndex++) {
         Struct_02048934* monsterBattleData = FindMonsterBattleData_02070fd0(monsterBattleDataTable, monsterIds[groupIndex]);

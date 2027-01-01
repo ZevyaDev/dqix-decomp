@@ -1,7 +1,6 @@
 #include <globaldefs.h>
 #if defined(jpn)
 #define data_020f1b97 data_020f1d0f
-#define data_020f1b6c data_020f1ce4
 #endif
 #include "Filesystem/BackgroundLoader.h"
 #include "Resource/Script.h"
@@ -34,11 +33,11 @@ void* LoadFileIntoMemory(const char*, void*, unsigned int*);
 #endif
 
 struct Struct_02109fe0_3 { void* pAllocator_0_; void* pDestinationList_4_; };
-extern struct Struct_02109fe0_3 data_02109fe0;
+extern struct Struct_02109fe0_3 gTeleportDestinationScriptContext_02109fe0;
 
 extern int data_020f1b97;
 extern int gTeleportDestinationFileName_020f1baa;
-extern int data_020f1b6c;
+extern int gTeleportDestinationScriptOpcodes_020f1b6c;
 
 // USA: LoadTeleportDestinationList_020a818c
 extern "C" ARM void LoadTeleportDestinationList_020a818c(void* destinationList, void* allocator) {
@@ -51,10 +50,10 @@ extern "C" ARM void LoadTeleportDestinationList_020a818c(void* destinationList, 
 #endif
     if (fileData != 0) {
         struct Struct_0201f040 script;
-        data_02109fe0.pAllocator_0_ = allocator;
-        data_02109fe0.pDestinationList_4_ = destinationList;
+        gTeleportDestinationScriptContext_02109fe0.pAllocator_0_ = allocator;
+        gTeleportDestinationScriptContext_02109fe0.pDestinationList_4_ = destinationList;
         ((Script*)&script)->Initialize();
-        ((Script*)&script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f1b6c);
+        ((Script*)&script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gTeleportDestinationScriptOpcodes_020f1b6c);
         ((Script*)((struct Struct_0201f040_2*)&script))->Load((struct Struct_02013fb4*)fileData, fileSize);
         ((Script*)((struct Struct_0201f040_3*)&script))->Execute();
     }

@@ -78,9 +78,8 @@ extern "C" void CloseMessageWindow_02043124(void *window);
 #if defined(jpn)
 extern "C" void func_ov003_0216d8d4(void *arg0, int arg1);
 extern "C" void AllocateGuestListBuffers_ov003_0216e02c(void *guestList, SafeAllocator *allocator);
-extern char data_ov003_0217e985[];
+extern char gInnSpritePath_ov003_021801c9[];
 #define func_ov003_0216d8d4(self, a, b, c, d) func_ov003_0216d8d4(self, a)
-#define data_ov003_021801c9 data_ov003_0217e985
 #else
 extern "C" void func_ov003_0216d8d4(void *arg0, int arg1, int arg2, int arg3, int arg4);
 extern "C" void AllocateGuestListBuffers_ov003_0216e02c(void *guestList, SafeAllocator *allocator);
@@ -91,7 +90,7 @@ extern "C" void *GetMessageWindow_020421a0();
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 
 extern AllocatorUnion gMainHeap_02114e20;
-extern char data_ov003_021801c9[];
+extern char gInnSpritePath_ov003_021801c9[];
 
 // USA: func_ov003_0216bcfc
 extern "C" ARM void func_ov003_0216bcfc(Struct_ov003_0216bcfc_3 *arg0) {
@@ -148,7 +147,7 @@ extern "C" ARM void func_ov003_0216bcfc(Struct_ov003_0216bcfc_3 *arg0) {
         arg0->metatileCount_12b8_ = 0xf;
         arg0->pSpriteList_12a8_ = arg0->pSpriteList_1268_;
         arg0->spriteAllocator_1310_[0].Reset();
-        arg0->loadTaskId_c_ = var1->QueueLoadFile(data_ov003_021801c9, 0);
+        arg0->loadTaskId_c_ = var1->QueueLoadFile(gInnSpritePath_ov003_021801c9, 0);
         arg0->step_6_ = 3;
     }
     if (arg0->step_6_ == 3 && var1->GetTaskStatus(arg0->loadTaskId_c_) != 0) {

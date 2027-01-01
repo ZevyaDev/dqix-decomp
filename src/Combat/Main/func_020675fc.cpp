@@ -43,7 +43,7 @@ extern "C" NPC_0203dce4* GetNPCByIndex_0203dce4(NPCManager_0203dce4_2*, int);
 extern "C" void* func_020100bc(GameState*);
 extern "C" void GetNPCPosition_020406f8(Struct_0203de84*, NPC_0203de84_2*);
 extern "C" int func_0202ec84(void*, Struct_02015ef4*, int*, int*);
-extern unsigned char data_020e7e08[];
+extern unsigned char gTalkingNPCMarkSpriteIndices_020e7e08[];
 
 // USA: DrawTalkingNPCMark_020675fc
 extern "C" ARM void DrawTalkingNPCMark_020675fc(Struct_020675fc_2* window) {
@@ -62,7 +62,7 @@ extern "C" ARM void DrawTalkingNPCMark_020675fc(Struct_020675fc_2* window) {
         spriteLeft -= 12;
         spriteTop -= 62;
         int fixedLeft = spriteLeft << 12;
-        Struct_02012fa4* markSprite = &gameResources->substruct_array_2b90[data_020e7e08[window->isQuestionMark_195c_]];
+        Struct_02012fa4* markSprite = &gameResources->substruct_array_2b90[gTalkingNPCMarkSpriteIndices_020e7e08[window->isQuestionMark_195c_]];
         int fixedTop = spriteTop << 12;
         markSprite->unknown_1c_[0] = fixedLeft;
         markSprite->unknown_1c_[1] = fixedTop;

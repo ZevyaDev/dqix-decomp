@@ -50,14 +50,14 @@ struct Struct_020e7e04
     short unknown_24_[2];
 } extern const data_020e7e04;
 
-extern char data_020f08dc[];
+extern char gSlashSpeakerMark_020f08dc[];
 extern char gAsteriskSpeakerMark_020f0979[];
 extern char gFrenchAsteriskSpeakerMark_020f097c[];
 extern char gPageTag_020f0981[];
 extern char gSlashBlockEndTag_020f0988[];
 extern char gSoftHyphenTag_020f098c[];
 extern char data_020f0990[];
-extern char data_020f0992[];
+extern char gNewlineText_020f0992[];
 
 struct Struct_020e7ec4
 {
@@ -65,7 +65,7 @@ struct Struct_020e7ec4
     int (*pHandler_4_)(char* input, int* pX, int fontIndex, int margin);
 };
 
-extern const Struct_020e7ec4 data_020e7ec4[];
+extern const Struct_020e7ec4 gPositionTagHandlers_020e7ec4[];
 
 // USA: WrapMessageText_0206b974
 extern "C" ARM void WrapMessageText_0206b974(Struct_0206b974* arg0, bool arg1, char *arg2, char *arg3,
@@ -163,7 +163,7 @@ extern "C" ARM void WrapMessageText_0206b974(Struct_0206b974* arg0, bool arg1, c
             continue;
         }
 
-        if (memcmp(arg2, data_020f08dc, 2) == 0)
+        if (memcmp(arg2, gSlashSpeakerMark_020f08dc, 2) == 0)
         {
             char* var14 = strstr(arg2, gSlashBlockEndTag_020f0988);
             if (var14 != NULL)
@@ -186,7 +186,7 @@ extern "C" ARM void WrapMessageText_0206b974(Struct_0206b974* arg0, bool arg1, c
             if (var17 != NULL)
             {
                 char* var18 = arg2 + 1;
-                for (const Struct_020e7ec4* var19 = data_020e7ec4;
+                for (const Struct_020e7ec4* var19 = gPositionTagHandlers_020e7ec4;
                     var19->pTagName_0_ != NULL && var19->pHandler_4_ != NULL; var19++)
                 {
                     if (!StringStartsWithIgnoreCase_020d85dc(var18, var19->pTagName_0_))
@@ -270,7 +270,7 @@ extern "C" ARM void WrapMessageText_0206b974(Struct_0206b974* arg0, bool arg1, c
                 }
                 else
                 {
-                    memcpy(arg3, data_020f0992, 1);
+                    memcpy(arg3, gNewlineText_020f0992, 1);
                     arg3 += 1;
                 }
                 memcpy(arg3, var1, var28);

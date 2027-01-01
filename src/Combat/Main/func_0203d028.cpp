@@ -22,13 +22,7 @@ extern unsigned char g_fileScratchSpace[0x30000] __attribute__((aligned(4)));
 #define func_020daf90 func_020dc998
 #define data_020efdc4 data_020efcdc
 #define data_020efdda data_020efcf2
-#define data_020efde9 data_020efd01
-#define data_020efdf0 data_020efd08
-#define data_020efe08 data_020efd20
-#define data_020efe0e data_020efd26
 #define data_020efe20 data_020efd38
-#define data_020efe27 data_020efd3f
-#define data_020efe30 data_020efd48
 #define data_020efe38 data_020efd50
 #endif
 struct Struct_0203d028_5 {
@@ -294,13 +288,13 @@ struct Struct_0203d028_25 {
 
 extern char data_020efdc4;
 extern char data_020efdda;
-extern char data_020efde9;
-extern char data_020efdf0;
-extern char data_020efe08;
-extern char data_020efe0e;
+extern char gMonsterFileNameFormat_020efde9;
+extern char gEnemyModelArchivePath_020efdf0;
+extern char gCCHRExtension_020efe08;
+extern char gSleepingNPCSpritePathFormat_020efe0e;
 extern char data_020efe20;
-extern char data_020efe27;
-extern char data_020efe30;
+extern char gSleepingNPCSpriteFileNameFormat_020efe27;
+extern char gDataPathFormat_020efe30;
 extern char data_020efe38;
 
 struct Struct_0203d028_26 { unsigned int animationType_0_0_ : 1; };
@@ -500,9 +494,9 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
             PAIR.ZeroInitializeMachine();
 
             char filename[16];
-            sprintf(filename, &data_020efde9, npcData->resourceName_4_);
+            sprintf(filename, &gMonsterFileNameFormat_020efde9, npcData->resourceName_4_);
 
-            if (!LoadAndDecompressGPCHeaderAndInnerFileInfo(&PAIR.pGPCFile, &reader.machine, &data_020efdf0, g_fileScratchSpace, &headerDecompressedLength, 0x30000, false, NULL))
+            if (!LoadAndDecompressGPCHeaderAndInnerFileInfo(&PAIR.pGPCFile, &reader.machine, &gEnemyModelArchivePath_020efdf0, g_fileScratchSpace, &headerDecompressedLength, 0x30000, false, NULL))
             {
                 PAIR.Reset();
                 ZeroDestroyGPCPointer(&PAIR.pGPCFile);
@@ -518,7 +512,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
                 goto abort_unlock;
             }
 
-            if (!FindFilesInNarcBySubstring(outputBuffer, &data_020efe08, &fileData, &fileSize, 1)) {
+            if (!FindFilesInNarcBySubstring(outputBuffer, &gCCHRExtension_020efe08, &fileData, &fileSize, 1)) {
                 reader.Reset();
                 reader.Reset();
                 ZeroDestroyGPCPointer(&reader.pGPCFile);
@@ -552,7 +546,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
                 char spriteFileName[40];
                 if (placement != 0 && (placement->flags_c_ & 0x800)) {
                     var44 = 1;
-                    sprintf(spriteFileName, &data_020efe0e, npcData->resourceName_4_);
+                    sprintf(spriteFileName, &gSleepingNPCSpritePathFormat_020efe0e, npcData->resourceName_4_);
                     NitroVM vm;
                     NitroVM_Initialize(&vm);
                     if (!NitroVM_PrepareReadFileByPath(&vm, spriteFileName)) {
@@ -562,7 +556,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
                 if (var44 == 0) {
                     sprintf(spriteFileName, &data_020efe20, npcData->resourceName_4_);
                 } else {
-                    sprintf(spriteFileName, &data_020efe27, npcData->resourceName_4_);
+                    sprintf(spriteFileName, &gSleepingNPCSpriteFileNameFormat_020efe27, npcData->resourceName_4_);
                 }
                 if (npc->pSprite_14_ != 0) {
                     LoadNPCSprite_0203f02c(*(struct Struct_0203d028_14**)((char*)npc + 0x14), (int)spriteFileName, (int)allocator, textureArena, 0, 0);
@@ -586,7 +580,7 @@ extern "C" ARM void CreateZoneNPCs_0203d028(struct Struct_0203d028_25* npcManage
 
             if (hasNamedSprite == 0 && placement->animationFilePath_54_ != 0) {
                 char animationFilePath[60];
-                sprintf(animationFilePath, &data_020efe30, placement->animationFilePath_54_);
+                sprintf(animationFilePath, &gDataPathFormat_020efe30, placement->animationFilePath_54_);
                 void* animationFile = LoadFileIntoNewAllocation(animationFilePath, &(*allocator), &animationFileLength);
                 if (animationFile != 0) {
                     int animationType = 0;

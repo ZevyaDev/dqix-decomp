@@ -1,7 +1,4 @@
 #include <globaldefs.h>
-#if defined(jpn)
-#define data_020f1574 data_020f16dc
-#endif
 #include "Filesystem/BackgroundLoader.h"
 #include "std_library_functions.h"
 #include "Resource/Script.h"
@@ -17,7 +14,7 @@ struct Struct_0201f040_3;
 void* LoadFileIntoMemory(const char*, void*, unsigned int*);
 
 extern char gCharacterPalettePath_020f15ac[];
-extern char data_020f1574[];
+extern char gCharacterPaletteScriptOpcodes_020f1574[];
 
 // USA: LoadCharacterPalettes_02099cb8
 extern "C" ARM void LoadCharacterPalettes_02099cb8(char* characterPalettes) {
@@ -30,7 +27,7 @@ extern "C" ARM void LoadCharacterPalettes_02099cb8(char* characterPalettes) {
     struct Struct_02013fb4* fileData = (struct Struct_02013fb4*)LoadFileIntoMemory(gCharacterPalettePath_020f15ac, g_fileScratchSpace, (unsigned int*)&fileSize);
     if (fileData != 0) {
         ((Script*)((struct Struct_0201f040*)script))->Initialize();
-        ((Script*)script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)data_020f1574);
+        ((Script*)script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)gCharacterPaletteScriptOpcodes_020f1574);
         ((Script*)((struct Struct_0201f040_2*)script))->Load(fileData, fileSize);
         ((Script*)((struct Struct_0201f040_3*)script))->Execute();
     }

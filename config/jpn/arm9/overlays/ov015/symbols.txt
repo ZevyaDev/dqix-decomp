@@ -133,9 +133,9 @@ gCharacterAnimationArchivePath_ov015_02194020 kind:data(any) addr:0x02194b60
 gCharacterAnimationFileNameFormat_ov015_0219403b kind:data(any) addr:0x02194b7b
 gViewerAttackAnimationFileNameFormat_ov015_02194042 kind:data(any) addr:0x02194b82
 gViewerMagicAnimationFileNameFormat_ov015_0219404a kind:data(any) addr:0x02194b8a
-data_ov015_02194b92 kind:data(any) addr:0x02194b92
+gViewerCharacterFilePathFormat_ov015_02194052 kind:data(any) addr:0x02194b92
 gViewerGestureAnimationPathFormat_ov015_02194064 kind:data(any) addr:0x02194ba4
-data_ov015_02194bb8 kind:data(any) addr:0x02194bb8
+gViewerEventFilePathFormat_ov015_02194078 kind:data(any) addr:0x02194bb8
 gStandAnimationName_ov015_0219408e kind:data(any) addr:0x02194bce
 gCharacterModelArchivePath_ov015_02194094 kind:data(any) addr:0x02194bd4
 gViewerAnimationFileNameFormat_ov015_021940af kind:data(any) addr:0x02194bef
@@ -155,12 +155,12 @@ gNPCModelPathFormat_ov015_02194129 kind:data(any) addr:0x02194c69
 gEffectCHRPathFormat_ov015_0219413f kind:data(any) addr:0x02194c7f
 gArchiveMountName_ov015_02194152 kind:data(any) addr:0x02194c92
 gBeffExtension_ov015_02194156 kind:data(any) addr:0x02194c96
-data_ov015_02194c9c kind:data(any) addr:0x02194c9c
-data_ov015_02194ca0 kind:data(any) addr:0x02194ca0
-data_ov015_02194ca7 kind:data(any) addr:0x02194ca7
+gCameraEyeBoneName_ov015_0219415c kind:data(any) addr:0x02194c9c
+gCameraTargetBoneName_ov015_02194160 kind:data(any) addr:0x02194ca0
+gCameraPositionBoneName_ov015_02194167 kind:data(any) addr:0x02194ca7
 gHeadBoneName_ov015_0219416b kind:data(any) addr:0x02194cab
 gLeftLowerLegBoneName_ov015_02194170 kind:data(any) addr:0x02194cb0
-data_ov015_02194176 kind:data(any) addr:0x02194cb6
+gRightLowerLegBoneName_ov015_02194176 kind:data(any) addr:0x02194cb6
 gFaceMemoryUsageFormat_ov015_0219417c kind:data(any) addr:0x02194cbc
 gHairMemoryUsageFormat_ov015_02194192 kind:data(any) addr:0x02194cd2
 gHelmetMemoryUsageFormat_ov015_021941a8 kind:data(any) addr:0x02194ce8
@@ -171,7 +171,7 @@ gShoesMemoryUsageFormat_ov015_02194200 kind:data(any) addr:0x02194d40
 gWeaponMemoryUsageFormat_ov015_02194216 kind:data(any) addr:0x02194d56
 gShieldMemoryUsageFormat_ov015_0219422c kind:data(any) addr:0x02194d6c
 gMemoryUsageFormat_ov015_02194242 kind:data(any) addr:0x02194d82
-data_ov015_02194256 kind:data(any) addr:0x02194d96
+gViewerFPSFormat_ov015_02194256 kind:data(any) addr:0x02194d96
 gTriangleCountFormat_ov015_02194261 kind:data(any) addr:0x02194da3
 gQuadCountFormat_ov015_0219426a kind:data(any) addr:0x02194db0
 gBracketedAnimationNameFormat_ov015_02194273 kind:data(any) addr:0x02194dbd

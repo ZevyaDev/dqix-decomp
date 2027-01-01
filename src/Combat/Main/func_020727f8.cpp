@@ -23,7 +23,7 @@ struct Struct_02108db0_3 {
     int pAllocator_c_;
     void* pStringList_10_;
 };
-extern struct Struct_02108db0_3 data_02108db0;
+extern struct Struct_02108db0_3 gStringListScriptContext_02108db0;
 
 // USA: LoadStringByIdFromFile_020727f8
 extern "C" ARM void LoadStringByIdFromFile_020727f8(void* stringList, const char* path, int stringId, void* destination, unsigned char skippedStringCount) {
@@ -34,12 +34,12 @@ extern "C" ARM void LoadStringByIdFromFile_020727f8(void* stringList, const char
 
     struct Struct_02013fb4* fileData = (struct Struct_02013fb4*)LoadFileIntoMemory(path, g_fileScratchSpace, &fileSize);
     if (fileData != 0) {
-        data_02108db0.pStringList_10_ = stringList;
-        data_02108db0.pAllocator_c_ = 0;
-        data_02108db0.pIdFilter_8_ = &stringId;
-        data_02108db0.idFilterCount_2_ = 1;
-        data_02108db0.pDestination_4_ = destination;
-        data_02108db0.skippedStringCount_0_ = skippedStringCount;
+        gStringListScriptContext_02108db0.pStringList_10_ = stringList;
+        gStringListScriptContext_02108db0.pAllocator_c_ = 0;
+        gStringListScriptContext_02108db0.pIdFilter_8_ = &stringId;
+        gStringListScriptContext_02108db0.idFilterCount_2_ = 1;
+        gStringListScriptContext_02108db0.pDestination_4_ = destination;
+        gStringListScriptContext_02108db0.skippedStringCount_0_ = skippedStringCount;
 
         ((Script*)((struct Struct_0201f040*)script))->Initialize();
         ((Script*)script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gStringListScriptOpcodes_020f0cc8);

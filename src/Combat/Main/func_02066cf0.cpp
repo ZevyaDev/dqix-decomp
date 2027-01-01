@@ -398,8 +398,8 @@ extern "C" void DrawGlyphQuad_020417b0(void* glyphSlot, unsigned short textColor
 extern "C" void DrawNextPageMarker_0204459c(void* window, int isTextWindowPass);
 extern "C" void WriteTexCoords_020653e4(int x, int y);
 
-extern short data_020e7e54[];
-extern short data_020e7e3c[];
+extern short gTextOutlineXOffsets_020e7e54[];
+extern short gTextOutlineYOffsets_020e7e3c[];
 extern int gMessageGlyphPaletteAddress_021077fc;
 
 struct Struct_02066cf0 {
@@ -620,7 +620,7 @@ extern "C" ARM void DrawMessageWindowContents_02066cf0(Struct_02066cf0_3* window
                         unsigned char messageFlags = ((Struct_02066cf0_4*)GetMessageWindow_020421a0())->messageFlags_195b_;
                         if (messageFlags & 0x80) {
                             for (i = 0; i < 4; i++) {
-                                DrawGlyphToBuffer_02045864(data_020e7e54[i] + (short)glyphX, data_020e7e3c[i] + (short)(glyphY - 0x74),
+                                DrawGlyphToBuffer_02045864(gTextOutlineXOffsets_020e7e54[i] + (short)glyphX, gTextOutlineYOffsets_020e7e3c[i] + (short)(glyphY - 0x74),
                                               glyph, stagingBuffer, 0x100, 0x60, 0xf, font);
                             }
                             DrawGlyphToBuffer_02045864((short)glyphX + 1, (short)(glyphY - 0x74) + 1, glyph, stagingBuffer, 0x100, 0x60, 0xf, font);

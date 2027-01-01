@@ -8,14 +8,14 @@ struct Struct_0205f9cc {
     struct Struct_0205f9cc* pNextType_14_;  // 0x14
 };
 
-extern char data_02108844;
+extern char gFlagManager_02108844;
 
 // USA: AppendTriggerByType_020643fc
 extern "C" ARM void AppendTriggerByType_020643fc(void* flagManager, struct Struct_0205f9cc* trigger) {
-    struct Struct_0205f9cc* currentTrigger = *(struct Struct_0205f9cc**)(&data_02108844 + 0x47c);
+    struct Struct_0205f9cc* currentTrigger = *(struct Struct_0205f9cc**)(&gFlagManager_02108844 + 0x47c);
     struct Struct_0205f9cc* previousTrigger;
     if (currentTrigger == NULL) {
-        *(struct Struct_0205f9cc**)(&data_02108844 + 0x47c) = trigger;
+        *(struct Struct_0205f9cc**)(&gFlagManager_02108844 + 0x47c) = trigger;
         return;
     }
     while (currentTrigger != NULL) {

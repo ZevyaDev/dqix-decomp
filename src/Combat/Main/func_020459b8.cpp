@@ -12,10 +12,10 @@ struct Struct_02107800_4 {
     unsigned char* unknown_0_;
 };
 
-extern Struct_02107800_4 data_02107800;
+extern Struct_02107800_4 gMessageWindowBuffers_02107800;
 extern const unsigned char gOutlinedGlyphColors_020e7a8c[];
 extern const short gOutlinedGlyphXOffsets_020e7aa6[];
-extern const short data_020e7ab0[];
+extern const short gOutlinedGlyphYOffsets_020e7ab0[];
 
 extern "C" void SetGlyphEntry_020416e0(Struct_0204166c*, unsigned char, int, int, int, int, unsigned char);
 extern "C" void DrawGlyphToBuffer_02045864(int arg0, int arg1, FontGlyph_020420e8* arg2, unsigned char* arg3, int arg4, int arg5,
@@ -31,7 +31,7 @@ extern "C" ARM int AddMessageGlyph_020459b8(MessageWindow_02021b84* arg0, unsign
     if (arg2 == NULL) {
         return 0;
     }
-    unsigned char* var0 = data_02107800.unknown_0_;
+    unsigned char* var0 = gMessageWindowBuffers_02107800.unknown_0_;
     unsigned char* var1 = arg0->glyphSlotUseCounts_17b8_;
     Struct_0204166c* var2 = arg0->glyphSlots_9b8_;
     int var3 = arg0->func_02042a90(arg0->unknown_2cc_, 4);
@@ -50,7 +50,7 @@ extern "C" ARM int AddMessageGlyph_020459b8(MessageWindow_02021b84* arg0, unsign
                     if (arg0->messageFlags_195b_ & 0x80) {
                         var8 = true;
                         for (unsigned char var9 = 0; var9 < 5; var9++) {
-                            DrawGlyphToBuffer_02045864(gOutlinedGlyphXOffsets_020e7aa6[var9], data_020e7ab0[var9], arg2, var5, 16, 16,
+                            DrawGlyphToBuffer_02045864(gOutlinedGlyphXOffsets_020e7aa6[var9], gOutlinedGlyphYOffsets_020e7ab0[var9], arg2, var5, 16, 16,
                                           gOutlinedGlyphColors_020e7a8c[var9], arg3);
                         }
                     } else if (arg0->messageFlags_195b_ & 2) {

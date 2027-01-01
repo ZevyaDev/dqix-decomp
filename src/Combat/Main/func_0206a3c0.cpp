@@ -4,15 +4,7 @@
 #include "std_library_functions.h"
 
 #if defined(jpn)
-#define data_020f0934 data_020f0a2c
-#define data_020f093d data_020f0a54
-#define data_020f0943 data_020f0a5a
-#define data_020f0949 data_020f0abb
-#define data_020f0950 data_020f0ac2
-#define data_020f0956 data_020f0ac8
-#define data_020f095c data_020f0ace
 #define data_020f0963 data_020f0ad5
-#define data_020f096a data_020f0adc
 #define data_020f0972 data_020f0ae4
 extern const char data_020e88a5[][3];
 extern const unsigned short data_020e884a[];
@@ -31,9 +23,9 @@ extern "C" void PlaySoundEffect_0205eaa0(SoundEffectManager_02108760*, int, int)
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 extern "C" int ParseDecimal_02005a94(const char*);
 extern "C" void SetMessageWindowRect_02042b98(void*, int, int, int, int);
-extern const char data_020f0934[], data_020f093d[], data_020f0943[], data_020f0949[];
-extern const char data_020f0950[], data_020f0956[], data_020f095c[], data_020f0963[];
-extern const char data_020f096a[], data_020f0972[];
+extern const char gKeepNPCFacingTag_020f0934[], gExclamationMarkTag_020f093d[], gQuestionMarkTag_020f0943[], gMessageWindowRectTag_020f0949[];
+extern const char gHideWindowFrameTag_020f0950[], gCenterTextTag_020f0956[], gLineCountTag_020f095c[], data_020f0963[];
+extern const char gMessageTextColorTag_020f096a[], data_020f0972[];
 
 struct Struct_0206a3c0
 {
@@ -111,13 +103,13 @@ extern "C" ARM const char* ApplyMessageStartTags_0206a3c0(Struct_0206a3c0_2* win
     window->unknown_1000_.isMarkVisible_9b7_ = 0;
     while (isTagFound)
     {
-        if (StringStartsWith_020d857c((signed char*)text, (signed char*)data_020f0934))
+        if (StringStartsWith_020d857c((signed char*)text, (signed char*)gKeepNPCFacingTag_020f0934))
         {
             window->unknown_1000_.npcTargetFacing_844_ = window->unknown_1000_.savedNPCFacing_83c_;
             window->unknown_1000_.isTurningNPC_9b6_ = 0;
             text += 8;
         }
-        else if (StringStartsWith_020d857c((signed char*)text, (signed char*)data_020f093d))
+        else if (StringStartsWith_020d857c((signed char*)text, (signed char*)gExclamationMarkTag_020f093d))
         {
             window->unknown_1000_.markTicksLeft_959_ = 60;
             window->unknown_1000_.isMarkVisible_9b7_ = 1;
@@ -125,7 +117,7 @@ extern "C" ARM const char* ApplyMessageStartTags_0206a3c0(Struct_0206a3c0_2* win
             text += 5;
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 6, 0);
         }
-        else if (StringStartsWith_020d857c((signed char*)text, (signed char*)data_020f0943))
+        else if (StringStartsWith_020d857c((signed char*)text, (signed char*)gQuestionMarkTag_020f0943))
         {
             window->unknown_1000_.markTicksLeft_959_ = 60;
             window->unknown_1000_.isMarkVisible_9b7_ = 1;
@@ -133,7 +125,7 @@ extern "C" ARM const char* ApplyMessageStartTags_0206a3c0(Struct_0206a3c0_2* win
             text += 5;
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 28, 0);
         }
-        else if (StringStartsWithIgnoreCase_020d85dc(text, data_020f0949))
+        else if (StringStartsWithIgnoreCase_020d85dc(text, gMessageWindowRectTag_020f0949))
         {
             unsigned char isRectIncomplete;
             int rectOffset = 6;
@@ -194,17 +186,17 @@ extern "C" ARM const char* ApplyMessageStartTags_0206a3c0(Struct_0206a3c0_2* win
             SetMessageWindowRect_02042b98(window, x, y, width, height);
             text += rectTagEnd + 1;
         }
-        else if (StringStartsWithIgnoreCase_020d85dc(text, data_020f0950))
+        else if (StringStartsWithIgnoreCase_020d85dc(text, gHideWindowFrameTag_020f0950))
         {
             window->unknown_1000_.isFrameVisible_9b1_ = 0;
             text += 5;
         }
-        else if (StringStartsWithIgnoreCase_020d85dc(text, data_020f0956))
+        else if (StringStartsWithIgnoreCase_020d85dc(text, gCenterTextTag_020f0956))
         {
             window->unknown_1000_.isTextCentered_9b8_ = 1;
             text += 5;
         }
-        else if (StringStartsWithIgnoreCase_020d85dc(text, data_020f095c))
+        else if (StringStartsWithIgnoreCase_020d85dc(text, gLineCountTag_020f095c))
         {
             int lineCountTagEnd = 6;
             int lineCount = ParseDecimal_02005a94(text + 6);
@@ -243,7 +235,7 @@ extern "C" ARM const char* ApplyMessageStartTags_0206a3c0(Struct_0206a3c0_2* win
             window->unknown_1000_.lineHeight_864_ = lineHeight;
             text += glyphSizeTagEnd + 1;
         }
-        else if (StringStartsWithIgnoreCase_020d85dc(text, data_020f096a))
+        else if (StringStartsWithIgnoreCase_020d85dc(text, gMessageTextColorTag_020f096a))
         {
             int colorOffset = 7;
             int colorTagEnd = colorOffset;
@@ -314,14 +306,6 @@ extern "C" ARM const char* ApplyMessageStartTags_0206a3c0(Struct_0206a3c0_2* win
 
 #if defined(jpn)
 #undef SetMessageWindowRect_02042b98
-#undef data_020f0934
-#undef data_020f093d
-#undef data_020f0943
-#undef data_020f0949
-#undef data_020f0950
-#undef data_020f0956
-#undef data_020f095c
 #undef data_020f0963
-#undef data_020f096a
 #undef data_020f0972
 #endif

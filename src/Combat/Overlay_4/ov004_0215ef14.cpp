@@ -50,17 +50,12 @@ struct Struct_ov004_0215f770_4;
 
 #if defined(jpn)
 #define data_ov004_021707ed data_ov004_021707e8
-#define data_ov004_02170814 data_ov004_02171090
-#define data_ov004_02170818 data_ov004_021710a8
 #define data_ov004_02170820 data_ov004_021710b0
 #define data_ov004_02170845 data_ov004_021710d5
 #define data_ov004_02170888 data_ov004_02171118
-#define data_ov004_0216fe5c data_ov004_021705c4
-#define data_ov004_0216fdf4 data_ov004_02170574
 #define data_ov004_0216fe1c data_ov004_02170584
-#define data_ov004_021704a4 data_ov004_02170d60
 int data_ov004_0217080c;
-unsigned char data_ov004_02170814[4];
+unsigned char gIsShieldEquipped_ov004_02170814[4];
 int data_ov004_02170808;
 int data_ov004_021707fc;
 int data_ov004_021707f8;
@@ -77,7 +72,7 @@ unsigned char data_ov004_021707ea;
 unsigned char data_ov004_021707ec;
 unsigned char data_ov004_021707f0;
 unsigned char data_ov004_021707ef;
-short data_ov004_02170818[4];
+short gEquippedWeaponTypes_ov004_02170818[4];
 unsigned char data_ov004_02170820[12];
 unsigned char gAttributesScreenCameraDestructorNode_ov004_0217082c[12];
 unsigned char data_ov004_02170845[13];
@@ -86,7 +81,7 @@ int data_ov004_02170854[13];
 short data_ov004_02170888[8][4];
 #else
 void* data_ov004_021707f4;
-unsigned char data_ov004_02170814[4];
+unsigned char gIsShieldEquipped_ov004_02170814[4];
 int data_ov004_021707f8;
 int data_ov004_021707fc;
 char* data_ov004_02170800;
@@ -106,7 +101,7 @@ unsigned char data_ov004_021707f0;
 unsigned char data_ov004_021707eb;
 unsigned char data_ov004_021707ef;
 signed char data_ov004_021707ee;
-short data_ov004_02170818[4];
+short gEquippedWeaponTypes_ov004_02170818[4];
 unsigned char data_ov004_02170820[12];
 unsigned char gAttributesScreenCameraDestructorNode_ov004_0217082c[12];
 unsigned char data_ov004_02170845[13];
@@ -114,10 +109,10 @@ unsigned char gUnlockedVocationFlags_ov004_02170838[13];
 int data_ov004_02170854[13];
 short data_ov004_02170888[8][4];
 #endif
-extern int data_ov004_0216fe5c[13];
-extern unsigned char data_ov004_0216fdf4[8];
+extern int gAttributesVocationOrder_ov004_0216fe5c[13];
+extern unsigned char gEquipMenuSlots_ov004_0216fdf4[8];
 extern int data_ov004_0216fe1c[8];
-extern char* data_ov004_021704a4[8][4];
+extern char* gAttributesEquipmentNames_ov004_021704a4[8][4];
 extern char gAttributesScreenCamera_ov004_021708c8[];
 
 // USA: CollectTakenVocations_ov004_0215ef14
@@ -653,7 +648,7 @@ extern "C" ARM int OpenAttributesScreen_ov004_0215f770(void* menu) {
     unsigned char vocationOrderIndex = 1;
     unsigned char vocationSlot = 2;
     while (vocationSlot < 13) {
-        int vocation = data_ov004_0216fe5c[vocationOrderIndex];
+        int vocation = gAttributesVocationOrder_ov004_0216fe5c[vocationOrderIndex];
         data_ov004_02170854[vocationSlot] = vocation;
         if (data_ov004_021707ea != vocation) {
             vocationSlot++;
@@ -683,8 +678,8 @@ extern "C" ARM int OpenAttributesScreen_ov004_0215f770(void* menu) {
 
     ClearLearnedSkillLists_ov004_0215ee90(data_ov004_02170b90);
     for (int i = 0; i < 4; i++) {
-        data_ov004_02170818[i] = -1;
-        data_ov004_02170814[i] = 0;
+        gEquippedWeaponTypes_ov004_02170818[i] = -1;
+        gIsShieldEquipped_ov004_02170814[i] = 0;
     }
     for (int i = 0; i < 7; i++) {
         for (int j = 0; j < 4; j++) {
@@ -700,7 +695,7 @@ extern "C" ARM int OpenAttributesScreen_ov004_0215f770(void* menu) {
         } else {
             gUnlockedVocationFlags_ov004_02170838[i] = 0;
         }
-        if (HasTakenVocation_ov004_0215eb20(shownMember, data_ov004_0216fe5c[i])) {
+        if (HasTakenVocation_ov004_0215eb20(shownMember, gAttributesVocationOrder_ov004_0216fe5c[i])) {
             data_ov004_02170845[i] = 1;
         } else {
             data_ov004_02170845[i] = 0;
@@ -737,7 +732,7 @@ extern "C" ARM int OpenAttributesScreen_ov004_0215f770(void* menu) {
             continue;
         }
         for (slotIndex = 0; slotIndex < 8; slotIndex++) {
-            itemId = GetEquippedItem_02052df8((struct Struct_ov004_0215f770_3*)member, data_ov004_0216fdf4[slotIndex]);
+            itemId = GetEquippedItem_02052df8((struct Struct_ov004_0215f770_3*)member, gEquipMenuSlots_ov004_0216fdf4[slotIndex]);
             itemData = 0;
             itemTableObject = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x81);
             if (itemTableObject != 0 && func_ov023_021f6f10(itemTableObject) != 0x11) {
@@ -751,33 +746,33 @@ extern "C" ARM int OpenAttributesScreen_ov004_0215f770(void* menu) {
 #endif
             }
             if (itemData == 0) {
-                data_ov004_021704a4[slotIndex][memberIndex] = 0;
+                gAttributesEquipmentNames_ov004_021704a4[slotIndex][memberIndex] = 0;
                 if (slotIndex == 0) {
-                    data_ov004_02170818[memberIndex] = 0xe;
+                    gEquippedWeaponTypes_ov004_02170818[memberIndex] = 0xe;
                 }
                 data_ov004_02170888[slotIndex][memberIndex] = -1;
             } else {
 #if defined(jpn)
                 data_ov004_02170888[slotIndex][memberIndex] = itemData->itemId_18_;
-                data_ov004_021704a4[slotIndex][memberIndex] = itemData->pName_4_;
+                gAttributesEquipmentNames_ov004_021704a4[slotIndex][memberIndex] = itemData->pName_4_;
 #else
                 itemName = data_ov004_02170800 + (memberIndex * 8 + slotIndex) * 0x80;
                 memset(itemName, 0, 0x80);
                 func_02046608(GetMessageWindow_020421a0(), 0, itemData->pName_4_, itemName, 0x60, 0, 0);
                 data_ov004_02170888[slotIndex][memberIndex] = itemData->itemId_18_;
-                data_ov004_021704a4[slotIndex][memberIndex] = itemName;
+                gAttributesEquipmentNames_ov004_021704a4[slotIndex][memberIndex] = itemName;
 #endif
                 if (slotIndex == 0) {
                     int weaponType = itemData->pEquipData_0_->weaponType_0_7_;
                     if (weaponType == 0) {
                         weaponType = 0xe;
                     }
-                    data_ov004_02170818[memberIndex] = weaponType;
+                    gEquippedWeaponTypes_ov004_02170818[memberIndex] = weaponType;
                 }
                 if (slotIndex == 1) {
-                    data_ov004_02170814[memberIndex] = 0;
+                    gIsShieldEquipped_ov004_02170814[memberIndex] = 0;
                     if (itemData->itemId_18_ != -1) {
-                        data_ov004_02170814[memberIndex] = 1;
+                        gIsShieldEquipped_ov004_02170814[memberIndex] = 1;
                     }
                 }
             }

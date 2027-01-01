@@ -147,7 +147,7 @@ extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
 extern int data_ov015_02193cdc[];
 extern char gSoundEffectManager_02108760;
-extern int data_ov015_02194528[];
+extern int gViewerStartUpMessageText_ov015_02194528[];
 #if defined(jpn)
 extern int data_ov015_0219480c[];
 extern const char data_ov015_0219511b[];
@@ -280,7 +280,7 @@ extern "C" ARM void RunCharaViewer_ov015_021934f8(Struct_ov015_021934f8_3* scene
 #if defined(jpn)
     StartMessage_0204500c(messageWindow, data_ov015_0219511b, 0);
 #else
-    StartMessage_0204500c(messageWindow, data_ov015_02194528, 0, 0xe3);
+    StartMessage_0204500c(messageWindow, gViewerStartUpMessageText_ov015_02194528, 0, 0xe3);
 #endif
     messageWindow->fontSize_195a_ = 8;
     for (unsigned int i = 0; i < 0x10; i++)

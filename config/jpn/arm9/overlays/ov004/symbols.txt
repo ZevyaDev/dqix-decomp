@@ -519,15 +519,15 @@ gWardrobeSortLabelStringIds_ov004_0216fa7c kind:data(any) addr:0x0217020c
 gWardrobeRedrawWindowIds_ov004_0216fa80 kind:data(any) addr:0x02170210
 gWardrobeMenuCallbacks_ov004_0216fa8c kind:data(any) addr:0x0217021c
 gItemListSortOrderStringIds_ov004_0216fadc kind:data(any) addr:0x02170268
-data_ov004_0217026c kind:data(any) addr:0x0217026c
+gItemSortRedrawWindowIds_ov004_0216fae0 kind:data(any) addr:0x0217026c
 gAccoladesMenuCallbacks_ov004_0216faec kind:data(any) addr:0x02170278
 gEquipmentListEntryIndices_ov004_0216fb10 kind:data(any) addr:0x02170298
-data_ov004_0216fb18 kind:data(any) addr:0x021702a0
-data_ov004_0216fb20 kind:data(any) addr:0x021702a8
-data_ov004_0216fb28 kind:data(any) addr:0x021702b0
+gGenderCheckEquipmentRecordIndices_ov004_0216fb18 kind:data(any) addr:0x021702a0
+gGenderCheckEquipmentRecordIndices_ov004_0216fb20 kind:data(any) addr:0x021702a8
+gDQVCCategoryIcons_ov004_0216fb28 kind:data(any) addr:0x021702b0
 gDQVCItemGridCursorOffset_ov004_0216fb34 kind:data(any) addr:0x021702bc
 gInitialDQVCMemberIndices_ov004_0216fb40 kind:data(any) addr:0x021702c8
-data_ov004_021702d8 kind:data(any) addr:0x021702d8
+gInitialDQVCMemberIndices_ov004_0216fb50 kind:data(any) addr:0x021702d8
 gInitialDQVCMemberIndices_ov004_0216fb70 kind:data(any) addr:0x021702f8
 gInitialDQVCMemberIndices_ov004_0216fb80 kind:data(any) addr:0x02170308
 gItemCategoryEquipmentSlots_ov004_0216fb90 kind:data(any) addr:0x02170318
@@ -537,11 +537,11 @@ gItemCategoryEquipmentSlots_ov004_0216fc1c kind:data(any) addr:0x021703a4
 data_ov004_021703c8 kind:data(any) addr:0x021703c8
 data_ov004_0216fdd0 kind:data(any) addr:0x02170554
 data_ov004_02170568 kind:data(any) addr:0x02170568
-data_ov004_02170574 kind:data(any) addr:0x02170574
+gEquipMenuSlots_ov004_0216fdf4 kind:data(any) addr:0x02170574
 data_ov004_0217057c kind:data(any) addr:0x0217057c
 data_ov004_02170584 kind:data(any) addr:0x02170584
 data_ov004_021705a4 kind:data(any) addr:0x021705a4
-data_ov004_021705c4 kind:data(any) addr:0x021705c4
+gAttributesVocationOrder_ov004_0216fe5c kind:data(any) addr:0x021705c4
 gSkillSetDisplayOrder_ov004_0216fe90 kind:data(any) addr:0x021705f8
 gTreasureMapSortOrderStringIds_ov004_jpn_02170660 kind:data(any) addr:0x02170660
 gTreasureMapMenuCallbacks_ov004_0216ff00 kind:data(any) addr:0x02170668
@@ -585,7 +585,7 @@ gItemListMenuCallbacks_ov004_02170360 kind:data(any) addr:0x02170c60
 gAccoladeTablePath_ov004_jpn_02170c94 kind:data(any) addr:0x02170c94
 @stringBase0 kind:data(any) addr:0x02170cac local
 gAttributesMenuCallbacks_ov004_02170444 kind:data(any) addr:0x02170d04
-data_ov004_02170d60 kind:data(any) addr:0x02170d60
+gAttributesEquipmentNames_ov004_021704a4 kind:data(any) addr:0x02170d60
 data_ov004_02170de0 kind:data(any) addr:0x02170de0
 gVocationLevelDataPathFormat_ov004_0217052d kind:data(any) addr:0x02170deb
 gAttributesMenuBGPath_ov004_02170542 kind:data(any) addr:0x02170e00
@@ -616,17 +616,17 @@ gTitleUpperNightBGFileName_ov004_021707a0 kind:data(any) addr:0x0217102f
 gQuestCodeFormat_ov004_021707b0 kind:data(any) addr:0x02171048
 gWardrobeCompletion_ov004_021707c0 kind:bss addr:0x02171060
 gItemListCompletion_ov004_021707c4 kind:bss addr:0x02171064
-data_ov004_021707c8 kind:bss addr:0x02171068
+gAccoladeList_ov004_021707c8 kind:bss addr:0x02171068
 sShown0$1604 kind:bss addr:0x02171074 local
 sShown1$1605 kind:bss addr:0x02171075 local
 sShown2$1602 kind:bss addr:0x02171076 local
 sShown3$1601 kind:bss addr:0x02171077 local
 sShown4$1603 kind:bss addr:0x02171078 local
-data_ov004_021707e0 kind:bss addr:0x0217107c
+gDQVCScreen_ov004_021707e0 kind:bss addr:0x0217107c
 data_ov004_021707e4 kind:bss addr:0x02171080
 data_ov004_021707e8 kind:bss addr:0x02171084
-data_ov004_02171090 kind:bss addr:0x02171090
-data_ov004_021710a8 kind:bss addr:0x021710a8
+gIsShieldEquipped_ov004_02170814 kind:bss addr:0x02171090
+gEquippedWeaponTypes_ov004_02170818 kind:bss addr:0x021710a8
 data_ov004_021710b0 kind:bss addr:0x021710b0
 gAttributesScreenCameraDestructorNode_ov004_0217082c kind:bss addr:0x021710bc
 gUnlockedVocationFlags_ov004_02170838 kind:bss addr:0x021710c8

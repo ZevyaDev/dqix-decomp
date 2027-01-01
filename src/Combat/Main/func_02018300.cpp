@@ -30,9 +30,6 @@ struct Struct_02018300_5 {
 };
 extern "C" void* func_0205ec34();
 extern "C" int RunTriggerActionsOfType_02064b24(void*, int, unsigned short, void*);
-#if defined(jpn)
-#define data_020e6e74 data_020e7718
-#endif
 int fix32ReduceAngle0To2Pi(int);
 int fix32cos(int);
 int fix32sin(int);
@@ -44,7 +41,7 @@ extern "C" void func_ov017_021d196c(unsigned short, unsigned short, int);
 extern "C" ActiveZone_020fdd44* GetActiveZones_02027ca4();
 extern "C" Struct_02018300_2* FindActiveZone_02028bd0(ActiveZone_020fdd44*, int);
 extern "C" void MarkActiveZoneDoorOpen_02028c64(Struct_02018300_2*, int);
-extern const Struct_020e6e74 data_020e6e74;
+extern const Struct_020e6e74 gDoorOpenSoundEffectIndices_020e6e74;
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;
 
 // USA: OpenDoor_02018300
@@ -123,7 +120,7 @@ extern "C" ARM void OpenDoor_02018300(Zone3D* zone, Struct_020134e0::Struct_0201
         matchingDoor = matchingDoor->pNext_70_;
     }
     if (isSoundPlayed) {
-        Struct_020e6e74 doorSounds = data_020e6e74;
+        Struct_020e6e74 doorSounds = gDoorOpenSoundEffectIndices_020e6e74;
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, doorSounds.soundEffectIndices_0_[door->typeData_2c_.unknown1_0_.unknown_2_0_], 0);
     }
     if (isOpenedHere && (door->typeData_2c_.unknown1_0_.unknown_2_4_ & 8)) {

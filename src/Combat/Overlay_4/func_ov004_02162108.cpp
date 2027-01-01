@@ -81,14 +81,14 @@ extern struct Struct_ov004_021707e8_5 data_ov004_021707e8;
 extern struct Struct_ov004_02170b90_4 data_ov004_02170b90[];
 #if defined(jpn)
 extern Struct_ov004_02170b90_4 data_ov004_02171660;
-extern short data_ov004_021710a8[];
-extern unsigned char data_ov004_02171090[];
+extern short gEquippedWeaponTypes_ov004_02170818[];
+extern unsigned char gIsShieldEquipped_ov004_02170814[];
 #else
 extern struct Struct_ov004_02170b90_4 data_ov004_02170dd0;
 #endif
 extern int gSkillSetDisplayOrder_ov004_0216fe90[];
-extern short data_ov004_02170818[];
-extern unsigned char data_ov004_02170814[];
+extern short gEquippedWeaponTypes_ov004_02170818[];
+extern unsigned char gIsShieldEquipped_ov004_02170814[];
 extern char data_ov004_02170527[];
 
 // JPN: ShowSkillSetTraits_ov004_02162108 (02162964)
@@ -145,11 +145,11 @@ extern "C" ARM int ShowSkillSetTraits_ov004_02162108(void* menu) {
                 short* skillEntryIds;
                 int colorIndex = 0xf;
 #if defined(jpn)
-                if (skill != data_ov004_021710a8[memberIndex] && skill <= 0xe) colorIndex = 3;
-                if (skill == 0xd && data_ov004_02171090[memberIndex] != 0) colorIndex = 0xf;
+                if (skill != gEquippedWeaponTypes_ov004_02170818[memberIndex] && skill <= 0xe) colorIndex = 3;
+                if (skill == 0xd && gIsShieldEquipped_ov004_02170814[memberIndex] != 0) colorIndex = 0xf;
 #else
-                if (skill != data_ov004_02170818[memberIndex] && skill <= 0xe) colorIndex = 3;
-                if (skill == 0xd && data_ov004_02170814[memberIndex] != 0) colorIndex = 0xf;
+                if (skill != gEquippedWeaponTypes_ov004_02170818[memberIndex] && skill <= 0xe) colorIndex = 3;
+                if (skill == 0xd && gIsShieldEquipped_ov004_02170814[memberIndex] != 0) colorIndex = 0xf;
 #endif
                 if (colorIndex == 0xf) isColumnEnabled[column] = 1;
                 short labelId = column + 0xd;
