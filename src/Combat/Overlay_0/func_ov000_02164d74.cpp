@@ -80,7 +80,7 @@ extern "C" void PlacePartyInFormation_ov000_021676a8(struct Struct_ov000_02164d7
 extern "C" void func_ov017_021901ac(void* arg0);
 extern "C" void SetCombatantOffBattlefield_02049f3c(unsigned char* combatant);
 extern "C" void ArrangeEnemyLineup_ov000_021677fc(struct Struct_ov000_02164d74_5* battleScene);
-extern "C" void func_ov000_02167cd4(struct Struct_ov000_02164d74_5* arg0);
+extern "C" void PlaceEnemiesInFormation_ov000_02167cd4(struct Struct_ov000_02164d74_5* battleScene);
 extern "C" void MoveAllCombatantsToCellPositions_ov000_02167dd8(unsigned char* battleScene);
 extern "C" void SetBattleSceneFlags_ov000_02160fa8(void* battleScene, int flags);
 
@@ -140,7 +140,7 @@ extern "C" ARM void SetUpCombatants_ov000_02164d74(struct Struct_ov000_02164d74_
         }
     }
     ArrangeEnemyLineup_ov000_021677fc(battleScene);
-    func_ov000_02167cd4(battleScene);
+    PlaceEnemiesInFormation_ov000_02167cd4(battleScene);
     MoveAllCombatantsToCellPositions_ov000_02167dd8((unsigned char*)battleScene);
     SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x200);
 }

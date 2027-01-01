@@ -11,9 +11,9 @@ struct Struct_020be760 {
     unsigned char groupIndex_9_;
 };
 
-// USA: func_020be760
-extern "C" ARM int func_020be760(void* arg0, void* arg1) {
-    struct Struct_020be760* var0 = (struct Struct_020be760*)func_020bd454((int)(arg1));
-    if (var0 == NULL) return 0;
-    return func_020be828(arg0, var0->groupIndex_9_, var0->recordIndex_4_, var0->priority_8_, var0, arg1);
+// USA: StartSoundSequence_020be760
+extern "C" ARM int StartSoundSequence_020be760(void* handle, void* sequenceIndex) {
+    struct Struct_020be760* sequenceRecord = (struct Struct_020be760*)func_020bd454((int)(sequenceIndex));
+    if (sequenceRecord == NULL) return 0;
+    return func_020be828(handle, sequenceRecord->groupIndex_9_, sequenceRecord->recordIndex_4_, sequenceRecord->priority_8_, sequenceRecord, sequenceIndex);
 }

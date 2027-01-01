@@ -10,7 +10,7 @@
 
 
 extern "C" int GetEquipMenu_ov017_021a193c(int* equipMenuTask);
-extern "C" int func_ov023_021e3258(void* arg0, int arg1, int arg2, int arg3, short arg4);
+extern "C" int DrawEquipMenuEquippedItemArrowMetatiles_ov023_021e3258(void* equipMenu, int topArrowX, int topArrowY, int bottomArrowX, short bottomArrowY);
 
 // USA: DrawEquipMenuEquippedItemArrows_ov005_0215a37c
 extern "C" ARM void DrawEquipMenuEquippedItemArrows_ov005_0215a37c(char* equipMenuUI) {
@@ -18,5 +18,5 @@ extern "C" ARM void DrawEquipMenuEquippedItemArrows_ov005_0215a37c(char* equipMe
 	char* gameResources = (char*)GetGameResources();
 	int* equipMenuTask = *(int**)(gameResources + RESOURCE_OFFSET);
 	int equipMenu = GetEquipMenu_ov017_021a193c(equipMenuTask);
-	func_ov023_021e3258((void*)equipMenu, 0xbd, 0x10, 0xbd, 0x2f);
+	DrawEquipMenuEquippedItemArrowMetatiles_ov023_021e3258((void*)equipMenu, 0xbd, 0x10, 0xbd, 0x2f);
 }

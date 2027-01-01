@@ -4,7 +4,7 @@
 
 extern "C" int GetLoadedSoundFile_020bd8ac(unsigned int fileId);
 extern "C" void SetLoadedSoundFile_020bd8d4(unsigned int fileId, int loadedAddress);
-extern "C" int func_020bd7c4(unsigned int arg0, void* arg1, int arg2, int arg3);
+extern "C" int ReadSoundArchiveFile_020bd7c4(unsigned int fileId, void* buffer, int size, int offset);
 extern "C" void* GetCurrentSoundArchive_020bd444(void);
 void CleanCacheRange(const void* addr, unsigned int size);
 
@@ -26,7 +26,7 @@ extern "C" ARM void* func_020be2ec(unsigned int arg0, struct Struct_020bbf84_2* 
     if (var1 != NULL) {
         goto done;
     }
-    if (func_020bd7c4(arg0, &gSoundFileHeader_02110374, 0x3c, 0) != 0x3c) {
+    if (ReadSoundArchiveFile_020bd7c4(arg0, &gSoundFileHeader_02110374, 0x3c, 0) != 0x3c) {
         return NULL;
     }
 #if defined(jpn)
@@ -45,7 +45,7 @@ extern "C" ARM void* func_020be2ec(unsigned int arg0, struct Struct_020bbf84_2* 
     if (var1 == NULL) {
         return NULL;
     }
-    int var6 = func_020bd7c4(arg0, var1, var4 + 0x3c, 0);
+    int var6 = ReadSoundArchiveFile_020bd7c4(arg0, var1, var4 + 0x3c, 0);
     if (var6 != (int)var4 + 0x3c) {
         return NULL;
     }

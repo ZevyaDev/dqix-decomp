@@ -7,18 +7,18 @@ struct Struct_ov000_02169aa4 {
     struct Struct_ov000_02169aa4* pNext_c_;
 };
 
-// USA: func_ov000_02169aa4
-extern "C" ARM int func_ov000_02169aa4(struct Struct_ov000_02169aa4* arg0, unsigned short arg1, void** arg2, int arg3) {
-    int var0 = 0;
-    while (arg0 != 0) {
-        int var1;
-        for (var1 = 0; var1 < arg0->actionIdCount_4_; var1++) {
-            if (arg0->pActionIds_0_[var1] == arg1) {
-                arg2[var0++] = arg0;
-                if (var0 == arg3) break;
+// USA: CollectBACTEntriesByActionId_ov000_02169aa4
+extern "C" ARM int CollectBACTEntriesByActionId_ov000_02169aa4(struct Struct_ov000_02169aa4* entry, unsigned short actionId, void** entries, int maxCount) {
+    int entryCount = 0;
+    while (entry != 0) {
+        int i;
+        for (i = 0; i < entry->actionIdCount_4_; i++) {
+            if (entry->pActionIds_0_[i] == actionId) {
+                entries[entryCount++] = entry;
+                if (entryCount == maxCount) break;
             }
         }
-        arg0 = arg0->pNext_c_;
+        entry = entry->pNext_c_;
     }
-    return var0;
+    return entryCount;
 }

@@ -168,7 +168,7 @@ extern "C" Struct_ov017_021b790c_2* GetMessageWindow_020421a0(void);
 extern "C" unsigned int* func_020d6c00(void);
 extern "C" void func_020a1df8(int overlayEntry);
 extern "C" void ClearSubOverlayStack_020a1edc();
-extern "C" void func_ov017_021b71d8(Struct_ov017_021b790c_4* arg0);
+extern "C" void CreateBattle_ov017_021b71d8(Struct_ov017_021b790c_4* battleManager);
 extern "C" void SetUpBattle_ov017_021b7284(Struct_ov017_021b790c_4* battleManager);
 extern "C" int GetMusicState_0209ca68(char* manager);
 extern "C" void InitBattleTransitionTask_ov017_021b621c(void* node, void* allocator, void* effectObject);
@@ -263,7 +263,7 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
         func_020a1df8(0);
         ClearSubOverlayStack_020a1edc();
         battleManager->battleFlags_6b6_ |= 0x800;
-        func_ov017_021b71d8(battleManager);
+        CreateBattle_ov017_021b71d8(battleManager);
         SetUpBattle_ov017_021b7284(battleManager);
     }
 

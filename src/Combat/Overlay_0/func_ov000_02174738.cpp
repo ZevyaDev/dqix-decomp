@@ -12,7 +12,7 @@ struct Struct_ov000_02174738_2 {
     unsigned short unknown_4e_;
 };
 
-extern "C" char* func_ov000_0216fe74(struct Struct_ov000_02174738_2* arg0, unsigned int arg1);
+extern "C" char* GetSpriteSetMetatile_ov000_0216fe74(struct Struct_ov000_02174738_2* spriteSet, unsigned int metatileIndex);
 
 struct Struct_ov000_02174738_3 {
     char unknown_0_[0x24];
@@ -150,7 +150,7 @@ checkvalid:
     char* levelOAMEntry;
     GameObject* partyMember = GameState::GetInstance()->GetPartyMemberByIndex(memberIndex);
     if (partyMember != NULL) {
-        char* vocationMetatile = func_ov000_0216fe74((struct Struct_ov000_02174738_2*)((char*)battleUI + 0x11c),
+        char* vocationMetatile = GetSpriteSetMetatile_ov000_0216fe74((struct Struct_ov000_02174738_2*)((char*)battleUI + 0x11c),
                                                 (unsigned short)(memberIndex + 0x20));
         if (vocationMetatile != NULL) {
           vocationOAMEntry = *(char**)(vocationMetatile + 8);
@@ -171,7 +171,7 @@ checkvalid:
           }
         }
         {
-            char* levelMetatile = func_ov000_0216fe74((struct Struct_ov000_02174738_2*)((char*)battleUI + 0x11c),
+            char* levelMetatile = GetSpriteSetMetatile_ov000_0216fe74((struct Struct_ov000_02174738_2*)((char*)battleUI + 0x11c),
                                                      (unsigned short)(memberIndex + 0x24));
             if (levelMetatile != NULL) {
               levelOAMEntry = *(char**)(levelMetatile + 8);

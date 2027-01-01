@@ -18,7 +18,7 @@ struct Struct_ov005_02159850 {
 };
 
 extern "C" void* GetEquipMenu_ov017_021a193c(int* equipMenuTask);
-extern "C" void func_ov023_021e32cc(void* arg0, int arg1, int arg2);
+extern "C" void DrawEquipMenuSortButtonMetatile_ov023_021e32cc(void* equipMenu, int x, int y);
 
 // USA: DrawEquipMenuSortButton_ov005_0215a3bc
 extern "C" ARM void DrawEquipMenuSortButton_ov005_0215a3bc(Struct_ov005_02153954* equipMenuUI) {
@@ -29,5 +29,5 @@ extern "C" ARM void DrawEquipMenuSortButton_ov005_0215a3bc(Struct_ov005_02153954
         y++;
         equipMenuUI->flags_3dcc_ &= ~0x80000;
     }
-    func_ov023_021e32cc(GetEquipMenu_ov017_021a193c(((Struct_ov005_02159850*)GetGameResources())->pEquipMenuTask_3708_), x, y);
+    DrawEquipMenuSortButtonMetatile_ov023_021e32cc(GetEquipMenu_ov017_021a193c(((Struct_ov005_02159850*)GetGameResources())->pEquipMenuTask_3708_), x, y);
 }

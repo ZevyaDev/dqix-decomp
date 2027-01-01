@@ -37,7 +37,7 @@ struct Struct_0211214c {
 
 struct Struct_020d135c_3 {
     int ownerBit_0_;
-    int unknown_4_;
+    int priorState_4_;
 };
 
 struct Struct_020d16b0_2 {
@@ -59,7 +59,7 @@ extern "C" void InvalidateDataCacheRange(const void* addr, unsigned int size);
 void DMAMemcpySynchronous16Bit(int channel, unsigned int src, unsigned int dst, unsigned int size);
 void CleanInvalidateDataCache();
 extern "C" void func_020d1564(int arg0);
-extern "C" unsigned int func_020d1540(int arg0, Struct_020d135c_3* arg1);
+extern "C" unsigned int ReleaseGBABusAndRestoreInterrupts_020d1540(int owner, Struct_020d135c_3* lockState);
 
 extern "C" {
     void AcquireGBABusWithIRQDisabled_020d14e4(unsigned short owner, Struct_020d135c_3* lockState);
@@ -101,7 +101,7 @@ extern "C" ARM void func_020d16b0() {
             (unsigned short)((*(volatile unsigned short*)0x04000204 & ~0x8000) | (var3 << 15));
         func_020d14b0(var4);
     }
-    func_020d1540(gIsGBAHeaderAcknowledged_0211214c.lockOwnerId_2_, &var0);
+    ReleaseGBABusAndRestoreInterrupts_020d1540(gIsGBAHeaderAcknowledged_0211214c.lockOwnerId_2_, &var0);
 
     if (*(unsigned char*)0x027fff9b || !*(unsigned char*)0x027fff9a) {
         int var5;

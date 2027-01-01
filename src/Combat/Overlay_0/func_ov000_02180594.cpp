@@ -7,7 +7,7 @@
 #define REGION_BASE 0x1d00
 #endif
 
-extern "C" ARM int func_ov000_02180528(char* arg0);
+extern "C" ARM int CollapsePartyMemberPanelsAndResetSlide_ov000_02180528(char* battleUI);
 
 struct Struct_ov000_02180594 {
     short x_0_;
@@ -64,7 +64,7 @@ extern "C" ARM int UpdateSlidePositions_ov000_02180594(Struct_ov000_02180594_2* 
         battleUI->unknown_918_ = 0;
         battleUI->unknown_91c_ = 0;
         battleUI->slideStep_910_++;
-        func_ov000_02180528((char*)battleUI);
+        CollapsePartyMemberPanelsAndResetSlide_ov000_02180528((char*)battleUI);
         battleUI->flags_1d72_ |= 8;
         return 1;
     } else if (battleUI->slideStep_910_ == 1) {

@@ -189,10 +189,10 @@ extern "C" void SetMenuTextLabelDrawnWidth_ov023_021f8c48(unsigned char*, unsign
 extern "C" void SetMenuTextLabelDrawnHeight_ov023_021f8c58(unsigned char*, unsigned short);
 extern "C" void func_0204f7e8(Struct_ov023_021f8240_5* arg0, short arg1, short arg2, int arg3, unsigned char arg4,
                               unsigned char arg5, unsigned short* arg6, unsigned short* arg7, int, int, int, int);
-extern "C" void func_ov023_021fbcb0(Struct_ov023_021f8240_3* arg0, unsigned short arg1);
+extern "C" void SetNumberLabelDrawnWidth_ov023_021fbcb0(Struct_ov023_021f8240_3* numberLabel, unsigned short drawnWidth);
 extern "C" void SetNumberLabelDrawnHeight_ov023_021fbcb8(void* numberLabel, unsigned short drawnNumberHeight);
-extern "C" unsigned short func_ov023_021fc4fc(Struct_ov023_021f8240_4* arg0);
-extern "C" unsigned short func_ov023_021fc504(Struct_ov023_021f8240_7* arg0);
+extern "C" unsigned short GetFilledRectWidth_ov023_021fc4fc(Struct_ov023_021f8240_4* filledRect);
+extern "C" unsigned short GetFilledRectHeight_ov023_021fc504(Struct_ov023_021f8240_7* filledRect);
 extern "C" void FillTextWindowRect_0204f914(Struct_ov023_021f8240_5* textWindow, unsigned char colorIndex, short left, short top, short right,
                               short bottom);
 extern "C" Struct_ov023_021f8240* GetNextMenuObject_ov023_021f6f18(void* object);
@@ -330,7 +330,7 @@ extern "C" ARM void DrawMenuWindowContents_ov023_021f8240(Struct_ov023_021f8240_
             unsigned short drawnNumberWidth;
             unsigned short drawnNumberHeight;
             func_0204f7e8(&window->textWindow_20_, numberX, numberY, value, numberFontSize, numberColorIndex, &drawnNumberWidth, &drawnNumberHeight, isRightAligned, digitCount, 0, isZeroPadded);
-            func_ov023_021fbcb0(numberLabel, drawnNumberWidth);
+            SetNumberLabelDrawnWidth_ov023_021fbcb0(numberLabel, drawnNumberWidth);
             SetNumberLabelDrawnHeight_ov023_021fbcb8(numberLabel, drawnNumberHeight);
         }
         else if (drawKind == 3)
@@ -342,8 +342,8 @@ extern "C" ARM void DrawMenuWindowContents_ov023_021f8240(Struct_ov023_021f8240_
             Struct_ov023_021f8240_8 rectPosition = filledRect->inline_ov023_021f8240_46();
             unsigned short left = rectPosition.x_0_ / 4096.0f;
             unsigned short top = rectPosition.y_4_ / 4096.0f;
-            unsigned short right = func_ov023_021fc4fc(filledRect) + left;
-            unsigned short bottom = func_ov023_021fc504((Struct_ov023_021f8240_7*)filledRect) + top;
+            unsigned short right = GetFilledRectWidth_ov023_021fc4fc(filledRect) + left;
+            unsigned short bottom = GetFilledRectHeight_ov023_021fc504((Struct_ov023_021f8240_7*)filledRect) + top;
             FillTextWindowRect_0204f914(&window->textWindow_20_, rectColorIndex, left, top, right, bottom);
         }
     }

@@ -161,7 +161,7 @@ extern Struct_ov000_02184220_3 gBattleSceneContext_ov000_02184220;
 extern "C" void ResetZone_020134e0(void*);
 extern "C" void InitBattleCamera_ov000_0216d2d0(void*);
 extern "C" void InitBattleUI_ov000_021723a8(void*, void*);
-extern "C" void func_ov000_02168230(char*);
+extern "C" void ResetPartyMemberAnimationLoadEntries_ov000_02168230(char*);
 extern "C" void InitEnemy_02048614(unsigned char*);
 extern "C" void ClearBossObjectIndices_ov000_02163b60(void*);
 extern "C" void ClearSlowMotion_ov000_02163454(void*);
@@ -182,7 +182,7 @@ extern "C" ARM void InitBattleScene_ov000_02160140(Struct_ov000_02160140_2* batt
     memset(battleScene->isMemberInputDone_54f4_, 0, 0x10);
     memset(battleScene->battleCommands_5728_, 0, 0x30);
     for (int i = 0; i < 4; ++i) battleScene->pEnemyModels_eb8_[i] = 0;
-    func_ov000_02168230((char*)battleScene);
+    ResetPartyMemberAnimationLoadEntries_ov000_02168230((char*)battleScene);
     battleScene->state_ea8_ = 0;
     battleScene->step_eac_ = 0;
     gBattleSceneContext_ov000_02184220.isStateJustChanged_0_ = 1;

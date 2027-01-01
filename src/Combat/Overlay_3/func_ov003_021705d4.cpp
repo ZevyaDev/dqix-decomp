@@ -9,19 +9,19 @@ struct Struct_ov003_021705d4 {
     unsigned short flags_20_;
 };
 
-// USA: func_ov003_021705d4
+// USA: GetGuestListRowMarkPosition_ov003_021705d4
 #pragma optimize_for_size off
-extern "C" ARM void func_ov003_021705d4(struct Struct_ov003_021705d4* arg0, unsigned short* arg1, unsigned short* arg2) {
-    if (arg0->state_1_ == 5) {
-        if ((arg0->flags_20_ & 4) == 0 || (arg0->cursorRow_6_ >= 0 && arg0->cursorRow_6_ <= 3)) {
-            *arg1 = 4;
-            *arg2 = (arg0->cursorRow_6_ << 4) + 0x2b;
+extern "C" ARM void GetGuestListRowMarkPosition_ov003_021705d4(struct Struct_ov003_021705d4* guestList, unsigned short* outX, unsigned short* outY) {
+    if (guestList->state_1_ == 5) {
+        if ((guestList->flags_20_ & 4) == 0 || (guestList->cursorRow_6_ >= 0 && guestList->cursorRow_6_ <= 3)) {
+            *outX = 4;
+            *outY = (guestList->cursorRow_6_ << 4) + 0x2b;
             return;
         }
-        *arg1 = 0;
-        *arg2 = 0;
+        *outX = 0;
+        *outY = 0;
         return;
     }
-    *arg1 = 0;
-    *arg2 = 0;
+    *outX = 0;
+    *outY = 0;
 }

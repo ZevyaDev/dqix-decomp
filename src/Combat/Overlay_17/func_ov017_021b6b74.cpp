@@ -4,8 +4,8 @@ struct Struct_ov017_021a4368_3 { unsigned char unknown_0_[0x24]; void* pPattyMen
 
 extern "C" void CopyPattyPavoMenuToVRAM_ov003_02160240(void*);
 
-// USA: func_ov017_021b6b74
-extern "C" ARM void func_ov017_021b6b74(Struct_ov017_021a4368_3* arg0) {
-	void* var0 = arg0->pPattyMenu_24_;
-	if (var0) CopyPattyPavoMenuToVRAM_ov003_02160240(var0);
+// USA: CopyPattyPavoMenuTaskToVRAM_ov017_021b6b74
+extern "C" ARM void CopyPattyPavoMenuTaskToVRAM_ov017_021b6b74(Struct_ov017_021a4368_3* task) {
+	void* pattyMenu = task->pPattyMenu_24_;
+	if (pattyMenu) CopyPattyPavoMenuToVRAM_ov003_02160240(pattyMenu);
 }

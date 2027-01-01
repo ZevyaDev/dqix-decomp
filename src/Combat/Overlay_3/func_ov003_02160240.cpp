@@ -14,8 +14,8 @@ enum { Enum_ov003_02160240_912 = 0x390 };
 
 struct MenuLayout_0207fd88;
 extern "C" void CopyMenuLayoutBGScreenDataToVRAM_0207fd88(struct MenuLayout_0207fd88* menuLayout);
-extern "C" void func_ov003_0216720c(char* arg0);
-extern "C" void func_ov003_0216757c(char* arg0);
+extern "C" void UploadPendingPattyPavoIndexBuffer_ov003_0216720c(char* pattyMenu);
+extern "C" void CopyMemberInfoPanelToVRAM_ov003_0216757c(char* memberInfoPanel);
 extern "C" void SetDisplayWindowInsideLayers_020e2d24(int* displayWindow, int layers, int isEffectEnabled);
 struct YesNoWindow_020e28dc;
 extern "C" int IsYesNoWindowOpen_020e28dc(struct YesNoWindow_020e28dc* yesNoWindow);
@@ -30,9 +30,9 @@ extern "C" ARM void CopyPattyPavoMenuToVRAM_ov003_02160240(char* pattyMenu) {
     if (*(struct MenuLayout_0207fd88**)(pattyMenu + Enum_ov003_02160240_804) != 0) {
         CopyMenuLayoutBGScreenDataToVRAM_0207fd88(*(struct MenuLayout_0207fd88**)(pattyMenu + Enum_ov003_02160240_804));
     }
-    func_ov003_0216720c(pattyMenu);
+    UploadPendingPattyPavoIndexBuffer_ov003_0216720c(pattyMenu);
     if (*(char**)(pattyMenu + Enum_ov003_02160240_792) != 0) {
-        func_ov003_0216757c(*(char**)(pattyMenu + Enum_ov003_02160240_792));
+        CopyMemberInfoPanelToVRAM_ov003_0216757c(*(char**)(pattyMenu + Enum_ov003_02160240_792));
     }
     if (*(void**)(pattyMenu + Enum_ov003_02160240_912) == 0) return;
     unsigned char* window = *(unsigned char**)((char*)(*(void**)(pattyMenu + Enum_ov003_02160240_912)) + 0x10);

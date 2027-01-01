@@ -51,7 +51,7 @@ extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, in
 extern "C" void* FindNounInTable_020e5294(void* nounTable, int nounId);
 extern "C" void SetTreasureMapInfoRedrawPending_020263c8(unsigned char* display, int isPending);
 extern "C" void SetTreasureMapInfoVisible_02026418(unsigned char* display, unsigned char isVisible);
-extern "C" void func_020dc3d4(void);
+extern "C" void QueueTreasureMapInfoMinimapLoad_020dc3d4(void);
 
 #if defined(jpn)
 extern "C" int func_ov004_0216ff54(unsigned short arg0, char* arg1);
@@ -76,7 +76,7 @@ extern "C" ARM void ShowTreasureMapInfo_ov004_021636b0(void* menu, const char* m
     GameResources* gameResources = GetGameResources();
     subScreenDisplay = (unsigned char*)gameResources->unknown_ptr_36d0;
     strcpy(zone3D + 0x26, mapImageName);
-    func_020dc3d4();
+    QueueTreasureMapInfoMinimapLoad_020dc3d4();
     SetTreasureMapInfoVisible_02026418(subScreenDisplay, 1);
     *(int*)(subScreenDisplay + 0x14) = 1;
 

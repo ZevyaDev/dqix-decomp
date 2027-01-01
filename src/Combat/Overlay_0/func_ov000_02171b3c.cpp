@@ -18,11 +18,11 @@ struct Struct_ov000_02171b3c {
 	int items_3f0_[0x10];
 };
 
-// USA: func_ov000_02171b3c
-extern "C" ARM void func_ov000_02171b3c(struct Struct_ov000_02171b3c* arg0) {
-	int var0;
-	for (var0 = 0; var0 < 0x10; var0++) {
-		arg0->items_3f0_[var0] = 0;
+// USA: ClearPartyMemberPanelItems_ov000_02171b3c
+extern "C" ARM void ClearPartyMemberPanelItems_ov000_02171b3c(struct Struct_ov000_02171b3c* panel) {
+	int i;
+	for (i = 0; i < 0x10; i++) {
+		panel->items_3f0_[i] = 0;
 	}
-	arg0->itemCount_86_ = 0;
+	panel->itemCount_86_ = 0;
 }

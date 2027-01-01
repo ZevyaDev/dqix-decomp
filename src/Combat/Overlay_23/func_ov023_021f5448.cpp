@@ -3,7 +3,7 @@
 #include "Memory/SafeAllocator.h"
 
 struct Struct_ov023_021f5448 { unsigned int entryCount_0_0_ : 12; };
-extern "C" unsigned int func_ov023_021f5524(struct Struct_ov023_021f5448* arg0);
+extern "C" unsigned int GetExperienceAdjustEntriesSize_ov023_021f5524(struct Struct_ov023_021f5448* experienceAdjustTable);
 
 struct Struct_ov023_021f5448_2 {
     unsigned int unknown_0_0_ : 12;
@@ -22,7 +22,7 @@ extern "C" ARM int LoadExperienceAdjustTable_ov023_021f5448(struct Struct_ov023_
     if (allocator != 0 && fileData != 0) {
         memcpy(experienceAdjustTable, fileData, 4);
 
-        unsigned int entriesSize = func_ov023_021f5524((struct Struct_ov023_021f5448*)experienceAdjustTable);
+        unsigned int entriesSize = GetExperienceAdjustEntriesSize_ov023_021f5524((struct Struct_ov023_021f5448*)experienceAdjustTable);
         unsigned int trailingBlockSize = experienceAdjustTable->trailingBlockSize_1_4_;
 
         if (entriesSize != 0) {
@@ -40,7 +40,7 @@ extern "C" ARM int LoadExperienceAdjustTable_ov023_021f5448(struct Struct_ov023_
             memcpy(experienceAdjustTable->pEntries_4_, (char*)fileData + 4, entriesSize);
         }
         if (experienceAdjustTable->pTrailingBlock_8_ != 0) {
-            unsigned int trailingBlockOffset = func_ov023_021f5524((struct Struct_ov023_021f5448*)experienceAdjustTable) + 4;
+            unsigned int trailingBlockOffset = GetExperienceAdjustEntriesSize_ov023_021f5524((struct Struct_ov023_021f5448*)experienceAdjustTable) + 4;
             memcpy(experienceAdjustTable->pTrailingBlock_8_, (char*)fileData + trailingBlockOffset, trailingBlockSize);
         }
 

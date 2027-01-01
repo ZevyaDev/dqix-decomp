@@ -87,7 +87,7 @@ extern "C" int GetCombatantDestinationCell_020493c8(unsigned char*);
 extern "C" void SetCombatantReservedCell_020493dc(unsigned char*, unsigned char);
 extern "C" void SetCombatantCell_02049390(unsigned char*, unsigned char);
 extern "C" struct Struct_ov000_02169b04_2* FindBACTCommand_ov000_02169b04(struct Struct_ov000_02169b04*, int);
-extern "C" struct Struct_ov000_02169b04_2* func_ov000_02169b54(struct Struct_ov000_02169b54*, int);
+extern "C" struct Struct_ov000_02169b04_2* FindBACTCommandFrom_ov000_02169b54(struct Struct_ov000_02169b54*, int);
 extern "C" struct Struct_ov025_021db8d8* GetActionActor_ov000_02160094(struct BattleAction_ov000_0215440c_2*, int);
 extern "C" void MoveAllCombatantsToCellPositions_ov000_02167dd8(unsigned char*);
 extern "C" void SetCombatantsOpaque_ov000_02163a7c(struct BattleScene_ov000_02163a7c*);
@@ -147,8 +147,8 @@ extern "C" ARM void StageBattleAction_ov025_021db8d8(struct Struct_ov025_021db8d
         isCameraCommandChecked = 1;
         resetDisplaysCommand = FindBACTCommand_ov000_02169b04(bactEntry, 0x3d);
         queueDisplaysCommand = FindBACTCommand_ov000_02169b04(bactEntry, 7);
-        if (shotCommand && ((resetDisplaysCommand && shotCommand == func_ov000_02169b54((struct Struct_ov000_02169b54*)resetDisplaysCommand, 0xc)) ||
-                     (queueDisplaysCommand && shotCommand == func_ov000_02169b54((struct Struct_ov000_02169b54*)queueDisplaysCommand, 0xc)))) {
+        if (shotCommand && ((resetDisplaysCommand && shotCommand == FindBACTCommandFrom_ov000_02169b54((struct Struct_ov000_02169b54*)resetDisplaysCommand, 0xc)) ||
+                     (queueDisplaysCommand && shotCommand == FindBACTCommandFrom_ov000_02169b54((struct Struct_ov000_02169b54*)queueDisplaysCommand, 0xc)))) {
             isCameraCommandChecked = 0;
         }
         if (isCameraCommandChecked) {

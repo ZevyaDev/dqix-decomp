@@ -12,12 +12,12 @@ struct Struct_02061c04_19 {
     struct Struct_020bc210* unknown_0_;
 };
 
-// USA: func_020bc210
-extern "C" ARM void func_020bc210(struct Struct_02061c04_19* arg0, int arg1, int arg2) {
-    if (*(int*)arg0 == 0) {
+// USA: SetSoundHandleEntryIndices_020bc210
+extern "C" ARM void SetSoundHandleEntryIndices_020bc210(struct Struct_02061c04_19* handle, int archiveEntryIndex, int fileEntryIndex) {
+    if (*(int*)handle == 0) {
         return;
     }
-    arg0->unknown_0_->soundKind_34_ = 2;
-    arg0->unknown_0_->archiveEntryIndex_38_ = arg1;
-    arg0->unknown_0_->fileEntryIndex_3a_ = arg2;
+    handle->unknown_0_->soundKind_34_ = 2;
+    handle->unknown_0_->archiveEntryIndex_38_ = archiveEntryIndex;
+    handle->unknown_0_->fileEntryIndex_3a_ = fileEntryIndex;
 }

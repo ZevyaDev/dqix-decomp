@@ -7,18 +7,18 @@ struct Struct_020be7a8_2 {
     struct Struct_020be7a8 entries_20_[1];
 };
 
-// USA: func_020c01ac
-extern "C" ARM struct Struct_020be7a8 *func_020c01ac(struct Struct_020be7a8_2 *arg0, int arg1) {
-    struct Struct_020be7a8 *var0;
-    if (arg1 < 0) {
+// USA: GetEntryFromSoundFile_020c01ac
+extern "C" ARM struct Struct_020be7a8 *GetEntryFromSoundFile_020c01ac(struct Struct_020be7a8_2 *soundFile, int fileEntryIndex) {
+    struct Struct_020be7a8 *fileEntry;
+    if (fileEntryIndex < 0) {
         return NULL;
     }
-    if (arg1 >= arg0->entryCount_1c_) {
+    if (fileEntryIndex >= soundFile->entryCount_1c_) {
         return NULL;
     }
-    var0 = &arg0->entries_20_[arg1];
-    if (var0->unknown_0_ == -1) {
+    fileEntry = &soundFile->entries_20_[fileEntryIndex];
+    if (fileEntry->unknown_0_ == -1) {
         return NULL;
     }
-    return var0;
+    return fileEntry;
 }

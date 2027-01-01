@@ -106,7 +106,7 @@ extern "C" struct Struct_ov003_0215d4fc* FindLayoutGroup_ov014_021842a0(void*, s
 struct Struct_ov014_02185c90_3;
 extern "C" void* GetMonsterHauntsEntry_ov014_021893c4(Struct_ov014_02185c90_3*, int);
 extern "C" struct Struct_ov000_021700dc* GetMonsterHaunt_ov014_0218940c(void*, int, void*);
-extern "C" int* func_ov014_02189430(void*, int, void*);
+extern "C" int* GetMonsterHauntNamePointer_ov014_02189430(void*, int, void*);
 extern "C" void DrawLayoutElements_ov023_021e257c(void*);
 struct BGLayer_02020cb8;
 struct BGLayer_02020cb8_5;
@@ -251,7 +251,7 @@ extern "C" ARM void DrawDefeatedMonsterPage_ov014_02185c90(struct Struct_ov000_0
                             if (i < monsterHauntsEntry->hauntCount_3_4_) {
                                 SetBit0(layout, hauntGroupId);
                                 struct Struct_ov000_021700dc* haunt = GetMonsterHaunt_ov014_0218940c(monsterPage->monsterHaunts_1c_, i, monsterHauntsEntry);
-                                int* hauntName = func_ov014_02189430(monsterPage->monsterHaunts_1c_, i, monsterHauntsEntry);
+                                int* hauntName = GetMonsterHauntNamePointer_ov014_02189430(monsterPage->monsterHaunts_1c_, i, monsterHauntsEntry);
                                 if (haunt->unknown_2_0_) {
                                     SetLayoutGroupText_ov023_021e23d0(layout, hauntGroupId, (int)((void*)*hauntName), 0xa, 0xf);
                                 } else {

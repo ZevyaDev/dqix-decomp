@@ -20,8 +20,8 @@ struct Struct_020f2c14 {
 };
 extern char gOffsetBoneName_020ee9b8[];
 extern int gIsBillboardUpAxisStale_020ef0e8;
-extern "C" void func_020e2fa8(int*, int, int, int);
-extern "C" void* func_020e2fb0(void*);
+extern "C" void SetVector3fixComponents_020e2fa8(int*, int, int, int);
+extern "C" void* GetModelBoneList_020e2fb0(void*);
 static inline int inline_020e2d54(Struct_020e2d54* arg0) { SDK_NULL_ASSERT(arg0); return arg0->translationZ_c_; }
 static inline int inline_020e2d54_2(Vector3fix* arg0) { SDK_NULL_ASSERT(arg0); return arg0->z; }
 static inline int inline_020e2d54_3(int arg0, int arg1) { int var0 = fix32_Divide(arg0, arg1); return var0; }
@@ -36,7 +36,7 @@ extern "C" ARM void SendBillboardMatrix_020e2d54(int isFreeBillboard, Nitro3DRen
         REG_GXFIFO = 0x151110;
         REG_GXFIFO = 0;
         while (func_020c54fc(&clipMatrix)) {}
-        func_020e2fa8(&scaling.x, 0x1000, 0x1000, 0x1000);
+        SetVector3fixComponents_020e2fa8(&scaling.x, 0x1000, 0x1000, 0x1000);
         int xShift = 0;
         if (isFreeBillboard == 1) {
             scaling.x = Vector3fix_Length(&clipMatrix.rows[0].xyz);
@@ -44,12 +44,12 @@ extern "C" ARM void SendBillboardMatrix_020e2d54(int isFreeBillboard, Nitro3DRen
             scaling.z = Vector3fix_Length(&clipMatrix.rows[2].xyz);
         }
         if (isFreeBillboard == 1) {
-            func_020e2fa8(&boneOffset.x, 0, 0, 0);
+            SetVector3fixComponents_020e2fa8(&boneOffset.x, 0, 0, 0);
             Nitro3DModel* model = handler->context->model;
-            Nitro3DNameList* boneList = (Nitro3DNameList*)func_020e2fb0(model);
+            Nitro3DNameList* boneList = (Nitro3DNameList*)GetModelBoneList_020e2fb0(model);
             int boneIndex = boneList ? Nitro3D_GetNameListIndex((const Nitro3DNameList*)(boneList), (const char*)(gOffsetBoneName_020ee9b8)) : -1;
             if (boneIndex >= 0) {
-                boneList = (Nitro3DNameList*)func_020e2fb0(model);
+                boneList = (Nitro3DNameList*)GetModelBoneList_020e2fb0(model);
                 Struct_020e2d54* bone;
                 if (!boneList) goto missingBone;
                 {

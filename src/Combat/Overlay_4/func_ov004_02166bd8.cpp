@@ -69,7 +69,7 @@ extern "C" void GetMessageWindow_020421a0();
 extern "C" void func_ov023_021f65d4(void*, int, int);
 extern "C" Struct_ov004_02166bd8_3* FindQuestMessage_0208d994(QuestMessageList_0208bf78_5*, int);
 extern "C" void SetMenuGridCell_ov023_021f9b30(MenuGrid_ov004_02153e20*, unsigned short, unsigned int, unsigned int);
-extern "C" Struct_ov004_02166bd8* func_ov004_02165ea4(void*, int, int);
+extern "C" Struct_ov004_02166bd8* SetMenuObjectSpriteIdById_ov004_02165ea4(void*, int, int);
 struct Struct_02000c9c_8;
 extern "C" int func_0200fb08(Struct_02000c9c_8*);
 extern "C" unsigned int GetQuestIdByNumber_020965ac(QuestManager_02065990_3*, unsigned char);
@@ -163,7 +163,7 @@ extern "C" ARM int RefreshQuestList_ov004_02166bd8(void* menu) {
                     if (row >= 1 && row <= 3)
                         func_ov023_021fa634(storyIcon, 0x4000);
 #else
-                    Struct_ov004_02166bd8* storyIcon = func_ov004_02165ea4(menu, storyIconId, 6);
+                    Struct_ov004_02166bd8* storyIcon = SetMenuObjectSpriteIdById_ov004_02165ea4(menu, storyIconId, 6);
                     storyIcon->oamCount_44_ = 4;
                     storyIcon->oamCountUnderWindow_46_ = 0;
                     storyIcon->isShortenedUnderWindow_3a_ = (row != 0);
@@ -249,7 +249,7 @@ extern "C" ARM int RefreshQuestList_ov004_02166bd8(void* menu) {
 #if defined(jpn)
                 SetMenuTextLabelStringId_ov023_021f645c(menu, stateIconId, metatileIndex, var24);
 #else
-                func_ov004_02165ea4(menu, stateIconId, metatileIndex)->isShortenedUnderWindow_3a_ = 0;
+                SetMenuObjectSpriteIdById_ov004_02165ea4(menu, stateIconId, metatileIndex)->isShortenedUnderWindow_3a_ = 0;
 #endif
                 func_ov023_021f6600(menu, rowTextId, 8);
                 func_ov023_021f6600(menu, stateIconId, 8);

@@ -71,7 +71,7 @@ extern "C" int AreAllPartyMembersDead_ov023_021ed92c(void);
 struct Struct_ov023_021eeaac_2;
 extern "C" void ResetBattleEndPhaseState_ov023_021eefac(Struct_ov023_021eeaac_2*);
 struct Struct_020d784c;
-extern "C" void func_020d784c(Struct_020d784c*);
+extern "C" void ResetBattleQuestMessageList_020d784c(Struct_020d784c*);
 extern "C" int IsMessageDismissed_ov023_021f4fc8(void);
 struct Struct_02013fb4;
 extern "C" void LoadBattleQuestMessages_020d7870(void*, void*, Struct_02013fb4*, int, unsigned char);
@@ -247,7 +247,7 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
         }
         *(Struct_ov023_021f2e6c_5**)(battleScene + Enum_ov023_021f2e6c_21908) = (Struct_ov023_021f2e6c_5*)((SafeAllocator*)(battleScene + 0x30))->Allocate(0x18);
         *(Struct_ov023_021f2e6c_6**)(battleScene + Enum_ov023_021f2e6c_21904) = (Struct_ov023_021f2e6c_6*)((SafeAllocator*)(battleScene + 0x30))->Allocate(0x8a0);
-        func_020d784c((Struct_020d784c*)(*(Struct_ov023_021f2e6c_5**)(battleScene + Enum_ov023_021f2e6c_21908)));
+        ResetBattleQuestMessageList_020d784c((Struct_020d784c*)(*(Struct_ov023_021f2e6c_5**)(battleScene + Enum_ov023_021f2e6c_21908)));
         *(SafeAllocator**)(battleScene + Enum_ov023_021f2e6c_21952) = (SafeAllocator*)((SafeAllocator*)(battleScene + 0x30))->Allocate(0x14);
         (*(SafeAllocator**)(battleScene + Enum_ov023_021f2e6c_21952))->CreateTypeA(((SafeAllocator*)(battleScene + 0x30))->Allocate(0xf000), 0xf000);
         FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
@@ -272,7 +272,7 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
             unsigned int messageFileSize;
             void* messageFile;
             backgroundLoader->GetLoadedFileByID(phaseState[2], &messageFile, &messageFileSize);
-            func_020d784c((Struct_020d784c*)(*(Struct_ov023_021f2e6c_5**)(battleScene + Enum_ov023_021f2e6c_21908)));
+            ResetBattleQuestMessageList_020d784c((Struct_020d784c*)(*(Struct_ov023_021f2e6c_5**)(battleScene + Enum_ov023_021f2e6c_21908)));
             int acceptedQuestCount;
             Struct_ov023_021f2e6c_3* acceptedQuests = questManager->acceptedQuests_4_;
             acceptedQuestCount = questManager->acceptedQuestCount_0_;

@@ -130,7 +130,7 @@ extern "C" void* GetMessageWindow_020421a0(void);
 extern "C" void CloseMessageWindow_02043124(void* window);
 extern "C" struct Struct_0203a588_2* GetBattleNumberPopups_02039e70(void);
 extern "C" void ClearShownBattleNumberPopups_0203a588(struct Struct_0203a588_2* popups);
-extern "C" void func_ov000_02182a44(void* arg0);
+extern "C" void ClearHitsBannerChainDisplayState_ov000_02182a44(void* hitsBanner);
 struct GameResources;
 void SetMainBrightness(GameResources*, int, int);
 extern "C" int IsGroupAttackWeaponEquipped_02085078(unsigned char* memberData);
@@ -327,7 +327,7 @@ extern "C" ARM void UpdateResultDisplays_ov025_021ebb90(struct Struct_ov025_021e
                         }
                         CloseMessageWindow_02043124(GetMessageWindow_020421a0());
                         ClearShownBattleNumberPopups_0203a588(GetBattleNumberPopups_02039e70());
-                        func_ov000_02182a44(battleScene + Enum_ov025_021ebb90_28668);
+                        ClearHitsBannerChainDisplayState_ov000_02182a44(battleScene + Enum_ov025_021ebb90_28668);
                     }
                 }
                 resultDisplays->resultDisplays_0_[i].flags_6_ |= 8;

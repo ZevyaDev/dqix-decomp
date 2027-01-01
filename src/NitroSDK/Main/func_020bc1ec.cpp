@@ -11,11 +11,11 @@ struct Struct_020bc1ec {
     struct Struct_020bc1ec_2* volatile unknown_0_;
 };
 
-// USA: func_020bc1ec
-extern "C" ARM void func_020bc1ec(struct Struct_020bc1ec* arg0, int arg1) {
-    if (arg0->unknown_0_ != 0) {
-        arg0->unknown_0_->soundKind_34_ = 1;
-        arg0->unknown_0_->archiveEntryIndex_38_ = arg1;
+// USA: SetSoundHandleSequenceIndex_020bc1ec
+extern "C" ARM void SetSoundHandleSequenceIndex_020bc1ec(struct Struct_020bc1ec* handle, int sequenceIndex) {
+    if (handle->unknown_0_ != 0) {
+        handle->unknown_0_->soundKind_34_ = 1;
+        handle->unknown_0_->archiveEntryIndex_38_ = sequenceIndex;
         return;
     }
 }

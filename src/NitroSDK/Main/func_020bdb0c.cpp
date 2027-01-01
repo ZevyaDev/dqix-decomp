@@ -1,49 +1,49 @@
 #include <globaldefs.h>
 #include "NitroSDK/Memory/HMRFAllocator.h"
 
-extern "C" void func_020bdc60();
+extern "C" void SendSoundCommandsAndWait_020bdc60();
 extern "C" int ClearSoundHeap_020bd99c(void* heap);
 extern "C" int AddSoundHeapAllocationList_020bdc24(void* heap);
 
 struct Struct_020bdb0c {
     HMRFAllocator* pAllocator_0_;
-    SignedAllocatorList unknown_4_;
+    SignedAllocatorList allocationLists_4_;
 };
 
 typedef void (*Type_020bdb0c)(void*, int, int, int);
 
-// USA: func_020bdb0c
-extern "C" ARM void func_020bdb0c(struct Struct_020bdb0c* arg0, int arg1) {
-    SignedAllocatorList* var0;
-    int var1;
-    SignedAllocatorHeader* var2;
-    var2 = NULL;
-    var1 = 0;
-    if (arg1 == 0) {
-        ClearSoundHeap_020bd99c(arg0);
+// USA: RestoreSoundHeapState_020bdb0c
+extern "C" ARM void RestoreSoundHeapState_020bdb0c(struct Struct_020bdb0c* heap, int heapState) {
+    SignedAllocatorList* allocationList;
+    int hasCalledCallback;
+    SignedAllocatorHeader* allocation;
+    allocation = NULL;
+    hasCalledCallback = 0;
+    if (heapState == 0) {
+        ClearSoundHeap_020bd99c(heap);
         return;
     }
-    if (arg1 < arg0->unknown_4_.numElements) {
+    if (heapState < heap->allocationLists_4_.numElements) {
         do {
-            var0 = (SignedAllocatorList*)arg0->unknown_4_.ElementBefore(NULL);
-            var2 = var0->ElementBefore(var2);
-            if (var2 != NULL) {
+            allocationList = (SignedAllocatorList*)heap->allocationLists_4_.ElementBefore(NULL);
+            allocation = allocationList->ElementBefore(allocation);
+            if (allocation != NULL) {
                 do {
-                    Type_020bdb0c var3 = *(Type_020bdb0c*)((char*)var2 + 0xc);
-                    if (var3 != NULL) {
-                        var3((char*)var2 + 0x20, *(int*)((char*)var2 + 8), *(int*)((char*)var2 + 0x10), *(int*)((char*)var2 + 0x14));
-                        var1 = 1;
+                    Type_020bdb0c callback = *(Type_020bdb0c*)((char*)allocation + 0xc);
+                    if (callback != NULL) {
+                        callback((char*)allocation + 0x20, *(int*)((char*)allocation + 8), *(int*)((char*)allocation + 0x10), *(int*)((char*)allocation + 0x14));
+                        hasCalledCallback = 1;
                     }
-                    var2 = var0->ElementBefore(var2);
-                } while (var2 != NULL);
+                    allocation = allocationList->ElementBefore(allocation);
+                } while (allocation != NULL);
             }
-            arg0->unknown_4_.Remove((SignedAllocatorHeader*)var0);
-        } while (arg1 < arg0->unknown_4_.numElements);
+            heap->allocationLists_4_.Remove((SignedAllocatorHeader*)allocationList);
+        } while (heapState < heap->allocationLists_4_.numElements);
     }
-    arg0->pAllocator_0_->RestoreState(arg1);
-    if (var1) {
-        func_020bdc60();
+    heap->pAllocator_0_->RestoreState(heapState);
+    if (hasCalledCallback) {
+        SendSoundCommandsAndWait_020bdc60();
     }
-    arg0->pAllocator_0_->SaveCurrentState(arg0->unknown_4_.numElements);
-    AddSoundHeapAllocationList_020bdc24(arg0);
+    heap->pAllocator_0_->SaveCurrentState(heap->allocationLists_4_.numElements);
+    AddSoundHeapAllocationList_020bdc24(heap);
 }

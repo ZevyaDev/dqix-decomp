@@ -45,7 +45,7 @@ extern "C" short* GetEquipmentBagItemIds_0207c5f8(unsigned char* bag, unsigned i
 extern "C" unsigned char* GetEquipmentBagCounts_0207c60c(void* bag, unsigned int category);
 extern "C" void AddKrakPotListItem_ov006_02158fd8(KrakPotMenu_ov006_02157a60* menu, unsigned int listIndex, short itemId, unsigned char count);
 extern "C" void SetKrakPotRecipeList_ov006_0215373c(void* recipeBook, void* recipeList);
-extern "C" void func_ov006_021537c8(void* arg0, short** arg1, unsigned char** arg2, unsigned short* arg3);
+extern "C" void SetKrakPotRecipeBookItemLists_ov006_021537c8(void* recipeBook, short** itemIds, unsigned char** itemCounts, unsigned short* entryCounts);
 
 extern "C" const unsigned short gKrakPotItemListCapacities_ov006_0215fffe[9];
 extern "C" const int data_ov006_02160010[8];
@@ -82,5 +82,5 @@ extern "C" ARM void BuildKrakPotItemLists_ov006_02158de0(KrakPotMenu_ov006_02157
             AddKrakPotListItem_ov006_02158fd8(menu, i, bagItemIds[j], bagItemCounts[j]);
     }
     SetKrakPotRecipeList_ov006_0215373c(menu->unknown_74_, menu->unknown_14c_);
-    func_ov006_021537c8(menu->unknown_74_, menu->unknown_48_, menu->unknown_4c_, menu->pEntryCounts_50_);
+    SetKrakPotRecipeBookItemLists_ov006_021537c8(menu->unknown_74_, menu->unknown_48_, menu->unknown_4c_, menu->pEntryCounts_50_);
 }

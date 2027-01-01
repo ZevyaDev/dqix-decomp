@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov017_021a18a4;
-extern "C" void func_ov023_021e3184(Struct_ov017_021a18a4*);
+extern "C" void CopyEquipMenuUIToVRAM_ov023_021e3184(Struct_ov017_021a18a4*);
 
 // USA: CopyEquipMenuTaskToVRAM_ov017_021a18a4
 extern "C" ARM void CopyEquipMenuTaskToVRAM_ov017_021a18a4(void* task) {
@@ -9,5 +9,5 @@ extern "C" ARM void CopyEquipMenuTaskToVRAM_ov017_021a18a4(void* task) {
 	if (step <= 1) return;
 	void* equipMenu = *(void**)((char*)task + 0x1c);
 	if (!equipMenu) return;
-	func_ov023_021e3184((Struct_ov017_021a18a4*)equipMenu);
+	CopyEquipMenuUIToVRAM_ov023_021e3184((Struct_ov017_021a18a4*)equipMenu);
 }
