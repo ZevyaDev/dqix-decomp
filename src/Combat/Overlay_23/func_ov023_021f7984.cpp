@@ -11,24 +11,24 @@ struct Struct_ov023_021f7984 {
     void* pBGLayer_4_;
 };
 
-// USA: func_ov023_021f7984
-extern "C" ARM void func_ov023_021f7984(void* arg0, void** arg1) {
+// USA: DestroyMenuObjectBGLayer_ov023_021f7984
+extern "C" ARM void DestroyMenuObjectBGLayer_ov023_021f7984(void* background, void** objectList) {
 #if defined(jpn)
  enum {Enum_ov023_021f7984_40=0x24};
 #else
  enum {Enum_ov023_021f7984_40=0x28};
 #endif
-    void* var0 = *arg1;
-    while (var0 != 0) {
-        void* var1 = (void*)GetNextMenuObject_ov023_021f6f18(var0);
-        unsigned int var2 = func_ov023_021f6f10(var0);
-        if (var2 == 6) {
-            Struct_ov023_021f7984* var3 = (Struct_ov023_021f7984*)((char*)var0 + 0x20);
-            if (var3 != 0) {
-                if ((void*)((char*)arg0 + Enum_ov023_021f7984_40) == var3->pBGLayer_4_) var3->pBGLayer_4_ = 0;
+    void* object = *objectList;
+    while (object != 0) {
+        void* nextObject = (void*)GetNextMenuObject_ov023_021f6f18(object);
+        unsigned int type = func_ov023_021f6f10(object);
+        if (type == 6) {
+            Struct_ov023_021f7984* textWindow = (Struct_ov023_021f7984*)((char*)object + 0x20);
+            if (textWindow != 0) {
+                if ((void*)((char*)background + Enum_ov023_021f7984_40) == textWindow->pBGLayer_4_) textWindow->pBGLayer_4_ = 0;
             }
         }
-        var0 = var1;
+        object = nextObject;
     }
-    ((BGLayer*)((struct BGLayer_02020cb8_3*)((char*)arg0 + Enum_ov023_021f7984_40)))->MaybeDestroy();
+    ((BGLayer*)((struct BGLayer_02020cb8_3*)((char*)background + Enum_ov023_021f7984_40)))->MaybeDestroy();
 }

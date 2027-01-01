@@ -28,35 +28,35 @@ struct Struct_ov017_021b2968 {
     unsigned int flags_38_;
 };
 
-// USA: func_ov017_021b2968
-extern "C" ARM int func_ov017_021b2968(struct Struct_ov017_021b2968* arg0) {
-    GameResources* var0 = GetGameResources();
+// USA: FinishMenuTask_ov017_021b2968
+extern "C" ARM int FinishMenuTask_ov017_021b2968(struct Struct_ov017_021b2968* menuTask) {
+    GameResources* gameResources = GetGameResources();
 
-    unsigned int var1 = (arg0->flags_38_ << 28) >> 31;
-    if (var1) {
-        void* var2 = (void*)GetMessageWindowStagingBuffer_020429d4();
-        memset(var2, 0, 0x800);
-        StageMemoryToVRAM(VRAMSubregion_MainBG1Screen, var2, 0, 0x800, true, false);
-        StageMemoryToVRAM(VRAMSubregion_MainBG2Screen, var2, 0, 0x800, true, false);
-        StageMemoryToVRAM(VRAMSubregion_MainBG3Screen, var2, 0, 0x800, true, false);
-        StageMemoryToVRAM(VRAMSubregion_MainBG1Character, var2, 0, 0x20, true, false);
-        StageMemoryToVRAM(VRAMSubregion_MainBG2Character, var2, 0, 0x20, true, false);
-        StageMemoryToVRAM(VRAMSubregion_MainBG3Character, var2, 0, 0x20, true, false);
+    unsigned int isScreenReset = (menuTask->flags_38_ << 28) >> 31;
+    if (isScreenReset) {
+        void* stagingBuffer = (void*)GetMessageWindowStagingBuffer_020429d4();
+        memset(stagingBuffer, 0, 0x800);
+        StageMemoryToVRAM(VRAMSubregion_MainBG1Screen, stagingBuffer, 0, 0x800, true, false);
+        StageMemoryToVRAM(VRAMSubregion_MainBG2Screen, stagingBuffer, 0, 0x800, true, false);
+        StageMemoryToVRAM(VRAMSubregion_MainBG3Screen, stagingBuffer, 0, 0x800, true, false);
+        StageMemoryToVRAM(VRAMSubregion_MainBG1Character, stagingBuffer, 0, 0x20, true, false);
+        StageMemoryToVRAM(VRAMSubregion_MainBG2Character, stagingBuffer, 0, 0x20, true, false);
+        StageMemoryToVRAM(VRAMSubregion_MainBG3Character, stagingBuffer, 0, 0x20, true, false);
 
-        struct GlobalFlags_02012de8* var3 = (struct GlobalFlags_02012de8*)func_020d6c00();
-        if (!func_02046708(var3, 1) && !func_02046708(var3, 0x40)) {
-            SetMainBrightness((GameResources*)var0, 0, 0x28);
+        struct GlobalFlags_02012de8* globalFlags = (struct GlobalFlags_02012de8*)func_020d6c00();
+        if (!func_02046708(globalFlags, 1) && !func_02046708(globalFlags, 0x40)) {
+            SetMainBrightness((GameResources*)gameResources, 0, 0x28);
         } else {
-            SetBrightness((GameResources*)var0, 0, 0x28);
+            SetBrightness((GameResources*)gameResources, 0, 0x28);
         }
     }
 
-    GameState* var4 = GameState::GetInstance();
-    GameObject* var5 = var4->GetUnknownGameObject();
-    if (var5) {
-        EnablePlayerControl_020397c0(var5);
+    GameState* gameState = GameState::GetInstance();
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    if (currentLeader) {
+        EnablePlayerControl_020397c0(currentLeader);
     }
 
-    arg0->isFinished_1_ = 1;
+    menuTask->isFinished_1_ = 1;
     return 8;
 }

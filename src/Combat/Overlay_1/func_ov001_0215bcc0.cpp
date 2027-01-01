@@ -7,23 +7,23 @@ extern "C" int ResolveEventObjectIndex_ov001_0215ad2c(int scriptObjectId);
 struct Struct_ov001_0215bcc0;
 extern int gStandAnimationName_ov001_02165769;
 
-// USA: func_ov001_0215bcc0
-extern "C" ARM int func_ov001_0215bcc0(void* arg0, int arg1) {
-    GameState* var0 = GameState::GetInstance();
+// USA: RunRemoveObjectAnimationPackageScriptCommand_ov001_0215bcc0
+extern "C" ARM int RunRemoveObjectAnimationPackageScriptCommand_ov001_0215bcc0(void* args, int argCount) {
+    GameState* gameState = GameState::GetInstance();
     (int)BackgroundLoader::GetInstance();
-    int var1;
-    int var2 = ResolveEventObjectIndex_ov001_0215ad2c(GetScriptValueAsInt_ov017_021d60f4(arg0));
-    var1 = 3;
-    if (arg1 >= 2) {
-        var1 = GetScriptValueAsInt_ov017_021d60f4((char*)arg0 + 0x8);
+    int packageID;
+    int eventObjectIndex = ResolveEventObjectIndex_ov001_0215ad2c(GetScriptValueAsInt_ov017_021d60f4(args));
+    packageID = 3;
+    if (argCount >= 2) {
+        packageID = GetScriptValueAsInt_ov017_021d60f4((char*)args + 0x8);
     }
-    GameObject* var3 = var0->GetGameObjectByIndex(var2);
-    if (var3 == NULL) return 0;
-    unsigned char var4 = var3->obj3D_.animationFlags_;
-    void* var5 = var3->obj3D_.activeAnimationRecord_;
-    ((Object3D*)((struct Struct_ov001_0215bcc0*)var3))->RemoveAnimationPackageByID(var1);
-    if (var3->obj3D_.MaybeSetRegularAnimation((char const*)((int)var5), var4) == 0) {
-        var3->obj3D_.MaybeSetRegularAnimation((char const*)((int)&gStandAnimationName_ov001_02165769), 0);
+    GameObject* object = gameState->GetGameObjectByIndex(eventObjectIndex);
+    if (object == NULL) return 0;
+    unsigned char animationFlags = object->obj3D_.animationFlags_;
+    void* animationName = object->obj3D_.activeAnimationRecord_;
+    ((Object3D*)((struct Struct_ov001_0215bcc0*)object))->RemoveAnimationPackageByID(packageID);
+    if (object->obj3D_.MaybeSetRegularAnimation((char const*)((int)animationName), animationFlags) == 0) {
+        object->obj3D_.MaybeSetRegularAnimation((char const*)((int)&gStandAnimationName_ov001_02165769), 0);
     }
     return 1;
 }

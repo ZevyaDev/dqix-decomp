@@ -13,26 +13,26 @@ struct Struct_ov003_0216ef14 {
     unsigned char blendAlpha_3b_;
 };
 
-// USA: func_ov003_0216ef14
-extern "C" ARM void func_ov003_0216ef14(Struct_ov003_0216ef14* arg0) {
-    GameResources* var0 = GetGameResources();
-    unsigned char var1 = arg0->blendAlpha_3b_;
-    if (var1 >= 0x10) {
-        arg0->blendAlpha_3b_ = 0x10;
+// USA: UpdateGuestListFadeIn_ov003_0216ef14
+extern "C" ARM void UpdateGuestListFadeIn_ov003_0216ef14(Struct_ov003_0216ef14* guestList) {
+    GameResources* gameResources = GetGameResources();
+    unsigned char blendAlpha = guestList->blendAlpha_3b_;
+    if (blendAlpha >= 0x10) {
+        guestList->blendAlpha_3b_ = 0x10;
         ColorEffect_ConfigureAlphaBlend((unsigned int*)0x4000050, 4, 8, 0xc, 4);
-        volatile unsigned int* var2 = (volatile unsigned int*)0x4000000;
-        *var2 = (*var2 & ~0x1f00) | 0x1f00;
-        SetFlags04(var0, 0xcce);
-        arg0->flags_20_ |= 0x20;
-        arg0->state_1_ = 4;
-        arg0->step_2_ = 0;
+        volatile unsigned int* displayControlRegister = (volatile unsigned int*)0x4000000;
+        *displayControlRegister = (*displayControlRegister & ~0x1f00) | 0x1f00;
+        SetFlags04(gameResources, 0xcce);
+        guestList->flags_20_ |= 0x20;
+        guestList->state_1_ = 4;
+        guestList->step_2_ = 0;
     } else {
-        arg0->blendAlpha_3b_ = var1 + 4;
-        if (arg0->blendAlpha_3b_ > 0x10) {
-            arg0->blendAlpha_3b_ = 0x10;
-            SetFlags04(var0, 0xcce);
+        guestList->blendAlpha_3b_ = blendAlpha + 4;
+        if (guestList->blendAlpha_3b_ > 0x10) {
+            guestList->blendAlpha_3b_ = 0x10;
+            SetFlags04(gameResources, 0xcce);
         }
-        unsigned char var3 = arg0->blendAlpha_3b_;
-        ColorEffect_ConfigureAlphaBlend((unsigned int*)0x4000050, 0x18, 1, var3, 0x10 - var3);
+        unsigned char newBlendAlpha = guestList->blendAlpha_3b_;
+        ColorEffect_ConfigureAlphaBlend((unsigned int*)0x4000050, 0x18, 1, newBlendAlpha, 0x10 - newBlendAlpha);
     }
 }

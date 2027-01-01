@@ -276,7 +276,7 @@ DespawnZoneFieldMonstersAndResetSpawnTimer_ov017_021a33e0 kind:function(arm,size
 UpdateTaskQueue_ov017_021a3498 kind:function(arm,size=0xac) addr:0x021a3f0c
 UpdateTask_ov017_021a3544 kind:function(arm,size=0x5ac) addr:0x021a3fb8
 DrawQueuedBattleTransition_ov017_021a3af0 kind:function(arm,size=0x10) addr:0x021a4564
-func_ov017_021a3b00 kind:function(arm,size=0x30) addr:0x021a4574
+DrawUnfinishedBattleTransition_ov017_021a3b00 kind:function(arm,size=0x30) addr:0x021a4574
 DrawTaskQueue2D_ov017_021a3b30 kind:function(arm,size=0x10) addr:0x021a45a4
 func_ov017_021a3b40 kind:function(arm,size=0x28c) addr:0x021a45b4
 DrawTaskQueue3D_ov017_021a3dcc kind:function(arm,size=0x10) addr:0x021a4840
@@ -510,7 +510,7 @@ StartMenuTaskLoad_ov017_021b2388 kind:function(arm,size=0x148) addr:0x021b2aa0
 CreateMenuWhenLoaded_ov017_021b24d0 kind:function(arm,size=0x1c0) addr:0x021b2be8
 func_ov017_021b2698 kind:function(arm,size=0xc0) addr:0x021b2da8
 CloseMenuAndRestoreField_ov017_021b2758 kind:function(arm,size=0x210) addr:0x021b2e68
-func_ov017_021b2968 kind:function(arm,size=0x170) addr:0x021b3078
+FinishMenuTask_ov017_021b2968 kind:function(arm,size=0x170) addr:0x021b3078
 func_ov017_021b2ad8 kind:function(arm,size=0x3c) addr:0x021b31e8
 func_ov017_021b2b14 kind:function(arm,size=0x54) addr:0x021b3224
 func_ov017_021b2b68 kind:function(arm,size=0x38) addr:0x021b3278

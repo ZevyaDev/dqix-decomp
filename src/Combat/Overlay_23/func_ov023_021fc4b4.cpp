@@ -4,11 +4,11 @@ extern "C" void __clear(void* arg0, int arg1);
 
 struct Struct_ov023_021fc4b4 { unsigned int position_0_[3]; };
 
-// USA: func_ov023_021fc4b4
-extern "C" ARM void func_ov023_021fc4b4(void* arg0, void* arg1) {
-    struct Struct_ov023_021fc4b4 var0;
-    __clear(&var0, 0xc);
-    var0.position_0_[0] = *(unsigned short*)((char*)arg1 + 0x26) << 0xc;
-    var0.position_0_[1] = *(unsigned short*)((char*)arg1 + 0x28) << 0xc;
-    *(struct Struct_ov023_021fc4b4*)arg0 = var0;
+// USA: GetMenuFilledRectPosition_ov023_021fc4b4
+extern "C" ARM void GetMenuFilledRectPosition_ov023_021fc4b4(void* outPosition, void* filledRect) {
+    struct Struct_ov023_021fc4b4 position;
+    __clear(&position, 0xc);
+    position.position_0_[0] = *(unsigned short*)((char*)filledRect + 0x26) << 0xc;
+    position.position_0_[1] = *(unsigned short*)((char*)filledRect + 0x28) << 0xc;
+    *(struct Struct_ov023_021fc4b4*)outPosition = position;
 }

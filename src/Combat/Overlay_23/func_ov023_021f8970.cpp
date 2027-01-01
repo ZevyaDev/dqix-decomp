@@ -9,24 +9,24 @@ struct Struct_ov023_021f8970 {
     short tileY_ce_;
 };
 
-// USA: func_ov023_021f8970
-extern "C" ARM int func_ov023_021f8970(struct Struct_ov023_021f8970* arg0) {
-    short var0 = arg0->tileX_cc_;
-    short var1 = arg0->tileY_ce_;
-    short var2 = arg0->width_c8_;
-    short var3 = arg0->height_ca_;
-    int var4, var5;
-    g_touchInput.GetTouchPoint(&var4, &var5);
-    if ((short)(var0 << 3) > var4) goto fail;
-    short var6 = (short)(var0 << 3);
-    short var7 = (short)(var2 << 3);
-    int var8 = var6 + var7;
-    if (var4 >= var8) goto fail;
-    if ((short)(var1 << 3) > var5) goto fail;
-    short var9 = (short)(var1 << 3);
-    short var10 = (short)(var3 << 3);
-    int var11 = var9 + var10;
-    if (var5 < var11) return 1;
+// USA: IsMenuWindowTouched_ov023_021f8970
+extern "C" ARM int IsMenuWindowTouched_ov023_021f8970(struct Struct_ov023_021f8970* window) {
+    short tileX = window->tileX_cc_;
+    short tileY = window->tileY_ce_;
+    short width = window->width_c8_;
+    short height = window->height_ca_;
+    int touchX, touchY;
+    g_touchInput.GetTouchPoint(&touchX, &touchY);
+    if ((short)(tileX << 3) > touchX) goto fail;
+    short left = (short)(tileX << 3);
+    short pixelWidth = (short)(width << 3);
+    int right = left + pixelWidth;
+    if (touchX >= right) goto fail;
+    if ((short)(tileY << 3) > touchY) goto fail;
+    short top = (short)(tileY << 3);
+    short pixelHeight = (short)(height << 3);
+    int bottom = top + pixelHeight;
+    if (touchY < bottom) return 1;
 fail:
     return 0;
 }
