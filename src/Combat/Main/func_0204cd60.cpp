@@ -5,23 +5,23 @@
 struct Struct_0204cd60 {
     char unknown_0_[8];
     unsigned char* pCharacterData_8_;
-    short unknown_c_[18];
-    short unknown_30_[18];
-    short unknown_54_[18];
-    short unknown_78_[18];
+    short entryXs_c_[18];
+    short entryYs_30_[18];
+    short entryWidths_54_[18];
+    short entryHeights_78_[18];
     char unknown_9c_[4];
     int characterDataOffset_a0_;
     int characterDataSize_a4_;
     short width_a8_;
     short height_aa_;
     char unknown_ac_[4];
-    short unknown_b0_;
-    short unknown_b2_;
+    short textX_b0_;
+    short textY_b2_;
     char unknown_b4_[2];
     short lineHeight_b6_;
     char unknown_b8_[2];
-    short unknown_ba_;
-    short unknown_bc_;
+    short lineAdvanceOverride_ba_;
+    short cursorMarkX_bc_;
     short cursorMarkY_be_;
     char unknown_c0_[5];
     unsigned char flags_c5_;
@@ -29,7 +29,7 @@ struct Struct_0204cd60 {
     unsigned char fontSize_c7_;
     char unknown_c8_[0x10];
     unsigned char unknown_d8_0_ : 2;
-    unsigned char unknown_d8_2_ : 1;
+    unsigned char isCharacterDataKept_d8_2_ : 1;
     unsigned char unknown_d8_3_ : 5;
     char unknown_d9_[2];
     signed char unknown_db_[4];
@@ -95,7 +95,7 @@ extern char gRightAlignEndTag_020f02eb[];
 extern char data_020f02f1[];
 
 static inline void inline_01ff8b48(Struct_0204cd60* arg0, short arg1, short arg2) {
-    arg0->unknown_bc_ = arg1;
+    arg0->cursorMarkX_bc_ = arg1;
     arg0->cursorMarkY_be_ = arg2;
 }
 
@@ -145,7 +145,7 @@ extern "C" ARM void func_0204cd60(Struct_0204cd60* arg0, char* arg1, short arg2,
     var7 = (arg0->width_a8_ << 3) >> 1;
     var35 = arg0->lineHeight_b6_;
     var9 = var35 * var7;
-    var5 = arg0->unknown_b2_;
+    var5 = arg0->textY_b2_;
     var8 = arg0->pCharacterData_8_;
     var6 = var8 + var5 * var7;
     var15 = var14;
@@ -163,9 +163,9 @@ extern "C" ARM void func_0204cd60(Struct_0204cd60* arg0, char* arg1, short arg2,
     var32 = var14;
     var3 = var13;
     var33 = arg0->fontSize_c7_;
-    var4 = arg0->unknown_b0_;
+    var4 = arg0->textX_b0_;
 
-    if (arg0->unknown_d8_2_) {
+    if (arg0->isCharacterDataKept_d8_2_) {
         memcpy(arg0->pCharacterData_8_, (char*)GetSubBG2CharacterBase() + arg0->characterDataOffset_a0_, arg0->characterDataSize_a4_);
     } else {
         memset(arg0->pCharacterData_8_, 0, arg0->characterDataSize_a4_);
@@ -174,7 +174,7 @@ extern "C" ARM void func_0204cd60(Struct_0204cd60* arg0, char* arg1, short arg2,
     if (arg0->flags_c5_ & 4) {
         var36 = 0;
     } else {
-        if (!arg0->unknown_d8_2_) {
+        if (!arg0->isCharacterDataKept_d8_2_) {
             short var53 = 0;
             short var54 = 0;
             short var55 = arg0->width_a8_ << 3;
@@ -207,14 +207,14 @@ extern "C" ARM void func_0204cd60(Struct_0204cd60* arg0, char* arg1, short arg2,
         int var59 = var52[1];
         if ((var51 == '\\' && var59 == 'n') || (var51 == '\r' && var59 == '\n')) {
             var5 += var35;
-            var4 = arg0->unknown_b0_;
+            var4 = arg0->textX_b0_;
             var52 += 2;
             var6 += var9;
             continue;
         }
         if (var51 == '\n') {
             var5 += var35;
-            var4 = arg0->unknown_b0_;
+            var4 = arg0->textX_b0_;
             var52 += 1;
             var6 += var9;
             continue;
@@ -237,7 +237,7 @@ extern "C" ARM void func_0204cd60(Struct_0204cd60* arg0, char* arg1, short arg2,
                     var35 = arg0->lineHeight_b6_;
                     break;
                 }
-                if (arg0->unknown_ba_ != 0) var35 = arg0->unknown_ba_;
+                if (arg0->lineAdvanceOverride_ba_ != 0) var35 = arg0->lineAdvanceOverride_ba_;
             } else if (ParseTextTag_0204fc40(arg0, &var0, gXPositionTag_020f024e, var1, 1)) {
                 var4 = var1[0];
                 var11 = 0xff;
@@ -290,8 +290,8 @@ extern "C" ARM void func_0204cd60(Struct_0204cd60* arg0, char* arg1, short arg2,
             } else if (ParseTextTag_0204fc40(arg0, &var0, gEntryStartTag_020f029d, var1, 1)) {
                 var3 = var1[0];
                 if (var3 >= 0 && var3 < 18) {
-                    arg0->unknown_c_[var3] = var4;
-                    arg0->unknown_30_[var3] = var5;
+                    arg0->entryXs_c_[var3] = var4;
+                    arg0->entryYs_30_[var3] = var5;
                 }
                 if (var3 >= 0 && var3 == var13) {
                     var39 = var37;
@@ -312,25 +312,25 @@ extern "C" ARM void func_0204cd60(Struct_0204cd60* arg0, char* arg1, short arg2,
                     }
                 }
                 if (var3 >= 0 && var3 < 18) {
-                    arg0->unknown_54_[var3] = var4 - arg0->unknown_c_[var3];
-                    arg0->unknown_78_[var3] = var33 + (var5 - arg0->unknown_30_[var3]) + 1;
-                    if (arg0->unknown_54_[var3] < 4) arg0->unknown_54_[var3] = 4;
+                    arg0->entryWidths_54_[var3] = var4 - arg0->entryXs_c_[var3];
+                    arg0->entryHeights_78_[var3] = var33 + (var5 - arg0->entryYs_30_[var3]) + 1;
+                    if (arg0->entryWidths_54_[var3] < 4) arg0->entryWidths_54_[var3] = 4;
                 }
                 if (var28 >= 0 && var3 == var28) {
                     if (!(arg0->flags_c5_ & 0x10) && (var24 >= 0 || var25 >= 0 || var26 >= 0 || var27 >= 0)) {
-                        arg0->unknown_c_[var3] -= var29 + arg0->unknown_c6_;
-                        arg0->unknown_30_[var3] -= var30;
-                        arg0->unknown_54_[var3] += var29 + var31;
-                        arg0->unknown_78_[var3] += var30 + var32;
+                        arg0->entryXs_c_[var3] -= var29 + arg0->unknown_c6_;
+                        arg0->entryYs_30_[var3] -= var30;
+                        arg0->entryWidths_54_[var3] += var29 + var31;
+                        arg0->entryHeights_78_[var3] += var30 + var32;
                     }
                     arg0->flags_c5_ |= 2;
                 }
                 if (!(arg0->flags_c5_ & 0x10) && var17 != 0) {
-                    arg0->unknown_54_[var3] = var18;
-                    var42 = arg0->unknown_c_[var3];
-                    var43 = arg0->unknown_54_[var3];
-                    var44 = arg0->unknown_30_[var3];
-                    var45 = arg0->unknown_78_[var3];
+                    arg0->entryWidths_54_[var3] = var18;
+                    var42 = arg0->entryXs_c_[var3];
+                    var43 = arg0->entryWidths_54_[var3];
+                    var44 = arg0->entryYs_30_[var3];
+                    var45 = arg0->entryHeights_78_[var3];
                     var46 = var42 - var19;
                     var47 = var21 + (var42 + var43);
                     var48 = var44 - var20;
@@ -372,12 +372,12 @@ extern "C" ARM void func_0204cd60(Struct_0204cd60* arg0, char* arg1, short arg2,
             } else if (ParseTextTag_0204fc40(arg0, &var0, gTitleTag_020f02d4, var1, 1)) {
                 var14 = 1;
                 DrawTextWindowHorizontalLine_0204f3bc(arg0, var1[0]);
-                var6 = var8 + arg0->unknown_b2_ * var7;
+                var6 = var8 + arg0->textY_b2_ * var7;
                 var5 = (var1[0] - 10) >> 1;
             } else if (ParseTextTag_0204fc40(arg0, &var0, gTitleEndTag_020f02db, var1, 0)) {
                 if (var14 != 0) {
-                    var5 = arg0->unknown_b2_;
-                    var4 = arg0->unknown_b0_;
+                    var5 = arg0->textY_b2_;
+                    var4 = arg0->textX_b0_;
                     var6 = var8 + var5 * var7;
                     var14 = 0;
                 }
@@ -432,9 +432,9 @@ extern "C" ARM void func_0204cd60(Struct_0204cd60* arg0, char* arg1, short arg2,
     if (!(arg0->flags_c5_ & 0x10)) {
         if (var28 >= 0) arg0->flags_c5_ |= 2;
         if (var23 >= 0) {
-            short var65 = arg0->unknown_c_[var23] - 8;
-            short var66 = arg0->unknown_30_[var23] - 1;
-            arg0->unknown_bc_ = var65;
+            short var65 = arg0->entryXs_c_[var23] - 8;
+            short var66 = arg0->entryYs_30_[var23] - 1;
+            arg0->cursorMarkX_bc_ = var65;
             arg0->cursorMarkY_be_ = var66;
             DrawTextWindowCursorMark_0204fa0c(arg0, var65, var66);
         }

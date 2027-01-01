@@ -29,7 +29,7 @@ struct Struct_ov031_0224cca8_3 {
     int unknown_0_;
     unsigned short unknown_4_;
     unsigned char unknown_6_[0x26];
-    int unknown_2c_;
+    int startTimestamp_2c_;
     int unknown_30_;
     void* pPacketBuffer_34_;
 };
@@ -161,7 +161,7 @@ extern "C" ARM void func_ov031_02203c6c() {
         Struct_ov031_0224cca8_3* var10 = data_ov031_0224cca8;
         int var11 = 0;
         do {
-            if (var10->unknown_4_ && var2 - var10->unknown_2c_ > 239) {
+            if (var10->unknown_4_ && var2 - var10->startTimestamp_2c_ > 239) {
                 gIPStack_ov031_0224c980.unknown_40_(var10->pPacketBuffer_34_);
                 var10->unknown_4_ = 0;
             }

@@ -71,7 +71,7 @@ struct Struct_ov005_02157b74_2 {
     void* pItemTable_df4_;
     char unknown_df8_[LOW_REGION(0x19ac - 0xdf8, 0x1a34 - 0xdf8)];
     char unknown_1a34_[0x2d90 - 0x1a34];
-    Struct_ov005_02157b74 unknown_2d90_[0x18];
+    Struct_ov005_02157b74 itemSlots_2d90_[0x18];
     char unknown_3030_[0x3da8 - 0x3030];
     unsigned char unknown_3da8_;
     unsigned char unknown_3da9_;
@@ -80,9 +80,9 @@ struct Struct_ov005_02157b74_2 {
     unsigned short unknown_3dac_;
     char unknown_3dae_[0x3dbb - 0x3dae];
     signed char selectionIndex_3dbb_;
-    unsigned char unknown_3dbc_;
+    unsigned char categoryIndex_3dbc_;
     char unknown_3dbd_[0x3dcc - 0x3dbd];
-    unsigned int unknown_3dcc_;
+    unsigned int flags_3dcc_;
     unsigned char unknown_3dd0_;
     unsigned char messageCode_3dd1_;
     unsigned char unknown_3dd2_;
@@ -144,14 +144,14 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
     var0 = GetParty_02010828(var1);
 
     if (arg1 == 0xffff) {
-        int var6 = data_ov005_0215cd40[arg0->unknown_3dbc_];
+        int var6 = data_ov005_0215cd40[arg0->categoryIndex_3dbc_];
         short var7 = GetEquippedItem_02052df8((Struct_02052df8*)var5, var6);
         Struct_ov005_02157b74_5* var8 = FindItemData_020dedd0((ItemTable_0201099c_10*)arg0->pItemTable_df4_, (short)var7);
         if (var8 == 0) return;
 
         if (var8->unknown_a_2_ == 1) {
             arg0->messageCode_3dd1_ = 0xc;
-            arg0->unknown_3dcc_ |= 0x8000;
+            arg0->flags_3dcc_ |= 0x8000;
             return;
         }
 
@@ -188,27 +188,27 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
         QueuePartyMemberStatusPacket_ov017_021c9e00(var5->unknown_4_, 0, 0, 1);
         var2->unknown_634_ |= 4;
         if (arg2 == 0) {
-            AddEquipmentToBag_0207c378(var0 + 0x1d4, var7, 1, data_ov005_0215cd38[arg0->unknown_3dbc_]);
+            AddEquipmentToBag_0207c378(var0 + 0x1d4, var7, 1, data_ov005_0215cd38[arg0->categoryIndex_3dbc_]);
         }
-        arg0->unknown_2d90_[arg0->selectionIndex_3dbb_].unknown_0_ = -1;
+        arg0->itemSlots_2d90_[arg0->selectionIndex_3dbb_].unknown_0_ = -1;
         ShowSelectedEquipItemInfo_ov005_021551fc((char*)arg0, GetEquipMenu_ov017_021a193c((int*)(*(int*)((char*)GetGameResources() + LOW_REGION(0x34f8, 0x3708))))->unknown_4fc_, 1);
         FillEquipMenuEquippedItemSlots_ov005_02155544(arg0);
-        arg0->unknown_3dcc_ |= 0x10;
+        arg0->flags_3dcc_ |= 0x10;
         arg0->unknown_3da8_ = 0;
-        arg0->unknown_3dac_ = arg0->unknown_3dbc_;
+        arg0->unknown_3dac_ = arg0->categoryIndex_3dbc_;
         if (arg2 == 0) {
             FillEquipMenuItemGrid_ov005_021555c0(arg0);
             for (int var12 = 8; var12 < 0x18; var12++) {
-                if (var7 == arg0->unknown_2d90_[var12].unknown_0_ && arg0->unknown_2d90_[var12].count_2_ == 1) {
-                    arg0->unknown_3dcc_ |= 0x40;
+                if (var7 == arg0->itemSlots_2d90_[var12].unknown_0_ && arg0->itemSlots_2d90_[var12].count_2_ == 1) {
+                    arg0->flags_3dcc_ |= 0x40;
                     arg0->bagIconStep_3daa_ = 0;
                     break;
                 }
             }
         }
         PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 0x5c, 0);
-        arg0->unknown_3dcc_ |= 0x200;
-        arg0->unknown_3dcc_ |= 1;
+        arg0->flags_3dcc_ |= 0x200;
+        arg0->flags_3dcc_ |= 1;
         return;
     }
 
@@ -266,7 +266,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
     Struct_ov005_02157b74_5* var18 = FindItemData_020dedd0((ItemTable_0201099c_10*)arg0->pItemTable_df4_, (short)var17);
     if (var18 != 0 && var18->unknown_a_2_ == 1) {
         arg0->messageCode_3dd1_ = 0xc;
-        arg0->unknown_3dcc_ |= 0x8000;
+        arg0->flags_3dcc_ |= 0x8000;
         return;
     }
 
@@ -299,7 +299,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
             arg0->unknown_3dd2_ = 0xe;
         }
         arg0->messageCode_3dd1_ = 0xd;
-        arg0->unknown_3dcc_ |= 0x8000;
+        arg0->flags_3dcc_ |= 0x8000;
         SetStatusFlags_020483f0((unsigned char*)var5, 4);
         QueuePartyMemberStatusPacket_ov017_021c9e00(var4, 0, 0, 1);
     }
@@ -312,7 +312,7 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
 
     var2->unknown_634_ |= 4;
 
-    unsigned char var21 = gEquipMenuItemCategories_ov005_0215cd30[arg0->unknown_3dbc_];
+    unsigned char var21 = gEquipMenuItemCategories_ov005_0215cd30[arg0->categoryIndex_3dbc_];
     signed char var22 = GetEquipmentBagItemCount_0207c7a0(var0 + 0x1d4, arg1, var21);
     signed char var23 = GetEquipmentBagItemCount_0207c7a0(var0 + 0x1d4, var17, var21);
     if (var22 == 1 && var23 == 0) {
@@ -328,22 +328,22 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
         AddEquipmentToBag_0207c378(var0 + 0x1d4, var17, 1, var21);
     }
 
-    func_ov023_021e4e1c(var2, var4, arg1, gEquipMenuItemCategories_ov005_0215cd30[arg0->unknown_3dbc_]);
+    func_ov023_021e4e1c(var2, var4, arg1, gEquipMenuItemCategories_ov005_0215cd30[arg0->categoryIndex_3dbc_]);
     FillEquipMenuEquippedItemSlots_ov005_02155544(arg0);
-    arg0->unknown_3dcc_ |= 0x10;
+    arg0->flags_3dcc_ |= 0x10;
     arg0->unknown_3da8_ = 0;
-    arg0->unknown_3dac_ = arg0->unknown_3dbc_;
-    arg0->selectionIndex_3dbb_ = arg0->unknown_3dbc_;
+    arg0->unknown_3dac_ = arg0->categoryIndex_3dbc_;
+    arg0->selectionIndex_3dbb_ = arg0->categoryIndex_3dbc_;
     SetSelectionFrameTargetPosition_ov005_02154d18(arg0->unknown_1a34_, 0x85000, 0x17000);
     SetSelectionFrameTargetSize_ov005_02154d50(arg0->unknown_1a34_, 0x76000, 0x16000);
     FillEquipMenuItemGrid_ov005_021555c0(arg0);
     for (int var25 = 8; var25 < 0x18; var25++) {
-        if (var17 == arg0->unknown_2d90_[var25].unknown_0_ && arg0->unknown_2d90_[var25].count_2_ == 1) {
-            arg0->unknown_3dcc_ |= 0x40;
+        if (var17 == arg0->itemSlots_2d90_[var25].unknown_0_ && arg0->itemSlots_2d90_[var25].count_2_ == 1) {
+            arg0->flags_3dcc_ |= 0x40;
             arg0->bagIconStep_3daa_ = 0;
             break;
         }
     }
-    arg0->unknown_3dcc_ |= 0x200;
-    arg0->unknown_3dcc_ |= 1;
+    arg0->flags_3dcc_ |= 0x200;
+    arg0->flags_3dcc_ |= 1;
 }

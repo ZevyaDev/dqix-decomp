@@ -51,7 +51,7 @@ struct Struct_ov000_0217e558 {
     signed char unknown_1d60_[8];
     signed char windowStackTop_1d68_;
     unsigned char unknown_1d69_[4];
-    signed char unknown_1d6d_;
+    signed char coOpActionRow_1d6d_;
     unsigned char unknown_1d6e_[4];
     unsigned short flags_1d72_;
     unsigned char unknown_1d74_[5];
@@ -86,7 +86,7 @@ extern int data_ov000_02184294[3];
 // USA: func_ov000_0217e558
 extern "C" ARM void func_ov000_0217e558(Struct_ov000_0217e558* arg0, int arg1, int arg2) {
     arg0->flags_1d72_ |= 0x100;
-    arg0->unknown_1d6d_ = GetCursorIndex_0205d794(&arg0->windowManager_188_.unknown_0_);
+    arg0->coOpActionRow_1d6d_ = GetCursorIndex_0205d794(&arg0->windowManager_188_.unknown_0_);
     SetTextWindowVisible_0205def8(&arg0->windowManager_188_.unknown1_0_, 1, 0x18);
     SetTextWindowPalette_0205deb4(&arg0->windowManager_188_.unknown2_0_, 0x18, 0);
     GameState* var0 = GameState::GetInstance();
@@ -94,7 +94,7 @@ extern "C" ARM void func_ov000_0217e558(Struct_ov000_0217e558* arg0, int arg1, i
     if (func_ov017_021b8468(PTR3718(var1))->unknown_7712_ != -1 || !IsBattleMenuConfirmPressed_ov000_0217c594(arg0, 5)) return;
     arg0->confirmDelayCount_956_ = 0;
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-    if ((unsigned short)arg0->unknown_10_[arg0->unknown_1d6d_] == 0) {
+    if ((unsigned short)arg0->unknown_10_[arg0->coOpActionRow_1d6d_] == 0) {
         arg0->windowStackTop_1d68_++;
         arg0->unknown_1d60_[arg0->windowStackTop_1d68_] = 100;
         Struct_ov000_0217e558_3* var2 = (Struct_ov000_0217e558_3*)GetParty_02010828(var0);
@@ -112,7 +112,7 @@ extern "C" ARM void func_ov000_0217e558(Struct_ov000_0217e558* arg0, int arg1, i
     } else {
         ActionTables_02108e10* var6 = GetActionTables_020797dc();
         if (!var6) return;
-        Struct_ov000_0217e558_4* var7 = FindActionData_02079e2c((char*)var6, arg0->unknown_10_[arg0->unknown_1d6d_]);
+        Struct_ov000_0217e558_4* var7 = FindActionData_02079e2c((char*)var6, arg0->unknown_10_[arg0->coOpActionRow_1d6d_]);
         if (!var7) return;
         StartCoOpDeGraceTargetSelection_ov000_02175b54(arg0);
         GameState* var8 = GameState::GetInstance();

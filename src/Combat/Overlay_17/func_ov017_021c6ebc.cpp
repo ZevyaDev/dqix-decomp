@@ -23,10 +23,10 @@ struct ModifiableCombatStats_020886dc_2;
 extern "C" void SetFourceType_02088818(struct ModifiableCombatStats_020886dc_2* stats, unsigned short fourceType);
 
 struct Struct_ov017_021c6ebc {
-    unsigned short unknown_0_0_ : 2;
-    unsigned short unknown_0_2_ : 4;
-    unsigned short unknown_0_6_ : 3;
-    unsigned short unknown_1_1_ : 3;
+    unsigned short poisonType_0_0_ : 2;
+    unsigned short inactiveCause_0_2_ : 4;
+    unsigned short dazzleType_0_6_ : 3;
+    unsigned short fourceType_1_1_ : 3;
     unsigned short : 4;
 };
 
@@ -65,16 +65,16 @@ extern "C" ARM void func_ov017_021c6ebc(int arg0, struct Struct_ov017_021c6ebc_2
         return;
     }
     struct Struct_ov017_021c6ebc* var3;
-    unsigned char var4 = arg1->statusFields_8_.unknown_0_0_;
+    unsigned char var4 = arg1->statusFields_8_.poisonType_0_0_;
     var3 = (struct Struct_ov017_021c6ebc*)((unsigned char*)var2->currentStats_ + 0x22);
-    var3->unknown_0_0_ = var4;
-    unsigned char var5 = arg1->statusFields_8_.unknown_0_2_;
+    var3->poisonType_0_0_ = var4;
+    unsigned char var5 = arg1->statusFields_8_.inactiveCause_0_2_;
     var3 = (struct Struct_ov017_021c6ebc*)((unsigned char*)var2->currentStats_ + 0x22);
-    var3->unknown_0_2_ = var5;
-    unsigned char var6 = arg1->statusFields_8_.unknown_0_6_;
+    var3->inactiveCause_0_2_ = var5;
+    unsigned char var6 = arg1->statusFields_8_.dazzleType_0_6_;
     var3 = (struct Struct_ov017_021c6ebc*)((unsigned char*)var2->currentStats_ + 0x22);
-    var3->unknown_0_6_ = var6;
-    unsigned char var7 = arg1->statusFields_8_.unknown_1_1_;
+    var3->dazzleType_0_6_ = var6;
+    unsigned char var7 = arg1->statusFields_8_.fourceType_1_1_;
     SetFourceType_02088818((struct ModifiableCombatStats_020886dc_2*)var2->currentStats_, var7);
     *((unsigned char*)var2->currentStats_ + 0x24) = arg1->tensionStage_a_;
     *(unsigned short*)((unsigned char*)var2->currentStats_ + 4) = arg1->maxHP_c_;

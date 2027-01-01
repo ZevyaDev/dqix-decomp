@@ -212,7 +212,7 @@ extern "C" ARM void StartMessage_0204500c(struct MessageWindow_02021b84* window,
     if (var9 > 0) {
         char var11[0x80] = {};
         char var12[0x80] = {};
-        var10.unknown_0_ = var11;
+        var10.pSingularText_0_ = var11;
         var10.pPluralText_4_ = var12;
         func_020dcf7c(var9, &var10);
         window->unknown_18_ = &var10;

@@ -8,7 +8,7 @@ struct Struct_0204e3e0_2 {
     short height_aa_;
     char unknown_ac_[4];
     short textX_b0_;
-    short unknown_b2_;
+    short textY_b2_;
     char unknown_b4_[2];
     short lineHeight_b6_;
 };
@@ -64,13 +64,13 @@ extern "C" ARM short func_0204e3e0(Struct_0204e3e0_2* arg0, char* arg1, int arg2
     if (var12 == 0) return 0;
 
     var3 = arg0->textX_b0_;
-    var4 = arg0->unknown_b2_;
+    var4 = arg0->textY_b2_;
     var7 = 0;
     var0 = 0;
     var8 = 0;
     var10 = arg0->lineHeight_b6_;
     var1 = arg0->textX_b0_;
-    var2 = arg0->unknown_b2_;
+    var2 = arg0->textY_b2_;
     var5 = 0xff;
 
     while (*var12 != 0) {
@@ -131,7 +131,7 @@ extern "C" ARM short func_0204e3e0(Struct_0204e3e0_2* arg0, char* arg1, int arg2
                     if (var3 < var1) var3 = var1;
                     if (var4 < var2) var4 = var2;
                     var1 = arg0->textX_b0_;
-                    var2 = var0 + arg0->unknown_b2_;
+                    var2 = var0 + arg0->textY_b2_;
                 }
             } else if (ParseTextTag_0204fc40(arg0, &var13, gRightAlignTag_020f02e7, var14, 1)) {
                 if (var3 < var1) var3 = var1;
@@ -183,13 +183,13 @@ extern "C" ARM short func_0204e3e0(Struct_0204e3e0_2* arg0, char* arg1, int arg2
         if (arg0->height_aa_ < var26) arg0->height_aa_ = var26;
     }
     if (arg3) {
-        var2 -= arg0->unknown_b2_;
+        var2 -= arg0->textY_b2_;
         if ((arg0->height_aa_ << 3) - var2 < 7) arg0->height_aa_ = arg0->height_aa_ + 1;
-        arg0->unknown_b2_ = ((arg0->height_aa_ << 3) - var2) >> 1;
+        arg0->textY_b2_ = ((arg0->height_aa_ << 3) - var2) >> 1;
     }
     if (var7) {
-        arg0->unknown_b2_ = arg0->unknown_b2_ + var0;
-        if (arg3) arg0->unknown_b2_ = arg0->unknown_b2_ - 1;
+        arg0->textY_b2_ = arg0->textY_b2_ + var0;
+        if (arg3) arg0->textY_b2_ = arg0->textY_b2_ - 1;
     }
     arg0->characterDataSize_a4_ = (arg0->width_a8_ * arg0->height_aa_) << 5;
     return var8;

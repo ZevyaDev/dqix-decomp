@@ -4,12 +4,12 @@
 #include "NitroSDK/Interrupts.h"
 
 struct Struct_020d03fc {
-    int unknown_0_;
+    int result_0_;
     unsigned int unknown_4_;
     unsigned int unknown_8_;
-    unsigned int unknown_c_;
-    unsigned int unknown_10_;
-    unsigned int unknown_14_;
+    unsigned int source_c_;
+    unsigned int destination_10_;
+    unsigned int length_14_;
     unsigned char unknown_18_[8];
     unsigned int unknown_20_;
 };
@@ -78,29 +78,29 @@ extern "C" ARM void func_020d03fc(Struct_020d03fc_2* arg0) {
     }
     do {
         const unsigned int var4 = var3 < arg0->writeLength_24_ ? var3 : arg0->writeLength_24_;
-        arg0->pSharedData_0_->unknown_14_ = var4;
+        arg0->pSharedData_0_->length_14_ = var4;
         if (inline_020d03fc(arg0)) {
             arg0->flags_120_ &= ~0x40;
-            arg0->pSharedData_0_->unknown_0_ = 7;
+            arg0->pSharedData_0_->result_0_ = 7;
             break;
         }
         switch (var1) {
         case 0:
             InvalidateDataCacheRange(arg0->unknown_12c_, var4);
-            arg0->pSharedData_0_->unknown_c_ = arg0->cartridgeReadOffset_1c_;
-            arg0->pSharedData_0_->unknown_10_ = (unsigned int)arg0->unknown_12c_;
+            arg0->pSharedData_0_->source_c_ = arg0->cartridgeReadOffset_1c_;
+            arg0->pSharedData_0_->destination_10_ = (unsigned int)arg0->unknown_12c_;
             break;
         case 1:
         case 2:
             VectorizedInvertedMemcpy((const void*)arg0->cartridgeReadOffset_1c_, arg0->unknown_12c_, var4);
             CleanInvalidateCacheRange((const void*)(arg0->unknown_12c_), var4);
             DrainWriteBuffer();
-            arg0->pSharedData_0_->unknown_c_ = (unsigned int)arg0->unknown_12c_;
-            arg0->pSharedData_0_->unknown_10_ = arg0->writeDst_20_;
+            arg0->pSharedData_0_->source_c_ = (unsigned int)arg0->unknown_12c_;
+            arg0->pSharedData_0_->destination_10_ = arg0->writeDst_20_;
             break;
         case 3:
-            arg0->pSharedData_0_->unknown_c_ = arg0->cartridgeReadOffset_1c_;
-            arg0->pSharedData_0_->unknown_10_ = arg0->writeDst_20_;
+            arg0->pSharedData_0_->source_c_ = arg0->cartridgeReadOffset_1c_;
+            arg0->pSharedData_0_->destination_10_ = arg0->writeDst_20_;
             break;
         }
         if (!func_020d0fc4(arg0, var0, var2)) break;

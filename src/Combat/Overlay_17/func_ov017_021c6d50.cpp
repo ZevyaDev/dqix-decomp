@@ -18,8 +18,8 @@ extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, in
 struct Struct_ov017_021c6d50 {
     unsigned short unknown_0_0_ : 2;
     unsigned short unknown_0_2_ : 4;
-    unsigned short unknown_0_6_ : 3;
-    unsigned short unknown_1_1_ : 3;
+    unsigned short dazzleType_0_6_ : 3;
+    unsigned short fourceType_1_1_ : 3;
     unsigned short : 4;
 };
 
@@ -45,8 +45,8 @@ static inline struct Struct_ov017_021c6d50* inline_ov017_021c6d50_5(GameObject* 
 }
 static inline unsigned char inline_ov017_021c6d50(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return inline_ov017_021c6d50_5(arg0)->unknown_0_0_; }
 static inline unsigned char inline_ov017_021c6d50_2(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return inline_ov017_021c6d50_5(arg0)->unknown_0_2_; }
-static inline unsigned char inline_ov017_021c6d50_3(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return inline_ov017_021c6d50_5(arg0)->unknown_0_6_; }
-static inline unsigned char inline_ov017_021c6d50_4(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return inline_ov017_021c6d50_5(arg0)->unknown_1_1_; }
+static inline unsigned char inline_ov017_021c6d50_3(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return inline_ov017_021c6d50_5(arg0)->dazzleType_0_6_; }
+static inline unsigned char inline_ov017_021c6d50_4(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return inline_ov017_021c6d50_5(arg0)->fourceType_1_1_; }
 
 // USA: func_ov017_021c6d50
 extern "C" ARM void func_ov017_021c6d50() {
@@ -76,8 +76,8 @@ extern "C" ARM void func_ov017_021c6d50() {
         var5->memberIndex_2_ = (unsigned short)var6;
         var5->statusFields_4_.unknown_0_0_ = inline_ov017_021c6d50(var7);
         var5->statusFields_4_.unknown_0_2_ = inline_ov017_021c6d50_2(var7);
-        var5->statusFields_4_.unknown_0_6_ = inline_ov017_021c6d50_3(var7);
-        var5->statusFields_4_.unknown_1_1_ = inline_ov017_021c6d50_4(var7);
+        var5->statusFields_4_.dazzleType_0_6_ = inline_ov017_021c6d50_3(var7);
+        var5->statusFields_4_.fourceType_1_1_ = inline_ov017_021c6d50_4(var7);
         var5->tensionStage_6_ = *((unsigned char*)var7->currentStats_ + 0x24);
         var5->maxHP_8_ = var7->baseStats_->primaryStats.maxHP;
         var5->maxMP_a_ = var7->baseStats_->primaryStats.maxMP;

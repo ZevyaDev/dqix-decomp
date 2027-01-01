@@ -5,7 +5,7 @@ typedef void (*Type_020d42e0)(void* arg);
 struct Struct_020d424c_2
 {
     void* unknown_0_;
-    void* unknown_4_;
+    void* pStatus_4_;
     unsigned long* unknown_8_;
     unsigned long* unknown_c_;
     unsigned long* unknown_10_;

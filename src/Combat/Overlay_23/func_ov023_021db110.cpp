@@ -9,8 +9,8 @@ extern "C" int abs(int arg0);
 struct Struct_ov023_021db110 {
     short unknown_0_;
     short unknown_2_;
-    short unknown_4_;
-    short unknown_6_;
+    short x_4_;
+    short y_6_;
 };
 
 struct Struct_ov023_021db110_2 {
@@ -47,14 +47,14 @@ extern "C" ARM void func_ov023_021db110(struct Struct_ov023_021db110_2* arg0) {
             if (rand() % 5 != 0) continue;
 
             var3->unknown_0_ = var3->unknown_2_;
-            var3->unknown_4_ = (short)(rand() % 50);
-            var3->unknown_6_ = (short)(rand() % 15);
+            var3->x_4_ = (short)(rand() % 50);
+            var3->y_6_ = (short)(rand() % 15);
 
             for (int var4 = 0; var4 < 3; var4++) {
                 if (var2 == var4) continue;
                 if (arg0->sparkles_0_[var4].unknown_0_ <= 0) continue;
-                if (abs(var3->unknown_4_ - arg0->sparkles_0_[var4].unknown_4_) > 12) continue;
-                if (abs(var3->unknown_6_ - arg0->sparkles_0_[var4].unknown_6_) <= 12) {
+                if (abs(var3->x_4_ - arg0->sparkles_0_[var4].x_4_) > 12) continue;
+                if (abs(var3->y_6_ - arg0->sparkles_0_[var4].y_6_) <= 12) {
                     var3->unknown_0_ = 0;
                     break;
                 }

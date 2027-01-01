@@ -8,19 +8,19 @@ struct Struct_0209a97c_2 {
     int listEntryCounts_51c_[16];
 };
 struct Struct_0209a97c {
-    struct Struct_0209a97c_2* unknown_0_;
+    struct Struct_0209a97c_2* pBlock_0_;
 };
 
 // USA: AppendSpellTableListEntry_0209a97c
 extern "C" ARM void AppendSpellTableListEntry_0209a97c(struct Struct_0209a97c* table, int listIndex, struct Struct_0209a7bc* entry) {
-    struct Struct_0209a97c_2* block = table->unknown_0_;
+    struct Struct_0209a97c_2* block = table->pBlock_0_;
     int count;
     if (block == NULL) return;
     count = block->listEntryCounts_51c_[listIndex];
     if (count >= 0x14) return;
     block->listEntryCounts_51c_[listIndex]++;
     {
-        struct Struct_0209a7bc* listEntry = &table->unknown_0_->listEntries_10c_[listIndex].entries_0_[count];
+        struct Struct_0209a7bc* listEntry = &table->pBlock_0_->listEntries_10c_[listIndex].entries_0_[count];
         listEntry->spellId_0_ = entry->spellId_0_;
         listEntry->requiredLevel_2_ = entry->requiredLevel_2_;
     }

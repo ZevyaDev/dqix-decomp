@@ -183,7 +183,7 @@ struct Struct_02066a6c_5 {
 };
 
 struct Struct_02066cc0 {
-    short unknown_0_;
+    short x_0_;
     short y_2_;
 };
 
@@ -1480,7 +1480,7 @@ extern "C" ARM void DrawSpeakerName_02066a6c(Struct_02066a6c_5* window, int isTe
 
 extern "C" ARM void GetWindowFramePosition_02066cc0(struct Struct_02066a6c_2* frame, short* x, short* y) {
     if (frame->pFrameRect_440_ != NULL) {
-        *x = frame->pFrameRect_440_->unknown_0_;
+        *x = frame->pFrameRect_440_->x_0_;
         *y = frame->pFrameRect_440_->y_2_;
     }
 }

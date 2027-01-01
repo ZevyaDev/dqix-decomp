@@ -16,9 +16,9 @@ struct Struct_ov017_021c6534 {
 
 struct Struct_ov017_021c6534_2 {
     unsigned short fieldMonsterId_0_;
-    unsigned short unknown_2_[3];
+    unsigned short monsterIds_2_[3];
     unsigned char unknown_8_[3];
-    Struct_ov017_021c6534 unknown_b_[3];
+    Struct_ov017_021c6534 enemyCounts_b_[3];
     unsigned char monsterKindCount_e_;
 };
 
@@ -35,9 +35,9 @@ struct Struct_ov017_021c6534_4 {
 };
 
 struct Struct_ov017_021c6534_5 {
-    unsigned short unknown_0_;
+    unsigned short monsterId_0_;
     unsigned char unknown_2_[0xa - 0x2];
-    unsigned char unknown_a_0_ : 4;
+    unsigned char enemyCount_a_0_ : 4;
     unsigned char aliveEnemyCount_a_4_ : 4;
     unsigned char unknown_b_;
     unsigned char unknown_c_[0x18 - 0x0c];
@@ -74,25 +74,25 @@ extern "C" ARM void func_ov017_021c6534(int arg0, Struct_ov017_021c6534_3* arg1,
     Struct_ov017_021c6534_6* var4 = (Struct_ov017_021c6534_6*)((char*)var2 + 0x1b0 + 0x8000);
     unsigned char var5[3];
     unsigned char var6[3];
-    var5[0] = var3->unknown_b_[0].enemyCount_0_0_;
-    var5[1] = var3->unknown_b_[1].enemyCount_0_0_;
-    var5[2] = var3->unknown_b_[2].enemyCount_0_0_;
-    var6[0] = var3->unknown_b_[0].aliveEnemyCount_0_4_;
-    var6[1] = var3->unknown_b_[1].aliveEnemyCount_0_4_;
-    var6[2] = var3->unknown_b_[2].aliveEnemyCount_0_4_;
+    var5[0] = var3->enemyCounts_b_[0].enemyCount_0_0_;
+    var5[1] = var3->enemyCounts_b_[1].enemyCount_0_0_;
+    var5[2] = var3->enemyCounts_b_[2].enemyCount_0_0_;
+    var6[0] = var3->enemyCounts_b_[0].aliveEnemyCount_0_4_;
+    var6[1] = var3->enemyCounts_b_[1].aliveEnemyCount_0_4_;
+    var6[2] = var3->enemyCounts_b_[2].aliveEnemyCount_0_4_;
 
     int var7 = 0;
     int var8 = 0;
     int var9 = 0;
     for (int var10 = 0; var10 < 3; var10++) {
         Struct_ov017_021c6534_5* var11 = &var4->enemyGroups_4_[var10];
-        var11->unknown_0_ = var3->unknown_2_[var10];
+        var11->monsterId_0_ = var3->monsterIds_2_[var10];
         var11->unknown_b_ = var3->unknown_8_[var10];
-        var11->unknown_a_0_ = var5[var10];
+        var11->enemyCount_a_0_ = var5[var10];
         var11->aliveEnemyCount_a_4_ = var6[var10];
-        if (var11->unknown_0_ != 0) {
+        if (var11->monsterId_0_ != 0) {
             var7++;
-            var8 += var11->unknown_a_0_;
+            var8 += var11->enemyCount_a_0_;
             var9 += var11->aliveEnemyCount_a_4_;
         }
     }

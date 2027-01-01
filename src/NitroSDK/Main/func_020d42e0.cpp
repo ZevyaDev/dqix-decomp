@@ -32,7 +32,7 @@ struct Struct_020d424c
 struct Struct_020d424c_2
 {
     void* unknown_0_;
-    Struct_020d424c* unknown_4_;
+    Struct_020d424c* pStatus_4_;
     unsigned long* unknown_8_;
     unsigned long* unknown_c_;
     unsigned long* unknown_10_;
@@ -159,7 +159,7 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
         return;
     InvalidateDataCacheRange(var1->unknown_10_, 0x100);
     if (!var1->unknown_16_)
-        InvalidateDataCacheRange(var1->unknown_4_, sizeof(Struct_020d424c));
+        InvalidateDataCacheRange(var1->pStatus_4_, sizeof(Struct_020d424c));
     if ((unsigned long)var0 != (unsigned long)var1->unknown_10_)
         InvalidateDataCacheRange(var0, 0x100);
     if (var0->unknown_0_ >= 0x2c)
@@ -178,7 +178,7 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
             {
                 var2->pCallbackData_1c_ = var1->receiveCallbackData_10c_[var2->receiverIndex_6_];
                 var2->connectedMask_22_ = var1->connectedMask_14c_;
-                InvalidateDataCacheRange(var2->pReceiveBuffer_8_, var1->unknown_4_->unknown_72_);
+                InvalidateDataCacheRange(var2->pReceiveBuffer_8_, var1->pStatus_4_->unknown_72_);
                 var1->receiveCallbacks_cc_[var2->receiverIndex_6_](var2);
             }
         }
@@ -196,7 +196,7 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
         {
             Struct_020d42e0_5* const var4 = (Struct_020d42e0_5*)var0;
             if ((var4->unknown_4_ == 11 || var4->unknown_4_ == 12) && var4->unknown_2_ == 0)
-                InvalidateDataCacheRange(var4->unknown_8_, var1->unknown_4_->unknown_72_);
+                InvalidateDataCacheRange(var4->unknown_8_, var1->pStatus_4_->unknown_72_);
         }
         if (var0->unknown_0_ == 2 && var0->unknown_2_ == 0)
         {

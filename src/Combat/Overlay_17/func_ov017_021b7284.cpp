@@ -185,10 +185,10 @@ extern "C" void SendBattleMemberJoin_ov017_021ca2a0(int protagonistObjectIndex, 
 struct Struct_ov017_021b7284_10 {
     unsigned short battleId_0_;
     unsigned short battleZoneId_2_;
-    unsigned char unknown_4_;
+    unsigned char protagonistObjectIndex_4_;
     unsigned char isShipEncounter_5_;
     short encounterGroupId_6_;
-    unsigned char unknown_8_;
+    unsigned char surpriseSide_8_;
     unsigned char unknown_9_;
     unsigned short scriptedBattleId_a_;
     unsigned char timeOfDayIndex_c_;
@@ -354,12 +354,12 @@ done:
                     battleManager->unknown_4c_ = 1;
                     battleManager->state_6b4_ = 2;
                 } else {
-                    startNotice.unknown_4_ = battleManager->protagonistObjectIndex_22_;
+                    startNotice.protagonistObjectIndex_4_ = battleManager->protagonistObjectIndex_22_;
                     startNotice.battleId_0_ = battleManager->battleId_24_;
                     startNotice.battleZoneId_2_ = GetBattleZoneId_0204bd7c(groundAttributes);
                     startNotice.isShipEncounter_5_ = battleManager->isShipEncounter_42_;
                     startNotice.encounterGroupId_6_ = battleManager->encounterGroupId_44_;
-                    startNotice.unknown_8_ = battleManager->surpriseSide_51_;
+                    startNotice.surpriseSide_8_ = battleManager->surpriseSide_51_;
                     startNotice.unknown_9_ = battleManager->unknown_48_ != 0;
                     startNotice.scriptedBattleId_a_ = battleManager->scriptedBattleId_28_;
                     startNotice.timeOfDayIndex_c_ = battleManager->timeOfDayIndex_21_;

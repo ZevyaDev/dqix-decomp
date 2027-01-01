@@ -20,10 +20,10 @@ struct Struct_0200eca0 {
 };
 
 struct Struct_0200eca0_3 {
-    int unknown_0_;
+    int caughtObjectOffset_0_;
     const char* pAcceptedType_4_;
-    int unknown_8_;
-    int unknown_c_;
+    int catchBlockOffset_8_;
+    int catchRecordOffset_c_;
 };
 
 extern "C" void* FindUnwindInfo_0200dad4(unsigned int, Struct_0200eca0*);
@@ -52,9 +52,9 @@ extern "C" ARM void func_0200eca0(Struct_0200eca0_2* arg0) {
     }
     unsigned char* var2 = FindMatchingCatchAction_0200ea68(arg0, &var0, &var1);
     var1.pAcceptedType_4_ = (const char*)(var2[1] | var2[2] << 8 | var2[3] << 16 | var2[4] << 24);
-    void* var3 = ReadUnsignedVariableLengthInt_0200d9e4(var2 + 5, &var1.unknown_8_);
-    ReadSignedVariableLengthInt_0200d958(var3, &var1.unknown_c_);
+    void* var3 = ReadUnsignedVariableLengthInt_0200d9e4(var2 + 5, &var1.catchBlockOffset_8_);
+    ReadSignedVariableLengthInt_0200d958(var3, &var1.catchRecordOffset_c_);
     UnwindStackToAction_0200df80(arg0, &var0, var2);
-    FillCatchRecord_0200ec44(arg0, var1.unknown_c_, var1.unknown_0_);
-    RestoreRegistersAndJump_0200f2ec(arg0, &var0, var0.pFunctionStart_0_ + var1.unknown_8_);
+    FillCatchRecord_0200ec44(arg0, var1.catchRecordOffset_c_, var1.caughtObjectOffset_0_);
+    RestoreRegistersAndJump_0200f2ec(arg0, &var0, var0.pFunctionStart_0_ + var1.catchBlockOffset_8_);
 }

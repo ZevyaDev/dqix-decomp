@@ -44,18 +44,18 @@ extern struct Struct_ov004_02171024 gItemNounBuffers_ov004_02171024;
 
 struct Struct_ov004_02167b78_2 {
     char unknown_0_;
-    short unknown_2_;
-    short unknown_4_;
+    short neededCount_2_;
+    short ownedCount_4_;
     short handedInCount_6_;
-    int unknown_8_;
+    int nextRewardIndex_8_;
 };
 
 // USA: func_ov004_02167b78
 extern "C" ARM int func_ov004_02167b78(void* arg0, struct Struct_ov004_02170010_2* arg1) {
     struct Struct_ov004_02167b78_2 var0;
-    GetMiniMedalProgress_ov004_0216794c(&var0.handedInCount_6_, &var0.unknown_4_, &var0.unknown_2_, &var0.unknown_0_, &var0.unknown_8_);
+    GetMiniMedalProgress_ov004_0216794c(&var0.handedInCount_6_, &var0.ownedCount_4_, &var0.neededCount_2_, &var0.unknown_0_, &var0.nextRewardIndex_8_);
 
-    int var1 = (short)(var0.handedInCount_6_ + var0.unknown_4_);
+    int var1 = (short)(var0.handedInCount_6_ + var0.ownedCount_4_);
     if (var1 > 0x50) var1 = 0x50;
 
     void* var2 = (void*)GetMessageWindow_020421a0();
@@ -73,13 +73,13 @@ extern "C" ARM int func_ov004_02167b78(void* arg0, struct Struct_ov004_02170010_
 #endif
 
     SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var2, 0, var0.handedInCount_6_);
-    SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var2, 1, var0.unknown_4_);
-    SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var2, 2, var0.unknown_2_);
+    SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var2, 1, var0.ownedCount_4_);
+    SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var2, 2, var0.neededCount_2_);
     SetMessageNumber_020465c0((struct MessageWindow_020465c0*)var2, 3, var1);
 
     if (var4 != 0) {
         if (arg1 == 0) {
-            int var5 = var0.unknown_8_;
+            int var5 = var0.nextRewardIndex_8_;
             if (var5 >= 0) {
                 arg1 = &gMiniMedalRewards_ov004_02170010[var5];
             }

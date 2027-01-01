@@ -14,23 +14,23 @@ extern "C" ARM void ResetMonsterRewards_ov014_021845d4(struct Struct_ov014_02184
 extern "C" ARM void ClearMonsterInfoTable_02096fb0(void* monsterInfoTable);
 
 struct Struct_ov014_021844c4_2 {
-	unsigned char unknown_0_0_ : 1;
+	unsigned char isTurningBack_0_0_ : 1;
 	unsigned char unknown_0_1_ : 1;
 	unsigned char unknown_0_2_ : 1;
-	unsigned char unknown_0_3_ : 1;
+	unsigned char isFirstMonsterLoading_0_3_ : 1;
 	unsigned char unknown_0_4_ : 4;
 };
 
 struct Struct_ov014_021844c4_3 {
 	int pBGFileBuffers_0_;
-	int unknown_4_;
-	int unknown_8_;
+	int pSpriteSet_4_;
+	int pButtonIcons_8_;
 	char unknown_c_[0x10];
 	char unknown_1c_[0x1e];
 	char unknown_3a_[2];
-	int unknown_3c_;
-	int unknown_40_;
-	int unknown_44_;
+	int pAllocators_3c_;
+	int pModelObject_40_;
+	int pCamera_44_;
 	int pMonsterListItem_48_;
 	int pPreviousMonsterListItem_4c_;
 	int pMonsterListEntry_50_;
@@ -62,13 +62,13 @@ struct Struct_ov014_021844c4_3 {
 extern "C" ARM void func_ov014_021844c4(struct Struct_ov014_021844c4_3* arg0) {
 	*(int*)((char*)&data_ov014_02189800 + 0xc) = 0;
 	arg0->pBGFileBuffers_0_ = 0;
-	arg0->unknown_4_ = 0;
-	arg0->unknown_8_ = 0;
+	arg0->pSpriteSet_4_ = 0;
+	arg0->pButtonIcons_8_ = 0;
 	ClearMonsterInfoTable_02096fb0(arg0->unknown_c_);
 	ClearMonsterHaunts_ov014_02188bd0((struct Struct_ov014_021844c4*)arg0->unknown_1c_);
-	arg0->unknown_3c_ = 0;
-	arg0->unknown_40_ = 0;
-	arg0->unknown_44_ = 0;
+	arg0->pAllocators_3c_ = 0;
+	arg0->pModelObject_40_ = 0;
+	arg0->pCamera_44_ = 0;
 	arg0->pMonsterListItem_48_ = 0;
 	arg0->pPreviousMonsterListItem_4c_ = 0;
 	arg0->pMonsterListEntry_50_ = 0;
@@ -88,11 +88,11 @@ extern "C" ARM void func_ov014_021844c4(struct Struct_ov014_021844c4_3* arg0) {
 	arg0->step_7f_ = 0;
 	arg0->textPage_80_ = 0;
 	arg0->flags_81_ = 0;
-	arg0->stateFlags_82_.unknown_0_0_ = 0;
+	arg0->stateFlags_82_.isTurningBack_0_0_ = 0;
 	arg0->stateFlags_82_.unknown_0_1_ = 0;
 	arg0->stateFlags_82_.unknown_0_2_ = 0;
 	arg0->stateFlags_82_.unknown_0_4_ = 0;
-	arg0->stateFlags_82_.unknown_0_3_ = 0;
+	arg0->stateFlags_82_.isFirstMonsterLoading_0_3_ = 0;
 	for (int var0 = 0; var0 < 5; var0++) {
 		arg0->loadTaskIds_86_[var0] = -1;
 	}

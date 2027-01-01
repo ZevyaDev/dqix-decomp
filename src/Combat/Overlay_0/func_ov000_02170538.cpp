@@ -34,7 +34,7 @@ extern "C" void __clear(void* arg0, int arg1);
 struct Struct_ov000_02170538_2 {
     char unknown_0_[0x10];
     signed char unknown_10_[8];
-    signed char unknown_18_;
+    signed char windowStackTop_18_;
     char unknown_19_[0x1c - 0x19];
     signed char commandType_1c_;
     signed char enemyTargetSlot_1d_;
@@ -48,8 +48,8 @@ struct Struct_ov000_02170538_2 {
     char unknown_2f_[0x3c - 0x2f];
     int savedStatusFlags_3c_;
     char unknown_40_[0x44 - 0x40];
-    int unknown_44_;
-    int unknown_48_;
+    int x_44_;
+    int y_48_;
     int memberIndex_4c_;
     struct Struct_0203c1c8 commandText_50_;
     struct Struct_0203c1c8 nameText_68_;
@@ -83,21 +83,21 @@ extern "C" ARM void func_ov000_02170538(struct Struct_ov000_02170538_2* arg0, in
     if (!IsPanelShown_ov000_0217f5dc(arg0)) return;
     int var0 = GetHPLevel_ov000_02170c7c(arg0);
     if (arg0->flags_24_ & 4) {
-        int var1[2] = { arg0->unknown_44_ + 0x25, arg0->unknown_44_ + 0x26 };
-        int var2[2] = { arg0->unknown_48_ + 0xb, arg0->unknown_48_ + 0xb };
+        int var1[2] = { arg0->x_44_ + 0x25, arg0->x_44_ + 0x26 };
+        int var2[2] = { arg0->y_48_ + 0xb, arg0->y_48_ + 0xb };
         struct Struct_ov000_02170538 var3 = data_ov000_021832f4.unknown_7c_;
         var3.unknown_0_[0] = var0;
         DrawPanelSpriteText_ov000_021704d8(&arg0->nameText_68_, var1, var2, var3.unknown_0_);
         return;
     }
-    int var4[2] = { arg0->unknown_44_ + RG(0x28, 0x2f) + arg1, arg0->unknown_44_ + 0x30 + arg1 };
-    int var5[2] = { arg0->unknown_48_ + 8 + arg2, arg0->unknown_48_ + 8 + arg2 };
+    int var4[2] = { arg0->x_44_ + RG(0x28, 0x2f) + arg1, arg0->x_44_ + 0x30 + arg1 };
+    int var5[2] = { arg0->y_48_ + 8 + arg2, arg0->y_48_ + 8 + arg2 };
     struct Struct_ov000_02170538 var6 = data_ov000_021832f4.unknown_84_;
     var6.unknown_0_[0] = var0;
     DrawPanelSpriteText_ov000_021704d8(&arg0->nameText_68_, var4, var5, var6.unknown_0_);
-    if (arg0->unknown_10_[arg0->unknown_18_] == 0x67) return;
-    int var7[2] = { arg0->unknown_44_ + 0xb3 + arg1, arg0->unknown_44_ + 0xb4 + arg1 };
-    int var8[2][2] = { { arg0->unknown_48_ + 0xf + arg2, arg0->unknown_48_ + 0xf + arg2 }, { arg0->unknown_48_ + 8 + arg2, arg0->unknown_48_ + 8 + arg2 } };
+    if (arg0->unknown_10_[arg0->windowStackTop_18_] == 0x67) return;
+    int var7[2] = { arg0->x_44_ + 0xb3 + arg1, arg0->x_44_ + 0xb4 + arg1 };
+    int var8[2][2] = { { arg0->y_48_ + 0xf + arg2, arg0->y_48_ + 0xf + arg2 }, { arg0->y_48_ + 8 + arg2, arg0->y_48_ + 8 + arg2 } };
     int var9 = 1;
     unsigned int var10 = arg0->savedStatusFlags_3c_ & 0x80019;
     unsigned int var11 = arg0->statusFlags_28_ & 0x80019;
@@ -129,10 +129,10 @@ extern "C" ARM void func_ov000_02170538(struct Struct_ov000_02170538_2* arg0, in
         arg0->actionId_26_ = 0;
     }
     int var14 = 3;
-    if (arg0->unknown_10_[arg0->unknown_18_] != 0x66) var14 = 0;
+    if (arg0->unknown_10_[arg0->windowStackTop_18_] != 0x66) var14 = 0;
     if (arg0->actionId_26_ == 3) var9 = 0;
     if (arg0->commandType_1c_ == 6) var9 = 0;
-    if (arg0->unknown_10_[arg0->unknown_18_] < 0x64) {
+    if (arg0->unknown_10_[arg0->windowStackTop_18_] < 0x64) {
         if (arg0->isInParty_87_) {
             var9 = 0;
         } else {

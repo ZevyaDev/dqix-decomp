@@ -31,7 +31,7 @@ struct Struct_ov000_021735d0_3 {
     unsigned char unknown_1d60_[8];
     signed char windowStackTop_1d68_;
     char unknown_1d69_[4];
-    unsigned char unknown_1d6d_;
+    unsigned char coOpActionRow_1d6d_;
     char unknown_1d6e_[0x13];
     unsigned char unknown_1d81_;
 };
@@ -80,7 +80,7 @@ extern "C" ARM void func_ov000_02175808(Struct_ov000_021735d0_3* arg0) {
         if (var11) var11->unknown_10_[var11->windowStackTop_18_] = 13;
     }
     CloseTextWindows_0205d6a0(&arg0->windowManager_188_, 1);
-    arg0->unknown_1d6d_ = 0;
+    arg0->coOpActionRow_1d6d_ = 0;
     ++arg0->windowStackTop_1d68_;
     arg0->unknown_1d60_[arg0->windowStackTop_1d68_] = 0x17;
     int var12 = GetSelectedMemberPanel_ov000_0217f8c0(arg0);

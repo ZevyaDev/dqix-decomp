@@ -23,14 +23,14 @@ struct Struct_ov017_021c44d8 {
 
 struct Struct_ov017_021c44d8_2 {
     char unknown_0_[0x14];
-    unsigned char unknown_14_0_ : 1;
-    unsigned char unknown_14_1_ : 3;
-    unsigned char unknown_14_4_ : 4;
-    unsigned char unknown_15_0_ : 4;
+    unsigned char gender_14_0_ : 1;
+    unsigned char skinColor_14_1_ : 3;
+    unsigned char eyeColor_14_4_ : 4;
+    unsigned char hairColor_15_0_ : 4;
     unsigned char unknown_15_4_ : 4;
     short unknown_16_;
-    short unknown_18_;
-    short unknown_1a_;
+    short widthScale_18_;
+    short heightScale_1a_;
 };
 
 // USA: func_ov017_021c44d8
@@ -49,11 +49,11 @@ extern "C" ARM void func_ov017_021c44d8(int arg0, struct Struct_ov017_021c44d8* 
     struct Struct_ov017_021c44d8_2* var4 = (struct Struct_ov017_021c44d8_2*)GetAppearance_02052e2c((struct Struct_02052e2c*)var3);
     if (!var4) return;
 
-    var4->unknown_15_0_ = arg1->hairColor_5_;
-    var4->unknown_14_4_ = arg1->eyeColor_6_;
-    var4->unknown_14_1_ = arg1->skinColor_7_;
-    var4->unknown_14_0_ = arg1->gender_8_;
+    var4->hairColor_15_0_ = arg1->hairColor_5_;
+    var4->eyeColor_14_4_ = arg1->eyeColor_6_;
+    var4->skinColor_14_1_ = arg1->skinColor_7_;
+    var4->gender_14_0_ = arg1->gender_8_;
     var4->unknown_16_ = arg1->unknown_a_;
-    var4->unknown_18_ = arg1->widthScale_c_;
-    var4->unknown_1a_ = arg1->heightScale_e_;
+    var4->widthScale_18_ = arg1->widthScale_c_;
+    var4->heightScale_1a_ = arg1->heightScale_e_;
 }

@@ -12,9 +12,9 @@ extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, unsigned long long flags, int isCriticalHit);
 
 struct Struct_ov024_021dc0b8_3 {
-	unsigned int unknown_0_0_ : 10;
-	unsigned int unknown_1_2_ : 10;
-	unsigned int unknown_2_4_ : 10;
+	unsigned int firstMessageId_0_0_ : 10;
+	unsigned int secondMessageId_1_2_ : 10;
+	unsigned int thirdMessageId_2_4_ : 10;
 	unsigned int unknown_3_6_ : 2;
 };
 
@@ -47,7 +47,7 @@ extern "C" ARM void* func_ov024_021dc0b8(struct Struct_ov024_021dc0b8_2* arg0, i
 	if (arg6 != 0) {
 		var2 = ApplyActionAddedEffect_ov024_021e4b14(arg0, arg1, arg2, arg3, 1);
 		if (var2 != 0) {
-			var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.unknown_2_4_, arg3->resultMessageIds_24_.unknown_0_0_);
+			var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.thirdMessageId_2_4_, arg3->resultMessageIds_24_.firstMessageId_0_0_);
 			void* var5 = GetParty_02010828(GameState::GetInstance());
 			if (var3 && IsInParty_02086ef0((Party_02048150*)var5, arg1) && arg3->id_4_0_ == 0xa9) {
 				IncrementQuestBattleCounter_ov000_0215a8d4((unsigned char*)arg0->pBattle_10_, 5);
@@ -59,7 +59,7 @@ extern "C" ARM void* func_ov024_021dc0b8(struct Struct_ov024_021dc0b8_2* arg0, i
 	if (!var4) {
 		var1 = SelectInactiveMessage_ov024_021e9018(arg0, arg2, arg3->inactiveCause_32_, 0);
 		if (var1 == 0) {
-			var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.unknown_1_2_, arg3->resultMessageIds_24_.unknown_2_4_);
+			var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
 		}
 	}
 	if (arg3->id_4_0_ == 0x20f) var1 = 0;

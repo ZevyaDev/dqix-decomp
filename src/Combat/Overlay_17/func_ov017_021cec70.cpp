@@ -24,7 +24,7 @@ struct Struct_ov017_021cec70 {
     unsigned char operation_4_;
     signed char entryIndex_5_;
     char unknown_6_[2];
-    struct Struct_020e3b44 unknown_8_;
+    struct Struct_020e3b44 syncEntry_8_;
 };
 
 // USA: func_ov017_021cec70
@@ -36,25 +36,25 @@ extern "C" ARM void func_ov017_021cec70(int arg0, struct Struct_ov017_021cec70* 
     if (var1 != 0) {
         switch (var2) {
         case 0:
-            AddEventSyncPlayer_020e39d4(var0, arg0, arg1->unknown_8_.type_4_, arg1->unknown_8_.eventId_0_);
+            AddEventSyncPlayer_020e39d4(var0, arg0, arg1->syncEntry_8_.type_4_, arg1->syncEntry_8_.eventId_0_);
             break;
         case 1:
-            MarkEventSyncPlayerFinished_020e3a50(var0, arg0, arg1->unknown_8_.type_4_, arg1->unknown_8_.eventId_0_);
+            MarkEventSyncPlayerFinished_020e3a50(var0, arg0, arg1->syncEntry_8_.type_4_, arg1->syncEntry_8_.eventId_0_);
             break;
         case 2:
-            AddEventSyncEntry_020e392c(var0, arg1->unknown_8_.type_4_, arg1->unknown_8_.eventId_0_);
+            AddEventSyncEntry_020e392c(var0, arg1->syncEntry_8_.type_4_, arg1->syncEntry_8_.eventId_0_);
             break;
         case 3:
-            func_ov017_021cebcc(3, arg1->unknown_8_.type_4_, arg1->unknown_8_.eventId_0_);
+            func_ov017_021cebcc(3, arg1->syncEntry_8_.type_4_, arg1->syncEntry_8_.eventId_0_);
             break;
         }
     } else {
         if (var2 != 3) return;
         signed char var3 = arg1->entryIndex_5_;
         if (var3 < 0) {
-            RemoveEventSyncEntry_020e3994(var0, arg1->unknown_8_.type_4_, arg1->unknown_8_.eventId_0_);
+            RemoveEventSyncEntry_020e3994(var0, arg1->syncEntry_8_.type_4_, arg1->syncEntry_8_.eventId_0_);
             return;
         }
-        SetEventSyncEntry_020e3b44((struct Struct_020e3b44*)var0, var3, arg1->unknown_8_);
+        SetEventSyncEntry_020e3b44((struct Struct_020e3b44*)var0, var3, arg1->syncEntry_8_);
     }
 }

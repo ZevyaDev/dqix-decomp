@@ -3,8 +3,8 @@ typedef void (*Type_ov031_022128fc_2)(void*);
 struct Struct_ov031_02290fbc {
     int unknown_0_;
     int unknown_4_;
-    Type_ov031_022128fc unknown_8_;
-    Type_ov031_022128fc_2 unknown_c_;
+    Type_ov031_022128fc pAllocate_8_;
+    Type_ov031_022128fc_2 pFree_c_;
     int unknown_10_;
     int unknown_14_;
     void* pStack_18_;
@@ -18,8 +18,8 @@ extern "C" int StartHTTPWorker_ov031_02240338(int, int);
 
 // USA: func_ov031_0223fcd4
 extern "C" int func_ov031_0223fcd4(Type_ov031_022128fc arg0, Type_ov031_022128fc_2 arg1, int arg2) {
-    gHTTPWorkerState_ov031_02290fbc.unknown_8_ = arg0;
-    gHTTPWorkerState_ov031_02290fbc.unknown_c_ = arg1;
+    gHTTPWorkerState_ov031_02290fbc.pAllocate_8_ = arg0;
+    gHTTPWorkerState_ov031_02290fbc.pFree_c_ = arg1;
     gHTTPWorkerState_ov031_02290fbc.unknown_4_ = 0;
     gHTTPWorkerState_ov031_02290fbc.unknown_1c_ = 0;
     gHTTPWorkerState_ov031_02290fbc.unknown_20_ = 0;
@@ -31,7 +31,7 @@ extern "C" int func_ov031_0223fcd4(Type_ov031_022128fc arg0, Type_ov031_022128fc
         return 0;
     default: break;
     }
-    void* var0 = gHTTPWorkerState_ov031_02290fbc.unknown_8_(0x2000, 8);
+    void* var0 = gHTTPWorkerState_ov031_02290fbc.pAllocate_8_(0x2000, 8);
     gHTTPWorkerState_ov031_02290fbc.pStack_18_ = var0;
     if (!var0) {
         gHTTPWorkerState_ov031_02290fbc.unknown_4_ = 1;
@@ -43,7 +43,7 @@ extern "C" int func_ov031_0223fcd4(Type_ov031_022128fc arg0, Type_ov031_022128fc
         return 1;
     }
     gHTTPWorkerState_ov031_02290fbc.unknown_4_ = 9;
-    gHTTPWorkerState_ov031_02290fbc.unknown_c_(gHTTPWorkerState_ov031_02290fbc.pStack_18_);
+    gHTTPWorkerState_ov031_02290fbc.pFree_c_(gHTTPWorkerState_ov031_02290fbc.pStack_18_);
     func_ov031_0224030c();
     return 0;
 }

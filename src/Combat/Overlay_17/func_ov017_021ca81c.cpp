@@ -40,10 +40,10 @@ struct Struct_ov017_021ca81c_3 {
 
 struct Struct_ov017_021ca81c_4 {
     char unknown_0_[0x28];
-    short unknown_28_;
-    short unknown_2a_;
-    short unknown_2c_;
-    short unknown_2e_;
+    short enthrallerIndex_28_;
+    short coveredCombatantIndex_2a_;
+    short coveringCombatantIndex_2c_;
+    short rageTargetIndex_2e_;
 };
 
 struct Struct_ov017_021ca81c_5 {
@@ -83,10 +83,10 @@ extern "C" ARM void func_ov017_021ca81c(struct Struct_ov017_021ca81c_3* arg0) {
             var9->fieldMonsterId_0_ = *(unsigned short*)(var1 + 8);
             var9->combatantIndex_2_ = (unsigned short)(var4->unknown_2_[var6] + 0xc0);
             memcpy(&var9->buffStages_4_, (char*)var8 + 0x58, 4);
-            var9->enthrallerIndex_8_ = var8->unknown_28_;
-            var9->whippingBoyTargetIndex_a_ = var8->unknown_2a_;
-            var9->whippingBoyUserIndex_c_ = var8->unknown_2c_;
-            var9->rageTargetIndex_e_ = var8->unknown_2e_;
+            var9->enthrallerIndex_8_ = var8->enthrallerIndex_28_;
+            var9->whippingBoyTargetIndex_a_ = var8->coveredCombatantIndex_2a_;
+            var9->whippingBoyUserIndex_c_ = var8->coveringCombatantIndex_2c_;
+            var9->rageTargetIndex_e_ = var8->rageTargetIndex_2e_;
             QueueOutgoingPacket_0205e330(var2, &var5, 0);
         }
     }

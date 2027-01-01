@@ -11,7 +11,7 @@ struct Struct_ov031_022309b4 {
 struct Struct_ov031_02290ca0_21 {
     unsigned char cursorItem_0_;
     unsigned char unknown_1_;
-    unsigned char unknown_2_;
+    unsigned char cursorRow_2_;
     unsigned char unknown_3_;
     unsigned short scrollY_4_;
     unsigned short unknown_6_;
@@ -40,11 +40,11 @@ extern "C" ARM void func_ov031_022309b4(int arg0) {
     switch (var2) {
     case 0:
         if (arg0 == 1) gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_ = 11;
-        else if (arg0 == 3) gConnectionSettingsPage_ov031_02290ca0.unknown_2_++;
+        else if (arg0 == 3) gConnectionSettingsPage_ov031_02290ca0.cursorRow_2_++;
         else var1 = 2;
         break;
     case 10:
-        if (arg0 == 1) gConnectionSettingsPage_ov031_02290ca0.unknown_2_--;
+        if (arg0 == 1) gConnectionSettingsPage_ov031_02290ca0.cursorRow_2_--;
         else if (arg0 == 3) gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_ = gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_42_;
         else var1 = 2;
         break;
@@ -56,7 +56,7 @@ extern "C" ARM void func_ov031_022309b4(int arg0) {
             return;
         } else if (arg0 == 3) {
             gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_ = 0;
-            gConnectionSettingsPage_ov031_02290ca0.unknown_2_ = 0;
+            gConnectionSettingsPage_ov031_02290ca0.cursorRow_2_ = 0;
             gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ = 0;
             DrawConnectionSettingsRows_ov031_0222f9ec();
             SetScrollBarThumbOffset_ov031_022351f8(0);
@@ -67,7 +67,7 @@ extern "C" ARM void func_ov031_022309b4(int arg0) {
         gConnectionSettingsPage_ov031_02290ca0.pWork_8_->unknown_42_ = var2;
         if (arg0 == 1) {
             gConnectionSettingsPage_ov031_02290ca0.cursorItem_0_ = 10;
-            gConnectionSettingsPage_ov031_02290ca0.unknown_2_ = 3;
+            gConnectionSettingsPage_ov031_02290ca0.cursorRow_2_ = 3;
             gConnectionSettingsPage_ov031_02290ca0.scrollY_4_ = 0x91;
             DrawConnectionSettingsRows_ov031_0222f9ec();
             SetScrollBarThumbOffset_ov031_022351f8(0x37);
@@ -84,16 +84,16 @@ extern "C" ARM void func_ov031_022309b4(int arg0) {
         break;
     default:
         if (arg0 == 1) {
-            if (gConnectionSettingsPage_ov031_02290ca0.unknown_2_ != 0) {
-                gConnectionSettingsPage_ov031_02290ca0.unknown_2_--;
+            if (gConnectionSettingsPage_ov031_02290ca0.cursorRow_2_ != 0) {
+                gConnectionSettingsPage_ov031_02290ca0.cursorRow_2_--;
                 break;
             }
             PlayWifiSetupSoundEffect_ov031_02236878(0x13);
             gConnectionSettingsPage_ov031_02290ca0.pWork_8_->pRowScrollTask_38_ = (int)AddTask_ov031_0223e218(0, (void*)func_ov031_0223060c, 0, 0x78);
             return;
         } else if (arg0 == 3) {
-            if (gConnectionSettingsPage_ov031_02290ca0.unknown_2_ < 3) {
-                gConnectionSettingsPage_ov031_02290ca0.unknown_2_++;
+            if (gConnectionSettingsPage_ov031_02290ca0.cursorRow_2_ < 3) {
+                gConnectionSettingsPage_ov031_02290ca0.cursorRow_2_++;
                 break;
             }
             PlayWifiSetupSoundEffect_ov031_02236878(0x13);

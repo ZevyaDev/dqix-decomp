@@ -14,15 +14,15 @@ struct Struct_021e12cc {
 
 struct Struct_ov023_021e1410 {
     char unknown_0_[4];
-    struct Struct_021e12cc* unknown_4_;
-    short unknown_8_;
-    short unknown_a_;
+    struct Struct_021e12cc* pEntries_4_;
+    short entryCount_8_;
+    short capacity_a_;
 };
 
 // USA: func_ov023_021e1410
 extern "C" ARM void func_ov023_021e1410(Struct_ov023_021e1410* arg0, struct Struct_021e12cc* arg1) {
-    if (arg0->unknown_a_ <= arg0->unknown_8_) return;
-    struct Struct_021e12cc* var0 = &arg0->unknown_4_[arg0->unknown_8_];
+    if (arg0->capacity_a_ <= arg0->entryCount_8_) return;
+    struct Struct_021e12cc* var0 = &arg0->pEntries_4_[arg0->entryCount_8_];
     var0->pNext_0_ = arg1->pNext_0_;
     var0->pItemData_4_ = arg1->pItemData_4_;
     var0->itemId_8_ = arg1->itemId_8_;
@@ -30,5 +30,5 @@ extern "C" ARM void func_ov023_021e1410(Struct_ov023_021e1410* arg0, struct Stru
     var0->nameSortIndex_c_ = arg1->nameSortIndex_c_;
     *(unsigned char*)((char*)var0 + 0xe) = *(unsigned char*)((char*)arg1 + 0xe);
     var0->subcategory_f_ = arg1->subcategory_f_;
-    arg0->unknown_8_ = arg0->unknown_8_ + 1;
+    arg0->entryCount_8_ = arg0->entryCount_8_ + 1;
 }

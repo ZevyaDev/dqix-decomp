@@ -1,12 +1,12 @@
 #include <globaldefs.h>
 
 struct Struct_0201a300_5 {
-    unsigned char unknown_0_;
+    unsigned char nodeCapacity_0_;
     unsigned char linkCapacity_1_;
     unsigned char nodeCount_2_;
     unsigned char linkCount_3_;
     int pNodes_4_;
-    int unknown_8_;
+    int pLinks_8_;
     int unknown_c_;
     int unknown_10_;
     int unknown_14_;
@@ -21,12 +21,12 @@ struct Struct_0201a300_5 {
 // USA: ResetNodeGraph_020280b0
 extern "C" ARM void ResetNodeGraph_020280b0(struct Struct_0201a300_5* graph) {
     graph->unknown_1c_ = 0;
-    graph->unknown_0_ = 0;
+    graph->nodeCapacity_0_ = 0;
     graph->linkCapacity_1_ = 0;
     graph->nodeCount_2_ = 0;
     graph->linkCount_3_ = 0;
     graph->pNodes_4_ = 0;
-    graph->unknown_8_ = 0;
+    graph->pLinks_8_ = 0;
     graph->unknown_c_ = 0;
     graph->unknown_10_ = 0;
     graph->unknown_14_ = 0;

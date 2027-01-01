@@ -50,7 +50,7 @@ struct Struct_01ffd34c_5 {
 };
 
 struct Struct_02110a4c {
-    Struct_020bc8d0 unknown_0_;
+    Struct_020bc8d0 soundStream_0_;
     NitroVM machine_5c_;
     unsigned int unknown_a4_;
     Struct_01ffd34c_5 unknown_a8_;
@@ -70,14 +70,14 @@ struct Struct_02110a4c {
     unsigned char playerChannelCount_124_;
     unsigned char unknown_125_;
     unsigned char unknown_126_[6];
-    void* unknown_12c_;
+    void* pBuffer_12c_;
     unsigned int bufferSize_130_;
     void* unknown_134_;
     void* unknown_138_;
     void* unknown_13c_;
     void* unknown_140_;
     int unknown_144_;
-    int unknown_148_;
+    int playerIndex_148_;
     void* unknown_14c_;
     int unknown_150_;
     int unknown_154_;
@@ -107,7 +107,7 @@ struct Struct_021103e0 {
 struct Struct_021103b0 {
     int unknown_0_;
     void* unknown_4_;
-    unsigned char* unknown_8_;
+    unsigned char* pReadBuffer_8_;
 };
 
 extern Struct_021103b0 gStreamPlayerState_021103b0;
@@ -136,15 +136,15 @@ extern "C" ARM void func_020be9e8(void* arg0, void* arg1)
     for (var2 = 0; var2 < 8; var2++)
         gFreeStreamBufferRequests_021103bc.InsertAtEnd((SignedAllocatorHeader*)&data_021103e0[var2].unknown_0_);
     ZeroInitializeMutex(&gNibbleDecodeBufferMutex_021103c8);
-    gStreamPlayerState_021103b0.unknown_8_ = data_02111020;
+    gStreamPlayerState_021103b0.pReadBuffer_8_ = data_02111020;
     for (var0 = 0; var0 < 4; ++var0) {
         var1 = &data_02110a4c[var0];
         var1->unknown_110_0_ = 0;
         NitroVM_Initialize(&var1->machine_5c_);
-        func_020bc8d0(&var1->unknown_0_);
-        var1->unknown_148_ = var0;
+        func_020bc8d0(&var1->soundStream_0_);
+        var1->playerIndex_148_ = var0;
         var1->playerChannelCount_124_ = 0;
-        var1->unknown_12c_ = NULL;
+        var1->pBuffer_12c_ = NULL;
         var1->bufferSize_130_ = 0;
         var1->unknown_120_ = 0;
     }

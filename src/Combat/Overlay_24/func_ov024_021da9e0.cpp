@@ -27,7 +27,7 @@ struct Struct_ov024_021da9e0_8 {
     struct Struct_ov024_021da9e0_7 unknown_28_;
 };
 
-struct Struct_ov024_021da9e0_9 { int unknown_0_; struct Struct_ov024_021da9e0_9* unknown_4_; };
+struct Struct_ov024_021da9e0_9 { int unknown_0_; struct Struct_ov024_021da9e0_9* pNext_4_; };
 
 struct Struct_ov024_021da9e0_10 {
     unsigned long long resultFlags_0_;
@@ -150,7 +150,7 @@ extern "C" ARM struct Struct_ov024_021da9e0_10* ApplyDamageEffect_ov024_021da9e0
                                 ((unsigned char*)arg0->pBattle_10_)[0x8e02]++;
                             }
                             struct Struct_ov024_021da9e0_9** var13 = &var11->pMessages_8_;
-                            while (*var13) var13 = &(*var13)->unknown_4_;
+                            while (*var13) var13 = &(*var13)->pNext_4_;
                             *var13 = var12;
                             var11->messageCount_1f_ += var9->messageCount_1f_;
                             var9->pMessages_8_ = 0;

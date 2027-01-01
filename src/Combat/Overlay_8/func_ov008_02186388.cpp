@@ -147,7 +147,7 @@ struct Struct_ov000_02171ffc_2 {
 
 struct Struct_ov000_02179cdc_4 : GameObject {
     char unknown_13c_[REGION_LAYOUT(0x144, 0x150) - 0x13c];
-    Struct_ov000_02171ffc_2* unknown_150_;
+    Struct_ov000_02171ffc_2* pPartyMemberData_150_;
 };
 
 struct GameResources;
@@ -259,7 +259,7 @@ extern "C" ARM void ShowClearRecords_ov008_02186388(Struct_ov008_021842a0_2* bat
             LoadStringByIdFromFile_020727f8(&stringList, gCommentFileTablePath_ov008_0218b400, 1001, commentFilePath, 0);
             Struct_ov000_02179cdc_4* protagonist = (Struct_ov000_02179cdc_4*)GetPartyMemberBaseByIndex_0200ff1c(gameState, GetProtagonistObjectIndex_020100a8(gameState));
             ResetStringList_020727d8((StringList_020727d8*)&stringList);
-            unsigned char gender = protagonist->unknown_150_->gender_49c_0_;
+            unsigned char gender = protagonist->pPartyMemberData_150_->gender_49c_0_;
             LoadStringByIdFromFile_020727f8(&stringList, commentFilePath, CLEAR_TITLE, commentText, gender);
 #else
             char* gp2Path = battleRecords->unknown_b8_;
@@ -281,7 +281,7 @@ extern "C" ARM void ShowClearRecords_ov008_02186388(Struct_ov008_021842a0_2* bat
             {
                 Struct_ov000_02179cdc_4* protagonist = (Struct_ov000_02179cdc_4*)GetPartyMemberBaseByIndex_0200ff1c(gameState, GetProtagonistObjectIndex_020100a8(gameState));
                 ResetStringList_020727d8((StringList_020727d8*)&stringList);
-                unsigned char gender = protagonist->unknown_150_->gender_49c_0_;
+                unsigned char gender = protagonist->pPartyMemberData_150_->gender_49c_0_;
                 LoadStringById_02072928(&stringList, (Struct_02013fb4*)scriptData, scriptSize, CLEAR_TITLE, commentText, gender);
             }
             BackgroundLoader::RemoveLockGlobal();

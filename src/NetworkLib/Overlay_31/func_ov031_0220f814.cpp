@@ -14,10 +14,10 @@ struct Struct_ov031_0220f814 {
 struct Struct_ov031_0220f814_2 {
     unsigned int messageSize_0_;
     unsigned int signature_4_;
-    unsigned int unknown_8_;
+    unsigned int messageType_8_;
     int unknown_c_;
     int unknown_10_;
-    int unknown_14_;
+    int dataLength_14_;
 
 };
 extern Struct_ov031_0220f814* gDataTransferWorker_ov031_0224e580;
@@ -34,10 +34,10 @@ extern "C" ARM void func_ov031_0220f814() {
     var1->messageSize_0_ = 0x18;
     var1->signature_4_ = 0x44535359;
     Struct_ov031_0220f814* var2 = gDataTransferWorker_ov031_0224e580;
-    var1->unknown_8_ = 0xdb;
+    var1->messageType_8_ = 0xdb;
     var1->unknown_c_ = var2->pCurrentRequest_24_->unknown_4_;
     var1->unknown_10_ = var2->pCurrentRequest_24_->unknown_10_;
-    var1->unknown_14_ = var2->pCurrentRequest_24_->unknown_14_;
+    var1->dataLength_14_ = var2->pCurrentRequest_24_->unknown_14_;
     if (BeginDataTransferRequest_ov031_0220fe44(func_ov031_0220f770)) {
         if (SendDataTransferMessage_ov031_0220ff18(var0)) {
             WaitForDataTransferReply_ov031_0220fea0();
