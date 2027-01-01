@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_020709c8;
-extern "C" int func_020709c8(struct Struct_020709c8* arg0);
+extern "C" int GetMonsterBattleDataMonsterId_020709c8(struct Struct_020709c8* battleData);
 
 struct Struct_02070b6c_4;
 struct Struct_02070b6c_3;
@@ -10,5 +10,5 @@ extern "C" struct Struct_02070b6c_4* BinarySearchMonsterBattleDataTable_02070e60
 
 // USA: FindMonsterBattleData_02070fd0
 extern "C" ARM struct Struct_02070b6c_4* FindMonsterBattleData_02070fd0(struct Struct_02070b6c_3* table, int monsterId) {
-    return BinarySearchMonsterBattleDataTable_02070e60(table, monsterId, (Type_02070e60)func_020709c8);
+    return BinarySearchMonsterBattleDataTable_02070e60(table, monsterId, (Type_02070e60)GetMonsterBattleDataMonsterId_020709c8);
 }

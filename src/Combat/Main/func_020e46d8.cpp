@@ -7,10 +7,10 @@ struct Struct_020e46d8 {
     int unknown_4_;
 };
 
-// USA: func_020e46d8
-extern "C" ARM int func_020e46d8(int arg0, struct Struct_020e46d8* arg1) {
-    if (arg1->pSingularText_0_ != 0) {
-        return arg0 + sprintf(arg0, arg1->pSingularText_0_);
+// USA: AppendSingularName_020e46d8
+extern "C" ARM int AppendSingularName_020e46d8(int outText, struct Struct_020e46d8* noun) {
+    if (noun->pSingularText_0_ != 0) {
+        return outText + sprintf(outText, noun->pSingularText_0_);
     }
-    return arg0;
+    return outText;
 }

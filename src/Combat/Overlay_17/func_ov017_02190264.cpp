@@ -82,7 +82,7 @@ extern "C" ARM void RemovePartyMember_ov017_02190264(GameResources* gameResource
             if (zoneId) *zoneId = 0;
         }
         if (IsPerformingGesture_020535c8((signed char*)partyMemberBase)) StopGesture_020531f0(partyMemberBase);
-        strcpy(gameResources->unknown_435c_[memberIndex], (char*)partyMemberBase->baseStats_);
+        strcpy(gameResources->storedNames_435c_[memberIndex], (char*)partyMemberBase->baseStats_);
         short* modelMemory = ((Struct_ov017_02190264*)partyMemberBase)->pModelMemory_154_;
         if (modelMemory) ClearModelMemoryMemberIndex_020545ac(modelMemory);
         if (!GetRequestedMovie_020115a8((GameState_02000c9c_12*)gameState)) {

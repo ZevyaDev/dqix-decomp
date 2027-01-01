@@ -6,11 +6,11 @@ extern "C" void* GetQuestBattleScript_0209dccc();
 struct Struct_0209d38c;
 extern "C" int GetDefeatRecordCount_0209fc84(struct Struct_0209d38c*, int);
 
-// USA: func_0209d38c
-extern "C" ARM int func_0209d38c(char* arg0) {
-    void* var0 = GetQuestBattleScript_0209dccc();
-    if (var0 == NULL) return 0;
-    int var1 = GetDefeatRecordCount_0209fc84((struct Struct_0209d38c*)var0, GetScriptValueAsInt_ov017_021d60f4(arg0));
-    SetScriptRefInt_ov017_021d6134(arg0 + 8, var1);
+// USA: SetScriptRefToDefeatRecordCount_0209d38c
+extern "C" ARM int SetScriptRefToDefeatRecordCount_0209d38c(char* args) {
+    void* script = GetQuestBattleScript_0209dccc();
+    if (script == NULL) return 0;
+    int defeatRecordCount = GetDefeatRecordCount_0209fc84((struct Struct_0209d38c*)script, GetScriptValueAsInt_ov017_021d60f4(args));
+    SetScriptRefInt_ov017_021d6134(args + 8, defeatRecordCount);
     return 1;
 }

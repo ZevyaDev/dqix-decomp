@@ -14,44 +14,44 @@ int fix32ReduceAngle0To2Pi(int v);
 extern int gMapListZoneId_020ef2bc;
 extern int gMapListScriptContext_020fdc14;
 
-// USA: func_0201c5fc
-extern "C" ARM int func_0201c5fc(void* arg0) {
-    const Script::Parameter* var0 = static_cast<const Script::Parameter*>(arg0);
+// USA: RunSetMapListRecordCommand_0201c5fc
+extern "C" ARM int RunSetMapListRecordCommand_0201c5fc(void* params) {
+    const Script::Parameter* paramList = static_cast<const Script::Parameter*>(params);
 
-    if (gMapListZoneId_020ef2bc != var0[0].ToInt())
+    if (gMapListZoneId_020ef2bc != paramList[0].ToInt())
         return 1;
 
-    var0[1].ToInt();
+    paramList[1].ToInt();
 #if defined(jpn)
-    const char* var1 = var0[2].ToString();
-    strcpy(*(char**)((char*)&gMapListScriptContext_020fdc14 + 0x4) + 0x2a, var1);
+    const char* mapName = paramList[2].ToString();
+    strcpy(*(char**)((char*)&gMapListScriptContext_020fdc14 + 0x4) + 0x2a, mapName);
 #else
-    var0[2].ToString();
+    paramList[2].ToString();
 #endif
-    var0[3].ToInt();
-    var0[4].ToString();
-    var0[5].ToString();
-    var0[6].ToInt();
-    var0[7].ToString();
-    var0[8].ToInt();
-    var0[9].ToInt();
-    var0[10].ToInt();
+    paramList[3].ToInt();
+    paramList[4].ToString();
+    paramList[5].ToString();
+    paramList[6].ToInt();
+    paramList[7].ToString();
+    paramList[8].ToInt();
+    paramList[9].ToInt();
+    paramList[10].ToInt();
 
-    const char* var2 = var0[11].ToString();
-    if (var2 != NULL) {
-        strcpy(*(char**)((char*)&gMapListScriptContext_020fdc14 + 0x4), var2);
+    const char* lightingScriptName = paramList[11].ToString();
+    if (lightingScriptName != NULL) {
+        strcpy(*(char**)((char*)&gMapListScriptContext_020fdc14 + 0x4), lightingScriptName);
     }
 
-    var0[12].ToInt();
+    paramList[12].ToInt();
 
     *(unsigned short*)(*(char**)((char*)&gMapListScriptContext_020fdc14 + 0x4) + Enum_0201c5fc_52) =
-        (unsigned short)fix32ReduceAngle0To2Pi((int)(4096.0f * var0[13].ToFloat()));
+        (unsigned short)fix32ReduceAngle0To2Pi((int)(4096.0f * paramList[13].ToFloat()));
 
     *(int*)(*(char**)((char*)&gMapListScriptContext_020fdc14 + 0x4) + Enum_0201c5fc_56) =
-        (int)(4096.0f * var0[14].ToFloat());
+        (int)(4096.0f * paramList[14].ToFloat());
 
     *(int*)(*(char**)((char*)&gMapListScriptContext_020fdc14 + 0x4) + Enum_0201c5fc_60) =
-        (int)(4096.0f * var0[15].ToFloat());
+        (int)(4096.0f * paramList[15].ToFloat());
 
     return 1;
 }

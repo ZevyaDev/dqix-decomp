@@ -12,7 +12,7 @@ struct Struct_020bdce8 {
     Struct_020bdce8_2 entries_4_[1];
 };
 
-extern "C" Struct_020bdce8* func_020bd710(int arg0);
+extern "C" Struct_020bdce8* GetSoundLoadListRecord_020bd710(int loadListIndex);
 extern "C" int func_020bddec(int arg0, int arg1, int arg2, int arg3, int* arg4);
 extern "C" int func_020bde70(int arg0, int arg1, int arg2, int arg3, int* arg4);
 extern "C" int LoadSoundRecordWithLinkedFiles_020bded0(int recordIndex, int loadFlags, int heap, int isLoadedAddressStored, int* outLoadedAddress);
@@ -20,7 +20,7 @@ extern "C" int func_020be010(int, unsigned int, int, int, int*);
 
 // USA: func_020bdce8
 extern "C" ARM int func_020bdce8(int arg0, int arg1) {
-    Struct_020bdce8* var0 = func_020bd710(arg0);
+    Struct_020bdce8* var0 = GetSoundLoadListRecord_020bd710(arg0);
     if (var0 == 0) {
         return 1;
     }

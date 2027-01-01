@@ -7,10 +7,10 @@ struct Struct_020de334;
 extern "C" int func_020de334(struct Struct_020de334* arg0, int arg1, int arg2, int arg3);
 
 struct Struct_020de31c;
-extern "C" int func_020de31c(struct Struct_020de31c* arg0, int arg1);
+extern "C" int IsItemOfCategory_020de31c(struct Struct_020de31c* item, int category);
 
 struct Struct_020de36c;
-extern "C" int func_020de36c(struct Struct_020de36c* arg0, int arg1, int arg2, int arg3);
+extern "C" int IsItemOfCategoryAndSubcategory_020de36c(struct Struct_020de36c* item, int category, int lastCategory, int subcategory);
 
 // USA: GetItemCategoryFilter_020de3f4
 #pragma optimize_for_size off
@@ -61,12 +61,12 @@ extern "C" ARM void GetItemCategoryFilter_020de3f4(int isEquipment, int category
     } else {
         if (*subcategoryFilter == -1) {
             if (*lastCategory == -1) {
-                *itemFilter = (void*)&func_020de31c;
+                *itemFilter = (void*)&IsItemOfCategory_020de31c;
             } else {
                 *itemFilter = (void*)&func_020de34c;
             }
         } else {
-            *itemFilter = (void*)&func_020de36c;
+            *itemFilter = (void*)&IsItemOfCategoryAndSubcategory_020de36c;
         }
     }
 }

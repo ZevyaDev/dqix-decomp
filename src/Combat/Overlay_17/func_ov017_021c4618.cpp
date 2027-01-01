@@ -12,7 +12,7 @@ struct Struct_ov017_021c4618 {
     unsigned char unknown_0_;
     unsigned char unknown_1_[3];
     unsigned char memberIndex_4_;
-    char unknown_5_[15];
+    char name_5_[15];
 };
 
 struct Struct_ov017_021c4618_2 {
@@ -20,16 +20,16 @@ struct Struct_ov017_021c4618_2 {
     char* pBaseStats_134_;
 };
 
-extern "C" ARM void func_ov017_021c4618(int arg0, char* arg1, GameState* arg2, GameResources* arg3) {
-    Struct_ov017_021c4618* var0 = (Struct_ov017_021c4618*)arg1;
-    unsigned char var1 = var0->memberIndex_4_;
-    GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(arg2, var1);
-    if (var2 == NULL) return;
+extern "C" ARM void HandleMemberNamePacket_ov017_021c4618(int senderIndex, char* packet, GameState* gameState, GameResources* gameResources) {
+    Struct_ov017_021c4618* namePacket = (Struct_ov017_021c4618*)packet;
+    unsigned char memberIndex = namePacket->memberIndex_4_;
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (partyMember == NULL) return;
 #if defined(jpn)
-    sprintf(((Struct_ov017_021c4618_2*)var2)->pBaseStats_134_, &gStringFormat_020ef078, var0->unknown_5_);
-    strcpy(arg3->unknown_435c_[var1], var0->unknown_5_);
+    sprintf(((Struct_ov017_021c4618_2*)partyMember)->pBaseStats_134_, &gStringFormat_020ef078, namePacket->name_5_);
+    strcpy(gameResources->storedNames_435c_[memberIndex], namePacket->name_5_);
 #else
-    SetPartyMemberName_02052958((char*)var2, var0->unknown_5_, 1);
-    strcpy(arg3->unknown_435c_[var1], ((Struct_ov017_021c4618_2*)var2)->pBaseStats_134_);
+    SetPartyMemberName_02052958((char*)partyMember, namePacket->name_5_, 1);
+    strcpy(gameResources->storedNames_435c_[memberIndex], ((Struct_ov017_021c4618_2*)partyMember)->pBaseStats_134_);
 #endif
 }

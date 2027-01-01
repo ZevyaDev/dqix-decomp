@@ -29,7 +29,7 @@ extern "C" int GetMonsterBattleDataEntriesSize_02070af4(Struct_02070a30*);
 extern "C" int ForEachMonsterBattleData_02070b0c(Struct_02070b0c*, void (*)(Struct_02070b0c*, Struct_02070b0c_2*));
 extern "C" Struct_02070b6c_4* BinarySearchMonsterBattleDataTable_02070e60(Struct_02070b6c_3*, int, int (*)(Struct_02070b6c_4*));
 extern "C" Struct_02070b6c_5* CopyMonsterBattleData_02070ee0(Struct_02070b6c_5*, Struct_02070b6c_5*);
-extern "C" int func_020709c8(Struct_020709c8*);
+extern "C" int GetMonsterBattleDataMonsterId_020709c8(Struct_020709c8*);
 
 // USA: BuildMonsterBattleDataTable_02070b6c
 extern "C" ARM void BuildMonsterBattleDataTable_02070b6c(Struct_02070b6c_2* table, SafeAllocator* allocator, Struct_02070b6c_2* fileData, unsigned int fileSize, short* monsterIds, short monsterIdCount) {
@@ -51,7 +51,7 @@ extern "C" ARM void BuildMonsterBattleDataTable_02070b6c(Struct_02070b6c_2* tabl
     short* monsterIdCursor = monsterIds;
     int foundCount = 0;
     for (int idCount = monsterIdCount, i = 0; i < idCount; i++, monsterIdCursor++) {
-        if (BinarySearchMonsterBattleDataTable_02070e60((Struct_02070b6c_3*)&fileTable, *monsterIdCursor, (int (*)(Struct_02070b6c_4*))func_020709c8)) foundCount++;
+        if (BinarySearchMonsterBattleDataTable_02070e60((Struct_02070b6c_3*)&fileTable, *monsterIdCursor, (int (*)(Struct_02070b6c_4*))GetMonsterBattleDataMonsterId_020709c8)) foundCount++;
     }
     table->pEntries_4_ = (Struct_02070b6c*)allocator->Allocate(foundCount * sizeof(Struct_02070b6c));
     if (table->pEntries_4_) {
@@ -60,7 +60,7 @@ extern "C" ARM void BuildMonsterBattleDataTable_02070b6c(Struct_02070b6c_2* tabl
         monsterIdCursor = monsterIds;
         destination = table->pEntries_4_;
         for (int i = 0; i < monsterIdCount; i++, monsterIdCursor++) {
-            Struct_02070b6c* foundEntry = (Struct_02070b6c*)BinarySearchMonsterBattleDataTable_02070e60((Struct_02070b6c_3*)&fileTable, *monsterIdCursor, (int (*)(Struct_02070b6c_4*))func_020709c8);
+            Struct_02070b6c* foundEntry = (Struct_02070b6c*)BinarySearchMonsterBattleDataTable_02070e60((Struct_02070b6c_3*)&fileTable, *monsterIdCursor, (int (*)(Struct_02070b6c_4*))GetMonsterBattleDataMonsterId_020709c8);
             if (foundEntry) {
                 memcpy(destination, foundEntry, sizeof(*destination));
                 destination++;

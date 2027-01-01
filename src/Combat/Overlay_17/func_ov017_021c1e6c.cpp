@@ -58,7 +58,7 @@ struct Struct_ov017_021c1e6c_5 {
 struct Struct_ov017_021c1e6c_6 { char unknown_0_; unsigned char isFinished_1_; char unknown_2_[6]; short loadTaskId_8_; unsigned char step_a_, npcCompanionKind_b_; };
 extern "C" unsigned short* GetZone3D_02012fe4();
 extern "C" void ClearNPCCompanionTable_020d3c08(char*);
-extern "C" void func_020d3c84(Struct_020d3c28*, Struct_02013fb4*, int);
+extern "C" void RunNPCCompanionTableScript_020d3c84(Struct_020d3c28*, Struct_02013fb4*, int);
 extern "C" Struct_ov017_021c1e6c_7* func_020d3d90(Struct_020d3d90*, int);
 extern "C" void CreatePartyMemberObject_ov017_0218f064(GameResources*, int, int, int, int);
 extern "C" unsigned char FindFreeFollowerIndex_ov017_02191764(int, int);
@@ -112,7 +112,7 @@ extern "C" ARM void UpdateNPCCompanionLoadTask_ov017_021c1e6c(Struct_ov017_021c1
             if (tableFileData) {
                 Struct_020d3c28 companionTable;
                 ClearNPCCompanionTable_020d3c08((char*)&companionTable);
-                func_020d3c84(&companionTable, (Struct_02013fb4*)tableFileData, tableFileSize);
+                RunNPCCompanionTableScript_020d3c84(&companionTable, (Struct_02013fb4*)tableFileData, tableFileSize);
                 companionRecord = func_020d3d90((Struct_020d3d90*)&companionTable, task->npcCompanionKind_b_);
             }
         }

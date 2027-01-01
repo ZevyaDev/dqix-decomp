@@ -13,17 +13,17 @@ struct Struct_020d4fa4 {
 };
 
 
-// USA: func_020d4fa4
-extern "C" ARM int func_020d4fa4(int arg0, int arg1, int arg2, int arg3) {
-    int var0 = func_020d3dcc(arg0, arg2);
-    if (var0 != 0) {
-        return var0;
+// USA: InitAndStartWirelessDriver_020d4fa4
+extern "C" ARM int InitAndStartWirelessDriver_020d4fa4(int wirelessDriver, int callback, int dmaChannel, int arg3) {
+    int result = func_020d3dcc(wirelessDriver, dmaChannel);
+    if (result != 0) {
+        return result;
     }
-    SetWirelessCommandCallback_020d404c(0, arg1);
-    struct Struct_020d4fa4* var1 = (struct Struct_020d4fa4*)GetWirelessDriver_020d41d8();
-    var0 = SendWirelessCommand_020d40bc(0, 4, var1->unknown_0_, var1->pStatus_4_, var1->pReceivedMessageBuffer_10_, arg3);
-    if (var0 == 0) {
-        var0 = 2;
+    SetWirelessCommandCallback_020d404c(0, callback);
+    struct Struct_020d4fa4* driver = (struct Struct_020d4fa4*)GetWirelessDriver_020d41d8();
+    result = SendWirelessCommand_020d40bc(0, 4, driver->unknown_0_, driver->pStatus_4_, driver->pReceivedMessageBuffer_10_, arg3);
+    if (result == 0) {
+        result = 2;
     }
-    return var0;
+    return result;
 }

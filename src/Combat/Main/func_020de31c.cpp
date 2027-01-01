@@ -5,7 +5,7 @@ struct Struct_020de31c {
     unsigned int category_8_0_ : 4;
 };
 
-// USA: func_020de31c
-extern "C" ARM int func_020de31c(struct Struct_020de31c* arg0, int arg1) {
-    return arg0->category_8_0_ == arg1;
+// USA: IsItemOfCategory_020de31c
+extern "C" ARM int IsItemOfCategory_020de31c(struct Struct_020de31c* item, int category) {
+    return item->category_8_0_ == category;
 }

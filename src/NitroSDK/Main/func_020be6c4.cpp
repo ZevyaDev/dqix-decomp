@@ -2,7 +2,7 @@
 
 struct Struct_020bbf84_2;
 extern "C" void* GetCurrentSoundArchive_020bd444(void);
-extern "C" void* func_020bd648(int arg0);
+extern "C" void* GetSoundGroupRecord_020bd648(int groupIndex);
 extern "C" void SetSoundGroupMaxSlotCount_020bbf4c(int groupIndex, int maxSlotCount);
 extern "C" void func_020bbf6c(int arg0, void* arg1);
 extern "C" int func_020bbf84(int arg0, struct Struct_020bbf84_2* arg1, unsigned int arg2);
@@ -20,7 +20,7 @@ extern "C" ARM int func_020be6c4(struct Struct_020bbf84_2* arg0) {
     int var0 = 0;
     int var1 = 0;
     do {
-        struct Struct_020be6c4* var2 = (struct Struct_020be6c4*)func_020bd648(var1);
+        struct Struct_020be6c4* var2 = (struct Struct_020be6c4*)GetSoundGroupRecord_020bd648(var1);
         if (var2) {
             SetSoundGroupMaxSlotCount_020bbf4c(var1, var2->maxSlotCount_0_);
             func_020bbf6c(var1, (void*)(unsigned int)var2->unknown_2_);

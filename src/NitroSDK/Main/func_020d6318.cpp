@@ -65,7 +65,7 @@ struct WirelessRecordShare_020d5d34
     unsigned short unknown_81e_[1];
 };
 
-extern "C" void func_020d63f0(void* arg0);
+extern "C" void HandleWirelessRecordShareEvent_020d63f0(void* commandResult);
 extern "C" void func_020d651c(void* arg0);
 extern "C" Struct_020d424c_2* GetWirelessDriver_020d41d8();
 extern "C" unsigned short GetLocalConsoleIndex_020d46cc();
@@ -78,7 +78,7 @@ extern "C" ARM void func_020d6318(void* arg0)
     const Type_020d42e0 var2 = var0->receiveCallbacks_cc_[var1->receiverIndex_a_];
     WirelessRecordShare_020d5d34* const var3 = (WirelessRecordShare_020d5d34*)var0->receiveCallbackData_10c_[var1->receiverIndex_a_];
     unsigned short var4;
-    if (var2 != func_020d63f0 && var2 != func_020d651c)
+    if (var2 != HandleWirelessRecordShareEvent_020d63f0 && var2 != func_020d651c)
         return;
     if (var3 == NULL)
         return;

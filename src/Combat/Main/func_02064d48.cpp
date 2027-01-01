@@ -21,55 +21,55 @@ extern int gZoneNPCScriptContext_02108ce0;
 struct Struct_02064d48 {
     short npcId_0_;
     unsigned char npcType_2_;
-    unsigned char unknown_3_;
+    unsigned char textSoundType_3_;
 #if defined(jpn)
-    char unknown_4_[12];
+    char npcLabel_4_[12];
 #endif
-    char unknown1_4_[12];
+    char resourceName_4_[12];
     struct Struct_02064d48* pNext_10_;
 };
 
-// USA: func_02064d48
-extern "C" ARM int func_02064d48(const Script::Parameter* arg0) {
-    const Script::Parameter* var0 = arg0;
-    int var1 = var0[0].ToInt();
-    char* var2 = (char*)GetZone3D_02012fe4();
+// USA: RunAddNPCDataCommand_02064d48
+extern "C" ARM int RunAddNPCDataCommand_02064d48(const Script::Parameter* params) {
+    const Script::Parameter* paramList = params;
+    int npcId = paramList[0].ToInt();
+    char* zone = (char*)GetZone3D_02012fe4();
 
-    if (IsQuestersRestZone_020981e4((int)(var2 + Enum_02064d48_2112), *(unsigned short*)var2)) {
-        if (IsGuestNPCId_02098268((int)(var2 + Enum_02064d48_2112), var1)) {
+    if (IsQuestersRestZone_020981e4((int)(zone + Enum_02064d48_2112), *(unsigned short*)zone)) {
+        if (IsGuestNPCId_02098268((int)(zone + Enum_02064d48_2112), npcId)) {
             return 1;
         }
     }
 
-    if (FindNPCPlacement_0206db20(*(void**)((char*)&gZoneNPCScriptContext_02108ce0 + 4), var1) == NULL) {
+    if (FindNPCPlacement_0206db20(*(void**)((char*)&gZoneNPCScriptContext_02108ce0 + 4), npcId) == NULL) {
         return 1;
     }
 
-    Struct_02064d48* var3 = (Struct_02064d48*)(*(SafeAllocator**)((char*)&gZoneNPCScriptContext_02108ce0 + 0))->Allocate(Enum_02064d48_20);
-    if (var3 == NULL) {
+    Struct_02064d48* npcData = (Struct_02064d48*)(*(SafeAllocator**)((char*)&gZoneNPCScriptContext_02108ce0 + 0))->Allocate(Enum_02064d48_20);
+    if (npcData == NULL) {
         return 0;
     }
 
-    var3->npcId_0_ = (short)var1;
-    var3->npcType_2_ = (unsigned char)var0[1].ToInt();
+    npcData->npcId_0_ = (short)npcId;
+    npcData->npcType_2_ = (unsigned char)paramList[1].ToInt();
 
 #if defined(jpn)
-    const char* var4 = var0[2].ToString();
-    if (var4 != NULL) {
-        strcpy(var3->unknown_4_, var4);
+    const char* npcLabel = paramList[2].ToString();
+    if (npcLabel != NULL) {
+        strcpy(npcData->npcLabel_4_, npcLabel);
     }
 #else
-    var0[2].ToString();
+    paramList[2].ToString();
 #endif
-    const char* var5 = var0[3].ToString();
-    if (var5 != NULL) {
-        strcpy(var3->unknown1_4_, var5);
+    const char* resourceName = paramList[3].ToString();
+    if (resourceName != NULL) {
+        strcpy(npcData->resourceName_4_, resourceName);
     }
 
-    var3->unknown_3_ = (unsigned char)var0[4].ToInt();
+    npcData->textSoundType_3_ = (unsigned char)paramList[4].ToInt();
 
-    Struct_02064d48** var6 = *(Struct_02064d48***)((char*)&gZoneNPCScriptContext_02108ce0 + 8);
-    var3->pNext_10_ = *var6;
-    *var6 = var3;
+    Struct_02064d48** npcDataList = *(Struct_02064d48***)((char*)&gZoneNPCScriptContext_02108ce0 + 8);
+    npcData->pNext_10_ = *npcDataList;
+    *npcDataList = npcData;
     return 1;
 }

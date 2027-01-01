@@ -5,10 +5,10 @@
 struct Struct_0201c1c8;
 extern "C" void AllocateWorldMapEntries_02027b10(void* subScreenDisplay, int capacity);
 
-// USA: func_0201f390
-extern "C" ARM int func_0201f390(Script::Parameter* arg0) {
-    const Script::Parameter* var0 = arg0;
-    int var1 = var0[0].ToInt();
-    AllocateWorldMapEntries_02027b10(data_020fdc4c.pSubScreenDisplay_10_, var1);
+// USA: RunAllocateWorldMapEntriesCommand_0201f390
+extern "C" ARM int RunAllocateWorldMapEntriesCommand_0201f390(Script::Parameter* params) {
+    const Script::Parameter* paramList = params;
+    int capacity = paramList[0].ToInt();
+    AllocateWorldMapEntries_02027b10(data_020fdc4c.pSubScreenDisplay_10_, capacity);
     return 1;
 }

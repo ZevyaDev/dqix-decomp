@@ -10,15 +10,15 @@ extern "C" void AddBMDJTextureFileName_0201f308(Struct_0201f308*, char*, SafeAll
 struct Struct_020fdc40_6 {
     int unknown_0_;
     SafeAllocator* pAllocator_4_;
-    Struct_0201f308* unknown_8_;
+    Struct_0201f308* pBMDJData_8_;
 };
 extern Struct_020fdc40_6 gBMDJScriptContext_020fdc40;
 
-// USA: func_0201eff0
-extern "C" ARM int func_0201eff0(Struct_0201c3a4* arg0) {
-    char* var0 = (char*)(void*)((Script::Parameter*)arg0)->ToString();
-    if (var0 != NULL) {
-        AddBMDJTextureFileName_0201f308(gBMDJScriptContext_020fdc40.unknown_8_, var0, gBMDJScriptContext_020fdc40.pAllocator_4_);
+// USA: RunAddBMDJTextureFileNameCommand_0201eff0
+extern "C" ARM int RunAddBMDJTextureFileNameCommand_0201eff0(Struct_0201c3a4* params) {
+    char* textureFileName = (char*)(void*)((Script::Parameter*)params)->ToString();
+    if (textureFileName != NULL) {
+        AddBMDJTextureFileName_0201f308(gBMDJScriptContext_020fdc40.pBMDJData_8_, textureFileName, gBMDJScriptContext_020fdc40.pAllocator_4_);
     }
     return 1;
 }

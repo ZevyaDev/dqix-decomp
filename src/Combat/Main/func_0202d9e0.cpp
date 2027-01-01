@@ -9,7 +9,7 @@ extern char data_02101614;
 extern char gWirelessDriver_02103400;
 
 extern "C" void func_0202dae0(unsigned short* arg0);
-extern "C" void func_0202db08(unsigned short* arg0);
+extern "C" void HandleWirelessDriverStartResult_0202db08(unsigned short* commandResult);
 extern "C" int StartWirelessDriver_020d4f7c(int wirelessDriver, int callback, int dmaChannel);
 extern "C" void SetLocalWirelessLinkError_0202c848(int errorCode);
 
@@ -42,7 +42,7 @@ extern "C" ARM int StartLocalWirelessLink_0202d9e0(void) {
     *(int*)(&gLocalWirelessLink_021015a0 + 0x24) = 0;
     *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 3;
 
-    startResult = StartWirelessDriver_020d4f7c((int)&gWirelessDriver_02103400, (int)&func_0202db08, 2);
+    startResult = StartWirelessDriver_020d4f7c((int)&gWirelessDriver_02103400, (int)&HandleWirelessDriverStartResult_0202db08, 2);
     if (startResult == 2) {
         isStarted = 1;
     } else {

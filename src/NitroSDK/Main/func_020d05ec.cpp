@@ -11,35 +11,35 @@ typedef void (*Type_020d05ec)(void* arg);
 extern "C" void ReferenceLibraryTag_02000b9c(const void* arg0);
 extern "C" void func_020d03fc(CardReadManager* arg0);
 
-// USA: func_020d05ec
-extern "C" ARM int func_020d05ec(unsigned long arg0, unsigned long arg1, unsigned long arg2, Type_020d05ec arg3,
-    void* arg4, int arg5, int arg6, int arg7, int arg8)
+// USA: StartSaveMemoryRequest_020d05ec
+extern "C" ARM int StartSaveMemoryRequest_020d05ec(unsigned long source, unsigned long destination, unsigned long length, Type_020d05ec completionCallback,
+    void* callbackArgument, int arg5, int request, int maxAttemptCount, int transferMode)
 {
-    CardReadManager* const var0 = &data_021118e0;
+    CardReadManager* const cardReadManager = &data_021118e0;
     ReferenceLibraryTag_02000b9c(BACKUP_MIDDLEWARE);
     {
         const int var1 = DisableIRQInterrupts();
-        if (var0->flags & CARD_STAT_BUSY)
+        if (cardReadManager->flags & CARD_STAT_BUSY)
             do
-                BlockCurrentContext(&var0->ongoingReadBlock);
-            while (var0->flags & CARD_STAT_BUSY);
-        var0->flags |= CARD_STAT_BUSY;
-        var0->onComplete = (CardReadManager::CompletionCallback)arg3;
-        var0->handle = (NitroHandle*)arg4;
+                BlockCurrentContext(&cardReadManager->ongoingReadBlock);
+            while (cardReadManager->flags & CARD_STAT_BUSY);
+        cardReadManager->flags |= CARD_STAT_BUSY;
+        cardReadManager->onComplete = (CardReadManager::CompletionCallback)completionCallback;
+        cardReadManager->handle = (NitroHandle*)callbackArgument;
         SetIRQInterruptState(var1);
     }
-    var0->cartridgeReadOffset = arg0;
-    var0->writeDst = (unsigned char*)arg1;
-    var0->writeLength = arg2;
-    var0->unknown_2c[0] = arg6;
-    var0->unknown_2c[1] = arg7;
-    var0->unknown_2c[2] = arg8;
+    cardReadManager->cartridgeReadOffset = source;
+    cardReadManager->writeDst = (unsigned char*)destination;
+    cardReadManager->writeLength = length;
+    cardReadManager->unknown_2c[0] = request;
+    cardReadManager->unknown_2c[1] = maxAttemptCount;
+    cardReadManager->unknown_2c[2] = transferMode;
     if (arg5)
     {
         SendTaskToReadContext(func_020d03fc);
         return true;
     }
     data_021118e0.currentTaskExecutionContext = gContextScheduler_02111304.activeContext;
-    func_020d03fc(var0);
-    return var0->pSharedData->unknown_0 == CARD_RESULT_SUCCESS;
+    func_020d03fc(cardReadManager);
+    return cardReadManager->pSharedData->unknown_0 == CARD_RESULT_SUCCESS;
 }

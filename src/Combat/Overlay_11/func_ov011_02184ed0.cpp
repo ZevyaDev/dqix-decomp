@@ -20,42 +20,42 @@ struct Struct_ov011_02184ed0 {
     SafeAllocator allocator_4_;
 };
 
-// USA: func_ov011_02184ed0
-extern "C" ARM int func_ov011_02184ed0(struct ScriptValue_ov011_02184c30* arg0, int arg1, Struct_ov011_02184ed0* arg2) {
+// USA: CreateCurrentMenuChildHeap_ov011_02184ed0
+extern "C" ARM int CreateCurrentMenuChildHeap_ov011_02184ed0(struct ScriptValue_ov011_02184c30* params, int numParams, Struct_ov011_02184ed0* childHeap) {
     unsigned int var0;
-    int var1;
-    unsigned char* var2;
-    Struct_ov011_02184ed0* var3;
-    void* var4;
+    int heapId;
+    unsigned char* menu;
+    Struct_ov011_02184ed0* parentHeap;
+    void* bufferStart;
 
-    var0 = func_ov011_02184c30(&arg0[0]);
-    var1 = func_ov011_02184c30(&arg0[1]);
+    var0 = func_ov011_02184c30(&params[0]);
+    heapId = func_ov011_02184c30(&params[1]);
     GetCurrentMenu_ov017_021b2164();
-    var2 = (unsigned char*)func_ov011_021845f4();
-    var3 = (Struct_ov011_02184ed0*)FindHeapById_ov011_021842c8(var2, var0);
-    if (var3 == 0)
+    menu = (unsigned char*)func_ov011_021845f4();
+    parentHeap = (Struct_ov011_02184ed0*)FindHeapById_ov011_021842c8(menu, var0);
+    if (parentHeap == 0)
         return 0;
-    if (FindHeapById_ov011_021842c8(var2, var1) != 0)
-        return 0;
-
-    arg2 = (Struct_ov011_02184ed0*)var3->allocator_4_.Allocate(0x20);
-    if (arg2 == 0)
+    if (FindHeapById_ov011_021842c8(menu, heapId) != 0)
         return 0;
 
-    InitHeapNode_ov011_021842a0(arg2);
-    arg2->id_0_ = var1;
-    if (arg1 >= 3)
-        var0 = func_ov011_02184c30(&arg0[2]);
+    childHeap = (Struct_ov011_02184ed0*)parentHeap->allocator_4_.Allocate(0x20);
+    if (childHeap == 0)
+        return 0;
+
+    InitHeapNode_ov011_021842a0(childHeap);
+    childHeap->id_0_ = heapId;
+    if (numParams >= 3)
+        var0 = func_ov011_02184c30(&params[2]);
     else
-        var0 = var3->allocator_4_.GetMaxPossibleAllocation();
+        var0 = parentHeap->allocator_4_.GetMaxPossibleAllocation();
     if (var0 == 0)
         return 0;
 
-    var4 = var3->allocator_4_.Allocate(var0);
-    if (var4 == 0)
+    bufferStart = parentHeap->allocator_4_.Allocate(var0);
+    if (bufferStart == 0)
         return 0;
 
-    arg2->allocator_4_.CreateTypeB(var4, var0, 4);
-    AddHeapChild_ov011_02184354((HeapNode_ov011_02184354*)var3, (int)arg2);
+    childHeap->allocator_4_.CreateTypeB(bufferStart, var0, 4);
+    AddHeapChild_ov011_02184354((HeapNode_ov011_02184354*)parentHeap, (int)childHeap);
     return 1;
 }

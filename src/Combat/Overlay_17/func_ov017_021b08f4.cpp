@@ -26,63 +26,63 @@ struct Struct_ov017_021b08f4 {
     unsigned char finishStep_26_;
     unsigned char readyPlayerFlags_27_;
     char unknown_28_[0x2c - 0x28];
-    unsigned char unknown_2c_;
+    unsigned char hostFinishState_2c_;
     char unknown_2d_[0x34 - 0x2d];
     int hasHostStartedFinish_34_;
 };
 
-// USA: func_ov017_021b08f4
-extern "C" ARM unsigned char func_ov017_021b08f4(Struct_ov017_021b08f4* arg0) {
+// USA: UpdatePlayerJoinFinish_ov017_021b08f4
+extern "C" ARM unsigned char UpdatePlayerJoinFinish_ov017_021b08f4(Struct_ov017_021b08f4* joinTask) {
     GameState::GetInstance();
-    int var0 = ((int)GetGameResources());
-    char* var1 = (char*)var0 + 0x3000;
-    void* var2 = *(void**)(var1 + Enum_ov017_021b08f4_1816);
-    void* var3 = *(void**)(var1 + Enum_ov017_021b08f4_1792);
-    if (*((unsigned char*)var2 + 0x2) != 0) {
-        void* var4 = func_ov017_021b8468(var2);
-        if (var4 != 0) {
-            UpdatePartyMemberAnimationLoads_ov000_021682ec(var4);
+    int gameResources = ((int)GetGameResources());
+    char* taskPointersBase = (char*)gameResources + 0x3000;
+    void* battleManager = *(void**)(taskPointersBase + Enum_ov017_021b08f4_1816);
+    void* queue = *(void**)(taskPointersBase + Enum_ov017_021b08f4_1792);
+    if (*((unsigned char*)battleManager + 0x2) != 0) {
+        void* battleScene = func_ov017_021b8468(battleManager);
+        if (battleScene != 0) {
+            UpdatePartyMemberAnimationLoads_ov000_021682ec(battleScene);
         }
     }
 
-    if (arg0->joinRole_9_ == 0) {
-        if (arg0->finishStep_26_ == 0) {
+    if (joinTask->joinRole_9_ == 0) {
+        if (joinTask->finishStep_26_ == 0) {
             SendJoinLeaveProgress_ov017_021d0b30(5, 0, 0);
-            if (QueueExistingPartyMemberModelLoads_ov017_021b0b4c(arg0) != 0) {
-                arg0->finishStep_26_ = arg0->finishStep_26_ + 1;
+            if (QueueExistingPartyMemberModelLoads_ov017_021b0b4c(joinTask) != 0) {
+                joinTask->finishStep_26_ = joinTask->finishStep_26_ + 1;
             } else {
-                arg0->finishStep_26_ = 2;
+                joinTask->finishStep_26_ = 2;
             }
-        } else if (arg0->finishStep_26_ == 1) {
-            if (IsQueueEmpty_02046b08((void**)var3) != 0) {
-                arg0->finishStep_26_ = arg0->finishStep_26_ + 1;
+        } else if (joinTask->finishStep_26_ == 1) {
+            if (IsQueueEmpty_02046b08((void**)queue) != 0) {
+                joinTask->finishStep_26_ = joinTask->finishStep_26_ + 1;
             }
-        } else if (arg0->finishStep_26_ == 2) {
-            if ((arg0->readyPlayerFlags_27_ & 0x10) != 0) {
-                FinishLocalWirelessJoin_ov017_021b0bc0(arg0);
+        } else if (joinTask->finishStep_26_ == 2) {
+            if ((joinTask->readyPlayerFlags_27_ & 0x10) != 0) {
+                FinishLocalWirelessJoin_ov017_021b0bc0(joinTask);
                 SendJoinLeaveProgress_ov017_021d0b30(7, 0, 0);
-                arg0->finishStep_26_ = arg0->finishStep_26_ + 1;
+                joinTask->finishStep_26_ = joinTask->finishStep_26_ + 1;
             }
         }
     } else {
-        if (arg0->finishStep_26_ == 0) {
-            if (arg0->hasHostStartedFinish_34_ != 0) {
-                if (QueueExistingPartyMemberModelLoads_ov017_021b0b4c(arg0) != 0) {
-                    arg0->finishStep_26_ = arg0->finishStep_26_ + 1;
+        if (joinTask->finishStep_26_ == 0) {
+            if (joinTask->hasHostStartedFinish_34_ != 0) {
+                if (QueueExistingPartyMemberModelLoads_ov017_021b0b4c(joinTask) != 0) {
+                    joinTask->finishStep_26_ = joinTask->finishStep_26_ + 1;
                 } else {
                     SendJoinLeaveProgress_ov017_021d0b30(6, 0, 0);
-                    arg0->finishStep_26_ = 2;
+                    joinTask->finishStep_26_ = 2;
                 }
             }
-        } else if (arg0->finishStep_26_ == 1) {
-            if (IsQueueEmpty_02046b08((void**)var3) != 0) {
+        } else if (joinTask->finishStep_26_ == 1) {
+            if (IsQueueEmpty_02046b08((void**)queue) != 0) {
                 SendJoinLeaveProgress_ov017_021d0b30(6, 0, 0);
-                arg0->finishStep_26_ = arg0->finishStep_26_ + 1;
+                joinTask->finishStep_26_ = joinTask->finishStep_26_ + 1;
             }
-        } else if (arg0->finishStep_26_ == 2 && arg0->unknown_2c_ == 2) {
-            FinishLocalWirelessJoin_ov017_021b0bc0(arg0);
+        } else if (joinTask->finishStep_26_ == 2 && joinTask->hostFinishState_2c_ == 2) {
+            FinishLocalWirelessJoin_ov017_021b0bc0(joinTask);
         }
     }
 
-    return *((unsigned char*)arg0 + 0xa);
+    return *((unsigned char*)joinTask + 0xa);
 }

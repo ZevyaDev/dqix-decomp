@@ -173,7 +173,7 @@ selectorFound:
                     SetLocalWirelessPlayerOutOfParty_0202c660(arg0, var17);
                     if (arg0->inline_0202b2f0()) {
                         GameResources* var19 = GetGameResources();
-                        memset(var19->unknown_435c_[var17], 0, sizeof(var19->unknown_435c_[var17]));
+                        memset(var19->storedNames_435c_[var17], 0, sizeof(var19->storedNames_435c_[var17]));
                     }
                 }
             }

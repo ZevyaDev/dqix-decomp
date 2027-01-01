@@ -119,9 +119,9 @@ struct GameResources
 
     char unknown_432c[0x30];
 #if defined(usa)
-    char unknown_435c_[4][48];
+    char storedNames_435c_[4][48];
 #elif defined(jpn)
-    char unknown_435c_[4][12];
+    char storedNames_435c_[4][12];
 #endif
     void* unknown_ptr_441c; // jpn: offset 416c
     char unknown_4420_[0x2a];
