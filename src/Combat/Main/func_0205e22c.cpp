@@ -5,7 +5,7 @@
 #define func_0202ae18 func_0202a9d0
 #endif
 
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 
 struct Struct_0202c7bc_2;
 extern "C" ARM void ResetPacketNodeList_0205e16c(struct Struct_0202c7bc_2* list);

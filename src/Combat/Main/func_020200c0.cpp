@@ -63,7 +63,7 @@ struct Struct_020200c0_8 : GameObject {
 };
 
 extern "C" Struct_020200c0_6* GetMessageWindow_020421a0(void);
-extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
+extern "C" void* memcpy(void* dst, const void* src, unsigned int length);
 extern "C" void ClearCanvasRect_02020520(struct Struct_020200c0_3* rect);
 extern "C" void BuildCanvasRectsFromMetatile_0205b890(struct Struct_020200c0_3* rects, int rectCapacity, int metatile);
 extern "C" void InitCanvas_0205b20c(struct Canvas_020200c0_4* canvas);
@@ -164,7 +164,7 @@ extern "C" void DrawCanvasTile_0205b530(struct Canvas_020200c0_4* canvas, void* 
 extern "C" void DrawCanvasNumber_0205b674(struct Struct_020200c0_2* canvas, short x, int y, int number,
                                          unsigned char color, unsigned char digitCount, unsigned char isRightAligned, unsigned char font);
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" void InitNoun_020e46c4(void* noun);
 extern "C" void InitPartyMemberNoun_020e4bf4(void* noun, int partyMemberIndex);
 extern "C" void func_02046608(Struct_020200c0_6* arg0, int arg1, const char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);

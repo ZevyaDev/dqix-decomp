@@ -13,8 +13,8 @@ extern "C" ARM void AddBACTLoadTask_ov025_021eb05c(struct Struct_ov025_021eb05c*
         return;
     }
     if (arg0->loadTaskCount_582_ < 8) {
-        unsigned char var0 = arg0->loadTaskCount_582_;
-        arg0->loadTaskCount_582_ = var0 + 1;
-        arg0->loadTaskIds_584_[var0] = taskId;
+        unsigned char loadTaskCount = arg0->loadTaskCount_582_;
+        arg0->loadTaskCount_582_ = loadTaskCount + 1;
+        arg0->loadTaskIds_584_[loadTaskCount] = taskId;
     }
 }

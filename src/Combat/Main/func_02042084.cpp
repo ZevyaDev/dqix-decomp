@@ -6,7 +6,7 @@
 
 extern "C" int func_020d2ff0(const char* string);
 extern "C" int GetTextWidth_020420e8(char* text, int font);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern char gXOffsetTagFormat_020efe91;
 
 // USA: AppendTextCenteredInWidth_02042084

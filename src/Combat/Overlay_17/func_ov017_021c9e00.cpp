@@ -30,32 +30,32 @@ struct Struct_ov017_021c9e00_2 {
 
 // USA: QueuePartyMemberStatusPacket_ov017_021c9e00
 extern "C" ARM void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels) {
-    void* var0 = func_0202ae24();
-    GameState* var1 = GameState::GetInstance();
+    void* packetQueue = func_0202ae24();
+    GameState* gameState = GameState::GetInstance();
 
     int var2 = (memberIndex >= 0) && (memberIndex <= 3);
     if (!var2) {
         return;
     }
 
-    GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(var1, memberIndex);
-    if (var3 == NULL) {
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (partyMember == NULL) {
         return;
     }
 
-    struct Struct_ov017_021c9e00_2 var4;
-    struct Struct_ov017_021c9e00* var5 = &var4.body_4_;
-    var4.kind_0_ = 4;
-    var5->memberIndex_0_0_ = memberIndex;
-    var5->currHP_2_ = *(unsigned short*)(*(char**)((char*)var3 + 0x130) + 4);
-    var5->currMP_6_ = *(unsigned short*)(*(char**)((char*)var3 + 0x130) + 6);
-    var5->maxHP_4_ = *(unsigned short*)(*(char**)((char*)var3 + 0x134) + 0x30);
-    var5->maxMP_8_ = *(unsigned short*)(*(char**)((char*)var3 + 0x134) + 0x32);
-    var5->unknown_1_ = *(unsigned char*)(*(char**)((char*)var3 + 0x130) + 8);
-    var5->statusFlags_c_ = *(int*)(*(char**)((char*)var3 + 0x130));
-    var5->updateDeathState_0_3_ = updateDeathState;
-    var5->recalculateStats_0_4_ = recalculateStats;
-    var5->redrawPanels_0_5_ = redrawPanels;
+    struct Struct_ov017_021c9e00_2 packet;
+    struct Struct_ov017_021c9e00* body = &packet.body_4_;
+    packet.kind_0_ = 4;
+    body->memberIndex_0_0_ = memberIndex;
+    body->currHP_2_ = *(unsigned short*)(*(char**)((char*)partyMember + 0x130) + 4);
+    body->currMP_6_ = *(unsigned short*)(*(char**)((char*)partyMember + 0x130) + 6);
+    body->maxHP_4_ = *(unsigned short*)(*(char**)((char*)partyMember + 0x134) + 0x30);
+    body->maxMP_8_ = *(unsigned short*)(*(char**)((char*)partyMember + 0x134) + 0x32);
+    body->unknown_1_ = *(unsigned char*)(*(char**)((char*)partyMember + 0x130) + 8);
+    body->statusFlags_c_ = *(int*)(*(char**)((char*)partyMember + 0x130));
+    body->updateDeathState_0_3_ = updateDeathState;
+    body->recalculateStats_0_4_ = recalculateStats;
+    body->redrawPanels_0_5_ = redrawPanels;
 
-    QueueOutgoingPacket_0205e330(var0, &var4, 0);
+    QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
 }

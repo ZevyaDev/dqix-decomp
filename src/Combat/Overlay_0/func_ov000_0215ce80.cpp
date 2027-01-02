@@ -67,7 +67,7 @@ struct Struct_ov000_0215767c_2 {
 extern char gBattleRandomName_ov000_021838c1[];
 
 extern "C" void ResetBattleActions_ov000_0215d090(Struct_ov000_0215767c_2* battle);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 unsigned long long GetCurrentTimestamp(void);
 
 // USA: InitBattle_ov000_0215ce80

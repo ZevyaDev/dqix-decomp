@@ -12,15 +12,15 @@ struct Struct_02061c04_26 {
 
 // USA: DeferTriggerAction_0206445c
 extern "C" ARM void DeferTriggerAction_0206445c(int flagManager, struct Struct_02061c04_25* action, struct Struct_02061c04_26* triggerResult) {
-    struct Struct_02061c04_25* var0;
+    struct Struct_02061c04_25* deferredAction;
     action->pNext_18_ = 0;
-    var0 = triggerResult->pDeferredActions_30_;
-    if (var0 == 0) {
+    deferredAction = triggerResult->pDeferredActions_30_;
+    if (deferredAction == 0) {
         triggerResult->pDeferredActions_30_ = action;
         return;
     }
-    while (var0->pNext_18_ != 0) {
-        var0 = var0->pNext_18_;
+    while (deferredAction->pNext_18_ != 0) {
+        deferredAction = deferredAction->pNext_18_;
     }
-    var0->pNext_18_ = action;
+    deferredAction->pNext_18_ = action;
 }

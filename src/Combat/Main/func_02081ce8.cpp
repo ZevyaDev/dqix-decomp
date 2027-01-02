@@ -17,7 +17,7 @@ struct Struct_02081ce8 {
 };
 
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" int GetTextWidth_020420e8(void* text, void* font);
 extern "C" void func_0204f41c(int arg0, short arg1, short arg2, void* arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
 extern char gOneDecimalPlaceFormat_020f0ff2;

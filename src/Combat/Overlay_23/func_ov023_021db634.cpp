@@ -96,10 +96,10 @@ extern "C" const short gItemPlaceNameElementIds_ov023_021fd5b8[3];
 
 extern "C" Struct_ov023_021db634_2* FindLayoutGroup_ov023_021db4e4(Struct_ov023_021db634_3* layout, int groupId);
 extern "C" void SetLayoutGroupText_ov023_021e23d0(void* layout, int groupId, int text, unsigned char fontSize, unsigned char colorIndex);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
-extern "C" unsigned int strlen(const char* arg0);
+extern "C" void* memset(void* dst, int value, unsigned int length);
+extern "C" unsigned int strlen(const char* str);
 extern "C" void __clear(void* arg0, unsigned long arg1);
-extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
+extern "C" void* memcpy(void* dst, const void* src, unsigned int length);
 extern "C" long ParseDecimal_02005a94(const char* string);
 extern "C" void* GetZone3D_02012fe4();
 extern "C" int HasVisitedZone_0201bb78(struct Zone3D_0201bb78* zone, unsigned int zoneId);

@@ -12,14 +12,14 @@ extern "C" void ClearBlockChanceBuff_020880e4(void* stats);
 
 // USA: ChangeBlockChanceBuff_0208806c
 extern "C" ARM int ChangeBlockChanceBuff_0208806c(struct Struct_0208806c* stats, int stages) {
-    int var0 = stats->blockChanceBuff_5b_0_ + stages;
-    if (var0 > 2) var0 = 2;
-    if (var0 < -2) var0 = -2;
-    if (var0 == 0) {
+    int blockChanceBuff = stats->blockChanceBuff_5b_0_ + stages;
+    if (blockChanceBuff > 2) blockChanceBuff = 2;
+    if (blockChanceBuff < -2) blockChanceBuff = -2;
+    if (blockChanceBuff == 0) {
         ClearBlockChanceBuff_020880e4(stats);
         return 0;
     }
-    stats->blockChanceBuff_5b_0_ = var0;
+    stats->blockChanceBuff_5b_0_ = blockChanceBuff;
     *((unsigned char*)stats + 0x76) = 5;
     *((unsigned char*)stats + 0x99) = 0;
     stats->timedEffectFlags_18_ |= 0x1;

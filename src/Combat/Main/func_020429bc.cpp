@@ -19,16 +19,16 @@ extern Struct_02107800_2 gMessageWindowBuffers_02107800;
 
 // USA: GetFontSetForFontSize_020429bc
 extern "C" ARM Struct_0203bebc* GetFontSetForFontSize_020429bc(int fontSize) {
-    Struct_0203bebc* var0 = NULL;
+    Struct_0203bebc* fontSet = NULL;
 #if defined(jpn)
     switch (fontSize) {
-    case 6: var0 = gMessageWindowBuffers_02107800.unknown_14_; break;
-    case 8: var0 = gMessageWindowBuffers_02107800.unknown_20_; break;
-    case 10: var0 = gMessageWindowBuffers_02107800.unknown_24_; break;
-    case 12: var0 = gMessageWindowBuffers_02107800.unknown_28_; break;
+    case 6: fontSet = gMessageWindowBuffers_02107800.unknown_14_; break;
+    case 8: fontSet = gMessageWindowBuffers_02107800.unknown_20_; break;
+    case 10: fontSet = gMessageWindowBuffers_02107800.unknown_24_; break;
+    case 12: fontSet = gMessageWindowBuffers_02107800.unknown_28_; break;
     }
 #else
-    if (fontSize == 8) var0 = gMessageWindowBuffers_02107800.pFontSet_10_;
+    if (fontSize == 8) fontSet = gMessageWindowBuffers_02107800.pFontSet_10_;
 #endif
-    return var0;
+    return fontSet;
 }

@@ -13,13 +13,13 @@ extern "C" int RunTriggerAction_02061c04(void*, struct Struct_02064b24_2*, void*
 
 // USA: RunTriggerActionsOfType_02064b24
 extern "C" ARM int RunTriggerActionsOfType_02064b24(void* flagManager, int triggerType, unsigned short actionType, void* triggerResult) {
-    struct Struct_02064b24* var0 = FindMatchingTrigger_02064490(flagManager, triggerType, triggerResult);
-    if (var0 == NULL) return 0;
+    struct Struct_02064b24* trigger = FindMatchingTrigger_02064490(flagManager, triggerType, triggerResult);
+    if (trigger == NULL) return 0;
     *(int*)((char*)triggerResult + 0x30) = 0;
-    struct Struct_02064b24_2* var1 = (struct Struct_02064b24_2*)var0->pActions_c_;
-    for (; var1 != NULL; var1 = var1->pNext_14_) {
-        if (var1 != NULL && var1->actionType_0_ == actionType) {
-            if (RunTriggerAction_02061c04(flagManager, var1, triggerResult) == 0) return 0;
+    struct Struct_02064b24_2* action = (struct Struct_02064b24_2*)trigger->pActions_c_;
+    for (; action != NULL; action = action->pNext_14_) {
+        if (action != NULL && action->actionType_0_ == actionType) {
+            if (RunTriggerAction_02061c04(flagManager, action, triggerResult) == 0) return 0;
         }
     }
     return 1;

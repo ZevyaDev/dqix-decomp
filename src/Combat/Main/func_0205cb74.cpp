@@ -8,7 +8,7 @@
 
 extern "C" int GetMessageWindow_020421a0(void);
 #if defined(jpn)
-extern "C" int ConvertTextToMessageGlyphs_02045d14(void* arg0, int arg1, void* arg2, int arg3);
+extern "C" int ConvertTextToMessageGlyphs_02045d14(void* window, int text, void* glyphCodes, int font);
 extern "C" int func_02046f80(void* arg0, int arg1, void* arg2, int arg3);
 #else
 extern "C" int ConvertTextToMessageGlyphs_02045d14(void* window, int text, void* glyphCodes, int font);

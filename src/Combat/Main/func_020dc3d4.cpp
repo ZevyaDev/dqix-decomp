@@ -3,7 +3,7 @@
 #include "Resource/GameResources.h"
 #include "Combat/MapDisplay.h"
 extern "C" int GetZone3D_02012fe4(void);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 
 struct Struct_020dc3d4;
 extern "C" void QueueMinimapArchiveLoad_020e063c(Struct_020dc3d4* subScreenDisplay, int archivePath, int fileName);

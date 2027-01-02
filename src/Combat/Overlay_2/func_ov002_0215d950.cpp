@@ -24,7 +24,7 @@ extern "C" void CopyCapitalizedText_0206819c(const char *text, char *outText, in
 extern "C" int GetBagItemCount_020a0b3c(ItemBag_0207cf30_3 *bag, int itemId);
 extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char *menu, int windowId, int page, int pageCount);
 extern "C" void __clear(void *arg0, int arg1);
-extern "C" int sprintf(char *arg0, const char *arg1, ...);
+extern "C" int sprintf(char *buffer, const char *format, ...);
 extern char gRightAlignedItemCountFormat_ov002_0216d270[];
 #if defined(jpn)
 struct Struct_02046574_2;
@@ -35,7 +35,7 @@ extern "C" void SetMessageNumberWidth_020465f0(unsigned char *window, int index,
 extern "C" void SetMessageNumberAlignment_020465d8(unsigned char *window, int index, unsigned char alignment);
 extern "C" void func_020474a8(void *arg0, int arg1, const char *arg2, char *arg3);
 extern "C" void AppendFontSizeTag_02041d9c(char *buffer, int fontSize);
-extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
+extern "C" void *memset(void *dst, int value, unsigned int length);
 #endif
 
 // USA: BuildImportantItemsWindowText_ov002_0215d950

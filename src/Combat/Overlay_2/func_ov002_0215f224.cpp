@@ -19,7 +19,7 @@ extern "C" struct Struct_ov002_0215f224_3* FindTeleportDestinationByListIndex_02
 
 extern "C" int _s32_div_f(int arg0, int arg1);
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" int GetTextWidth_020420e8(const char* text, int font);
 
 extern int gPageNumberFormat_ov002_0216d2a8;
@@ -71,16 +71,16 @@ extern "C" ARM void BuildTeleportDestinationListWindowText_ov002_0215f224(char* 
     }
 
 #if defined(jpn)
-    int var8 = *(int*)(windowManager + 0x58);
+    int pageCount = *(int*)(windowManager + 0x58);
     title = *(int*)(windowManager + 0x68);
-    if (var8 > 1) {
-        int var9 = GetMessageWindow_020421a0();
-        SetMessageNumber_020465c0((Struct_ov002_02157d40_2*)var9, 0, title + 1);
-        SetMessageNumber_020465c0((Struct_ov002_02157d40_2*)var9, 1, var8);
-        SetMessageNumberWidth_020465f0((unsigned char*)var9, 0, 1);
-        SetMessageNumberWidth_020465f0((unsigned char*)var9, 1, 1);
-        SetMessageNumberAlignment_020465d8((unsigned char*)var9, 0, 1);
-        SetMessageNumberAlignment_020465d8((unsigned char*)var9, 1, 0);
+    if (pageCount > 1) {
+        int messageWindow = GetMessageWindow_020421a0();
+        SetMessageNumber_020465c0((Struct_ov002_02157d40_2*)messageWindow, 0, title + 1);
+        SetMessageNumber_020465c0((Struct_ov002_02157d40_2*)messageWindow, 1, pageCount);
+        SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 0, 1);
+        SetMessageNumberWidth_020465f0((unsigned char*)messageWindow, 1, 1);
+        SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, 0, 1);
+        SetMessageNumberAlignment_020465d8((unsigned char*)messageWindow, 1, 0);
         AppendText_02042058(buffer, (const char*)((int)((StringList*)((struct Struct_0201099c_3*)(menu + 8)))->GetString(0x579)));
     }
 #else

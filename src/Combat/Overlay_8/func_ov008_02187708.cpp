@@ -338,7 +338,7 @@ extern "C" void AppendText_02042058(char* buffer, const char* text);
 
 extern "C" {
 void __clear(void* arg0, unsigned long arg1);
-int sprintf(char* arg0, const char* arg1, ...);
+int sprintf(char* buffer, const char* format, ...);
 void ClearMessageParams_02046380(MessageWindow_02021b84* window);
 void func_02042764(const void* arg0, char* arg1, int arg2);
 void SetNoun_020e4b34(Struct_ov008_02187708_2* noun, char* singularText, char* pluralText, int singularIndefiniteArticle, int pluralIndefiniteArticle, int singularDefiniteArticle, int pluralDefiniteArticle, int gender, int isPluralOnly,

@@ -70,7 +70,7 @@ extern "C" int UpdateBACTEffectLoads_ov025_021eb204(Struct_ov025_021e9778_2* sta
 extern "C" void UpdateBACTActionMessages_ov025_021e9b2c(Struct_ov025_021e9778_3* bactResources);
 extern "C" void UpdateResultDisplays_ov025_021ebb90(Struct_ov025_021e9778_4* resultDisplays);
 extern "C" void ApplyPendingBACTFlags_ov025_021e9a94(Struct_ov025_021e9778_5* state);
-extern "C" char* strcpy(char* arg0, const char* arg1);
+extern "C" char* strcpy(char* dst, const char* src);
 
 extern void* gBACTState_ov025_021ef994;
 extern Type_02000c9c_17 gBACTCommandHandlers_ov025_021ef538[];

@@ -21,7 +21,7 @@ extern "C" int AppendFrameTag_02041c08(char* buffer, int entryIndex, int leftMar
 extern "C" short BuildGuestMenuText_ov003_0216df38(char* menuText, struct Struct_0201099c_3* stringList, int isInRoyalSuite);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern char data_ov003_0217ea90[];
 extern char data_ov003_0217eaac[];

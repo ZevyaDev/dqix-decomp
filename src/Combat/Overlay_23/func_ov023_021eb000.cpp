@@ -9,14 +9,14 @@ extern "C" void SetScriptNatives_ov017_021d4cc0(void* scriptVM, void* natives, i
 // USA: SetSelectionScriptNatives_ov023_021eb000
 extern "C" ARM void SetSelectionScriptNatives_ov023_021eb000(void* scriptVM) {
     memset(gSelectionScriptNatives_ov023_021ffa4c, 0, 0x4b0);
-    struct Struct_ov023_021fddb8* var0;
-    for (var0 = gSelectionScriptNativeEntries_ov023_021fddb8; var0 != 0; var0++) {
-        if (var0->native_0_ == 0) break;
-        if (var0->nativeIndex_4_ >= 0 && var0->nativeIndex_4_ < 0x12c) {
-            if (gSelectionScriptNatives_ov023_021ffa4c[var0->nativeIndex_4_] != 0) {
+    struct Struct_ov023_021fddb8* nativeEntry;
+    for (nativeEntry = gSelectionScriptNativeEntries_ov023_021fddb8; nativeEntry != 0; nativeEntry++) {
+        if (nativeEntry->native_0_ == 0) break;
+        if (nativeEntry->nativeIndex_4_ >= 0 && nativeEntry->nativeIndex_4_ < 0x12c) {
+            if (gSelectionScriptNatives_ov023_021ffa4c[nativeEntry->nativeIndex_4_] != 0) {
                 for (;;) {}
             }
-            gSelectionScriptNatives_ov023_021ffa4c[var0->nativeIndex_4_] = var0->native_0_;
+            gSelectionScriptNatives_ov023_021ffa4c[nativeEntry->nativeIndex_4_] = nativeEntry->native_0_;
         }
     }
     SetScriptNatives_ov017_021d4cc0(scriptVM, gSelectionScriptNatives_ov023_021ffa4c, 0x12c);

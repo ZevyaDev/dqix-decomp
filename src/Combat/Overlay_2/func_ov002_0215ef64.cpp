@@ -36,7 +36,7 @@ extern "C" int AppendFontSizeTag_02041d9c(char *buffer, int fontSize);
 extern "C" int CountUsedBagSlots_020a0b8c(struct ItemBag_020a0b8c *bag);
 extern "C" int GetBagItemCount_020a0b3c(ItemBag_0207cf30_3 *bag, int itemId);
 extern "C" void ClearMessageParams_02046380(void *window);
-extern "C" int sprintf(char *arg0, const char *arg1, ...);
+extern "C" int sprintf(char *buffer, const char *format, ...);
 extern "C" char data_ov002_0216d939[];
 
 struct Struct_ov002_0215ef64 {

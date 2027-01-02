@@ -13,7 +13,7 @@ extern "C" short BuildGuestMenuText_ov003_0216df38(char* menuText, struct Struct
 
 struct TextWindowManager_0205d5d0;
 #if defined(jpn)
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern char data_ov003_0217ea90[];
 extern char data_ov003_0217eaac[];

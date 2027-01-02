@@ -18,7 +18,7 @@ extern "C" void SetMotionIfDifferent_02033b68(struct Struct_02033b68* object, in
 struct Struct_02037d88_8;
 
 extern "C" struct Struct_ov009_0218aa28 GetGameObjectPosition_02034104(void* object);
-extern "C" int fix32_Atan2(int arg0, int arg1);
+extern "C" int fix32_Atan2(int y, int x);
 
 extern char gSoundEffectManager_02108760;
 

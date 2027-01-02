@@ -47,8 +47,8 @@ extern "C" void SetTextWindowBuffers_0204c7a8(struct Struct_ov002_0215624c_20 *w
 extern "C" void SetTextWindowArray_0205cf78(struct Struct_ov002_0215624c_21 *windowManager,
                                                                                      struct Struct_ov002_0215624c_22 *textWindows,
                                                                                      unsigned char textWindowCapacity);
-extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
-extern "C" void *memcpy(void *arg0, const void *arg1, unsigned int arg2);
+extern "C" void *memset(void *dst, int value, unsigned int length);
+extern "C" void *memcpy(void *dst, const void *src, unsigned int length);
 extern "C" void *GetWindowTile_020421b0(int tileIndex);
 extern "C" void LoadToMainBG1CharacterData(const void *data, unsigned int offset, unsigned int length);
 extern "C" void LoadToMainBG3CharacterData(const void *data, unsigned int offset, unsigned int length);

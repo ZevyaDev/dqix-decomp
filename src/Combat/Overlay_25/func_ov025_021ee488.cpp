@@ -5,7 +5,7 @@ extern "C" float _fflt(int v);
 extern "C" float _fdiv(float arg0, float arg1);
 extern "C" int _ffix(float v);
 
-extern "C" void Mat4x4_Multiply(const Matrix4x4* arg0, const Matrix4x4* arg1, Matrix4x4* arg2);
+extern "C" void Mat4x4_Multiply(const Matrix4x4* inA, const Matrix4x4* inB, Matrix4x4* out);
 
 extern const Matrix4x4 gSplineStartBasisMatrix_ov025_021ef180;
 extern const Matrix4x4 gInitialSplinePointMatrix_ov025_021ef140;

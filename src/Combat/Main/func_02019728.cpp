@@ -8,7 +8,7 @@ struct Struct_02019728 {
 
 extern "C" {
 void __clear(void* arg0, int arg1);
-int sprintf(char* arg0, const char* arg1, ...);
+int sprintf(char* buffer, const char* format, ...);
 }
 
 extern const char gSolidWallGrottoTileName_020ef26f[];

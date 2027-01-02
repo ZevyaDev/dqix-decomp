@@ -65,7 +65,7 @@ extern "C" struct Struct_0214e34c* GetTimedMessageQueue_020d7a50(void);
 extern "C" void ClearTimedMessageQueue_020d7aa0(struct TimedMessageQueue_020d7aa0_2* queue);
 extern "C" void* GetShip_0200ffc0(struct Struct_0200ffc0* gameState);
 extern "C" void DisableShipControl_020a7f40(unsigned char* ship);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 #if defined(jpn)
 extern "C" void StartMessage_0204500c(void*, const char*, int);
 extern char data_ov017_021d7c28;

@@ -130,7 +130,7 @@ extern "C" void SetMenuLayoutTextString_02080f8c(MenuLayout_02080f8c* menuLayout
 extern "C" void SetMenuLayoutTextColor_02080cc0(MenuLayout_02080cc0* menuLayout, int textId, int color);
 extern "C" Struct_ov006_021555b0* FindKrakPotRecipeState_ov006_02153c6c(void* recipeBook, short recipeId);
 extern "C" const char** FindNounInTable_020e5294(void* nounTable, int nounId);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 extern "C" void ExpandInflectionTags_020e4864(const char* text, char* buffer, int, int, int, int);
 extern "C" void CapitalizeMenuLayoutText_020805f4(void* menuLayout, int textId);
 extern "C" void SetMenuLayoutTextUnselectable_020806b0(void* layout, int textId);

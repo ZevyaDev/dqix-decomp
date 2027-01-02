@@ -108,7 +108,7 @@ extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3* object, int sta
 extern "C" int IsTimedMessageShowing_020d805c(Struct_020d805c* queue);
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2* queue);
 extern "C" short CountOwnedItem_02086aec(Party_02053f7c* party, int itemId);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" void SetOpenedChestBit_020113a8(void* gameState, int floor, int chestIndex);
 extern "C" void SetMotionIfDifferent_02033b68(Struct_02033b68* object, int motion);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
@@ -118,7 +118,7 @@ struct Struct_02015a98;
 extern "C" void StartChestOpening_02015a98(Struct_02015a98*, int, int, int);
 extern "C" void func_ov017_021cfd5c(unsigned char arg0, unsigned short arg1, unsigned short arg2);
 extern "C" int IsMiniMedalEffectLoaded_ov017_0218d618(Struct_ov017_0218d618_2* gameResources);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 extern "C" void* func_0205ec34(void);
 extern "C" void ResetTreasureMapRewardTask_ov017_021a9bc4(void* task, int triggerConditionValue);
 extern "C" void GenerateTreasureMapReward_ov017_021a9a9c(void* task, int mapType, int qualityOrLegacyBossID, int seedOrLegacyBossLevel, int mapLocation);

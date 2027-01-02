@@ -47,74 +47,74 @@ extern Struct_ov025_021ef988_3 data_ov025_021ef988;
 
 // USA: LoadBACTEffectResource_ov025_021e27c8
 extern "C" ARM void LoadBACTEffectResource_ov025_021e27c8(char* path, int effectId) {
-    char var0[0x50];
-    char var1[0x50];
+    char archivePath[0x50];
+    char entryName[0x50];
 #if defined(jpn)
 
 #else
-    char var2[0x50];
+    char localizedPath[0x50];
 #endif
 
-    void* var3;
-    unsigned int var4;
-    BackgroundLoader* var5 = BackgroundLoader::GetInstance();
+    void* fileData;
+    unsigned int fileSize;
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
     GetCurrentAllocator_ov025_021e8a54(data_ov025_021ef988.pBACTState_c_);
     GetCurrentTextureArena_ov025_021e8a64(data_ov025_021ef988.pBACTState_c_);
     GetEffectManager_02057924();
 #if defined(jpn)
 
 #else
-    int var6 = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance());
+    int language = func_0200fb08((Struct_02000c9c_8*)GameState::GetInstance());
 #endif
 
-    var3 = 0;
+    fileData = 0;
 #if defined(jpn)
 
 #else
-    __clear(var2, 0x50);
-    StringReplaceLanguageTag(path, var2, var6);
+    __clear(localizedPath, 0x50);
+    StringReplaceLanguageTag(path, localizedPath, language);
 #endif
 
-    int var7;
-    if (ResolveCharaPackPath_ov025_021e24d0(path, var0, var1)) {
-        var7 = var5->GetLoadedFileInArchive(var0, var1, &var3, &var4);
+    int taskId;
+    if (ResolveCharaPackPath_ov025_021e24d0(path, archivePath, entryName)) {
+        taskId = backgroundLoader->GetLoadedFileInArchive(archivePath, entryName, &fileData, &fileSize);
     } else {
 #if defined(jpn)
-        var7 = var5->GetLoadedFileByName(path, &var3, &var4);
+        taskId = backgroundLoader->GetLoadedFileByName(path, &fileData, &fileSize);
 #else
-        var7 = var5->GetLoadedFileByName(var2, &var3, &var4);
+        taskId = backgroundLoader->GetLoadedFileByName(localizedPath, &fileData, &fileSize);
 #endif
 
     }
-    void* var8 = var3;
-    if (var8 != 0) {
-        unsigned int var9 = var4;
+    void* sourceData = fileData;
+    if (sourceData != 0) {
+        unsigned int sourceSize = fileSize;
         BackgroundLoader::GetInstance();
-        char* var10;
-        SafeAllocator* var11;
-        void* var12;
-        EffectManager_02057de0_2* var13;
-        var11 = GetCurrentAllocator_ov025_021e8a54(data_ov025_021ef988.pBACTState_c_);
-        var10 = GetCurrentTextureArena_ov025_021e8a64(data_ov025_021ef988.pBACTState_c_);
-        var13 = GetEffectManager_02057924();
-        var12 = var11->Allocate(var9);
-        if (var12 != 0) {
-            memcpy(var12, var8, var9);
+        char* textureArena;
+        SafeAllocator* allocator;
+        void* effectData;
+        EffectManager_02057de0_2* effectManager;
+        allocator = GetCurrentAllocator_ov025_021e8a54(data_ov025_021ef988.pBACTState_c_);
+        textureArena = GetCurrentTextureArena_ov025_021e8a64(data_ov025_021ef988.pBACTState_c_);
+        effectManager = GetEffectManager_02057924();
+        effectData = allocator->Allocate(sourceSize);
+        if (effectData != 0) {
+            memcpy(effectData, sourceData, sourceSize);
             if (effectId < 0) effectId = data_ov025_021ef988.loadedEffectCount_8_ + 0x64;
-            Struct_ov025_021e267c_3* var14 = (Struct_ov025_021e267c_3*)var11->Allocate(0xc);
-            if (var14 != 0) {
-                var14->unknown_0_ = 1;
-                var14->unknown_4_ = effectId;
-                AddBACTResourceRecord_ov025_021e8bac((Struct_ov025_021e267c_2*)data_ov025_021ef988.pBACTState_c_, var14);
-                ((TextureArena*)(var10))->Restore();
-                LoadEffectResource_02057de0(var13, effectId, var11, (int)var12, var9);
-                ((TextureArena*)(var10))->Save();
+            Struct_ov025_021e267c_3* record = (Struct_ov025_021e267c_3*)allocator->Allocate(0xc);
+            if (record != 0) {
+                record->unknown_0_ = 1;
+                record->unknown_4_ = effectId;
+                AddBACTResourceRecord_ov025_021e8bac((Struct_ov025_021e267c_2*)data_ov025_021ef988.pBACTState_c_, record);
+                ((TextureArena*)(textureArena))->Restore();
+                LoadEffectResource_02057de0(effectManager, effectId, allocator, (int)effectData, sourceSize);
+                ((TextureArena*)(textureArena))->Save();
                 data_ov025_021ef988.loadedEffectCount_8_++;
             }
         }
     }
-    if (var7 >= 0) {
-        var5->RemoveTask(var7);
-        RemoveBACTLoadTask_ov025_021eb084((Struct_ov025_021e27c8*)data_ov025_021ef988.pBACTState_c_, var7);
+    if (taskId >= 0) {
+        backgroundLoader->RemoveTask(taskId);
+        RemoveBACTLoadTask_ov025_021eb084((Struct_ov025_021e27c8*)data_ov025_021ef988.pBACTState_c_, taskId);
     }
 }

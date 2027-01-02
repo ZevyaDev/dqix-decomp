@@ -36,7 +36,7 @@ struct Struct_ov000_0215767c_2 {
     int unknown_8e24_;
 };
 
-extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
+extern "C" void* memcpy(void* dst, const void* src, unsigned int length);
 extern "C" void* GetNextBattleAction_ov000_0215e9d8(void* battle);
 extern "C" void InitBattleAction_ov000_02160030(void* action);
 extern "C" Struct_ov000_0215767c_8* GetActionActor_ov000_02160094(BattleAction_ov000_0215440c_2* action, int index);

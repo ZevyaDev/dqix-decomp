@@ -4,7 +4,7 @@
 extern "C" int GetMenuObjectList_ov011_021849c8(int menu);
 extern "C" int GetMenuLoadTaskId_ov023_021f6bb8(int objectList);
 extern "C" void SetMenuLoadTaskId_ov023_021f6bb0(int objectList, int taskId);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern char gDataPathFormat_ov023_021fe4e0;
 
 struct Struct_ov023_021f7010 {

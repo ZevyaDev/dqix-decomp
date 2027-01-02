@@ -32,7 +32,7 @@ extern Type_ov002_0215b9a4 gNullMemberFunctionPointer_020e6d5c;
 extern Struct_ov002_0216cae8 gLinkedRedrawActiveWindowIds_ov002_0216cae8[];
 extern Struct_ov002_0216cae8 gLinkedRedrawWindowIds_ov002_0216caec[];
 
-extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
+extern "C" void *memset(void *dst, int value, unsigned int length);
 struct TextWindowManager_0205d81c;
 struct TextWindow_0205d0e0 {
     unsigned char unknown_0_[0xc4];

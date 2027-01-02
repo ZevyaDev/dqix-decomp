@@ -73,7 +73,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void* GetParty_02010828(GameState* gameState);
 extern "C" void CopyMemberRecovery_ov017_021d2d00(void* destination, void* source);
 extern "C" void ClearFieldActionEffectResult_ov017_021d35f8(Struct_ov017_021d2d64_2* effectResult);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 extern "C" int IsInParty_02086ef0(Party_02048150* party, int objectIndex);
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5* queue, int type);
 extern "C" void* GetTimedMessageQueue_020d7a50(void);

@@ -16,22 +16,22 @@ extern Struct_020ee710 gEquipmentTypeSkillEntryIds_020ee710[];
 
 // USA: HasPartyMemberLearnedEquipmentTypeSkill_020dd200
 extern "C" ARM int HasPartyMemberLearnedEquipmentTypeSkill_020dd200(int memberIndex, int equipmentType) {
-    int var0 = 0;
-    GameState* var1 = GameState::GetInstance();
-    GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var1, memberIndex);
-    if (var2 == 0) {
-        return var0;
+    int hasLearnedSkill = 0;
+    GameState* gameState = GameState::GetInstance();
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (partyMember == 0) {
+        return hasLearnedSkill;
     }
-    unsigned char var3 = 0;
-    while (gEquipmentTypeSkillEntryIds_020ee710[var3].unknown_0_ != 0xffff) {
-        unsigned int var4 = gSkillEntryEquipmentTypes_020ee712[var3].unknown_0_ & 0xff;
-        if (var4 == equipmentType) {
-            if (HasLearnedSkillEntry_02083b00(*(unsigned char**)((char*)var2 + Enum_020dd200_336), gEquipmentTypeSkillEntryIds_020ee710[var3].unknown_0_) != 0) {
-                var0 = 1;
+    unsigned char i = 0;
+    while (gEquipmentTypeSkillEntryIds_020ee710[i].unknown_0_ != 0xffff) {
+        unsigned int entryEquipmentType = gSkillEntryEquipmentTypes_020ee712[i].unknown_0_ & 0xff;
+        if (entryEquipmentType == equipmentType) {
+            if (HasLearnedSkillEntry_02083b00(*(unsigned char**)((char*)partyMember + Enum_020dd200_336), gEquipmentTypeSkillEntryIds_020ee710[i].unknown_0_) != 0) {
+                hasLearnedSkill = 1;
             }
             break;
         }
-        var3++;
+        i++;
     }
-    return var0;
+    return hasLearnedSkill;
 }

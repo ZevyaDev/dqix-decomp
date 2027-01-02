@@ -87,7 +87,7 @@ extern "C" void AllocateGuestListBuffers_ov003_0216e02c(void *guestList, SafeAll
 extern "C" int UpdateGuestList_ov003_0216e124(void *guestList);
 extern "C" void CloseGuestList_ov003_021700dc(void *guestList);
 extern "C" void *GetMessageWindow_020421a0();
-extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
+extern "C" void *memset(void *dst, int value, unsigned int length);
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern char gInnSpritePath_ov003_021801c9[];

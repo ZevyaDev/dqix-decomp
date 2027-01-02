@@ -8,7 +8,7 @@
 
 struct Struct_0201c1c8;
 extern "C" int func_020d2ff0(char const*);
-extern "C" char* strcpy(char* arg0, const char* arg1);
+extern "C" char* strcpy(char* dst, const char* src);
 
 struct Struct_0208dc84;
 struct Struct_0208dc84_2;
@@ -46,7 +46,7 @@ struct Struct_0208dc84_4 {
 // USA: RunAppendSkillEntryCommand_0208dc84
 extern "C" ARM int RunAppendSkillEntryCommand_0208dc84(char* params
 #if defined(jpn)
-    , int arg1
+    , int numParams
 #endif
 ) {
     struct Struct_0208dc84_4 entry;
@@ -78,7 +78,7 @@ extern "C" ARM int RunAppendSkillEntryCommand_0208dc84(char* params
         entry.unknown_2_.requiredPoints_0_2_ = (unsigned short)((Script::Parameter*)((struct Struct_0201c1c8*)(params + 0x20)))->ToInt();
 #if defined(jpn)
         var1 = 0;
-        if (arg1 - 5) {
+        if (numParams - 5) {
             var1 = (char*)(void*)((Script::Parameter*)((struct Struct_0201c1c8*)(params + 0x28)))->ToString();
         }
 #else
@@ -123,7 +123,7 @@ extern "C" ARM int RunAppendSkillEntryCommand_0208dc84(char* params
         entry.unknown_2_.requiredPoints_0_2_ = (unsigned short)((Script::Parameter*)((struct Struct_0201c1c8*)(params + 0x20)))->ToInt();
 #if defined(jpn)
         var1 = 0;
-        if (arg1 - 5) {
+        if (numParams - 5) {
             var1 = (char*)(void*)((Script::Parameter*)((struct Struct_0201c1c8*)(params + 0x28)))->ToString();
         }
 #else

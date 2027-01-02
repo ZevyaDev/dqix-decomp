@@ -41,7 +41,7 @@ extern Script::OpcodeLookupEntry gGreetingMessageScriptOpcodes_020f1504[];
 extern "C" void* func_0202ae18(void);
 extern "C" int IsNotLocalWirelessGuest_0202c508(void* wireless);
 extern "C" void ClearMessageParams_02046380(MessageWindow_020465c0* window);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 extern "C" void GetCurrentDate_020cf0fc(int date);
 extern "C" MessageWindow_020465c0* GetMessageWindow_020421a0(void);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0* window, int index, int number);

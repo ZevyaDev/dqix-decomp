@@ -120,7 +120,7 @@ extern "C" char* FindStringInList_02072a68(StringList_02072a68_2*, int);
 extern "C" void func_02046608(void* arg0, int arg1, char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" int GetTextWidth_020420e8(const char* text, int font);
 extern "C" void SetNextTextWindowBGLayer_0205de24(TextWindowManager_0205de24_2*, unsigned char, unsigned char);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 extern "C" Struct_ov008_0218aa24* func_02053c6c(unsigned char*);
 extern "C" void ForceCloseBattleRecordsDialog_ov008_0218b240(Struct_ov008_0218aa24_3* battleRecordsDialog);
 extern "C" void func_02042764(const void* arg0, char* arg1, int arg2);
@@ -135,7 +135,7 @@ extern "C" void SetMessageNumberWidth_020465f0(unsigned char*, int, unsigned cha
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);
 extern "C" void func_020474a8(void* arg0, int arg1, const char* arg2, char* arg3);
 extern "C" int func_ov008_0218bb28(Struct_ov008_0218aa24_3* arg0, const char* arg1);
-extern "C" unsigned int strlen(const char* arg0);
+extern "C" unsigned int strlen(const char* str);
 extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
 
 // USA: func_ov008_0218aa24

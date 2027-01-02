@@ -22,15 +22,15 @@ extern "C" struct Struct_0207f72c* FindMenuLayoutTextEntry_0207f6ac(struct MenuL
 
 // USA: ResolveMenuLayoutTextEntryLinks_0207f72c
 extern "C" ARM void ResolveMenuLayoutTextEntryLinks_0207f72c(struct MenuLayoutTextEntryList_0207f524* textEntries) {
-    short var0 = textEntries->count_4_;
-    short var1;
-    for (var1 = 0; var1 < var0; var1++) {
-        struct Struct_0207f72c* var2 = (struct Struct_0207f72c*)GetMenuLayoutTextEntryByIndex_0207f700((unsigned char*)textEntries, var1);
-        if (var2 != NULL) {
-            var2->neighborLinks_18_[0].pEntry_0_ = FindMenuLayoutTextEntry_0207f6ac(textEntries, var2->neighborLinks_18_[0].textId_0_);
-            var2->neighborLinks_18_[1].pEntry_0_ = FindMenuLayoutTextEntry_0207f6ac(textEntries, var2->neighborLinks_18_[1].textId_0_);
-            var2->neighborLinks_18_[2].pEntry_0_ = FindMenuLayoutTextEntry_0207f6ac(textEntries, var2->neighborLinks_18_[2].textId_0_);
-            var2->neighborLinks_18_[3].pEntry_0_ = FindMenuLayoutTextEntry_0207f6ac(textEntries, var2->neighborLinks_18_[3].textId_0_);
+    short count = textEntries->count_4_;
+    short i;
+    for (i = 0; i < count; i++) {
+        struct Struct_0207f72c* textEntry = (struct Struct_0207f72c*)GetMenuLayoutTextEntryByIndex_0207f700((unsigned char*)textEntries, i);
+        if (textEntry != NULL) {
+            textEntry->neighborLinks_18_[0].pEntry_0_ = FindMenuLayoutTextEntry_0207f6ac(textEntries, textEntry->neighborLinks_18_[0].textId_0_);
+            textEntry->neighborLinks_18_[1].pEntry_0_ = FindMenuLayoutTextEntry_0207f6ac(textEntries, textEntry->neighborLinks_18_[1].textId_0_);
+            textEntry->neighborLinks_18_[2].pEntry_0_ = FindMenuLayoutTextEntry_0207f6ac(textEntries, textEntry->neighborLinks_18_[2].textId_0_);
+            textEntry->neighborLinks_18_[3].pEntry_0_ = FindMenuLayoutTextEntry_0207f6ac(textEntries, textEntry->neighborLinks_18_[3].textId_0_);
         }
     }
 }

@@ -17,7 +17,7 @@
 #include "NitroSDK/Graphics3D/Graphics3D.h"
 
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;

@@ -37,7 +37,7 @@ struct Struct_020200c0_2 { int pCharacterData_0_; int pRects_4_; };
 
 extern "C" int GetNumberTextWidthForFont_02042658(void* font, int number);
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" int sprintf(void* arg0, void* arg1, int arg2);
+extern "C" int sprintf(void* buffer, void* format, int arg2);
 extern "C" void DrawCanvasText_0205b234(struct Struct_020200c0_2* canvas, int x, int y, void* text, int arg4, int arg5);
 extern char gDecimalFormat_020f0518;
 

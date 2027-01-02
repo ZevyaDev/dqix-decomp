@@ -12,8 +12,8 @@ struct Struct_ov025_021e4a58 {
 
 // USA: RunBACTLoadEffectFileResourceCommand_ov025_021e4a58
 extern "C" ARM int RunBACTLoadEffectFileResourceCommand_ov025_021e4a58(struct Struct_ov025_021e4a58* command) {
-    char var0[0x50];
-    FormatEffectFileName_ov025_021e278c(command->effectFileId_c_, var0);
-    LoadBACTEffectResource_ov025_021e27c8(var0, command->effectId_8_);
+    char path[0x50];
+    FormatEffectFileName_ov025_021e278c(command->effectFileId_c_, path);
+    LoadBACTEffectResource_ov025_021e27c8(path, command->effectId_8_);
     return 1;
 }

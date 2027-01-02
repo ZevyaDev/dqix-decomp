@@ -61,7 +61,7 @@ extern "C" void ClearTextWindowManagerBGScreenData_0205d1e0(TextWindowManager_02
 extern "C" void FlushTextWindowManagerBGScreenData_0205d274(TextWindowManager_0205d274 *windowManager);
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(TextWindowManager_0205d2bc *windowManager);
 extern "C" void ResetTextWindowManager_0205d048(struct TextWindowManager_0205d048 *windowManager);
-extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
+extern "C" void *memset(void *dst, int value, unsigned int length);
 extern "C" void LoadToMainBG1CharacterData(const void *data, unsigned int offset, unsigned int length);
 extern "C" void ResetFieldMenuItemSortList_ov002_0215b428(unsigned char *menu);
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);

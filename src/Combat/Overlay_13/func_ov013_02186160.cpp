@@ -81,9 +81,9 @@ extern "C" ARM void UpdateSkillPointAllocationRows_ov013_02186160(Struct_ov013_0
     allocationWindows->unknown_638_[1] = 0;
     SetCursorTextWindow_0205dee8((TextWindowManager_0205dee8*)allocationWindows->unknown_34_, 0);
 
-    int var0[5];
-    for (int var1 = 0; var1 < 5; var1++)
-        var0[var1] = allocationWindows->unknown_688_[var1];
+    int previousAddedPoints[5];
+    for (int i = 0; i < 5; i++)
+        previousAddedPoints[i] = allocationWindows->unknown_688_[i];
     bool var2 = false;
     bool var3 = false;
     if (g_keyManager.TestKeyRepeat(0x80)) {
@@ -174,7 +174,7 @@ extern "C" ARM void UpdateSkillPointAllocationRows_ov013_02186160(Struct_ov013_0
             allocationWindows->unknown_65c_ = 5;
             var2 = true;
         } else if (g_keyManager.TestKeysPressed(2) && allocationWindows->state_63c_ != Struct_ov013_021846a0_2::Enum_ov013_02186160_2) {
-            if (var0[allocationWindows->unknown_65c_] == 0 || allocationWindows->unknown_65c_ == 5 || allocationWindows->unknown_65c_ == 6)
+            if (previousAddedPoints[allocationWindows->unknown_65c_] == 0 || allocationWindows->unknown_65c_ == 5 || allocationWindows->unknown_65c_ == 6)
                 var6 = Struct_ov013_021846a0_2::Enum_ov013_02186160_4;
         } else if (allocationWindows->unknown_65c_ == 5 && allocationWindows->state_63c_ != Struct_ov013_021846a0_2::Enum_ov013_02186160_2 && g_touchInput.released_ &&
                    (unsigned int)g_touchInput.prevTimeHeld_ < 0x14 && allocationWindows->unknown_665_ == 1) {
@@ -206,10 +206,10 @@ extern "C" ARM void UpdateSkillPointAllocationRows_ov013_02186160(Struct_ov013_0
         else if (g_touchInput.pressed_ && !var4)
             allocationWindows->unknown_665_ = 0;
     }
-    int var7 = 0;
-    for (int var8 = 0; var8 < 5; var8++)
-        var7 += allocationWindows->unknown_688_[var8];
-    allocationWindows->unknown_66c_ = allocationWindows->unknown_668_ - var7;
+    int totalAddedPoints = 0;
+    for (int i = 0; i < 5; i++)
+        totalAddedPoints += allocationWindows->unknown_688_[i];
+    allocationWindows->unknown_66c_ = allocationWindows->unknown_668_ - totalAddedPoints;
     if (var3)
         SetSkillPointAllocationWindowCursorMark_ov013_02186c64(allocationWindows, 0, 1);
     else if (var2)

@@ -82,7 +82,7 @@ extern "C" ARM int EndEventTask_ov017_021bb27c(Struct_ov017_021bbc10* eventTask)
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5* queue, int type);
 extern "C" int IsQueueEmpty_02046b08(void** queue);
 void SetBrightness(GameResources* resources, int brightness, int duration);
-char* strstr(const char* arg0, const char* arg1);
+char* strstr(const char* str, const char* substr);
 
 extern const char gStandAnimationName_ov017_021d7d6c[];
 extern const char gZoneEntryEventListPath_ov017_021d7d9e[];

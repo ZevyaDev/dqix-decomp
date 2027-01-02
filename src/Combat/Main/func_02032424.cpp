@@ -9,7 +9,7 @@ struct Vector3fix
 
 extern "C" void Vector3fix_Subtract(const Vector3fix* arg0, const Vector3fix* arg1, Vector3fix* arg2);
 extern "C" void Vector3fix_Normalize(const Vector3fix* arg0, Vector3fix* arg1);
-extern "C" int fix32_Atan2(int arg0, int arg1);
+extern "C" int fix32_Atan2(int y, int x);
 int fix32ReduceAngle0To2Pi(int);
 
 // USA: GetFacingAngleToPosition_02032424

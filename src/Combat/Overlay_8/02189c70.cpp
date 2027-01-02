@@ -340,19 +340,19 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
     if (battleRecordsDialog->step_e9a_ == 0) {
 #if defined(jpn)
         if ((battleRecordsDialog->receivedFlags_e98_ & 2) && backgroundLoader->GetTaskStatus(battleRecordsDialog->profileStringsLoadTaskId_eac_)) {
-            void* var15;
-            void* var16;
-            unsigned int var17;
-            unsigned int var18;
+            void* fileData;
+            void* innerFileData;
+            unsigned int fileSize;
+            unsigned int innerFileSize;
             int var19 = 0;
-            backgroundLoader->GetLoadedFileByID(battleRecordsDialog->profileStringsLoadTaskId_eac_, &var15, &var17);
-            if (!GetFileInNarc(var15, data_ov008_0218c184, (const void**)&var16, &var18, 0))
+            backgroundLoader->GetLoadedFileByID(battleRecordsDialog->profileStringsLoadTaskId_eac_, &fileData, &fileSize);
+            if (!GetFileInNarc(fileData, data_ov008_0218c184, (const void**)&innerFileData, &innerFileSize, 0))
                 var19 = 1;
             battleRecordsDialog->profileStringAllocator_250_.Reset();
-            LoadStringList_020728ac((char*)battleRecordsDialog + 0x280, &battleRecordsDialog->profileStringAllocator_250_, var16, var18, 0, 0, 0);
+            LoadStringList_020728ac((char*)battleRecordsDialog + 0x280, &battleRecordsDialog->profileStringAllocator_250_, innerFileData, innerFileSize, 0, 0, 0);
             battleRecordsDialog->pProfileStringList_de0_ = (char*)battleRecordsDialog + 0x280;
             battleRecordsDialog->isStringListLoaded_ec0_1_ = 1;
-            if (!GetFileInNarc(var15, data_ov008_0218c196, (const void**)&var16, &var18, 0))
+            if (!GetFileInNarc(fileData, data_ov008_0218c196, (const void**)&innerFileData, &innerFileSize, 0))
                 var19 = 1;
             if (var19) {
                 backgroundLoader->RemoveTask(battleRecordsDialog->profileStringsLoadTaskId_eac_);
@@ -363,8 +363,8 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
                 battleRecordsDialog->viewStep_e9c_ = 0;
                 return;
             }
-            battleRecordsDialog->pProfileScript_ec4_ = var16;
-            battleRecordsDialog->profileScriptSize_ec8_ = var18;
+            battleRecordsDialog->pProfileScript_ec4_ = innerFileData;
+            battleRecordsDialog->profileScriptSize_ec8_ = innerFileSize;
             ClearGlobalFlags_020466f4((GlobalFlags_02038598_4*)func_020d6c00(), 0x2f);
             ClearFlags00(GetGameResources(), 0x10);
             battleRecordsDialog->step_e9a_ = battleRecordsDialog->step_e9a_ + 1;
@@ -551,8 +551,8 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
             } else {
 #if defined(jpn)
                 SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, (char*)battleRecordsDialog + 0xdf2);
-                char* var48 = FindStringInList_02072a68((StringList_02072a68_2*)((char*)battleRecordsDialog + 0x278), 0x68);
-                func_020474a8(messageWindow, 0xc, var48, addResultText);
+                char* addedFormat = FindStringInList_02072a68((StringList_02072a68_2*)((char*)battleRecordsDialog + 0x278), 0x68);
+                func_020474a8(messageWindow, 0xc, addedFormat, addResultText);
 #else
                 char* addedFormat = FindStringInList_02072a68((StringList_02072a68_2*)((char*)battleRecordsDialog + 0x278), 0x68);
                 InitPartyMemberNoun_020e4bf4(targetNoun, battleRecordsDialog->protagonistObjectIndex_eb9_);
@@ -591,16 +591,16 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
         func_020a395c();
 #if defined(jpn)
         if (offeredMapDetails.mapType_1_ == 1) {
-            Struct_ov008_02189c70_19* var51 = &offeredMapDetails.unknown_4c_.unknown_0_;
-            SetMessageString_02046574((Struct_02046574_2*)messageWindow, 2, var51->unknown_3b_);
-            SetMessageString_02046574((Struct_02046574_2*)messageWindow, 3, var51->unknown_5b_);
+            Struct_ov008_02189c70_19* offeredRegularNames = &offeredMapDetails.unknown_4c_.unknown_0_;
+            SetMessageString_02046574((Struct_02046574_2*)messageWindow, 2, offeredRegularNames->unknown_3b_);
+            SetMessageString_02046574((Struct_02046574_2*)messageWindow, 3, offeredRegularNames->unknown_5b_);
             SetMessageString_02046574((Struct_02046574_2*)messageWindow, 4, FindStringInList_02072a68((StringList_02072a68_2*)((char*)battleRecordsDialog + 0x278), 0xc8));
-            SetMessageString_02046574((Struct_02046574_2*)messageWindow, 5, var51->unknown_9b_);
+            SetMessageString_02046574((Struct_02046574_2*)messageWindow, 5, offeredRegularNames->unknown_9b_);
         } else if (offeredMapDetails.mapType_1_ == 2) {
-            Struct_ov008_02189c70* var52 = &offeredMapDetails.unknown_4c_.unknown1_0_;
-            SetMessageString_02046574((Struct_02046574_2*)messageWindow, 2, var52->unknown_90_);
-            SetMessageString_02046574((Struct_02046574_2*)messageWindow, 3, var52->unknown_b0_);
-            SetMessageString_02046574((Struct_02046574_2*)messageWindow, 5, var52->unknown_d0_);
+            Struct_ov008_02189c70* offeredLegacyNames = &offeredMapDetails.unknown_4c_.unknown1_0_;
+            SetMessageString_02046574((Struct_02046574_2*)messageWindow, 2, offeredLegacyNames->unknown_90_);
+            SetMessageString_02046574((Struct_02046574_2*)messageWindow, 3, offeredLegacyNames->unknown_b0_);
+            SetMessageString_02046574((Struct_02046574_2*)messageWindow, 5, offeredLegacyNames->unknown_d0_);
         } else {
             battleRecordsDialog->step_e9a_ = 2;
             return;
@@ -647,11 +647,11 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
         if (messageWindow->isOpen_998_ != 0) return;
         if (GetTreasureMapCount_02011804(gameState) >= 0x63) {
 #if defined(jpn)
-            char* var54 = messageWindow->unknown_2c_;
-            char* var55 = *(char**)((char*)gameState->GetUnknownGameObject() + 0x134);
-            sprintf(var54, FindStringInList_02072a68((StringList_02072a68_2*)((char*)battleRecordsDialog + 0x278), 0xcb), var55);
+            char* textBuffer = messageWindow->unknown_2c_;
+            char* leaderName = *(char**)((char*)gameState->GetUnknownGameObject() + 0x134);
+            sprintf(textBuffer, FindStringInList_02072a68((StringList_02072a68_2*)((char*)battleRecordsDialog + 0x278), 0xcb), leaderName);
             messageWindow->defaultCursorIndex_2c8_ = 1;
-            StartMessage_0204500c(messageWindow, var54, 0);
+            StartMessage_0204500c(messageWindow, textBuffer, 0);
 #else
             InitPartyMemberNoun_020e4bf4(leaderNoun, GetOwnPartyLeaderObjectIndex_020100b0(gameState));
             messageWindow->pActorNoun_0_ = leaderNoun;
@@ -714,18 +714,18 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
         SetTreasureMapRequest_02011818(gameState, (Struct_02011818*)&mapRequest);
 #if defined(jpn)
         if (((TreasureMapMetadata*)&mapMetadata)->GetMapType() == 1) {
-            Struct_ov008_02189c70_19* var61 = &pendingMapDetails.unknown_4c_.unknown_0_;
+            Struct_ov008_02189c70_19* pendingRegularNames = &pendingMapDetails.unknown_4c_.unknown_0_;
             ClearPendingMapName_02011ab8((char*)gameState);
-            SetTreasureMapRequestName_02011a74((char*)gameState, 0, var61->unknown_3b_);
-            SetTreasureMapRequestName_02011a74((char*)gameState, 1, var61->unknown_5b_);
+            SetTreasureMapRequestName_02011a74((char*)gameState, 0, pendingRegularNames->unknown_3b_);
+            SetTreasureMapRequestName_02011a74((char*)gameState, 1, pendingRegularNames->unknown_5b_);
             SetTreasureMapRequestName_02011a74((char*)gameState, 2, FindStringInList_02072a68((StringList_02072a68_2*)((char*)battleRecordsDialog + 0x278), 0xc8));
-            SetTreasureMapRequestName_02011a74((char*)gameState, 3, var61->unknown_9b_);
+            SetTreasureMapRequestName_02011a74((char*)gameState, 3, pendingRegularNames->unknown_9b_);
         } else if (((TreasureMapMetadata*)&mapMetadata)->GetMapType() == 2) {
-            Struct_ov008_02189c70* var62 = &pendingMapDetails.unknown_4c_.unknown1_0_;
+            Struct_ov008_02189c70* pendingLegacyNames = &pendingMapDetails.unknown_4c_.unknown1_0_;
             ClearPendingMapName_02011ab8((char*)gameState);
-            SetTreasureMapRequestName_02011a74((char*)gameState, 0, var62->unknown_90_);
-            SetTreasureMapRequestName_02011a74((char*)gameState, 1, var62->unknown_b0_);
-            SetTreasureMapRequestName_02011a74((char*)gameState, 3, var62->unknown_d0_);
+            SetTreasureMapRequestName_02011a74((char*)gameState, 0, pendingLegacyNames->unknown_90_);
+            SetTreasureMapRequestName_02011a74((char*)gameState, 1, pendingLegacyNames->unknown_b0_);
+            SetTreasureMapRequestName_02011a74((char*)gameState, 3, pendingLegacyNames->unknown_d0_);
         }
 #else
         if (((TreasureMapMetadata*)&mapMetadata)->GetMapType() == 1) {
@@ -754,16 +754,16 @@ extern "C" ARM void UpdateBattleRecordsDialog_ov008_02189c70(Struct_ov008_02189c
             func_020a395c();
     #if defined(jpn)
             if (receivedMapDetails.mapType_1_ == 1) {
-            Struct_ov008_02189c70_19* var65 = &receivedMapDetails.unknown_4c_.unknown_0_;
-                SetMessageString_02046574((Struct_02046574_2*)messageWindow, 2, var65->unknown_3b_);
-                SetMessageString_02046574((Struct_02046574_2*)messageWindow, 3, var65->unknown_5b_);
+            Struct_ov008_02189c70_19* receivedRegularNames = &receivedMapDetails.unknown_4c_.unknown_0_;
+                SetMessageString_02046574((Struct_02046574_2*)messageWindow, 2, receivedRegularNames->unknown_3b_);
+                SetMessageString_02046574((Struct_02046574_2*)messageWindow, 3, receivedRegularNames->unknown_5b_);
                 SetMessageString_02046574((Struct_02046574_2*)messageWindow, 4, FindStringInList_02072a68((StringList_02072a68_2*)((char*)battleRecordsDialog + 0x278), 0xc8));
-                SetMessageString_02046574((Struct_02046574_2*)messageWindow, 5, var65->unknown_9b_);
+                SetMessageString_02046574((Struct_02046574_2*)messageWindow, 5, receivedRegularNames->unknown_9b_);
             } else if (receivedMapDetails.mapType_1_ == 2) {
-            Struct_ov008_02189c70* var66 = &receivedMapDetails.unknown_4c_.unknown1_0_;
-                SetMessageString_02046574((Struct_02046574_2*)messageWindow, 2, var66->unknown_90_);
-                SetMessageString_02046574((Struct_02046574_2*)messageWindow, 3, var66->unknown_b0_);
-                SetMessageString_02046574((Struct_02046574_2*)messageWindow, 5, var66->unknown_d0_);
+            Struct_ov008_02189c70* receivedLegacyNames = &receivedMapDetails.unknown_4c_.unknown1_0_;
+                SetMessageString_02046574((Struct_02046574_2*)messageWindow, 2, receivedLegacyNames->unknown_90_);
+                SetMessageString_02046574((Struct_02046574_2*)messageWindow, 3, receivedLegacyNames->unknown_b0_);
+                SetMessageString_02046574((Struct_02046574_2*)messageWindow, 5, receivedLegacyNames->unknown_d0_);
             }
 #else
         if (receivedMapDetails.mapType_1_ == 1) {

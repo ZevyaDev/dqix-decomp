@@ -39,7 +39,7 @@ extern "C" char *FindTextWindow_0205d81c(struct Struct_ov002_02155960_2 *windowM
 extern "C" void PlaySoundEffect_0205eaa0(struct Struct_ov002_02157d40_7 *manager, int soundEffectIndex, int handle);
 extern "C" void SetSelectedSlotPartyTrick_ov002_0215a9cc(void *menu, int trick);
 extern "C" char *GetMessageWindow_020421a0();
-extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
+extern "C" void *memset(void *dst, int value, unsigned int length);
 extern "C" void BuildPartyTricksWindowText_ov002_021607cc(void *menu, void *buffer, int hasFrame);
 #if defined(jpn)
 struct Struct_ov002_02155960_3;

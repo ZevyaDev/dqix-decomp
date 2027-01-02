@@ -702,7 +702,7 @@ extern "C" void DisableCameraFollow_020a27a0(void* camera);
 extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
 extern "C" void GetBodyTypeScale_ov009_02188bf8(unsigned char* menuBytes, int bodyType, short* outWidthScale, short* outHeightScale);
 extern "C" int GetCompanionCreationPickItemOffset_ov009_02188b14(void* menu, int step, int pickIndex);
-extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
+extern "C" void* memcpy(void* dst, const void* src, unsigned int length);
 extern "C" void SetCharacterModelScale_ov023_021e5e68(void* characterModel, short widthScale, short heightScale);
 extern "C" void SetCharacterModelFemaleStandDisabled_ov023_021e6150(void* characterModel, unsigned char isFemaleStandDisabled);
 extern "C" void DrawCompanionCreationStepBG_ov023_021da274(void* menu);

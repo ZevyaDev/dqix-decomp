@@ -54,7 +54,7 @@ struct Struct_ov015_0219050c_2
 extern "C" Struct_0204500c_5* GetMessageWindow_020421a0();
 extern "C" void ConvertMessageControlTags_02069fec(Struct_0204500c_5* window, const char* text, char* outText);
 #if defined(jpn)
-extern "C" int ConvertTextToMessageGlyphs_02045d14(Struct_0204500c_5* arg0, const char* arg1, unsigned short* arg2, int arg3);
+extern "C" int ConvertTextToMessageGlyphs_02045d14(Struct_0204500c_5* window, const char* text, unsigned short* glyphCodes, int font);
 #else
 extern "C" void ConvertTextToMessageGlyphs_02045d14(Struct_0204500c_5* window, const char* text, unsigned short* glyphCodes, int font);
 #endif

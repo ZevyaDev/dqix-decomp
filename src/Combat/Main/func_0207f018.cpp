@@ -22,26 +22,26 @@ struct Struct_0207f018 {
 
 // USA: AppendMenuLayoutWindowEntry_0207f018
 extern "C" ARM void AppendMenuLayoutWindowEntry_0207f018(struct Struct_0207f018* windowEntries, struct Struct_0207ed48* entry) {
-    short var0;
-    struct Struct_0207ed48* var1;
+    short count;
+    struct Struct_0207ed48* newEntry;
     if (entry == NULL) {
         return;
     }
-    var0 = windowEntries->unknown_4_;
-    if (windowEntries->capacity_6_ <= var0) {
+    count = windowEntries->unknown_4_;
+    if (windowEntries->capacity_6_ <= count) {
         return;
     }
-    var1 = &windowEntries->unknown_0_[var0];
-    var1->unknown_0_ = entry->unknown_0_;
-    var1->unknown_4_ = entry->unknown_4_;
-    var1->windowId_8_ = entry->windowId_8_;
-    var1->tileX_a_ = entry->tileX_a_;
-    var1->tileY_c_ = entry->tileY_c_;
-    var1->width_e_ = entry->width_e_;
-    var1->height_10_ = entry->height_10_;
-    var1->unknown_12_ = entry->unknown_12_;
-    var1->textCount_13_ = entry->textCount_13_;
-    var1->horizontalLineCount_14_ = entry->horizontalLineCount_14_;
-    var1->flags_15_ = entry->flags_15_;
+    newEntry = &windowEntries->unknown_0_[count];
+    newEntry->unknown_0_ = entry->unknown_0_;
+    newEntry->unknown_4_ = entry->unknown_4_;
+    newEntry->windowId_8_ = entry->windowId_8_;
+    newEntry->tileX_a_ = entry->tileX_a_;
+    newEntry->tileY_c_ = entry->tileY_c_;
+    newEntry->width_e_ = entry->width_e_;
+    newEntry->height_10_ = entry->height_10_;
+    newEntry->unknown_12_ = entry->unknown_12_;
+    newEntry->textCount_13_ = entry->textCount_13_;
+    newEntry->horizontalLineCount_14_ = entry->horizontalLineCount_14_;
+    newEntry->flags_15_ = entry->flags_15_;
     windowEntries->unknown_4_ = windowEntries->unknown_4_ + 1;
 }

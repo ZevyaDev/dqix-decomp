@@ -33,7 +33,7 @@ extern "C" int AppendText_02042058(char *buffer, const char *text);
 extern "C" void *GetParty_02010828(GameState *gameState);
 extern "C" int CountUsedBagSlots_020a0b8c(struct ItemBag_020a0b8c *bag);
 extern "C" int GetBagItemCount_020a0b3c(ItemBag_0207cf30_3 *bag, int itemId);
-extern "C" int sprintf(char *arg0, const char *arg1, ...);
+extern "C" int sprintf(char *buffer, const char *format, ...);
 extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char *menu, int windowId, int page, int pageCount);
 extern "C" char *FindTextWindow_0205d81c(struct TextWindowManager_0205d81c *windowManager, int windowId);
 
@@ -47,7 +47,7 @@ extern "C" void SetMessageNumberWidth_020465f0(unsigned char *window, int index,
 extern "C" void SetMessageNumberAlignment_020465d8(unsigned char *window, int index, unsigned char alignment);
 extern "C" void func_020474a8(void *arg0, int arg1, const char *arg2, char *arg3);
 extern "C" void AppendFontSizeTag_02041d9c(char *buffer, int fontSize);
-extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
+extern "C" void *memset(void *dst, int value, unsigned int length);
 #endif
 
 // USA: BuildItemListWindowText_ov002_0215c988

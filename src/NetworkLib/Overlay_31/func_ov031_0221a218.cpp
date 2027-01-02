@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-extern "C" unsigned int strlen(const char* arg0);
-extern "C" char* strcpy(char* arg0, const char* arg1);
-extern "C" int strcmp(const char* arg0, const char* arg1);
+extern "C" unsigned int strlen(const char* str);
+extern "C" char* strcpy(char* dst, const char* src);
+extern "C" int strcmp(const char* lhs, const char* rhs);
 extern "C" int ParseDecimal_02005a94(const char* string);
 extern "C" int func_020cf25c(void* arg0, void* arg1);
 extern "C" long long func_020cf990(int arg0, unsigned char* arg1);

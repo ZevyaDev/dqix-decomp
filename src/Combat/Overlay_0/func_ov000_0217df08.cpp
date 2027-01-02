@@ -62,8 +62,8 @@ extern "C" Struct_ov000_0217df08_7* FindPartyMemberPanel_ov000_02161318(void* ba
 extern "C" int IsPanelMemberDead_ov000_02171a60(void*);
 extern "C" void InitNoun_020e46c4(void*);
 struct Struct_0201099c_3;
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" void* memset(void* dst, int value, unsigned int length);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" Struct_ov000_0217df08_6* GetEnemyByIndex_0200fea4(GameState*, int);
 extern "C" void InitEnemyNoun_020e4ce8(Struct_ov000_0217df08*, Struct_ov000_0217df08_6*, int);
 extern "C" int PickEnemyStatusStringIndex_ov000_0217ff34(void* battleUI, int enemyIndex, int* rageTargetIndex);

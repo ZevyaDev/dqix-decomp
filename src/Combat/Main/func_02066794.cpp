@@ -546,7 +546,7 @@ extern "C" void RequestPartyMemberPanelRedraw_ov017_0218b5f8(signed char memberI
 extern "C" int IsTypeInQueue_02046b60(Queue_02038598_5*, int);
 extern "C" void RebuildFieldMenuMemberListWindows_ov017_021a5ab0(void* arg0);
 extern "C" void GetNPCPosition_020406f8(Struct_0203de84*, NPC_0203de84_2*);
-extern "C" int fix32_Atan2(int arg0, int arg1);
+extern "C" int fix32_Atan2(int y, int x);
 int fix32ReduceAngle0To2Pi(int angle);
 extern "C" void SetUpMessageChoiceLayers_02065418(int isDrawnOnBG);
 extern "C" void OpenMessageWindowChoiceList_020652d0(char* choiceList, int defaultCursorIndex, int firstEntryText, int secondEntryText);

@@ -18,16 +18,16 @@ extern "C" ARM int RunBACTWaitCommand_ov025_021e30e8(struct Struct_ov025_021e30e
 #else
  enum {Enum_ov025_021e30e8_28624=0x6fd0};
 #endif
-    GameState* var0 = GameState::GetInstance();
+    GameState* gameState = GameState::GetInstance();
     if (command->durationMs_8_ <= *(unsigned int*)((char*)&data_ov025_021ef988 + 0x34)) {
         if (command->unknown_c_ != 0) {
-            void* var1 = GetBattleScene_ov000_02160130();
-            *(int*)((char*)var1 + Enum_ov025_021e30e8_28624) = command->durationMs_8_;
+            void* battleScene = GetBattleScene_ov000_02160130();
+            *(int*)((char*)battleScene + Enum_ov025_021e30e8_28624) = command->durationMs_8_;
         }
         ResetBACTCommandState_ov025_021e3158(&gBACTCommandState_ov025_021ef9a8);
         return 1;
     }
-    int* var2 = &data_ov025_021ef988 + 13;
-    *var2 += var0->GetEffectiveDeltaTime();
+    int* waitElapsed = &data_ov025_021ef988 + 13;
+    *waitElapsed += gameState->GetEffectiveDeltaTime();
     return 0;
 }

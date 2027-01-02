@@ -111,7 +111,7 @@ extern "C" void AppendText_02042058(char* buffer, const char* text);
 
 extern "C" {
 void __clear(void* arg0, unsigned long arg1);
-int sprintf(char* arg0, const char* arg1, ...);
+int sprintf(char* buffer, const char* format, ...);
 }
 
 #if defined(jpn)

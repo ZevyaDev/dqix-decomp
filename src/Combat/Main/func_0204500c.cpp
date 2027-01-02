@@ -32,8 +32,8 @@ extern int gSoundEffectManager_02108760;
 #else
 
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memcpy(void* dst, const void* src, unsigned int length);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 extern "C" void* InitNoun_020e46c4(void*);
 extern "C" void func_020dcf7c(int, void*);
 extern "C" int func_020d2ff0(const char*);

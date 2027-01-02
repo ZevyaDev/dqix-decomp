@@ -5,7 +5,7 @@
 #endif
 
 extern "C" int func_020d2ff0(const char* string);
-extern "C" int sprintf(void* arg0, const void* arg1);
+extern "C" int sprintf(void* buffer, const void* format);
 
 extern char gWhiteColorTag_020eff4d;
 extern char gOrangeColorTag_020eff57;

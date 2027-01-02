@@ -6,7 +6,7 @@
 
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" int GetTextWidth_020420e8(void* text, int font);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 #if defined(jpn)
 extern "C" void ClearMessageParams_02046380(void*);
 extern "C" unsigned int strlen(const char*);
@@ -80,24 +80,24 @@ extern "C" ARM void BuildSkillPointAllocationStatusWindowText_ov013_02185e40(Str
     short labelStringId = 0x190;
     short valueStringId = 0x1f4;
 #if defined(jpn)
-    int var2 = strlen(allocationWindows->unknown_6a4_) + 6;
+    int headerLength = strlen(allocationWindows->unknown_6a4_) + 6;
     int var3;
     int var4;
-    int var5;
-    int var6 = allocationWindows->unknown_6b8_;
+    int revocationColor;
+    int revocationCount = allocationWindows->unknown_6b8_;
     var3 = 0;
     var4 = 2;
     if (allocationWindows->unknown_6b4_ != 0) {
         var4 = 0;
-        var2++;
+        headerLength++;
         var3 = 1;
     }
-    var5 = 5;
-    if (var6 == 0xa) var5 = 0xd;
-    int var7 = 0x31 - (int)(((float)var2 / 4.0f) * 10.0f);
-    int var8 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString((short)(var6 + 0x12c)));
+    revocationColor = 5;
+    if (revocationCount == 0xa) revocationColor = 0xd;
+    int headerX = 0x31 - (int)(((float)headerLength / 4.0f) * 10.0f);
+    int revocationText = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString((short)(revocationCount + 0x12c)));
     int var9 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString((short)(allocationWindows->unknown_6a8_ + 0xc8)));
-    sprintf(buffer, data_ov013_02188d4c, var7, allocationWindows->unknown_6a4_, var9, var3, var5, var8, var4, allocationWindows->unknown_6b0_);
+    sprintf(buffer, data_ov013_02188d4c, headerX, allocationWindows->unknown_6a4_, var9, var3, revocationColor, revocationText, var4, allocationWindows->unknown_6b0_);
 #else
     char header[0x200];
     __clear(header, 0x200);

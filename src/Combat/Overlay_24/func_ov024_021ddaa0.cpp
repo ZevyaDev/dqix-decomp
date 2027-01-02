@@ -40,48 +40,48 @@ struct Struct_ov024_021ddaa0 {
 };
 
 // USA: ApplyBreathResistanceBuffEffect_ov024_021ddaa0
-extern "C" ARM void* ApplyBreathResistanceBuffEffect_ov024_021ddaa0(struct Struct_ov024_021ddaa0_4* arg0, int arg1, int arg2, struct Struct_ov024_021ddaa0* arg3, int arg4, int arg5, unsigned char arg6) {
-    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
-    if (!var0) return 0;
+extern "C" ARM void* ApplyBreathResistanceBuffEffect_ov024_021ddaa0(struct Struct_ov024_021ddaa0_4* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021ddaa0* actionData, int amount, int damageFlags, unsigned char arg6) {
+    GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
+    if (!target) return 0;
     int var1 = 0;
-    int var2 = 0;
+    int stage = 0;
     if (arg6) {
-        int var3 = arg3->stages_30_;
-        if (var3 < -2) var3 = -2;
-        if (var3 > 2) var3 = 2;
+        int stages = actionData->stages_30_;
+        if (stages < -2) stages = -2;
+        if (stages > 2) stages = 2;
         int var4 = 0;
-        if (var3 < 0) var4 = 1;
-        if (CanChangeBreathResistanceBuff_02087e18((struct Struct_02087e18*)var0->currentStats_, var4)) {
-            var2 = ChangeBreathResistanceBuff_02087e6c((struct Struct_02087e6c*)var0->currentStats_, (signed char)var3);
+        if (stages < 0) var4 = 1;
+        if (CanChangeBreathResistanceBuff_02087e18((struct Struct_02087e18*)target->currentStats_, var4)) {
+            stage = ChangeBreathResistanceBuff_02087e6c((struct Struct_02087e6c*)target->currentStats_, (signed char)stages);
             var1 = 1;
         }
     }
-    unsigned short var5 = 0;
+    unsigned short messageId = 0;
     if (var1) {
-        if (arg3->stages_30_ > 0) {
-            switch (var2) {
-                case 2: var5 = 0x1b0; break;
-                case 0: var5 = 0x1af; break;
-                default: var5 = 0x1b1; break;
+        if (actionData->stages_30_ > 0) {
+            switch (stage) {
+                case 2: messageId = 0x1b0; break;
+                case 0: messageId = 0x1af; break;
+                default: messageId = 0x1b1; break;
             }
         } else {
-            switch (var2) {
-                case 0: var5 = 0x1af; break;
-                default: var5 = 0x1ae; break;
+            switch (stage) {
+                case 0: messageId = 0x1af; break;
+                default: messageId = 0x1ae; break;
             }
         }
     } else {
-        var5 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
+        messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, actionData->resultMessageIds_24_.secondMessageId_1_2_, actionData->resultMessageIds_24_.thirdMessageId_2_4_);
     }
-    int var6 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->messageIds_20_.thirdMessageId_2_4_, arg3->resultMessageIds_24_.firstMessageId_0_0_);
-    void* var7 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-    if (!var7) return 0;
-    if (var6) {
-        AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var7, var6);
+    int precedingMessageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, actionData->messageIds_20_.thirdMessageId_2_4_, actionData->resultMessageIds_24_.firstMessageId_0_0_);
+    void* result = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+    if (!result) return 0;
+    if (precedingMessageId) {
+        AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, precedingMessageId);
     }
-    ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var5);
-    AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var7, var5);
-    struct Struct_ov024_021ddaa0_3* var8 = (struct Struct_ov024_021ddaa0_3*)((char*)arg0->pTarget_c_ + 0x1c);
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var7, var0, 0, 0, 0, var8->isCriticalHit_0_7_ != 0);
-    return var7;
+    ClearMessageOfAvoidedEffect_ov024_021e8bf0(actionRunner, actionRunner->pTarget_c_, &messageId);
+    AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, messageId);
+    struct Struct_ov024_021ddaa0_3* targetFlags = (struct Struct_ov024_021ddaa0_3*)((char*)actionRunner->pTarget_c_ + 0x1c);
+    SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_, result, target, 0, 0, 0, targetFlags->isCriticalHit_0_7_ != 0);
+    return result;
 }

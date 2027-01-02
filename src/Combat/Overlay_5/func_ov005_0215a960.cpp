@@ -12,10 +12,10 @@ struct Struct_ov005_02153954 {
 
 extern "C" char gDecimalFormat_ov005_0215ce05[];
 
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" int GetMessageWindow_020421a0();
 #if defined(jpn)
-extern "C" unsigned short ConvertTextToMessageGlyphs_02045d14(MessageWindow_02021b84* arg0, const char* arg1, unsigned short* arg2, int);
+extern "C" unsigned short ConvertTextToMessageGlyphs_02045d14(MessageWindow_02021b84* window, const char* text, unsigned short* glyphCodes, int);
 #endif
 extern "C" unsigned short ConvertTextToMessageGlyphs_02045d14(MessageWindow_02021b84* window, const char* text, unsigned short* glyphCodes, int font);
 extern "C" void UpdateMessageWindowGraphics_020439b0(MessageWindow_02021b84* window, int arg1);

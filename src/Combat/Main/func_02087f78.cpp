@@ -12,14 +12,14 @@ extern "C" void ClearEvasionBuff_02087ff0(void* stats);
 
 // USA: ChangeEvasionBuff_02087f78
 extern "C" ARM int ChangeEvasionBuff_02087f78(struct Struct_02087f78* stats, int stages) {
-    int var0 = stats->evasionBuff_5b_3_ + stages;
-    if (var0 > 2) var0 = 2;
-    if (var0 < -2) var0 = -2;
-    if (var0 == 0) {
+    int evasionBuff = stats->evasionBuff_5b_3_ + stages;
+    if (evasionBuff > 2) evasionBuff = 2;
+    if (evasionBuff < -2) evasionBuff = -2;
+    if (evasionBuff == 0) {
         ClearEvasionBuff_02087ff0(stats);
         return 0;
     }
-    stats->evasionBuff_5b_3_ = var0;
+    stats->evasionBuff_5b_3_ = evasionBuff;
     *((unsigned char*)stats + 0x77) = 5;
     *((unsigned char*)stats + 0x9a) = 0;
     stats->statusFlags_14_ |= 0x2000000;

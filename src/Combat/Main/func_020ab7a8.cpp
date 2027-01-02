@@ -13,7 +13,7 @@ extern "C" void FinishSaveMemoryAccess_02075cb8();
 extern "C" int ReadSaveMemory_02075910(int offset, void* destination, unsigned int length, int isAsync);
 extern "C" int WriteSaveMemory_02075acc(int offset, void* source, unsigned int length, int isAsync);
 extern "C" int ComputeCRC32_01ff85b8(void* bytes, int length);
-extern "C" int strcmp(const char* arg0, const char* arg1);
+extern "C" int strcmp(const char* lhs, const char* rhs);
 
 struct Struct_020a94f8_2 {
     int checksum_0_;

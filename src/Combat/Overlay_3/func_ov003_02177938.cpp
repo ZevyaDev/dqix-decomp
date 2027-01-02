@@ -44,7 +44,7 @@ enum {
 #define func_02053c6c func_02054fe4
 #endif
 
-extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
+extern "C" void *memset(void *dst, int value, unsigned int length);
 extern "C" int UpdateShopSellOwner_ov003_02179e44(void *shop);
 struct MenuLayout_0207fdcc_2;
 extern "C" void ShowMenuLayoutWindow_02080c20(struct MenuLayout_0207fdcc_2 *menuLayout, int windowId);

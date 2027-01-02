@@ -5,7 +5,7 @@
 #include "Memory/SafeAllocator.h"
 
 extern "C" void* __clear(void* arg0, int arg1);
-extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
+extern "C" void* memcpy(void* dst, const void* src, unsigned int length);
 
 struct Struct_ov012_02186f3c {
     unsigned int unknown_0_0_ : 12;

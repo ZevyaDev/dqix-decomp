@@ -20,8 +20,8 @@ struct Entry {
 #define RG(u, j) (u)
 #endif
 
-extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
-extern "C" int sprintf(char *arg0, const char *arg1, ...);
+extern "C" void *memset(void *dst, int value, unsigned int length);
+extern "C" int sprintf(char *buffer, const char *format, ...);
 
 // USA: func_ov002_0215b814
 extern "C" ARM void func_ov002_0215b814(char *arg0) {

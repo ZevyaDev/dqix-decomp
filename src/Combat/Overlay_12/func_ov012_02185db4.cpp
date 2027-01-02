@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 #if defined(jpn)
-extern "C" unsigned int strlen(const char* arg0);
+extern "C" unsigned int strlen(const char* str);
 extern "C" int func_ov012_02185fd4(int arg0);
 extern "C" int func_ov012_0218606c(const char* arg0, int arg1);
 

@@ -11,11 +11,11 @@ extern "C" struct Struct_ov011_02186eb4* FindMenuObjectById_ov023_021f6880(void*
 
 // USA: SetCurrentMenuWindowPageNumberVisible_ov011_02186eb4
 extern "C" ARM int SetCurrentMenuWindowPageNumberVisible_ov011_02186eb4(ScriptValue_ov011_02184c30* params) {
-    int var0 = func_ov011_02184c30(params);
+    int windowId = func_ov011_02184c30(params);
     int var1 = func_ov011_02184c30((ScriptValue_ov011_02184c30*)((char*)params + 8));
-    struct Struct_ov011_02186eb4* var2 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8((void*)GetCurrentMenu_ov017_021b2164()), var0);
-    if (!var2) return 0;
-    if (var1 != 0) var2->flags_c_ |= 0x4;
-    else var2->flags_c_ &= ~0x4;
+    struct Struct_ov011_02186eb4* window = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8((void*)GetCurrentMenu_ov017_021b2164()), windowId);
+    if (!window) return 0;
+    if (var1 != 0) window->flags_c_ |= 0x4;
+    else window->flags_c_ &= ~0x4;
     return 1;
 }

@@ -118,7 +118,7 @@ extern "C" void DestroyItemTransferReceiveTask_ov017_021a7dd8(Struct_ov017_021a7
 extern "C" void func_020de848(void* itemTable);
 extern "C" void LoadItemTableById_020de980(void* itemTable, void* allocator, void* fileData, int fileSize, int itemId);
 extern "C" void InitNoun_020e46c4(void* noun);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 extern "C" void func_020dcf7c(int arg0, void* arg1);
 extern "C" Struct_ov017_021a7e14_3* FindItemData_020dedd0(ItemTable_0201099c_10* itemTable, int itemId);
 extern "C" void SendItemTransferMessage_ov017_021d0198(int messageKind, int giverMemberIndex, int receiverMemberIndex, int itemId);

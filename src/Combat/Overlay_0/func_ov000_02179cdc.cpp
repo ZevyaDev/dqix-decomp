@@ -68,7 +68,7 @@ struct Struct_ov000_02179cdc_4 {
 extern unsigned short gVocationCoupDeGraceActionIds_ov000_02183510[];
 
 extern "C" MessageWindow_020465c0* GetMessageWindow_020421a0(void);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 extern "C" Struct_0209a678* FindPanelActionData_ov000_02170cf8(Struct_ov000_02179cdc_2* panel, int actionId);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" void GetActionDescription_020dd040(int actionId, char* buffer);

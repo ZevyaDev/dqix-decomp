@@ -16,14 +16,14 @@ extern "C" void* func_02053c6c(unsigned char*);
 
 // USA: HasPartyMemberVocationSkillForEquipmentType_020dd154
 extern "C" ARM int HasPartyMemberVocationSkillForEquipmentType_020dd154(int memberIndex, int equipmentType) {
-    GameObject* var0 = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), memberIndex);
-    if (var0 == NULL) {
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), memberIndex);
+    if (partyMember == NULL) {
         return 0;
     }
-    void* var1 = func_02053c6c((unsigned char*)var0);
-    if (var1 == NULL) {
+    void* memberData = func_02053c6c((unsigned char*)partyMember);
+    if (memberData == NULL) {
         return 0;
     }
-    int var2 = *(int*)((char*)var1 + Enum_020dd154_2384);
-    return HasVocationSkillForEquipmentType_020dd19c((unsigned int)(var2 & 0xff), (int)(equipmentType));
+    int vocation = *(int*)((char*)memberData + Enum_020dd154_2384);
+    return HasVocationSkillForEquipmentType_020dd19c((unsigned int)(vocation & 0xff), (int)(equipmentType));
 }

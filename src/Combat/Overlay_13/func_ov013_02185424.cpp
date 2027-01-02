@@ -52,7 +52,7 @@ extern "C" int AppendTextColorTag_02041e70(char* buffer, int colorIndex);
 extern "C" int AppendYPositionTag_02041a5c(char* buffer, int y);
 extern "C" int AppendHorizontalLineTag_02041cc0(char* buffer, int y);
 extern "C" int AppendVerticalLineSegmentTag_02041d48(char* buffer, int colorIndex, int x, int top, int bottom);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 
 // USA: BuildSkillPointAllocationWindowText_ov013_02185424
 extern "C" ARM void BuildSkillPointAllocationWindowText_ov013_02185424(Struct_ov013_021846a0_2* allocationWindows, char* buffer) {
@@ -60,10 +60,10 @@ extern "C" ARM void BuildSkillPointAllocationWindowText_ov013_02185424(Struct_ov
     __clear(lineText, 0x100);
 
 #if defined(jpn)
-    int var1 = 0x10;
-    int var2 = 0x78 - (int)(((float)var1 / 4.0f) * 12.0f);
-    int var3 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2718));
-    sprintf(lineText, (const char*)var3, var2);
+    int titleLength = 0x10;
+    int titleX = 0x78 - (int)(((float)titleLength / 4.0f) * 12.0f);
+    int title = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2718));
+    sprintf(lineText, (const char*)title, titleX);
     AppendText_02042058(buffer, lineText);
 #else
     char* title = (char*)((int)((StringList*)((struct Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2718));
@@ -100,50 +100,50 @@ extern "C" ARM void BuildSkillPointAllocationWindowText_ov013_02185424(Struct_ov
     AppendYPositionTag_02041a5c(buffer, 0x15);
 
 #if defined(jpn)
-    for (int var11 = 0; var11 < 5; var11++) {
-        int var12;
-        if (allocationWindows->unknown_69c_[var11] == 1) {
-            var12 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2712));
-            sprintf(lineText, (const char*)var12, var11 * 0xd + 0x16, allocationWindows->unknown_688_[var11], allocationWindows->unknown_674_[var11]);
-        } else if (var11 == allocationWindows->unknown_65c_) {
-            if (allocationWindows->unknown_688_[var11] == 0x64) {
-                var12 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2713));
-                sprintf(lineText, (const char*)var12, var11 * 0xd + 0x16, var11 + 5, allocationWindows->unknown_688_[var11], var11 + 0xa, allocationWindows->unknown_674_[var11], allocationWindows->unknown_674_[var11] + allocationWindows->unknown_688_[var11]);
+    for (int i = 0; i < 5; i++) {
+        int pointsFormat;
+        if (allocationWindows->unknown_69c_[i] == 1) {
+            pointsFormat = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2712));
+            sprintf(lineText, (const char*)pointsFormat, i * 0xd + 0x16, allocationWindows->unknown_688_[i], allocationWindows->unknown_674_[i]);
+        } else if (i == allocationWindows->unknown_65c_) {
+            if (allocationWindows->unknown_688_[i] == 0x64) {
+                pointsFormat = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2713));
+                sprintf(lineText, (const char*)pointsFormat, i * 0xd + 0x16, i + 5, allocationWindows->unknown_688_[i], i + 0xa, allocationWindows->unknown_674_[i], allocationWindows->unknown_674_[i] + allocationWindows->unknown_688_[i]);
             }
-            else if (allocationWindows->unknown_688_[var11] >= 0xa) {
-                var12 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2713));
-                sprintf(lineText, (const char*)var12, var11 * 0xd + 0x16, var11 + 5, allocationWindows->unknown_688_[var11], var11 + 0xa, allocationWindows->unknown_674_[var11], allocationWindows->unknown_674_[var11] + allocationWindows->unknown_688_[var11]);
+            else if (allocationWindows->unknown_688_[i] >= 0xa) {
+                pointsFormat = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2713));
+                sprintf(lineText, (const char*)pointsFormat, i * 0xd + 0x16, i + 5, allocationWindows->unknown_688_[i], i + 0xa, allocationWindows->unknown_674_[i], allocationWindows->unknown_674_[i] + allocationWindows->unknown_688_[i]);
             }
-            else if (allocationWindows->unknown_688_[var11] != 0) {
-                var12 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2713));
-                sprintf(lineText, (const char*)var12, var11 * 0xd + 0x16, var11 + 5, allocationWindows->unknown_688_[var11], var11 + 0xa, allocationWindows->unknown_674_[var11], allocationWindows->unknown_674_[var11] + allocationWindows->unknown_688_[var11]);
+            else if (allocationWindows->unknown_688_[i] != 0) {
+                pointsFormat = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2713));
+                sprintf(lineText, (const char*)pointsFormat, i * 0xd + 0x16, i + 5, allocationWindows->unknown_688_[i], i + 0xa, allocationWindows->unknown_674_[i], allocationWindows->unknown_674_[i] + allocationWindows->unknown_688_[i]);
             }
             else {
-                var12 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2714));
-                sprintf(lineText, (const char*)var12, var11 * 0xd + 0x16, var11 + 5, allocationWindows->unknown_688_[var11], var11 + 0xa, allocationWindows->unknown_674_[var11]);
+                pointsFormat = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2714));
+                sprintf(lineText, (const char*)pointsFormat, i * 0xd + 0x16, i + 5, allocationWindows->unknown_688_[i], i + 0xa, allocationWindows->unknown_674_[i]);
             }
         } else {
-            if (allocationWindows->unknown_688_[var11] == 0x64) {
-                var12 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2715));
-                sprintf(lineText, (const char*)var12, var11 * 0xd + 0x16, allocationWindows->unknown_688_[var11], allocationWindows->unknown_674_[var11], allocationWindows->unknown_674_[var11] + allocationWindows->unknown_688_[var11]);
+            if (allocationWindows->unknown_688_[i] == 0x64) {
+                pointsFormat = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2715));
+                sprintf(lineText, (const char*)pointsFormat, i * 0xd + 0x16, allocationWindows->unknown_688_[i], allocationWindows->unknown_674_[i], allocationWindows->unknown_674_[i] + allocationWindows->unknown_688_[i]);
             }
-            else if (allocationWindows->unknown_688_[var11] >= 0xa) {
-                var12 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2715));
-                sprintf(lineText, (const char*)var12, var11 * 0xd + 0x16, allocationWindows->unknown_688_[var11], allocationWindows->unknown_674_[var11], allocationWindows->unknown_674_[var11] + allocationWindows->unknown_688_[var11]);
+            else if (allocationWindows->unknown_688_[i] >= 0xa) {
+                pointsFormat = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2715));
+                sprintf(lineText, (const char*)pointsFormat, i * 0xd + 0x16, allocationWindows->unknown_688_[i], allocationWindows->unknown_674_[i], allocationWindows->unknown_674_[i] + allocationWindows->unknown_688_[i]);
             }
-            else if (allocationWindows->unknown_688_[var11] != 0) {
-                var12 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2715));
-                sprintf(lineText, (const char*)var12, var11 * 0xd + 0x16, allocationWindows->unknown_688_[var11], allocationWindows->unknown_674_[var11], allocationWindows->unknown_674_[var11] + allocationWindows->unknown_688_[var11]);
+            else if (allocationWindows->unknown_688_[i] != 0) {
+                pointsFormat = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2715));
+                sprintf(lineText, (const char*)pointsFormat, i * 0xd + 0x16, allocationWindows->unknown_688_[i], allocationWindows->unknown_674_[i], allocationWindows->unknown_674_[i] + allocationWindows->unknown_688_[i]);
             }
             else {
-                var12 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2716));
-                sprintf(lineText, (const char*)var12, var11 * 0xd + 0x16, allocationWindows->unknown_688_[var11], allocationWindows->unknown_674_[var11]);
+                pointsFormat = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0x2716));
+                sprintf(lineText, (const char*)pointsFormat, i * 0xd + 0x16, allocationWindows->unknown_688_[i], allocationWindows->unknown_674_[i]);
             }
         }
         AppendText_02042058(buffer, lineText);
-        if (var11 != 4) {
-            int var13 = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0));
-            AppendText_02042058(buffer, (const char*)var13);
+        if (i != 4) {
+            int newline = ((int)((StringList*)((Struct_0201099c_3*)allocationWindows->stringList_620_))->GetString(0));
+            AppendText_02042058(buffer, (const char*)newline);
         }
     }
 

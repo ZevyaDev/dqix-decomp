@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" long long func_0200cf24(long long a, long long b);
-extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
+extern "C" void* memcpy(void* dst, const void* src, unsigned int length);
 extern "C" int GenerateEncryptionRoundKeys_ov031_022212c4(unsigned int* roundKeys, const unsigned char* cipherKey, int keyBitCount);
 extern "C" void XorEightBytes_ov031_0222127c(const unsigned char* left, const unsigned char* right, unsigned char* output);
 extern "C" void EncryptCipherBlock_ov031_0222170c(const unsigned int* roundKeys, int roundCount, const unsigned char* inputBlock, unsigned char* outputBlock);

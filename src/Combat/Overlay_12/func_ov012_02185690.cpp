@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 #if defined(jpn)
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 extern "C" void func_ov012_021856c8(void* arg0);
 
 // JPN: InitBannedWordChecker_ov012_021845f8

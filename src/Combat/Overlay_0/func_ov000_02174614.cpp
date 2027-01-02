@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 
 struct Struct_ov000_02174614 {
     char unknown_0_[0x38];

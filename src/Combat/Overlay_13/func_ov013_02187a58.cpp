@@ -126,7 +126,7 @@ extern "C" int func_02053c6c(unsigned char* gameObject);
 extern "C" void* GetMessageWindow_020421a0(void);
 
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" float _ffltu(unsigned int v);
 extern "C" int GetTextWidth_020420e8(void* text, int font);
 extern "C" void func_0204f41c(void* arg0, short arg1, short arg2, void* arg3, int arg4,

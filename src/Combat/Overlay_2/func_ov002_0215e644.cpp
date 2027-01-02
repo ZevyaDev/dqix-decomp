@@ -21,7 +21,7 @@ extern "C" void SetMessageNumberWidth_020465f0(unsigned char *window, int index,
 extern "C" void SetMessageNumberAlignment_020465d8(unsigned char *window, int index, unsigned char alignment);
 extern "C" void ClearMessageParams_02046380(void *window);
 extern "C" int GetTextWidth_020420e8(const char *text, int font);
-extern "C" int sprintf(char *arg0, const char *arg1, ...);
+extern "C" int sprintf(char *buffer, const char *format, ...);
 extern "C" void *__clear(void *arg0, int arg1);
 extern "C" int GetHaloObject_ov017_021bdbcc(GameResources *gameResources);
 extern "C" void func_02046608(void *arg0, int arg1, const char *arg2, char *arg3, int arg4, int arg5, unsigned char arg6);

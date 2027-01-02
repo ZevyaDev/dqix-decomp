@@ -4,7 +4,7 @@ extern "C" void __clear(void* arg0, int arg1);
 #if defined(jpn)
 extern "C" int sprintf(void*, const void*, ...);
 #else
-extern "C" int sprintf(void* arg0, const void* arg1, ...);
+extern "C" int sprintf(void* buffer, const void* format, ...);
 #endif
 extern "C" int GetTextWidth_020420e8(void* text, int font);
 #if !defined(jpn)

@@ -12,14 +12,14 @@ extern "C" void ClearDefenseBuff_0208792c(void* stats);
 
 // USA: ChangeDefenseBuff_020878b4
 extern "C" ARM int ChangeDefenseBuff_020878b4(struct Struct_020878b4* stats, int stages) {
-    int var0 = stats->unknown_58_3_ + stages;
-    if (var0 > 2) var0 = 2;
-    if (var0 < -2) var0 = -2;
-    if (var0 == 0) {
+    int defenseBuff = stats->unknown_58_3_ + stages;
+    if (defenseBuff > 2) defenseBuff = 2;
+    if (defenseBuff < -2) defenseBuff = -2;
+    if (defenseBuff == 0) {
         ClearDefenseBuff_0208792c(stats);
         return 0;
     }
-    stats->unknown_58_3_ = var0;
+    stats->unknown_58_3_ = defenseBuff;
     *((unsigned char*)stats + 0x6f) = 6;
     *((unsigned char*)stats + 0x92) = 0;
     stats->statusFlags_14_ |= 0x800;

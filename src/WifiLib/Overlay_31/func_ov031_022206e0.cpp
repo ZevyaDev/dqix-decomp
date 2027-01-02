@@ -21,8 +21,8 @@ extern Struct_ov031_0224f9f0 data_ov031_0224f9f0;
 extern char data_ov031_0224fa28[4][0x28];
 extern Struct_ov031_0224fac0 data_ov031_0224fac0;
 extern "C" unsigned char* ReadNextSimpleStartMessageField_ov031_02220248(unsigned char** readPosition, unsigned char* messageEnd, int* outFieldType, int* outValueLength);
-extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memcpy(void* dst, const void* src, unsigned int length);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 extern "C" int FormatHexByte_ov031_022228c0(char* text, int value);
 
 #define SWAP16(v) ((unsigned short)((unsigned char)((v) >> 8) | (((v) << 8) & 0xff00)))

@@ -141,10 +141,10 @@ extern "C" ARM void BuildChurchMemberListText_ov003_0215b964(Struct_ov003_0215b9
             SetMessageNumber_020465c0(messageWindow, 0, memberData->levels_16c_[memberData->vocation_950_]);
             SetMessageNumberWidth_020465f0(((unsigned char*)(messageWindow)), 0, 2);
             SetMessageNumberAlignment_020465d8(((unsigned char*)(messageWindow)), 0, 1);
-            char var13[0x40];
-            __clear(var13, sizeof(var13));
-            func_020474a8(messageWindow, 10, ((char*)(((int)((StringList*)(&church->stringList_64_))->GetString(12)))), var13);
-            AppendText_02042058(buffer, var13);
+            char entryText[0x40];
+            __clear(entryText, sizeof(entryText));
+            func_020474a8(messageWindow, 10, ((char*)(((int)((StringList*)(&church->stringList_64_))->GetString(12)))), entryText);
+            AppendText_02042058(buffer, entryText);
         }
         if (i != church->memberCount_590_ - 1) AppendText_02042058(buffer, gMenuEntrySeparatorText_ov003_0217fe7f);
 #else

@@ -25,7 +25,7 @@ extern "C" int CountUsedBagSlots_020a0b8c(struct ItemBag_020a0b8c *bag);
 extern "C" int GetBagItemCount_020a0b3c(ItemBag_0207cf30_3 *bag, int itemId);
 extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char *menu, int windowId, int page, int pageCount);
 extern "C" void ClearMessageParams_02046380(void *window);
-extern "C" int sprintf(char *arg0, const char *arg1, ...);
+extern "C" int sprintf(char *buffer, const char *format, ...);
 extern "C" void *__clear(void *arg0, int arg1);
 extern "C" char gBlankMenuEntryText_ov002_0216d288[];
 extern "C" char gRightAlignedItemCountFormat_ov002_0216d270[];

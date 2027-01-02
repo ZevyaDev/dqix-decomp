@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 
 extern "C" long long func_0200cf24(long long a, long long b);
-extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
+extern "C" void* memcpy(void* dst, const void* src, unsigned int length);
 extern "C" int func_ov031_0222157c(unsigned int* arg0, const unsigned char* arg1, int arg2);
 extern "C" void XorEightBytes_ov031_0222127c(const unsigned char* left, const unsigned char* right, unsigned char* output);
 extern "C" void func_ov031_02221ac8(const unsigned int* arg0, int arg1, const unsigned char* arg2, unsigned char* arg3);

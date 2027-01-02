@@ -8,7 +8,7 @@ struct Struct_ov009_0218aa28 {
 };
 
 extern "C" struct Struct_ov009_0218aa28 GetGameObjectPosition_02034104(GameObject* object);
-extern "C" int fix32_Atan2(int arg0, int arg1);
+extern "C" int fix32_Atan2(int y, int x);
 
 struct Struct_02033834_2;
 extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);

@@ -6,7 +6,7 @@
 
 extern char gDownMarkBelowTagFormat_020effbd;
 extern "C" int func_020d2ff0(const char* string);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 
 // USA: AppendDownMarkBelowTag_02041f24
 extern "C" ARM int AppendDownMarkBelowTag_02041f24(char* buffer, int entryIndex, int isPressed, int distance) {

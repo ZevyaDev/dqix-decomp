@@ -2,16 +2,16 @@
 
 // KEEP-NAME: the ROM symbol is the C library name, not a func_ tag.
 // USA: func_020041b8
-extern "C" ARM char* strchr(const char* arg0, int arg1) {
-    char var0 = (char)arg1;
-    char var1 = *arg0++;
+extern "C" ARM char* strchr(const char* str, int ch) {
+    char var0 = (char)ch;
+    char var1 = *str++;
     if (var1 != 0) {
         do {
             if (var1 == var0) {
-                return (char*)arg0 - 1;
+                return (char*)str - 1;
             }
-            var1 = *arg0++;
+            var1 = *str++;
         } while (var1 != 0);
     }
-    return (var0 != 0) ? (char*)0 : (char*)arg0 - 1;
+    return (var0 != 0) ? (char*)0 : (char*)str - 1;
 }

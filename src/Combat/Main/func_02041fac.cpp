@@ -6,7 +6,7 @@
 
 extern char gTitleTagFormat_020effd7;
 
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" ARM int func_020d2ff0(const char* string);
 
 // USA: AppendTitleTag_02041fac

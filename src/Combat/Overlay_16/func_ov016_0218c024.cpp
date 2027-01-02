@@ -43,7 +43,7 @@ extern "C" void UpdateSound_020bbd9c(void);
 extern "C" int SleepUntilWoken_020ce89c(int wakeCauses, int arg1, int arg2);
 extern "C" unsigned short ComputeCurrentKeys_ov016_0218ca70(void);
 extern "C" int func_020c7dcc(void);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 void CleanDataCache(void);
 void CleanCacheRange(const void* p, unsigned int n);
 extern "C" void PlayStream_0203ad14(void*, int, void*, int);
