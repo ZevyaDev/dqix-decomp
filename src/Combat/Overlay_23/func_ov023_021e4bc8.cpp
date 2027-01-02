@@ -45,40 +45,40 @@ void UpdateMessageWindowGraphics_020439b0(MessageWindow_02045cac*, int);
 }
 
 // JPN: ConvertEquipMenuMemberTexts_ov023_021e49a4
-extern "C" ARM void ConvertEquipMenuMemberTexts_ov023_021e49a4(Struct_ov023_021e4bc8_4* arg0) {
+extern "C" ARM void ConvertEquipMenuMemberTexts_ov023_021e49a4(Struct_ov023_021e4bc8_4* equipMenu) {
     Struct_0201099c_3* var0;
-    GameState* var1 = GameState::GetInstance();
-    MessageWindow_02045cac* var2 = GetMessageWindow_020421a0();
-    for (int var3 = 0; var3 < 4; var3++) {
-        for (int var4 = 0; var4 < 6; var4++) arg0->unknown_4fc_[var3][var4] = 0xffff;
-        for (int var5 = 0; var5 < 3; var5++) arg0->unknown_53c_[var3][var5] = 0xffff;
-        for (int var6 = 0; var6 < 2; var6++) arg0->unknown_558_[var3][var6] = 0xffff;
-        arg0->unknown_52c_[var3] = 0;
+    GameState* gameState = GameState::GetInstance();
+    MessageWindow_02045cac* messageWindow = GetMessageWindow_020421a0();
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 6; j++) equipMenu->unknown_4fc_[i][j] = 0xffff;
+        for (int j = 0; j < 3; j++) equipMenu->unknown_53c_[i][j] = 0xffff;
+        for (int j = 0; j < 2; j++) equipMenu->unknown_558_[i][j] = 0xffff;
+        equipMenu->unknown_52c_[i] = 0;
     }
-    for (int var7 = 0; var7 < 2; var7++) arg0->unknown_554_[var7] = 0xffff;
-    ClearMessageGlyphs_02045cac(var2);
-    var0 = &arg0->unknown_0_->unknown_df8_;
-    ConvertTextToMessageGlyphs_02045d14(var2, (const char*)((int)((StringList*)(var0))->GetString(0x258)), arg0->unknown_554_, 10);
-    for (int var8 = 0; var8 < 4; var8++) {
-        Struct_ov023_021e4bc8* var9 = (Struct_ov023_021e4bc8*)GetPartyMemberBaseByIndex_0200ff1c(var1, var8);
-        if (var9 != 0) {
-            ConvertTextToMessageGlyphs_02045d14(var2, var9->unknown_134_, arg0->unknown_4fc_[var8], 10);
-            for (int var10 = 0; var10 < 6; var10++) {
-                if (arg0->unknown_4fc_[var8][var10] == 0xff01) {
-                    arg0->unknown_52c_[var8] = 35 - var10 * 5;
+    for (int i = 0; i < 2; i++) equipMenu->unknown_554_[i] = 0xffff;
+    ClearMessageGlyphs_02045cac(messageWindow);
+    var0 = &equipMenu->unknown_0_->unknown_df8_;
+    ConvertTextToMessageGlyphs_02045d14(messageWindow, (const char*)((int)((StringList*)(var0))->GetString(0x258)), equipMenu->unknown_554_, 10);
+    for (int i = 0; i < 4; i++) {
+        Struct_ov023_021e4bc8* partyMemberBase = (Struct_ov023_021e4bc8*)GetPartyMemberBaseByIndex_0200ff1c(gameState, i);
+        if (partyMemberBase != 0) {
+            ConvertTextToMessageGlyphs_02045d14(messageWindow, partyMemberBase->unknown_134_, equipMenu->unknown_4fc_[i], 10);
+            for (int j = 0; j < 6; j++) {
+                if (equipMenu->unknown_4fc_[i][j] == 0xff01) {
+                    equipMenu->unknown_52c_[i] = 35 - j * 5;
                     break;
                 }
             }
-            short var11 = var9->unknown_144_->unknown_8b8_ + 500;
-            if (GetHaloObject_ov017_021bdbcc(GetGameResources())) var11 = 500;
-            if (inline_ov023_021e4bc8(var9->unknown_130_) <= 0) var11 = 0x226;
-            ConvertTextToMessageGlyphs_02045d14(var2, (const char*)((int)((StringList*)(var0))->GetString(var11)), arg0->unknown_53c_[var8], 10);
-            char var12[3];
-            var12[0] = -24;
-            var12[1] = GetPartyMemberRevocationCount_ov023_021e4250((char*)var9) + 0x3f;
-            var12[2] = 0;
-            ConvertTextToMessageGlyphs_02045d14(var2, var12, arg0->unknown_558_[var8], 10);
-            UpdateMessageWindowGraphics_020439b0(var2, 0);
+            short conditionStringId = partyMemberBase->unknown_144_->unknown_8b8_ + 500;
+            if (GetHaloObject_ov017_021bdbcc(GetGameResources())) conditionStringId = 500;
+            if (inline_ov023_021e4bc8(partyMemberBase->unknown_130_) <= 0) conditionStringId = 0x226;
+            ConvertTextToMessageGlyphs_02045d14(messageWindow, (const char*)((int)((StringList*)(var0))->GetString(conditionStringId)), equipMenu->unknown_53c_[i], 10);
+            char revocationCountText[3];
+            revocationCountText[0] = -24;
+            revocationCountText[1] = GetPartyMemberRevocationCount_ov023_021e4250((char*)partyMemberBase) + 0x3f;
+            revocationCountText[2] = 0;
+            ConvertTextToMessageGlyphs_02045d14(messageWindow, revocationCountText, equipMenu->unknown_558_[i], 10);
+            UpdateMessageWindowGraphics_020439b0(messageWindow, 0);
         }
     }
 }

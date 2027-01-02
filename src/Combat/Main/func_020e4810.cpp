@@ -11,13 +11,13 @@ struct Struct_020e4810 {
     unsigned int pluralDefiniteArticle_a_2_ : 6;
 };
 
-// USA: func_020e4810
-extern "C" ARM void* func_020e4810(void* arg0, struct Struct_020e4810* arg1) {
-    void* var0 = arg0;
-    if (arg1->pPluralText_4_ != 0) {
-        int var1 = ((int)GetArticleTemplate((short)(arg1->pluralDefiniteArticle_a_2_ + 0xc8)));
-        var0 = AppendNameWithArticle_020e462c(arg0, var1, arg1->pPluralText_4_, arg1);
+// USA: AppendPluralNameWithDefiniteArticle_020e4810
+extern "C" ARM void* AppendPluralNameWithDefiniteArticle_020e4810(void* outText, struct Struct_020e4810* noun) {
+    void* textEnd = outText;
+    if (noun->pPluralText_4_ != 0) {
+        int article = ((int)GetArticleTemplate((short)(noun->pluralDefiniteArticle_a_2_ + 0xc8)));
+        textEnd = AppendNameWithArticle_020e462c(outText, article, noun->pPluralText_4_, noun);
     }
-    return var0;
+    return textEnd;
 }
 #endif

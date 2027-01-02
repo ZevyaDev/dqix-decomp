@@ -7,15 +7,15 @@ extern "C" struct NPC_0203dce4* GetNPCByIndex_0203dce4(struct NPCManager_0203dce
 
 struct Struct_ov001_02161880 { char unknown_0_[0x98]; unsigned int hideFlags_98_; };
 
-// USA: func_ov001_02161880
-extern "C" ARM int func_ov001_02161880(void) {
-	struct Struct_ov001_02161880* var0 = (struct Struct_ov001_02161880*)GetNPCManager_0203cf4c();
-	var0->hideFlags_98_ &= ~0x2;
-	int var1;
-	for (var1 = 0; var1 < 0x20; var1++) {
-		struct NPC_0203dce4* var2 = GetNPCByIndex_0203dce4((struct NPCManager_0203dce4_2*)var0, var1);
-		if (var2 != NULL) {
-			*(unsigned int*)var2 &= ~0x10000;
+// USA: RunShowNPCsScriptCommand_ov001_02161880
+extern "C" ARM int RunShowNPCsScriptCommand_ov001_02161880(void) {
+	struct Struct_ov001_02161880* npcManager = (struct Struct_ov001_02161880*)GetNPCManager_0203cf4c();
+	npcManager->hideFlags_98_ &= ~0x2;
+	int i;
+	for (i = 0; i < 0x20; i++) {
+		struct NPC_0203dce4* npc = GetNPCByIndex_0203dce4((struct NPCManager_0203dce4_2*)npcManager, i);
+		if (npc != NULL) {
+			*(unsigned int*)npc &= ~0x10000;
 		}
 	}
 	return 1;

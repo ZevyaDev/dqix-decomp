@@ -27,24 +27,24 @@ struct Struct_02078cc0 {
     unsigned char isAlertMarkShown_17a_;
 };
 
-// USA: func_02078cc0
-extern "C" ARM int func_02078cc0(struct Struct_02078cc0* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = var0->GetPartyMemberByIndex(arg0->targetObjectIndex_166_);
-    if (var1 == 0) {
+// USA: EnterFieldMonsterShakeState_02078cc0
+extern "C" ARM int EnterFieldMonsterShakeState_02078cc0(struct Struct_02078cc0* monster) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* member = gameState->GetPartyMemberByIndex(monster->targetObjectIndex_166_);
+    if (member == 0) {
         return 0;
     }
-    SetMotionKeepingAnimation_02033b58((struct Struct_02033b58*)arg0, 0);
-    arg0->turnSpeed_b0_ = 0x328;
-    arg0->moveSpeed_b2_ = 0;
-    struct Struct_ov009_0218aa28 var2 = GetGameObjectPosition_02034104(var1);
-    struct Struct_ov009_0218aa28 var3;
-    Vector3fix_Subtract((const Vector3fix*)&var2, (const Vector3fix*)&arg0->position_44_, (Vector3fix*)&var3);
-    Vector3fix_Normalize((const Vector3fix*)&var3, (Vector3fix*)&var3);
-    int var4 = fix32_Atan2(var3.unknown_0_, var3.unknown_8_);
-    SetFacing_02033834((struct Struct_02033834_2*)arg0, var4);
-    ((Object3D*)((unsigned char*)arg0))->EnableFlag(0x80);
-    StartShake_02032fd0((struct Struct_02032fd0*)arg0, 0xcc, 0xaf0);
-    arg0->isAlertMarkShown_17a_ = 0;
+    SetMotionKeepingAnimation_02033b58((struct Struct_02033b58*)monster, 0);
+    monster->turnSpeed_b0_ = 0x328;
+    monster->moveSpeed_b2_ = 0;
+    struct Struct_ov009_0218aa28 memberPosition = GetGameObjectPosition_02034104(member);
+    struct Struct_ov009_0218aa28 direction;
+    Vector3fix_Subtract((const Vector3fix*)&memberPosition, (const Vector3fix*)&monster->position_44_, (Vector3fix*)&direction);
+    Vector3fix_Normalize((const Vector3fix*)&direction, (Vector3fix*)&direction);
+    int angle = fix32_Atan2(direction.unknown_0_, direction.unknown_8_);
+    SetFacing_02033834((struct Struct_02033834_2*)monster, angle);
+    ((Object3D*)((unsigned char*)monster))->EnableFlag(0x80);
+    StartShake_02032fd0((struct Struct_02032fd0*)monster, 0xcc, 0xaf0);
+    monster->isAlertMarkShown_17a_ = 0;
     return 1;
 }

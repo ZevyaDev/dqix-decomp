@@ -39,17 +39,17 @@ extern "C" ARM void AppendActionListEntries_ov002_0215ece4(void* arg0, char* arg
     int var9 = *(unsigned char*)(var0 + 0x2000 + 0x350);
     if (var9 != 0) {
         var9 = (var9 + 7) / 8;
-        void* var10 = GetMessageWindow_020421a0();
-        SetMessageNumber_020465c0(var10, 0, arg3 / 8 + 1);
-        SetMessageNumber_020465c0(var10, 1, var9);
-        SetMessageNumberWidth_020465f0(var10, 0, 1);
-        SetMessageNumberWidth_020465f0(var10, 1, 1);
-        SetMessageNumberAlignment_020465d8(var10, 0, 1);
-        SetMessageNumberAlignment_020465d8(var10, 1, 0);
+        void* messageWindow = GetMessageWindow_020421a0();
+        SetMessageNumber_020465c0(messageWindow, 0, arg3 / 8 + 1);
+        SetMessageNumber_020465c0(messageWindow, 1, var9);
+        SetMessageNumberWidth_020465f0(messageWindow, 0, 1);
+        SetMessageNumberWidth_020465f0(messageWindow, 1, 1);
+        SetMessageNumberAlignment_020465d8(messageWindow, 0, 1);
+        SetMessageNumberAlignment_020465d8(messageWindow, 1, 0);
         AppendPositionTag_02041a90(arg1, 0x20, 0x74);
-        char var11[0x40] = {};
-        func_020474a8(var10, 8, ((StringList*)(var0 + 8))->GetString(9), var11);
-        AppendText_02042058(arg1, var11);
+        char formattedText[0x40] = {};
+        func_020474a8(messageWindow, 8, ((StringList*)(var0 + 8))->GetString(9), formattedText);
+        AppendText_02042058(arg1, formattedText);
     }
 }
 #endif
