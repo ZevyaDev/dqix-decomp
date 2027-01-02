@@ -7,9 +7,9 @@ struct Struct_020e5204 {
     void* pPluralText_4_;
 };
 
-// USA: func_020e5204
-extern "C" ARM int func_020e5204(void* arg0, struct Struct_020e5204* arg1) {
-    arg1->pSingularText_0_ = GetNounTextAtOffset_020e523c(arg0, arg1->pSingularText_0_, 0);
-    arg1->pPluralText_4_ = GetNounTextAtOffset_020e523c(arg0, arg1->pPluralText_4_, 0);
+// USA: ResolveNounTextOffsets_020e5204
+extern "C" ARM int ResolveNounTextOffsets_020e5204(void* nounTable, struct Struct_020e5204* noun) {
+    noun->pSingularText_0_ = GetNounTextAtOffset_020e523c(nounTable, noun->pSingularText_0_, 0);
+    noun->pPluralText_4_ = GetNounTextAtOffset_020e523c(nounTable, noun->pPluralText_4_, 0);
     return 1;
 }

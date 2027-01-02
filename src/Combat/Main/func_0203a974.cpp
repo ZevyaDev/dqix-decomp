@@ -6,7 +6,7 @@ extern "C" void ResetSoundManager_0203a914(void*);
 extern "C" void* CreateSoundHeap_020bd914(void* memory, unsigned int size);
 struct Struct_0203a974;
 extern "C" int OpenSoundArchive_020bd110(struct Struct_0203a974* archive, const char* filePath, int heap, int arg3);
-extern "C" int func_020be6c4(void* arg0);
+extern "C" int SetUpSoundGroupsFromArchive_020be6c4(void* heap);
 extern "C" void func_020be9e8(void* arg0, void* arg1);
 struct Struct_0203a974_2;
 extern "C" int SaveSoundHeapState_020bdac0(struct Struct_0203a974_2*);
@@ -36,7 +36,7 @@ skip_destroy:
 skip_both:
     manager->pHeap_0_ = CreateSoundHeap_020bd914(heapMemory, heapSize);
     OpenSoundArchive_020bd110((struct Struct_0203a974*)((char*)manager + 4), filePath, (int)manager->pHeap_0_, 0);
-    if (func_020be6c4(manager->pHeap_0_) == 0) {
+    if (SetUpSoundGroupsFromArchive_020be6c4(manager->pHeap_0_) == 0) {
         return;
     }
     if (hasStreamPlayers != 0) {

@@ -49,40 +49,40 @@ extern "C" void func_0202ae18();
 extern "C" int IsNotLocalWirelessGuest_0202c508();
 extern "C" void SendFieldMonsterMoveState_ov017_021c927c(int zoneId, int slotIndex, int monsterId, Struct_02077500 targetPosition, int targetFacing, int state, int targetObjectIndex);
 
-// USA: func_02077500
-extern "C" ARM int func_02077500(Struct_02077500_3* arg0) {
-    ActiveZone_020fdd44* var0 = GetActiveZones_02027ca4();
-    if (var0 == 0) {
+// USA: EnterFieldMonsterWarpState_02077500
+extern "C" ARM int EnterFieldMonsterWarpState_02077500(Struct_02077500_3* monster) {
+    ActiveZone_020fdd44* activeZones = GetActiveZones_02027ca4();
+    if (activeZones == 0) {
         return 0;
     }
-    ActiveZone_020fdd44* var1 = FindActiveZone_02028bd0(var0, ((Object3D*)((Struct_02039df4*)arg0))->GetField06());
-    if (var1 == 0) {
+    ActiveZone_020fdd44* activeZone = FindActiveZone_02028bd0(activeZones, ((Object3D*)((Struct_02039df4*)monster))->GetField06());
+    if (activeZone == 0) {
         return 0;
     }
-    NodeGraph_0201a300_11* var2 = (NodeGraph_0201a300_11*)((char*)var1 + Enum_02077500_24);
-    if (var2 == 0) {
+    NodeGraph_0201a300_11* nodeGraph = (NodeGraph_0201a300_11*)((char*)activeZone + Enum_02077500_24);
+    if (nodeGraph == 0) {
         return 0;
     }
-    arg0->moveSpeed_b2_ = 0;
-    ((Object3D*)((Struct_02037d88_9*)arg0))->TransitionInheritedAlpha(0, 0xfa);
-    ((Object3D*)((unsigned char*)arg0))->EnableFlag(0x80);
+    monster->moveSpeed_b2_ = 0;
+    ((Object3D*)((Struct_02037d88_9*)monster))->TransitionInheritedAlpha(0, 0xfa);
+    ((Object3D*)((unsigned char*)monster))->EnableFlag(0x80);
     func_0202ae18();
     if (IsNotLocalWirelessGuest_0202c508() != 0) {
-        Struct_02077500_2* var3 = FindNodeGraphNode_020283c0(var2, arg0->targetNodeId_164_);
-        if (var3 == 0) {
+        Struct_02077500_2* targetNode = FindNodeGraphNode_020283c0(nodeGraph, monster->targetNodeId_164_);
+        if (targetNode == 0) {
             return 0;
         }
-        arg0->targetPosition_158_.x_0_ = var3->positionX_4_ << 0xc;
-        arg0->targetPosition_158_.y_4_ = var3->positionY_6_ << 0xc;
-        arg0->targetPosition_158_.z_8_ = var3->positionZ_8_ << 0xc;
-        int var4 = ((Object3D*)((Struct_02039df4*)arg0))->GetField06();
-        int var5 = arg0->objectIndex_4_ - 0x70;
-        int var6 = arg0->monsterId_2_;
-        Struct_02077500* var7 = &arg0->targetPosition_158_;
-        int var8 = arg0->targetFacing_ae_;
-        int var9 = var5 % 0xc;
-        if (var9 >= 0 && var9 < 0xc) {
-            SendFieldMonsterMoveState_ov017_021c927c(var4, var9, var6, *var7, var8, 3, -1);
+        monster->targetPosition_158_.x_0_ = targetNode->positionX_4_ << 0xc;
+        monster->targetPosition_158_.y_4_ = targetNode->positionY_6_ << 0xc;
+        monster->targetPosition_158_.z_8_ = targetNode->positionZ_8_ << 0xc;
+        int zoneId = ((Object3D*)((Struct_02039df4*)monster))->GetField06();
+        int relativeIndex = monster->objectIndex_4_ - 0x70;
+        int monsterId = monster->monsterId_2_;
+        Struct_02077500* targetPosition = &monster->targetPosition_158_;
+        int targetFacing = monster->targetFacing_ae_;
+        int slotIndex = relativeIndex % 0xc;
+        if (slotIndex >= 0 && slotIndex < 0xc) {
+            SendFieldMonsterMoveState_ov017_021c927c(zoneId, slotIndex, monsterId, *targetPosition, targetFacing, 3, -1);
         }
     }
     return 1;

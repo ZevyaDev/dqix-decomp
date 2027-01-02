@@ -54,7 +54,7 @@ struct BGLayer_0204b12c;
 struct BGLayer_0204af38;
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" void FillTextWindowRect_0204f914(void* textWindow, int colorIndex, short left, short top, short right, short bottom);
-extern "C" void func_0204f41c(void* arg0, short arg1, short arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7, int arg8);
+extern "C" void DrawTextWindowTextAt_0204f41c(void* textWindow, short x, short y, void* text, int fontSize, int initialColor, short* textWidth, short* textHeight, int font);
 struct BGLayer_0204b8d0;
 struct BGLayer_02020cb8_2;
 struct TextWindow_0204c7a8;
@@ -440,11 +440,11 @@ extern "C" ARM int LoadBattleUI_ov000_021729ac(Struct_ov000_021729ac_8* battleUI
                             hpTop = data_ov000_021833bc[j].coordinate_0_;
                             mpTop = data_ov000_021833be[j].coordinate_0_;
                             FillTextWindowRect_0204f914(&textWindow, 3, left, hpTop, left + 0x10, hpTop + 8);
-                            func_0204f41c(&textWindow, left + 1, hpTop - 2, hpLabel, 8, 2, &textWidth, &textHeight, 0);
-                            func_0204f41c(&textWindow, left, hpTop - 2, hpLabel, 8, 0xa, &textWidth, &textHeight, 0);
+                            DrawTextWindowTextAt_0204f41c(&textWindow, left + 1, hpTop - 2, hpLabel, 8, 2, &textWidth, &textHeight, 0);
+                            DrawTextWindowTextAt_0204f41c(&textWindow, left, hpTop - 2, hpLabel, 8, 0xa, &textWidth, &textHeight, 0);
                             FillTextWindowRect_0204f914(&textWindow, 3, left, mpTop, left + 0x10, mpTop + 8);
-                            func_0204f41c(&textWindow, left + 1, mpTop - 2, mpLabel, 8, 2, &textWidth, &textHeight, 0);
-                            func_0204f41c(&textWindow, left, mpTop - 2, mpLabel, 8, 0xa, &textWidth, &textHeight, 0);
+                            DrawTextWindowTextAt_0204f41c(&textWindow, left + 1, mpTop - 2, mpLabel, 8, 2, &textWidth, &textHeight, 0);
+                            DrawTextWindowTextAt_0204f41c(&textWindow, left, mpTop - 2, mpLabel, 8, 0xa, &textWidth, &textHeight, 0);
                         }
                     }
 #endif

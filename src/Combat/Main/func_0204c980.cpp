@@ -40,11 +40,11 @@ extern "C" void ClearTextWindowEntryRects_0204f0ec(char*);
 extern "C" void* GetMessageWindow_020421a0();
 #if defined(jpn)
 extern "C" void func_020474a8(void*, unsigned char, const char*, char*);
-extern "C" short func_0204f6a0(Struct_0204c980*, char*, int, unsigned char, unsigned char);
+extern "C" short LayOutTextWindowText_0204e3e0(Struct_0204c980*, char*, int, unsigned char, unsigned char);
 extern "C" void DrawTextWindowText_0204cd60(Struct_0204c980*, char*, short);
 #else
 extern "C" void func_02046608(void*, unsigned char, const char*, char*, int, int, unsigned char);
-extern "C" short func_0204e3e0(Struct_0204c980*, char*, int, unsigned char, unsigned char, unsigned char);
+extern "C" short LayOutTextWindowText_0204e3e0(Struct_0204c980*, char*, int, unsigned char, unsigned char, unsigned char);
 extern "C" void DrawTextWindowText_0204cd60(Struct_0204c980*, char*, short, short);
 #endif
 typedef void (*Type_0204c980)(const void*, unsigned int, unsigned int);
@@ -64,7 +64,7 @@ extern "C" ARM void OpenTextWindowWithText_0204c980(Struct_0204c980* textWindow,
 #if defined(jpn)
         char formattedText[0x800] = {};
         func_020474a8(GetMessageWindow_020421a0(), textWindow->fontSize_c7_, text, formattedText);
-        short borderWidth = func_0204f6a0(textWindow, formattedText, arg3, isVerticallyCentered, isSizedToText);
+        short borderWidth = LayOutTextWindowText_0204e3e0(textWindow, formattedText, arg3, isVerticallyCentered, isSizedToText);
         DrawTextWindowText_0204cd60(textWindow, formattedText, borderWidth);
 #else
         int wrapWidth = textWindow->width_a8_ * 8;
@@ -72,7 +72,7 @@ extern "C" ARM void OpenTextWindowWithText_0204c980(Struct_0204c980* textWindow,
         if (isSizedToText) wrapWidth = 256;
         char formattedText[0x800] = {};
         func_02046608(GetMessageWindow_020421a0(), textWindow->fontSize_c7_, text, formattedText, wrapWidth, textWindow->textX_b0_, font);
-        short borderWidth = func_0204e3e0(textWindow, formattedText, arg3, isVerticallyCentered, isSizedToText, font);
+        short borderWidth = LayOutTextWindowText_0204e3e0(textWindow, formattedText, arg3, isVerticallyCentered, isSizedToText, font);
         DrawTextWindowText_0204cd60(textWindow, formattedText, borderWidth, font);
 #endif
         textWindow->characterDataOffset_a0_ = characterDataOffset;

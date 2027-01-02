@@ -520,7 +520,7 @@ enum { Enum_0206b804_6592 = 0x17f0, Enum_0206b804_6605 = 0x17fe, Enum_0206b804_6
 extern "C" unsigned char* GetMessageWindow_020421a0();
 extern "C" void __clear(void* arg0, unsigned int arg1);
 extern "C" void func_02046458(int arg0, int arg1, unsigned char arg2, char* arg3, unsigned char arg4, unsigned char arg5, void* arg6, int arg7, int arg8);
-extern "C" void func_02050678(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7);
+extern "C" void DrawTextWindowTextAt_0204f41c(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7);
 extern "C" NPCManager_0203dce4_2* GetNPCManager_0203cf4c();
 extern "C" NPC_0203dce4* GetNPCByIndex_0203dce4(NPCManager_0203dce4_2* npcManager, int index);
 extern "C" void ReleaseMessageTextGlyphs_0206b104(struct MessageWindow_0206b104* window);
@@ -788,14 +788,14 @@ extern "C" ARM void func_02066934(unsigned char* arg0, void* arg1, void* arg2, i
     var5 = ((unsigned char*)GetMessageWindow_020421a0() + 0x1000)[0x789];
     if (var5 & 0x80) {
         for (var6 = 0; var6 < 4; var6++) {
-            func_02050678(arg1, (short)(arg3 + data_020e882c[var6]), (short)(var4 + data_jpn_020e8834[var6]), &var2, var7, 1, &var0, &var1);
+            DrawTextWindowTextAt_0204f41c(arg1, (short)(arg3 + data_020e882c[var6]), (short)(var4 + data_jpn_020e8834[var6]), &var2, var7, 1, &var0, &var1);
         }
-        func_02050678(arg1, (short)(arg3 + 1), (short)(var4 + 1), &var2, var7, arg5, &var0, &var1);
+        DrawTextWindowTextAt_0204f41c(arg1, (short)(arg3 + 1), (short)(var4 + 1), &var2, var7, arg5, &var0, &var1);
     } else if (var5 & 2) {
-        func_02050678(arg1, (short)(arg3 + 1), (short)(var4 + 1), &var2, var7, 1, &var0, &var1);
-        func_02050678(arg1, (short)arg3, (short)var4, &var2, var7, arg5, &var0, &var1);
+        DrawTextWindowTextAt_0204f41c(arg1, (short)(arg3 + 1), (short)(var4 + 1), &var2, var7, 1, &var0, &var1);
+        DrawTextWindowTextAt_0204f41c(arg1, (short)arg3, (short)var4, &var2, var7, arg5, &var0, &var1);
     } else {
-        func_02050678(arg1, arg3, var4, &var2, var7, arg5, &var0, &var1);
+        DrawTextWindowTextAt_0204f41c(arg1, arg3, var4, &var2, var7, arg5, &var0, &var1);
     }
 }
 

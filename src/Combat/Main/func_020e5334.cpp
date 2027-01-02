@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 
 struct Struct_020e5204;
-extern "C" int func_020e5204(void* arg0, struct Struct_020e5204* arg1);
+extern "C" int ResolveNounTextOffsets_020e5204(void* nounTable, struct Struct_020e5204* noun);
 
 extern "C" void* InitNounTableFromFile_020e53bc(void* nounTable, void* fileData, void* arg2, void* callback);
 
@@ -18,7 +18,7 @@ extern "C" ARM void* CopyNounFromFile_020e5334(void* noun, void* fileData, void*
     void* foundNoun;
     if (noun == NULL || fileData == NULL || fileSize == NULL || nounId < 0) return NULL;
     memset(&nounTable, 0, sizeof(nounTable));
-    InitNounTableFromFile_020e53bc(&nounTable, fileData, &useless, (void*)func_020e5204);
+    InitNounTableFromFile_020e53bc(&nounTable, fileData, &useless, (void*)ResolveNounTextOffsets_020e5204);
     foundNoun = BinarySearchNounTable_020e52a0(&nounTable, nounId);
     if (foundNoun == NULL) return NULL;
     memcpy(noun, foundNoun, sizeof(nounTable));

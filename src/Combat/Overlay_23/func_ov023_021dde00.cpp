@@ -14,14 +14,14 @@ extern "C" void CopyCapitalizedText_0206819c(const char* text, char* outText, in
 extern "C" int func_02046608(int arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" int GetTextWidth_020420e8(void* text, int font);
 #if !defined(jpn)
-extern "C" int func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
+extern "C" int DrawTextWindowTextAt_0204f41c(void* textWindow, int x, int y, void* text, int fontSize, int initialColor, void* textWidth, void* textHeight, int font);
 #endif
 extern "C" void DrawItemInfoPanelIngredients_ov023_021dd344(void* panel);
 
 #if defined(jpn)
 extern "C" void func_02041f50(const char*, char*);
 extern "C" int func_020d2ff0(const char*);
-extern "C" int func_02050678(void*, int, int, const char*, int, int, void*, void*);
+extern "C" int DrawTextWindowTextAt_0204f41c(void*, int, int, const char*, int, int, void*, void*);
 #define LOG_OFFSET 0x6d8
 #define FLAGS_OFFSET 0x6f0
 #define DATA_FLAG 5
@@ -54,7 +54,7 @@ extern "C" ARM void DrawItemInfoPanelItemName_ov023_021dde00(void* panel) {
                 short nameWidth = characterCount * 10;
                 int textX = ((0x70 - nameWidth) << 15) >> 16;
                 short textHeight, textWidth;
-                func_02050678(textWindow, textX, 3, *(const char**)((char*)itemData + 4), 0xa, 0xf, &textWidth, &textHeight);
+                DrawTextWindowTextAt_0204f41c(textWindow, textX, 3, *(const char**)((char*)itemData + 4), 0xa, 0xf, &textWidth, &textHeight);
 #else
                 int messageWindow = GetMessageWindow_020421a0();
                 char formattedName[0x80];
@@ -66,7 +66,7 @@ extern "C" ARM void DrawItemInfoPanelItemName_ov023_021dde00(void* panel) {
                 int nameWidth = GetTextWidth_020420e8(formattedName, 0);
                 int textX = ((0x70 - (short)nameWidth) << 15) >> 16;
                 short textHeight, textWidth;
-                func_0204f41c(textWindow, textX, 3, formattedName, 0xa, 0xf, &textWidth, &textHeight, 0);
+                DrawTextWindowTextAt_0204f41c(textWindow, textX, 3, formattedName, 0xa, 0xf, &textWidth, &textHeight, 0);
 #endif
             }
             *(int*)(panelBytes + LOG_OFFSET) = *(int*)(panelBytes + LOG_OFFSET) + LoadTextWindowToItemInfoPanelBG_ov023_021ddc98(textWindow, *(int*)(panelBytes + LOG_OFFSET), (unsigned short)gItemInfoPanelContext_ov023_021ff9e0[3], 0);

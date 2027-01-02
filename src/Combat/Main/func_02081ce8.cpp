@@ -19,7 +19,7 @@ struct Struct_02081ce8 {
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" int GetTextWidth_020420e8(void* text, void* font);
-extern "C" void func_0204f41c(int arg0, short arg1, short arg2, void* arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
+extern "C" void DrawTextWindowTextAt_0204f41c(int textWindow, short x, short y, void* text, int fontSize, int initialColor, void* textWidth, void* textHeight, int font);
 extern char gOneDecimalPlaceFormat_020f0ff2;
 
 // USA: func_02081ce8
@@ -34,5 +34,5 @@ extern "C" ARM void func_02081ce8(void* arg0, int arg1, struct Struct_02081ce8* 
     int var2 = GetTextWidth_020420e8(var1, 0);
     int var3 = arg2->fontSize_13_0_;
     short var4 = (short)((arg2->x_6_ + arg2->offsetX_28_) - var2);
-    func_0204f41c(arg1, var4, arg2->y_8_, var1, var3, var0, &arg2->width_a_, &arg2->height_c_, 0);
+    DrawTextWindowTextAt_0204f41c(arg1, var4, arg2->y_8_, var1, var3, var0, &arg2->width_a_, &arg2->height_c_, 0);
 }

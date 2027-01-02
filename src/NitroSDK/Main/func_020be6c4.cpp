@@ -14,27 +14,27 @@ struct Struct_020be6c4 {
     unsigned int heapSize_4_;
 };
 
-// USA: func_020be6c4
-extern "C" ARM int func_020be6c4(struct Struct_020bbf84_2* arg0) {
+// USA: SetUpSoundGroupsFromArchive_020be6c4
+extern "C" ARM int SetUpSoundGroupsFromArchive_020be6c4(struct Struct_020bbf84_2* heap) {
     GetCurrentSoundArchive_020bd444();
-    int var0 = 0;
-    int var1 = 0;
+    int firstSlotIndex = 0;
+    int i = 0;
     do {
-        struct Struct_020be6c4* var2 = (struct Struct_020be6c4*)func_020bd648(var1);
-        if (var2) {
-            SetSoundGroupMaxSlotCount_020bbf4c(var1, var2->maxSlotCount_0_);
-            func_020bbf6c(var1, (void*)(unsigned int)var2->unknown_2_);
-            if (var2->heapSize_4_ != 0 && arg0 != 0) {
-                int var3 = var0;
-                if (var3 < var2->maxSlotCount_0_) {
+        struct Struct_020be6c4* record = (struct Struct_020be6c4*)func_020bd648(i);
+        if (record) {
+            SetSoundGroupMaxSlotCount_020bbf4c(i, record->maxSlotCount_0_);
+            func_020bbf6c(i, (void*)(unsigned int)record->unknown_2_);
+            if (record->heapSize_4_ != 0 && heap != 0) {
+                int j = firstSlotIndex;
+                if (j < record->maxSlotCount_0_) {
                     do {
-                        if (func_020bbf84(var1, arg0, var2->heapSize_4_) == 0) return 0;
-                        var3++;
-                    } while (var3 < var2->maxSlotCount_0_);
+                        if (func_020bbf84(i, heap, record->heapSize_4_) == 0) return 0;
+                        j++;
+                    } while (j < record->maxSlotCount_0_);
                 }
             }
         }
-        var1++;
-    } while (var1 < 0x20);
+        i++;
+    } while (i < 0x20);
     return 1;
 }

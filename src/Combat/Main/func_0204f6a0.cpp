@@ -19,8 +19,8 @@ extern "C" int ParseTextTag_0204fc40(Struct_0204f6a0*, char**, const char*, shor
 extern const char gFontSizeTag_jpn_020f0270[], data_020f0276[], gYPositionTag_jpn_020f0279[], data_020f027c[], gXOffsetTag_jpn_020f0280[];
 extern const char data_020f0283[], gXYOffsetTag_jpn_020f0286[], gBorderWidthTag_jpn_020f02c0[], data_020f02fc[], data_020f0303[];
 
-// JPN: func_0204f6a0
-extern "C" ARM short func_0204f6a0(Struct_0204f6a0* arg0, char* arg1, int arg2, unsigned char arg3, unsigned char arg4)
+// JPN: LayOutTextWindowText_0204e3e0
+extern "C" ARM short LayOutTextWindowText_0204e3e0(Struct_0204f6a0* arg0, char* arg1, int arg2, unsigned char arg3, unsigned char arg4)
 {
     int var0;
     int var1, var2, var3, var4;

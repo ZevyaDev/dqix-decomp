@@ -3,7 +3,6 @@
 
 #if defined(jpn)
 #define func_02046608 func_020474a8
-#define func_0204f41c func_02050678
 #endif
 
 struct StringList_02072a68_2;
@@ -18,11 +17,11 @@ extern "C" void ClearMessageParams_02046380(int window);
 extern "C" void SetMessageNumberAlignment_020465d8(unsigned char*, int, unsigned char);
 extern "C" void SetMessageNumberWidth_020465f0(unsigned char*, int, unsigned char);
 extern "C" void func_02046608(int arg0, int arg1, void* arg2, void* arg3);
-extern "C" void func_0204f41c(void* arg0, short arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7);
+extern "C" void DrawTextWindowTextAt_0204f41c(void* arg0, short arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7);
 #else
 extern "C" void func_02046608(int arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" int GetTextWidth_020420e8(void* text, int font);
-extern "C" void func_0204f41c(void* arg0, short arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7, int arg8);
+extern "C" void DrawTextWindowTextAt_0204f41c(void* textWindow, short x, int y, void* text, int fontSize, int initialColor, short* textWidth, short* textHeight, int font);
 #endif
 
 struct Struct_02081a14 {
@@ -81,7 +80,7 @@ extern "C" ARM void func_02081a14(struct Struct_02081a14* arg0, struct Struct_02
     arg1->characterAdvance_b4_ = var4;
     arg1->lineHeight_b6_ = var4 + 1;
 
-    func_0204f41c(arg1, (short)(arg2->x_6_ + arg2->offsetX_28_), arg2->y_8_, arg0->pTextBuffer_18_,
+    DrawTextWindowTextAt_0204f41c(arg1, (short)(arg2->x_6_ + arg2->offsetX_28_), arg2->y_8_, arg0->pTextBuffer_18_,
                   arg2->fontSize_13_0_, var0, &arg2->width_a_, &arg2->height_c_);
 #else
     memset(arg0->pTextBuffer_18_, 0, 0x960);
@@ -100,7 +99,7 @@ extern "C" ARM void func_02081a14(struct Struct_02081a14* arg0, struct Struct_02
     arg1->characterAdvance_b4_ = var7;
     arg1->lineHeight_b6_ = var7 + 1;
 
-    func_0204f41c(arg1, (short)(arg2->x_6_ + arg2->offsetX_28_ - var6), arg2->y_8_, arg0->pTextBuffer_18_,
+    DrawTextWindowTextAt_0204f41c(arg1, (short)(arg2->x_6_ + arg2->offsetX_28_ - var6), arg2->y_8_, arg0->pTextBuffer_18_,
                   arg2->fontSize_13_0_, var0, &arg2->width_a_, &arg2->height_c_, 0);
 #endif
 }

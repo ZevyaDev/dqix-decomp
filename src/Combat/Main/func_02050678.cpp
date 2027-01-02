@@ -22,8 +22,8 @@ extern const char data_020f0283[];
 extern const char gXYOffsetTag_jpn_020f0286[];
 extern const char gTextColorTag_jpn_020f02b4[];
 
-// JPN: func_02050678
-extern "C" ARM void func_02050678(Struct_02050678* arg0, short arg1, short arg2, const char* arg3, short arg4,
+// JPN: DrawTextWindowTextAt_0204f41c
+extern "C" ARM void DrawTextWindowTextAt_0204f41c(Struct_02050678* arg0, short arg1, short arg2, const char* arg3, short arg4,
                                   unsigned char arg5, short* arg6, short* arg7) {
     short var3[8];
     const char* var4;

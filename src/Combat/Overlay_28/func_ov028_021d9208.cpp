@@ -1,9 +1,6 @@
 #include <globaldefs.h>
 #include "Input/Input.h"
 
-#if defined(jpn)
-#define func_0204f41c func_02050678
-#endif
 
 struct Struct_ov028_021d8a74;
 extern "C" void AdvanceStaffRollScroll_ov028_021d8a74(Struct_ov028_021d8a74*, float);
@@ -37,12 +34,12 @@ extern "C" struct Struct_ov028_021d9208_2* func_ov028_021d99f8(Struct_ov028_021d
 extern "C" void InitStaffRollTextWindow_ov028_021d8a40(void* textWindow, unsigned int characterData);
 extern "C" int GetTextWidth_020420e8(void* text, int font);
 #if defined(jpn)
-extern "C" void func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, unsigned char arg4, unsigned char arg5, short* arg6, short* arg7);
+extern "C" void DrawTextWindowTextAt_0204f41c(void* arg0, int arg1, int arg2, void* arg3, unsigned char arg4, unsigned char arg5, short* arg6, short* arg7);
 extern "C" void InitTextWindow_0204c684(char* textWindow);
 extern "C" int ParseTextTag_0204fc40(void* textWindow, char** readPosition, char* keyword, short* values, int valueCount);
 extern char data_ov028_021da41d[];
 #else
-extern "C" void func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, unsigned char arg4, unsigned char arg5, short* arg6, short* arg7, int arg8);
+extern "C" void DrawTextWindowTextAt_0204f41c(void* textWindow, int x, int y, void* text, unsigned char fontSize, unsigned char initialColor, short* textWidth, short* textHeight, int font);
 #endif
 
 // USA: func_ov028_021d9208
@@ -169,16 +166,16 @@ extern "C" ARM void func_ov028_021d9208(char* arg0, int arg1) {
         *(short*)((char*)var15 + 0xb6) = var30 + 1;
 
 #if defined(jpn)
-        func_0204f41c(var15, var5, var8, (void*)var18->pText_8_, var18->unknown_4_.fontSize_0_0_, var18->unknown_4_.textColorIndex_0_7_, &var12, &var11);
+        DrawTextWindowTextAt_0204f41c(var15, var5, var8, (void*)var18->pText_8_, var18->unknown_4_.fontSize_0_0_, var18->unknown_4_.textColorIndex_0_7_, &var12, &var11);
 #else
-        func_0204f41c(var15, var6, var8, (void*)var18->pText_8_, var18->unknown_4_.fontSize_0_0_, var18->unknown_4_.textColorIndex_0_7_, &var14, &var13, var7);
+        DrawTextWindowTextAt_0204f41c(var15, var6, var8, (void*)var18->pText_8_, var18->unknown_4_.fontSize_0_0_, var18->unknown_4_.textColorIndex_0_7_, &var14, &var13, var7);
 #endif
 
         if ((unsigned int)var8 + var18->unknown_4_.fontSize_0_0_ > 0x100) {
 #if defined(jpn)
-            func_0204f41c(var15, var5, (short)(var8 - 0x100), (void*)var18->pText_8_, var18->unknown_4_.fontSize_0_0_, var18->unknown_4_.textColorIndex_0_7_, &var12, &var11);
+            DrawTextWindowTextAt_0204f41c(var15, var5, (short)(var8 - 0x100), (void*)var18->pText_8_, var18->unknown_4_.fontSize_0_0_, var18->unknown_4_.textColorIndex_0_7_, &var12, &var11);
 #else
-            func_0204f41c(var15, var6, (short)(var8 - 0x100), (void*)var18->pText_8_, var18->unknown_4_.fontSize_0_0_, var18->unknown_4_.textColorIndex_0_7_, &var14, &var13, var7);
+            DrawTextWindowTextAt_0204f41c(var15, var6, (short)(var8 - 0x100), (void*)var18->pText_8_, var18->unknown_4_.fontSize_0_0_, var18->unknown_4_.textColorIndex_0_7_, &var14, &var13, var7);
 #endif
         }
 

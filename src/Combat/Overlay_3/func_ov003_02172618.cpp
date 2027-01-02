@@ -8,7 +8,7 @@ struct Struct_ov003_0217fa14 {
 extern struct Struct_ov003_0217fa14 data_ov003_0217fa14;
 
 extern "C" int GetTextWidth_020420e8(char* text, int font);
-extern "C" void func_0204f41c(void* arg0, short arg1, short arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7, int arg8);
+extern "C" void DrawTextWindowTextAt_0204f41c(void* textWindow, short x, short y, void* text, int fontSize, int initialColor, short* textWidth, short* textHeight, int font);
 
 // USA: DrawNamePlateText_ov003_02172618
 extern "C" ARM void DrawNamePlateText_ov003_02172618(void* textWindow, int secondLineOffset, char** lines) {
@@ -22,7 +22,7 @@ extern "C" ARM void DrawNamePlateText_ov003_02172618(void* textWindow, int secon
         }
         int x = (0x100 - GetTextWidth_020420e8(line, 1)) >> 1;
         int y = lineYs[i];
-        func_0204f41c(textWindow, x + 1, y, line, 0xc, 0xe, &textWidth, &textHeight, 0);
-        func_0204f41c(textWindow, x, y, line, 0xc, 0xf, &textWidth, &textHeight, 0);
+        DrawTextWindowTextAt_0204f41c(textWindow, x + 1, y, line, 0xc, 0xe, &textWidth, &textHeight, 0);
+        DrawTextWindowTextAt_0204f41c(textWindow, x, y, line, 0xc, 0xf, &textWidth, &textHeight, 0);
     }
 }

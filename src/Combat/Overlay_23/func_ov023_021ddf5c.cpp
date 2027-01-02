@@ -17,10 +17,10 @@ extern "C" void GetEquipStatValues_ov023_021dbc58(void*, Struct_ov023_021dbc58_2
 extern "C" void SetLayoutGroupText_ov023_021e23d0(void* layout, int groupId, int text, unsigned char fontSize, unsigned char colorIndex);
 extern "C" void GetLayoutGroupFirstElementPosition_ov023_021e2bdc(void* layout, int groupId, short* outX, short* outY);
 #if !defined(jpn)
-extern "C" void func_0204f41c(void* arg0, short arg1, short arg2, int arg3, int arg4, int arg5, short* arg6, short* arg7, int arg8);
+extern "C" void DrawTextWindowTextAt_0204f41c(void* textWindow, short x, short y, int text, int fontSize, int initialColor, short* textWidth, short* textHeight, int font);
 #endif
 #if defined(jpn)
-extern "C" void func_02050678(void*,short,short,int,int,int,short*,short*);
+extern "C" void DrawTextWindowTextAt_0204f41c(void*,short,short,int,int,int,short*,short*);
 #endif
 extern "C" void DrawRightAlignedOneDecimalNumber_ov023_021db3c0(void* textWindow, int rightX, short y, float value, unsigned char colorIndex);
 extern "C" void SetLayoutGroupNumber_ov023_021e24b0(void* layout, int groupId, int number, unsigned char fontSize, unsigned char colorIndex, unsigned char isRightAligned, unsigned char digitCount, unsigned char hasPlusSign, unsigned char isZeroPadded);
@@ -190,15 +190,15 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
             case 17:
                 if (gItemInfoPanelContext_ov023_021ff9e0.characterDataBuffer_4_) {
 #if defined(jpn)
-                    func_02050678(textWindow, valueX + 16, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight);
+                    DrawTextWindowTextAt_0204f41c(textWindow, valueX + 16, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight);
 #else
 #if defined(jpn)
-                    func_02050678(textWindow, p0 + 16, p1, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
+                    DrawTextWindowTextAt_0204f41c(textWindow, p0 + 16, p1, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
 #else
 #if defined(jpn)
-                    func_02050678(textWindow, p0 + 16, p1, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
+                    DrawTextWindowTextAt_0204f41c(textWindow, p0 + 16, p1, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
 #else
-                    func_0204f41c(textWindow, valueX + 1, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight, 0);
+                    DrawTextWindowTextAt_0204f41c(textWindow, valueX + 1, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight, 0);
 #endif
 
 #endif
@@ -305,15 +305,15 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
             case 17:
                 if (gItemInfoPanelContext_ov023_021ff9e0.characterDataBuffer_4_) {
 #if defined(jpn)
-                    func_02050678(textWindow, valueX + 16, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight);
+                    DrawTextWindowTextAt_0204f41c(textWindow, valueX + 16, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight);
 #else
 #if defined(jpn)
-                    func_02050678(textWindow, p0 + 16, p1, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
+                    DrawTextWindowTextAt_0204f41c(textWindow, p0 + 16, p1, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
 #else
 #if defined(jpn)
-                    func_02050678(textWindow, p0 + 16, p1, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
+                    DrawTextWindowTextAt_0204f41c(textWindow, p0 + 16, p1, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
 #else
-                    func_0204f41c(textWindow, valueX + 1, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight, 0);
+                    DrawTextWindowTextAt_0204f41c(textWindow, valueX + 1, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight, 0);
 #endif
 
 #endif
@@ -433,15 +433,15 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
             case 17:
                 if (gItemInfoPanelContext_ov023_021ff9e0.characterDataBuffer_4_) {
 #if defined(jpn)
-                    func_02050678(textWindow, valueX + 16, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight);
+                    DrawTextWindowTextAt_0204f41c(textWindow, valueX + 16, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight);
 #else
 #if defined(jpn)
-                    func_02050678(textWindow, p0 + 16, p1, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
+                    DrawTextWindowTextAt_0204f41c(textWindow, p0 + 16, p1, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
 #else
 #if defined(jpn)
-                    func_02050678(textWindow, p0 + 16, p1, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
+                    DrawTextWindowTextAt_0204f41c(textWindow, p0 + 16, p1, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.field14))->GetString(0x1a)), 8, 0xf, &o0, &o1);
 #else
-                    func_0204f41c(textWindow, valueX + 1, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight, 0);
+                    DrawTextWindowTextAt_0204f41c(textWindow, valueX + 1, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, 0xf, &textWidth, &textHeight, 0);
 #endif
 
 #endif
@@ -487,9 +487,9 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
             case 17:
                 if (gItemInfoPanelContext_ov023_021ff9e0.characterDataBuffer_4_) {
 #if defined(jpn)
-                    func_02050678(textWindow, valueX + 16, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, colorIndex, &textWidth, &textHeight);
+                    DrawTextWindowTextAt_0204f41c(textWindow, valueX + 16, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, colorIndex, &textWidth, &textHeight);
 #else
-                    func_0204f41c(textWindow, valueX + 1, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, colorIndex, &textWidth, &textHeight, 0);
+                    DrawTextWindowTextAt_0204f41c(textWindow, valueX + 1, valueY, ((int)((StringList*)(gItemInfoPanelContext_ov023_021ff9e0.pStringList_14_))->GetString(0x1a)), 8, colorIndex, &textWidth, &textHeight, 0);
 #endif
 
 #if defined(jpn)

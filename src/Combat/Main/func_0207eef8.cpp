@@ -17,16 +17,16 @@ struct Struct_0207eef8_2 {
 };
 extern void* gMenuLayoutWindowScriptContext_02108ed8[2];
 
-// USA: func_0207eef8
-extern "C" ARM int func_0207eef8(struct Struct_0201c1c8* arg0) {
-    struct Struct_0207eef8_2* var0 = (struct Struct_0207eef8_2*)gMenuLayoutWindowScriptContext_02108ed8[1];
-    struct Struct_0207eef8* var1 = (struct Struct_0207eef8*)GetMenuLayoutWindowEntryByIndex_0207f100((unsigned char*)var0, (short)(var0->count_4_ - 1));
-    unsigned short* var2 = var1->pHorizontalLineYs_4_;
-    unsigned char var3 = 0;
-    while (var3 < var1->horizontalLineCount_14_) {
-        var2[var3] = (unsigned short)((Script::Parameter*)arg0)->ToInt();
-        arg0++;
-        var3++;
+// USA: RunSetMenuLayoutWindowHorizontalLineYsCommand_0207eef8
+extern "C" ARM int RunSetMenuLayoutWindowHorizontalLineYsCommand_0207eef8(struct Struct_0201c1c8* params) {
+    struct Struct_0207eef8_2* windowEntries = (struct Struct_0207eef8_2*)gMenuLayoutWindowScriptContext_02108ed8[1];
+    struct Struct_0207eef8* windowEntry = (struct Struct_0207eef8*)GetMenuLayoutWindowEntryByIndex_0207f100((unsigned char*)windowEntries, (short)(windowEntries->count_4_ - 1));
+    unsigned short* horizontalLineYs = windowEntry->pHorizontalLineYs_4_;
+    unsigned char i = 0;
+    while (i < windowEntry->horizontalLineCount_14_) {
+        horizontalLineYs[i] = (unsigned short)((Script::Parameter*)params)->ToInt();
+        params++;
+        i++;
     }
     return 1;
 }

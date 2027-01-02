@@ -33,14 +33,14 @@ extern "C" Struct_02050100_3* FindFontGlyph_0204254c(int, int);
 extern char gPageNumberSeparatorText_020e7bda[];
 extern "C" char* GetTextWindowCharacterBase_02050064(Struct_02050100_2*);
 #if !defined(jpn)
-extern "C" void func_0204f41c(Struct_02050100_2*, short, short, char*, int, int, short*, short*, int);
+extern "C" void DrawTextWindowTextAt_0204f41c(Struct_02050100_2*, short, short, char*, int, int, short*, short*, int);
 #endif
 extern "C" void FillTextWindowRect_0204f914(Struct_02050100_2*, int, short, short, short, short);
 extern "C" void func_0204f7e8(Struct_02050100_2*, short, short, int, unsigned char, unsigned char, short*, short*, unsigned char, unsigned char, unsigned char, unsigned char);
 typedef void (*Type_02050100)(void*, int, unsigned int);
 #if defined(jpn)
 extern char data_020f0336[];
-extern "C" void func_02050678(Struct_02050100_2*, short, short, char*, int, int, short*, short*);
+extern "C" void DrawTextWindowTextAt_0204f41c(Struct_02050100_2*, short, short, char*, int, int, short*, short*);
 #endif
 
 // USA: RedrawTextWindowPageNumber_02050100
@@ -78,7 +78,7 @@ extern "C" ARM void RedrawTextWindowPageNumber_02050100(Struct_02050100_2* textW
     numberX = centerX + 8;
     FillTextWindowRect_0204f914(textWindow, isOpaque, numberX, y, numberX + digitCount * 8 + 1, bottom);
     func_0204f7e8(textWindow, numberX, y, textWindow->pageCount_da_, 8, 15, &textWidth, &textHeight, 0, fieldWidth, 0, 0);
-    func_02050678(textWindow, centerX - 4, y, data_020f0336, 8, 15, &textWidth, &textHeight);
+    DrawTextWindowTextAt_0204f41c(textWindow, centerX - 4, y, data_020f0336, 8, 15, &textWidth, &textHeight);
 #else
     short y = (short)((short)(textWindow->height_aa_ << 3) - 13);
     short centerX = (short)((short)(textWindow->width_a8_ << 3) / 2);
@@ -97,7 +97,7 @@ extern "C" ARM void RedrawTextWindowPageNumber_02050100(Struct_02050100_2* textW
     Struct_02050100_3* separatorGlyph = FindFontGlyph_0204254c((int)gPageNumberSeparatorText_020e7bda, separatorWidth);
     if (separatorGlyph) separatorWidth = separatorGlyph->width_4_;
     short separatorX = centerX - (separatorWidth >> 1);
-    func_0204f41c(textWindow, separatorX, y, gPageNumberSeparatorText_020e7bda, 8, 15, &textWidth, &textHeight, 0);
+    DrawTextWindowTextAt_0204f41c(textWindow, separatorX, y, gPageNumberSeparatorText_020e7bda, 8, 15, &textWidth, &textHeight, 0);
     pageX = centerX - separatorWidth;
     int bottom = y + 9;
     FillTextWindowRect_0204f914(textWindow, isOpaque, pageX - 14, y, pageX, bottom);

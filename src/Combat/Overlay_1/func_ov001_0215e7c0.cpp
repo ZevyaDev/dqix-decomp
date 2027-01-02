@@ -40,9 +40,9 @@ extern struct Struct_ov001_021658d8 gEventMessageTable_ov001_021658d8;
 extern "C" void SetTextWindowCharacterDataOffsetAndId_0204f160(unsigned char* textWindow, int characterDataOffset, int windowId);
 
 #if defined(jpn)
-extern "C" void func_02050678(void* arg0, short arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7);
+extern "C" void DrawTextWindowTextAt_0204f41c(void* arg0, short arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7);
 #else
-extern "C" void func_0204f41c(void* arg0, short arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7, int arg8);
+extern "C" void DrawTextWindowTextAt_0204f41c(void* textWindow, short x, int y, void* text, int fontSize, int initialColor, short* textWidth, short* textHeight, int font);
 #endif
 
 // USA: RunDrawTextScreenMessageScriptCommand_ov001_0215e7c0
@@ -83,9 +83,9 @@ extern "C" ARM int RunDrawTextScreenMessageScriptCommand_ov001_0215e7c0(void* ar
     short textWidth;
     short textHeight;
 #if defined(jpn)
-    func_02050678(&textWindow, 0, 0, (void*)messageEntry->pText_4_, 0xc, 0xf, &textWidth, &textHeight);
+    DrawTextWindowTextAt_0204f41c(&textWindow, 0, 0, (void*)messageEntry->pText_4_, 0xc, 0xf, &textWidth, &textHeight);
 #else
-    func_0204f41c(&textWindow, 0, 0, (void*)messageEntry->pText_4_, 0xc, 0xf, &textWidth, &textHeight, 0);
+    DrawTextWindowTextAt_0204f41c(&textWindow, 0, 0, (void*)messageEntry->pText_4_, 0xc, 0xf, &textWidth, &textHeight, 0);
 #endif
 
     LoadTextWindowCharacterData_0204fbf8(&textWindow);

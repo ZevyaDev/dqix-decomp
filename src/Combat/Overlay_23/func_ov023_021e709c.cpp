@@ -6,7 +6,7 @@ extern "C" void FillTextWindowRect_0204f914(void* textWindow, int colorIndex, in
 extern "C" void* GetFontGlyph_020425b4(int glyphIndex, int font);
 struct FontGlyph_0204254c;
 extern "C" FontGlyph_0204254c* FindFontGlyph_0204254c(int text, int font);
-extern "C" void func_0204f41c(void* arg0, short arg1, short arg2, int arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
+extern "C" void DrawTextWindowTextAt_0204f41c(void* textWindow, short x, short y, int text, int fontSize, int initialColor, void* textWidth, void* textHeight, int font);
 
 // USA: DrawPlayerInfoPanelGreetingCharacter_ov023_021e709c
 extern "C" ARM void DrawPlayerInfoPanelGreetingCharacter_ov023_021e709c(void* textWindow, unsigned char* glyphIndices, int characterIndex) {
@@ -28,5 +28,5 @@ extern "C" ARM void DrawPlayerInfoPanelGreetingCharacter_ov023_021e709c(void* te
     }
     short textWidth;
     short textHeight;
-    func_0204f41c(textWindow, (short)x, (short)y, *(int*)glyph, 0xc, 0xf, &textWidth, &textHeight, 1);
+    DrawTextWindowTextAt_0204f41c(textWindow, (short)x, (short)y, *(int*)glyph, 0xc, 0xf, &textWidth, &textHeight, 1);
 }

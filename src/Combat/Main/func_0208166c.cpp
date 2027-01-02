@@ -19,7 +19,7 @@ extern "C" ARM int GetMessageWindow_020421a0(void);
 
 extern "C" int GetTextWidth_020420e8(void* text, int font);
 extern "C" int func_02046608(int arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, unsigned char arg6);
-extern "C" int func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
+extern "C" int DrawTextWindowTextAt_0204f41c(void* textWindow, int x, int y, void* text, int fontSize, int initialColor, void* textWidth, void* textHeight, int font);
 
 #define F13(e) ((struct Struct_0208166c*)((e) + 0x13))
 #define F14(e) ((struct Struct_0208166c_2*)((e) + 0x14))
@@ -79,5 +79,5 @@ extern "C" ARM void func_0208166c(void* arg0, void* arg1, void* arg2) {
     short var16 = *(short*)(var2 + 0x28);
     short var17 = *(short*)(var2 + 0x8);
     int var18 = (short)(var15 + var16 - var11);
-    func_0204f41c(var1, var18, var17, var12, F13(var2)->fontSize_0_0_, var3, var2 + 0xa, var2 + 0xc, 0);
+    DrawTextWindowTextAt_0204f41c(var1, var18, var17, var12, F13(var2)->fontSize_0_0_, var3, var2 + 0xa, var2 + 0xc, 0);
 }

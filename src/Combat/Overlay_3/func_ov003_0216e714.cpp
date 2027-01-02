@@ -18,7 +18,7 @@ extern "C" void InitTextWindow_0204c684(void *textWindow);
 extern "C" void __clear(void *arg0, int arg1);
 extern "C" void func_02042764(void *arg0, void *arg1, int arg2);
 #if !defined(jpn)
-extern "C" void func_0204f41c(void *arg0, short arg1, short arg2, void *arg3, int arg4, int arg5, short *arg6, short *arg7, int arg8);
+extern "C" void DrawTextWindowTextAt_0204f41c(void *textWindow, short x, short y, void *text, int fontSize, int initialColor, short *textWidth, short *textHeight, int font);
 #endif
 struct Struct_0201099c_3;
 extern "C" int GetTextWidth_020420e8(void *text, int font);
@@ -142,7 +142,7 @@ extern char data_ov003_0217ea74[];
 extern char data_ov003_0217ea83[];
 extern char data_ov003_0217ea86[];
 extern char data_ov003_0217ea89[];
-extern "C" void func_02050678(void *arg0, short arg1, short arg2, char *arg3, int arg4, int arg5, short *arg6, short *arg7);
+extern "C" void DrawTextWindowTextAt_0204f41c(void *arg0, short arg1, short arg2, char *arg3, int arg4, int arg5, short *arg6, short *arg7);
 
 struct Struct_ov003_0216e714_8 {
     char path_0_[0x40];
@@ -201,7 +201,7 @@ extern "C" ARM void DrawGuestListPage_ov003_0216e714(Struct_ov003_0216e714_7 *gu
                 } else {
                     sprintf(textBuffer, gStringFormat_ov003_jpn_0217ea2b, guest);
                 }
-                func_02050678(&textWindow, 0x14, row * 16 + 0x2f, textBuffer, 10, 15, &textWidth, &textHeight);
+                DrawTextWindowTextAt_0204f41c(&textWindow, 0x14, row * 16 + 0x2f, textBuffer, 10, 15, &textWidth, &textHeight);
                 switch (guest->vocation_c_0_) {
                     case 0: sprintf(textBuffer, data_ov003_0217ea2e); break;
                     case 1: sprintf(textBuffer, data_ov003_0217ea33); break;
@@ -218,7 +218,7 @@ extern "C" ARM void DrawGuestListPage_ov003_0216e714(Struct_ov003_0216e714_7 *gu
                     case 12: sprintf(textBuffer, data_ov003_0217ea6a); break;
                     default: sprintf(textBuffer, data_ov003_0217ea6f); break;
                 }
-                func_02050678(&textWindow, 0x51, row * 16 + 0x2f, textBuffer, 10, 15, &textWidth, &textHeight);
+                DrawTextWindowTextAt_0204f41c(&textWindow, 0x51, row * 16 + 0x2f, textBuffer, 10, 15, &textWidth, &textHeight);
                 switch (guest->suiteNumber_c_4_) {
                     case 2: sprintf(textBuffer, (char *) ((int)((StringList*)((Struct_0201099c_3 *) guestList->stringList_dc_))->GetString(0))); break;
                     case 3:
@@ -229,21 +229,21 @@ extern "C" ARM void DrawGuestListPage_ov003_0216e714(Struct_ov003_0216e714_7 *gu
                     case 10: sprintf(textBuffer, (char *) ((int)((StringList*)((Struct_0201099c_3 *) guestList->stringList_dc_))->GetString(3))); break;
                     default: sprintf(textBuffer, (char *) ((int)((StringList*)((Struct_0201099c_3 *) guestList->stringList_dc_))->GetString(4))); break;
                 }
-                func_02050678(&textWindow, 0x80, row * 16 + 0x2f, textBuffer, 10, 15, &textWidth, &textHeight);
+                DrawTextWindowTextAt_0204f41c(&textWindow, 0x80, row * 16 + 0x2f, textBuffer, 10, 15, &textWidth, &textHeight);
                 textWindow.characterAdvance_b4_ = 8;
                 textWindow.lineHeight_b6_ = 8;
                 sprintf(textBuffer, data_ov003_0217ea74, guest->addedYear_b_0_ + 2000, guest->addedMonth_d_7_, guest->addedDay_e_3_);
-                func_02050678(&textWindow, 0xa0, row * 16 + 0x30, textBuffer, 8, 15, &textWidth, &textHeight);
+                DrawTextWindowTextAt_0204f41c(&textWindow, 0xa0, row * 16 + 0x30, textBuffer, 8, 15, &textWidth, &textHeight);
             }
             if (inline_ov003_0216e714(inline_ov003_0216e714_2(questersRest)) > 8) {
                 textWindow.characterAdvance_b4_ = 8;
                 textWindow.lineHeight_b6_ = 8;
-                func_02050678(&textWindow, 0xc, 0xb2, data_ov003_0217ea83, 8, 15, &textWidth, &textHeight);
-                func_02050678(&textWindow, 0xee, 0xb2, data_ov003_0217ea86, 8, 15, &textWidth, &textHeight);
+                DrawTextWindowTextAt_0204f41c(&textWindow, 0xc, 0xb2, data_ov003_0217ea83, 8, 15, &textWidth, &textHeight);
+                DrawTextWindowTextAt_0204f41c(&textWindow, 0xee, 0xb2, data_ov003_0217ea86, 8, 15, &textWidth, &textHeight);
                 textWindow.characterAdvance_b4_ = 10;
                 textWindow.lineHeight_b6_ = 10;
                 sprintf(textBuffer, data_ov003_0217ea89, guestList->page_0_, guestList->pageCount_4_);
-                func_02050678(&textWindow, 0x71, 0xaf, textBuffer, 8, 15, &textWidth, &textHeight);
+                DrawTextWindowTextAt_0204f41c(&textWindow, 0x71, 0xaf, textBuffer, 8, 15, &textWidth, &textHeight);
             }
             switch (guestList->cursorPlacement_3_) {
                 case 1: guestList->cursorRow_6_ = guestList->rowCount_5_ - 1; break;
@@ -354,7 +354,7 @@ extern "C" ARM void DrawGuestListPage_ov003_0216e714(Struct_ov003_0216e714_7 *gu
                 } else {
                     sprintf(textBuffer, gStringFormat_ov003_021802b3, guestName);
                 }
-                func_0204f41c(&textWindow, 0x14, rowY, textBuffer, 10, 15, &textWidth, &textHeight, 0);
+                DrawTextWindowTextAt_0204f41c(&textWindow, 0x14, rowY, textBuffer, 10, 15, &textWidth, &textHeight, 0);
                 guestList->rowVocations_3b0_[drawnGuestCount] = guest->vocation_c_0_;
                 drawnGuestCount++;
                 int locationStringId = 4;
@@ -368,16 +368,16 @@ extern "C" ARM void DrawGuestListPage_ov003_0216e714(Struct_ov003_0216e714_7 *gu
                     case 10: locationStringId = 3; break;
                 }
                 sprintf(textBuffer, (char *) ((int)((StringList*)((Struct_0201099c_3 *) guestList->stringList_dc_))->GetString(locationStringId)));
-                func_0204f41c(&textWindow, 0xb0 - GetTextWidth_020420e8(textBuffer, 0), rowY, textBuffer, 10, 15, &textWidth, &textHeight, 0);
+                DrawTextWindowTextAt_0204f41c(&textWindow, 0xb0 - GetTextWidth_020420e8(textBuffer, 0), rowY, textBuffer, 10, 15, &textWidth, &textHeight, 0);
                 textWindow.characterAdvance_b4_ = 8;
                 textWindow.lineHeight_b6_ = 8;
                 sprintf(textBuffer, gDecimalFormat_ov003_021802b6, guest->addedDay_e_3_);
-                func_0204f41c(&textWindow, 0xc8 - GetTextWidth_020420e8(textBuffer, 0), rowY, textBuffer, 10, 15, &textWidth, &textHeight, 0);
+                DrawTextWindowTextAt_0204f41c(&textWindow, 0xc8 - GetTextWidth_020420e8(textBuffer, 0), rowY, textBuffer, 10, 15, &textWidth, &textHeight, 0);
                 sprintf(textBuffer, gStringFormat_ov003_021802b3,
                         (char *) ((int)((StringList*)((Struct_0201099c_3 *) guestList->stringList_dc_))->GetString((short) (guest->addedMonth_d_7_ + 0xe))));
-                func_0204f41c(&textWindow, 0xce, rowY, textBuffer, 10, 15, &textWidth, &textHeight, 0);
+                DrawTextWindowTextAt_0204f41c(&textWindow, 0xce, rowY, textBuffer, 10, 15, &textWidth, &textHeight, 0);
                 sprintf(textBuffer, gDecimalFormat_ov003_021802b6, guest->addedYear_b_0_ + 2000);
-                func_0204f41c(&textWindow, 0xf4 - GetTextWidth_020420e8(textBuffer, 0), rowY, textBuffer, 10, 15, &textWidth, &textHeight, 0);
+                DrawTextWindowTextAt_0204f41c(&textWindow, 0xf4 - GetTextWidth_020420e8(textBuffer, 0), rowY, textBuffer, 10, 15, &textWidth, &textHeight, 0);
             }
             if (inline_ov003_0216e714(inline_ov003_0216e714_2(zone)) > 8) {
                 char *arrowGlyph = FindGlyphForFontSize_02042a50(8, gLeftArrowText_ov003_021802b9);
@@ -388,11 +388,11 @@ extern "C" ARM void DrawGuestListPage_ov003_0216e714(Struct_ov003_0216e714_7 *gu
                 if (arrowGlyph != 0) {
                     DrawTextWindowGlyphBitmap_0204e038(&textWindow, arrowGlyph, 0xee, 0xb2, 8, 8, 0xf0, 0xf);
                 }
-                func_0204f41c(&textWindow, 0x7e, 0xaf, gPageSeparatorText_ov003_0217f5bc, 8, 15, &textWidth, &textHeight, 0);
+                DrawTextWindowTextAt_0204f41c(&textWindow, 0x7e, 0xaf, gPageSeparatorText_ov003_0217f5bc, 8, 15, &textWidth, &textHeight, 0);
                 sprintf(textBuffer, gDecimalFormat_ov003_021802b6, guestList->page_0_);
-                func_0204f41c(&textWindow, 0x7d - GetTextWidth_020420e8(textBuffer, 0), 0xaf, textBuffer, 8, 15, &textWidth, &textHeight, 0);
+                DrawTextWindowTextAt_0204f41c(&textWindow, 0x7d - GetTextWidth_020420e8(textBuffer, 0), 0xaf, textBuffer, 8, 15, &textWidth, &textHeight, 0);
                 sprintf(textBuffer, gDecimalFormat_ov003_021802b6, guestList->pageCount_4_);
-                func_0204f41c(&textWindow, 0x82, 0xaf, textBuffer, 8, 15, &textWidth, &textHeight, 0);
+                DrawTextWindowTextAt_0204f41c(&textWindow, 0x82, 0xaf, textBuffer, 8, 15, &textWidth, &textHeight, 0);
             }
             switch (guestList->cursorPlacement_3_) {
                 case 1: guestList->cursorRow_6_ = guestList->rowCount_5_ - 1; break;

@@ -5,7 +5,7 @@ void InitializeInterProcessorCommunication(void);
 void InitializeGamecardBusOwnership(void);
 extern "C" void func_020c84b4(void);
 void InitializeInterruptContextBlock_020c6ad4(void);
-extern "C" void func_020c6d48(void);
+extern "C" void WriteIRQStackMagicWords_020c6d48(void);
 extern "C" void InstallExceptionHandlerIfNone_020c8a3c(void);
 extern "C" void func_020cad00(void);
 extern "C" void InitializeVCounterAlarmList_020c9288(void);
@@ -24,7 +24,7 @@ extern "C" ARM void InitializeCoreSystems_020c8368(void) {
     InitializeGamecardBusOwnership();
     func_020c84b4();
     InitializeInterruptContextBlock_020c6ad4();
-    func_020c6d48();
+    WriteIRQStackMagicWords_020c6d48();
     InstallExceptionHandlerIfNone_020c8a3c();
     func_020cad00();
     InitializeVCounterAlarmList_020c9288();

@@ -10,8 +10,8 @@ extern "C" void InitSoundCommandQueue_020d2220(void);
 extern int gIsSoundSystemInitialized_02112750;
 extern Struct_01ffd34c gSoundDataMutex_02112754;
 
-// USA: func_020d21c0
-extern "C" ARM void func_020d21c0(void) {
+// USA: InitSoundSystem_020d21c0
+extern "C" ARM void InitSoundSystem_020d21c0(void) {
     if (gIsSoundSystemInitialized_02112750 != 0) {
         return;
     }

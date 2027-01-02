@@ -59,8 +59,8 @@ extern "C" const char* FindStringInList_02072a68(struct StringList_02072a68_2* s
 extern "C" int GetTextWidth_020420e8(const char* text, int font);
 extern "C" void SetTextWindowCharacterDataOffsetAndId_0204f160(unsigned char* textWindow, int characterDataOffset, int windowId);
 extern "C" void DrawTextWindowFrame_0204ecb4(Struct_ov012_0218ab34_2* textWindow, int tileX, int tileY, int width, int height, signed char* margins);
-extern "C" void func_0204f41c(Struct_ov012_0218ab34_2* arg0, short arg1, short arg2, const char* arg3, int arg4,
-                              unsigned char arg5, short* arg6, short* arg7, int arg8);
+extern "C" void DrawTextWindowTextAt_0204f41c(Struct_ov012_0218ab34_2* textWindow, short x, short y, const char* text, int fontSize,
+                              unsigned char initialColor, short* textWidth, short* textHeight, int font);
 extern "C" void DrawTextWindowHorizontalLine_0204f3bc(Struct_ov012_0218ab34_2* textWindow, int y);
 extern "C" void GetButtonSize_ov003_0215ec68(int sizeType, short* width, short* height);
 extern "C" void FillTextWindowRect_0204f914(Struct_ov012_0218ab34_2* textWindow, int colorIndex, short left, short top, short right, short bottom);
@@ -105,7 +105,7 @@ extern "C" ARM void DrawGreetingKeyboard_ov012_0218ab34(Struct_ov012_0218ab34_3*
         memset(textWindow->pCharacterData_8_, 0, 0x7800);
     SetTextWindowCharacterDataOffsetAndId_0204f160((unsigned char*)textWindow, textWindow->characterDataOffset_a0_, 0xe);
     DrawTextWindowFrame_0204ecb4(textWindow, 0, 0, 0x1e, 0x12, 0);
-    func_0204f41c(textWindow, titleX, 6, title, 0xc, 0xf, &textWidth, &textHeight, font);
+    DrawTextWindowTextAt_0204f41c(textWindow, titleX, 6, title, 0xc, 0xf, &textWidth, &textHeight, font);
     DrawTextWindowHorizontalLine_0204f3bc(textWindow, 0x18);
 
     for (i = 0; i < keyCount; i++, key++) {
@@ -125,7 +125,7 @@ extern "C" ARM void DrawGreetingKeyboard_ov012_0218ab34(Struct_ov012_0218ab34_3*
         short buttonY = key->y_2_ - windowY;
         FillTextWindowRect_0204f914(textWindow, 4, buttonX + 1, buttonY + 1, var15 + buttonX - 1, buttonHeight + buttonY - 1);
         var15 = (var15 - labelWidth) >> 1;
-        func_0204f41c(textWindow, var15 + buttonX, buttonY + 2, shownLabel, 0xc, 0xf, &textWidth, &textHeight, font);
+        DrawTextWindowTextAt_0204f41c(textWindow, var15 + buttonX, buttonY + 2, shownLabel, 0xc, 0xf, &textWidth, &textHeight, font);
     }
 
     LoadTextWindowCharacterData_0204fbf8((struct TextWindow_0204fbf8_2*)textWindow);

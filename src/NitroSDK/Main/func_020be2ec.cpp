@@ -11,7 +11,7 @@ void CleanCacheRange(const void* addr, unsigned int size);
 struct Struct_020bbf84_2;
 typedef void (*Type_020bbf84)(void* mem, unsigned int size, unsigned int data1, unsigned int data2);
 extern "C" void* AllocateSoundHeapMemory_020bda58(struct Struct_020bbf84_2* heap, unsigned int size, Type_020bbf84 callback, int firstCallbackArgument, int secondCallbackArgument);
-extern "C" void func_020be4d4(int arg0, int arg1, int arg2, int arg3);
+extern "C" void ForgetSoundFileEntryTable_020be4d4(int fileData, int size, int archive, int fileId);
 
 struct Struct_02110374 {
     char unknown_0_[0x38];
@@ -41,7 +41,7 @@ extern "C" ARM void* LoadSoundFileEntryTable_020be2ec(unsigned int fileId, struc
         return NULL;
     }
     void* archive = isLoadedAddressStored ? GetCurrentSoundArchive_020bd444() : NULL;
-    fileData = AllocateSoundHeapMemory_020bda58(heap, entryTablesSize + 0x5c, (Type_020bbf84)&func_020be4d4, (int)archive, fileId);
+    fileData = AllocateSoundHeapMemory_020bda58(heap, entryTablesSize + 0x5c, (Type_020bbf84)&ForgetSoundFileEntryTable_020be4d4, (int)archive, fileId);
     if (fileData == NULL) {
         return NULL;
     }
