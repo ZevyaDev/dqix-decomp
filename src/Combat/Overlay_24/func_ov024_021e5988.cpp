@@ -30,36 +30,36 @@ struct Struct_ov024_021e5988_4 {
 
 static inline short inline_ov024_021e5988(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return ((struct Struct_0200fd38_2*)arg0->currentStats_)->currMP_2_; }
 
-// USA: func_ov024_021e5988
-extern "C" ARM void func_ov024_021e5988(struct Struct_ov024_021e5988_4* arg0, int arg1, struct Struct_ov024_021e5988_3* arg2) {
-	struct Struct_ov024_021e5988_5* var0;
-	GameObject* var1 = GetCombatantByID((int)arg0->pBattle_10_, arg1);
-	if (!var1) return;
-	var0 = arg0->pTarget_c_;
-	if (arg2->idWord_4_.id_0_0_ == 0x91) {
-		struct Struct_ov024_021e5988_5* var2 = (struct Struct_ov024_021e5988_5*)GetActionTarget_ov000_021600f8(arg0->pCurrentAction_4_, 0);
-		if (var2) var0 = var2;
+// USA: HealActorWithQuarterOfDamage_ov024_021e5988
+extern "C" ARM void HealActorWithQuarterOfDamage_ov024_021e5988(struct Struct_ov024_021e5988_4* actionRunner, int actorIndex, struct Struct_ov024_021e5988_3* actionData) {
+	struct Struct_ov024_021e5988_5* target;
+	GameObject* actor = GetCombatantByID((int)actionRunner->pBattle_10_, actorIndex);
+	if (!actor) return;
+	target = actionRunner->pTarget_c_;
+	if (actionData->idWord_4_.id_0_0_ == 0x91) {
+		struct Struct_ov024_021e5988_5* firstTarget = (struct Struct_ov024_021e5988_5*)GetActionTarget_ov000_021600f8(actionRunner->pCurrentAction_4_, 0);
+		if (firstTarget) target = firstTarget;
 	}
-	int var3 = 0;
-	int var4 = 0;
-	for (int var5 = 0; var5 < var0->resultCount_18_; var5++) {
-		struct Struct_ov024_021e5988_6* var6 = (struct Struct_ov024_021e5988_6*)GetTargetResult_ov000_0215fff4(var0, var5, var4);
-		if (var6) var3 += var6->amount_c_;
+	int healAmount = 0;
+	int listIndex = 0;
+	for (int i = 0; i < target->resultCount_18_; i++) {
+		struct Struct_ov024_021e5988_6* targetResult = (struct Struct_ov024_021e5988_6*)GetTargetResult_ov000_0215fff4(target, i, listIndex);
+		if (targetResult) healAmount += targetResult->amount_c_;
 	}
-	var3 >>= 2;
-	if (var3 <= 0) return;
-	short var7 = 0;
-	short var8 = HealCombatant_ov000_0215a16c(arg0->pBattle_10_, arg1, var3, &var7);
-	arg0->pActor_8_->currHP_22_ = var8;
-	void* var9 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-	if (!var9) return;
-	union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } var10;
-	var10.unknown_0_ = 0;
-	var10.unknown_4_ = 0;
-	SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var10, 0x25);
-	AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var9, 0x215);
-	SetActionResult_ov000_0215ccbc(arg0->pBattle_10_, var9, var1, -var3, var8,
-	                       inline_ov024_021e5988(var1), var10.unknown1_0_, 0);
-	AppendActorResult_ov000_0215fe84(arg0->pActor_8_, var9, 2);
-	((unsigned char*)arg0->pBattle_10_)[0x8e02]++;
+	healAmount >>= 2;
+	if (healAmount <= 0) return;
+	short healedAmount = 0;
+	short currHP = HealCombatant_ov000_0215a16c(actionRunner->pBattle_10_, actorIndex, healAmount, &healedAmount);
+	actionRunner->pActor_8_->currHP_22_ = currHP;
+	void* actionResult = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+	if (!actionResult) return;
+	union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } resultFlags;
+	resultFlags.unknown_0_ = 0;
+	resultFlags.unknown_4_ = 0;
+	SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0x25);
+	AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, actionResult, 0x215);
+	SetActionResult_ov000_0215ccbc(actionRunner->pBattle_10_, actionResult, actor, -healAmount, currHP,
+	                       inline_ov024_021e5988(actor), resultFlags.unknown1_0_, 0);
+	AppendActorResult_ov000_0215fe84(actionRunner->pActor_8_, actionResult, 2);
+	((unsigned char*)actionRunner->pBattle_10_)[0x8e02]++;
 }

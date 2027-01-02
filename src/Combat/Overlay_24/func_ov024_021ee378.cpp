@@ -7,13 +7,13 @@ struct Struct_ov024_021ee378 {
     void* pBattle_0_;
 };
 
-// USA: func_ov024_021ee378
-extern "C" ARM int func_ov024_021ee378(struct Struct_ov024_021ee378* arg0, int arg1, int arg2, int* arg3, short* arg4) {
-    int var0 = CollectPartyCombatantIndices_ov000_0215e9fc(arg0->pBattle_0_, arg4, 4, 1);
-    *arg3 = var0;
-    if (var0 <= 0) {
+// USA: SelectPartyTargets_ov024_021ee378
+extern "C" ARM int SelectPartyTargets_ov024_021ee378(struct Struct_ov024_021ee378* targetSelector, int actorIndex, int actionData, int* count, short* targetIndices) {
+    int partyCount = CollectPartyCombatantIndices_ov000_0215e9fc(targetSelector->pBattle_0_, targetIndices, 4, 1);
+    *count = partyCount;
+    if (partyCount <= 0) {
         return 0;
     }
-    ChooseEnemyActionTargets_ov024_021ed8c0(arg0, arg1, arg2, arg3, arg4);
-    return *arg4 >= 0 ? 1 : 0;
+    ChooseEnemyActionTargets_ov024_021ed8c0(targetSelector, actorIndex, actionData, count, targetIndices);
+    return *targetIndices >= 0 ? 1 : 0;
 }

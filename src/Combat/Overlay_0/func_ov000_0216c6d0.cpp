@@ -18,13 +18,13 @@ struct Struct_ov000_0216c6d0 {
     short reviveSoundEffectIndex_8_;
 };
 
-// USA: func_ov000_0216c6d0
-extern "C" ARM int func_ov000_0216c6d0(struct Struct_0201c1c8* arg0) {
-    struct Struct_ov000_0216c6d0* var0 = (struct Struct_ov000_0216c6d0*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216c6d0));
-    var0->opcode_0_ = 0;
-    var0->pNext_4_ = 0;
-    var0->opcode_0_ = 0x6e;
-    var0->reviveSoundEffectIndex_8_ = (short)((Script::Parameter*)arg0)->ToInt();
-    AppendBACTCommand_ov000_02169b78(var0);
+// USA: AppendBACTSetReviveSoundEffectCommand_ov000_0216c6d0
+extern "C" ARM int AppendBACTSetReviveSoundEffectCommand_ov000_0216c6d0(struct Struct_0201c1c8* params) {
+    struct Struct_ov000_0216c6d0* command = (struct Struct_ov000_0216c6d0*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(sizeof(struct Struct_ov000_0216c6d0));
+    command->opcode_0_ = 0;
+    command->pNext_4_ = 0;
+    command->opcode_0_ = 0x6e;
+    command->reviveSoundEffectIndex_8_ = (short)((Script::Parameter*)params)->ToInt();
+    AppendBACTCommand_ov000_02169b78(command);
     return 1;
 }

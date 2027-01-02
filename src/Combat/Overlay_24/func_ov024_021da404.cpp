@@ -7,24 +7,24 @@
 
 extern "C" int func_02053c6c(unsigned char* gameObject);
 
-struct Struct_ov024_021da404 { unsigned int unknown_0_; unsigned int unknown_4_0_ : 10; };
+struct Struct_ov024_021da404 { unsigned int unknown_0_; unsigned int deftness_4_0_ : 10; };
 
-// USA: func_ov024_021da404
-extern "C" ARM int func_ov024_021da404(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
-	int var0 = (unsigned int)arg1 <= 3;
+// USA: CalculateDeftnessDamage_ov024_021da404
+extern "C" ARM int CalculateDeftnessDamage_ov024_021da404(int damageState, int actorIndex, int targetIndex, int targetCount, int actionData, int baseDamage) {
+	int var0 = (unsigned int)actorIndex <= 3;
 	if (!var0) {
-		return arg5;
+		return baseDamage;
 	}
-	GameState* var1 = GameState::GetInstance();
-	GameObject* var2 = GetPartyMemberBaseByIndex_0200ff1c(var1, arg1);
-	if (!var2) {
-		return arg5;
+	GameState* gameState = GameState::GetInstance();
+	GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, actorIndex);
+	if (!partyMember) {
+		return baseDamage;
 	}
-	struct Struct_ov024_021da404* var3 = (struct Struct_ov024_021da404*)func_02053c6c((unsigned char*)var2);
-	if (var3) {
-		unsigned int var4 = var3->unknown_4_0_;
-		int var5 = (int)((float)var4 * 0.25f);
-		arg5 = var5 + arg5 / 2;
+	struct Struct_ov024_021da404* memberData = (struct Struct_ov024_021da404*)func_02053c6c((unsigned char*)partyMember);
+	if (memberData) {
+		unsigned int deftness = memberData->deftness_4_0_;
+		int deftnessDamage = (int)((float)deftness * 0.25f);
+		baseDamage = deftnessDamage + baseDamage / 2;
 	}
-	return arg5;
+	return baseDamage;
 }

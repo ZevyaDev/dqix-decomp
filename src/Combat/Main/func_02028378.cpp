@@ -13,18 +13,18 @@ struct Struct_0201a300_9 {
     struct Struct_0201a300_2* pPairs_28_;
 };
 
-// USA: func_02028378
-extern "C" ARM void func_02028378(struct Struct_0201a300_9* arg0, struct Struct_0201a300_2* arg1) {
-    struct Struct_0201a300_2* var0 = arg0->pPairs_28_;
-    struct Struct_0201a300_2* var1;
-    if (var0 == 0) {
+// USA: AddNodeGraphPair_02028378
+extern "C" ARM void AddNodeGraphPair_02028378(struct Struct_0201a300_9* graph, struct Struct_0201a300_2* pair) {
+    struct Struct_0201a300_2* pairs = graph->pPairs_28_;
+    struct Struct_0201a300_2* addedPair;
+    if (pairs == 0) {
         return;
     }
-    if (arg0->pairCapacity_24_ <= arg0->pairCount_25_) {
+    if (graph->pairCapacity_24_ <= graph->pairCount_25_) {
         return;
     }
-    var1 = &var0[arg0->pairCount_25_];
-    var1->unknown_0_ = arg1->unknown_0_;
-    var1->unknown_2_ = arg1->unknown_2_;
-    arg0->pairCount_25_++;
+    addedPair = &pairs[graph->pairCount_25_];
+    addedPair->unknown_0_ = pair->unknown_0_;
+    addedPair->unknown_2_ = pair->unknown_2_;
+    graph->pairCount_25_++;
 }

@@ -7,7 +7,7 @@ extern "C" void* CreateSoundHeap_020bd914(void* memory, unsigned int size);
 struct Struct_0203a974;
 extern "C" int OpenSoundArchive_020bd110(struct Struct_0203a974* archive, const char* filePath, int heap, int arg3);
 extern "C" int func_020be6c4(void* arg0);
-extern "C" void func_020be9e8(void* arg0, void* arg1);
+extern "C" void InitSoundStreamPlayers_020be9e8(void* priority, void* heap);
 struct Struct_0203a974_2;
 extern "C" int SaveSoundHeapState_020bdac0(struct Struct_0203a974_2*);
 
@@ -40,7 +40,7 @@ skip_both:
         return;
     }
     if (hasStreamPlayers != 0) {
-        func_020be9e8(0, manager->pHeap_0_);
+        InitSoundStreamPlayers_020be9e8(0, manager->pHeap_0_);
     }
     manager->initialHeapState_a0_ = SaveSoundHeapState_020bdac0((struct Struct_0203a974_2*)manager->pHeap_0_);
 }

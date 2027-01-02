@@ -12,15 +12,15 @@ extern "C" void* func_ov023_021f6524(void* arg0, int arg1);
 #endif
 extern "C" void SetMenuGridCursorRow_ov023_021f9ba8(void* grid, unsigned short row);
 
-// USA: func_ov004_021694e8
-extern "C" ARM int func_ov004_021694e8(void* arg0) {
+// USA: SetPalOptionsCursorToCancel_ov004_021694e8
+extern "C" ARM int SetPalOptionsCursorToCancel_ov004_021694e8(void* menu) {
 #if defined(jpn)
-    void* var0 = func_ov004_02168f08(arg0, 0x65);
+    void* grid = func_ov004_02168f08(menu, 0x65);
 #else
-    void* var0 = func_ov023_021f6524(arg0, 0x65);
+    void* grid = func_ov023_021f6524(menu, 0x65);
 #endif
-    if (var0 != 0) {
-        SetMenuGridCursorRow_ov023_021f9ba8(var0, 1);
+    if (grid != 0) {
+        SetMenuGridCursorRow_ov023_021f9ba8(grid, 1);
     }
     return 0;
 }

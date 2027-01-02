@@ -17,22 +17,22 @@ extern "C" void* func_0202ae18(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 
-// USA: func_ov004_02167d90
-extern "C" ARM int func_ov004_02167d90(void* arg0) {
-    struct Struct_ov004_02167d90 var0;
-    GetMiniMedalProgress_ov004_0216794c(&var0.handedInCount_6_, &var0.ownedCount_4_, &var0.neededCount_2_, &var0.unknown_0_, &var0.nextRewardIndex_8_);
+// USA: QueueMiniMedalMenuOpening_ov004_02167d90
+extern "C" ARM int QueueMiniMedalMenuOpening_ov004_02167d90(void* menu) {
+    struct Struct_ov004_02167d90 progress;
+    GetMiniMedalProgress_ov004_0216794c(&progress.handedInCount_6_, &progress.ownedCount_4_, &progress.neededCount_2_, &progress.unknown_0_, &progress.nextRewardIndex_8_);
     if (IsLocalWirelessGuest_0202c540(func_0202ae18()) != 0) {
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0xc8);
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0xc8);
         return 0;
     }
-    if (var0.handedInCount_6_ == 0) {
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0xa);
+    if (progress.handedInCount_6_ == 0) {
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0xa);
         goto ret0;
     }
-    if (var0.nextRewardIndex_8_ < 0) {
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x64);
+    if (progress.nextRewardIndex_8_ < 0) {
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x64);
     } else {
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x1e);
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x1e);
     }
 ret0:
     return 0;

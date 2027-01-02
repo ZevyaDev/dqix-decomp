@@ -2,8 +2,8 @@
 
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 
-// USA: func_ov004_0216dc78
-extern "C" ARM int func_ov004_0216dc78(void* arg0) {
-    QueueMenuScriptEntry_ov011_021848a0(arg0, 0x96);
+// USA: QueueDeleteAdventureLogConfirmation_ov004_0216dc78
+extern "C" ARM int QueueDeleteAdventureLogConfirmation_ov004_0216dc78(void* menu) {
+    QueueMenuScriptEntry_ov011_021848a0(menu, 0x96);
     return 0;
 }

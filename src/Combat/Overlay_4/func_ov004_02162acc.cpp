@@ -10,7 +10,7 @@ extern "C" void RotateMenuCharacterModelLeft_ov023_021fcc68(void* modelObject, v
 #if defined(jpn)
 extern "C" void func_ov023_021f66bc(void* arg0, int arg1, void* arg2);
 #else
-extern "C" void func_ov023_021f66f4(void* arg0, int arg1, void* arg2);
+extern "C" void SetMenuObjectNudgedDownLeftById_ov023_021f66f4(void* menu, int id, void* arg2);
 #endif
 
 // USA: func_ov004_02162acc
@@ -21,7 +21,7 @@ extern "C" ARM int func_ov004_02162acc(void* arg0) {
 #if defined(jpn)
         func_ov023_021f66bc(arg0, 0x86, (void*)1);
 #else
-        func_ov023_021f66f4(arg0, 0x86, (void*)1);
+        SetMenuObjectNudgedDownLeftById_ov023_021f66f4(arg0, 0x86, (void*)1);
 #endif
     }
     return 0;

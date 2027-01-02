@@ -20,28 +20,28 @@ extern "C" void EvaluateCandidateActions_ov024_021f9660(void* tacticAI);
 extern "C" int CommandAttackOnWeakestEnemy_ov024_021f8628(void* tacticAI, void* memberIndex, void* partyMember, void* chosenActionId);
 extern "C" int SetCommandFromRankedAction_ov024_021f691c(void* rankedAction, unsigned short* chosenActionId, void* battleCommand, int memberIndex);
 
-// USA: func_ov024_021f81dc
-extern "C" ARM int func_ov024_021f81dc(struct Struct_ov024_021f81dc* arg0, void* arg1, struct Struct_02053dc0* arg2, unsigned short* arg3) {
-	void* var0 = GetBattleCommand_02053dc0(arg2);
-	if (!var0) return (int)var0;
-	arg0->hpRatioThreshold_124_ = 0.4f;
-	EvaluateCandidateActions_ov024_021f9660(arg0);
-	int var1 = SetCommandFromRankedAction_ov024_021f691c(&arg0->rankings_3a8_[6], arg3, var0, arg0->memberIndex_4_);
-	if (var1) return var1;
-	var1 = SetCommandFromRankedAction_ov024_021f691c(&arg0->rankings_3a8_[5], arg3, var0, arg0->memberIndex_4_);
-	if (var1) return var1;
-	if (arg0->estimatedAttackCount_c_ >= 4) {
-		var1 = SetCommandFromRankedAction_ov024_021f691c(&arg0->rankings_3a8_[8], arg3, var0, arg0->memberIndex_4_);
-		if (var1) return var1;
+// USA: RunFightWiselyTactic_ov024_021f81dc
+extern "C" ARM int RunFightWiselyTactic_ov024_021f81dc(struct Struct_ov024_021f81dc* tacticAI, void* memberIndex, struct Struct_02053dc0* partyMember, unsigned short* chosenActionId) {
+	void* battleCommand = GetBattleCommand_02053dc0(partyMember);
+	if (!battleCommand) return (int)battleCommand;
+	tacticAI->hpRatioThreshold_124_ = 0.4f;
+	EvaluateCandidateActions_ov024_021f9660(tacticAI);
+	int isCommandSet = SetCommandFromRankedAction_ov024_021f691c(&tacticAI->rankings_3a8_[6], chosenActionId, battleCommand, tacticAI->memberIndex_4_);
+	if (isCommandSet) return isCommandSet;
+	isCommandSet = SetCommandFromRankedAction_ov024_021f691c(&tacticAI->rankings_3a8_[5], chosenActionId, battleCommand, tacticAI->memberIndex_4_);
+	if (isCommandSet) return isCommandSet;
+	if (tacticAI->estimatedAttackCount_c_ >= 4) {
+		isCommandSet = SetCommandFromRankedAction_ov024_021f691c(&tacticAI->rankings_3a8_[8], chosenActionId, battleCommand, tacticAI->memberIndex_4_);
+		if (isCommandSet) return isCommandSet;
 	}
-	if (arg0->estimatedAttackCount_c_ >= 4) {
-		var1 = SetCommandFromRankedAction_ov024_021f691c(&arg0->rankings_3a8_[0], arg3, var0, arg0->memberIndex_4_);
-		if (var1) return var1;
-		var1 = SetCommandFromRankedAction_ov024_021f691c(&arg0->rankings_3a8_[2], arg3, var0, arg0->memberIndex_4_);
-		if (var1) return var1;
+	if (tacticAI->estimatedAttackCount_c_ >= 4) {
+		isCommandSet = SetCommandFromRankedAction_ov024_021f691c(&tacticAI->rankings_3a8_[0], chosenActionId, battleCommand, tacticAI->memberIndex_4_);
+		if (isCommandSet) return isCommandSet;
+		isCommandSet = SetCommandFromRankedAction_ov024_021f691c(&tacticAI->rankings_3a8_[2], chosenActionId, battleCommand, tacticAI->memberIndex_4_);
+		if (isCommandSet) return isCommandSet;
 	} else {
-		var1 = SetCommandFromRankedAction_ov024_021f691c(&arg0->rankings_3a8_[3], arg3, var0, arg0->memberIndex_4_);
-		if (var1) return var1;
+		isCommandSet = SetCommandFromRankedAction_ov024_021f691c(&tacticAI->rankings_3a8_[3], chosenActionId, battleCommand, tacticAI->memberIndex_4_);
+		if (isCommandSet) return isCommandSet;
 	}
-	return CommandAttackOnWeakestEnemy_ov024_021f8628(arg0, arg1, arg2, arg3);
+	return CommandAttackOnWeakestEnemy_ov024_021f8628(tacticAI, memberIndex, partyMember, chosenActionId);
 }

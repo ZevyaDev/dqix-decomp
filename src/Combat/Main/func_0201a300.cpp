@@ -16,8 +16,8 @@ extern "C" void ResetNodeGraph_020280f8(Struct_0201a300_5*);
 extern "C" void ResetNodeGraph_020280b0(Struct_0201a300_5*);
 extern "C" void AllocateNodeGraphNodes_020286fc(Struct_0201a300_6*, SafeAllocator*, int);
 extern "C" void AllocateNodeGraphLinks_02028754(Struct_0201a300_7*, SafeAllocator*, int);
-extern "C" void func_0202834c(Struct_0201a300_8*, SafeAllocator*, int);
-extern "C" void func_02028378(Struct_0201a300_9*, Struct_0201a300_2*);
+extern "C" void AllocateNodeGraphPairs_0202834c(Struct_0201a300_8*, SafeAllocator*, int);
+extern "C" void AddNodeGraphPair_02028378(Struct_0201a300_9*, Struct_0201a300_2*);
 int GenerateGrottoObjectPositionOrientation(void*, int, int, int*, int*, const TileFeaturePlacementData*, bool);
 extern "C" void AddNodeGraphNode_02028170(Struct_0201a300_10*, Struct_0201a300_3*);
 extern "C" Struct_0201a300_3* FindNodeGraphNode_020283c0(NodeGraph_0201a300_11*, int);
@@ -62,11 +62,11 @@ extern "C" ARM int BuildGrottoNodeGraph_0201a300(Zone3D* zone, int floor, Struct
     ResetNodeGraph_020280b0((Struct_0201a300_5*)&activeZone->nodeGraph_18_);
     AllocateNodeGraphNodes_020286fc((Struct_0201a300_6*)&activeZone->nodeGraph_18_, activeZone->pMonsterAllocator_10_, nodeCount);
     AllocateNodeGraphLinks_02028754((Struct_0201a300_7*)&activeZone->nodeGraph_18_, activeZone->pMonsterAllocator_10_, linkCount);
-    func_0202834c((Struct_0201a300_8*)&activeZone->nodeGraph_18_, activeZone->pMonsterAllocator_10_, 1);
+    AllocateNodeGraphPairs_0202834c((Struct_0201a300_8*)&activeZone->nodeGraph_18_, activeZone->pMonsterAllocator_10_, 1);
     Struct_0201a300_2 var12;
     var12.unknown_0_ = 0;
     var12.unknown_2_ = 0;
-    func_02028378((Struct_0201a300_9*)&activeZone->nodeGraph_18_, &var12);
+    AddNodeGraphPair_02028378((Struct_0201a300_9*)&activeZone->nodeGraph_18_, &var12);
     for (int i = 1; i < 15; i++) {
         int northRow;
         int tileX = 1;

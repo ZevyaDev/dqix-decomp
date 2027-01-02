@@ -4,14 +4,14 @@
 extern "C" GameObject* GetEnemyByID_ov000_021536f8(int battle, int index);
 extern "C" int HasFeelTheBurn_ov024_021edbd8(GameObject* combatant);
 
-// USA: func_ov024_021f5768
-extern "C" ARM int func_ov024_021f5768(int* arg0, short arg1, int arg2, int* arg3, short* arg4) {
-    GameObject* var0 = GetEnemyByID_ov000_021536f8(*arg0, arg1);
-    if (var0 == NULL) return 0;
-    if (HasFeelTheBurn_ov024_021edbd8(var0)) {
+// USA: SelectSelfTarget_ov024_021f5768
+extern "C" ARM int SelectSelfTarget_ov024_021f5768(int* targetSelector, short actorIndex, int actionData, int* count, short* targetIndices) {
+    GameObject* actor = GetEnemyByID_ov000_021536f8(*targetSelector, actorIndex);
+    if (actor == NULL) return 0;
+    if (HasFeelTheBurn_ov024_021edbd8(actor)) {
         return 0;
     }
-    *arg3 = 1;
-    *arg4 = arg1;
+    *count = 1;
+    *targetIndices = actorIndex;
     return 1;
 }
