@@ -3,30 +3,30 @@
 // KEEP-NAME: the ROM symbol is the C library name, not a func_ tag.
 // USA: func_0200423c
 extern "C" ARM char* strstr(const char* str, const char* substr) {
-    unsigned char firstCharacter;
-    if (substr == 0 || (firstCharacter = *(const unsigned char*)substr) == 0) {
+    unsigned char var0;
+    if (substr == 0 || (var0 = *(const unsigned char*)substr) == 0) {
         return (char*)str;
     }
 
-    unsigned char currentCharacter = *(const unsigned char*)str;
-    char* cursor = (char*)str + 1;
-    if (currentCharacter != 0) {
+    unsigned char var1 = *(const unsigned char*)str;
+    char* var2 = (char*)str + 1;
+    if (var1 != 0) {
         do {
-        if (currentCharacter == firstCharacter) {
-            const unsigned char* candidateCursor = (const unsigned char*)cursor;
-            const unsigned char* substrCursor = (const unsigned char*)substr + 1;
-            unsigned char substrCharacter;
-            unsigned char candidateCharacter;
+        if (var1 == var0) {
+            const unsigned char* var3 = (const unsigned char*)var2;
+            const unsigned char* var4 = (const unsigned char*)substr + 1;
+            unsigned char var5;
+            unsigned char var6;
             do {
-                substrCharacter = *substrCursor++;
-                candidateCharacter = *candidateCursor++;
-            } while (candidateCharacter == substrCharacter && candidateCharacter != 0);
-            if (substrCharacter == 0) {
-                return cursor - 1;
+                var5 = *var4++;
+                var6 = *var3++;
+            } while (var6 == var5 && var6 != 0);
+            if (var5 == 0) {
+                return var2 - 1;
             }
         }
-            currentCharacter = *(const unsigned char*)cursor++;
-        } while (currentCharacter != 0);
+            var1 = *(const unsigned char*)var2++;
+        } while (var1 != 0);
     }
     return 0;
 }

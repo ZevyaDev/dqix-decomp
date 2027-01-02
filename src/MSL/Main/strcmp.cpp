@@ -6,59 +6,59 @@
 // only tests (w + 0xfefefeff) & 0x80808080 without the & ~w term, so a byte whose
 // value is >= 0x80 also looks like a terminator and drops back to the byte compare.
 extern "C" ARM int strcmp(const char* lhs, const char* rhs) {
-    unsigned int lhsValue;
-    unsigned int rhsValue;
-    int difference;
+    unsigned int var0;
+    unsigned int var1;
+    int var2;
 
-    lhsValue = *(const unsigned char*)lhs;
-    rhsValue = *(const unsigned char*)rhs;
-    difference = (int)lhsValue - (int)rhsValue;
-    if (difference != 0) {
-        return difference;
+    var0 = *(const unsigned char*)lhs;
+    var1 = *(const unsigned char*)rhs;
+    var2 = (int)var0 - (int)var1;
+    if (var2 != 0) {
+        return var2;
     }
 
-    unsigned int lhsAlignment = (unsigned int)lhs & 3;
-    unsigned int rhsAlignment = (unsigned int)rhs & 3;
-    if (rhsAlignment == lhsAlignment) {
-        if (lhsAlignment != 0) {
-            if (lhsValue == 0) {
+    unsigned int var3 = (unsigned int)lhs & 3;
+    unsigned int var4 = (unsigned int)rhs & 3;
+    if (var4 == var3) {
+        if (var3 != 0) {
+            if (var0 == 0) {
                 return 0;
             }
-            unsigned int unalignedCount = 3 - lhsAlignment;
-            if (unalignedCount != 0) {
+            unsigned int var5 = 3 - var3;
+            if (var5 != 0) {
                 do {
-                    lhsValue = *(const unsigned char*)++lhs;
-                    rhsValue = *(const unsigned char*)++rhs;
-                    difference = (int)lhsValue - (int)rhsValue;
-                    if (difference != 0) {
-                        return difference;
+                    var0 = *(const unsigned char*)++lhs;
+                    var1 = *(const unsigned char*)++rhs;
+                    var2 = (int)var0 - (int)var1;
+                    if (var2 != 0) {
+                        return var2;
                     }
-                    if (lhsValue == 0) {
+                    if (var0 == 0) {
                         return 0;
                     }
-                } while (--unalignedCount);
+                } while (--var5);
             }
             lhs++;
             rhs++;
         }
 
-        lhsValue = *(const unsigned int*)lhs;
-        unsigned int zeroByteTest = lhsValue + 0xfefefeffu;
-        unsigned int invertedWord = ~lhsValue;
-        zeroByteTest &= invertedWord;
-        unsigned int rhsWord = *(const unsigned int*)rhs;
-        if ((zeroByteTest & 0x80808080u) == 0) {
-            if (lhsValue == rhsWord) {
+        var0 = *(const unsigned int*)lhs;
+        unsigned int var6 = var0 + 0xfefefeffu;
+        unsigned int var7 = ~var0;
+        var6 &= var7;
+        unsigned int var8 = *(const unsigned int*)rhs;
+        if ((var6 & 0x80808080u) == 0) {
+            if (var0 == var8) {
                 do {
                     lhs += 4;
                     rhs += 4;
-                    lhsValue = *(const unsigned int*)lhs;
-                    rhsWord = *(const unsigned int*)rhs;
-                    zeroByteTest = lhsValue + 0xfefefeffu;
-                    if ((zeroByteTest & 0x80808080u) != 0) {
+                    var0 = *(const unsigned int*)lhs;
+                    var8 = *(const unsigned int*)rhs;
+                    var6 = var0 + 0xfefefeffu;
+                    if ((var6 & 0x80808080u) != 0) {
                         goto reload;
                     }
-                } while (lhsValue == rhsWord);
+                } while (var0 == var8);
             }
             lhs -= 1;
             rhs -= 1;
@@ -66,25 +66,25 @@ extern "C" ARM int strcmp(const char* lhs, const char* rhs) {
         }
 
     reload:
-        lhsValue = *(const unsigned char*)lhs;
-        rhsValue = *(const unsigned char*)rhs;
-        difference = (int)lhsValue - (int)rhsValue;
-        if (difference != 0) {
-            return difference;
+        var0 = *(const unsigned char*)lhs;
+        var1 = *(const unsigned char*)rhs;
+        var2 = (int)var0 - (int)var1;
+        if (var2 != 0) {
+            return var2;
         }
     }
 
 tail:
-    if (lhsValue == 0) {
+    if (var0 == 0) {
         return 0;
     }
     do {
-        lhsValue = *(const unsigned char*)++lhs;
-        rhsValue = *(const unsigned char*)++rhs;
-        difference = (int)lhsValue - (int)rhsValue;
-        if (difference != 0) {
-            return difference;
+        var0 = *(const unsigned char*)++lhs;
+        var1 = *(const unsigned char*)++rhs;
+        var2 = (int)var0 - (int)var1;
+        if (var2 != 0) {
+            return var2;
         }
-    } while (lhsValue != 0);
+    } while (var0 != 0);
     return 0;
 }

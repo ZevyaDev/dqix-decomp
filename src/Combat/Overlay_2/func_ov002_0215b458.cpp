@@ -23,7 +23,7 @@ struct Struct_ov002_0215b458_4 {
     unsigned char flags_c5_;
 };
 extern "C" struct Struct_ov002_0215b458_4 *FindTextWindow_0205d81c(struct TextWindowManager_0205d81c *windowManager, int windowId);
-extern "C" int GetInventoryItemByID(char *menu, int heldItemIndex, int holderIndex);
+extern "C" int GetInventoryItemByID(char *arg0, int arg1, int arg2);
 extern "C" void SetCursorIndex_0205d7a0(void *windowManager, int index);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(void *menu, int windowId, int hasCursorMark);
 

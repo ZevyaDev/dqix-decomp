@@ -3,16 +3,16 @@
 // KEEP-NAME: the ROM symbol is the C library name, not a func_ tag.
 // USA: func_02003ff0
 extern "C" ARM char* strncpy(char* dst, const char* src, unsigned int count) {
-    char* dstCursor = dst;
+    char* var0 = dst;
     if (count != 0) {
         for (;;) {
-            char currentCharacter = *src++;
-            char* previousCursor = dstCursor;
-            *dstCursor++ = currentCharacter;
-            if (*previousCursor == 0) {
+            char var1 = *src++;
+            char* var2 = var0;
+            *var0++ = var1;
+            if (*var2 == 0) {
                 if (--count != 0) {
                     do {
-                        *dstCursor++ = 0;
+                        *var0++ = 0;
                     } while (--count);
                 }
                 break;

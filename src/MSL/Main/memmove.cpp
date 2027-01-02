@@ -4,20 +4,20 @@
 // USA: func_02001a60
 extern "C" ARM void* memmove(void* dst, const void* src, unsigned int length) {
     if ((const char*)src >= (const char*)dst) {
-        char* dstCursor = (char*)dst;
-        const char* srcCursor = (const char*)src;
+        char* var0 = (char*)dst;
+        const char* var1 = (const char*)src;
         if (length != 0) {
             do {
-                *dstCursor++ = *srcCursor++;
+                *var0++ = *var1++;
             } while (--length);
         }
         return dst;
     }
-    const char* srcEnd = (const char*)src + length;
-    char* dstEnd = (char*)dst + length;
+    const char* var2 = (const char*)src + length;
+    char* var3 = (char*)dst + length;
     if (length != 0) {
         do {
-            *--dstEnd = *--srcEnd;
+            *--var3 = *--var2;
         } while (--length);
     }
     return dst;

@@ -6,58 +6,58 @@
 // (x + 0xfefefeff) & ~x & 0x80808080 is zero exactly when every byte of x is
 // non-zero, so a whole word can be copied at a time until a terminator appears.
 extern "C" ARM char* strcpy(char* dst, const char* src) {
-    char* dstCursor = dst;
-    unsigned int srcAlignment = (unsigned int)src & 3;
-    unsigned int dstAlignment = (unsigned int)dst & 3;
+    char* var0 = dst;
+    unsigned int var1 = (unsigned int)src & 3;
+    unsigned int var2 = (unsigned int)dst & 3;
 
-    if (dstAlignment == srcAlignment) {
-        if (srcAlignment != 0) {
-            unsigned char leadingValue = *(const unsigned char*)src;
-            *dst = leadingValue;
-            if (leadingValue == 0) {
+    if (var2 == var1) {
+        if (var1 != 0) {
+            unsigned char var3 = *(const unsigned char*)src;
+            *dst = var3;
+            if (var3 == 0) {
                 return dst;
             }
-            unsigned int unalignedCount = 3 - srcAlignment;
-            if (unalignedCount != 0) {
+            unsigned int var4 = 3 - var1;
+            if (var4 != 0) {
                 do {
-                    leadingValue = *(const unsigned char*)++src;
-                    *++dstCursor = leadingValue;
-                    if (leadingValue == 0) {
+                    var3 = *(const unsigned char*)++src;
+                    *++var0 = var3;
+                    if (var3 == 0) {
                         return dst;
                     }
-                } while (--unalignedCount);
+                } while (--var4);
             }
-            dstCursor++;
+            var0++;
             src++;
         }
-        unsigned int srcWord = *(const unsigned int*)src;
-        if (((srcWord + 0xfefefeffu) & ~srcWord & 0x80808080u) == 0) {
-            dstCursor -= 4;
-            unsigned int zeroByteTest;
-            unsigned int invertedWord;
+        unsigned int var5 = *(const unsigned int*)src;
+        if (((var5 + 0xfefefeffu) & ~var5 & 0x80808080u) == 0) {
+            var0 -= 4;
+            unsigned int var6;
+            unsigned int var7;
             for (;;) {
-                dstCursor += 4;
-                *(unsigned int*)dstCursor = srcWord;
+                var0 += 4;
+                *(unsigned int*)var0 = var5;
                 src += 4;
-                srcWord = *(const unsigned int*)src;
-                zeroByteTest = srcWord + 0xfefefeffu;
-                invertedWord = ~srcWord;
-                zeroByteTest &= invertedWord;
-                if ((zeroByteTest & 0x80808080u) != 0) {
+                var5 = *(const unsigned int*)src;
+                var6 = var5 + 0xfefefeffu;
+                var7 = ~var5;
+                var6 &= var7;
+                if ((var6 & 0x80808080u) != 0) {
                     break;
                 }
             }
-            dstCursor += 4;
+            var0 += 4;
         }
     }
 
-    unsigned char value = *(const unsigned char*)src;
-    *dstCursor = value;
-    if (value != 0) {
+    unsigned char var8 = *(const unsigned char*)src;
+    *var0 = var8;
+    if (var8 != 0) {
         do {
-            value = *(const unsigned char*)++src;
-            *++dstCursor = value;
-        } while (value != 0);
+            var8 = *(const unsigned char*)++src;
+            *++var0 = var8;
+        } while (var8 != 0);
     }
     return dst;
 }

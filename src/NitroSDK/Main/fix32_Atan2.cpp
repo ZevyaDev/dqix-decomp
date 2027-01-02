@@ -7,8 +7,8 @@ extern "C" const short gArctanRadianTable_020ed450[128 + 1];
 // USA: func_020c338c
 extern "C" ARM fix32_t fix32_Atan2(fix32_t y, fix32_t x)
 {
-    long num, denom, baseAngle;
-    int isTableAngleAdded;
+    long var0, var1, var2;
+    int var3;
 
     if (y > 0)
     {
@@ -16,17 +16,17 @@ extern "C" ARM fix32_t fix32_Atan2(fix32_t y, fix32_t x)
         {
             if (x > y)
             {
-                num = y;
-                denom = x;
-                baseAngle = 0;
-                isTableAngleAdded = 1;
+                var0 = y;
+                var1 = x;
+                var2 = 0;
+                var3 = 1;
             }
             else if (x < y)
             {
-                num = x;
-                denom = y;
-                baseAngle = 6434;
-                isTableAngleAdded = 0;
+                var0 = x;
+                var1 = y;
+                var2 = 6434;
+                var3 = 0;
             }
             else
             {
@@ -38,17 +38,17 @@ extern "C" ARM fix32_t fix32_Atan2(fix32_t y, fix32_t x)
             x = -x;
             if (x < y)
             {
-                num = x;
-                denom = y;
-                baseAngle = 6434;
-                isTableAngleAdded = 1;
+                var0 = x;
+                var1 = y;
+                var2 = 6434;
+                var3 = 1;
             }
             else if (x > y)
             {
-                num = y;
-                denom = x;
-                baseAngle = 12868;
-                isTableAngleAdded = 0;
+                var0 = y;
+                var1 = x;
+                var2 = 12868;
+                var3 = 0;
             }
             else
             {
@@ -68,17 +68,17 @@ extern "C" ARM fix32_t fix32_Atan2(fix32_t y, fix32_t x)
             x = -x;
             if (x > y)
             {
-                num = y;
-                denom = x;
-                baseAngle = -12868;
-                isTableAngleAdded = 1;
+                var0 = y;
+                var1 = x;
+                var2 = -12868;
+                var3 = 1;
             }
             else if (x < y)
             {
-                num = x;
-                denom = y;
-                baseAngle = -6434;
-                isTableAngleAdded = 0;
+                var0 = x;
+                var1 = y;
+                var2 = -6434;
+                var3 = 0;
             }
             else
             {
@@ -89,17 +89,17 @@ extern "C" ARM fix32_t fix32_Atan2(fix32_t y, fix32_t x)
         {
             if (x < y)
             {
-                num = x;
-                denom = y;
-                baseAngle = -6434;
-                isTableAngleAdded = 1;
+                var0 = x;
+                var1 = y;
+                var2 = -6434;
+                var3 = 1;
             }
             else if (x > y)
             {
-                num = y;
-                denom = x;
-                baseAngle = 0;
-                isTableAngleAdded = 0;
+                var0 = y;
+                var1 = x;
+                var2 = 0;
+                var3 = 0;
             }
             else
             {
@@ -123,17 +123,17 @@ extern "C" ARM fix32_t fix32_Atan2(fix32_t y, fix32_t x)
         }
     }
 
-    if (denom == 0)
+    if (var1 == 0)
     {
         return 0;
     }
 
-    if (isTableAngleAdded)
+    if (var3)
     {
-        return (short)(baseAngle + gArctanRadianTable_020ed450[fix32_Divide(num, denom) >> 5]);
+        return (short)(var2 + gArctanRadianTable_020ed450[fix32_Divide(var0, var1) >> 5]);
     }
     else
     {
-        return (short)(baseAngle - gArctanRadianTable_020ed450[fix32_Divide(num, denom) >> 5]);
+        return (short)(var2 - gArctanRadianTable_020ed450[fix32_Divide(var0, var1) >> 5]);
     }
 }

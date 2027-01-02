@@ -5,90 +5,90 @@
 // USA: func_020c223c
 extern "C" ARM void Mat4x4_Multiply(const Matrix4x4* inA, const Matrix4x4* inB, Matrix4x4* out)
 {
-    Matrix4x4 temporary;
-    Matrix4x4* destination;
-    register long rowX, rowY, rowZ, rowW;
-    register long columnX, columnY, columnZ, columnW;
+    Matrix4x4 var0;
+    Matrix4x4* var1;
+    register long var2, var3, var4, var5;
+    register long var6, var7, var8, var9;
 
     if (out == inB)
     {
-        destination = &temporary;
+        var1 = &var0;
     }
     else
     {
-        destination = out;
+        var1 = out;
     }
 
-    rowX = inA->entries[0];
-    rowY = inA->entries[1];
-    rowZ = inA->entries[2];
-    rowW = inA->entries[3];
+    var2 = inA->entries[0];
+    var3 = inA->entries[1];
+    var4 = inA->entries[2];
+    var5 = inA->entries[3];
 
-    destination->entries[0] = (long)(((int64_t)rowX * inB->entries[0] + (int64_t)rowY * inB->entries[4] + (int64_t)rowZ * inB->entries[8]
-                            + (int64_t)rowW * inB->entries[12]) >> 12);
-    destination->entries[1] = (long)(((int64_t)rowX * inB->entries[1] + (int64_t)rowY * inB->entries[5] + (int64_t)rowZ * inB->entries[9]
-                            + (int64_t)rowW * inB->entries[13]) >> 12);
-    destination->entries[3] = (long)(((int64_t)rowX * inB->entries[3] + (int64_t)rowY * inB->entries[7] + (int64_t)rowZ * inB->entries[11]
-                            + (int64_t)rowW * inB->entries[15]) >> 12);
+    var1->entries[0] = (long)(((int64_t)var2 * inB->entries[0] + (int64_t)var3 * inB->entries[4] + (int64_t)var4 * inB->entries[8]
+                            + (int64_t)var5 * inB->entries[12]) >> 12);
+    var1->entries[1] = (long)(((int64_t)var2 * inB->entries[1] + (int64_t)var3 * inB->entries[5] + (int64_t)var4 * inB->entries[9]
+                            + (int64_t)var5 * inB->entries[13]) >> 12);
+    var1->entries[3] = (long)(((int64_t)var2 * inB->entries[3] + (int64_t)var3 * inB->entries[7] + (int64_t)var4 * inB->entries[11]
+                            + (int64_t)var5 * inB->entries[15]) >> 12);
 
-    columnX = inB->entries[2];
-    columnY = inB->entries[6];
-    columnZ = inB->entries[10];
-    columnW = inB->entries[14];
+    var6 = inB->entries[2];
+    var7 = inB->entries[6];
+    var8 = inB->entries[10];
+    var9 = inB->entries[14];
 
-    destination->entries[2] = (long)(((int64_t)rowX * columnX + (int64_t)rowY * columnY + (int64_t)rowZ * columnZ + (int64_t)rowW * columnW) >> 12);
+    var1->entries[2] = (long)(((int64_t)var2 * var6 + (int64_t)var3 * var7 + (int64_t)var4 * var8 + (int64_t)var5 * var9) >> 12);
 
-    rowX = inA->entries[4];
-    rowY = inA->entries[5];
-    rowZ = inA->entries[6];
-    rowW = inA->entries[7];
+    var2 = inA->entries[4];
+    var3 = inA->entries[5];
+    var4 = inA->entries[6];
+    var5 = inA->entries[7];
 
-    destination->entries[6] = (long)(((int64_t)rowX * columnX + (int64_t)rowY * columnY + (int64_t)rowZ * columnZ + (int64_t)rowW * columnW) >> 12);
-    destination->entries[5] = (long)(((int64_t)rowX * inB->entries[1] + (int64_t)rowY * inB->entries[5] + (int64_t)rowZ * inB->entries[9]
-                            + (int64_t)rowW * inB->entries[13]) >> 12);
-    destination->entries[7] = (long)(((int64_t)rowX * inB->entries[3] + (int64_t)rowY * inB->entries[7] + (int64_t)rowZ * inB->entries[11]
-                            + (int64_t)rowW * inB->entries[15]) >> 12);
+    var1->entries[6] = (long)(((int64_t)var2 * var6 + (int64_t)var3 * var7 + (int64_t)var4 * var8 + (int64_t)var5 * var9) >> 12);
+    var1->entries[5] = (long)(((int64_t)var2 * inB->entries[1] + (int64_t)var3 * inB->entries[5] + (int64_t)var4 * inB->entries[9]
+                            + (int64_t)var5 * inB->entries[13]) >> 12);
+    var1->entries[7] = (long)(((int64_t)var2 * inB->entries[3] + (int64_t)var3 * inB->entries[7] + (int64_t)var4 * inB->entries[11]
+                            + (int64_t)var5 * inB->entries[15]) >> 12);
 
-    columnX = inB->entries[0];
-    columnY = inB->entries[4];
-    columnZ = inB->entries[8];
-    columnW = inB->entries[12];
+    var6 = inB->entries[0];
+    var7 = inB->entries[4];
+    var8 = inB->entries[8];
+    var9 = inB->entries[12];
 
-    destination->entries[4] = (long)(((int64_t)rowX * columnX + (int64_t)rowY * columnY + (int64_t)rowZ * columnZ + (int64_t)rowW * columnW) >> 12);
+    var1->entries[4] = (long)(((int64_t)var2 * var6 + (int64_t)var3 * var7 + (int64_t)var4 * var8 + (int64_t)var5 * var9) >> 12);
 
-    rowX = inA->entries[8];
-    rowY = inA->entries[9];
-    rowZ = inA->entries[10];
-    rowW = inA->entries[11];
+    var2 = inA->entries[8];
+    var3 = inA->entries[9];
+    var4 = inA->entries[10];
+    var5 = inA->entries[11];
 
-    destination->entries[8] = (long)(((int64_t)rowX * columnX + (int64_t)rowY * columnY + (int64_t)rowZ * columnZ + (int64_t)rowW * columnW) >> 12);
-    destination->entries[9] = (long)(((int64_t)rowX * inB->entries[1] + (int64_t)rowY * inB->entries[5] + (int64_t)rowZ * inB->entries[9]
-                            + (int64_t)rowW * inB->entries[13]) >> 12);
-    destination->entries[11] = (long)(((int64_t)rowX * inB->entries[3] + (int64_t)rowY * inB->entries[7] + (int64_t)rowZ * inB->entries[11]
-                             + (int64_t)rowW * inB->entries[15]) >> 12);
+    var1->entries[8] = (long)(((int64_t)var2 * var6 + (int64_t)var3 * var7 + (int64_t)var4 * var8 + (int64_t)var5 * var9) >> 12);
+    var1->entries[9] = (long)(((int64_t)var2 * inB->entries[1] + (int64_t)var3 * inB->entries[5] + (int64_t)var4 * inB->entries[9]
+                            + (int64_t)var5 * inB->entries[13]) >> 12);
+    var1->entries[11] = (long)(((int64_t)var2 * inB->entries[3] + (int64_t)var3 * inB->entries[7] + (int64_t)var4 * inB->entries[11]
+                             + (int64_t)var5 * inB->entries[15]) >> 12);
 
-    columnX = inB->entries[2];
-    columnY = inB->entries[6];
-    columnZ = inB->entries[10];
-    columnW = inB->entries[14];
+    var6 = inB->entries[2];
+    var7 = inB->entries[6];
+    var8 = inB->entries[10];
+    var9 = inB->entries[14];
 
-    destination->entries[10] = (long)(((int64_t)rowX * columnX + (int64_t)rowY * columnY + (int64_t)rowZ * columnZ + (int64_t)rowW * columnW) >> 12);
+    var1->entries[10] = (long)(((int64_t)var2 * var6 + (int64_t)var3 * var7 + (int64_t)var4 * var8 + (int64_t)var5 * var9) >> 12);
 
-    rowX = inA->entries[12];
-    rowY = inA->entries[13];
-    rowZ = inA->entries[14];
-    rowW = inA->entries[15];
+    var2 = inA->entries[12];
+    var3 = inA->entries[13];
+    var4 = inA->entries[14];
+    var5 = inA->entries[15];
 
-    destination->entries[14] = (long)(((int64_t)rowX * columnX + (int64_t)rowY * columnY + (int64_t)rowZ * columnZ + (int64_t)rowW * columnW) >> 12);
-    destination->entries[13] = (long)(((int64_t)rowX * inB->entries[1] + (int64_t)rowY * inB->entries[5] + (int64_t)rowZ * inB->entries[9]
-                             + (int64_t)rowW * inB->entries[13]) >> 12);
-    destination->entries[12] = (long)(((int64_t)rowX * inB->entries[0] + (int64_t)rowY * inB->entries[4] + (int64_t)rowZ * inB->entries[8]
-                             + (int64_t)rowW * inB->entries[12]) >> 12);
-    destination->entries[15] = (long)(((int64_t)rowX * inB->entries[3] + (int64_t)rowY * inB->entries[7] + (int64_t)rowZ * inB->entries[11]
-                             + (int64_t)rowW * inB->entries[15]) >> 12);
+    var1->entries[14] = (long)(((int64_t)var2 * var6 + (int64_t)var3 * var7 + (int64_t)var4 * var8 + (int64_t)var5 * var9) >> 12);
+    var1->entries[13] = (long)(((int64_t)var2 * inB->entries[1] + (int64_t)var3 * inB->entries[5] + (int64_t)var4 * inB->entries[9]
+                             + (int64_t)var5 * inB->entries[13]) >> 12);
+    var1->entries[12] = (long)(((int64_t)var2 * inB->entries[0] + (int64_t)var3 * inB->entries[4] + (int64_t)var4 * inB->entries[8]
+                             + (int64_t)var5 * inB->entries[12]) >> 12);
+    var1->entries[15] = (long)(((int64_t)var2 * inB->entries[3] + (int64_t)var3 * inB->entries[7] + (int64_t)var4 * inB->entries[11]
+                             + (int64_t)var5 * inB->entries[15]) >> 12);
 
-    if (destination == &temporary)
+    if (var1 == &var0)
     {
-        *out = temporary;
+        *out = var0;
     }
 }
