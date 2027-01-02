@@ -18,7 +18,7 @@ extern "C" void *GetWirelessLockTable_020e2ff8(void);
 extern "C" void ReleaseWirelessLock_020e3428(void *lockTable, int lockId);
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" char *FindItemData_020dedd0(struct ItemTable_0201099c_10 *itemTable, int itemId);
-extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
+extern "C" void *memset(void *dst, int value, unsigned int length);
 extern "C" void ClearMessageParams_02046380(void *window);
 extern "C" void *InitNoun_020e46c4(void *noun);
 extern "C" void SetMessageString_02046574(struct Struct_02046574_2 *window, int index, char *text);

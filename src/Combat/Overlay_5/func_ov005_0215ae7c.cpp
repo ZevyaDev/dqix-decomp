@@ -50,7 +50,7 @@ extern "C" void ConvertTextToMessageGlyphs_02045d14(MessageWindow_02021b84* wind
 extern "C" void UpdateMessageWindowGraphics_020439b0(MessageWindow_02021b84* window, int);
 #if defined(jpn)
 extern "C" void func_020471d0(MessageWindow_02021b84* arg0, int, unsigned short* arg2, int);
-extern "C" void ConvertTextToMessageGlyphs_02045d14(MessageWindow_02021b84* arg0, const char* arg1, unsigned short* arg2, int);
+extern "C" void ConvertTextToMessageGlyphs_02045d14(MessageWindow_02021b84* window, const char* text, unsigned short* glyphCodes, int);
 #endif
 
 extern "C" const unsigned char gEquipMenuSlots_ov005_0215cc04[8];

@@ -24,8 +24,8 @@ struct Struct_0201f040_3;
 extern int gNPCPlacementOpcodes_020f0994;
 
 // USA: ParseNPCPlacementFile_0206da80
-extern "C" ARM int ParseNPCPlacementFile_0206da80(int* placementList, unsigned char arg1, unsigned char arg2, unsigned char arg3, int arg4, int arg5, struct Struct_02013fb4* arg6, int arg7) {
-    char var0[0x430];
+extern "C" ARM int ParseNPCPlacementFile_0206da80(int* placementList, unsigned char storyChapter, unsigned char storyStep, unsigned char storySubStep, int zoneId, int allocator, struct Struct_02013fb4* scriptData, int scriptSize) {
+    char script[0x430];
     if (gNPCPlacementParseState_02108cec.pPlacementList_10_ != 0) {
         *placementList = 0;
         gNPCPlacementParseState_02108cec.placementCount_a_ = 0;
@@ -34,15 +34,15 @@ extern "C" ARM int ParseNPCPlacementFile_0206da80(int* placementList, unsigned c
         gNPCPlacementParseState_02108cec.npcId_6_ = -1;
     }
     *placementList = 0;
-    gNPCPlacementParseState_02108cec.storyChapter_2_ = arg1;
-    gNPCPlacementParseState_02108cec.storyStep_1_ = arg2;
-    gNPCPlacementParseState_02108cec.storySubStep_0_ = arg3;
-    gNPCPlacementParseState_02108cec.zoneId_c_ = arg4;
+    gNPCPlacementParseState_02108cec.storyChapter_2_ = storyChapter;
+    gNPCPlacementParseState_02108cec.storyStep_1_ = storyStep;
+    gNPCPlacementParseState_02108cec.storySubStep_0_ = storySubStep;
+    gNPCPlacementParseState_02108cec.zoneId_c_ = zoneId;
     gNPCPlacementParseState_02108cec.pPlacementList_10_ = placementList;
-    gNPCPlacementParseState_02108cec.pAllocator_14_ = (void*)arg5;
-    ((Script*)((struct Struct_0201f040*)var0))->Initialize();
-    ((Script*)((struct Struct_0201f040*)var0))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gNPCPlacementOpcodes_020f0994);
-    ((Script*)((struct Struct_0201f040_2*)var0))->Load(arg6, arg7);
-    ((Script*)((struct Struct_0201f040_3*)var0))->Execute();
+    gNPCPlacementParseState_02108cec.pAllocator_14_ = (void*)allocator;
+    ((Script*)((struct Struct_0201f040*)script))->Initialize();
+    ((Script*)((struct Struct_0201f040*)script))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gNPCPlacementOpcodes_020f0994);
+    ((Script*)((struct Struct_0201f040_2*)script))->Load(scriptData, scriptSize);
+    ((Script*)((struct Struct_0201f040_3*)script))->Execute();
     return 1;
 }

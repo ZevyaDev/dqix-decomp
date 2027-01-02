@@ -339,8 +339,8 @@ extern "C" void SetMemberGroupVisibility_ov017_021bd4d0(void* eventTask, unsigne
 extern "C" void SendNPCCompanion_ov017_021ce400(unsigned char npcCompanionKind, int zoneId);
 extern "C" void* GetFieldItemSpots_0208e0a8(void);
 extern "C" void LoadFieldItemSpots_0208e520(void* itemSpots, void* mapShortName);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
-extern "C" char* strcpy(char* arg0, const char* arg1);
+extern "C" int sprintf(char* buffer, const char* format, ...);
+extern "C" char* strcpy(char* dst, const char* src);
 extern "C" int IsQuestersRestZone_020981e4(int, int);
 extern "C" int IsQuestersRestLobbyZone_02098210(int, int);
 extern "C" void* GetFieldItemSpotMarkers_0208e9e8(void);

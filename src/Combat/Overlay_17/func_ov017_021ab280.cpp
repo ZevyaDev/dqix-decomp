@@ -25,7 +25,7 @@ int fix32sin(int angle);
 int fix32cos(int angle);
 
 struct Struct_ov009_0218aa28 { int unknown_0_; int unknown_4_; int unknown_8_; };
-extern "C" int fix32_Atan2(int arg0, int arg1);
+extern "C" int fix32_Atan2(int y, int x);
 
 struct Struct_02033834_2;
 extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);

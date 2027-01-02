@@ -79,8 +79,8 @@ struct ItemTable_020deb08;
 extern "C" short GetItemTableSlotCount_020deb08(ItemTable_020deb08*);
 extern "C" void ClearItemTable_020de868(void* itemTable);
 extern "C" int LoadItemTableByCategories_020dea64(void* itemTable, void* allocator, void* fileData, int fileSize, void* categories, int categoryCount);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
-extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
+extern "C" int sprintf(char* buffer, const char* format, ...);
+extern "C" void* memcpy(void* dst, const void* src, unsigned int length);
 extern "C" void ResetQuestBattleScript_0209e3dc(char*, int);
 extern "C" void LoadQuestBattleScript_0209fd64(Struct_ov023_021f2e6c_6* script, SafeAllocator* allocator, void* scriptData, unsigned int scriptSize);
 extern "C" void ResetQuestBattleMessageAndAddedItem_0209e46c(char*);
@@ -109,7 +109,7 @@ extern "C" void ResetBattleCamera_ov000_0216d370(void* camera, int resetRoll, in
 extern "C" void SetBattleCameraAnchor_ov000_0216d530(void* camera, int objectIndex);
 extern "C" void SetCameraTarget_0202e5c8(unsigned char*, int, int, int);
 extern "C" void SetCameraOrbit_0202e5d8(void* camera, int angle, int height, int distance);
-extern "C" void SetBattlingPartyMembersVisible_ov000_02163b90(void* arg0, int isVisible);
+extern "C" void SetBattlingPartyMembersVisible_ov000_02163b90(void* battleScene, int isVisible);
 extern "C" void SetCombatantOffBattlefield_02049f3c(unsigned char* combatant);
 extern "C" Struct_ov023_021f2e6c_9* GetCameraViewPointer_0202ed64(void* camera);
 extern "C" void InitBattleCamera_ov000_0216d2d0(void* camera);
@@ -172,14 +172,14 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
             if (stolenItemId != 0 && acceptedQuest != 0) {
                 ClearMessageParams_02046380(messageWindow);
 #if defined(jpn)
-                char* var10 = data_ov023_021fd54e;
-                if (stealQuestId == 0x12) var10 = data_ov023_021fd578;
-                void* var11 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)(*(char**)(battleScene + 0x21c) + 0x678), stealMonsterId);
-                if (var11 != 0) SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, *(char**)var11);
-                char var12[0x40];
-                __clear(var12,0x40);
-                func_020de968(stolenItemId,var12);
-                SetMessageString_02046574((Struct_02046574_2*)messageWindow, 1, var12);
+                char* text = data_ov023_021fd54e;
+                if (stealQuestId == 0x12) text = data_ov023_021fd578;
+                void* monsterData = FindMonsterData_0206f4f0((Struct_0206f01c_2*)(*(char**)(battleScene + 0x21c) + 0x678), stealMonsterId);
+                if (monsterData != 0) SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, *(char**)monsterData);
+                char itemName[0x40];
+                __clear(itemName,0x40);
+                func_020de968(stolenItemId,itemName);
+                SetMessageString_02046574((Struct_02046574_2*)messageWindow, 1, itemName);
 #else
                 int stringId = 0x29;
                 if (stealQuestId == 0x12) {
@@ -214,7 +214,7 @@ extern "C" ARM int UpdateBattleEndQuestPhase_ov023_021f2e6c(char* battleScene) {
 #endif
                 PlayJingle_0209c6d8(&gMusicManager_02109bf4, 0x3e);
 #if defined(jpn)
-                StartMessage_0204500c(messageWindow, var10, 1);
+                StartMessage_0204500c(messageWindow, text, 1);
 #else
                 StartMessage_0204500c(messageWindow, text, 1, 0xe3);
 #endif

@@ -191,7 +191,7 @@ extern "C" struct ActionResult_ov000_0215feb4* GetActorResult_ov000_0215feb4(cha
 extern "C" int GetLatestTargetCombatantIndex_ov000_0215ffa0(void* target);
 extern "C" void* GetTargetResult_ov000_0215fff4(void* target, int index, int listIndex);
 extern "C" void HideChainDisplay_ov000_02182498(void* chainDisplay, int isDelayed);
-extern "C" int strcmp(const char* arg0, const char* arg1);
+extern "C" int strcmp(const char* lhs, const char* rhs);
 extern "C" void QueueResultMessages_ov025_021eaf48(unsigned char* bactResources, int entryIndex, int listOrder, int result);
 extern "C" void func_ov025_021ea604(unsigned char* arg0, int arg1, int arg2, int arg3);
 extern "C" void UpdateCombatantStatusDisplay_ov000_02162dc4(unsigned char* battleScene, GameObject* actor, GameObject* combatant, unsigned int statusFlags,

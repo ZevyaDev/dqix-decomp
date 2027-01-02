@@ -37,7 +37,7 @@ struct Struct_ov017_021b5070_2 {
 };
 
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 extern "C" unsigned short CopyZoneMonsterIds_0209c0c0(Struct_0209c0c0* source, Struct_0209c0c0* destination);
 extern "C" void RunBattleEncounterScript_0209af58(void* battleEncounterGroups, Struct_02013fb4* fileData, int fileSize, int monsterAllocator, int fieldEncounterGroups);
 

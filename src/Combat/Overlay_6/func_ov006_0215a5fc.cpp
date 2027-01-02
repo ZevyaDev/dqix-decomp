@@ -458,8 +458,8 @@ extern "C" ARM void LoadKrakPotMenu_ov006_0215a5fc(Struct_ov003_02154af4_3* menu
                 textWindow->lineAdvanceOverride_ba_ = 0x10;
             }
 #if defined(jpn)
-            void* var30 = ((void*)((StringList*)((Struct_0201099c_3*)((char*)menu + REGIONAL_OFFSET(0x14c, 0x158))))->GetString(0));
-            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menu->pMenuLayout_14_, 1, (int)var30);
+            void* questionText = ((void*)((StringList*)((Struct_0201099c_3*)((char*)menu + REGIONAL_OFFSET(0x14c, 0x158))))->GetString(0));
+            SetMenuLayoutTextString_02080f8c((MenuLayout_02080f8c*)menu->pMenuLayout_14_, 1, (int)questionText);
 #else
             __clear(scratch.textBuffer_44_, 0x400);
             void* messageWindow = GetMessageWindow_020421a0();

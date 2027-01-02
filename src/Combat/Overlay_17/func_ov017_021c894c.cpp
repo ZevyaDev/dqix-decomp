@@ -8,7 +8,7 @@
 
 extern "C" void* func_0202ae24(void);
 extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 extern "C" int CollectPartyCombatantIndices_ov000_0215e9fc(void* battle, short* indices, int maxCount, int filterFlags);
 extern "C" int CollectEnemyCombatantIndices_ov000_0215eb1c(void* battle, short* indices, int maxCount, int filterFlags);
 extern "C" int GetCombatantCell_020493a4(unsigned char* combatant);

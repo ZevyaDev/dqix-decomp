@@ -54,8 +54,8 @@ extern "C" ARM void DrawTreasureMapTitle_020e0df8(void* display, int characterDa
     SetCanvasRects_0205b228(&canvas, (int)rects, Enum_020e0df8_7);
 #if defined(jpn)
     DrawCanvasText_0205b234((void*)&canvas, (short)6, (short)Enum_020e0df8_2, (int)((char*)display + 0x1b4 + 0x400), (unsigned char)Enum_020e0df8_15, (unsigned char)Enum_020e0df8_0);
-    int var2 = func_020d2ff0((char*)display + 0x1b4 + 0x400);
-    short levelX = (var2 / 2) * 10 + 7;
+    int titleLength = func_020d2ff0((char*)display + 0x1b4 + 0x400);
+    short levelX = (titleLength / 2) * 10 + 7;
 #else
     int titleWidth = DrawCanvasText_0205b234((void*)&canvas, (short)6, (short)Enum_020e0df8_2, (int)((char*)display + 0x1b4 + 0x400), (unsigned char)Enum_020e0df8_15, (unsigned char)Enum_020e0df8_0);
     short levelX = titleWidth + 9;

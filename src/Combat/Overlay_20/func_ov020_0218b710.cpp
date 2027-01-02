@@ -589,17 +589,17 @@ extern "C" ARM void RunBootScene_ov020_0218b710(Struct_ov020_0218b710_5* scene) 
         scene->isTouchMenuCursorEnabled_bc_ = 1;
 #if defined(jpn)
         if (GetSaveHeaderStatus_020ab9c0(1) == 4) {
-            Struct_ov020_0218b710_6 var18 = *(Struct_ov020_0218b710_6*)gQuickSaveDebugMenuEntries_ov020_0218da90;
-            for (int var19 = 0; var19 < 8; var19++) {
-                AddChoiceListEntry_0205cb74(scene->choiceList_c_, (int)(var18.unknown_0_ + var19 * 0x20));
+            Struct_ov020_0218b710_6 quickSaveDebugMenuEntries = *(Struct_ov020_0218b710_6*)gQuickSaveDebugMenuEntries_ov020_0218da90;
+            for (int i = 0; i < 8; i++) {
+                AddChoiceListEntry_0205cb74(scene->choiceList_c_, (int)(quickSaveDebugMenuEntries.unknown_0_ + i * 0x20));
                 DrawMessageGlyphs_0204359c(messageWindow, 0x80);
                 UpdateMessageWindowGraphics_020439b0(messageWindow, 0);
             }
             SetChoiceListGrid_ov020_0218c7f0(scene->choiceList_c_, 1, 8);
         } else {
-            Struct_ov020_0218b710_7 var20 = *(Struct_ov020_0218b710_7*)gDebugMenuEntries_ov020_0218d9b0;
-            for (int var21 = 0; var21 < 7; var21++) {
-                AddChoiceListEntry_0205cb74(scene->choiceList_c_, (int)(var20.unknown_0_ + var21 * 0x20));
+            Struct_ov020_0218b710_7 debugMenuEntries = *(Struct_ov020_0218b710_7*)gDebugMenuEntries_ov020_0218d9b0;
+            for (int i = 0; i < 7; i++) {
+                AddChoiceListEntry_0205cb74(scene->choiceList_c_, (int)(debugMenuEntries.unknown_0_ + i * 0x20));
                 DrawMessageGlyphs_0204359c(messageWindow, 0x80);
                 UpdateMessageWindowGraphics_020439b0(messageWindow, 0);
             }

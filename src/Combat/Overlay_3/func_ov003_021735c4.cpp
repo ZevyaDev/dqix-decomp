@@ -19,7 +19,7 @@ enum { Enum_ov003_021735c4_216 = 0xd8 };
 struct PacEntry_02020cb8_4;
 struct PacEntry_02020aec;
 
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 extern "C" void UpdateSlimeBG_020a620c(void* scrollingBackground);
 extern "C" int IsSlimeBGLoaded_020a64a8(unsigned char* scrollingBackground);
 

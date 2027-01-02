@@ -272,7 +272,7 @@ extern "C" struct Struct_ov024_021fe8f0 gInitialActionTargetIndices_ov024_021fe8
 
 extern "C" struct Struct_ov024_021eaa50_2* FindActionData_02079e2c(char*, int);
 extern "C" void* FindActionDamageData_02079ee0(void* actionTables, int damageId);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 extern "C" int CollectPartyActionTargets_ov000_021540c8(void*, void*, int);
 extern "C" int CollectPlannedEnemyActionTargets_ov000_0215440c(void* battle, void* plannedAction, void* targetIndices);
 extern "C" int func_ov024_021eaa50(struct Struct_ov024_021ea4d0* arg0, struct Struct_ov024_021eaa50* arg1, struct Struct_ov024_021eaa50_2* arg2, int arg3);

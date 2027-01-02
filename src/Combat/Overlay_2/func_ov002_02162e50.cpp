@@ -28,7 +28,7 @@ extern "C" void SetCursorTextWindow_0205dee8(struct TextWindowManager_0205dee8 *
 extern "C" void *func_020d6c00();
 extern "C" void SetGlobalFlags_020466e4(unsigned int *globalFlags, unsigned int mask);
 extern "C" unsigned char *func_02053c6c(unsigned char *gameObject);
-extern "C" int GetInventoryItemByID(char *arg0, int arg1, int arg2);
+extern "C" int GetInventoryItemByID(char *menu, int heldItemIndex, int holderIndex);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(void *menu);
 extern "C" void UpdatePageArrowTouch_ov002_02161b98(char *menu);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);

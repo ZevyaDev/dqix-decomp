@@ -9,26 +9,26 @@ extern "C" void func_020ca528(const void* pSrc, void* pDest);
 
 // KEEP-NAME: the ROM symbol here is the mangled C++ name, not a func_ tag.
 // USA: func_020c12b4
-extern "C" ARM int Mat3x3_Invert(const Matrix3x3* arg0, Matrix3x3* arg1)
+extern "C" ARM int Mat3x3_Invert(const Matrix3x3* in, Matrix3x3* out)
 {
-    Matrix3x3 var0;
-    Matrix3x3* var1;
-    long var2, var3, var4, var5, var6, var7, var8, var9, var10, var11;
+    Matrix3x3 localInverse;
+    Matrix3x3* inverse;
+    long var2, firstRowXMinor, firstRowYMinor, firstRowZMinor, secondRowXMinor, thirdRowXMinor, secondRowYMinor, thirdRowYMinor, secondRowZMinor, thirdRowZMinor;
 
-    if (arg0 == arg1)
+    if (in == out)
     {
-        var1 = &var0;
+        inverse = &localInverse;
     }
     else
     {
-        var1 = arg1;
+        inverse = out;
     }
 
-    var3 = (long)(((int64_t)arg0->rows[1].y * arg0->rows[2].z - (int64_t)arg0->rows[1].z * arg0->rows[2].y + (int64_t)0x800) >> 12);
-    var4 = (long)(((int64_t)arg0->rows[1].x * arg0->rows[2].z - (int64_t)arg0->rows[1].z * arg0->rows[2].x + (int64_t)0x800) >> 12);
-    var5 = (long)(((int64_t)arg0->rows[1].x * arg0->rows[2].y - (int64_t)arg0->rows[1].y * arg0->rows[2].x + (int64_t)0x800) >> 12);
+    firstRowXMinor = (long)(((int64_t)in->rows[1].y * in->rows[2].z - (int64_t)in->rows[1].z * in->rows[2].y + (int64_t)0x800) >> 12);
+    firstRowYMinor = (long)(((int64_t)in->rows[1].x * in->rows[2].z - (int64_t)in->rows[1].z * in->rows[2].x + (int64_t)0x800) >> 12);
+    firstRowZMinor = (long)(((int64_t)in->rows[1].x * in->rows[2].y - (int64_t)in->rows[1].y * in->rows[2].x + (int64_t)0x800) >> 12);
 
-    var2 = (long)(((int64_t)arg0->rows[0].x * var3 - (int64_t)arg0->rows[0].y * var4 + (int64_t)arg0->rows[0].z * var5
+    var2 = (long)(((int64_t)in->rows[0].x * firstRowXMinor - (int64_t)in->rows[0].y * firstRowYMinor + (int64_t)in->rows[0].z * firstRowZMinor
                   + (int64_t)0x800) >> 12);
 
     if (0 == var2)
@@ -38,31 +38,31 @@ extern "C" ARM int Mat3x3_Invert(const Matrix3x3* arg0, Matrix3x3* arg1)
 
     fix32_QueueComputeReciprocal(var2);
 
-    var6 = (long)(((int64_t)arg0->rows[0].y * arg0->rows[2].z - (int64_t)arg0->rows[2].y * arg0->rows[0].z) >> 12);
-    var7 = (long)(((int64_t)arg0->rows[0].y * arg0->rows[1].z - (int64_t)arg0->rows[1].y * arg0->rows[0].z) >> 12);
-    var8 = (long)(((int64_t)arg0->rows[0].x * arg0->rows[2].z - (int64_t)arg0->rows[2].x * arg0->rows[0].z) >> 12);
-    var9 = (long)(((int64_t)arg0->rows[0].x * arg0->rows[1].z - (int64_t)arg0->rows[1].x * arg0->rows[0].z) >> 12);
+    secondRowXMinor = (long)(((int64_t)in->rows[0].y * in->rows[2].z - (int64_t)in->rows[2].y * in->rows[0].z) >> 12);
+    thirdRowXMinor = (long)(((int64_t)in->rows[0].y * in->rows[1].z - (int64_t)in->rows[1].y * in->rows[0].z) >> 12);
+    secondRowYMinor = (long)(((int64_t)in->rows[0].x * in->rows[2].z - (int64_t)in->rows[2].x * in->rows[0].z) >> 12);
+    thirdRowYMinor = (long)(((int64_t)in->rows[0].x * in->rows[1].z - (int64_t)in->rows[1].x * in->rows[0].z) >> 12);
 
     var2 = fix32_GetDivisionResult();
-    var1->rows[0].x = (long)(((int64_t)var2 * var3) >> 12);
-    var1->rows[0].y = -(long)(((int64_t)var2 * var6) >> 12);
-    var1->rows[0].z = (long)(((int64_t)var2 * var7) >> 12);
+    inverse->rows[0].x = (long)(((int64_t)var2 * firstRowXMinor) >> 12);
+    inverse->rows[0].y = -(long)(((int64_t)var2 * secondRowXMinor) >> 12);
+    inverse->rows[0].z = (long)(((int64_t)var2 * thirdRowXMinor) >> 12);
 
-    var1->rows[1].x = -(long)(((int64_t)var2 * var4) >> 12);
-    var1->rows[1].y = (long)(((int64_t)var2 * var8) >> 12);
-    var1->rows[1].z = -(long)(((int64_t)var2 * var9) >> 12);
+    inverse->rows[1].x = -(long)(((int64_t)var2 * firstRowYMinor) >> 12);
+    inverse->rows[1].y = (long)(((int64_t)var2 * secondRowYMinor) >> 12);
+    inverse->rows[1].z = -(long)(((int64_t)var2 * thirdRowYMinor) >> 12);
 
-    var1->rows[2].x = (long)(((int64_t)var2 * var5) >> 12);
+    inverse->rows[2].x = (long)(((int64_t)var2 * firstRowZMinor) >> 12);
 
-    var10 = (long)(((int64_t)arg0->rows[0].x * arg0->rows[2].y - (int64_t)arg0->rows[2].x * arg0->rows[0].y) >> 12);
-    var1->rows[2].y = -(long)(((int64_t)var2 * var10) >> 12);
+    secondRowZMinor = (long)(((int64_t)in->rows[0].x * in->rows[2].y - (int64_t)in->rows[2].x * in->rows[0].y) >> 12);
+    inverse->rows[2].y = -(long)(((int64_t)var2 * secondRowZMinor) >> 12);
 
-    var11 = (long)(((int64_t)arg0->rows[0].x * arg0->rows[1].y - (int64_t)arg0->rows[1].x * arg0->rows[0].y) >> 12);
-    var1->rows[2].z = (long)(((int64_t)var2 * var11) >> 12);
+    thirdRowZMinor = (long)(((int64_t)in->rows[0].x * in->rows[1].y - (int64_t)in->rows[1].x * in->rows[0].y) >> 12);
+    inverse->rows[2].z = (long)(((int64_t)var2 * thirdRowZMinor) >> 12);
 
-    if (var1 == &var0)
+    if (inverse == &localInverse)
     {
-        func_020ca528(&var0, arg1);
+        func_020ca528(&localInverse, out);
     }
 
     return 0;

@@ -45,9 +45,9 @@ extern "C" void ClearMessageParams_02046380(void *window);
 extern "C" void InitPartyMemberNoun_020e4bf4(void *noun, int partyMemberIndex);
 extern "C" int GetPartyMemberTextColor_ov002_02159774(void *menu, int memberIndex, int isTargetWindow, int isWirelessStatusChecked, int isPairedZoneAllowed);
 extern "C" int func_0200fb08(Struct_02000c9c_8 *gameState);
-extern "C" int sprintf(char *arg0, const char *arg1, ...);
-extern "C" char *strstr(const char *arg0, const char *arg1);
-extern "C" void *memcpy(void *arg0, const void *arg1, unsigned int arg2);
+extern "C" int sprintf(char *buffer, const char *format, ...);
+extern "C" char *strstr(const char *str, const char *substr);
+extern "C" void *memcpy(void *dst, const void *src, unsigned int length);
 extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0 *window, int index, int number);
 extern "C" void func_02046608(void *arg0, int arg1, const char *arg2, char *arg3, int arg4, int arg5, unsigned char arg6);
 

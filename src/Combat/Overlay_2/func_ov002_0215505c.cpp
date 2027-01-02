@@ -25,7 +25,7 @@ extern "C" void ClearItemSortList_ov023_021e1318(ItemSortList_ov002_0215505c_2*)
 extern "C" void SaveMainBGControl_02074af4(void *save);
 extern "C" void InitTextWindowManager_0205cfd4(struct TextWindowManager_0205cfd4 *windowManager);
 extern "C" void InitTextWindow_0204c684(void *textWindow);
-extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
+extern "C" void *memset(void *dst, int value, unsigned int length);
 extern "C" int GetOwnPartyOrder_02011494(char *gameState, void *outOwnPartyOrder);
 extern "C" char *func_0205ec34(void);
 extern "C" unsigned short GetUnlockedPartyTrickMask_0206e384(unsigned char *flagManager);

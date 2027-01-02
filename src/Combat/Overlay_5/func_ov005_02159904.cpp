@@ -66,7 +66,7 @@ extern "C" void SetMenuCursorGrid_0205ba68(MenuCursor_0205ba68* cursor, int colu
 extern "C" void SetMenuCursorItemCount_0205bacc(MenuCursor_0205bacc* cursor, int itemCount);
 extern "C" void SetTouchMenuCursorIndex_0205bcdc(MenuCursor_0205bcdc* cursor, int index);
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 extern "C" void BuildEquipMenuItemCommandText_ov005_02159a30(Struct_ov005_02153954* equipMenuUI, char* buffer, int hasFrame);
 #if defined(jpn)
 extern "C" void OpenTextWindow_0205d304(void* windowManager, void* text, int arg2, int isVerticallyCentered, int hasPageArrows, int isSizedToText, int margins);

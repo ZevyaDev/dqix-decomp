@@ -12,14 +12,14 @@ extern "C" void ClearMagicalMendingBuff_02087cfc(void* stats);
 
 // USA: ChangeMagicalMendingBuff_02087c84
 extern "C" ARM int ChangeMagicalMendingBuff_02087c84(struct Struct_02087c84* stats, int stages) {
-    int var0 = stats->magicalMendingBuff_59_7_ + stages;
-    if (var0 > 2) var0 = 2;
-    if (var0 < -2) var0 = -2;
-    if (var0 == 0) {
+    int magicalMendingBuff = stats->magicalMendingBuff_59_7_ + stages;
+    if (magicalMendingBuff > 2) magicalMendingBuff = 2;
+    if (magicalMendingBuff < -2) magicalMendingBuff = -2;
+    if (magicalMendingBuff == 0) {
         ClearMagicalMendingBuff_02087cfc(stats);
         return 0;
     }
-    stats->magicalMendingBuff_59_7_ = var0;
+    stats->magicalMendingBuff_59_7_ = magicalMendingBuff;
     *((unsigned char*)stats + 0x73) = 5;
     *((unsigned char*)stats + 0x96) = 0;
     stats->statusFlags_14_ |= 0x8000;

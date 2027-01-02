@@ -38,7 +38,7 @@ extern "C" void ClearMessageParams_02046380(void *window);
 extern "C" unsigned short GetLevel_0202053c(GameObject *gameObject);
 extern "C" int GetHaloObject_ov017_021bdbcc(GameResources *gameResources);
 extern "C" unsigned char func_ov002_02160fd8(GameObject *arg0);
-extern "C" int sprintf(char *arg0, const char *arg1, ...);
+extern "C" int sprintf(char *buffer, const char *format, ...);
 extern "C" char data_ov002_0216d94c[];
 extern "C" char data_ov002_0216d9be[];
 extern "C" char data_ov002_0216da1c[];

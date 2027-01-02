@@ -3,7 +3,7 @@
 struct Struct_020c20d4 { int x_0_; int y_4_; int z_8_; };
 struct Struct_020c20d4_2 { int rotation_0_[3][3]; int translation_24_[3]; };
 
-extern "C" void Vector3fix_CrossProduct(int* arg0, int* arg1, int* arg2);
+extern "C" void Vector3fix_CrossProduct(int* a, int* b, int* out);
 extern "C" void Vector3fix_Normalize(struct Struct_020c20d4* arg0, struct Struct_020c20d4* arg1);
 extern "C" int Vector3fix_InnerProduct(struct Struct_020c20d4* arg0, struct Struct_020c20d4* arg1);
 

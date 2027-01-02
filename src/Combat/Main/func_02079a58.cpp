@@ -8,7 +8,7 @@ struct Struct_02079a58_2 {
 
 extern "C" int GetActionTableEntriesSize_02079b94(struct Struct_02079a58_2* actionTable);
 
-extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
+extern "C" void* memcpy(void* dst, const void* src, unsigned int length);
 
 // USA: LoadActionTable_02079a58
 extern "C" ARM int LoadActionTable_02079a58(Struct_02079a58* actionTable, SafeAllocator* allocator, void* fileData,

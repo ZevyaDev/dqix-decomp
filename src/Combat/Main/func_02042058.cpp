@@ -5,7 +5,7 @@
 #endif
 
 extern "C" int func_020d2ff0(const char* string);
-extern "C" int sprintf(char* arg0, const char* arg1);
+extern "C" int sprintf(char* buffer, const char* format);
 
 // USA: AppendText_02042058
 extern "C" ARM int AppendText_02042058(char* buffer, const char* text) {

@@ -3,7 +3,7 @@
 struct Struct_ov009_0218aa28 { int unknown_0_, unknown_4_, unknown_8_; };
 extern "C" void Vector3fix_Subtract(struct Struct_ov009_0218aa28* arg0, struct Struct_ov009_0218aa28* arg1, struct Struct_ov009_0218aa28* arg2);
 extern "C" void Vector3fix_Normalize(struct Struct_ov009_0218aa28* arg0, struct Struct_ov009_0218aa28* arg1);
-extern "C" int fix32_Atan2(int arg0, int arg1);
+extern "C" int fix32_Atan2(int y, int x);
 int fix32SignedAngleDistance(int a, int b);
 
 // USA: GetAngleToTarget_ov017_021a4700

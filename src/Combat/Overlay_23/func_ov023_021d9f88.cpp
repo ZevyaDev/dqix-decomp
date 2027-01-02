@@ -37,12 +37,12 @@ extern "C" ARM void OpenCompanionCreationConfirmationWindow_ov023_021d9f88(void*
     menu->windowManagers_1f8_[1].unknown_94_[1] = 1;
 
 #if defined(jpn)
-    int var3 = 0xe;
+    int textX = 0xe;
     menu->windowManagers_1f8_[1].nextLayout_a0_[0] = 7;
     menu->windowManagers_1f8_[1].nextLayout_a0_[1] = 5;
     menu->windowManagers_1f8_[1].nextLayout_a0_[2] = 0x18;
     menu->windowManagers_1f8_[1].nextLayout_a0_[3] = 0xa;
-    menu->windowManagers_1f8_[1].nextLayout_a0_[4] = var3;
+    menu->windowManagers_1f8_[1].nextLayout_a0_[4] = textX;
     menu->windowManagers_1f8_[1].nextLayout_a0_[5] = 0;
     menu->windowManagers_1f8_[1].nextLayout_a0_[6] = 0xc;
     menu->windowManagers_1f8_[1].nextLayout_a0_[7] = 0x10;

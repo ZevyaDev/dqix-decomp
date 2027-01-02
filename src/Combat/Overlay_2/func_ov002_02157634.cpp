@@ -126,7 +126,7 @@ extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyO
 extern "C" void InitFieldActionRequest_ov002_02157ce0(char* request);
 extern "C" void ClearTeleportDestinationList_020a8170(struct Struct_ov002_02157634_6* destinationList);
 extern "C" void* __clear(void* arg0, int arg1);
-extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
+extern "C" void* memcpy(void* dst, const void* src, unsigned int length);
 extern "C" void* func_0202ae18(void);
 extern "C" void* GetZone3D_02012fe4(void);
 extern "C" int IsLocalWirelessGuest_0202c540(void* wireless);

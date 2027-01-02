@@ -19,12 +19,12 @@ extern "C" void AddBACTLoadTask_ov025_021eb05c(void* arg0, int taskId);
 
 // USA: RunBACTLoadFileCommand_ov025_021e40e4
 extern "C" ARM int RunBACTLoadFileCommand_ov025_021e40e4(unsigned char* command) {
-    char var0[0x50];
+    char path[0x50];
     (int)BackgroundLoader::GetInstance();
     GetCurrentAllocator_ov025_021e8a54((char*)data_ov025_021ef988.pBACTState_c_);
-    int var1 = *(int*)(command + 8);
-    sprintf(var0, &gDataPathFormat_ov025_021ef7ef, var1);
-    int var2 = QueueBACTFileLoad_ov025_021e25a4(var0);
-    AddBACTLoadTask_ov025_021eb05c(data_ov025_021ef988.pBACTState_c_, var2);
+    int fileName = *(int*)(command + 8);
+    sprintf(path, &gDataPathFormat_ov025_021ef7ef, fileName);
+    int taskId = QueueBACTFileLoad_ov025_021e25a4(path);
+    AddBACTLoadTask_ov025_021eb05c(data_ov025_021ef988.pBACTState_c_, taskId);
     return 1;
 }

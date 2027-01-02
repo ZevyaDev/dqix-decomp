@@ -26,7 +26,7 @@ extern "C" void StopGesture_020531f0(void* gameObject);
 struct Struct_02018300_3;
 extern "C" void DisablePlayerControl_020397cc(struct Struct_02018300_3* object, int standStill);
 extern "C" void ClearMessageParams_02046380(void* window);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" void InitPartyMemberNoun_020e4bf4(void* noun, int partyMemberIndex);
 #if !defined(jpn)
 extern "C" void StartMessage_0204500c(void*, const char*, int, int);

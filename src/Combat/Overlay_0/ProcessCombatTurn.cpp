@@ -113,7 +113,7 @@ int NextRandomMax(Random*, int);
 extern "C" int GetUnwinnableBattleKind_ov000_0215fc60(char*);
 float NextRandomFloatBetween(Random*, float, float);
 extern "C" void QuickSortByKey_020749ac(void* entries, int first, int last, int isDescending);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 extern "C" Struct_ov000_0215ab88* GetEnemyByIndex_0200fea4(GameState*, int);
 struct Struct_02053dc0;
 extern "C" Struct_ov000_0215d63c* GetBattleCommand_02053dc0(Struct_02053dc0*);
@@ -183,49 +183,49 @@ static inline Struct_ov000_0215ab88* inline_ov000_0215d63c(int arg0) {
 }
 
 // USA: func_ov000_0215d63c
-extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocator* arg1) {
+extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* battle, SafeAllocator* allocator) {
     long var0;
-    void* var1 = GameState::GetInstance();
-    ActionTables_02108e10* var2 = GetActionTables_020797dc();
-    Struct_ov000_02182c74 var3 = gInitialCombatantIndices_ov000_02182d34;
-    long var4 = CollectCombatantIndices_ov000_02153e40(arg0, var3.combatantIndices_0_, 0x10, 1);
+    void* gameState = GameState::GetInstance();
+    ActionTables_02108e10* actionTables = GetActionTables_020797dc();
+    Struct_ov000_02182c74 combatantIndices = gInitialCombatantIndices_ov000_02182d34;
+    long combatantCount = CollectCombatantIndices_ov000_02153e40(battle, combatantIndices.combatantIndices_0_, 0x10, 1);
 
-    for (long var5 = 0; var5 < var4; var5++) {
-        int var6 = var3.combatantIndices_0_[var5];
-        UpdateCombatantAttack((int)arg0, var6);
-        UpdateCombatantDefense((int)arg0, var6);
-        UpdateCombatantAgility((int)arg0, var6);
-        UpdateCombatantCharm((int)arg0, var6);
-        UpdateCombatantMagicalMight((int)arg0, var6);
-        UpdateCombatantMagicalMending((int)arg0, var6);
+    for (long i = 0; i < combatantCount; i++) {
+        int combatantIndex = combatantIndices.combatantIndices_0_[i];
+        UpdateCombatantAttack((int)battle, combatantIndex);
+        UpdateCombatantDefense((int)battle, combatantIndex);
+        UpdateCombatantAgility((int)battle, combatantIndex);
+        UpdateCombatantCharm((int)battle, combatantIndex);
+        UpdateCombatantMagicalMight((int)battle, combatantIndex);
+        UpdateCombatantMagicalMending((int)battle, combatantIndex);
     }
 
     ResetPanelUsableAbilitiesUpdated_ov024_021f67f8();
 
-    SortEntry_020749ac var7[16];
-    __clear(var7, sizeof(var7));
-    unsigned char var8 = 0;
-    for (long var9 = 0; var9 < var4; var9++) {
-        short var10 = var3.combatantIndices_0_[var9];
-        Struct_ov000_0215ab88* var11 = inline_ov000_02153aa4(var10);
-        if (var11 == 0) {
+    SortEntry_020749ac turnOrder[16];
+    __clear(turnOrder, sizeof(turnOrder));
+    unsigned char turnOrderCount = 0;
+    for (long i = 0; i < combatantCount; i++) {
+        short candidateCombatantIndex = combatantIndices.combatantIndices_0_[i];
+        Struct_ov000_0215ab88* combatant = inline_ov000_02153aa4(candidateCombatantIndex);
+        if (combatant == 0) {
             continue;
         }
-        if (arg0->turnCount_8e20_ == 0) {
-            if (arg0->surpriseSide_8e49_ == 2) {
+        if (battle->turnCount_8e20_ == 0) {
+            if (battle->surpriseSide_8e49_ == 2) {
                 int var12 = 0;
-                if (var3.combatantIndices_0_[var9] >= 0 && var3.combatantIndices_0_[var9] <= 3) {
+                if (combatantIndices.combatantIndices_0_[i] >= 0 && combatantIndices.combatantIndices_0_[i] <= 3) {
                     var12 = 1;
                 }
                 if (var12) {
                     continue;
                 }
-                if (var8 != 0 && NextRandomMax((Random*)arg0, 100) >= 0x43) {
+                if (turnOrderCount != 0 && NextRandomMax((Random*)battle, 100) >= 0x43) {
                     continue;
                 }
-            } else if (arg0->surpriseSide_8e49_ == 1) {
+            } else if (battle->surpriseSide_8e49_ == 1) {
                 int var13 = 0;
-                if (var3.combatantIndices_0_[var9] >= 0 && var3.combatantIndices_0_[var9] <= 3) {
+                if (combatantIndices.combatantIndices_0_[i] >= 0 && combatantIndices.combatantIndices_0_[i] <= 3) {
                     var13 = 1;
                 }
                 if (!var13) {
@@ -233,55 +233,55 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
                 }
             }
         }
-        if (GetUnwinnableBattleKind_ov000_0215fc60((char*)arg0) != 0) {
-            int var14 = var3.combatantIndices_0_[var9];
+        if (GetUnwinnableBattleKind_ov000_0215fc60((char*)battle) != 0) {
+            int checkedCombatantIndex = combatantIndices.combatantIndices_0_[i];
             int var15 = 0;
-            if (!(var14 < 0 || var14 > 3)) {
+            if (!(checkedCombatantIndex < 0 || checkedCombatantIndex > 3)) {
                 var15 = 1;
             }
-            if (var15 && var14 != 0) {
+            if (var15 && checkedCombatantIndex != 0) {
                 continue;
             }
         }
-        var7[var8].id_0_ = var3.combatantIndices_0_[var9];
-        unsigned int var16 = var11->pCurrentStats_138_->unknown_c_;
-        var7[var8].key_4_ = (float)var16 * NextRandomFloatBetween((Random*)arg0, 0.51f, 1.0f);
-        var8++;
+        turnOrder[turnOrderCount].id_0_ = combatantIndices.combatantIndices_0_[i];
+        unsigned int agility = combatant->pCurrentStats_138_->unknown_c_;
+        turnOrder[turnOrderCount].key_4_ = (float)agility * NextRandomFloatBetween((Random*)battle, 0.51f, 1.0f);
+        turnOrderCount++;
     }
 
-    var4 = var8;
-    QuickSortByKey_020749ac(var7, 0, var8 - 1, 1);
-    memset(&var3, 0, sizeof(var3));
-    for (var0 = 0; var0 < var4; var0++) {
-        var3.combatantIndices_0_[var0] = var7[var0].id_0_;
+    combatantCount = turnOrderCount;
+    QuickSortByKey_020749ac(turnOrder, 0, turnOrderCount - 1, 1);
+    memset(&combatantIndices, 0, sizeof(combatantIndices));
+    for (var0 = 0; var0 < combatantCount; var0++) {
+        combatantIndices.combatantIndices_0_[var0] = turnOrder[var0].id_0_;
     }
 
-    arg0->unknown_8e70_ = (Struct_ov000_0215767c_8*)arg1->Allocate(0x48 * sizeof(Struct_ov000_0215767c_8));
-    arg0->unknown_8e80_ = 0;
-    arg0->pPlannedTargets_8e74_ = (Struct_ov000_0215767c_9*)arg1->Allocate(0x88 * sizeof(Struct_ov000_0215767c_9));
-    arg0->plannedTargetCount_8e81_ = 0;
-    arg0->unknown_8e78_ = (Struct_ov000_0215767c_10*)arg1->Allocate(0x48 * sizeof(Struct_ov000_0215767c_10));
-    arg0->unknown_8e7c_ = 0;
+    battle->unknown_8e70_ = (Struct_ov000_0215767c_8*)allocator->Allocate(0x48 * sizeof(Struct_ov000_0215767c_8));
+    battle->unknown_8e80_ = 0;
+    battle->pPlannedTargets_8e74_ = (Struct_ov000_0215767c_9*)allocator->Allocate(0x88 * sizeof(Struct_ov000_0215767c_9));
+    battle->plannedTargetCount_8e81_ = 0;
+    battle->unknown_8e78_ = (Struct_ov000_0215767c_10*)allocator->Allocate(0x48 * sizeof(Struct_ov000_0215767c_10));
+    battle->unknown_8e7c_ = 0;
 
-    for (long var17 = 0; var17 < var4; var17++) {
+    for (long i = 0; i < combatantCount; i++) {
         int var18 = 0;
-        if (var3.combatantIndices_0_[var17] >= 0 && var3.combatantIndices_0_[var17] <= 3) {
+        if (combatantIndices.combatantIndices_0_[i] >= 0 && combatantIndices.combatantIndices_0_[i] <= 3) {
             var18 = 1;
         }
         if (var18) {
-            Struct_ov000_0215ab88* var19 = (Struct_ov000_0215ab88*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)var1, var3.combatantIndices_0_[var17]);
-            if (var19 != 0) {
-                Struct_ov000_0215d63c* var20 = GetBattleCommand_02053dc0((Struct_02053dc0*)var19);
-                if (var20 != 0 && (var20->unknown_4_ & 1)) {
-                    Struct_ov000_02182a60 var21 = gInitialGroupMemberIndices_ov000_02182a60;
-                    signed char var22 = 0;
-                    GetLeaderGroupOfMember_020dc548(var3.combatantIndices_0_[var17], var21.unknown_0_, &var22);
-                    for (unsigned int var23 = 0; var23 < var22; var23++) {
-                        Struct_ov000_0215ab88* var24 = (Struct_ov000_0215ab88*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)var1, var21.unknown_0_[var23]);
-                        if (var24 != 0) {
-                            Struct_ov000_0215d63c* var25 = GetBattleCommand_02053dc0((Struct_02053dc0*)var24);
-                            if (var25 != 0) {
-                                var25->unknown_4_ |= 1;
+            Struct_ov000_0215ab88* partyMember = (Struct_ov000_0215ab88*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)gameState, combatantIndices.combatantIndices_0_[i]);
+            if (partyMember != 0) {
+                Struct_ov000_0215d63c* battleCommand = GetBattleCommand_02053dc0((Struct_02053dc0*)partyMember);
+                if (battleCommand != 0 && (battleCommand->unknown_4_ & 1)) {
+                    Struct_ov000_02182a60 groupMemberIndices = gInitialGroupMemberIndices_ov000_02182a60;
+                    signed char groupMemberCount = 0;
+                    GetLeaderGroupOfMember_020dc548(combatantIndices.combatantIndices_0_[i], groupMemberIndices.unknown_0_, &groupMemberCount);
+                    for (unsigned int j = 0; j < groupMemberCount; j++) {
+                        Struct_ov000_0215ab88* groupMember = (Struct_ov000_0215ab88*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)gameState, groupMemberIndices.unknown_0_[j]);
+                        if (groupMember != 0) {
+                            Struct_ov000_0215d63c* groupMemberCommand = GetBattleCommand_02053dc0((Struct_02053dc0*)groupMember);
+                            if (groupMemberCommand != 0) {
+                                groupMemberCommand->unknown_4_ |= 1;
                             }
                         }
                     }
@@ -290,346 +290,346 @@ extern "C" ARM void ProcessCombatTurn(Struct_ov000_0215767c_2* arg0, SafeAllocat
         }
     }
 
-    for (long var26 = 0; var26 < var4; var26++) {
-        Struct_ov000_0215767c_10* var27 = &arg0->unknown_8e78_[arg0->unknown_8e7c_];
-        InitBattleAction_ov000_02160030(var27);
-        var27->actorCount_8_ = 1;
-        var27->pFirstActor_10_ = &arg0->unknown_8e70_[arg0->unknown_8e80_];
-        InitActionActor_ov000_02157d14((Struct_ov000_02157d14*)var27->pFirstActor_10_);
-        var27->pFirstActor_10_->unknown_20_ = var3.combatantIndices_0_[var26];
+    for (long i = 0; i < combatantCount; i++) {
+        Struct_ov000_0215767c_10* newPlannedAction = &battle->unknown_8e78_[battle->unknown_8e7c_];
+        InitBattleAction_ov000_02160030(newPlannedAction);
+        newPlannedAction->actorCount_8_ = 1;
+        newPlannedAction->pFirstActor_10_ = &battle->unknown_8e70_[battle->unknown_8e80_];
+        InitActionActor_ov000_02157d14((Struct_ov000_02157d14*)newPlannedAction->pFirstActor_10_);
+        newPlannedAction->pFirstActor_10_->unknown_20_ = combatantIndices.combatantIndices_0_[i];
 
-        Struct_ov000_02182b04 var28 = gInitialActionTargetIndices_ov000_02182ba4;
-        int var29 = 0;
+        Struct_ov000_02182b04 targetIndices = gInitialActionTargetIndices_ov000_02182ba4;
+        int targetCount = 0;
         int var30 = 0;
-        if (var3.combatantIndices_0_[var26] >= 0 && var3.combatantIndices_0_[var26] <= 3) {
+        if (combatantIndices.combatantIndices_0_[i] >= 0 && combatantIndices.combatantIndices_0_[i] <= 3) {
             var30 = 1;
         }
         if (var30) {
-            Struct_ov000_0215ab88* var31 = (Struct_ov000_0215ab88*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)var1, var3.combatantIndices_0_[var26]);
-            if (var31 != 0) {
-                Struct_ov000_0215d63c* var32 = GetBattleCommand_02053dc0((Struct_02053dc0*)var31);
-                if (var32 != 0 && (var32->unknown_4_ & 1)) {
+            Struct_ov000_0215ab88* checkedPartyMember = (Struct_ov000_0215ab88*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)gameState, combatantIndices.combatantIndices_0_[i]);
+            if (checkedPartyMember != 0) {
+                Struct_ov000_0215d63c* checkedCommand = GetBattleCommand_02053dc0((Struct_02053dc0*)checkedPartyMember);
+                if (checkedCommand != 0 && (checkedCommand->unknown_4_ & 1)) {
                     continue;
                 }
             }
         }
 
-        if (IsCombatantIncapacitated_ov000_02155f9c(arg0, var3.combatantIndices_0_[var26], 1) != 0) {
-            var27->unknown_0_ = 0x1f7;
+        if (IsCombatantIncapacitated_ov000_02155f9c(battle, combatantIndices.combatantIndices_0_[i], 1) != 0) {
+            newPlannedAction->unknown_0_ = 0x1f7;
         } else {
-            var27->unknown_0_ = 2;
+            newPlannedAction->unknown_0_ = 2;
             int var33 = 0;
-            if (var3.combatantIndices_0_[var26] >= 0 && var3.combatantIndices_0_[var26] <= 3) {
+            if (combatantIndices.combatantIndices_0_[i] >= 0 && combatantIndices.combatantIndices_0_[i] <= 3) {
                 var33 = 1;
             }
             if (var33) {
-                Struct_ov000_0215ab88* var34 = (Struct_ov000_0215ab88*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)var1, var3.combatantIndices_0_[var26]);
-                if (var34 != 0) {
-                    Struct_ov000_0215d63c* var35 = GetBattleCommand_02053dc0((Struct_02053dc0*)var34);
-                    if (var35 != 0) {
-                        var27->unknown_0_ = var35->unknown_0_;
+                Struct_ov000_0215ab88* commandedPartyMember = (Struct_ov000_0215ab88*)GetPartyMemberBaseByIndex_0200ff1c((GameState*)gameState, combatantIndices.combatantIndices_0_[i]);
+                if (commandedPartyMember != 0) {
+                    Struct_ov000_0215d63c* chosenCommand = GetBattleCommand_02053dc0((Struct_02053dc0*)commandedPartyMember);
+                    if (chosenCommand != 0) {
+                        newPlannedAction->unknown_0_ = chosenCommand->unknown_0_;
                     }
-                    if (var27->unknown_0_ == 0) {
+                    if (newPlannedAction->unknown_0_ == 0) {
                         continue;
                     }
-                    Struct_ov000_0215767c_3 var36;
-                    ClearTacticAI_ov024_021f73b8(&var36);
-                    func_ov024_021f9030(&var36, arg0, var3.combatantIndices_0_[var26], var27);
-                    if (var27->unknown_0_ == 0x92) {
-                        int var37 = var35->unknown_2_;
-                        Struct_ov000_0215ab88* var38 = inline_ov000_02153aa4(var37);
-                        if (var38 != 0) {
-                            var38->pCurrentStats_138_->unknown_2c_ = var3.combatantIndices_0_[var26];
+                    Struct_ov000_0215767c_3 tacticAI;
+                    ClearTacticAI_ov024_021f73b8(&tacticAI);
+                    func_ov024_021f9030(&tacticAI, battle, combatantIndices.combatantIndices_0_[i], newPlannedAction);
+                    if (newPlannedAction->unknown_0_ == 0x92) {
+                        int commandTargetIndex = chosenCommand->unknown_2_;
+                        Struct_ov000_0215ab88* commandTarget = inline_ov000_02153aa4(commandTargetIndex);
+                        if (commandTarget != 0) {
+                            commandTarget->pCurrentStats_138_->unknown_2c_ = combatantIndices.combatantIndices_0_[i];
                         }
-                        var34->pCurrentStats_138_->unknown_2a_ = var35->unknown_2_;
-                        var29 = 1;
-                        var28.unknown_0_[0] = var35->unknown_2_;
+                        commandedPartyMember->pCurrentStats_138_->unknown_2a_ = chosenCommand->unknown_2_;
+                        targetCount = 1;
+                        targetIndices.unknown_0_[0] = chosenCommand->unknown_2_;
                     }
                 }
             } else {
-                int var39 = GetEnemyActionChoiceTiming_ov000_02159d94(arg0, (short)var27->pFirstActor_10_->unknown_20_);
-                int var40 = (short)var27->pFirstActor_10_->unknown_20_;
-                Struct_ov000_0215ab88* var41 = inline_ov000_0215d63c(var40);
-                if (var39 != 2) {
-                    int var42;
-                    ResetActionChooser_0208a910(&var42);
-                    var27->unknown_0_ = ChooseEnemyAction_0208a91c(&var42, arg0, (unsigned short)var27->pFirstActor_10_->unknown_20_, &var29, var28.unknown_0_);
-                    Struct_ov000_0215767c* var43 = FindActionData_02079e2c((char*)var2, (short)var27->unknown_0_);
-                    if (var43 != 0) {
-                        while (var43->effectType_18_5_ == 0x22) {
-                            void* var44 = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(arg0->unknown_8e18_ + 0x684), var43->unknown_2e_);
-                            if (var44 != 0) {
-                                ReplaceEnemyMonsterBattleData_0204887c((Struct_0204887c*)var41, (char*)var44);
-                                var41->pCurrentStats_138_->unknown_36_ = var43->unknown_2e_;
+                int actionChoiceTiming = GetEnemyActionChoiceTiming_ov000_02159d94(battle, (short)newPlannedAction->pFirstActor_10_->unknown_20_);
+                int enemyIndex = (short)newPlannedAction->pFirstActor_10_->unknown_20_;
+                Struct_ov000_0215ab88* enemy = inline_ov000_0215d63c(enemyIndex);
+                if (actionChoiceTiming != 2) {
+                    int actionChooser;
+                    ResetActionChooser_0208a910(&actionChooser);
+                    newPlannedAction->unknown_0_ = ChooseEnemyAction_0208a91c(&actionChooser, battle, (unsigned short)newPlannedAction->pFirstActor_10_->unknown_20_, &targetCount, targetIndices.unknown_0_);
+                    Struct_ov000_0215767c* chosenActionData = FindActionData_02079e2c((char*)actionTables, (short)newPlannedAction->unknown_0_);
+                    if (chosenActionData != 0) {
+                        while (chosenActionData->effectType_18_5_ == 0x22) {
+                            void* monsterBattleData = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(battle->unknown_8e18_ + 0x684), chosenActionData->unknown_2e_);
+                            if (monsterBattleData != 0) {
+                                ReplaceEnemyMonsterBattleData_0204887c((Struct_0204887c*)enemy, (char*)monsterBattleData);
+                                enemy->pCurrentStats_138_->unknown_36_ = chosenActionData->unknown_2e_;
                             }
-                            memset(var28.unknown_0_, -1, sizeof(var28));
-                            var29 = 0;
-                            var27->unknown_0_ = ChooseEnemyAction_0208a91c(&var42, arg0, (unsigned short)var27->pFirstActor_10_->unknown_20_, &var29, var28.unknown_0_);
-                            var43 = FindActionData_02079e2c((char*)var2, (short)var27->unknown_0_);
-                            if (var43 == 0) {
+                            memset(targetIndices.unknown_0_, -1, sizeof(targetIndices));
+                            targetCount = 0;
+                            newPlannedAction->unknown_0_ = ChooseEnemyAction_0208a91c(&actionChooser, battle, (unsigned short)newPlannedAction->pFirstActor_10_->unknown_20_, &targetCount, targetIndices.unknown_0_);
+                            chosenActionData = FindActionData_02079e2c((char*)actionTables, (short)newPlannedAction->unknown_0_);
+                            if (chosenActionData == 0) {
                                 break;
                             }
                         }
                     }
                 }
-                if (var27->unknown_0_ == 0x92 || var27->unknown_0_ == 0x3a1) {
-                    Struct_ov000_0215ab88* var45 = inline_ov000_02153aa4(var28.unknown_0_[0]);
-                    if (var45 != 0) {
-                        var45->pCurrentStats_138_->unknown_2c_ = var3.combatantIndices_0_[var26];
+                if (newPlannedAction->unknown_0_ == 0x92 || newPlannedAction->unknown_0_ == 0x3a1) {
+                    Struct_ov000_0215ab88* enemyActionTarget = inline_ov000_02153aa4(targetIndices.unknown_0_[0]);
+                    if (enemyActionTarget != 0) {
+                        enemyActionTarget->pCurrentStats_138_->unknown_2c_ = combatantIndices.combatantIndices_0_[i];
                     }
-                    var41->pCurrentStats_138_->unknown_2a_ = var28.unknown_0_[0];
+                    enemy->pCurrentStats_138_->unknown_2a_ = targetIndices.unknown_0_[0];
                 }
             }
         }
 
-        var27->targetCount_9_ = 0;
-        for (int var46 = 0; var46 < var29; var46++) {
-            Struct_ov000_0215767c_9* var47 = &arg0->pPlannedTargets_8e74_[arg0->plannedTargetCount_8e81_];
-            InitActionTarget_ov000_02157cdc(var47);
-            var47->unknown_e_ = var28.unknown_0_[var46];
-            var47->indexCount_17_ = 1;
-            AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)var27, (ActionTarget_ov000_0215767c_4*)var47);
-            arg0->plannedTargetCount_8e81_++;
+        newPlannedAction->targetCount_9_ = 0;
+        for (int j = 0; j < targetCount; j++) {
+            Struct_ov000_0215767c_9* plannedTarget = &battle->pPlannedTargets_8e74_[battle->plannedTargetCount_8e81_];
+            InitActionTarget_ov000_02157cdc(plannedTarget);
+            plannedTarget->unknown_e_ = targetIndices.unknown_0_[j];
+            plannedTarget->indexCount_17_ = 1;
+            AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)newPlannedAction, (ActionTarget_ov000_0215767c_4*)plannedTarget);
+            battle->plannedTargetCount_8e81_++;
         }
-        arg0->unknown_8e7c_++;
-        arg0->unknown_8e80_++;
+        battle->unknown_8e7c_++;
+        battle->unknown_8e80_++;
 
-        int var48 = RollEnemyExtraActionCount_ov000_0215f57c(arg0, var3.combatantIndices_0_[var26]);
-        for (int var49 = 0; var49 < var48; var49++) {
-            Struct_ov000_0215767c_10* var50 = &arg0->unknown_8e78_[arg0->unknown_8e7c_];
-            InitBattleAction_ov000_02160030(var50);
-            var50->actorCount_8_ = 1;
-            var50->pFirstActor_10_ = &arg0->unknown_8e70_[arg0->unknown_8e80_];
-            InitActionActor_ov000_02157d14((Struct_ov000_02157d14*)var50->pFirstActor_10_);
-            var50->pFirstActor_10_->unknown_20_ = var3.combatantIndices_0_[var26];
+        int extraActionCount = RollEnemyExtraActionCount_ov000_0215f57c(battle, combatantIndices.combatantIndices_0_[i]);
+        for (int j = 0; j < extraActionCount; j++) {
+            Struct_ov000_0215767c_10* extraPlannedAction = &battle->unknown_8e78_[battle->unknown_8e7c_];
+            InitBattleAction_ov000_02160030(extraPlannedAction);
+            extraPlannedAction->actorCount_8_ = 1;
+            extraPlannedAction->pFirstActor_10_ = &battle->unknown_8e70_[battle->unknown_8e80_];
+            InitActionActor_ov000_02157d14((Struct_ov000_02157d14*)extraPlannedAction->pFirstActor_10_);
+            extraPlannedAction->pFirstActor_10_->unknown_20_ = combatantIndices.combatantIndices_0_[i];
 
-            Struct_ov000_02182b04 var51 = gInitialExtraActionTargetIndices_ov000_02182b04;
-            int var52 = 0;
-            if (IsCombatantIncapacitated_ov000_02155f9c(arg0, var3.combatantIndices_0_[var26], 1) != 0) {
-                var50->unknown_0_ = 0x1f7;
+            Struct_ov000_02182b04 extraActionTargetIndices = gInitialExtraActionTargetIndices_ov000_02182b04;
+            int extraActionTargetCount = 0;
+            if (IsCombatantIncapacitated_ov000_02155f9c(battle, combatantIndices.combatantIndices_0_[i], 1) != 0) {
+                extraPlannedAction->unknown_0_ = 0x1f7;
             } else {
-                var50->unknown_0_ = 2;
-                int var53 = GetEnemyActionChoiceTiming_ov000_02159d94(arg0, (short)var50->pFirstActor_10_->unknown_20_);
-                Struct_ov000_0215ab88* var54 = GetEnemyByIndex_0200fea4((GameState*)var1, var50->pFirstActor_10_->unknown_20_);
-                if (var53 != 2) {
-                    int var55;
-                    ResetActionChooser_0208a910(&var55);
-                    var50->unknown_0_ = ChooseEnemyAction_0208a91c(&var55, arg0, (unsigned short)var50->pFirstActor_10_->unknown_20_, &var52, var51.unknown_0_);
-                    Struct_ov000_0215767c* var56 = FindActionData_02079e2c((char*)var2, (short)var50->unknown_0_);
-                    if (var56 != 0) {
-                        while (var56->effectType_18_5_ == 0x22) {
-                            void* var57 = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(arg0->unknown_8e18_ + 0x684), var56->unknown_2e_);
-                            if (var57 != 0) {
-                                ReplaceEnemyMonsterBattleData_0204887c((Struct_0204887c*)var54, (char*)var57);
-                                var54->pCurrentStats_138_->unknown_36_ = var56->unknown_2e_;
+                extraPlannedAction->unknown_0_ = 2;
+                int extraActionChoiceTiming = GetEnemyActionChoiceTiming_ov000_02159d94(battle, (short)extraPlannedAction->pFirstActor_10_->unknown_20_);
+                Struct_ov000_0215ab88* extraActionEnemy = GetEnemyByIndex_0200fea4((GameState*)gameState, extraPlannedAction->pFirstActor_10_->unknown_20_);
+                if (extraActionChoiceTiming != 2) {
+                    int extraActionChooser;
+                    ResetActionChooser_0208a910(&extraActionChooser);
+                    extraPlannedAction->unknown_0_ = ChooseEnemyAction_0208a91c(&extraActionChooser, battle, (unsigned short)extraPlannedAction->pFirstActor_10_->unknown_20_, &extraActionTargetCount, extraActionTargetIndices.unknown_0_);
+                    Struct_ov000_0215767c* extraActionData = FindActionData_02079e2c((char*)actionTables, (short)extraPlannedAction->unknown_0_);
+                    if (extraActionData != 0) {
+                        while (extraActionData->effectType_18_5_ == 0x22) {
+                            void* extraActionMonsterBattleData = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(battle->unknown_8e18_ + 0x684), extraActionData->unknown_2e_);
+                            if (extraActionMonsterBattleData != 0) {
+                                ReplaceEnemyMonsterBattleData_0204887c((Struct_0204887c*)extraActionEnemy, (char*)extraActionMonsterBattleData);
+                                extraActionEnemy->pCurrentStats_138_->unknown_36_ = extraActionData->unknown_2e_;
                             }
-                            memset(var51.unknown_0_, -1, sizeof(var51));
-                            var52 = 0;
-                            var50->unknown_0_ = ChooseEnemyAction_0208a91c(&var55, arg0, (unsigned short)var50->pFirstActor_10_->unknown_20_, &var52, var51.unknown_0_);
-                            var56 = FindActionData_02079e2c((char*)var2, (short)var50->unknown_0_);
-                            if (var56 == 0) {
+                            memset(extraActionTargetIndices.unknown_0_, -1, sizeof(extraActionTargetIndices));
+                            extraActionTargetCount = 0;
+                            extraPlannedAction->unknown_0_ = ChooseEnemyAction_0208a91c(&extraActionChooser, battle, (unsigned short)extraPlannedAction->pFirstActor_10_->unknown_20_, &extraActionTargetCount, extraActionTargetIndices.unknown_0_);
+                            extraActionData = FindActionData_02079e2c((char*)actionTables, (short)extraPlannedAction->unknown_0_);
+                            if (extraActionData == 0) {
                                 break;
                             }
                         }
                     }
                 }
-                if (var50->unknown_0_ == 0x92 || var50->unknown_0_ == 0x3a1) {
-                    Struct_ov000_0215ab88* var58 = inline_ov000_02153aa4(var51.unknown_0_[0]);
-                    if (var58 != 0) {
-                        var58->pCurrentStats_138_->unknown_2c_ = var50->pFirstActor_10_->unknown_20_;
+                if (extraPlannedAction->unknown_0_ == 0x92 || extraPlannedAction->unknown_0_ == 0x3a1) {
+                    Struct_ov000_0215ab88* extraActionTarget = inline_ov000_02153aa4(extraActionTargetIndices.unknown_0_[0]);
+                    if (extraActionTarget != 0) {
+                        extraActionTarget->pCurrentStats_138_->unknown_2c_ = extraPlannedAction->pFirstActor_10_->unknown_20_;
                     }
-                    var54->pCurrentStats_138_->unknown_2a_ = var51.unknown_0_[0];
+                    extraActionEnemy->pCurrentStats_138_->unknown_2a_ = extraActionTargetIndices.unknown_0_[0];
                 }
             }
 
-            var50->targetCount_9_ = 0;
-            for (int var59 = 0; var59 < var52; var59++) {
-                Struct_ov000_0215767c_9* var60 = &arg0->pPlannedTargets_8e74_[arg0->plannedTargetCount_8e81_];
-                InitActionTarget_ov000_02157cdc(var60);
-                var60->unknown_e_ = var51.unknown_0_[var59];
-                var60->indexCount_17_ = 1;
-                AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)var50, (ActionTarget_ov000_0215767c_4*)var60);
-                arg0->plannedTargetCount_8e81_++;
+            extraPlannedAction->targetCount_9_ = 0;
+            for (int k = 0; k < extraActionTargetCount; k++) {
+                Struct_ov000_0215767c_9* extraPlannedTarget = &battle->pPlannedTargets_8e74_[battle->plannedTargetCount_8e81_];
+                InitActionTarget_ov000_02157cdc(extraPlannedTarget);
+                extraPlannedTarget->unknown_e_ = extraActionTargetIndices.unknown_0_[k];
+                extraPlannedTarget->indexCount_17_ = 1;
+                AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)extraPlannedAction, (ActionTarget_ov000_0215767c_4*)extraPlannedTarget);
+                battle->plannedTargetCount_8e81_++;
             }
-            arg0->unknown_8e7c_++;
-            arg0->unknown_8e80_++;
+            battle->unknown_8e7c_++;
+            battle->unknown_8e80_++;
         }
     }
 
-    ApplyStanceActions_ov000_0215f110((char*)arg0);
-    ReorderPlannedActions_ov000_0215f1ac(arg0);
+    ApplyStanceActions_ov000_0215f110((char*)battle);
+    ReorderPlannedActions_ov000_0215f1ac(battle);
 
-    for (var0 = 0; var0 < arg0->unknown_8e7c_; var0++) {
-        Struct_ov000_0215767c_10* var61 = &arg0->unknown_8e78_[var0];
-        int var62 = (short)var61->pFirstActor_10_->unknown_20_;
-        Struct_ov000_0215ab88* var63 = inline_ov000_02153aa4(var62);
-        if (var63 == 0) {
+    for (var0 = 0; var0 < battle->unknown_8e7c_; var0++) {
+        Struct_ov000_0215767c_10* plannedAction = &battle->unknown_8e78_[var0];
+        int actorIndex = (short)plannedAction->pFirstActor_10_->unknown_20_;
+        Struct_ov000_0215ab88* actor = inline_ov000_02153aa4(actorIndex);
+        if (actor == 0) {
             continue;
         }
-        if (IsDead_02010088((Struct_02010088*)var63) != 0) {
+        if (IsDead_02010088((Struct_02010088*)actor) != 0) {
             continue;
         }
-        if (var63->pCurrentStats_138_->unknown_3b_2_) {
+        if (actor->pCurrentStats_138_->unknown_3b_2_) {
             continue;
         }
-        if (HasLeftBattle_ov000_02153c0c((GameObject*)var63) != 0) {
+        if (HasLeftBattle_ov000_02153c0c((GameObject*)actor) != 0) {
             continue;
         }
-        if (var63->pCurrentStats_138_->unknown_3b_0_) {
+        if (actor->pCurrentStats_138_->unknown_3b_0_) {
             continue;
         }
-        int var64 = (var61->pFirstActor_10_->unknown_20_ >= 0 && var61->pFirstActor_10_->unknown_20_ <= 3) ? 1 : 0;
+        int var64 = (plannedAction->pFirstActor_10_->unknown_20_ >= 0 && plannedAction->pFirstActor_10_->unknown_20_ <= 3) ? 1 : 0;
         if (!var64) {
-            Struct_ov000_0215ab88* var65 = inline_ov000_0215d63c((short)var61->pFirstActor_10_->unknown_20_);
-            if (var65 != 0 && var65->isNextMonsterPending_184_ != 0) {
+            Struct_ov000_0215ab88* actorEnemy = inline_ov000_0215d63c((short)plannedAction->pFirstActor_10_->unknown_20_);
+            if (actorEnemy != 0 && actorEnemy->isNextMonsterPending_184_ != 0) {
                 continue;
             }
         }
 
-        int var66 = HasTwocusPocus_ov000_021599dc((GameObject*)var63);
-        Struct_ov000_0215767c_10* var67 = GetNextBattleAction_ov000_0215e9d8(arg0);
-        if (var67 == 0) {
+        int var66 = HasTwocusPocus_ov000_021599dc((GameObject*)actor);
+        Struct_ov000_0215767c_10* action = GetNextBattleAction_ov000_0215e9d8(battle);
+        if (action == 0) {
             break;
         }
-        InitBattleAction_ov000_02160030(var67);
-        ResolveTurnAction_ov000_0215767c(arg0, var61, var67);
-        Struct_ov000_0215d63c_3 var68;
-        InitActionRunner_ov024_021eb510(&var68);
-        InitActionRunner_ov024_021eb510(&var68);
-        RunBattleAction_ov024_021eb5d0(&var68, arg0, var67, var61, 0);
-        if (IsCombatantIncapacitated_ov000_02155f9c(arg0, var3.combatantIndices_0_[var0], 1) != 0) {
+        InitBattleAction_ov000_02160030(action);
+        ResolveTurnAction_ov000_0215767c(battle, plannedAction, action);
+        Struct_ov000_0215d63c_3 actionRunner;
+        InitActionRunner_ov024_021eb510(&actionRunner);
+        InitActionRunner_ov024_021eb510(&actionRunner);
+        RunBattleAction_ov024_021eb5d0(&actionRunner, battle, action, plannedAction, 0);
+        if (IsCombatantIncapacitated_ov000_02155f9c(battle, combatantIndices.combatantIndices_0_[var0], 1) != 0) {
             var66 = 0;
         }
-        UpdateBattleOutcomeAndActorEffects_ov000_02157d3c(arg0, var67, var66);
-        arg0->unknown_8e24_++;
-        if (arg0->battleOutcome_8e14_ != 0) {
-            MoveActorDamageToNewAction_ov000_0215bf5c(arg0, var67);
-            MoveActorResultsToNewAction_ov000_0215bbbc(arg0, var67);
-            MoveActorMessagesToNewAction_ov000_0215c2d0(arg0, var67);
+        UpdateBattleOutcomeAndActorEffects_ov000_02157d3c(battle, action, var66);
+        battle->unknown_8e24_++;
+        if (battle->battleOutcome_8e14_ != 0) {
+            MoveActorDamageToNewAction_ov000_0215bf5c(battle, action);
+            MoveActorResultsToNewAction_ov000_0215bbbc(battle, action);
+            MoveActorMessagesToNewAction_ov000_0215c2d0(battle, action);
             break;
         }
 
-        SplitOmnipotenseTargets_ov000_0215b278(arg0, var67);
+        SplitOmnipotenseTargets_ov000_0215b278(battle, action);
         if (var66 == 0) {
-            MoveActorDamageToNewAction_ov000_0215bf5c(arg0, var67);
+            MoveActorDamageToNewAction_ov000_0215bf5c(battle, action);
         }
-        AppendMPAbsorptionActionsToTurn_ov000_0215ae80(arg0);
-        RaiseFeelTheBurnTension_ov000_0215b5a0(arg0, var67);
-        AppendRageActionsToTurn_ov000_0215ab88(arg0);
-        AppendSuperHighTensionAndCoupDeGraceActionsToTurn_ov000_0215b198(arg0);
+        AppendMPAbsorptionActionsToTurn_ov000_0215ae80(battle);
+        RaiseFeelTheBurnTension_ov000_0215b5a0(battle, action);
+        AppendRageActionsToTurn_ov000_0215ab88(battle);
+        AppendSuperHighTensionAndCoupDeGraceActionsToTurn_ov000_0215b198(battle);
         if (var66 == 0) {
-            MoveActorResultsToNewAction_ov000_0215bbbc(arg0, var67);
-            MoveActorMessagesToNewAction_ov000_0215c2d0(arg0, var67);
+            MoveActorResultsToNewAction_ov000_0215bbbc(battle, action);
+            MoveActorMessagesToNewAction_ov000_0215c2d0(battle, action);
         }
-        EndRageAtGoneTargets_ov000_0215c4cc(arg0);
+        EndRageAtGoneTargets_ov000_0215c4cc(battle);
         if (var66 == 0) {
             continue;
         }
 
-        Struct_ov000_0215767c* var69 = FindActionData_02079e2c((char*)GetActionTables_020797dc(), (short)var67->unknown_0_);
+        Struct_ov000_0215767c* actionData = FindActionData_02079e2c((char*)GetActionTables_020797dc(), (short)action->unknown_0_);
         int var70 = 1;
-        if (var69 != 0 && (var69->unknown_10_ & 0x400) && var69->unknown_4_0_ != 0x1c) {
-            Struct_ov000_0215767c_10* var71 = &arg0->unknown_8e78_[0x47];
-            Struct_ov000_0215767c_10* var72 = GetNextBattleAction_ov000_0215e9d8(arg0);
-            if (var72 != 0) {
-                InitBattleAction_ov000_02160030(var72);
-                InitBattleAction_ov000_02160030(var71);
-                var72->unknown_0_ = var71->unknown_0_ = var67->unknown_0_;
-                for (int var73 = 0; var73 < var67->targetCount_9_; var73++) {
-                    Struct_ov000_0215767c_9* var74 = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)var67, var73);
-                    int var75 = var74->unknown_e_;
-                    Struct_ov000_0215ab88* var76 = inline_ov000_02153aa4(var75);
-                    if (var76 == 0) {
+        if (actionData != 0 && (actionData->unknown_10_ & 0x400) && actionData->unknown_4_0_ != 0x1c) {
+            Struct_ov000_0215767c_10* repeatedPlannedAction = &battle->unknown_8e78_[0x47];
+            Struct_ov000_0215767c_10* repeatedAction = GetNextBattleAction_ov000_0215e9d8(battle);
+            if (repeatedAction != 0) {
+                InitBattleAction_ov000_02160030(repeatedAction);
+                InitBattleAction_ov000_02160030(repeatedPlannedAction);
+                repeatedAction->unknown_0_ = repeatedPlannedAction->unknown_0_ = action->unknown_0_;
+                for (int j = 0; j < action->targetCount_9_; j++) {
+                    Struct_ov000_0215767c_9* target = GetActionTarget_ov000_021600f8((BattleAction_ov000_0215440c*)action, j);
+                    int targetCombatantIndex = target->unknown_e_;
+                    Struct_ov000_0215ab88* targetCombatant = inline_ov000_02153aa4(targetCombatantIndex);
+                    if (targetCombatant == 0) {
                         continue;
                     }
-                    if (IsDead_02010088((Struct_02010088*)var76) != 0) {
+                    if (IsDead_02010088((Struct_02010088*)targetCombatant) != 0) {
                         continue;
                     }
-                    if (HasLeftBattle_ov000_02153c0c((GameObject*)var76) != 0) {
+                    if (HasLeftBattle_ov000_02153c0c((GameObject*)targetCombatant) != 0) {
                         break;
                     }
-                    Struct_ov000_0215767c_9* var77 = &arg0->pPlannedTargets_8e74_[arg0->plannedTargetCount_8e81_];
-                    InitActionTarget_ov000_02157cdc(var77);
-                    var77->unknown_e_ = var74->unknown_e_;
-                    var77->indexCount_17_ = 1;
-                    AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)var71, (ActionTarget_ov000_0215767c_4*)var77);
-                    arg0->plannedTargetCount_8e81_++;
+                    Struct_ov000_0215767c_9* repeatedPlannedTarget = &battle->pPlannedTargets_8e74_[battle->plannedTargetCount_8e81_];
+                    InitActionTarget_ov000_02157cdc(repeatedPlannedTarget);
+                    repeatedPlannedTarget->unknown_e_ = target->unknown_e_;
+                    repeatedPlannedTarget->indexCount_17_ = 1;
+                    AppendActionTarget_ov000_021600cc((BattleAction_ov000_0215767c_5*)repeatedPlannedAction, (ActionTarget_ov000_0215767c_4*)repeatedPlannedTarget);
+                    battle->plannedTargetCount_8e81_++;
                 }
-                for (int var78 = 0; var78 < var67->actorCount_8_; var78++) {
-                    Struct_ov000_0215767c_8* var79 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)var67, var78);
-                    int var80 = (short)var79->unknown_20_;
-                    Struct_ov000_0215ab88* var81 = inline_ov000_02153aa4(var80);
-                    if (var81 == 0) {
+                for (int j = 0; j < action->actorCount_8_; j++) {
+                    Struct_ov000_0215767c_8* actionActor = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)action, j);
+                    int actorCombatantIndex = (short)actionActor->unknown_20_;
+                    Struct_ov000_0215ab88* actorCombatant = inline_ov000_02153aa4(actorCombatantIndex);
+                    if (actorCombatant == 0) {
                         break;
                     }
-                    if (IsDead_02010088((Struct_02010088*)var81) != 0) {
+                    if (IsDead_02010088((Struct_02010088*)actorCombatant) != 0) {
                         break;
                     }
-                    if (HasLeftBattle_ov000_02153c0c((GameObject*)var81) != 0) {
+                    if (HasLeftBattle_ov000_02153c0c((GameObject*)actorCombatant) != 0) {
                         break;
                     }
-                    Struct_ov000_0215767c_8* var82 = GetNextActionActor_ov000_0215e918(arg0);
-                    if (var82 == 0) {
+                    Struct_ov000_0215767c_8* newActor = GetNextActionActor_ov000_0215e918(battle);
+                    if (newActor == 0) {
                         break;
                     }
-                    memset(var82, 0, 0x30);
-                    var82->drainedCombatantIndex_1c_ = -1;
-                    var82->pNext_30_ = 0;
-                    var82->unknown_20_ = var79->unknown_20_;
-                    AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)var72, (ActionActor_ov000_0215767c_6*)var82);
-                    arg0->unknown_8e00_++;
-                    var82 = &arg0->unknown_8e70_[arg0->unknown_8e80_];
-                    memset(var82, 0, 0x30);
-                    var82->drainedCombatantIndex_1c_ = -1;
-                    var82->pNext_30_ = 0;
-                    var82->unknown_20_ = var79->unknown_20_;
-                    AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)var71, (ActionActor_ov000_0215767c_6*)var82);
-                    arg0->unknown_8e80_++;
+                    memset(newActor, 0, 0x30);
+                    newActor->drainedCombatantIndex_1c_ = -1;
+                    newActor->pNext_30_ = 0;
+                    newActor->unknown_20_ = actionActor->unknown_20_;
+                    AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)repeatedAction, (ActionActor_ov000_0215767c_6*)newActor);
+                    battle->unknown_8e00_++;
+                    newActor = &battle->unknown_8e70_[battle->unknown_8e80_];
+                    memset(newActor, 0, 0x30);
+                    newActor->drainedCombatantIndex_1c_ = -1;
+                    newActor->pNext_30_ = 0;
+                    newActor->unknown_20_ = actionActor->unknown_20_;
+                    AppendActionActor_ov000_02160068((BattleAction_ov000_0215767c_7*)repeatedPlannedAction, (ActionActor_ov000_0215767c_6*)newActor);
+                    battle->unknown_8e80_++;
                 }
-                if (var71->targetCount_9_ != 0 && var67->actorCount_8_ == var72->actorCount_8_) {
+                if (repeatedPlannedAction->targetCount_9_ != 0 && action->actorCount_8_ == repeatedAction->actorCount_8_) {
                     var70 = 0;
-                    Struct_ov000_0215d63c_3 var83;
-                    InitActionRunner_ov024_021eb510(&var83);
-                    InitActionRunner_ov024_021eb510(&var83);
-                    RunBattleAction_ov024_021eb5d0(&var83, arg0, var72, var71, 1);
-                    UpdateBattleOutcomeAndActorEffects_ov000_02157d3c(arg0, var72, 0);
-                    arg0->unknown_8e24_++;
-                    if (arg0->battleOutcome_8e14_ == 0) {
-                        SplitOmnipotenseTargets_ov000_0215b278(arg0, var67);
+                    Struct_ov000_0215d63c_3 repeatedActionRunner;
+                    InitActionRunner_ov024_021eb510(&repeatedActionRunner);
+                    InitActionRunner_ov024_021eb510(&repeatedActionRunner);
+                    RunBattleAction_ov024_021eb5d0(&repeatedActionRunner, battle, repeatedAction, repeatedPlannedAction, 1);
+                    UpdateBattleOutcomeAndActorEffects_ov000_02157d3c(battle, repeatedAction, 0);
+                    battle->unknown_8e24_++;
+                    if (battle->battleOutcome_8e14_ == 0) {
+                        SplitOmnipotenseTargets_ov000_0215b278(battle, action);
                     }
-                    MoveActorDamageToNewAction_ov000_0215bf5c(arg0, var67);
-                    if (arg0->battleOutcome_8e14_ == 0) {
-                        AppendMPAbsorptionActionsToTurn_ov000_0215ae80(arg0);
-                        RaiseFeelTheBurnTension_ov000_0215b5a0(arg0, var72);
-                        AppendRageActionsToTurn_ov000_0215ab88(arg0);
-                        AppendSuperHighTensionAndCoupDeGraceActionsToTurn_ov000_0215b198(arg0);
+                    MoveActorDamageToNewAction_ov000_0215bf5c(battle, action);
+                    if (battle->battleOutcome_8e14_ == 0) {
+                        AppendMPAbsorptionActionsToTurn_ov000_0215ae80(battle);
+                        RaiseFeelTheBurnTension_ov000_0215b5a0(battle, repeatedAction);
+                        AppendRageActionsToTurn_ov000_0215ab88(battle);
+                        AppendSuperHighTensionAndCoupDeGraceActionsToTurn_ov000_0215b198(battle);
                     }
-                    MoveActorResultsToNewAction_ov000_0215bbbc(arg0, var72);
-                    MoveActorMessagesToNewAction_ov000_0215c2d0(arg0, var72);
-                    if (arg0->battleOutcome_8e14_ == 0) {
-                        EndRageAtGoneTargets_ov000_0215c4cc(arg0);
+                    MoveActorResultsToNewAction_ov000_0215bbbc(battle, repeatedAction);
+                    MoveActorMessagesToNewAction_ov000_0215c2d0(battle, repeatedAction);
+                    if (battle->battleOutcome_8e14_ == 0) {
+                        EndRageAtGoneTargets_ov000_0215c4cc(battle);
                     }
                 }
             }
         }
         if (var70) {
-            UpdateBattleOutcomeAndActorEffects_ov000_02157d3c(arg0, var67, 0);
-            MoveActorDamageToNewAction_ov000_0215bf5c(arg0, var67);
-            MoveActorResultsToNewAction_ov000_0215bbbc(arg0, var67);
-            MoveActorMessagesToNewAction_ov000_0215c2d0(arg0, var67);
+            UpdateBattleOutcomeAndActorEffects_ov000_02157d3c(battle, action, 0);
+            MoveActorDamageToNewAction_ov000_0215bf5c(battle, action);
+            MoveActorResultsToNewAction_ov000_0215bbbc(battle, action);
+            MoveActorMessagesToNewAction_ov000_0215c2d0(battle, action);
         }
-        if (arg0->battleOutcome_8e14_ != 0) {
+        if (battle->battleOutcome_8e14_ != 0) {
             break;
         }
     }
 
-    arg1->Free(arg0->unknown_8e78_);
-    arg1->Free(arg0->pPlannedTargets_8e74_);
-    arg1->Free(arg0->unknown_8e70_);
-    arg0->unknown_8e70_ = 0;
-    arg0->unknown_8e80_ = 0;
-    arg0->pPlannedTargets_8e74_ = 0;
-    arg0->plannedTargetCount_8e81_ = 0;
-    arg0->unknown_8e78_ = 0;
-    arg0->unknown_8e7c_ = 0;
+    allocator->Free(battle->unknown_8e78_);
+    allocator->Free(battle->pPlannedTargets_8e74_);
+    allocator->Free(battle->unknown_8e70_);
+    battle->unknown_8e70_ = 0;
+    battle->unknown_8e80_ = 0;
+    battle->pPlannedTargets_8e74_ = 0;
+    battle->plannedTargetCount_8e81_ = 0;
+    battle->unknown_8e78_ = 0;
+    battle->unknown_8e7c_ = 0;
 }

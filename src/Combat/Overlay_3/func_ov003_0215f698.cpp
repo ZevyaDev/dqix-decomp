@@ -39,7 +39,7 @@ extern "C" int GetFoundHostCount_0202bae4(void* wireless);
 extern "C" struct FoundHost_0202bad4* GetFoundHost_0202bad4(struct LocalWireless_0202bad4_2* wireless, int hostIndex);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void func_02042764(void* arg0, char* arg1, int arg2);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 
 // USA: UpdateVisitWorldEntriesFromFoundHosts_ov003_0215f698
 #if defined(jpn)

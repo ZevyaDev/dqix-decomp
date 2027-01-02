@@ -32,7 +32,7 @@ extern "C" void InitAccoladeEntry_ov002_02168c38(struct Struct_ov002_021688f8 *e
 extern "C" void SetAccoladeEntryName_ov002_02168d10(unsigned char *entry, int name);
 extern "C" int AwardAccolades_ov023_021ed724(void *table, short *accoladeIds, int idCount);
 extern "C" void CopyAccoladeEntry_ov002_02168ca8(unsigned char *entry, void *source);
-extern "C" int sprintf(char *arg0, const char *arg1, ...);
+extern "C" int sprintf(char *buffer, const char *format, ...);
 extern "C" void *__clear(void *arg0, int arg1);
 extern "C" char gProfileTitlePathFormat_ov002_0216d326[];
 extern "C" char gProfileTitleFileNameFormat_ov002_0216d33d[];

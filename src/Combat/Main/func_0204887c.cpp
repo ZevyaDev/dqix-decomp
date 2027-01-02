@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern int gStringFormat_020ef078;
-extern "C" void sprintf(void* arg0, void* arg1, void* arg2);
+extern "C" void sprintf(void* buffer, void* format, void* arg2);
 
 struct Struct_0204887c {
     char unknown_0_[0x148];

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int GetInventoryItemByID(void* arg0);
+extern "C" int GetInventoryItemByID(void* menu);
 
 struct ItemTable_0201099c_10;
 struct ItemData_0201099c_9;

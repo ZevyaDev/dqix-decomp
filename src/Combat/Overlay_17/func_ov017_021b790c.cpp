@@ -221,7 +221,7 @@ extern "C" void* GetTimedMessageQueue_020d7a50(void);
 extern "C" void ClearMessageParams_02046380(void* window);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void InitMemberNoun_020e4c74(void* noun, GameObject* member);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" void func_02046608(void* arg0, int arg1, char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
 extern "C" int abs(int arg0);
 extern "C" void* GetColorFade_020704fc(void);

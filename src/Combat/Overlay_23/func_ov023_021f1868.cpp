@@ -239,10 +239,10 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
 #if defined(jpn)
     GameState* gameState = GameState::GetInstance();
     Struct_ov023_021f1868_8* phaseState = _ZZ21inline_ov023_021f4c04vE1s;
-    Struct_ov023_021f1868_3* var0 = GetMessageWindow_020421a0();
-    BackgroundLoader* var1 = BackgroundLoader::GetInstance();
-    int var2 = phaseState->memberIndex_18_;
-    int var3 = IsInParty_02086ef0(GetParty_02010828(gameState), var2);
+    Struct_ov023_021f1868_3* messageWindow = GetMessageWindow_020421a0();
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    int memberIndex = phaseState->memberIndex_18_;
+    int var3 = IsInParty_02086ef0(GetParty_02010828(gameState), memberIndex);
     if (phaseState->state_0_ == 0)
     {
         battleScene->isDisconnectHeld_77d1_ = 1;
@@ -251,25 +251,25 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
         ResetStringList_020727d8((StringList_020727d8*)battleScene->unknown_5770_);
         func_02073864(battleScene->unknown_5770_, &battleScene->workAllocator_30_, FindStringInList_02072a68(&battleScene->unknown_5af4_, 0x21), 0, 0, 0);
         battleScene->unknown_57b4_ = NULL;
-        phaseState->loadTaskId_4_ = var1->QueueLoadFile(data_ov023_021fd517, NULL);
+        phaseState->loadTaskId_4_ = backgroundLoader->QueueLoadFile(data_ov023_021fd517, NULL);
         phaseState->state_0_++;
     }
     if (phaseState->state_0_ == 1)
     {
-        if (var1->GetTaskStatus(phaseState->loadTaskId_4_))
+        if (backgroundLoader->GetTaskStatus(phaseState->loadTaskId_4_))
         {
-            unsigned int var4;
-            void* var5;
-            var1->GetLoadedFileByID(phaseState->loadTaskId_4_, &var5, &var4);
+            unsigned int scriptSize;
+            void* scriptData;
+            backgroundLoader->GetLoadedFileByID(phaseState->loadTaskId_4_, &scriptData, &scriptSize);
             battleScene->unknown_57b4_ = (Struct_ov023_021f1868_4*)battleScene->workAllocator_30_.Allocate(0xd0);
             ResetSelectionScript_0209fe9c((char*)battleScene->unknown_57b4_);
-            LoadSelectionScript_0209fee4((SelectionScript_0209fee4*)battleScene->unknown_57b4_, &battleScene->workAllocator_30_, (int)var5, var4);
+            LoadSelectionScript_0209fee4((SelectionScript_0209fee4*)battleScene->unknown_57b4_, &battleScene->workAllocator_30_, (int)scriptData, scriptSize);
             QueueSelectionScriptEntry_0209ff64((SelectionScript_0209ff64*)battleScene->unknown_57b4_, 100);
             do
             {
                 UpdateSelectionScript_0209ff6c((SelectionScript_0209ff6c*)battleScene->unknown_57b4_);
             } while (!IsSelectionScriptIdle_ov023_021f21f4((Struct_ov023_021f1868_10*)battleScene->unknown_57b4_));
-            var1->RemoveTask(phaseState->loadTaskId_4_);
+            backgroundLoader->RemoveTask(phaseState->loadTaskId_4_);
             phaseState->loadTaskId_4_ = -1;
             phaseState->state_0_++;
         }
@@ -278,23 +278,23 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
     {
         while (phaseState->learnedSkillEntryIndex_e3_ < phaseState->learnedSkillEntryCount_e2_)
         {
-            char* var6 = FindStringInList_02072a68(battleScene->unknown_5770_, phaseState->unknown_74_[phaseState->learnedSkillEntryIndex_e3_]);
-            if (var6 != NULL)
+            char* messageText = FindStringInList_02072a68(battleScene->unknown_5770_, phaseState->unknown_74_[phaseState->learnedSkillEntryIndex_e3_]);
+            if (messageText != NULL)
             {
-                Struct_ov023_021f1868* var7 = GetPartyMemberBaseByIndex_0200ff1c(gameState, var2);
-                if (var7 != NULL)
+                Struct_ov023_021f1868* member = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+                if (member != NULL)
                 {
-                    char var8[0x80];
-                    __clear(var8, sizeof(var8));
-                    AppendText_02042058(var8, var6);
-                    AppendText_02042058(var8, FindStringInList_02072a68(&battleScene->unknown_5af4_, 0x22));
-                    ClearMessageParams_02046380(var0);
-                    SetMessageString_02046574((Struct_02046574_2*)var0, 0, var7->pBaseStats_134_);
+                    char text[0x80];
+                    __clear(text, sizeof(text));
+                    AppendText_02042058(text, messageText);
+                    AppendText_02042058(text, FindStringInList_02072a68(&battleScene->unknown_5af4_, 0x22));
+                    ClearMessageParams_02046380(messageWindow);
+                    SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, member->pBaseStats_134_);
                     if (var3)
                     {
-                        StartMessage_0204500c(var0, var8, 1);
-                        var0->unknown_17e2_ = 0;
-                        var0->unknown_868_ = 1;
+                        StartMessage_0204500c(messageWindow, text, 1);
+                        messageWindow->unknown_17e2_ = 0;
+                        messageWindow->unknown_868_ = 1;
                     }
                     phaseState->learnedSkillEntryIndex_e3_++;
                     phaseState->state_0_++;
@@ -310,7 +310,7 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
         if (phaseState->learnedSkillEntryCount_e2_ <= phaseState->learnedSkillEntryIndex_e3_)
         {
             if (battleScene->unknown_57b4_->idCount_68_ > 0)
-                var0->unknown_17fb_ = 0;
+                messageWindow->unknown_17fb_ = 0;
         }
         if (IsMessageDismissed_ov023_021f4fc8())
         {
@@ -322,56 +322,56 @@ extern "C" ARM int UpdateBattleEndLearnedSkillPhase_ov023_021f1868(Struct_ov023_
     }
     else if (phaseState->state_0_ == 4)
     {
-        short* var9;
-        int var10;
-        int var11 = battleScene->unknown_57b4_->idCount_68_;
-        if (var11 > 0)
+        short* accoladeIds;
+        int i;
+        int idCount = battleScene->unknown_57b4_->idCount_68_;
+        if (idCount > 0)
         {
-            ResetMessageWindow_02043204((char*)var0);
-            SafeAllocator* var12 = &battleScene->unknown_5314_;
-            var12->Reset();
-            var11 = battleScene->unknown_57b4_->idCount_68_;
-            var9 = (short*)var12->Allocate(var11 * 2);
-            for (int var13 = 0; var13 < var11; var13++)
-                var9[var13] = battleScene->unknown_57b4_->ids_6a_[var13];
+            ResetMessageWindow_02043204((char*)messageWindow);
+            SafeAllocator* allocator = &battleScene->unknown_5314_;
+            allocator->Reset();
+            idCount = battleScene->unknown_57b4_->idCount_68_;
+            accoladeIds = (short*)allocator->Allocate(idCount * 2);
+            for (int i = 0; i < idCount; i++)
+                accoladeIds[i] = battleScene->unknown_57b4_->ids_6a_[i];
             battleScene->workAllocator_30_.Reset();
             battleScene->unknown_5770_ = NULL;
             battleScene->unknown_57b4_ = NULL;
             battleScene->unknown_57b8_ = battleScene->workAllocator_30_.Allocate(0x14);
             ClearAccoladeTable_020a13c4((Struct_020a13c4*)battleScene->unknown_57b8_);
-            LoadAccoladeTable_020a13e4(battleScene->unknown_57b8_, &battleScene->workAllocator_30_, (int)var9, (unsigned short)var11, 4);
-            battleScene->isFirstAward_55d5_ = AwardAccolades_ov023_021ed724(battleScene->unknown_57b8_, var9, var11) & 1 ? 1 : 0;
-            Struct_ov023_021f1868_14* var14 = gameState->GetProtagonist();
-            StringList var15;
-            var15.Reset();
-            var15.LoadSubsetFromFile(&battleScene->workAllocator_30_, data_ov023_021fd533, var9, (unsigned short)var11, var14->pPartyMemberData_150_->unknown_49c_.gender_0_0_, 1);
-            battleScene->pAccoladeEntries_55d0_ = (Struct_ov023_021f1868_5*)battleScene->workAllocator_30_.Allocate(var11 * sizeof(Struct_ov023_021f1868_5));
-            for (var10 = 0; var10 < var11; var10++)
+            LoadAccoladeTable_020a13e4(battleScene->unknown_57b8_, &battleScene->workAllocator_30_, (int)accoladeIds, (unsigned short)idCount, 4);
+            battleScene->isFirstAward_55d5_ = AwardAccolades_ov023_021ed724(battleScene->unknown_57b8_, accoladeIds, idCount) & 1 ? 1 : 0;
+            Struct_ov023_021f1868_14* protagonist = gameState->GetProtagonist();
+            StringList stringList;
+            stringList.Reset();
+            stringList.LoadSubsetFromFile(&battleScene->workAllocator_30_, data_ov023_021fd533, accoladeIds, (unsigned short)idCount, protagonist->pPartyMemberData_150_->unknown_49c_.gender_0_0_, 1);
+            battleScene->pAccoladeEntries_55d0_ = (Struct_ov023_021f1868_5*)battleScene->workAllocator_30_.Allocate(idCount * sizeof(Struct_ov023_021f1868_5));
+            for (i = 0; i < idCount; i++)
             {
-                void* var16 = FindAccolade_020a15bc((AccoladeTable_020a15bc*)battleScene->unknown_57b8_, var9[var10]);
-                if (var16 == NULL)
+                void* accolade = FindAccolade_020a15bc((AccoladeTable_020a15bc*)battleScene->unknown_57b8_, accoladeIds[i]);
+                if (accolade == NULL)
                     continue;
-                const char* var17 = var15.GetString(var9[var10]);
-                if (var17 == NULL)
+                const char* name = stringList.GetString(accoladeIds[i]);
+                if (name == NULL)
                     continue;
-                InitAccoladeEntry_ov023_021f222c((Struct_ov023_021f1868_11*)&battleScene->pAccoladeEntries_55d0_[var10]);
-                CopyAccoladeEntry_ov023_021f229c(&battleScene->pAccoladeEntries_55d0_[var10], var16);
-                SetAccoladeEntryName_ov023_021f2304(&battleScene->pAccoladeEntries_55d0_[var10], (char*)var17);
+                InitAccoladeEntry_ov023_021f222c((Struct_ov023_021f1868_11*)&battleScene->pAccoladeEntries_55d0_[i]);
+                CopyAccoladeEntry_ov023_021f229c(&battleScene->pAccoladeEntries_55d0_[i], accolade);
+                SetAccoladeEntryName_ov023_021f2304(&battleScene->pAccoladeEntries_55d0_[i], (char*)name);
             }
             battleScene->unknown_57b8_ = NULL;
-            battleScene->accoladeEntryCount_55d4_ = var11;
-            var12->Reset();
+            battleScene->accoladeEntryCount_55d4_ = idCount;
+            allocator->Reset();
             phaseState->state_0_++;
         }
-        else if (var11 == 0)
+        else if (idCount == 0)
         {
             battleScene->workAllocator_30_.Reset();
             battleScene->unknown_5770_ = NULL;
             battleScene->unknown_57b4_ = NULL;
             battleScene->isDisconnectHeld_77d1_ = 0;
-            FontLoader_0208cb08* var18 = GetFontLoader_02094a00();
-            ClearLoadedFontSets_02094b40(var18);
-            RequestFontLoad_02094b34(var18, 0x65, 500, 0, 0);
+            FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+            ClearLoadedFontSets_02094b40(fontLoader);
+            RequestFontLoad_02094b34(fontLoader, 0x65, 500, 0, 0);
             phaseState->state_0_ = 8;
         }
     }

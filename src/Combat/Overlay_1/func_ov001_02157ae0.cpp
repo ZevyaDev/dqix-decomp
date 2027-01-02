@@ -21,7 +21,7 @@ struct Struct_ov009_0218aa28 {
 extern "C" void GetEventMotionPathPoint_ov001_02157570(struct Struct_ov001_02157570_2* motionPath, struct Struct_ov001_02157570* outPoint);
 extern "C" int AdvanceEventMotionPathByDistance_ov001_021570b4(void* pathToAdvance);
 extern "C" void Vector3fix_Subtract(struct Struct_ov009_0218aa28* arg0, struct Struct_ov009_0218aa28* arg1, struct Struct_ov009_0218aa28* arg2);
-extern "C" int fix32_Atan2(int arg0, int arg1);
+extern "C" int fix32_Atan2(int y, int x);
 
 // USA: UpdateActorMotion_ov001_02157ae0
 extern "C" ARM void UpdateActorMotion_ov001_02157ae0(char* actorMotion, struct Struct_ov001_02157570* position, int* rotationY) {

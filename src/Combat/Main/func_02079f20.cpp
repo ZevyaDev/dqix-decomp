@@ -15,27 +15,27 @@ typedef int (*Type_02079ee0)(struct ActionDamageData_02079ee0*);
 
 // USA: BinarySearchActionDamageTable_02079f20
 extern "C" ARM struct ActionDamageData_02079ee0* BinarySearchActionDamageTable_02079f20(struct ActionDamageTable_02079ee0_2* table, int damageId, Type_02079ee0 getKey) {
-    struct ActionDamageData_02079ee0* var0;
-    int var1;
-    int var2;
-    int var3;
-    int var4;
-    struct ActionDamageData_02079ee0* var5;
-    int var6;
+    struct ActionDamageData_02079ee0* entries;
+    int entryCount;
+    int lowIndex;
+    int highIndex;
+    int middleIndex;
+    struct ActionDamageData_02079ee0* entry;
+    int entryDamageId;
 
-    var0 = table->pEntries_4_;
-    if (var0 == NULL || getKey == NULL) return NULL;
-    var1 = table->entryCount_0_0_;
-    if (var1 == 0) return NULL;
-    var3 = var1 - 1;
-    var2 = 0;
-    while (var2 <= var3) {
-        var4 = var2 + ((var3 - var2 + 1) >> 1);
-        var5 = var0 + var4;
-        var6 = getKey(var5);
-        if (var6 == damageId) return var5;
-        if (var6 > damageId) var3 = var4 - 1;
-        else var2 = var4 + 1;
+    entries = table->pEntries_4_;
+    if (entries == NULL || getKey == NULL) return NULL;
+    entryCount = table->entryCount_0_0_;
+    if (entryCount == 0) return NULL;
+    highIndex = entryCount - 1;
+    lowIndex = 0;
+    while (lowIndex <= highIndex) {
+        middleIndex = lowIndex + ((highIndex - lowIndex + 1) >> 1);
+        entry = entries + middleIndex;
+        entryDamageId = getKey(entry);
+        if (entryDamageId == damageId) return entry;
+        if (entryDamageId > damageId) highIndex = middleIndex - 1;
+        else lowIndex = middleIndex + 1;
     }
     return NULL;
 }

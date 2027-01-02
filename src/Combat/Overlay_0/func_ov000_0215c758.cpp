@@ -53,7 +53,7 @@ extern "C" Struct_ov000_0215767c_8* GetNextActionActor_ov000_0215e918(void* batt
 extern "C" Struct_ov000_0215767c_9* GetNextActionTarget_ov000_0215e938(void* battle);
 extern "C" void InitBattleAction_ov000_02160030(void* action);
 extern "C" void InitActionTarget_ov000_02157cdc(void* target);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 
 extern "C" Struct_ov000_0215767c* FindActionData_02079e2c(char* actionTables, int actionId);
 struct ActionActor_ov000_0215767c_6;

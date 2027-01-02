@@ -51,14 +51,14 @@ extern "C" ARM int LearnNewSkillEntries_0209a678(char* skillTable, void* partyMe
         int endEntryIndex = firstEntryIndex + reachedEntryCount;
         for (j = firstEntryIndex; j < endEntryIndex; j++) {
 #if defined(jpn)
-            Struct_0209a678* var9 = &(*(Struct_0209a678**)skillTable)[j];
-            unsigned int var10 = var9->unknown_4_.unknown_0_;
-            unsigned int var11 = (var10 << 15) >> 27;
-            if (var11 != 0 &&
-                ((Struct_0209a678_2*)memberData)->skillPoints_464_[var11] < ((var10 << 8) >> 25)) {
+            Struct_0209a678* tableEntry = &(*(Struct_0209a678**)skillTable)[j];
+            unsigned int entryBits = tableEntry->unknown_4_.unknown_0_;
+            unsigned int prerequisiteSkill = (entryBits << 15) >> 27;
+            if (prerequisiteSkill != 0 &&
+                ((Struct_0209a678_2*)memberData)->skillPoints_464_[prerequisiteSkill] < ((entryBits << 8) >> 25)) {
                 continue;
             }
-            unsigned short skillEntryId = var9->unknown_0_0_;
+            unsigned short skillEntryId = tableEntry->unknown_0_0_;
 #else
             unsigned short skillEntryId = (*(Struct_0209a678**)skillTable)[j].unknown1_0_0_;
 #endif

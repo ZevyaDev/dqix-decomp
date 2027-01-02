@@ -174,10 +174,10 @@ extern "C" ARM int LoadEquipMenuUI_ov005_0215436c(Struct_ov005_0215436c_3* equip
     } else if (equipMenuUI->step_3dc4_ == 2) {
 #if defined(jpn)
         equipMenuUI->bgAllocator_0_.Reset();
-        void* var14 = equipMenuUI->bgAllocator_0_.Allocate(0x2000);
-        LoadFileIntoMemory(data_ov005_0215e194, var14, &stringFileSize);
+        void* stringFileData = equipMenuUI->bgAllocator_0_.Allocate(0x2000);
+        LoadFileIntoMemory(data_ov005_0215e194, stringFileData, &stringFileSize);
         equipMenuUI->stringListAllocator_21c_.Reset();
-        ((StringList*)(equipMenuUI->stringList_df8_))->LoadFromMemory((SafeAllocator*)(&equipMenuUI->stringListAllocator_21c_), (const void*)(var14), stringFileSize);
+        ((StringList*)(equipMenuUI->stringList_df8_))->LoadFromMemory((SafeAllocator*)(&equipMenuUI->stringListAllocator_21c_), (const void*)(stringFileData), stringFileSize);
         equipMenuUI->bgAllocator_0_.Reset();
         equipMenuUI->pTextBuffer_e10_ = *(int*)(GetMessageWindow_020421a0() + 0x28);
 #else
@@ -281,11 +281,11 @@ extern "C" ARM int LoadEquipMenuUI_ov005_0215436c(Struct_ov005_0215436c_3* equip
             backgroundLoader->GetLoadedFileByID(equipMenuUI->loadTaskId_3dc8_, &spritePac, &spritePacSize);
             int maxNumFiles = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)spritePac));
 #if defined(jpn)
-            const char* var27 = ((StringList*)((Struct_0201099c_3*)equipMenuUI->stringList_df8_))->GetString(0x7d0);
-            if (GetFilesInPACByExtension((void*)((PacEntry_02020aec*)spritePac), (const char*)(var27), (void**)(innerFiles), maxNumFiles, (unsigned int*)(innerLengths), (const char**)(0)) != 0) {
+            const char* extension = ((StringList*)((Struct_0201099c_3*)equipMenuUI->stringList_df8_))->GetString(0x7d0);
+            if (GetFilesInPACByExtension((void*)((PacEntry_02020aec*)spritePac), (const char*)(extension), (void**)(innerFiles), maxNumFiles, (unsigned int*)(innerLengths), (const char**)(0)) != 0) {
                 ((TextureArena*)((char*)equipMenuUI->menuTextureArena_294_))->Restore();
-                for (int var28 = 0; var28 < maxNumFiles; var28++) {
-                    ((SPRSprite*)(equipMenuUI->menuSprites_1a70_ + var28 * 0x88))->LoadFromSPR((const void*)((int)innerFiles[var28]), innerLengths[var28], (SafeAllocator*)((int)((char*)equipMenuUI + 0x14)));
+                for (int i = 0; i < maxNumFiles; i++) {
+                    ((SPRSprite*)(equipMenuUI->menuSprites_1a70_ + i * 0x88))->LoadFromSPR((const void*)((int)innerFiles[i]), innerLengths[i], (SafeAllocator*)((int)((char*)equipMenuUI + 0x14)));
                 }
                 ((TextureArena*)((char*)equipMenuUI->menuTextureArena_294_))->Save();
             }

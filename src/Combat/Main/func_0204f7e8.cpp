@@ -6,7 +6,7 @@
 #pragma opt_common_subs off
 
 extern "C" void* __clear(void* arg0, int arg1);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" int GetFontForFontSize_02042190(int fontSize);
 extern "C" int GetTextWidth_020420e8(char* text, int font);
 #if !defined(jpn)

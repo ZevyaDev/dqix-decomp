@@ -4,17 +4,17 @@
 
 // USA: GetOBJCharBoundaryShift_0209378c
 extern "C" ARM int GetOBJCharBoundaryShift_0209378c(int isSubScreen) {
-    unsigned int var0;
+    unsigned int displayControl;
     if (isSubScreen == 0)
-        var0 = DISPCNT & 0x00300010;
+        displayControl = DISPCNT & 0x00300010;
     else
-        var0 = DISPCNTSUB & 0x00300010;
+        displayControl = DISPCNTSUB & 0x00300010;
 
-    int var1 = 0;
-    switch (var0) {
-        case 0x00000010: var1 = 5; break;
-        case 0x00100010: var1 = 6; break;
-        case 0x00200010: var1 = 7; break;
+    int charBoundaryShift = 0;
+    switch (displayControl) {
+        case 0x00000010: charBoundaryShift = 5; break;
+        case 0x00100010: charBoundaryShift = 6; break;
+        case 0x00200010: charBoundaryShift = 7; break;
     }
-    return var1;
+    return charBoundaryShift;
 }

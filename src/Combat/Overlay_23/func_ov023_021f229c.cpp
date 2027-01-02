@@ -5,8 +5,8 @@
 #endif
 
 extern "C" int func_020d2ff0(const char* string);
-extern "C" void* memset(void* arg0, int arg1, int arg2);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" void* memset(void* dst, int value, int length);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern char gStringFormat_ov023_021fe144;
 
 struct Struct_ov023_021f229c { int unknown_0_; int pText_4_; int pNext_8_; };

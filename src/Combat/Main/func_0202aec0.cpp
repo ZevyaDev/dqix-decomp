@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Resource/TextEncoding.h"
 
-extern "C" void* memset(void* arg0, int arg1, unsigned long arg2);
+extern "C" void* memset(void* dst, int value, unsigned long length);
 extern "C" void GetUserSettings_020c99c8(void* buffer);
 
 struct Struct_0202aec0 {

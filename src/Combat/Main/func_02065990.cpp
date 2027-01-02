@@ -87,7 +87,7 @@ struct NPCManager_0203dce4_2;
 extern "C" void* GetNPCByIndex_0203dce4(NPCManager_0203dce4_2*, int);
 struct NPC_0203de84_2;
 extern "C" void GetNPCPosition_020406f8(Struct_0203de84*, NPC_0203de84_2*);
-extern "C" int fix32_Atan2(int arg0, int arg1);
+extern "C" int fix32_Atan2(int y, int x);
 int fix32ReduceAngle0To2Pi(int angle);
 extern "C" void SetUpMessageChoiceLayers_02065418(int isDrawnOnBG);
 extern "C" void OpenMessageWindowChoiceList_020652d0(char* choiceList, int defaultCursorIndex, int firstEntryText, int secondEntryText);

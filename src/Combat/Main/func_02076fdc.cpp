@@ -30,7 +30,7 @@ extern "C" struct ActiveZone_020fdd44* GetActiveZones_02027ca4();
 extern "C" struct ActiveZone_020fdd44* FindActiveZone_02028bd0(struct ActiveZone_020fdd44* zones, int zoneId);
 extern "C" struct Struct_02076fdc* FindNodeGraphNode_020283c0(struct NodeGraph_0201a300_11* graph, int nodeId);
 
-extern "C" int fix32_Atan2(int arg0, int arg1);
+extern "C" int fix32_Atan2(int y, int x);
 extern "C" void SetFacing_02033834(struct Struct_02033834_2* object, int angle);
 extern "C" void SetMotionIfDifferent_02033b68(struct Struct_02033b68* object, int motion);
 extern "C" void* func_0202ae18(void);

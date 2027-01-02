@@ -67,18 +67,18 @@ extern "C" ARM void BuildPartyTrickListWindowText_ov002_02160aa0(unsigned char *
         }
     }
     AppendTextColorTag_02041e70(arg1, 0xf);
-    char var6[0x40];
-    __clear(var6, 0x40);
-    void *var7 = GetMessageWindow_020421a0();
-    ClearMessageParams_02046380(var7);
-    SetMessageNumber_020465c0(var7, 0, *(unsigned char *) (arg0 + 0x2000 + 0x2b4) + 1);
-    SetMessageNumberWidth_020465f0(var7, 0, 1);
-    SetMessageNumber_020465c0(var7, 1, 2);
-    SetMessageNumberWidth_020465f0(var7, 1, 1);
-    func_020474a8(var7, 8,
+    char pageText[0x40];
+    __clear(pageText, 0x40);
+    void *messageWindow = GetMessageWindow_020421a0();
+    ClearMessageParams_02046380(messageWindow);
+    SetMessageNumber_020465c0(messageWindow, 0, *(unsigned char *) (arg0 + 0x2000 + 0x2b4) + 1);
+    SetMessageNumberWidth_020465f0(messageWindow, 0, 1);
+    SetMessageNumber_020465c0(messageWindow, 1, 2);
+    SetMessageNumberWidth_020465f0(messageWindow, 1, 1);
+    func_020474a8(messageWindow, 8,
                   (const char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (arg0 + 8)))->GetString(0x119a)),
-                  var6);
-    AppendText_02042058(arg1, var6);
+                  pageText);
+    AppendText_02042058(arg1, pageText);
     AppendText_02042058(arg1,
                   (const char *) ((int)((StringList*)((struct Struct_0201099c_3 *) (arg0 + 8)))->GetString(0x119b)));
 }

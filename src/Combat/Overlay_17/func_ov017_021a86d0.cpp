@@ -59,7 +59,7 @@ extern "C" void ColorEffect_ConfigureAlphaBlend(void* reg, int plane1, int plane
 extern "C" void* GetNPCManager_0203cf4c(void);
 extern "C" void* FindNPCById_0203df78(void* npcManager, int id);
 extern "C" Vector3fix GetNPCPosition_020406f8(void* outPosition);
-extern "C" int fix32_Atan2(int arg0, int arg1);
+extern "C" int fix32_Atan2(int y, int x);
 #include "Combat/EntryGetterTypes.h"
 #include "Filesystem/BackgroundLoader.h"
 #include "Input/Input.h"

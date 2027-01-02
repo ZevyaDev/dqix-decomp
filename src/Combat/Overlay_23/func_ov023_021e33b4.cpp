@@ -147,8 +147,8 @@ extern const char gEquipMenuEdgeColors_ov023_021fdc94[];
 #define SPRITE_COUNT_021e33b4 0x10
 #endif
 
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
-extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
+extern "C" void* memcpy(void* dst, const void* src, unsigned int length);
 
 int IsMainBrightnessTransitionActive(GameResources* resources);
 extern "C" void func_020de848(void* itemTable);

@@ -2,7 +2,7 @@
 
 struct TextWindowManager_0205de24_2;
 
-extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
+extern "C" void *memset(void *dst, int value, unsigned int length);
 struct TextWindowManager_0205d81c;
 extern "C" unsigned char * FindTextWindow_0205d81c(TextWindowManager_0205d81c*, int);
 extern "C" void SetNextTextWindow_ov002_0215be00(void *menu, int windowId, int x, int y);

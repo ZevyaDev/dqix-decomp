@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "Filesystem/BackgroundLoader.h"
 
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" void* GetCurrentMenu_ov017_021b2164(void);
 extern "C" int GetMenuArchiveLoadTaskId_ov011_021849d8(void* menu);
 extern "C" void SetMenuArchiveLoadTaskId_ov011_021849d0(void* menu, int taskId);

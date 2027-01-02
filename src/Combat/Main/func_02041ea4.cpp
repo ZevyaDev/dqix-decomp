@@ -7,7 +7,7 @@
 
 extern char gCursorEntryTagFormat_020eff87;
 extern "C" int func_020d2ff0(const char* string);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 
 // USA: AppendCursorTag_02041ea4
 extern "C" ARM int AppendCursorTag_02041ea4(char* buffer, int entryIndex) {

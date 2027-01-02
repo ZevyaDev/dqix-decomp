@@ -107,7 +107,7 @@ struct Struct_ov017_021be40c;
 extern "C" void ResetGuestGrottoExitTask_ov017_021be40c(Struct_ov017_021be40c*);
 extern "C" void ResetGestureMenu_ov017_021996fc(unsigned char* gameResources);
 extern "C" void ResetPutMapAwayButton_ov017_021a5b48(unsigned char* gameResources);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 extern "C" void ClearJoinRecord_ov017_021941ec(unsigned char*);
 extern "C" void ClearPendingRevivals_ov017_02191b70(void* gameResources);
 

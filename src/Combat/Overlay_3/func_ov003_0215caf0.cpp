@@ -22,8 +22,8 @@ struct Struct_0206f7f4;
 
 extern "C" Struct_0206f7f4 *GetFacilityTags_0206f504();
 extern "C" short GetFacilityTagValue_0206f7f4(Struct_0206f7f4 *, int);
-extern "C" char *strcpy(char *arg0, const char *arg1);
-extern "C" int sprintf(char *arg0, const char *arg1, ...);
+extern "C" char *strcpy(char *dst, const char *src);
+extern "C" int sprintf(char *buffer, const char *format, ...);
 extern "C" void *__clear(void *arg0, int arg1);
 extern "C" int ParseDecimal_02005a94();
 extern "C" void CollectInnGuests_ov003_0215e1ec(char *inn);

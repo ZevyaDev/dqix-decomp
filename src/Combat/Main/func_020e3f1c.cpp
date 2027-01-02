@@ -134,7 +134,7 @@ extern "C" void UpdateCamera_0202e0a4(struct Struct_020e3f1c_2* camera);
 extern "C" struct TimedMessageQueue_020d7aa0_2* GetTimedMessageQueue_020d7a50();
 extern "C" void ClearTimedMessageQueue_020d7aa0(struct TimedMessageQueue_020d7aa0_2* queue);
 extern "C" void SendPartyPositions_ov017_021c3e18(int isMoveInstant);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" void* AllocateRoundedSize_02012d88(AllocatorUnion* allocator, unsigned int size);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void SetMessageString_02046574(struct Struct_02046574_2* window, int index, char* text);
@@ -315,11 +315,11 @@ extern "C" ARM void UpdateGrottoBossIntro_020e3f1c(struct Struct_020e3f1c_4* tas
             return;
         }
 #if defined(jpn)
-        char var26[16];
-        sprintf(var26, data_020f2e4d, stringId);
-        const void* var27 = NULL;
-        unsigned int var28 = 0;
-        if (!GetFileInNarc(fileData, var26, &var27, &var28, 0)) {
+        char innerFile[16];
+        sprintf(innerFile, data_020f2e4d, stringId);
+        const void* stringFile = NULL;
+        unsigned int stringFileSize = 0;
+        if (!GetFileInNarc(fileData, innerFile, &stringFile, &stringFileSize, 0)) {
             return;
         }
         void* bufferStart = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x400);
@@ -329,12 +329,12 @@ extern "C" ARM void UpdateGrottoBossIntro_020e3f1c(struct Struct_020e3f1c_4* tas
         }
         SafeAllocator allocator;
         allocator.CreateTypeA(bufferStart, 0x400);
-        struct StringList_020727d8 var29;
-        ResetStringList_020727d8(&var29);
-        LoadStringList_020728ac(&var29, &allocator, (void*)var27, var28, 0, 0, 0);
+        struct StringList_020727d8 stringList;
+        ResetStringList_020727d8(&stringList);
+        LoadStringList_020728ac(&stringList, &allocator, (void*)stringFile, stringFileSize, 0, 0, 0);
         loader->RemoveTask(task->loadTaskId_c_);
         task->loadTaskId_c_ = -1;
-        void* text = FindStringInList_02072a68((struct StringList_02072a68_2*)&var29, stringId);
+        void* text = FindStringInList_02072a68((struct StringList_02072a68_2*)&stringList, stringId);
 #else
         void* bufferStart = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x500);
         if (bufferStart == NULL) {

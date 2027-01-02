@@ -86,7 +86,7 @@ struct Random;
 int NextRandomBetween(Random*, int, int);
 int NextRandomMax(Random*, int);
 extern short gQuestRandomItemIds_020e7de8[14];
-extern "C" void *memmove(void *arg0, const void *arg1, unsigned int arg2);
+extern "C" void *memmove(void *dst, const void *src, unsigned int length);
 struct Struct_02061c04_10 {
     short zoneId_0_, eventId_2_, syncEventId_4_, doneFlagOffset_6_;
     unsigned char unknown_8_;

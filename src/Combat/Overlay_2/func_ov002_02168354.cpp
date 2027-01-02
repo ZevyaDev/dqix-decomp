@@ -20,7 +20,7 @@ extern "C" unsigned char UpdateSkillPointAllocationWindows_ov013_021847c4(void *
 extern "C" char *GetMessageWindow_020421a0();
 extern "C" int GetMemberListEntry_ov002_021574d4(void *menu, int listIndex);
 extern "C" void ApplySkillPointAllocation_ov013_02184c8c(void *allocationWindows, void *member);
-extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
+extern "C" void *memset(void *dst, int value, unsigned int length);
 extern "C" unsigned char LearnNewSkillEntries_0209a678(char *skillTable, void *partyMember, unsigned short *outLearnedSkillEntryIds);
 extern "C" void *func_0202ae18();
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);

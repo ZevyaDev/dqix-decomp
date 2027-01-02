@@ -396,45 +396,45 @@ extern "C" ARM void UpdateAttributesHeader_ov004_0215f0c0(void* menu) {
         if (func_ov023_021f6f10(label) == 8) {
             label->stringId_38_ = revocationCount + 0x1d3;
 #if defined(jpn)
-            Vector3i var26;
-            var26 = label->inline_ov004_0215f0c0_33();
+            Vector3i revocationCountPosition;
+            revocationCountPosition = label->inline_ov004_0215f0c0_33();
 #endif
             if (revocationCount == 10) {
                 label->inline_ov004_0215f0c0_22(0xd);
 #if defined(jpn)
-                var26.y = 0x6000;
+                revocationCountPosition.y = 0x6000;
 #endif
             } else {
                 label->inline_ov004_0215f0c0_22(5);
 #if defined(jpn)
-                var26.y = 0x7000;
+                revocationCountPosition.y = 0x7000;
 #endif
             }
 #if defined(jpn)
-            label->inline_ov004_0215f0c0_32(&var26);
+            label->inline_ov004_0215f0c0_32(&revocationCountPosition);
 #endif
         }
 #if defined(jpn)
         label = FindMenuObjectById_ov023_021f6880(objectList, 0x7c);
         if (label != 0) {
-            Vector3i var27;
-            var27 = label->inline_ov004_0215f0c0_33();
-            var27.x = 0x42000;
-            label->inline_ov004_0215f0c0_32(&var27);
+            Vector3i revokedVocationPosition;
+            revokedVocationPosition = label->inline_ov004_0215f0c0_33();
+            revokedVocationPosition.x = 0x42000;
+            label->inline_ov004_0215f0c0_32(&revokedVocationPosition);
         }
         label = FindMenuObjectById_ov023_021f6880(objectList, 0x7d);
         if (label != 0) {
-            Vector3i var28;
-            var28 = label->inline_ov004_0215f0c0_33();
-            var28.x = 0x5f000;
-            label->inline_ov004_0215f0c0_32(&var28);
+            Vector3i revokedLevelLabelPosition;
+            revokedLevelLabelPosition = label->inline_ov004_0215f0c0_33();
+            revokedLevelLabelPosition.x = 0x5f000;
+            label->inline_ov004_0215f0c0_32(&revokedLevelLabelPosition);
         }
         label = FindMenuObjectById_ov023_021f6880(objectList, 0x7f);
         if (label != 0) {
-            Vector3i var29;
-            var29 = label->inline_ov004_0215f0c0_33();
-            var29.x = 0x68000;
-            label->inline_ov004_0215f0c0_32(&var29);
+            Vector3i revokedLevelPosition;
+            revokedLevelPosition = label->inline_ov004_0215f0c0_33();
+            revokedLevelPosition.x = 0x68000;
+            label->inline_ov004_0215f0c0_32(&revokedLevelPosition);
         }
 #else
         label = FindMenuObjectById_ov023_021f6880(objectList, 0x7f);
@@ -459,24 +459,24 @@ extern "C" ARM void UpdateAttributesHeader_ov004_0215f0c0(void* menu) {
 #if defined(jpn)
         label = FindMenuObjectById_ov023_021f6880(objectList, 0x7c);
         if (label != 0) {
-            Vector3i var31;
-            var31 = label->inline_ov004_0215f0c0_33();
-            var31.x = 0x46000;
-            label->inline_ov004_0215f0c0_32(&var31);
+            Vector3i unrevokedVocationPosition;
+            unrevokedVocationPosition = label->inline_ov004_0215f0c0_33();
+            unrevokedVocationPosition.x = 0x46000;
+            label->inline_ov004_0215f0c0_32(&unrevokedVocationPosition);
         }
         label = FindMenuObjectById_ov023_021f6880(objectList, 0x7d);
         if (label != 0) {
-            Vector3i var32;
-            var32 = label->inline_ov004_0215f0c0_33();
-            var32.x = 0x5c000;
-            label->inline_ov004_0215f0c0_32(&var32);
+            Vector3i unrevokedLevelLabelPosition;
+            unrevokedLevelLabelPosition = label->inline_ov004_0215f0c0_33();
+            unrevokedLevelLabelPosition.x = 0x5c000;
+            label->inline_ov004_0215f0c0_32(&unrevokedLevelLabelPosition);
         }
         label = FindMenuObjectById_ov023_021f6880(objectList, 0x7f);
         if (label != 0) {
-            Vector3i var33;
-            var33 = label->inline_ov004_0215f0c0_33();
-            var33.x = 0x65000;
-            label->inline_ov004_0215f0c0_32(&var33);
+            Vector3i unrevokedLevelPosition;
+            unrevokedLevelPosition = label->inline_ov004_0215f0c0_33();
+            unrevokedLevelPosition.x = 0x65000;
+            label->inline_ov004_0215f0c0_32(&unrevokedLevelPosition);
         }
 #else
         label = FindMenuObjectById_ov023_021f6880(objectList, 0x7f);

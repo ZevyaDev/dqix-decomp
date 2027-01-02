@@ -3,7 +3,7 @@
 
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
 extern "C" void* GetEventActorState_ov001_0215ab20(int);
-extern "C" int fix32_Atan2(int arg0, int arg1);
+extern "C" int fix32_Atan2(int y, int x);
 int fix32ReduceAngle0To2Pi(int angle);
 int fix32abs(int x);
 

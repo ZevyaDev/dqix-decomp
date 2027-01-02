@@ -12,14 +12,14 @@ extern "C" void ClearSpellResistanceBuff_02087df0(void* stats);
 
 // USA: ChangeSpellResistanceBuff_02087d78
 extern "C" ARM int ChangeSpellResistanceBuff_02087d78(struct Struct_02087d78* stats, int stages) {
-    int var0 = stats->spellResistanceBuff_5a_2_ + stages;
-    if (var0 > 2) var0 = 2;
-    if (var0 < -2) var0 = -2;
-    if (var0 == 0) {
+    int spellResistanceBuff = stats->spellResistanceBuff_5a_2_ + stages;
+    if (spellResistanceBuff > 2) spellResistanceBuff = 2;
+    if (spellResistanceBuff < -2) spellResistanceBuff = -2;
+    if (spellResistanceBuff == 0) {
         ClearSpellResistanceBuff_02087df0(stats);
         return 0;
     }
-    stats->spellResistanceBuff_5a_2_ = var0;
+    stats->spellResistanceBuff_5a_2_ = spellResistanceBuff;
     *((unsigned char*)stats + 0x74) = 5;
     *((unsigned char*)stats + 0x97) = 0;
     stats->statusFlags_14_ |= 0x10000;

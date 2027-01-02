@@ -6,7 +6,7 @@
 
 extern char gUpMarkAboveTagFormat_020eff93;
 extern "C" int func_020d2ff0(const char* string);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 
 // USA: AppendUpMarkAboveTag_02041ed8
 extern "C" ARM int AppendUpMarkAboveTag_02041ed8(char* buffer, int entryIndex, int isPressed, int distance) {

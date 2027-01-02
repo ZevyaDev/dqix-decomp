@@ -6,7 +6,7 @@ extern "C" void* __clear(void* arg0, int arg1);
 struct Struct_0201099c_3;
 
 extern "C" int GetTextWidth_020420e8(void* text, int font);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 
 extern const char gFirstEntryTagFormat_ov003_02180208;

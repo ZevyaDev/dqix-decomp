@@ -16,14 +16,14 @@ extern "C" ARM void RemoveBACTLoadTask_ov025_021eb084(struct Struct_ov025_021e27
         return;
     }
     int var0 = 0;
-    int var1 = 0;
-    for (int var2 = 0; var2 < arg0->loadTaskCount_582_; var2++) {
-        unsigned short var3 = arg0->loadTaskIds_584_[var2];
-        if (taskId == var3) {
+    int keptCount = 0;
+    for (int i = 0; i < arg0->loadTaskCount_582_; i++) {
+        unsigned short loadTaskId = arg0->loadTaskIds_584_[i];
+        if (taskId == loadTaskId) {
             var0 = 1;
         } else {
-            arg0->loadTaskIds_584_[var1] = var3;
-            var1++;
+            arg0->loadTaskIds_584_[keptCount] = loadTaskId;
+            keptCount++;
         }
     }
     if (var0) {

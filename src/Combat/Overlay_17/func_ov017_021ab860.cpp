@@ -25,7 +25,7 @@ enum { Enum_ov017_021ab860_1804 = 0x70c, Enum_ov017_021ab860_1788 = 0x6fc,
 
 extern "C" int GetResources_0200fb8c(int* gameState);
 extern "C" void* GetZone3D_02012fe4(void);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 extern "C" unsigned char* func_0205ec34(void);
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" int IsInGrotto_020117f0(GameState* arg0);

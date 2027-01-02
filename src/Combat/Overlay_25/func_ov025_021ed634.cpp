@@ -130,8 +130,8 @@ extern "C" unsigned char GetPartyOrder_020114ec(char*, void*);
 extern "C" void* func_ov017_021b8478(void* battleManager);
 extern "C" int IsPartyMemberInBattle_020a35e0(unsigned char* battleSetup, unsigned char partyMemberIndex);
 extern "C" char* GetBattleMessageString_ov000_0216fcfc(void* messageStrings, int messageId);
-extern "C" unsigned int strlen(const char* arg0);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" unsigned int strlen(const char* str);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 #if !defined(jpn)
 extern "C" void StartMessage_0204500c(void* window, char* text, int isDrawnOnBG, int arg3);
 #endif
@@ -177,14 +177,14 @@ extern "C" ARM void UpdateBattleMessageQueue_ov025_021ed634(Struct_ov025_021e9fc
     ClearMessageParams_02046380(messageWindow);
 #endif
 #if defined(jpn)
-    char var2[0x100];
+    char shownText[0x100];
     char formattedText[0x100];
     Struct_ov025_021ef020 damagedTargets;
     Struct_ov025_021ef020 noDamageTargets;
     Struct_ov025_021ef020 defeatedTargets;
-    char var3[0x40];
-    char var4[0x40];
-    char var5[0x24];
+    char actorName[0x40];
+    char targetName[0x40];
+    char pluralTargetName[0x24];
     char emptyText[1];
 #else
     char itemSingularText[0x80];
@@ -208,7 +208,7 @@ extern "C" ARM void UpdateBattleMessageQueue_ov025_021ed634(Struct_ov025_021e9fc
         Struct_ov025_021ed634* queuedResult = messageQueue->pResults_b0_[0];
         short serial = messageQueue->serials_60_[0];
 #if defined(jpn)
-        int var23 = messageQueue->actorIndices_40_[0];
+        int actorIndex = messageQueue->actorIndices_40_[0];
         int waitTime = messageQueue->waitTimes_80_[0];
 #else
         int waitTime = messageQueue->waitTimes_80_[0];
@@ -366,12 +366,12 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
         SetMessageName_02046504((char*)messageWindow, emptyText);
 #endif
 #if defined(jpn)
-        if (var23 < 0) {
-            if (actor != 0) var23 = actor->combatantIndex_20_;
+        if (actorIndex < 0) {
+            if (actor != 0) actorIndex = actor->combatantIndex_20_;
         }
-        if (var23 >= 0) {
-            if (func_ov025_021ed5a4(var23, var3)) SetMessageName_020464e8((char*)messageWindow, var3);
-            SetMessageActorIndex_020464dc(messageWindow, (signed char)var23);
+        if (actorIndex >= 0) {
+            if (func_ov025_021ed5a4(actorIndex, actorName)) SetMessageName_020464e8((char*)messageWindow, actorName);
+            SetMessageActorIndex_020464dc(messageWindow, (signed char)actorIndex);
         }
 
 #else
@@ -425,7 +425,7 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
 #endif
         } else {
 #if defined(jpn)
-            if (func_ov025_021ed5a4(targetIndex, var4)) SetMessageName_02046520(messageWindow, var4);
+            if (func_ov025_021ed5a4(targetIndex, targetName)) SetMessageName_02046520(messageWindow, targetName);
         }
 
 #else
@@ -473,28 +473,28 @@ SetMessageNumber_020465c0((MessageWindow_020465c0*)messageWindow, 0, amountTotal
 #endif
 #if defined(jpn)
         if (actor != 0) {
-            char* var71 = GetBattleUI_ov000_02160f08(GetBattleScene_ov000_02160130());
-            int var72 = actor->combatantIndex_20_;
-            char* var73;
-            if (inline_ov025_021ed634(var72)) {
-                for (int var74 = 0; var74 < 4; var74++) {
-                    if (*(int*)(var71 + 0x9a4 + var74 * 0x488) == var72) {
-                        var73 = var71 + 0x958 + var74 * 0x488;
+            char* battleUI = GetBattleUI_ov000_02160f08(GetBattleScene_ov000_02160130());
+            int actorCombatantIndex = actor->combatantIndex_20_;
+            char* panel;
+            if (inline_ov025_021ed634(actorCombatantIndex)) {
+                for (int i = 0; i < 4; i++) {
+                    if (*(int*)(battleUI + 0x9a4 + i * 0x488) == actorCombatantIndex) {
+                        panel = battleUI + 0x958 + i * 0x488;
                         goto found_entry;
                     }
                 }
             }
-            var73 = 0;
+            panel = 0;
 found_entry:
-            if (var73 != 0) {
-                void* var75 = GetPanelSpell_ov000_02171674(var73, *(signed char*)(var73 + 0x20));
-                void* var76 = GetPanelAbility_ov000_0217199c(var73, *(short*)(var73 + 0x1e));
+            if (panel != 0) {
+                void* spell = GetPanelSpell_ov000_02171674(panel, *(signed char*)(panel + 0x20));
+                void* ability = GetPanelAbility_ov000_0217199c(panel, *(short*)(panel + 0x1e));
                 if (*(signed char*)messageQueue->unknown_16c_ != 0) {
                     SetMessageName_02046504(messageWindow, messageQueue->unknown_16c_);
                     if (*(short*)((char*)messageQueue->pAction_164_ + 4) != 0)
                         SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, messageQueue->unknown_16c_);
-                } else if (var75 != 0) SetMessageName_02046504(messageWindow, *(char**)var75);
-                else if (var76 != 0) SetMessageName_02046504(messageWindow, *(char**)var76);
+                } else if (spell != 0) SetMessageName_02046504(messageWindow, *(char**)spell);
+                else if (ability != 0) SetMessageName_02046504(messageWindow, *(char**)ability);
             }
         }
 
@@ -528,9 +528,9 @@ found_entry:
 #if defined(jpn)
         if ((messageId == 9 && defeatedCount >= 2) || (messageId == 4 && noDamageCount >= 2) || (messageId == 7 && noDamageCount >= 2)
             || (actionData != 0 && actionData->effect_18_5_ == 1 && messageId == 0x1b && noDamageCount >= 2)) {
-            strcpy(var5, var4);
-            strcat(var5, data_ov025_021efbfc);
-            SetMessageName_02046520(messageWindow, var5);
+            strcpy(pluralTargetName, targetName);
+            strcat(pluralTargetName, data_ov025_021efbfc);
+            SetMessageName_02046520(messageWindow, pluralTargetName);
         }
 
 #else
@@ -561,7 +561,7 @@ found_entry:
         if (text == 0) return;
         if (strlen(text) == 0) return;
 #if defined(jpn)
-        __clear(var2, 0x100);
+        __clear(shownText, 0x100);
 #endif
         if (messageId == 0x205 || messageId == 0x1be || messageId == 0x1bf || messageId == 0x224 || messageId == 0x1c0 || messageId == 0x225 || messageId == 0x263
             || (unsigned int)(messageId - 0x266) <= 3) {
@@ -577,19 +577,19 @@ found_entry:
                 if (enemy != 0 && enemy->pMonsterBattleData_148_ != 0) COPY_FIELD(messageWindow, enemy->pMonsterBattleData_148_ + 0x2c);
             }
 #if defined(jpn)
-            func_020474a8(messageWindow, 0xc, formattedText, var2);
+            func_020474a8(messageWindow, 0xc, formattedText, shownText);
 #else
             StartMessage_0204500c(messageWindow, formattedText, 0, 0xe3);
 #endif
         } else {
 #if defined(jpn)
-            func_020474a8(messageWindow, 0xc, text, var2);
+            func_020474a8(messageWindow, 0xc, text, shownText);
 #else
             StartMessage_0204500c(messageWindow, text, 0, 0xe3);
 #endif
         }
 #if defined(jpn)
-        StartMessage_0204500c(messageWindow, var2, 0);
+        StartMessage_0204500c(messageWindow, shownText, 0);
         *(messageWindow + 0x17e1) = 0;
         *(int*)(messageWindow + 0x1730) = 0xc;
         *(int*)(messageWindow + 0x1734) = 0x12;

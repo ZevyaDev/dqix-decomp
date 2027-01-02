@@ -29,7 +29,7 @@ extern Type_ov002_0215bba8 gNullMemberFunctionPointer_020e6d5c;
 extern Struct_ov002_0216cb18 gLinkedRedrawActiveWindowIds_ov002_0216cb18[];
 extern Struct_ov002_0216cb18 gLinkedRedrawWindowIds_ov002_0216cb1c[];
 
-extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
+extern "C" void *memset(void *dst, int value, unsigned int length);
 extern "C" unsigned char *FindTextWindow_0205d81c(char *windowManager, unsigned char windowId);
 struct Struct_ov002_0215bba8_3;
 #if defined(jpn)

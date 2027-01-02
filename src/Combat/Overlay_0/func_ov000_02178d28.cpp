@@ -52,7 +52,7 @@ struct Struct_ov000_02184294 {
 struct MessageWindow_020465c0;
 
 extern "C" Struct_ov000_02184294* GetMessageWindow_020421a0(void);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
 extern "C" Struct_ov000_0215767c* GetPanelSpell_ov000_02171674(void*, int);
 extern "C" GameObject* GetPartyMemberBaseByIndex_0200ff1c(GameState* gameState, int index);
 extern "C" void GetActionDescription_020dd040(int actionId, char* buffer);

@@ -191,7 +191,7 @@ extern "C" void DespawnFieldMonster_ov017_021a23b0(void* gameResources, int fiel
 extern "C" unsigned char GetPartyOrder_020114ec(char* gameState, void* outPartyOrder);
 extern "C" void ResetBattleCamera_ov000_0216d370(void* camera, int resetRoll, int resetFieldOfView, int resetTurns);
 extern "C" void* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 #if !defined(jpn)
 extern "C" void StartMessage_0204500c(void* window, const char* text, int isDrawnOnBG, int arg3);
 #endif

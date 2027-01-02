@@ -15,7 +15,7 @@ extern "C" void SetNextTextWindowBGLayer_0205de24(struct TextWindowManager_0205d
                                                                         unsigned char bgIndex);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void OpenPartyListWindow_ov002_0215e900(char *arg0);
-extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
+extern "C" void *memset(void *dst, int value, unsigned int length);
 extern "C" void AppendActionListEntries_ov002_0215ece4(void *arg0, char *arg1, int arg2, int arg3, int arg4);
 extern "C" char *FindTextWindow_0205d81c(struct TextWindowManager_0205d81c *windowManager, int windowId);
 extern "C" void SetTextWindowPageArrows_ov002_0216574c(void *window, int hasPageArrows);

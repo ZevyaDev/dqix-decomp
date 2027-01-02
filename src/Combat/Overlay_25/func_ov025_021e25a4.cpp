@@ -12,16 +12,16 @@ extern Struct_ov025_021ef988 data_ov025_021ef988;
 
 // USA: QueueBACTFileLoad_ov025_021e25a4
 extern "C" ARM void QueueBACTFileLoad_ov025_021e25a4(char* path) {
-    char var0[0x50];
-    char var1[0x50];
-    int var2 = (int)BackgroundLoader::GetInstance();
+    char archivePath[0x50];
+    char entryName[0x50];
+    int backgroundLoader = (int)BackgroundLoader::GetInstance();
     if (!(data_ov025_021ef988.flags_1c_ & 0x2000)) {
-        ((BackgroundLoader*)((unsigned char*)var2))->AddFence();
+        ((BackgroundLoader*)((unsigned char*)backgroundLoader))->AddFence();
         data_ov025_021ef988.flags_1c_ |= 0x2000;
     }
-    if (ResolveCharaPackPath_ov025_021e24d0(path, var0, var1)) {
-        ((BackgroundLoader*)(var2))->QueueLoadFileInGP2((const char*)((int)var0), (const char*)((int)var1), (SafeAllocator*)(0));
+    if (ResolveCharaPackPath_ov025_021e24d0(path, archivePath, entryName)) {
+        ((BackgroundLoader*)(backgroundLoader))->QueueLoadFileInGP2((const char*)((int)archivePath), (const char*)((int)entryName), (SafeAllocator*)(0));
     } else {
-        ((BackgroundLoader*)(var2))->QueueLoadFile((const char*)((int)path), (SafeAllocator*)(0));
+        ((BackgroundLoader*)(backgroundLoader))->QueueLoadFile((const char*)((int)path), (SafeAllocator*)(0));
     }
 }

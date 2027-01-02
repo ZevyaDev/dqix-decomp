@@ -14,7 +14,7 @@ extern "C" int GetCursorIndex_0205d794(struct Struct_0205c570 *windowManager);
 extern "C" int IsCancelPressed_ov002_02161b48(char *menu, int isTouchCancelAllowed);
 extern "C" void *func_020d6c00(void);
 extern "C" void SetGlobalFlags_020466e4(unsigned int *globalFlags, unsigned int mask);
-extern "C" int GetInventoryItemByID(char *arg0, int arg1, int arg2);
+extern "C" int GetInventoryItemByID(char *menu, int heldItemIndex, int holderIndex);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
 extern "C" void OpenImportantItemsWindow_ov002_0215d864(char *menu);
 extern "C" void UpdatePageArrowTouch_ov002_02161b98(char *menu);

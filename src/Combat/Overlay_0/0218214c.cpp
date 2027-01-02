@@ -6,7 +6,7 @@
 
 struct Struct_02000c9c_8;
 extern "C" int func_0200fb08(Struct_02000c9c_8*);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 
 extern const char data_ov000_02184184[];
 extern const char gComboChainLevelTwoSpriteSuffix_ov000_02184186[];

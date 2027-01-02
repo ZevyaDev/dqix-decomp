@@ -245,10 +245,10 @@ extern "C" ARM int UpdateBattleEndResultMessagePhase_ov023_021eefd0(Struct_ov023
         if (battleManager != NULL)
             battleSetup = func_ov017_021b8478(battleManager);
 #if defined(jpn)
-        char var11[40];
+        char insertedText[40];
         if (battleSetup != NULL)
             scriptedBattleId = battleSetup->scriptedBattleId_c_;
-        __clear(var11, sizeof(var11));
+        __clear(insertedText, sizeof(insertedText));
         char text[80];
         switch (battleScene->unknown_5ab9_)
         {
@@ -256,69 +256,69 @@ extern "C" ARM int UpdateBattleEndResultMessagePhase_ov023_021eefd0(Struct_ov023
         {
             void* var12 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)monsterTable, (short)battleScene->resultMonsterId_58ca_);
             if (var12 != NULL)
-                strcpy(var11, *(const char**)var12);
-            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 1), var11);
+                strcpy(insertedText, *(const char**)var12);
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 1), insertedText);
             break;
         }
         case 1:
         {
             void* var13 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)monsterTable, (short)battleScene->resultMonsterId_58ca_);
             if (var13 != NULL)
-                sprintf(var11, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 5), *(const char**)var13);
-            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 1), var11);
+                sprintf(insertedText, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 5), *(const char**)var13);
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 1), insertedText);
             break;
         }
         case 2:
         {
             if (scriptedBattleId == 0x36 || scriptedBattleId == 0x43 || scriptedBattleId == 0x50)
-                strcpy(var11, data_ov023_021fd504);
+                strcpy(insertedText, data_ov023_021fd504);
             else
-                strcpy(var11, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 4));
-            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 1), var11);
+                strcpy(insertedText, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 4));
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 1), insertedText);
             break;
         }
         case 3:
         {
             void* var14 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)monsterTable, (short)battleScene->resultMonsterId_58ca_);
             if (var14 != NULL)
-                strcpy(var11, *(const char**)var14);
-            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 3), var11);
+                strcpy(insertedText, *(const char**)var14);
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 3), insertedText);
             break;
         }
         case 4:
         {
             void* var15 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)monsterTable, (short)battleScene->resultMonsterId_58ca_);
             if (var15 != NULL)
-                sprintf(var11, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 5), *(const char**)var15);
-            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 3), var11);
+                sprintf(insertedText, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 5), *(const char**)var15);
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 3), insertedText);
             break;
         }
         case 5:
         {
-            strcpy(var11, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 4));
-            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 3), var11);
+            strcpy(insertedText, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 4));
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 3), insertedText);
             break;
         }
         case 6:
         {
             void* var16 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)monsterTable, (short)battleScene->resultMonsterId_58ca_);
             if (var16 != NULL)
-                strcpy(var11, *(const char**)var16);
-            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 2), var11);
+                strcpy(insertedText, *(const char**)var16);
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 2), insertedText);
             break;
         }
         case 7:
         {
             void* var17 = FindMonsterData_0206f4f0((Struct_0206f01c_2*)monsterTable, (short)battleScene->resultMonsterId_58ca_);
             if (var17 != NULL)
-                sprintf(var11, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 5), *(const char**)var17);
-            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 2), var11);
+                sprintf(insertedText, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 5), *(const char**)var17);
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 2), insertedText);
             break;
         }
         case 8:
         {
-            strcpy(var11, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 4));
-            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 2), var11);
+            strcpy(insertedText, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 4));
+            sprintf(text, FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 2), insertedText);
             break;
         }
         }

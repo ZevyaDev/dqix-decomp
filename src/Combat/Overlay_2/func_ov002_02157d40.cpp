@@ -110,9 +110,9 @@ extern "C" void InitMemberNoun_020e4c74(void*, GameObject*);
 extern "C" void InitPartyMemberNoun_020e4bf4(void* noun, int partyMemberIndex);
 extern "C" int HasEnoughMP_02048448(struct Struct_ov002_02157d40_3* member, int mpCost);
 
-extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" void* memcpy(void* dst, const void* src, unsigned int length);
+extern "C" void* memset(void* dst, int value, unsigned int length);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 
 extern "C" int GetResources_0200fb8c(int* gameState);
 

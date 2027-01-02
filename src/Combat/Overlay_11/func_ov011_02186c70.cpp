@@ -18,11 +18,11 @@ extern "C" void* ClearMenuGridCells_ov023_021f9c0c(struct Struct_ov004_021698f4*
 
 // USA: ClearCurrentMenuGridCells_ov011_02186c70
 extern "C" ARM int ClearCurrentMenuGridCells_ov011_02186c70(struct ScriptValue_ov011_02184c30* params) {
-    int var0 = func_ov011_02184c30(params);
-    void* var1 = GetCurrentMenu_ov017_021b2164();
-    void* var2 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(var1), var0);
-    if (var2 == 0) return 0;
-    if (func_ov023_021f6f10(var2) != 7) return 0;
-    ClearMenuGridCells_ov023_021f9c0c((struct Struct_ov004_021698f4*)var2);
+    int gridId = func_ov011_02184c30(params);
+    void* menu = GetCurrentMenu_ov017_021b2164();
+    void* grid = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), gridId);
+    if (grid == 0) return 0;
+    if (func_ov023_021f6f10(grid) != 7) return 0;
+    ClearMenuGridCells_ov023_021f9c0c((struct Struct_ov004_021698f4*)grid);
     return 1;
 }

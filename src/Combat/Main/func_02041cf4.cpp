@@ -5,7 +5,7 @@
 #endif
 
 extern "C" int func_020d2ff0(const char* string);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" const char gHorizontalSegmentTagFormat_020eff1b[];
 
 // USA: AppendHorizontalLineSegmentTag_02041cf4

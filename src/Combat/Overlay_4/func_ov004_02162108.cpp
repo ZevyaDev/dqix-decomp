@@ -60,7 +60,7 @@ public:
 
 struct StringList_02072a68_2;
 
-extern "C" void memset(void* arg0, int arg1, int arg2);
+extern "C" void memset(void* dst, int value, int length);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void* menu);
 extern "C" Struct_ov004_02162108_2* FindMenuObject_ov004_0215e47c(void* menu, int id);

@@ -34,7 +34,7 @@ extern "C" void func_0202ae18(void);
 extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" void SeedBattleRandom_ov000_0215faa4(struct Random* random, unsigned int stateHi, unsigned int stateLo);
 extern "C" void SetPartyBattleCommandsFromPanels_ov000_02169850(void* battleScene);
-extern "C" void ProcessCombatTurn(void* arg0, void* arg1);
+extern "C" void ProcessCombatTurn(void* battle, void* allocator);
 extern "C" void EndBattleRound_ov000_0215e6e8(void* battle);
 extern "C" void ClearBattleSceneFlags_ov000_02160fbc(void* battleScene, int flags);
 extern "C" void QueueActionDisplayLoad_ov000_02160e48(void* battleScene);

@@ -15,7 +15,7 @@ struct Struct_ov023_021db45c;
 
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" int PrepareItemInfoPanelTextWindow_ov023_021ddc34(void* textWindow, short tileX, short tileY, short width, short height);
-extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
+extern "C" void* memcpy(void* dst, const void* src, unsigned int length);
 extern "C" void* func_0205ec34();
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" int HasVocationSkillForEquipmentType_020dd19c(unsigned int vocation, int equipmentType);
@@ -151,7 +151,7 @@ struct Struct_ov023_021db45c;
 
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" int PrepareItemInfoPanelTextWindow_ov023_021ddc34(void* textWindow, short tileX, short tileY, short width, short height);
-extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
+extern "C" void* memcpy(void* dst, const void* src, unsigned int length);
 extern "C" void* func_0205ec34();
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" int HasVocationSkillForEquipmentType_020dd19c(unsigned int vocation, int equipmentType);

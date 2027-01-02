@@ -28,62 +28,62 @@ extern "C" int FindMessageGlyphSlot_02045c00(Struct_020469b0_3*, void*, int);
 extern "C" unsigned short func_02046530(Struct_020469b0_3*, void*, int, int);
 
 // JPN: ConvertTextToMessageGlyphs_02045d14
-extern "C" ARM unsigned short ConvertTextToMessageGlyphs_02045d14(Struct_020469b0_3* arg0, const char* arg1, unsigned short* arg2, int arg3) {
-    unsigned short var0;
-    int var1;
-    int var2;
-    Struct_020469b0_2* var9;
-    Struct_020469b0 var3;
-    if (arg1 == 0 || arg2 == 0) return 0;
-    __clear(var3.unknown_2_, sizeof(var3.unknown_2_));
-    func_02044f68(arg0, arg1, var3.unknown_2_);
-    var0 = 0;
-    var1 = 0;
-    var2 = 0;
-    if (arg0->unknown_1c4c_) ((TextureArena*)(arg0->unknown_1c4c_))->Restore();
+extern "C" ARM unsigned short ConvertTextToMessageGlyphs_02045d14(Struct_020469b0_3* window, const char* text, unsigned short* glyphCodes, int font) {
+    unsigned short codeCount;
+    int textOffset;
+    int codeIndex;
+    Struct_020469b0_2* glyphSlotCounter;
+    Struct_020469b0 codedText;
+    if (text == 0 || glyphCodes == 0) return 0;
+    __clear(codedText.unknown_2_, sizeof(codedText.unknown_2_));
+    func_02044f68(window, text, codedText.unknown_2_);
+    codeCount = 0;
+    textOffset = 0;
+    codeIndex = 0;
+    if (window->unknown_1c4c_) ((TextureArena*)(window->unknown_1c4c_))->Restore();
     while (1) {
-        if (var2 > 0 && arg2[var2 - 1] == 0xff01) break;
-        memcpy(&var3.unknown_0_, var3.unknown_2_ + var1, 2);
-        if ((var3.unknown_0_ & 0xff00) == 0xff00) {
-            arg2[var2] = var3.unknown_0_;
-            ++var0;
-            var1 += 2;
-            ++var2;
-            if ((var3.unknown_0_ == 0xff22) | (var3.unknown_0_ == 0xff23) | (var3.unknown_0_ == 0xff25) | (var3.unknown_0_ == 0xff26)) {
-                memcpy(arg2 + var2, var3.unknown_2_ + var1, 2);
-                var1 += 2;
-                ++var2;
-                ++var0;
-            } else if ((var3.unknown_0_ == 0xff24) | (var3.unknown_0_ == 0xff27)) {
-                memcpy(arg2 + var2, var3.unknown_2_ + var1, 4);
-                var1 += 4;
-                var2 += 2;
-                var0 += 2;
+        if (codeIndex > 0 && glyphCodes[codeIndex - 1] == 0xff01) break;
+        memcpy(&codedText.unknown_0_, codedText.unknown_2_ + textOffset, 2);
+        if ((codedText.unknown_0_ & 0xff00) == 0xff00) {
+            glyphCodes[codeIndex] = codedText.unknown_0_;
+            ++codeCount;
+            textOffset += 2;
+            ++codeIndex;
+            if ((codedText.unknown_0_ == 0xff22) | (codedText.unknown_0_ == 0xff23) | (codedText.unknown_0_ == 0xff25) | (codedText.unknown_0_ == 0xff26)) {
+                memcpy(glyphCodes + codeIndex, codedText.unknown_2_ + textOffset, 2);
+                textOffset += 2;
+                ++codeIndex;
+                ++codeCount;
+            } else if ((codedText.unknown_0_ == 0xff24) | (codedText.unknown_0_ == 0xff27)) {
+                memcpy(glyphCodes + codeIndex, codedText.unknown_2_ + textOffset, 4);
+                textOffset += 4;
+                codeIndex += 2;
+                codeCount += 2;
             }
         } else {
-            int var4 = func_02043014(arg3, var3.unknown_2_ + var1);
-            if (var4 != -1) {
-                int var5 = FindMessageGlyphSlot_02045c00(arg0, var3.unknown_2_ + var1, arg3);
-                if (var5 == -1) {
-                    arg2[var2] = func_02046530(arg0, var3.unknown_2_ + var1, var4, arg3);
-                    var9 = arg0->inline_020469b0();
-                    ++var9->unknown_800_;
-                    var9->unknown_800_ &= 0x7f;
+            int glyphIndex = func_02043014(font, codedText.unknown_2_ + textOffset);
+            if (glyphIndex != -1) {
+                int foundSlot = FindMessageGlyphSlot_02045c00(window, codedText.unknown_2_ + textOffset, font);
+                if (foundSlot == -1) {
+                    glyphCodes[codeIndex] = func_02046530(window, codedText.unknown_2_ + textOffset, glyphIndex, font);
+                    glyphSlotCounter = window->inline_020469b0();
+                    ++glyphSlotCounter->unknown_800_;
+                    glyphSlotCounter->unknown_800_ &= 0x7f;
                 } else {
-                    unsigned short var6 = var5;
-                    arg2[var2] = var6;
-                    if (arg0->unknown_1688_[var6] < 0xff) ++arg0->unknown_1688_[var6];
+                    unsigned short slot = foundSlot;
+                    glyphCodes[codeIndex] = slot;
+                    if (window->unknown_1688_[slot] < 0xff) ++window->unknown_1688_[slot];
                 }
             } else {
-                arg2[var2] = 0xff19;
+                glyphCodes[codeIndex] = 0xff19;
             }
-            var1 += 2;
-            ++var2;
-            ++var0;
+            textOffset += 2;
+            ++codeIndex;
+            ++codeCount;
         }
     }
-    if (arg0->unknown_1c4c_) ((TextureArena*)(arg0->unknown_1c4c_))->Save();
-    return var0;
+    if (window->unknown_1c4c_) ((TextureArena*)(window->unknown_1c4c_))->Save();
+    return codeCount;
 }
 
 struct Struct_02046c78 {

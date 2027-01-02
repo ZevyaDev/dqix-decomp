@@ -3,57 +3,57 @@
 
 // KEEP-NAME: the ROM symbol here is the mangled C++ name, not a func_ tag.
 // USA: func_020c15a4
-extern "C" ARM void Mat3x3_Multiply(const Matrix3x3* arg0, const Matrix3x3* arg1, Matrix3x3* arg2)
+extern "C" ARM void Mat3x3_Multiply(const Matrix3x3* inA, const Matrix3x3* inB, Matrix3x3* out)
 {
-    Matrix3x3 var0;
-    Matrix3x3* var1;
-    register long var2, var3, var4, var5, var6, var7;
+    Matrix3x3 temporary;
+    Matrix3x3* destination;
+    register long rowX, rowY, rowZ, columnX, columnY, columnZ;
 
-    if (arg2 == arg1)
+    if (out == inB)
     {
-        var1 = &var0;
+        destination = &temporary;
     }
     else
     {
-        var1 = arg2;
+        destination = out;
     }
 
-    var2 = arg0->rows[0].x;
-    var3 = arg0->rows[0].y;
-    var4 = arg0->rows[0].z;
+    rowX = inA->rows[0].x;
+    rowY = inA->rows[0].y;
+    rowZ = inA->rows[0].z;
 
-    var1->rows[0].x = (long)(((int64_t)var2 * arg1->rows[0].x + (int64_t)var3 * arg1->rows[1].x + (int64_t)var4 * arg1->rows[2].x) >> 12);
-    var1->rows[0].y = (long)(((int64_t)var2 * arg1->rows[0].y + (int64_t)var3 * arg1->rows[1].y + (int64_t)var4 * arg1->rows[2].y) >> 12);
+    destination->rows[0].x = (long)(((int64_t)rowX * inB->rows[0].x + (int64_t)rowY * inB->rows[1].x + (int64_t)rowZ * inB->rows[2].x) >> 12);
+    destination->rows[0].y = (long)(((int64_t)rowX * inB->rows[0].y + (int64_t)rowY * inB->rows[1].y + (int64_t)rowZ * inB->rows[2].y) >> 12);
 
-    var5 = arg1->rows[0].z;
-    var6 = arg1->rows[1].z;
-    var7 = arg1->rows[2].z;
+    columnX = inB->rows[0].z;
+    columnY = inB->rows[1].z;
+    columnZ = inB->rows[2].z;
 
-    var1->rows[0].z = (long)(((int64_t)var2 * var5 + (int64_t)var3 * var6 + (int64_t)var4 * var7) >> 12);
+    destination->rows[0].z = (long)(((int64_t)rowX * columnX + (int64_t)rowY * columnY + (int64_t)rowZ * columnZ) >> 12);
 
-    var2 = arg0->rows[1].x;
-    var3 = arg0->rows[1].y;
-    var4 = arg0->rows[1].z;
+    rowX = inA->rows[1].x;
+    rowY = inA->rows[1].y;
+    rowZ = inA->rows[1].z;
 
-    var1->rows[1].z = (long)(((int64_t)var2 * var5 + (int64_t)var3 * var6 + (int64_t)var4 * var7) >> 12);
-    var1->rows[1].y = (long)(((int64_t)var2 * arg1->rows[0].y + (int64_t)var3 * arg1->rows[1].y + (int64_t)var4 * arg1->rows[2].y) >> 12);
+    destination->rows[1].z = (long)(((int64_t)rowX * columnX + (int64_t)rowY * columnY + (int64_t)rowZ * columnZ) >> 12);
+    destination->rows[1].y = (long)(((int64_t)rowX * inB->rows[0].y + (int64_t)rowY * inB->rows[1].y + (int64_t)rowZ * inB->rows[2].y) >> 12);
 
-    var5 = arg1->rows[0].x;
-    var6 = arg1->rows[1].x;
-    var7 = arg1->rows[2].x;
+    columnX = inB->rows[0].x;
+    columnY = inB->rows[1].x;
+    columnZ = inB->rows[2].x;
 
-    var1->rows[1].x = (long)(((int64_t)var2 * var5 + (int64_t)var3 * var6 + (int64_t)var4 * var7) >> 12);
+    destination->rows[1].x = (long)(((int64_t)rowX * columnX + (int64_t)rowY * columnY + (int64_t)rowZ * columnZ) >> 12);
 
-    var2 = arg0->rows[2].x;
-    var3 = arg0->rows[2].y;
-    var4 = arg0->rows[2].z;
+    rowX = inA->rows[2].x;
+    rowY = inA->rows[2].y;
+    rowZ = inA->rows[2].z;
 
-    var1->rows[2].x = (long)(((int64_t)var2 * var5 + (int64_t)var3 * var6 + (int64_t)var4 * var7) >> 12);
-    var1->rows[2].y = (long)(((int64_t)var2 * arg1->rows[0].y + (int64_t)var3 * arg1->rows[1].y + (int64_t)var4 * arg1->rows[2].y) >> 12);
-    var1->rows[2].z = (long)(((int64_t)var2 * arg1->rows[0].z + (int64_t)var3 * arg1->rows[1].z + (int64_t)var4 * arg1->rows[2].z) >> 12);
+    destination->rows[2].x = (long)(((int64_t)rowX * columnX + (int64_t)rowY * columnY + (int64_t)rowZ * columnZ) >> 12);
+    destination->rows[2].y = (long)(((int64_t)rowX * inB->rows[0].y + (int64_t)rowY * inB->rows[1].y + (int64_t)rowZ * inB->rows[2].y) >> 12);
+    destination->rows[2].z = (long)(((int64_t)rowX * inB->rows[0].z + (int64_t)rowY * inB->rows[1].z + (int64_t)rowZ * inB->rows[2].z) >> 12);
 
-    if (var1 == &var0)
+    if (destination == &temporary)
     {
-        *arg2 = var0;
+        *out = temporary;
     }
 }

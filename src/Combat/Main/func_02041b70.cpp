@@ -6,7 +6,7 @@
 
 
 extern "C" int func_020d2ff0(const char* string);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern const char gEntryTagFormat_020efeb3;
 
 // USA: AppendMenuEntry_02041b70

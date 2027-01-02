@@ -35,8 +35,8 @@
 #endif
 
 
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" void* memset(void* dst, int value, unsigned int length);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" void* __clear(void* arg0, int arg1);
 
 extern const char gClearAccoladeScriptPath_ov008_0218b3e4[];
@@ -373,11 +373,11 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
         if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00()) != 0) {
 #if defined(jpn)
             battleRecords->unknown_14_.Reset();
-            void* var15 = battleRecords->unknown_14_.Allocate(0x2000);
-            unsigned int var16;
-            LoadFileIntoMemory(gBattleRecordsStringPath_ov008_jpn_0218c0bc, var15, &var16);
+            void* stringData = battleRecords->unknown_14_.Allocate(0x2000);
+            unsigned int stringDataLength;
+            LoadFileIntoMemory(gBattleRecordsStringPath_ov008_jpn_0218c0bc, stringData, &stringDataLength);
             battleRecords->stringAllocator_28_.Reset();
-            ((StringList*)(battleRecords->stringList_a0_))->LoadFromMemory((SafeAllocator*)(&battleRecords->stringAllocator_28_), (const void*)(var15), var16);
+            ((StringList*)(battleRecords->stringList_a0_))->LoadFromMemory((SafeAllocator*)(&battleRecords->stringAllocator_28_), (const void*)(stringData), stringDataLength);
             battleRecords->unknown_14_.Reset();
 #else
             BackgroundLoader::AddLockGlobal();
@@ -558,8 +558,8 @@ extern "C" ARM void OpenBattleRecords_ov008_02184a4c(Struct_ov008_02184a4c_12* b
                 }
                 Struct_ov008_02184a4c_11* protagonist = (Struct_ov008_02184a4c_11*)GameState::GetInstance()->GetProtagonist();
 #if defined(jpn)
-                int var49 = protagonist->inline_ov008_02184a4c_7();
-                GetStringFromNAT(battleRecords->pDisplayEntry_b0c_->name_c_, gProfileTitlePathFormat_ov008_jpn_0218c0d5, accoladeIds[0], var49, 1);
+                int gender = protagonist->inline_ov008_02184a4c_7();
+                GetStringFromNAT(battleRecords->pDisplayEntry_b0c_->name_c_, gProfileTitlePathFormat_ov008_jpn_0218c0d5, accoladeIds[0], gender, 1);
 #else
                 BackgroundLoader::AddLockGlobal();
                 unsigned int natLength = 0;

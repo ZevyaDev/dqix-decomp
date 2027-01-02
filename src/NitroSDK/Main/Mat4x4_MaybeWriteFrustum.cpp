@@ -12,40 +12,40 @@ static inline void inline_020c28a0(uint64_t arg0, unsigned long arg1)
 
 // KEEP-NAME: the ROM symbol here is the mangled C++ name, not a func_ tag.
 // USA: func_020c28a0
-extern "C" ARM void Mat4x4_MaybeWriteFrustum(fix32_t arg0, fix32_t arg1, fix32_t arg2, fix32_t arg3, fix32_t arg4,
-                                             fix32_t arg5, Matrix4x4* arg6)
+extern "C" ARM void Mat4x4_MaybeWriteFrustum(fix32_t halfAngleSine, fix32_t halfAngleCosine, fix32_t aspectRatio, fix32_t nearPlane, fix32_t farPlane,
+                                             fix32_t matrixScale, Matrix4x4* out)
 {
-    long var0;
-    int64_t var1;
+    long halfAngleCotangent;
+    int64_t inverseDepth;
 
-    var0 = fix32_Divide(arg1, arg0);
-    inline_020c28a0((uint64_t)0x1000 << 32, arg3 - arg4);
-    if (arg5 != 0x1000)
+    halfAngleCotangent = fix32_Divide(halfAngleCosine, halfAngleSine);
+    inline_020c28a0((uint64_t)0x1000 << 32, nearPlane - farPlane);
+    if (matrixScale != 0x1000)
     {
-        var0 = (var0 * arg5) / 0x1000;
+        halfAngleCotangent = (halfAngleCotangent * matrixScale) / 0x1000;
     }
 
-    arg6->entries[1] = 0;
-    arg6->entries[2] = 0;
-    arg6->entries[3] = 0;
-    arg6->entries[4] = 0;
-    arg6->entries[5] = var0;
-    arg6->entries[6] = 0;
-    arg6->entries[7] = 0;
-    arg6->entries[8] = 0;
-    arg6->entries[9] = 0;
-    arg6->entries[11] = -arg5;
-    arg6->entries[12] = 0;
-    arg6->entries[13] = 0;
-    arg6->entries[15] = 0;
+    out->entries[1] = 0;
+    out->entries[2] = 0;
+    out->entries[3] = 0;
+    out->entries[4] = 0;
+    out->entries[5] = halfAngleCotangent;
+    out->entries[6] = 0;
+    out->entries[7] = 0;
+    out->entries[8] = 0;
+    out->entries[9] = 0;
+    out->entries[11] = -matrixScale;
+    out->entries[12] = 0;
+    out->entries[13] = 0;
+    out->entries[15] = 0;
 
-    var1 = GetHardwareDividerResult();
-    inline_020c28a0((uint64_t)var0 << 32, arg2);
-    if (arg5 != 0x1000)
+    inverseDepth = GetHardwareDividerResult();
+    inline_020c28a0((uint64_t)halfAngleCotangent << 32, aspectRatio);
+    if (matrixScale != 0x1000)
     {
-        var1 = (var1 * arg5) / 0x1000;
+        inverseDepth = (inverseDepth * matrixScale) / 0x1000;
     }
-    arg6->entries[10] = (long)(((arg4 + arg3) * var1 + 0x80000000LL) >> 32);
-    arg6->entries[14] = (long)(((long)(((int64_t)(arg3 << 1) * arg4 + 0x800) >> 12) * var1 + 0x80000000LL) >> 32);
-    arg6->entries[0] = fix32_GetDivisionResult();
+    out->entries[10] = (long)(((farPlane + nearPlane) * inverseDepth + 0x80000000LL) >> 32);
+    out->entries[14] = (long)(((long)(((int64_t)(nearPlane << 1) * farPlane + 0x800) >> 12) * inverseDepth + 0x80000000LL) >> 32);
+    out->entries[0] = fix32_GetDivisionResult();
 }

@@ -9,7 +9,7 @@
 #endif
 
 #if defined(jpn)
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" void func_020d7e10(void* arg0, void* arg1, int arg2, int arg3, unsigned char arg4);
 extern "C" char data_ov017_021d70e0[];
 extern "C" char data_ov017_021d7108[];

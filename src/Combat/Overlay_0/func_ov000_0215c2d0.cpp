@@ -51,8 +51,8 @@ extern "C" Struct_ov000_0215767c_8* GetNextActionActor_ov000_0215e918(void* batt
 extern "C" Struct_ov000_0215767c_9* GetNextActionTarget_ov000_0215e938(void* battle);
 extern "C" void InitBattleAction_ov000_02160030(void* action);
 extern "C" void InitActionTarget_ov000_02157cdc(void* target);
-extern "C" void* memset(void* arg0, int arg1, unsigned int arg2);
-extern "C" void* memcpy(void* arg0, const void* arg1, unsigned int arg2);
+extern "C" void* memset(void* dst, int value, unsigned int length);
+extern "C" void* memcpy(void* dst, const void* src, unsigned int length);
 struct ActionActor_ov000_0215767c_6;
 struct BattleAction_ov000_0215767c_7;
 extern "C" void AppendActionActor_ov000_02160068(BattleAction_ov000_0215767c_7*, ActionActor_ov000_0215767c_6*);

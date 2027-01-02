@@ -26,23 +26,23 @@ extern "C" int IsConditionMet_0205faf4(void*, struct Struct_02064490_3*, void*);
 
 // USA: FindMatchingTrigger_02064490
 extern "C" ARM struct Struct_02064490* FindMatchingTrigger_02064490(struct Struct_02064490_2* flagManager, int triggerType, void* triggerResult) {
-    struct Struct_02064490* var0;
-    for (var0 = flagManager->pTriggers_47c_; var0 != NULL; var0 = var0->pNextType_14_) {
-        if (var0->triggerType_6_ == triggerType) break;
+    struct Struct_02064490* trigger;
+    for (trigger = flagManager->pTriggers_47c_; trigger != NULL; trigger = trigger->pNextType_14_) {
+        if (trigger->triggerType_6_ == triggerType) break;
     }
-    if (var0 == NULL) return NULL;
+    if (trigger == NULL) return NULL;
     flagManager->unknown_492_ = 0;
     int var1 = 1;
-    struct Struct_02064490_3* var2;
-    for (; var0 != NULL; var0 = var0->pNextSameType_10_) {
-        for (var2 = var0->pConditions_8_; var2 != NULL; var2 = var2->pNext_c_) {
-            if (IsConditionMet_0205faf4(flagManager, var2, triggerResult) == 0) {
+    struct Struct_02064490_3* condition;
+    for (; trigger != NULL; trigger = trigger->pNextSameType_10_) {
+        for (condition = trigger->pConditions_8_; condition != NULL; condition = condition->pNext_c_) {
+            if (IsConditionMet_0205faf4(flagManager, condition, triggerResult) == 0) {
                 var1 = 0;
                 break;
             }
             var1 = 1;
         }
-        if (var1) return var0;
+        if (var1) return trigger;
     }
     return NULL;
 }

@@ -43,7 +43,7 @@ extern "C" int FindGuestRecordsBySuiteNumber_020984dc(struct Struct_02064e88_2*,
 extern "C" void* FindNPCPlacement_0206db20(void*, int);
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void func_02042764(struct Struct_02064e88_2* arg0, void* arg1, int arg2);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 
 extern char gMaleGuardianGuestSpriteName_020f0618[];
 extern char gMaleWarriorGuestSpriteName_020f061e[];

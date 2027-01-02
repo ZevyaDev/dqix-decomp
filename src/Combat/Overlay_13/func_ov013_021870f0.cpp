@@ -128,9 +128,9 @@ extern "C" ARM bool LoadSkillEntriesPanel_ov013_021870f0(Struct_ov013_021870f0_6
     if (panel->loadStep_66_ == 0)
     {
 #if defined(jpn)
-        FontLoader_0208cb08* var3 = GetFontLoader_02094a00();
-        ClearLoadedFontSetForSize_02094b3c(var3, 10);
-        RequestSingleFontLoad_02094b30(var3, 0x68, 0);
+        FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+        ClearLoadedFontSetForSize_02094b3c(fontLoader, 10);
+        RequestSingleFontLoad_02094b30(fontLoader, 0x68, 0);
 #else
         SafeAllocator* panelAllocators = panel->pAllocators_0_;
         panelAllocators[4].Reset();

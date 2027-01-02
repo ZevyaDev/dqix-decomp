@@ -2,7 +2,7 @@
 
 extern "C" int ParseFirstNumber_02068200(signed char* arg0);
 extern "C" int GetNumberTextWidthForFont_02042658(void* font, int number);
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 
 extern char gLeftAlignedValueFormat_020f08df;
 extern char gRightAlignedValueFormat_020f08e8;

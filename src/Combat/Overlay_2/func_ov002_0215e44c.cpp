@@ -5,7 +5,7 @@ struct Struct_ov002_0216c9fb {
     signed char unknown_0_[4];
 };
 
-extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
+extern "C" void *memset(void *dst, int value, unsigned int length);
 extern "C" void *GetParty_02010828(GameState *gameState);
 extern "C" void GetExistingPartyOrder_020dc4d0(signed char *outPartyOrder, signed char *outCount);
 extern "C" void SetNextTextWindow_ov002_0215be00(void *menu, int windowId, int x, int y);

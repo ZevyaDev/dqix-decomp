@@ -7,7 +7,7 @@
 
 extern char gTalkTagFormat_020effec;
 
-extern "C" int sprintf(char* arg0, const char* arg1, ...);
+extern "C" int sprintf(char* buffer, const char* format, ...);
 extern "C" ARM int func_020d2ff0(const char* string);
 
 // USA: AppendTalkTag_02041fe8
