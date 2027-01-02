@@ -18,49 +18,49 @@ struct Struct_ov024_021dd278_7 {char unknown_0_[4];Struct_ov024_021dd278_5 idWor
 struct Struct_ov024_021dd278 {unsigned int unknown_0_0_:20;unsigned int magicalMending_2_4_:10;unsigned int unknown_3_6_:2;};
 struct Struct_ov024_021dd278_2 {char unknown_0_[0x10];Struct_ov024_021dd278 unknown_10_;char unknown_14_[0x26];unsigned char unknown_3a_;unsigned char unknown_3b_0_:1;unsigned char unknown_3b_1_:7;};
 static inline int inline_ov000_021537b8(int arg0){return arg0>=0 && arg0<=3;}
-// USA: func_ov024_021dd278
-extern "C" ARM void* func_ov024_021dd278(Struct_ov024_021dd278_4* arg0,int arg1,int arg2,Struct_ov024_021dd278_7* arg3,int arg4,int arg5,unsigned char arg6){
-    GameObject* var0=GetCombatantByID((int)arg0->pBattle_10_,arg1);
-    if(!var0)return 0;
-    GameObject* var1=GetCombatantByID((int)arg0->pBattle_10_,arg2);
-    if(!var1)return 0;
-    int var2=0;
-    if(IsDead_02010088((Struct_02010088*)var1))var2=1;
-    unsigned short var3=arg3->idWord_4_.id_0_0_;
-    union {struct{int unknown_0_;int unknown_4_;};unsigned long long unknown1_0_;} var4;
-    var4.unknown_0_=0;var4.unknown_4_=0;
-    unsigned short var5;
-    if(arg6 && var2){
-        float var6=1.0f;
-        switch(var3){
-        case 0x27:var6=0.5f;break;
+// USA: ApplyReviveEffect_ov024_021dd278
+extern "C" ARM void* ApplyReviveEffect_ov024_021dd278(Struct_ov024_021dd278_4* actionRunner,int actorIndex,int targetIndex,Struct_ov024_021dd278_7* actionData,int amount,int arg5,unsigned char isHit){
+    GameObject* actor=GetCombatantByID((int)actionRunner->pBattle_10_,actorIndex);
+    if(!actor)return 0;
+    GameObject* target=GetCombatantByID((int)actionRunner->pBattle_10_,targetIndex);
+    if(!target)return 0;
+    int isTargetDead=0;
+    if(IsDead_02010088((Struct_02010088*)target))isTargetDead=1;
+    unsigned short actionId=actionData->idWord_4_.id_0_0_;
+    union {struct{int unknown_0_;int unknown_4_;};unsigned long long unknown1_0_;} resultFlags;
+    resultFlags.unknown_0_=0;resultFlags.unknown_4_=0;
+    unsigned short messageId;
+    if(isHit && isTargetDead){
+        float hpRatio=1.0f;
+        switch(actionId){
+        case 0x27:hpRatio=0.5f;break;
         case 0x26:
         case 0x54:
-            if(inline_ov000_021537b8(arg1)){
-                unsigned short var7=((Struct_ov024_021dd278_2*)var0->currentStats_)->unknown_10_.magicalMending_2_4_;
-                if(var7<=arg3->idWord_4_.minScalingStat_1_4_)var6=0.25f;
-                else if(var7>=arg3->idWord_4_.maxScalingStat_2_6_)var6=0.5f;
-                else var6=(25.0f+(float)(int)((25.0f/(arg3->idWord_4_.maxScalingStat_2_6_-arg3->idWord_4_.minScalingStat_1_4_))*(var7-arg3->idWord_4_.minScalingStat_1_4_)))/100.0f;
-            }else var6=0.5f;
+            if(inline_ov000_021537b8(actorIndex)){
+                unsigned short magicalMending=((Struct_ov024_021dd278_2*)actor->currentStats_)->unknown_10_.magicalMending_2_4_;
+                if(magicalMending<=actionData->idWord_4_.minScalingStat_1_4_)hpRatio=0.25f;
+                else if(magicalMending>=actionData->idWord_4_.maxScalingStat_2_6_)hpRatio=0.5f;
+                else hpRatio=(25.0f+(float)(int)((25.0f/(actionData->idWord_4_.maxScalingStat_2_6_-actionData->idWord_4_.minScalingStat_1_4_))*(magicalMending-actionData->idWord_4_.minScalingStat_1_4_)))/100.0f;
+            }else hpRatio=0.5f;
             break;
         }
-        short var8=(int)(var6*(float)(unsigned int)var1->currentStats_->primaryStats.maxHP);
-        ReviveWithHP_0208902c((unsigned char*)var1->currentStats_, var8);
-        SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_,&var4,3);
-        ((Struct_ov024_021dd278_2*)var1->currentStats_)->unknown_3b_0_=1;
-        if(inline_ov000_021537b8(arg2)){
-            GameObject* var9=GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(),arg2);
-            if(var9)((Struct_ov024_021dd278_2*)var9->currentStats_)->unknown_3a_=1;
+        short reviveHP=(int)(hpRatio*(float)(unsigned int)target->currentStats_->primaryStats.maxHP);
+        ReviveWithHP_0208902c((unsigned char*)target->currentStats_, reviveHP);
+        SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_,&resultFlags,3);
+        ((Struct_ov024_021dd278_2*)target->currentStats_)->unknown_3b_0_=1;
+        if(inline_ov000_021537b8(targetIndex)){
+            GameObject* partyMember=GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(),targetIndex);
+            if(partyMember)((Struct_ov024_021dd278_2*)partyMember->currentStats_)->unknown_3a_=1;
         }
-        var5=SelectPartyOrEnemyMessage_ov024_021da644(arg2,arg3->messageIds_20_.thirdMessageId_2_4_,arg3->resultMessageIds_24_.firstMessageId_0_0_);
-        arg0->successCount_14_++;
+        messageId=SelectPartyOrEnemyMessage_ov024_021da644(targetIndex,actionData->messageIds_20_.thirdMessageId_2_4_,actionData->resultMessageIds_24_.firstMessageId_0_0_);
+        actionRunner->successCount_14_++;
     }else{
-        if(var2)var5=0x21;
-        else var5=SelectPartyOrEnemyMessage_ov024_021da644(arg2,arg3->resultMessageIds_24_.secondMessageId_1_2_,arg3->resultMessageIds_24_.thirdMessageId_2_4_);
+        if(isTargetDead)messageId=0x21;
+        else messageId=SelectPartyOrEnemyMessage_ov024_021da644(targetIndex,actionData->resultMessageIds_24_.secondMessageId_1_2_,actionData->resultMessageIds_24_.thirdMessageId_2_4_);
     }
-    void* var10=GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-    if(!var10)return 0;
-    AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_,var10,var5);
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_,var10,var1,0,var4.unknown1_0_,arg0->pTarget_c_->isCriticalHit_1c_7_!=0);
-    return var10;
+    void* actionResult=GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+    if(!actionResult)return 0;
+    AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_,actionResult,messageId);
+    SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_,actionResult,target,0,resultFlags.unknown1_0_,actionRunner->pTarget_c_->isCriticalHit_1c_7_!=0);
+    return actionResult;
 }

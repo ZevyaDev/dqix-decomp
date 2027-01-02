@@ -6,22 +6,22 @@ extern "C" void SendCallToArmsState_02092d60(void* callToArms, int isCallToArmsA
 
 struct Struct_02093080 {
     char unknown_0_[0x34];
-    unsigned char unknown_34_;
-    unsigned char unknown_35_;
+    unsigned char step_34_;
+    unsigned char subStep_35_;
 };
 
-// USA: func_02093080
-extern "C" ARM void func_02093080(struct Struct_02093080* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    unsigned char var1 = arg0->unknown_35_;
-    if (var1 == 0) {
-        ClearCallToArmsState_0200fb40(var0);
-        SendCallToArmsState_02092d60(arg0, 1);
-        arg0->unknown_35_++;
+// USA: UpdateCallToArmsSend_02093080
+extern "C" ARM void UpdateCallToArmsSend_02093080(struct Struct_02093080* callToArms) {
+    GameState* gameState = GameState::GetInstance();
+    unsigned char subStep = callToArms->subStep_35_;
+    if (subStep == 0) {
+        ClearCallToArmsState_0200fb40(gameState);
+        SendCallToArmsState_02092d60(callToArms, 1);
+        callToArms->subStep_35_++;
         return;
     }
-    if (var1 == 1) {
-        arg0->unknown_34_ = 2;
-        arg0->unknown_35_ = 0;
+    if (subStep == 1) {
+        callToArms->step_34_ = 2;
+        callToArms->subStep_35_ = 0;
     }
 }

@@ -32,72 +32,72 @@ struct Struct_ov017_021d01e4_2 {
     struct Struct_ov017_021a85d4* pItemTransferReceiveTask_3b9c_;
 };
 
-// USA: func_ov017_021d01e4
-extern "C" ARM void func_ov017_021d01e4(int arg0, struct Struct_ov017_021d01e4* arg1, GameState* arg2, struct Struct_ov017_021d01e4_2* arg3) {
-    GetProtagonistObjectIndex_020100a8(arg2);
-    unsigned char* var0 = (unsigned char*)GetParty_02010828(arg2);
-    unsigned char* var1 = var0 + 0xf78;
-    unsigned char var2 = var0[0xf7c];
-    int var3 = arg1->giverMemberIndex_5_;
-    int var4 = arg1->receiverMemberIndex_6_;
-    int var5 = arg1->itemId_8_;
-    int var6 = 0;
-    int var7 = 0;
-    for (int var8 = 0; var8 < var2; var8++) {
-        unsigned char var9 = var1[var8];
-        if (var9 == var3) {
-            var6 = 1;
+// USA: HandleItemTransferPacket_ov017_021d01e4
+extern "C" ARM void HandleItemTransferPacket_ov017_021d01e4(int senderIndex, struct Struct_ov017_021d01e4* packet, GameState* gameState, struct Struct_ov017_021d01e4_2* gameResources) {
+    GetProtagonistObjectIndex_020100a8(gameState);
+    unsigned char* partyBytes = (unsigned char*)GetParty_02010828(gameState);
+    unsigned char* memberObjectIndices = partyBytes + 0xf78;
+    unsigned char memberCount = partyBytes[0xf7c];
+    int giverMemberIndex = packet->giverMemberIndex_5_;
+    int receiverMemberIndex = packet->receiverMemberIndex_6_;
+    int itemId = packet->itemId_8_;
+    int isGiverInParty = 0;
+    int isReceiverInParty = 0;
+    for (int i = 0; i < memberCount; i++) {
+        unsigned char memberIndex = memberObjectIndices[i];
+        if (memberIndex == giverMemberIndex) {
+            isGiverInParty = 1;
         }
-        if (var9 == var4) {
-            var7 = 1;
+        if (memberIndex == receiverMemberIndex) {
+            isReceiverInParty = 1;
         }
     }
 
-    struct Struct_ov017_021a85d4* var10 = arg3->pItemTransferReceiveTask_3b9c_;
-    void* var11 = arg3->pFieldMenuTask_371c_;
-    switch (arg1->messageKind_4_) {
+    struct Struct_ov017_021a85d4* itemTransferReceiveTask = gameResources->pItemTransferReceiveTask_3b9c_;
+    void* fieldMenuTask = gameResources->pFieldMenuTask_371c_;
+    switch (packet->messageKind_4_) {
     case 0:
         break;
     case 1:
-        if (var7) {
-            AnswerItemTransferOffer_ov017_021a7c94((unsigned char*)arg3, var3, var5);
+        if (isReceiverInParty) {
+            AnswerItemTransferOffer_ov017_021a7c94((unsigned char*)gameResources, giverMemberIndex, itemId);
         }
         break;
     case 2:
-        if (var7) {
-            SetItemTransferReceiveTaskState_ov017_021a85d4(var10, 6);
+        if (isReceiverInParty) {
+            SetItemTransferReceiveTaskState_ov017_021a85d4(itemTransferReceiveTask, 6);
         }
         break;
     case 3:
-        if (var7) {
-            SetItemTransferReceiveTaskState_ov017_021a85d4(var10, 5);
+        if (isReceiverInParty) {
+            SetItemTransferReceiveTaskState_ov017_021a85d4(itemTransferReceiveTask, 5);
         }
         break;
     case 4:
-        if (var6) {
-            SetFieldMenuItemTransferRequestState_ov017_021a5a28(var11, 2);
+        if (isGiverInParty) {
+            SetFieldMenuItemTransferRequestState_ov017_021a5a28(fieldMenuTask, 2);
         }
         break;
     case 5:
-        if (var6) {
-            SetFieldMenuItemTransferRequestState_ov017_021a5a28(var11, 6);
+        if (isGiverInParty) {
+            SetFieldMenuItemTransferRequestState_ov017_021a5a28(fieldMenuTask, 6);
         }
         break;
     case 6:
-        if (var6) {
-            if (GetFieldMenuItemTransferRequestState_ov017_021a5a48(var11) != 4) {
-                SetFieldMenuItemTransferRequestState_ov017_021a5a28(var11, 8);
+        if (isGiverInParty) {
+            if (GetFieldMenuItemTransferRequestState_ov017_021a5a48(fieldMenuTask) != 4) {
+                SetFieldMenuItemTransferRequestState_ov017_021a5a28(fieldMenuTask, 8);
             }
         }
         break;
     case 7:
-        if (var6) {
-            SetFieldMenuItemTransferRequestState_ov017_021a5a28(var11, 5);
+        if (isGiverInParty) {
+            SetFieldMenuItemTransferRequestState_ov017_021a5a28(fieldMenuTask, 5);
         }
         break;
     case 8:
-        if (var6) {
-            SetFieldMenuItemTransferRequestState_ov017_021a5a28(var11, 7);
+        if (isGiverInParty) {
+            SetFieldMenuItemTransferRequestState_ov017_021a5a28(fieldMenuTask, 7);
         }
         break;
     }

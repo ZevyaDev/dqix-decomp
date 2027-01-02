@@ -89,7 +89,7 @@ struct Struct_ov024_021f9030_2 {
     float hpRatioThreshold_124_;
     int lowestHPMemberIndex_128_;
     char unknown_12c_[4];
-    int unknown_130_;
+    int nearDeathMemberCount_130_;
     char unknown_134_[0x40];
     int candidateCount_174_;
     struct Struct_ov024_021f9030 candidates_178_[0x134];
@@ -252,7 +252,7 @@ skipRevive:
         return;
     }
     if (!var6[7] && !var6[8] && !var6[6]) return;
-    if (!var15 || arg0->unknown_130_ == 0) return;
+    if (!var15 || arg0->nearDeathMemberCount_130_ == 0) return;
     if (var8 || var9 || var10 || var11) return;
     if (GetHPRatio_ov024_021db358(var1) < 0.5f) return;
     int var34 = arg0->memberIndex_4_;
@@ -262,7 +262,7 @@ skipRevive:
     if (var34 < 0 || var34 > 4) return;
     if (arg0->memberHP_104_[var34] < arg0->memberHP_104_[var35] * 2) return;
     int var36 = 0;
-    if (arg0->unknown_130_ >= 2 && var6[7]) {
+    if (arg0->nearDeathMemberCount_130_ >= 2 && var6[7]) {
         var36 = 0xb6;
     } else if (var6[8]) {
         var36 = 0xb9;

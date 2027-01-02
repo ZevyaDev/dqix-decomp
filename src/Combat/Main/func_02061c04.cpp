@@ -112,7 +112,7 @@ struct Struct_02061c04_12;
 extern "C" void func_020d3c28(Struct_02061c04_12*);
 extern "C" void * func_020d3d78(unsigned char*, int);
 extern "C" void QueueNPCCompanionLoad_ov017_021913d0(void *gameResources, int npcCompanionKind);
-struct Struct_02061c04_13 { unsigned char unknown_0_0_ : 3; unsigned char unknown_0_3_ : 5; };
+struct Struct_02061c04_13 { unsigned char npcCompanionKind_0_0_ : 3; unsigned char unknown_0_3_ : 5; };
 extern int gFlagManager_02108844;
 extern "C" void ResetTriggerAreaReplies_ov017_0218b664(char*);
 extern "C" void SendTriggerAreaQueryOrReply_ov017_021d0860(int, int, int);
@@ -246,9 +246,9 @@ struct Struct_ov009_0218aa28 { int unknown_0_, unknown_4_, unknown_8_; };
 struct Struct_02061c04_29 { int unknown_0_[3]; };
 struct Struct_02061c04_30 { unsigned int year_0_0_ : 7; unsigned int month_0_7_ : 4; unsigned int day_1_3_ : 5;
                           unsigned int hour_2_0_ : 5; unsigned int minute_2_5_ : 6; };
-union Struct_02061c04_31 { unsigned int unknown_0_; struct { unsigned int unknown_0_0_ : 9; unsigned int unknown_1_1_ : 2; unsigned int unknown_1_3_ : 3; } unknown1_0_; };
+union Struct_02061c04_31 { unsigned int unknown_0_; struct { unsigned int unknown_0_0_ : 9; unsigned int unknown_1_1_ : 2; unsigned int unknown_1_3_ : 3; } acceptedQuest_0_; };
 struct Struct_02061c04_32 { unsigned int unknown_0_0_ : 10; unsigned int unknown_1_2_ : 1; unsigned int unknown_1_3_ : 21; };
-struct Struct_02061c04_33 { unsigned short unknown_0_0_ : 2; unsigned short unknown_0_2_ : 1; unsigned short unknown_0_3_ : 13; };
+struct Struct_02061c04_33 { unsigned short unknown_0_0_ : 2; unsigned short isInUse_0_2_ : 1; unsigned short unknown_0_3_ : 13; };
 
 struct Struct_02061c04_4 { short recipeId_0_; unsigned short unknown_2_; unsigned short storyChapter_4_, unknown_6_, unknown_8_, storyChapter_a_, unknown_c_, unknown_e_; };
 
@@ -697,8 +697,8 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         unsigned int *var82 = (unsigned int *)((char *)GetQuestManager_02094d6c() + 4);
         while (var82) {
             union Struct_02061c04_31 *var83 = (union Struct_02061c04_31 *)var82;
-            if (var83->unknown1_0_.unknown_0_0_ == (unsigned short)action->unknown_2_) {
-                var83->unknown1_0_.unknown_1_3_ = action->unknown_4_;
+            if (var83->acceptedQuest_0_.unknown_0_0_ == (unsigned short)action->unknown_2_) {
+                var83->acceptedQuest_0_.unknown_1_3_ = action->unknown_4_;
                 break;
             }
             var82 = (unsigned int *)((char *)var82 + 0x10);
@@ -1183,7 +1183,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         void *var159 = func_020d3d78((unsigned char*)var0, action->unknown_2_);
         if (var159) {
             Struct_02061c04_13 *var160 = (Struct_02061c04_13 *)((char *)var159 + REGION_VALUE(0xb, 0x10));
-            QueueNPCCompanionLoad_ov017_021913d0(var158, var160->unknown_0_0_);
+            QueueNPCCompanionLoad_ov017_021913d0(var158, var160->npcCompanionKind_0_0_);
         }
         return 1;
     }
@@ -1197,7 +1197,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
             void *var165 = GetActiveZones_02027ca4();
             for (int var166 = 0; var166 < 4; var166++) {
                 void *var167 = GetActiveZoneByIndex_02028bac((ActiveZone_02028bac*)var165, var166);
-                if (!((struct Struct_02061c04_33 *)((char *)var167 + 2))->unknown_0_2_)
+                if (!((struct Struct_02061c04_33 *)((char *)var167 + 2))->isInUse_0_2_)
                     continue;
                 unsigned short var168 = *(unsigned short *)var167;
                 if ((var168 / 100) * 100 != 400)

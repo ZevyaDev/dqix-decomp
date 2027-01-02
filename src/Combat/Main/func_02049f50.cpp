@@ -5,7 +5,7 @@ struct Struct_020489e8;
 
 struct Combatant_02049f50 {
     unsigned char unknown_0_[0x41];
-    unsigned char unknown_41_;
+    unsigned char ownAlpha_41_;
     unsigned char unknown_42_[0x13c - 0x42];
     unsigned char* pBattleState_13c_;
 };
@@ -14,7 +14,7 @@ struct Combatant_02049f50 {
 // USA: FadeCombatantAlpha_02049f50
 extern "C" ARM void FadeCombatantAlpha_02049f50(struct Combatant_02049f50* combatant, int alpha, int duration) {
     if (duration <= 0) {
-        combatant->unknown_41_ = (combatant->unknown_41_ & ~0x1f) | ((unsigned char)alpha & 0x1f);
+        combatant->ownAlpha_41_ = (combatant->ownAlpha_41_ & ~0x1f) | ((unsigned char)alpha & 0x1f);
     }
     if (combatant->pBattleState_13c_ == NULL) return;
     int ownAlpha = ((Object3D*)((struct Struct_020489e8*)combatant))->GetOwnAlpha();

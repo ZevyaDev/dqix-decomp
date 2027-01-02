@@ -22,36 +22,36 @@ struct Struct_ov000_02184264_3 {
 };
 extern struct Struct_ov000_02184264_3 gBACTParseState_ov000_02184264;
 
-// USA: func_ov000_02169bf0
-extern "C" ARM int func_ov000_02169bf0(struct Struct_0201c1c8* arg0, int arg1) {
-    struct Struct_ov000_02169bf0* var0 = (struct Struct_ov000_02169bf0*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(0x10);
-    ClearBACTEntry_ov000_02169a40((struct Struct_ov000_02169a40*)var0);
-    var0->idCount_4_ = arg1;
-    if (var0->idCount_4_ != 0) {
-        unsigned short var1[0x20];
+// USA: AppendBACTEntry_ov000_02169bf0
+extern "C" ARM int AppendBACTEntry_ov000_02169bf0(struct Struct_0201c1c8* params, int numParams) {
+    struct Struct_ov000_02169bf0* entry = (struct Struct_ov000_02169bf0*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(0x10);
+    ClearBACTEntry_ov000_02169a40((struct Struct_ov000_02169a40*)entry);
+    entry->idCount_4_ = numParams;
+    if (entry->idCount_4_ != 0) {
+        unsigned short ids[0x20];
         unsigned short var2 = 0;
-        int var3 = 0;
-        for (; var3 < var0->idCount_4_; arg0++, var3++) {
-            var1[var3] = (unsigned short)((Script::Parameter*)arg0)->ToInt();
-            if (var1[var3] == 1) var2 = 1;
+        int i = 0;
+        for (; i < entry->idCount_4_; params++, i++) {
+            ids[i] = (unsigned short)((Script::Parameter*)params)->ToInt();
+            if (ids[i] == 1) var2 = 1;
         }
         if (var2) {
-            var1[var0->idCount_4_] = 2;
-            var1[var0->idCount_4_ + 1] = 0xdb;
-            var0->idCount_4_ = var0->idCount_4_ + 2;
+            ids[entry->idCount_4_] = 2;
+            ids[entry->idCount_4_ + 1] = 0xdb;
+            entry->idCount_4_ = entry->idCount_4_ + 2;
         }
-        var0->pIdList_0_ = (unsigned short*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(var0->idCount_4_ * 2);
-        memcpy(var0->pIdList_0_, var1, var0->idCount_4_ * 2);
+        entry->pIdList_0_ = (unsigned short*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(entry->idCount_4_ * 2);
+        memcpy(entry->pIdList_0_, ids, entry->idCount_4_ * 2);
     }
-    struct Struct_ov000_02169bf0* var4 = gBACTParseState_ov000_02184264.pLastEntry_4_;
-    if (var4 == 0) {
-        gBACTParseState_ov000_02184264.pLastEntry_4_ = var0;
+    struct Struct_ov000_02169bf0* lastEntry = gBACTParseState_ov000_02184264.pLastEntry_4_;
+    if (lastEntry == 0) {
+        gBACTParseState_ov000_02184264.pLastEntry_4_ = entry;
     } else {
-        var4->pNext_c_ = var0;
-        gBACTParseState_ov000_02184264.pLastEntry_4_ = var0;
+        lastEntry->pNext_c_ = entry;
+        gBACTParseState_ov000_02184264.pLastEntry_4_ = entry;
     }
     if (!gBACTParseState_ov000_02184264.pFirstEntry_0_) {
-        gBACTParseState_ov000_02184264.pFirstEntry_0_ = var0;
+        gBACTParseState_ov000_02184264.pFirstEntry_0_ = entry;
     }
     return 1;
 }

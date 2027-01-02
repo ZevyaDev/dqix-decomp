@@ -18,7 +18,7 @@ struct Struct_ov024_021e80e4_5 {
 
 struct Struct_ov024_021e80e4_7 {
     unsigned int unknown_0_0_ : 5;
-    unsigned int unknown_0_5_ : 7;
+    unsigned int effectType_0_5_ : 7;
     unsigned int unknown_1_4_ : 4;
     unsigned int unknown_2_0_ : 16;
 };
@@ -143,7 +143,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
     unsigned char var10 = 1;
     int var11 = arg0->successCount_14_;
     int var12 = var11;
-    if (arg2->unknown_18_.unknown_0_5_ == 1) {
+    if (arg2->unknown_18_.effectType_0_5_ == 1) {
         var11 = var12 = 0;
     }
     var0 = gInitialAffectedCombatantIndices_ov024_021fe800;
@@ -154,7 +154,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
         int var15 = GetLatestTargetCombatantIndex_ov000_0215ffa0(var14);
         struct Struct_ov024_021e80e4_11* var16;
         int var17 = 1;
-        if (arg2->unknown_18_.unknown_0_5_ == 1) {
+        if (arg2->unknown_18_.effectType_0_5_ == 1) {
             var17 = 0;
             for (var16 = var14->pFirstResult_0_; var16 != 0; var16 = var16->pNext_20_) {
                 if (IsActionResultAvoided_ov000_02159f7c(arg0->pBattle_10_, (Struct_ov000_02159f7c*)var16) != 0) {
@@ -224,7 +224,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
     int var24;
     var24 = var22 = 0;
     var23 = 0;
-    int var25 = arg2->unknown_18_.unknown_0_5_;
+    int var25 = arg2->unknown_18_.effectType_0_5_;
     if (var25 == 1) {
         if (var3 > 1) {
             var24 = 3;
@@ -321,7 +321,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
 
     struct Struct_ov024_021e80e4_9* var38 = arg2;
     struct Struct_ov024_021e80e4_9* var39 = arg2;
-    if (arg2->unknown_18_.unknown_0_5_ == 1 && arg4 != 0) {
+    if (arg2->unknown_18_.effectType_0_5_ == 1 && arg4 != 0) {
         struct Struct_ov024_021e80e4_2* var40 = GetActionActor_ov000_02160094((BattleAction_ov000_0215440c_2*)arg1, 0);
         if (var40 != 0) {
             if (IN_RANGE_021e80e4(var40->combatantIndex_20_)) {
@@ -386,7 +386,7 @@ extern "C" ARM void func_ov024_021e80e4(struct Struct_ov024_021e80e4_4* arg0, st
         }
     }
 
-    if (arg2->unknown_18_.unknown_0_5_ == 1) {
+    if (arg2->unknown_18_.effectType_0_5_ == 1) {
         if (arg1->partyMessageId_1a_ == 3 || arg1->partyMessageId_1a_ == 0x261) {
             arg1->unknown_c_.unknown_0_0_ = 1;
             arg1->unknown_c_.unknown_0_1_ = 1;

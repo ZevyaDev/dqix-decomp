@@ -138,7 +138,7 @@ struct Struct_020d42e0_5
 
 struct Struct_021142e0_3
 {
-    unsigned short unknown_0_;
+    unsigned short isDriverStarted_0_;
     Struct_020d424c_2* pDriver_4_;
     char unknown_8_[0x20];
     void* unknown_28_[10];
@@ -209,7 +209,7 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
         if (var1->commandCallbacks_18_[var0->commandId_0_] != NULL)
         {
             var1->commandCallbacks_18_[var0->commandId_0_](var0);
-            if (!gWirelessIPC_021142e0.unknown_0_)
+            if (!gWirelessIPC_021142e0.isDriverStarted_0_)
                 return;
         }
         if (var0->commandId_0_ == 8 || var0->commandId_0_ == 0xc)

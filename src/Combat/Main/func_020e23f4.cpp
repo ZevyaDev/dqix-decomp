@@ -9,7 +9,7 @@ extern "C" int GetFirstCanvasRectBytes_020e1288(struct CanvasLayout_020e1288* la
 
 extern VRAMSubregion data_020ee950[];
 
-struct Struct_020e23f4 { unsigned char unknown_0_0_ : 1; };
+struct Struct_020e23f4 { unsigned char isOpen_0_0_ : 1; };
 
 struct Struct_020e23f4_2 {
     char unknown_0_[0x30];
@@ -29,7 +29,7 @@ struct Struct_020e23f4_3 {
 extern "C" ARM void StageCanvasToVRAM_020e23f4(struct Struct_020e23f4_3* canvasWindow) {
     struct Struct_020e23f4_2* layout = canvasWindow->pLayout_4_;
     if (layout == 0 || canvasWindow->pStaging_0_ == 0) return;
-    ((struct Struct_020e23f4*)&layout->flags_3f_)->unknown_0_0_ = 1;
+    ((struct Struct_020e23f4*)&layout->flags_3f_)->isOpen_0_0_ = 1;
     layout = canvasWindow->pLayout_4_;
     int characterDataOffset = layout->characterDataOffset_30_;
     int rectBytes = GetFirstCanvasRectBytes_020e1288((struct CanvasLayout_020e1288*)layout);

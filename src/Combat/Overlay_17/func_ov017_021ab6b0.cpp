@@ -29,45 +29,45 @@ struct Struct_ov017_021d83b0 {
 };
 extern Struct_ov017_021d83b0 gExitDestination_ov017_021d83b0;
 
-// USA: func_ov017_021ab6b0
-extern "C" ARM int func_ov017_021ab6b0(Script::Parameter* arg0, int arg1) {
-    unsigned short var0 = (arg0++)->ToInt();
-    if (gExitDestination_ov017_021d83b0.pMapListEntry_0_->zoneGroupId_2_0_ != var0) {
+// USA: RunSetExitDestinationCommand_ov017_021ab6b0
+extern "C" ARM int RunSetExitDestinationCommand_ov017_021ab6b0(Script::Parameter* params, int numParams) {
+    unsigned short zoneGroupId = (params++)->ToInt();
+    if (gExitDestination_ov017_021d83b0.pMapListEntry_0_->zoneGroupId_2_0_ != zoneGroupId) {
         return 0;
     }
-    if (var0 == gExitDestination_ov017_021d83b0.zoneGroupId_4_ && gExitDestination_ov017_021d83b0.zoneId_6_ != 0) {
+    if (zoneGroupId == gExitDestination_ov017_021d83b0.zoneGroupId_4_ && gExitDestination_ov017_021d83b0.zoneId_6_ != 0) {
         return 0;
     }
-    unsigned short var1 = (arg0++)->ToInt();
-    if (var1 != 0 && var1 != gExitDestination_ov017_021d83b0.pMapListEntry_0_->zoneId_0_) {
+    unsigned short zoneId = (params++)->ToInt();
+    if (zoneId != 0 && zoneId != gExitDestination_ov017_021d83b0.pMapListEntry_0_->zoneId_0_) {
         return 0;
     }
-    int var2 = (arg1 - 2) / 5;
-    if (var2 == 0) {
-        if (gExitDestination_ov017_021d83b0.pMapListEntry_0_->zoneId_0_ == var1) {
+    int entryCount = (numParams - 2) / 5;
+    if (entryCount == 0) {
+        if (gExitDestination_ov017_021d83b0.pMapListEntry_0_->zoneId_0_ == zoneId) {
             gExitDestination_ov017_021d83b0.exitZoneId_8_ = 0;
         }
         return 0;
     }
-    Struct_ov017_021ab6b0_2* var3 = func_02053c6c((unsigned char*)GameState::GetInstance()->GetProtagonist());
-    unsigned short var4;
-    float var5, var6, var7, var8;
-    for (int var9 = 0; var9 < var2; var9++) {
-        var4 = (arg0++)->ToInt();
-        var5 = (arg0++)->ToFloat();
-        var6 = (arg0++)->ToFloat();
-        var7 = (arg0++)->ToFloat();
-        var8 = (arg0++)->ToFloat();
-        if (var4 == var3->unknown_566_) {
+    Struct_ov017_021ab6b0_2* memberData = func_02053c6c((unsigned char*)GameState::GetInstance()->GetProtagonist());
+    unsigned short exitZoneId;
+    float rotationY, positionX, positionY, positionZ;
+    for (int i = 0; i < entryCount; i++) {
+        exitZoneId = (params++)->ToInt();
+        rotationY = (params++)->ToFloat();
+        positionX = (params++)->ToFloat();
+        positionY = (params++)->ToFloat();
+        positionZ = (params++)->ToFloat();
+        if (exitZoneId == memberData->unknown_566_) {
             break;
         }
     }
-    gExitDestination_ov017_021d83b0.zoneGroupId_4_ = var0;
-    gExitDestination_ov017_021d83b0.zoneId_6_ = var1;
-    gExitDestination_ov017_021d83b0.exitZoneId_8_ = var4;
-    gExitDestination_ov017_021d83b0.exitRotationY_18_ = 4096.0f * var5;
-    gExitDestination_ov017_021d83b0.exitPositionX_c_ = 4096.0f * var6;
-    gExitDestination_ov017_021d83b0.exitPositionY_10_ = 4096.0f * var7;
-    gExitDestination_ov017_021d83b0.exitPositionZ_14_ = 4096.0f * var8;
+    gExitDestination_ov017_021d83b0.zoneGroupId_4_ = zoneGroupId;
+    gExitDestination_ov017_021d83b0.zoneId_6_ = zoneId;
+    gExitDestination_ov017_021d83b0.exitZoneId_8_ = exitZoneId;
+    gExitDestination_ov017_021d83b0.exitRotationY_18_ = 4096.0f * rotationY;
+    gExitDestination_ov017_021d83b0.exitPositionX_c_ = 4096.0f * positionX;
+    gExitDestination_ov017_021d83b0.exitPositionY_10_ = 4096.0f * positionY;
+    gExitDestination_ov017_021d83b0.exitPositionZ_14_ = 4096.0f * positionZ;
     return 1;
 }
