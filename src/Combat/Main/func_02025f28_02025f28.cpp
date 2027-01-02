@@ -26,7 +26,7 @@ extern "C" void DrawMetatileAt_0202756c(void* subScreenDisplay, int positionX, i
 extern "C" int func_0206dfb0(int flagManager, unsigned char* flags, int flagIndex);
 extern "C" void ClampWorldMapPosition_0202630c(void* subScreenDisplay, int* mapPosition, int margin);
 
-extern "C" int abs(int value);
+extern "C" int abs(int arg0);
 extern "C" void ColorEffect_ConfigureAlphaBlend(unsigned int* out, unsigned char a, unsigned char b, int c, int d);
 
 extern int data_020fdc4c;

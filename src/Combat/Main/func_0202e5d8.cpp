@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 int fix32ReduceAngle0To2Pi(int);
-extern "C" int fix32_Sqrt(int squareRootInput);
+extern "C" int fix32_Sqrt(int arg0);
 
 struct Struct_ov009_0218aa28;
 extern "C" void Vector3fix_Add(struct Struct_ov009_0218aa28* a, struct Struct_ov009_0218aa28* b, struct Struct_ov009_0218aa28* out);

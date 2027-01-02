@@ -4,7 +4,7 @@
 unsigned long long GetCurrentTimestamp(void);
 extern "C" unsigned long long _ll_udiv(unsigned long long arg0, unsigned int arg1, unsigned int arg2);
 extern "C" int _s32_div_f(int, int);
-extern "C" int abs(int value);
+extern "C" int abs(int arg0);
 
 struct Struct_ov023_021db110 {
     short unknown_0_;

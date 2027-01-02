@@ -14,10 +14,10 @@ struct Struct_020c17c4 {
 
 // USA: func_020c17c4
 extern "C" ARM void Mat3x3_ApplyToVector(struct Struct_020c17c4_2* inVec, struct Struct_020c17c4* inMat, struct Struct_020c17c4_2* out) {
-    int inputY = inVec->y_4_;
-    int inputX = inVec->x_0_;
-    int inputZ = inVec->z_8_;
-    out->x_0_ = (int)(((long long)inputX * inMat->xAxis_0_.x_0_ + (long long)inputY * inMat->yAxis_c_.x_0_ + (long long)inputZ * inMat->zAxis_18_.x_0_) >> 12);
-    out->y_4_ = (int)(((long long)inputX * inMat->xAxis_0_.y_4_ + (long long)inputY * inMat->yAxis_c_.y_4_ + (long long)inputZ * inMat->zAxis_18_.y_4_) >> 12);
-    out->z_8_ = (int)(((long long)inputX * inMat->xAxis_0_.z_8_ + (long long)inputY * inMat->yAxis_c_.z_8_ + (long long)inputZ * inMat->zAxis_18_.z_8_) >> 12);
+    int var0 = inVec->y_4_;
+    int var1 = inVec->x_0_;
+    int var2 = inVec->z_8_;
+    out->x_0_ = (int)(((long long)var1 * inMat->xAxis_0_.x_0_ + (long long)var0 * inMat->yAxis_c_.x_0_ + (long long)var2 * inMat->zAxis_18_.x_0_) >> 12);
+    out->y_4_ = (int)(((long long)var1 * inMat->xAxis_0_.y_4_ + (long long)var0 * inMat->yAxis_c_.y_4_ + (long long)var2 * inMat->zAxis_18_.y_4_) >> 12);
+    out->z_8_ = (int)(((long long)var1 * inMat->xAxis_0_.z_8_ + (long long)var0 * inMat->yAxis_c_.z_8_ + (long long)var2 * inMat->zAxis_18_.z_8_) >> 12);
 }

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int FastIntDivide(int numerator, unsigned int denominator);
+extern "C" int FastIntDivide(int arg0, unsigned int arg1);
 
 struct Struct_ov031_02290ca0_16 {
 	unsigned char unknown_0_;

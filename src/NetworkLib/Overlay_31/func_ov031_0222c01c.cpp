@@ -3,7 +3,7 @@
 extern "C" int GetButtonBarChoice_ov031_02222e0c(void);
 extern "C" void PlayWifiSetupSoundEffect_ov031_02236878(int soundEffectIndex);
 extern "C" void func_ov031_0222cb5c(void);
-extern "C" int FastIntDivide(int numerator, unsigned int denominator);
+extern "C" int FastIntDivide(int arg0, unsigned int arg1);
 extern "C" void DisableScrollBarInput_ov031_0223521c(void);
 extern "C" void DisableButtonBarInput_ov031_02222e98(void);
 extern "C" void OpenDialog_ov031_02237b2c(int messageIndex, int layout, int isDimmed, int digitPosition, int digit);

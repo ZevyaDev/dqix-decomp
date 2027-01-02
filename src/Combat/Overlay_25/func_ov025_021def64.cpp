@@ -18,7 +18,7 @@ extern "C" void SetFacingInstantly_02033874(struct Struct_02033834* object, int 
 extern "C" void ResetSortedListNode_ov025_021df554(void* node);
 extern "C" struct Struct_ov025_021def64_2* InsertSortedListNode_ov025_021df568(struct Struct_ov025_021def64_2* firstNode, struct Struct_ov025_021def64_2* node);
 extern "C" struct Struct_ov025_021def64* FindSortedListTail_ov025_021df5cc(struct Struct_ov025_021def64* node);
-extern "C" fix32_t fix32_Divide(fix32_t numerator, fix32_t denominator);
+extern "C" fix32_t fix32_Divide(fix32_t arg0, fix32_t arg1);
 
 static inline int inline_02061c04_5(int arg0, int arg1) { return (int)(((long long)arg0 * arg1 + 0x800) >> 12); }
 

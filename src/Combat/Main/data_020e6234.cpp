@@ -3,7 +3,7 @@ struct LootableContainerManager;
 
 #pragma define_section initcode ".init" RX
 
-extern "C" ARM char* _ZN24LootableContainerManagerC1Ev(char* manager);
+extern "C" ARM char* _ZN24LootableContainerManagerC1Ev(char* arg0);
 extern "C" ARM LootableContainerManager* func_020269d0(LootableContainerManager* arg0);
 
 extern "C" void __register_global_object(int arg0, int arg1, void* arg2);

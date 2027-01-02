@@ -14,34 +14,34 @@ extern "C" void __register_global_object(void* arg0, void* arg1, void* arg2);
 // KEEP-NAME: the ROM symbol here is the mangled C++ name, not a func_ tag.
 // USA: func_020e5920
 extern "C" __declspec(initcode) ARM void __sinit_020e5920(void) {
-    float cumulativeDuration;
-    float duration;
+    float var0;
+    float var1;
 #if defined(jpn)
-    cumulativeDuration = gTimeOfDayDurations_020ef07c[2] + gTimeOfDayDurations_020ef07c[1];
-    cumulativeDuration = gTimeOfDayDurations_020ef07c[0] + cumulativeDuration;
-    cumulativeDuration = gTimeOfDayDurations_020ef07c[3] + cumulativeDuration;
-    data_020f33b4[2] = cumulativeDuration;
-    cumulativeDuration = data_020f33b4[5] + gTimeOfDayDurations_020ef07c[2];
-    duration = gTimeOfDayDurations_020ef07c[1];
-    data_020f33b4[4] = cumulativeDuration;
-    cumulativeDuration = cumulativeDuration + duration;
-    data_020f33b4[3] = cumulativeDuration;
-    duration = gTimeOfDayDurations_020ef07c[0];
-    cumulativeDuration = cumulativeDuration + duration;
-    data_020f33b4[1] = cumulativeDuration;
+    var0 = gTimeOfDayDurations_020ef07c[2] + gTimeOfDayDurations_020ef07c[1];
+    var0 = gTimeOfDayDurations_020ef07c[0] + var0;
+    var0 = gTimeOfDayDurations_020ef07c[3] + var0;
+    data_020f33b4[2] = var0;
+    var0 = data_020f33b4[5] + gTimeOfDayDurations_020ef07c[2];
+    var1 = gTimeOfDayDurations_020ef07c[1];
+    data_020f33b4[4] = var0;
+    var0 = var0 + var1;
+    data_020f33b4[3] = var0;
+    var1 = gTimeOfDayDurations_020ef07c[0];
+    var0 = var0 + var1;
+    data_020f33b4[1] = var0;
 #else
-    cumulativeDuration = gTimeOfDayDurations_020ef07c[1] + gTimeOfDayDurations_020ef07c[2];
-    cumulativeDuration = gTimeOfDayDurations_020ef07c[0] + cumulativeDuration;
-    cumulativeDuration = gTimeOfDayDurations_020ef07c[3] + cumulativeDuration;
-    data_020f33b4[1] = cumulativeDuration;
-    cumulativeDuration = data_020f33b4[5] + gTimeOfDayDurations_020ef07c[1];
-    duration = gTimeOfDayDurations_020ef07c[2];
-    data_020f33b4[4] = cumulativeDuration;
-    cumulativeDuration = cumulativeDuration + duration;
-    duration = gTimeOfDayDurations_020ef07c[0];
-    data_020f33b4[3] = cumulativeDuration;
-    cumulativeDuration = cumulativeDuration + duration;
-    data_020f33b4[2] = cumulativeDuration;
+    var0 = gTimeOfDayDurations_020ef07c[1] + gTimeOfDayDurations_020ef07c[2];
+    var0 = gTimeOfDayDurations_020ef07c[0] + var0;
+    var0 = gTimeOfDayDurations_020ef07c[3] + var0;
+    data_020f33b4[1] = var0;
+    var0 = data_020f33b4[5] + gTimeOfDayDurations_020ef07c[1];
+    var1 = gTimeOfDayDurations_020ef07c[2];
+    data_020f33b4[4] = var0;
+    var0 = var0 + var1;
+    var1 = gTimeOfDayDurations_020ef07c[0];
+    data_020f33b4[3] = var0;
+    var0 = var0 + var1;
+    data_020f33b4[2] = var0;
 #endif
     ConstructGameState_02012200((char*)&data_020f33d8);
     __register_global_object((void*)&data_020f33d8, (void*)func_02012224, (void*)&gGameStateDestructorNode_020f33cc);

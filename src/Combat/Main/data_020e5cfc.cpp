@@ -7,16 +7,16 @@ extern float data_021077e8[8];
 
 // USA: func_020e5cfc
 extern "C" __declspec(initcode) ARM void __sinit_020e5cfc(void) {
-    float cumulativeDuration;
-    float duration;
-    float lastDuration;
+    float var0;
+    float var1;
+    float var2;
     data_021077e8[4] = gTimeOfDayDurations_020efe5c[0] + (gTimeOfDayDurations_020efe5c[1] + (gTimeOfDayDurations_020efe5c[3] + gTimeOfDayDurations_020efe5c[2]));
-    cumulativeDuration = data_021077e8[3] + gTimeOfDayDurations_020efe5c[3];
-    duration = gTimeOfDayDurations_020efe5c[2];
-    data_021077e8[2] = cumulativeDuration;
-    cumulativeDuration = cumulativeDuration + duration;
-    lastDuration = gTimeOfDayDurations_020efe5c[1];
-    data_021077e8[1] = cumulativeDuration;
-    cumulativeDuration = cumulativeDuration + lastDuration;
-    data_021077e8[0] = cumulativeDuration;
+    var0 = data_021077e8[3] + gTimeOfDayDurations_020efe5c[3];
+    var1 = gTimeOfDayDurations_020efe5c[2];
+    data_021077e8[2] = var0;
+    var0 = var0 + var1;
+    var2 = gTimeOfDayDurations_020efe5c[1];
+    data_021077e8[1] = var0;
+    var0 = var0 + var2;
+    data_021077e8[0] = var0;
 }

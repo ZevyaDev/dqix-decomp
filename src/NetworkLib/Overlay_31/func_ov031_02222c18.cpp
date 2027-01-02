@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
-extern "C" int FastIntModulus(int numerator, int denominator);
-extern "C" int FastIntDivide(int numerator, unsigned int denominator);
+extern "C" int FastIntModulus(int arg0, int arg1);
+extern "C" int FastIntDivide(int arg0, unsigned int arg1);
 extern "C" void CopySpriteOAMEntries_ov031_0223bdb0(int isSubScreen, int spriteId, void* oamEntries);
 
 struct OAMEntry_ov031_02222b0c { unsigned int words01_0_; unsigned short word2_4_; unsigned short unknown_6_; };

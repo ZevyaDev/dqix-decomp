@@ -12,16 +12,16 @@ extern "C" __declspec(initcode) ARM void __sinit_020e5e2c(void) {
 #else
     enum { Enum_020e5e2c_0 = 0, Enum_020e5e2c_2 = 2, Enum_020e5e2c_4 = 4, Enum_020e5e2c_0_2 = 0, Enum_020e5e2c_1 = 1, Enum_020e5e2c_2_2 = 2, Enum_020e5e2c_3 = 3, Enum_020e5e2c_4_2 = 4 };
 #endif
-    float cumulativeDuration;
-    float duration;
-    float lastDuration;
+    float var0;
+    float var1;
+    float var2;
     data_021079cc[Enum_020e5e2c_1] = data_020f0420[3] + (data_020f0420[Enum_020e5e2c_0] + (data_020f0420[Enum_020e5e2c_4] + data_020f0420[Enum_020e5e2c_2]));
-    cumulativeDuration = data_021079cc[Enum_020e5e2c_0_2] + data_020f0420[Enum_020e5e2c_4];
-    duration = data_020f0420[Enum_020e5e2c_2];
-    data_021079cc[Enum_020e5e2c_4_2] = cumulativeDuration;
-    cumulativeDuration = cumulativeDuration + duration;
-    lastDuration = data_020f0420[Enum_020e5e2c_0];
-    data_021079cc[Enum_020e5e2c_3] = cumulativeDuration;
-    cumulativeDuration = cumulativeDuration + lastDuration;
-    data_021079cc[Enum_020e5e2c_2_2] = cumulativeDuration;
+    var0 = data_021079cc[Enum_020e5e2c_0_2] + data_020f0420[Enum_020e5e2c_4];
+    var1 = data_020f0420[Enum_020e5e2c_2];
+    data_021079cc[Enum_020e5e2c_4_2] = var0;
+    var0 = var0 + var1;
+    var2 = data_020f0420[Enum_020e5e2c_0];
+    data_021079cc[Enum_020e5e2c_3] = var0;
+    var0 = var0 + var2;
+    data_021079cc[Enum_020e5e2c_2_2] = var0;
 }

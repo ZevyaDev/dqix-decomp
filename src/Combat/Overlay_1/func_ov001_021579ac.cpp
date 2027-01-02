@@ -17,7 +17,7 @@ struct Struct_ov001_02157570 {
 };
 extern "C" void GetEventMotionPathPoint_ov001_02157570(struct Struct_ov001_02157570_2* motionPath, struct Struct_ov001_02157570* outPoint);
 
-extern "C" ARM int fix32_Divide(unsigned int numerator, unsigned int denominator);
+extern "C" ARM int fix32_Divide(unsigned int arg0, unsigned int arg1);
 
 extern "C" int AdvanceEventMotionPathOneFrame_ov001_021573c0(void* pathToAdvance);
 extern "C" void BuildEventMotionPath_ov001_02156c14(void* motionPath, void* points, int* segmentDurations, int pointCount, int distancePerFrame);

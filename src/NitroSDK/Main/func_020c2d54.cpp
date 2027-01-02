@@ -9,11 +9,11 @@ struct Struct_020c2d54 {
 };
 
 // USA: func_020c2d54
-extern "C" ARM int FastIntModulus(int numerator, int denominator) {
-    struct Struct_020c2d54* dividerRegisters = (struct Struct_020c2d54*)0x4000280;
-    dividerRegisters->divisionControl_0_ = 0;
-    dividerRegisters->numeratorLow_10_ = numerator;
-    dividerRegisters->denominator_18_ = (unsigned int)denominator;
-    while (dividerRegisters->divisionControl_0_ & 0x8000) {}
+extern "C" ARM int FastIntModulus(int arg0, int arg1) {
+    struct Struct_020c2d54* var0 = (struct Struct_020c2d54*)0x4000280;
+    var0->divisionControl_0_ = 0;
+    var0->numeratorLow_10_ = arg0;
+    var0->denominator_18_ = (unsigned int)arg1;
+    while (var0->divisionControl_0_ & 0x8000) {}
     return *(volatile int*)0x40002a8;
 }
