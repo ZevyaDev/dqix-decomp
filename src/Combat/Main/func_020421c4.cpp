@@ -76,7 +76,7 @@ extern char data_020f007a;
 extern char data_020f0082;
 extern Script::OpcodeLookupEntry data_020efe20[];
 
-extern "C" void func_02094a24(struct Struct_020421c4_4*);
+extern "C" void InitFontLoader_02094a24(struct Struct_020421c4_4*);
 extern "C" void func_0209564c(void*, SafeAllocator*);
 extern "C" void func_020952e4(int);
 extern "C" void ResolveFontSetPointers_02042998(struct Struct_020421c4_3*);
@@ -172,7 +172,7 @@ extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
     messageWindow = data_02107778;
     messageWindow->pSpriteAllocator_224_ = &gMessageWindowSpriteAllocator_0210783c;
     allocation = allocator->Allocate(0x68);
-    func_02094a24((struct Struct_020421c4_4*)allocation);
+    InitFontLoader_02094a24((struct Struct_020421c4_4*)allocation);
     func_0209564c(allocation, allocator);
     func_020952e4((int)allocation);
     ResolveFontSetPointers_02042998((struct Struct_020421c4_3*)0x01ff9760);
@@ -238,7 +238,7 @@ extern char data_020f0023;
 extern char gFontFileName_020f003f;
 
 extern "C" void LoadSmallAndLargeFonts_02042944(void*);
-extern "C" void func_02094a24(struct Struct_020421c4_4*);
+extern "C" void InitFontLoader_02094a24(struct Struct_020421c4_4*);
 extern "C" void func_02094a20(void*, SafeAllocator*);
 extern "C" void SetFontLoader_02094a10(int);
 extern "C" void ResolveFontSetPointers_02042998(struct Struct_020421c4_3*);
@@ -306,7 +306,7 @@ extern "C" ARM void CreateMessageWindow_020421c4(SafeAllocator* allocator) {
     messageWindow = gMessageWindowBuffers_02107800.pMessageWindow_1c_;
     messageWindow->pSpriteAllocator_2d4_ = &gMessageWindowSpriteAllocator_0210783c;
     allocation = allocator->Allocate(0x68);
-    func_02094a24((struct Struct_020421c4_4*)allocation);
+    InitFontLoader_02094a24((struct Struct_020421c4_4*)allocation);
     func_02094a20(allocation, allocator);
     SetFontLoader_02094a10((int)allocation);
     ResolveFontSetPointers_02042998((struct Struct_020421c4_3*)((char*)0x01ff9740 + fontOffset));

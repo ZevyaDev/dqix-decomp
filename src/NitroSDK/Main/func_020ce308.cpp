@@ -25,42 +25,42 @@ struct Struct_021117ec_5
     char unknown_0_[0xc];
     volatile int hasWoken_c_;
     char unknown_10_[0xc];
-    Struct_020ce308 unknown_1c_;
+    Struct_020ce308 request_1c_;
 };
 
 extern Struct_021117ec_5 gPowerControl_021117ec;
 
 extern "C" void FinishPowerControlRequest_020ce240(int result);
 
-// USA: func_020ce308
-extern "C" ARM void func_020ce308(unsigned int arg0, unsigned int arg1, unsigned int arg2)
+// USA: HandlePowerControlReply_020ce308
+extern "C" ARM void HandlePowerControlReply_020ce308(unsigned int arg0, unsigned int argument, unsigned int arg2)
 {
-    const unsigned short var0 = (arg1 & 0x7f00) >> 8;
-    unsigned short var1 = arg1 & 0xff;
+    const unsigned short command = (argument & 0x7f00) >> 8;
+    unsigned short result = argument & 0xff;
     if (arg2)
     {
-        switch (var0)
+        switch (command)
         {
         case COMMAND_UTILITY:
         case COMMAND_SLEEP_START:
-            var1 = RESULT_SEND_FAILED;
+            result = RESULT_SEND_FAILED;
             break;
         default:
-            var1 = RESULT_ERROR;
+            result = RESULT_ERROR;
             break;
         }
-        FinishPowerControlRequest_020ce240(var1);
+        FinishPowerControlRequest_020ce240(result);
         return;
     }
-    switch (var0)
+    switch (command)
     {
     case COMMAND_UTILITY:
-        if (gPowerControl_021117ec.unknown_1c_.pResult_c_)
-            *(unsigned short*)gPowerControl_021117ec.unknown_1c_.pResult_c_ = var1;
-        var1 = PM_SUCCESS;
+        if (gPowerControl_021117ec.request_1c_.pResult_c_)
+            *(unsigned short*)gPowerControl_021117ec.request_1c_.pResult_c_ = result;
+        result = PM_SUCCESS;
         break;
     case COMMAND_SYNC:
-        var1 = PM_SUCCESS;
+        result = PM_SUCCESS;
         break;
     case COMMAND_SLEEP_START:
         break;
@@ -68,5 +68,5 @@ extern "C" ARM void func_020ce308(unsigned int arg0, unsigned int arg1, unsigned
         gPowerControl_021117ec.hasWoken_c_ = true;
         break;
     }
-    FinishPowerControlRequest_020ce240(var1);
+    FinishPowerControlRequest_020ce240(result);
 }

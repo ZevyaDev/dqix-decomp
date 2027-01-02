@@ -10,11 +10,11 @@ struct Struct_ov023_021f81f4 {
     unsigned short pixelY_102_;
 };
 
-// USA: func_ov023_021f81f4
-extern "C" ARM void func_ov023_021f81f4(struct Struct_ov023_021f81f4_2* arg0, struct Struct_ov023_021f81f4* arg1) {
-    int var0[3];
-    __clear(var0, 0xc);
-    var0[0] = arg1->pixelX_100_ << 0xc;
-    var0[1] = arg1->pixelY_102_ << 0xc;
-    *(int(*)[3])arg0 = *(int(*)[3])var0;
+// USA: GetMenuWindowPosition_ov023_021f81f4
+extern "C" ARM void GetMenuWindowPosition_ov023_021f81f4(struct Struct_ov023_021f81f4_2* outPosition, struct Struct_ov023_021f81f4* window) {
+    int position[3];
+    __clear(position, 0xc);
+    position[0] = window->pixelX_100_ << 0xc;
+    position[1] = window->pixelY_102_ << 0xc;
+    *(int(*)[3])outPosition = *(int(*)[3])position;
 }

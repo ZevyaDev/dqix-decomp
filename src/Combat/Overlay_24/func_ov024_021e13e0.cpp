@@ -12,37 +12,37 @@ extern "C" void SetActionResult_ov000_0215ccbc(void*, void*, GameObject*, short,
 struct Struct_ov024_021e13e0 { char unknown_0_[0x1c]; unsigned char unknown_1c_0_:7; unsigned char isCriticalHit_1c_7_:1; };
 struct Struct_ov024_021e13e0_2 { char unknown_0_[0xc]; Struct_ov024_021e13e0* pTarget_c_; void* pBattle_10_; };
 
-// USA: func_ov024_021e13e0
-extern "C" ARM void* func_ov024_021e13e0(Struct_ov024_021e13e0_2* arg0, int arg1, int arg2) {
-    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
-    if (!var0) return 0;
-    int var1 = RoundUp(0.4f * (float)(unsigned int)var0->currentStats_->primaryStats.maxHP);
-    if (var1 < 75) var1 = 75;
-    union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } var2;
-    var2.unknown_0_ = 0;
-    var2.unknown_4_ = 0;
-    short var3 = 0;
-    short var4 = HealCombatant_ov000_0215a16c(arg0->pBattle_10_, arg2, var1, &var3);
-    void* var5 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-    if (!var5) return 0;
+// USA: ApplyChoirOfAngelsEffect_ov024_021e13e0
+extern "C" ARM void* ApplyChoirOfAngelsEffect_ov024_021e13e0(Struct_ov024_021e13e0_2* actionRunner, int actorIndex, int targetIndex) {
+    GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
+    if (!target) return 0;
+    int healAmount = RoundUp(0.4f * (float)(unsigned int)target->currentStats_->primaryStats.maxHP);
+    if (healAmount < 75) healAmount = 75;
+    union { struct { int unknown_0_; int unknown_4_; }; unsigned long long unknown1_0_; } resultFlags;
+    resultFlags.unknown_0_ = 0;
+    resultFlags.unknown_4_ = 0;
+    short healedAmount = 0;
+    short currHP = HealCombatant_ov000_0215a16c(actionRunner->pBattle_10_, targetIndex, healAmount, &healedAmount);
+    void* actionResult = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+    if (!actionResult) return 0;
     int var6 = 0;
-    if (var3 > 0) {
-        SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var2, 0x25);
-        AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var5, 0x1ba);
-        AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var5, 0x16);
+    if (healedAmount > 0) {
+        SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0x25);
+        AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, actionResult, 0x1ba);
+        AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, actionResult, 0x16);
         var6 = 1;
     }
-    if (CureAilmentsAndDebuffs_ov024_021eae14(arg0, arg2) > 0) {
+    if (CureAilmentsAndDebuffs_ov024_021eae14(actionRunner, targetIndex) > 0) {
         if (!var6) {
-            AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var5, 0x1ba);
+            AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, actionResult, 0x1ba);
             var6 = 1;
         }
-        AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var5, 0x1bb);
+        AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, actionResult, 0x1bb);
     }
-    if (!var6) AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var5, 0x1f);
-    unsigned short var7 = var0->currentStats_->primaryStats.currMP;
+    if (!var6) AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, actionResult, 0x1f);
+    unsigned short currMP = target->currentStats_->primaryStats.currMP;
     unsigned char var8;
-    if (arg0->pTarget_c_->isCriticalHit_1c_7_) var8 = 1; else var8 = 0;
-    SetActionResult_ov000_0215ccbc(arg0->pBattle_10_, var5, var0, -var3, var4, var7, var2.unknown1_0_, var8);
-    return var5;
+    if (actionRunner->pTarget_c_->isCriticalHit_1c_7_) var8 = 1; else var8 = 0;
+    SetActionResult_ov000_0215ccbc(actionRunner->pBattle_10_, actionResult, target, -healedAmount, currHP, currMP, resultFlags.unknown1_0_, var8);
+    return actionResult;
 }

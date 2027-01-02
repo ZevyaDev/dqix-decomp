@@ -31,28 +31,28 @@ struct Struct_ov024_021fed1c { short combatantIndices_0_[8]; };
 extern struct Struct_ov024_021fea1c_2 gInitialEnemyGroupIndexLists_ov024_021fea1c[];
 extern struct Struct_ov024_021fed1c gInitialEnemyGroupCombatantIndices_ov024_021fed1c;
 
-// USA: func_ov024_021ef074
-extern "C" ARM int func_ov024_021ef074(struct Struct_ov024_021ef074_3* arg0, int arg1, int arg2, int* arg3, short* arg4) {
-    struct Struct_ov024_021ef074* var0 = inline_ov024_021ef074(arg0->pBattle_0_);
-    if (var0 == 0) return 0;
-    struct Struct_ov024_021fea1c_2 var1 = gInitialEnemyGroupIndexLists_ov024_021fea1c[1];
-    short var2 = 0;
-    for (int var3 = 0; var3 < var0->enemyGroupCount_1_4_; var3++) {
-        struct Struct_ov024_021fed1c var4 = gInitialEnemyGroupCombatantIndices_ov024_021fed1c;
-        int var5 = CollectEnemyGroupSlotCombatantIndices_ov000_0215ec80((int)arg0->pBattle_0_, var4.combatantIndices_0_, 8, var3 & 0xff, 1);
-        if (var5 <= 0) continue;
-        short var6 = 0;
-        for (int var7 = 0; var7 < var5; var7++) {
-            GameObject* var8 = GetCombatantByID((int)arg0->pBattle_0_, var4.combatantIndices_0_[var7]);
-            if (var8 == 0) continue;
-            ModifiableCombatStats* var9 = var8->currentStats_;
-            if (var9->primaryStats.defense >= 0xffff) continue;
-            if (var9->defenseBuff < 2) var6++;
+// USA: PickRandomEnemyGroupTargets_ov024_021ef074
+extern "C" ARM int PickRandomEnemyGroupTargets_ov024_021ef074(struct Struct_ov024_021ef074_3* targetSelector, int actorIndex, int actionData, int* count, short* targetIndices) {
+    struct Struct_ov024_021ef074* encounter = inline_ov024_021ef074(targetSelector->pBattle_0_);
+    if (encounter == 0) return 0;
+    struct Struct_ov024_021fea1c_2 candidateGroupIndices = gInitialEnemyGroupIndexLists_ov024_021fea1c[1];
+    short candidateGroupCount = 0;
+    for (int i = 0; i < encounter->enemyGroupCount_1_4_; i++) {
+        struct Struct_ov024_021fed1c combatantIndices = gInitialEnemyGroupCombatantIndices_ov024_021fed1c;
+        int memberCount = CollectEnemyGroupSlotCombatantIndices_ov000_0215ec80((int)targetSelector->pBattle_0_, combatantIndices.combatantIndices_0_, 8, i & 0xff, 1);
+        if (memberCount <= 0) continue;
+        short eligibleMemberCount = 0;
+        for (int j = 0; j < memberCount; j++) {
+            GameObject* enemy = GetCombatantByID((int)targetSelector->pBattle_0_, combatantIndices.combatantIndices_0_[j]);
+            if (enemy == 0) continue;
+            ModifiableCombatStats* currentStats = enemy->currentStats_;
+            if (currentStats->primaryStats.defense >= 0xffff) continue;
+            if (currentStats->defenseBuff < 2) eligibleMemberCount++;
         }
-        if (var6 > 0) var1.enemyGroupIndices_0_[var2++] = var3;
+        if (eligibleMemberCount > 0) candidateGroupIndices.enemyGroupIndices_0_[candidateGroupCount++] = i;
     }
-    if (var2 <= 0) return 0;
-    int var10 = NextRandomMax(&arg0->pBattle_0_->random_0_, var2);
-    *arg3 = CollectEnemyGroupSlotCombatantIndices_ov000_0215ec80((int)arg0->pBattle_0_, arg4, 8, var1.enemyGroupIndices_0_[var10] & 0xff, 1);
+    if (candidateGroupCount <= 0) return 0;
+    int position = NextRandomMax(&targetSelector->pBattle_0_->random_0_, candidateGroupCount);
+    *count = CollectEnemyGroupSlotCombatantIndices_ov000_0215ec80((int)targetSelector->pBattle_0_, targetIndices, 8, candidateGroupIndices.enemyGroupIndices_0_[position] & 0xff, 1);
     return 1;
 }

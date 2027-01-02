@@ -18,7 +18,7 @@ struct Struct_020ce308 {
 
 struct Struct_021117ec_5 {
     char unknown_0_[0x1c];
-    Struct_020ce308 unknown_1c_;
+    Struct_020ce308 request_1c_;
 };
 
 extern Struct_021117ec_5 gPowerControl_021117ec;
@@ -34,8 +34,8 @@ extern "C" ARM void func_020ce39c(int* arg0, int arg1) {
             continue;
         }
         var0 = -0x10000;
-        gPowerControl_021117ec.unknown_1c_.callback_4_ = func_020ce234;
-        gPowerControl_021117ec.unknown_1c_.pCallbackUserdata_8_ = (void*)&var0;
+        gPowerControl_021117ec.request_1c_.callback_4_ = func_020ce234;
+        gPowerControl_021117ec.request_1c_.pCallbackUserdata_8_ = (void*)&var0;
         for (var1 = 0; var1 < arg1; var1++) {
             func_020ce870(arg0[var1]);
         }

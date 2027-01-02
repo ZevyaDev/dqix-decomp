@@ -38,35 +38,35 @@ static inline int inline_ov024_021dc540(GameObject* arg0) { SDK_NULL_ASSERT(arg0
 
 static inline unsigned short inline_ov024_021dc540_2(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return arg0->currentStats_->primaryStats.maxMP; }
 
-// USA: func_ov024_021dc540
-extern "C" ARM struct ActionResult_ov000_021584e8* func_ov024_021dc540(struct Struct_ov024_021dc540_4* arg0, int arg1, int arg2, struct Struct_ov024_021dc540_2* arg3, int arg4, int arg5, unsigned char arg6) {
-    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg1);
-    if (!var0) return 0;
-    GameObject* var1 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
-    if (!var1) return 0;
-    int var2 = var0->currentStats_->primaryStats.currMP;
-    if (var2 == 0) arg4 = 0;
-    if (var1->currentStats_->primaryStats.currMP >= inline_ov024_021dc540_2(var1)) arg4 = 0;
-    if (arg1 == arg2) arg4 = 0;
-    if (arg4 > var2) arg4 = var2;
-    unsigned short var3;
-    if (arg6 && arg4 > 0) {
-        var3 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->messageIds_20_.thirdMessageId_2_4_, arg3->resultMessageIds_24_.firstMessageId_0_0_);
+// USA: ApplyMPathyEffect_ov024_021dc540
+extern "C" ARM struct ActionResult_ov000_021584e8* ApplyMPathyEffect_ov024_021dc540(struct Struct_ov024_021dc540_4* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021dc540_2* actionData, int amount, int arg5, unsigned char arg6) {
+    GameObject* actor = GetCombatantByID((int)actionRunner->pBattle_10_, actorIndex);
+    if (!actor) return 0;
+    GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
+    if (!target) return 0;
+    int actorMP = actor->currentStats_->primaryStats.currMP;
+    if (actorMP == 0) amount = 0;
+    if (target->currentStats_->primaryStats.currMP >= inline_ov024_021dc540_2(target)) amount = 0;
+    if (actorIndex == targetIndex) amount = 0;
+    if (amount > actorMP) amount = actorMP;
+    unsigned short messageId;
+    if (arg6 && amount > 0) {
+        messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, actionData->messageIds_20_.thirdMessageId_2_4_, actionData->resultMessageIds_24_.firstMessageId_0_0_);
     } else {
-        arg4 = 0;
-        var3 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
+        amount = 0;
+        messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, actionData->resultMessageIds_24_.secondMessageId_1_2_, actionData->resultMessageIds_24_.thirdMessageId_2_4_);
     }
-    struct ActionResult_ov000_021584e8* var4 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-    if (!var4) return 0;
-    AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var4, var3);
-    unsigned long long var5 = 0;
-    short var6 = 0;
-    short var7 = RestoreCombatantMP_ov000_0215a1d4(arg0->pBattle_10_, arg2, arg4, &var6);
-    if (var6 != 0) {
-        SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var5, 0x22);
+    struct ActionResult_ov000_021584e8* actionResult = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+    if (!actionResult) return 0;
+    AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, actionResult, messageId);
+    unsigned long long resultFlags = 0;
+    short restoredAmount = 0;
+    short currMP = RestoreCombatantMP_ov000_0215a1d4(actionRunner->pBattle_10_, targetIndex, amount, &restoredAmount);
+    if (restoredAmount != 0) {
+        SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0x22);
     }
-    ReduceCombatantMP_ov000_0215a124(arg0->pBattle_10_, arg1, var6);
-    struct Struct_ov024_021dc540_3* var8 = (struct Struct_ov024_021dc540_3*)((char*)arg0->pTarget_c_ + 0x1c);
-    SetActionResult_ov000_0215ccbc(arg0->pBattle_10_, var4, var1, -var6, inline_ov024_021dc540(var1), var7, var5, var8->isCriticalHit_0_7_ != 0);
-    return var4;
+    ReduceCombatantMP_ov000_0215a124(actionRunner->pBattle_10_, actorIndex, restoredAmount);
+    struct Struct_ov024_021dc540_3* var8 = (struct Struct_ov024_021dc540_3*)((char*)actionRunner->pTarget_c_ + 0x1c);
+    SetActionResult_ov000_0215ccbc(actionRunner->pBattle_10_, actionResult, target, -restoredAmount, inline_ov024_021dc540(target), currMP, resultFlags, var8->isCriticalHit_0_7_ != 0);
+    return actionResult;
 }

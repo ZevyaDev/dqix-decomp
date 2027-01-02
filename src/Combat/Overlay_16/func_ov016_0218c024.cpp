@@ -111,8 +111,8 @@ Alarm gMovieFrameAlarm_ov016_0219d118;
 #endif
 extern char gMusicManager_02109bf4;
 
-// USA: func_ov016_0218c024
-extern "C" ARM void func_ov016_0218c024(void) {
+// USA: CountMovieFrameTick_ov016_0218c024
+extern "C" ARM void CountMovieFrameTick_ov016_0218c024(void) {
 	data_ov016_0219d0c4 = 1;
 	if (gIsMovieSuspended_ov016_0219d0f8 == 0) gMovieFrameTickCount_ov016_0219d0fc++;
 }
@@ -190,7 +190,7 @@ extern "C" ARM void PlayMovieFile_ov016_0218c04c(const char* moviePath, int subt
 			unsigned long long now = GetCurrentTimestamp();
 			unsigned long long frameMicroseconds = (0xf4240ULL << 24) / GetMovieFrameRate_ov016_0218e678(decoder);
 			unsigned long long interval = ((frameMicroseconds * 0x82ea) >> 6) / 1000;
-			SetInterval(&gMovieFrameAlarm_ov016_0219d118, now + 5, (unsigned int)interval, (void (*)(ProcessorContext**))func_ov016_0218c024, (ProcessorContext**)0);
+			SetInterval(&gMovieFrameAlarm_ov016_0219d118, now + 5, (unsigned int)interval, (void (*)(ProcessorContext**))CountMovieFrameTick_ov016_0218c024, (ProcessorContext**)0);
 		}
 		gMovieStartTime_ov016_0219d100 = (GetCurrentTimestamp() << 6) / 0x82ea;
 		framesPerSecond = (float)GetMovieFrameRate_ov016_0218e678(decoder) / 16777216.0f;

@@ -14,29 +14,29 @@ struct Struct_02090294 {
     signed char unknown_276_;
 };
 
-// USA: func_02090294
-extern "C" ARM int func_02090294(struct Struct_02090294* arg0) {
-    struct ActiveZone_02028bac* var0 = (struct ActiveZone_02028bac*)GetActiveZones_02027ca4();
-    int var1 = 0;
-    int var2;
+// USA: TakeNextFloorZoneSetIndex_02090294
+extern "C" ARM int TakeNextFloorZoneSetIndex_02090294(struct Struct_02090294* activeGrotto) {
+    struct ActiveZone_02028bac* activeZones = (struct ActiveZone_02028bac*)GetActiveZones_02027ca4();
+    int firstZoneIndex = 0;
+    int i;
 retry:
-    if (arg0->unknown_276_ > 4) {
-        arg0->unknown_276_ = 0;
+    if (activeGrotto->unknown_276_ > 4) {
+        activeGrotto->unknown_276_ = 0;
     }
-    for (var2 = var1; var2 < 4; var2++) {
-        struct ActiveZone_02028bac* var3 = GetActiveZoneByIndex_02028bac(var0, var2);
-        if (var3 != 0) {
-            if (*((signed char*)var3 + 0xd) == arg0->unknown_276_) {
-                arg0->unknown_276_++;
+    for (i = firstZoneIndex; i < 4; i++) {
+        struct ActiveZone_02028bac* activeZone = GetActiveZoneByIndex_02028bac(activeZones, i);
+        if (activeZone != 0) {
+            if (*((signed char*)activeZone + 0xd) == activeGrotto->unknown_276_) {
+                activeGrotto->unknown_276_++;
                 goto retry;
             }
         }
     }
-    int var4;
-    for (var4 = 0; var4 < 4; var4++) {
-        GetActiveZoneByIndex_02028bac(var0, var4);
+    int j;
+    for (j = 0; j < 4; j++) {
+        GetActiveZoneByIndex_02028bac(activeZones, j);
     }
-    signed char var5 = arg0->unknown_276_;
-    arg0->unknown_276_ = var5 + 1;
-    return var5;
+    signed char floorZoneSetIndex = activeGrotto->unknown_276_;
+    activeGrotto->unknown_276_ = floorZoneSetIndex + 1;
+    return floorZoneSetIndex;
 }

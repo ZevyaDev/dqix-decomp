@@ -20,37 +20,37 @@ struct Struct_02082064_2 {
 
 extern "C" void CopyLevelEntry_020823e4(struct Struct_02082064_2 *destination, struct Struct_02082064_2 *source);
 
-// USA: func_02082064
-extern "C" ARM int func_02082064(Script::Parameter *arg0, int arg1) {
-    Struct_0201099c var0;
-    var0.level_4_0_ = ++gReadLevelCount_02108ef8;
-    var0.requiredExperience_0_0_ = (arg0++)->ToInt();
-    if (gRequestedLevel_02108ef0 < gReadLevelCount_02108ef8 && var0.requiredExperience_0_0_ <= gLevelLookupExperience_02108eec) {
-        var0.strengthAgilityAndResilience_8_.unknown_0_0_ = (arg0++)->ToInt();
-        var0.strengthAgilityAndResilience_8_.unknown_2_4_ = (arg0++)->ToInt();
-        var0.strengthAgilityAndResilience_8_.unknown_1_2_ = (arg0++)->ToInt();
-        var0.deftnessCharmAndMagicalMending_c_.unknown_0_0_ = (arg0++)->ToInt();
-        var0.deftnessCharmAndMagicalMending_c_.unknown_1_2_ = (arg0++)->ToInt();
-        var0.magicalMightMaxHPAndMaxMP_10_.unknown_0_0_ = (arg0++)->ToInt();
-        var0.deftnessCharmAndMagicalMending_c_.unknown_2_4_ = (arg0++)->ToInt();
-        var0.magicalMightMaxHPAndMaxMP_10_.unknown_1_2_ = (arg0++)->ToInt();
-        var0.magicalMightMaxHPAndMaxMP_10_.unknown_2_4_ = (arg0++)->ToInt();
-        var0.skillPoints_4_7_ = (arg0++)->ToInt();
-        CopyLevelEntry_020823e4((Struct_02082064_2 *) &gLevelEntries_02108ef4->reachedLevelEntry_14_, (Struct_02082064_2 *) &var0);
+// USA: RunReadLevelEntryCommand_02082064
+extern "C" ARM int RunReadLevelEntryCommand_02082064(Script::Parameter *params, int numParams) {
+    Struct_0201099c levelEntry;
+    levelEntry.level_4_0_ = ++gReadLevelCount_02108ef8;
+    levelEntry.requiredExperience_0_0_ = (params++)->ToInt();
+    if (gRequestedLevel_02108ef0 < gReadLevelCount_02108ef8 && levelEntry.requiredExperience_0_0_ <= gLevelLookupExperience_02108eec) {
+        levelEntry.strengthAgilityAndResilience_8_.unknown_0_0_ = (params++)->ToInt();
+        levelEntry.strengthAgilityAndResilience_8_.unknown_2_4_ = (params++)->ToInt();
+        levelEntry.strengthAgilityAndResilience_8_.unknown_1_2_ = (params++)->ToInt();
+        levelEntry.deftnessCharmAndMagicalMending_c_.unknown_0_0_ = (params++)->ToInt();
+        levelEntry.deftnessCharmAndMagicalMending_c_.unknown_1_2_ = (params++)->ToInt();
+        levelEntry.magicalMightMaxHPAndMaxMP_10_.unknown_0_0_ = (params++)->ToInt();
+        levelEntry.deftnessCharmAndMagicalMending_c_.unknown_2_4_ = (params++)->ToInt();
+        levelEntry.magicalMightMaxHPAndMaxMP_10_.unknown_1_2_ = (params++)->ToInt();
+        levelEntry.magicalMightMaxHPAndMaxMP_10_.unknown_2_4_ = (params++)->ToInt();
+        levelEntry.skillPoints_4_7_ = (params++)->ToInt();
+        CopyLevelEntry_020823e4((Struct_02082064_2 *) &gLevelEntries_02108ef4->reachedLevelEntry_14_, (Struct_02082064_2 *) &levelEntry);
         gIsHigherLevelReached_02108ee8 = 1;
     }
     if (gReadLevelCount_02108ef8 == gRequestedLevel_02108ef0) {
-        var0.strengthAgilityAndResilience_8_.unknown_0_0_ = (arg0++)->ToInt();
-        var0.strengthAgilityAndResilience_8_.unknown_2_4_ = (arg0++)->ToInt();
-        var0.strengthAgilityAndResilience_8_.unknown_1_2_ = (arg0++)->ToInt();
-        var0.deftnessCharmAndMagicalMending_c_.unknown_0_0_ = (arg0++)->ToInt();
-        var0.deftnessCharmAndMagicalMending_c_.unknown_1_2_ = (arg0++)->ToInt();
-        var0.magicalMightMaxHPAndMaxMP_10_.unknown_0_0_ = (arg0++)->ToInt();
-        var0.deftnessCharmAndMagicalMending_c_.unknown_2_4_ = (arg0++)->ToInt();
-        var0.magicalMightMaxHPAndMaxMP_10_.unknown_1_2_ = (arg0++)->ToInt();
-        var0.magicalMightMaxHPAndMaxMP_10_.unknown_2_4_ = (arg0++)->ToInt();
-        var0.skillPoints_4_7_ = (arg0++)->ToInt();
-        CopyLevelEntry_020823e4((Struct_02082064_2 *) &gLevelEntries_02108ef4->requestedLevelEntry_0_, (Struct_02082064_2 *) &var0);
+        levelEntry.strengthAgilityAndResilience_8_.unknown_0_0_ = (params++)->ToInt();
+        levelEntry.strengthAgilityAndResilience_8_.unknown_2_4_ = (params++)->ToInt();
+        levelEntry.strengthAgilityAndResilience_8_.unknown_1_2_ = (params++)->ToInt();
+        levelEntry.deftnessCharmAndMagicalMending_c_.unknown_0_0_ = (params++)->ToInt();
+        levelEntry.deftnessCharmAndMagicalMending_c_.unknown_1_2_ = (params++)->ToInt();
+        levelEntry.magicalMightMaxHPAndMaxMP_10_.unknown_0_0_ = (params++)->ToInt();
+        levelEntry.deftnessCharmAndMagicalMending_c_.unknown_2_4_ = (params++)->ToInt();
+        levelEntry.magicalMightMaxHPAndMaxMP_10_.unknown_1_2_ = (params++)->ToInt();
+        levelEntry.magicalMightMaxHPAndMaxMP_10_.unknown_2_4_ = (params++)->ToInt();
+        levelEntry.skillPoints_4_7_ = (params++)->ToInt();
+        CopyLevelEntry_020823e4((Struct_02082064_2 *) &gLevelEntries_02108ef4->requestedLevelEntry_0_, (Struct_02082064_2 *) &levelEntry);
     }
     return 1;
 }

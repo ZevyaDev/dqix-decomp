@@ -20,25 +20,25 @@ struct Struct_ov024_021e0bf4_3 {
     int successCount_14_;
 };
 
-// USA: func_ov024_021e0bf4
-extern "C" ARM struct ActionResult_ov000_021584e8* func_ov024_021e0bf4(struct Struct_ov024_021e0bf4_3* arg0, int arg1, int arg2, int arg3, int arg4) {
-    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
-    if (!var0) return 0;
-    if (var0->currentStats_->primaryStats.currMP < arg4) arg4 = var0->currentStats_->primaryStats.currMP;
-    short var1 = ReduceCombatantMP_ov000_0215a124(arg0->pBattle_10_, arg2, arg4);
-    struct Struct_ov024_021e0bf4 var2;
-    var2.lowBits_0_ = 0;
-    var2.highBits_4_ = 0;
-    if (arg4 > 0) {
-        SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var2, 1);
-        SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var2, 0x2a);
+// USA: ApplyReduceMPEffect_ov024_021e0bf4
+extern "C" ARM struct ActionResult_ov000_021584e8* ApplyReduceMPEffect_ov024_021e0bf4(struct Struct_ov024_021e0bf4_3* actionRunner, int actorIndex, int targetIndex, int actionData, int amount) {
+    GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
+    if (!target) return 0;
+    if (target->currentStats_->primaryStats.currMP < amount) amount = target->currentStats_->primaryStats.currMP;
+    short currMP = ReduceCombatantMP_ov000_0215a124(actionRunner->pBattle_10_, targetIndex, amount);
+    struct Struct_ov024_021e0bf4 resultFlags;
+    resultFlags.lowBits_0_ = 0;
+    resultFlags.highBits_4_ = 0;
+    if (amount > 0) {
+        SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 1);
+        SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &resultFlags, 0x2a);
     }
-    if (arg4 > 0) arg0->successCount_14_++;
-    struct ActionResult_ov000_021584e8* var3 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-    if (!var3) return 0;
-    unsigned short var4 = var0->currentStats_->primaryStats.currHP;
+    if (amount > 0) actionRunner->successCount_14_++;
+    struct ActionResult_ov000_021584e8* actionResult = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+    if (!actionResult) return 0;
+    unsigned short currHP = target->currentStats_->primaryStats.currHP;
     unsigned char var5;
-    if (arg0->pTarget_c_->isCriticalHit_1c_7_) var5 = 1; else var5 = 0;
-    SetActionResult_ov000_0215ccbc((int)arg0->pBattle_10_, var3, var0, arg4, var4, var1, var2, var5);
-    return var3;
+    if (actionRunner->pTarget_c_->isCriticalHit_1c_7_) var5 = 1; else var5 = 0;
+    SetActionResult_ov000_0215ccbc((int)actionRunner->pBattle_10_, actionResult, target, amount, currHP, currMP, resultFlags, var5);
+    return actionResult;
 }

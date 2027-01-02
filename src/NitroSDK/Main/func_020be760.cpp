@@ -1,5 +1,5 @@
 #include <globaldefs.h>
-extern "C" void* func_020bd454(int);
+extern "C" void* GetSoundSequenceRecord_020bd454(int);
 
 extern "C" int func_020be828(void* arg0, unsigned char arg1, unsigned short arg2, unsigned char arg3, void* arg4, void* arg5);
 
@@ -13,7 +13,7 @@ struct Struct_020be760 {
 
 // USA: StartSoundSequence_020be760
 extern "C" ARM int StartSoundSequence_020be760(void* handle, void* sequenceIndex) {
-    struct Struct_020be760* sequenceRecord = (struct Struct_020be760*)func_020bd454((int)(sequenceIndex));
+    struct Struct_020be760* sequenceRecord = (struct Struct_020be760*)GetSoundSequenceRecord_020bd454((int)(sequenceIndex));
     if (sequenceRecord == NULL) return 0;
     return func_020be828(handle, sequenceRecord->groupIndex_9_, sequenceRecord->recordIndex_4_, sequenceRecord->priority_8_, sequenceRecord, sequenceIndex);
 }

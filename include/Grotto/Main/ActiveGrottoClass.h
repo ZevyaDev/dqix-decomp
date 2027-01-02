@@ -43,7 +43,7 @@ public:
     unsigned short GetActiveGrottoSeed() const;
     DetailedTreasureMapData* GetDetailedData();
 
-    // func_02090294 belongs here. I have no clue what it does, but it seems
+    // TakeNextFloorZoneSetIndex_02090294 belongs here. I have no clue what it does, but it seems
     // to run only when you start following a treasure map. It writes to byte
     // 630 (the last variable in this class).
 

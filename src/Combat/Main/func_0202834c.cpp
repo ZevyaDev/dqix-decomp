@@ -3,15 +3,15 @@
 
 struct Struct_0201a300_8 {
     char unknown_0_[0x24];
-    unsigned char unknown_24_;  // 0x24
-    unsigned char unknown_25_;     // 0x25
+    unsigned char pairCapacity_24_;  // 0x24
+    unsigned char pairCount_25_;     // 0x25
     char unknown_26_[2];            // 0x26,0x27
-    void* unknown_28_;            // 0x28
+    void* pPairs_28_;            // 0x28
 };
 
-// USA: func_0202834c
-extern "C" ARM void func_0202834c(struct Struct_0201a300_8* arg0, SafeAllocator* arg1, int arg2) {
-    arg0->unknown_28_ = arg1->Allocate(arg2 * 4);
-    arg0->unknown_25_ = 0;
-    arg0->unknown_24_ = arg2;
+// USA: AllocateNodeGraphPairs_0202834c
+extern "C" ARM void AllocateNodeGraphPairs_0202834c(struct Struct_0201a300_8* graph, SafeAllocator* allocator, int pairCount) {
+    graph->pPairs_28_ = allocator->Allocate(pairCount * 4);
+    graph->pairCount_25_ = 0;
+    graph->pairCapacity_24_ = pairCount;
 }

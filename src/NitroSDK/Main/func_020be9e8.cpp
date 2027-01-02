@@ -121,33 +121,33 @@ extern "C" void func_020bc8d0(Struct_020bc8d0*);
 extern "C" int func_020beaec(void*);
 extern "C" void StartStreamWorker_020bf2f8(void*, unsigned int);
 
-// USA: func_020be9e8
-extern "C" ARM void func_020be9e8(void* arg0, void* arg1)
+// USA: InitSoundStreamPlayers_020be9e8
+extern "C" ARM void InitSoundStreamPlayers_020be9e8(void* priority, void* heap)
 {
-    int var0;
-    Struct_02110a4c* var1;
-    int var2;
+    int i;
+    Struct_02110a4c* player;
+    int j;
     if (gStreamPlayerState_021103b0.unknown_0_) {
-        func_020beaec(arg1);
+        func_020beaec(heap);
         return;
     }
     gStreamPlayerState_021103b0.unknown_0_ = 1;
     gFreeStreamBufferRequests_021103bc.Initialize(0);
-    for (var2 = 0; var2 < 8; var2++)
-        gFreeStreamBufferRequests_021103bc.InsertAtEnd((SignedAllocatorHeader*)&gStreamBufferRequests_021103e0[var2].unknown_0_);
+    for (j = 0; j < 8; j++)
+        gFreeStreamBufferRequests_021103bc.InsertAtEnd((SignedAllocatorHeader*)&gStreamBufferRequests_021103e0[j].unknown_0_);
     ZeroInitializeMutex(&gNibbleDecodeBufferMutex_021103c8);
     gStreamPlayerState_021103b0.pReadBuffer_8_ = gNibbleDecodeBuffer_02111020;
-    for (var0 = 0; var0 < 4; ++var0) {
-        var1 = &gStreamPlayers_02110a4c[var0];
-        var1->unknown_110_0_ = 0;
-        NitroVM_Initialize(&var1->machine_5c_);
-        func_020bc8d0(&var1->soundStream_0_);
-        var1->playerIndex_148_ = var0;
-        var1->playerChannelCount_124_ = 0;
-        var1->pBuffer_12c_ = NULL;
-        var1->bufferSize_130_ = 0;
-        var1->unknown_120_ = 0;
+    for (i = 0; i < 4; ++i) {
+        player = &gStreamPlayers_02110a4c[i];
+        player->unknown_110_0_ = 0;
+        NitroVM_Initialize(&player->machine_5c_);
+        func_020bc8d0(&player->soundStream_0_);
+        player->playerIndex_148_ = i;
+        player->playerChannelCount_124_ = 0;
+        player->pBuffer_12c_ = NULL;
+        player->bufferSize_130_ = 0;
+        player->unknown_120_ = 0;
     }
-    func_020beaec(arg1);
-    StartStreamWorker_020bf2f8(gStreamWorker_02110560, (unsigned int)arg0);
+    func_020beaec(heap);
+    StartStreamWorker_020bf2f8(gStreamWorker_02110560, (unsigned int)priority);
 }

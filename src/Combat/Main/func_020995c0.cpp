@@ -13,12 +13,12 @@ struct Struct_020995c0 {
 extern struct Struct_020995c0* gLoadingMapList_02109924;
 extern AllocatorUnion gMainHeap_02114e20;
 
-// USA: func_020995c0
-extern "C" ARM int func_020995c0(struct Struct_0201c1c8* arg0) {
-    int var0 = ((Script::Parameter*)arg0)->ToInt();
-    struct Struct_020995c0* var1 = gLoadingMapList_02109924;
-    void* var2 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, var0 << 4);
-    var1->pEntries_0_ = var2;
-    var1->capacity_8_ = var0;
+// USA: RunAllocateMapListEntriesCommand_020995c0
+extern "C" ARM int RunAllocateMapListEntriesCommand_020995c0(struct Struct_0201c1c8* params) {
+    int capacity = ((Script::Parameter*)params)->ToInt();
+    struct Struct_020995c0* mapList = gLoadingMapList_02109924;
+    void* entries = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, capacity << 4);
+    mapList->pEntries_0_ = entries;
+    mapList->capacity_8_ = capacity;
     return 1;
 }

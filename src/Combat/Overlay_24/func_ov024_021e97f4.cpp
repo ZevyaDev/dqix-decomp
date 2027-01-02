@@ -30,22 +30,22 @@ static inline int inline_ov024_021e97f4(ModifiableCombatStats* arg0) {
     return ((unsigned char*)arg0)[0x52];
 }
 
-// USA: func_ov024_021e97f4
-extern "C" ARM int func_ov024_021e97f4(Struct_ov024_021e97f4* arg0, int arg1,
-    Struct_ov024_021e97f4_3* arg2, int arg3, signed char arg4,
+// USA: SelectSpellResistanceBuffMessage_ov024_021e97f4
+extern "C" ARM int SelectSpellResistanceBuffMessage_ov024_021e97f4(Struct_ov024_021e97f4* actionRunner, int targetIndex,
+    Struct_ov024_021e97f4_3* actionData, int arg3, signed char buff,
     unsigned char arg5, unsigned char arg6) {
-    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg1);
-    if (!var0) return 0;
+    GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
+    if (!target) return 0;
 
     if (arg5 != 0) {
         if (arg3 == 0) {
-            switch (arg4) {
+            switch (buff) {
                 case 2: return 0xab;
                 case 0: return 0xae;
                 default: return 0xac;
             }
         }
-        switch (arg4) {
+        switch (buff) {
             case -2: return 0xaf;
             case 0: return 0xae;
             default: return 0xad;
@@ -53,17 +53,17 @@ extern "C" ARM int func_ov024_021e97f4(Struct_ov024_021e97f4* arg0, int arg1,
     }
     if (arg3 == 1) {
         if (arg6 != 0) return 0x1f;
-        if (((Struct_ov024_021e97f4_4*)arg0->pBattle_10_)->unknown_8e95_ != 0 ||
-            inline_ov024_021e97f4(var0->currentStats_) <= 0) {
+        if (((Struct_ov024_021e97f4_4*)actionRunner->pBattle_10_)->unknown_8e95_ != 0 ||
+            inline_ov024_021e97f4(target->currentStats_) <= 0) {
 #if defined(jpn)
             return 0x1b;
 #else
-            return SelectPartyOrEnemyMessage_ov024_021da644(arg1, 0x26d, 0x1b);
+            return SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, 0x26d, 0x1b);
 #endif
 
         }
     }
-    return SelectPartyOrEnemyMessage_ov024_021da644(arg1,
-        arg2->resultMessageIds_24_.secondMessageId_1_2_,
-        arg2->resultMessageIds_24_.thirdMessageId_2_4_);
+    return SelectPartyOrEnemyMessage_ov024_021da644(targetIndex,
+        actionData->resultMessageIds_24_.secondMessageId_1_2_,
+        actionData->resultMessageIds_24_.thirdMessageId_2_4_);
 }
