@@ -19,7 +19,7 @@ typedef int (*Type_020bc180)(Struct_020beed8_3* player, unsigned int fileId);
 typedef void (*Type_020bc180_2)(Struct_020beed8_3* player);
 
 struct Struct_020beed8_3 {
-    char unknown_0_[0xa8];
+    char soundStream_0_[0xa8];
     char unknown_a8_[0x18];
     unsigned char sampleFormat_c0_;
     unsigned char unknown_c1_;
@@ -28,7 +28,7 @@ struct Struct_020beed8_3 {
     unsigned short sampleRate_c4_;
     unsigned short samplePeriod_c6_;
     char unknown_c8_[0xe8 - 0xc8];
-    char unknown_e8_[0x10];
+    char volumeFade_e8_[0x10];
     char unknown_f8_[0x18];
     int unknown_110_0_ : 1;
     int unknown_110_1_ : 1;
@@ -43,7 +43,7 @@ struct Struct_020beed8_3 {
     int unknown_120_;
     unsigned char playerChannelCount_124_;
     unsigned char unknown_125_;
-    unsigned char unknown_126_[6];
+    unsigned char channelNumbers_126_[6];
     void* pBuffer_12c_;
     unsigned int bufferSize_130_;
     void* bufferCallback_134_;
@@ -127,8 +127,8 @@ extern "C" ARM int func_020beed8(void** arg0, const Struct_020beed8_2* arg1, int
     var0->volume_154_ = arg1->volume_4_;
     var0->unknown_158_ = 127;
 
-    ResetVolumeFade_020c01ec((struct Struct_020beed8*)var0->unknown_e8_);
-    StartVolumeFade_020c0204((struct Struct_020bc180_2*)var0->unknown_e8_, 127 << 8, 1);
+    ResetVolumeFade_020c01ec((struct Struct_020beed8*)var0->volumeFade_e8_);
+    StartVolumeFade_020c0204((struct Struct_020bc180_2*)var0->volumeFade_e8_, 127 << 8, 1);
 
     switch (var0->sampleFormat_c0_) {
     case 0:
@@ -149,14 +149,14 @@ extern "C" ARM int func_020beed8(void** arg0, const Struct_020beed8_2* arg1, int
     }
     var0->unknown_110_6_ = (var2 == 1) ? 1 : 0;
 
-    var4 = func_020bf29c(var0, var2, (int)var0->unknown_126_);
+    var4 = func_020bf29c(var0, var2, (int)var0->channelNumbers_126_);
     if (!var4) {
         var0->closeFunction_168_(var0);
         func_020beeac((struct Struct_020beeac_2*)var0);
         return 0;
     }
 
-    var4 = func_020bc9d0((Struct_020bc9d0_2*)var0->unknown_0_, var1, var0->pBuffer_12c_,
+    var4 = func_020bc9d0((Struct_020bc9d0_2*)var0->soundStream_0_, var1, var0->pBuffer_12c_,
                         var0->bufferSize_130_ * var2 / var0->playerChannelCount_124_, var0->samplePeriod_c6_, 4,
                         (void*)func_020bf520, var0);
     if (!var4) {
@@ -167,7 +167,7 @@ extern "C" ARM int func_020beed8(void** arg0, const Struct_020beed8_2* arg1, int
     }
 
     if (var2 == 2) {
-        struct Struct_020bcc4c* var5 = (struct Struct_020bcc4c*)var0->unknown_0_;
+        struct Struct_020bcc4c* var5 = (struct Struct_020bcc4c*)var0->soundStream_0_;
         func_020bcc4c(var5, 0, 0);
         func_020bcc4c(var5, 1, 127);
     }

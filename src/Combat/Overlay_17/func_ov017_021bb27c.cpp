@@ -44,7 +44,7 @@ struct Struct_ov017_021bb27c_5 { unsigned short unknown_0_; unsigned char isZone
 struct Struct_ov017_021bb27c_6 { unsigned short unknown_0_; unsigned char isQueued_2_; };
 struct Struct_ov017_021bb27c_7 {
     char unknown_0_[8]; unsigned short unknown_8_, state_a_; char unknown_c_[5]; unsigned char unknown_11_, isSentToGuests_12_;
-    char unknown_13_[3]; unsigned short unknown_16_, syncEventId_18_;
+    char unknown_13_[3]; unsigned short eventId_16_, syncEventId_18_;
 #if defined(jpn)
     char unknown_1a_[0x78 - 0x1a];
 #else
@@ -177,7 +177,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
     ClearGlobalFlags_020466f4(func_020d6c00(), 0x400f);
     Struct_ov017_021bb27c_5* zoneEntry = (Struct_ov017_021bb27c_5*)GetZoneEntry_0200fd0c(gameState);
     if (eventTask->isMapDisplaySuspended_104_ && !battleManager->isQueued_2_ && (!zoneEntry->isZoneChangeRequested_2_ || eventTask->unknown_10c_) &&
-        !IsTypeInQueue_02046b60(queue, 10) && !(eventTask->unknown_16_ == 1 && eventTask->luidaEventScene_cf_ == 2)) {
+        !IsTypeInQueue_02046b60(queue, 10) && !(eventTask->eventId_16_ == 1 && eventTask->luidaEventScene_cf_ == 2)) {
         RestartMapDisplay_020dc2d0(0);
     }
     eventTask->isEventEnded_ff_ = 1;

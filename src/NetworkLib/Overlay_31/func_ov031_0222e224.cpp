@@ -4,7 +4,7 @@ struct Struct_ov031_02248ee0_3 { unsigned char maxOctetDigits_0_[4]; };
 struct Struct_ov031_0222e224 {
     int unknown_0_;
     void* unknown_4_;
-    unsigned char unknown_8_[12];
+    unsigned char addressDigits_8_[12];
 };
 
 extern Struct_ov031_02248ee0_3 gAddressEntryPageParameters_ov031_02248ee0;
@@ -30,7 +30,7 @@ extern "C" ARM int func_ov031_0222e224(void) {
     var7 = 0;
     var5 = 0;
     do {
-        var3 = var8->unknown_8_ + var5;
+        var3 = var8->addressDigits_8_ + var5;
         if (*var3 != ' ') {
             var4 = 0;
             var6 = var0.maxOctetDigits_0_;
@@ -45,7 +45,7 @@ extern "C" ARM int func_ov031_0222e224(void) {
         var5 += 3;
     } while (var7 < 4);
 
-    ParseAddressDigits_ov031_022366d8(var8->unknown_8_, var2);
+    ParseAddressDigits_ov031_022366d8(var8->addressDigits_8_, var2);
 
     GetWifiSetupPageArguments_ov031_02227520(&var1, NULL);
     if (var1 == 1) {

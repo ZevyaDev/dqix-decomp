@@ -11,7 +11,7 @@ extern "C" void ReplaceEnemiesWithFormation_ov000_021620f0(void* battleScene, in
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
 
-struct Struct_ov024_021fe728 { short unknown_0_[8]; };
+struct Struct_ov024_021fe728 { short combatantIndices_0_[8]; };
 extern struct Struct_ov024_021fe728 gInitialCombatantIndices_ov024_021fe728;
 extern unsigned char gFormationPercentagesByTotalPartyLevel_ov024_021fe758[4][4];
 
@@ -41,12 +41,12 @@ extern "C" ARM void* func_ov024_021e20c0(struct Struct_ov024_021e20c0_3* arg0, i
     if (!var0) return 0;
     void* var1 = GetBattleScene_ov000_02160130();
     struct Struct_ov024_021fe728 var2 = gInitialCombatantIndices_ov024_021fe728;
-    int var3 = CollectPartyCombatantIndices_ov000_0215e9fc((int)arg0->pBattle_10_, var2.unknown_0_, 4, 0);
+    int var3 = CollectPartyCombatantIndices_ov000_0215e9fc((int)arg0->pBattle_10_, var2.combatantIndices_0_, 4, 0);
     if (var3 <= 0) return 0;
     GameState* var4 = GameState::GetInstance();
     unsigned short var5 = 0;
     for (int var6 = 0; var6 < var3; var6++) {
-        GameObject* var7 = GetPartyMemberBaseByIndex_0200ff1c(var4, var2.unknown_0_[var6]);
+        GameObject* var7 = GetPartyMemberBaseByIndex_0200ff1c(var4, var2.combatantIndices_0_[var6]);
         if (var7) {
             var5 += GetLevel_0202053c(var7);
         }
@@ -67,7 +67,7 @@ extern "C" ARM void* func_ov024_021e20c0(struct Struct_ov024_021e20c0_3* arg0, i
         var9 -= var10[var11];
     }
     if (var11 >= 4) var11 = 3;
-    int var12 = CollectEnemyCombatantIndices_ov000_0215eb1c((int)arg0->pBattle_10_, var2.unknown_0_, 8, 1);
+    int var12 = CollectEnemyCombatantIndices_ov000_0215eb1c((int)arg0->pBattle_10_, var2.combatantIndices_0_, 8, 1);
     ReplaceEnemiesWithFormation_ov000_021620f0(var1, var11, 1);
     if (var12 > 0) {
         if (var12 > 1) {

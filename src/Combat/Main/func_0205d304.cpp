@@ -50,8 +50,8 @@ struct TextWindowManager_0205d304 {
     char unknown_b2_;
     unsigned char textWindowCapacity_b3_;
     unsigned char textWindowCount_b4_;
-    unsigned char unknown_b5_;
-    unsigned char unknown_b6_;
+    unsigned char isNextWindowTransparent_b5_;
+    unsigned char isNextWindowFrameless_b6_;
     unsigned char fontSize_b7_;
 };
 
@@ -85,12 +85,12 @@ extern "C" ARM void OpenTextWindow_0205d304(struct TextWindowManager_0205d304* w
         textWindow->flags_c5_ &= ~8;
     }
     textWindow->id_c4_ = windowManager->nextWindowId_b1_;
-    if (windowManager->unknown_b5_) {
+    if (windowManager->isNextWindowTransparent_b5_) {
         textWindow->flags_c5_ |= 4;
     } else {
         textWindow->flags_c5_ &= ~4;
     }
-    if (windowManager->unknown_b6_) {
+    if (windowManager->isNextWindowFrameless_b6_) {
         textWindow->flags_c5_ |= 0x10;
     } else {
         textWindow->flags_c5_ &= ~0x10;

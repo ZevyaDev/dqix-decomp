@@ -12,7 +12,7 @@ struct Struct_ov017_021ccd10 {
 	unsigned char memberIndex_0_0_ : 3;
 	unsigned char partIndex_0_3_ : 1;
 	unsigned char unknown_0_4_ : 4;
-	unsigned char unknown_1_[15];
+	unsigned char skillPoints_1_[15];
 };
 
 // USA: func_ov017_021ccd10
@@ -27,14 +27,14 @@ extern "C" ARM void func_ov017_021ccd10(int arg0, char* arg1, GameState* arg2) {
 	if (!var0->partIndex_0_3_) {
 		for (int var3 = 0; var3 < 15; var3++) {
 			unsigned char* var4 = var2 + var3;
-			var4[0x464] = var0->unknown_1_[var3];
+			var4[0x464] = var0->skillPoints_1_[var3];
 		}
 	} else {
 		if (var0->partIndex_0_3_ == 1) {
 			for (int var5 = 0; var5 < 12; var5++) {
 				int var6 = var5 + 0xf;
 				unsigned char* var7 = var2 + var6;
-				var7[0x464] = var0->unknown_1_[var5];
+				var7[0x464] = var0->skillPoints_1_[var5];
 			}
 		}
 	}

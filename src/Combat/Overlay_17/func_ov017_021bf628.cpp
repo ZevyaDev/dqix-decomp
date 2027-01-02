@@ -19,7 +19,7 @@ struct Struct_ov017_021bf628 {
     short facing_20_;
 };
 
-struct Struct_ov017_021bf628_2 { int unknown_0_, unknown_4_, z_8_; };
+struct Struct_ov017_021bf628_2 { int x_0_, unknown_4_, z_8_; };
 struct Struct_ov017_021bf628_3 { char unknown_0_[0x44]; struct Struct_ov017_021bf628_2 position_44_; };
 
 struct Struct_ov017_021bf628_4 {
@@ -51,7 +51,7 @@ extern "C" ARM int func_ov017_021bf628(struct Struct_ov017_021bf628_4* arg0) {
     SetFacing_02033834((struct Struct_02033834_2*)var1, fix32ReduceAngle0To2Pi(var2->facing_20_));
     struct Struct_ov017_021bf628_2 var5 = ((struct Struct_ov017_021bf628_3*)var1)->position_44_;
     int* var6 = (int*)&var5;
-    var5.unknown_0_ = var2->positionX_8_;
+    var5.x_0_ = var2->positionX_8_;
     var5.z_8_ = var2->positionZ_10_;
     SetGameObjectStepTarget_02033e18(var1, var6, 0xcc);
     SetMotionIfDifferent_02033b68((struct Struct_02033b68*)var1, 1);

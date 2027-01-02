@@ -43,10 +43,10 @@ struct Struct_ov008_02188730_2 {
     unsigned char unknown_738_[4];
     void* pSubSpriteSet_73c_;
     Struct_ov008_02188730* pSubMetatiles_740_;
-    unsigned char unknown_744_[8];
+    unsigned char entryIds_744_[8];
     unsigned char unknown_74c_;
     unsigned char unknown_74d_[3];
-    unsigned char unknown_750_[0x40];
+    unsigned char keyMenuCursor_750_[0x40];
     unsigned char unknown_790_[0xb10 - 0x790];
     signed char state_b10_;
     unsigned char unknown_b11_[7];
@@ -66,13 +66,13 @@ extern "C" {
         if (arg0->flags_b18_ & 0x80000) {
             int var0 = 0;
             for (int var1 = 0; var1 < 6; ++var1) {
-                int var2 = arg0->unknown_744_[arg0->firstVisibleIndex_b29_ + var1];
+                int var2 = arg0->entryIds_744_[arg0->firstVisibleIndex_b29_ + var1];
                 if (var2 == 0xff)
                     continue;
                 Struct_ov008_02188730* var3 = &arg0->pMetatiles_734_[var2];
                 var3->positionX_14_ = 0x10000;
                 var3->positionY_18_ = ((var0 % 6) << 16) + 0x8000;
-                int var4 = GetMenuCursorIndex_0205bb84(arg0->unknown_750_) - arg0->firstVisibleIndex_b29_;
+                int var4 = GetMenuCursorIndex_0205bb84(arg0->keyMenuCursor_750_) - arg0->firstVisibleIndex_b29_;
                 unsigned short var5 = 1;
                 if (var4 == var1)
                     var5 = 2;

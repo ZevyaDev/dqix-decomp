@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 #include "Graphics/Vector.h"
 
-extern char data_ov001_02164d10[];
+extern char gEmptyString_ov001_02164d10[];
 
 struct Struct_ov001_02158828 {
     int type_0_;
@@ -90,7 +90,7 @@ extern "C" ARM void ResetCameraCommandPlayer_ov001_021588e4(Struct_ov001_021588e
     cameraCommandPlayer->unknown_74_ = -1;
     cameraCommandPlayer->unknown_78_ = 0;
     memset(&cameraCommandPlayer->unknown_7c_, 0, sizeof(Vector3fix));
-    strcpy(cameraCommandPlayer->unknown_94_, data_ov001_02164d10);
+    strcpy(cameraCommandPlayer->unknown_94_, gEmptyString_ov001_02164d10);
     cameraCommandPlayer->commandDistance_90_ = 0;
     cameraCommandPlayer->commandHeight_8c_ = 0;
     cameraCommandPlayer->commandYaw_88_ = 0;

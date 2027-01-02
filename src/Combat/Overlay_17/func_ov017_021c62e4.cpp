@@ -14,7 +14,7 @@ struct Struct_ov017_021c62e4 {
 
 struct Struct_ov017_021c62e4_2 {
     unsigned char unknown_0_[2];
-    unsigned char unknown_2_[8];
+    unsigned char enemySlots_2_[8];
     unsigned char enemyCount_a_0_ : 4;
     unsigned char unknown_a_4_ : 4;
     unsigned char unknown_b_[0xd];
@@ -28,7 +28,7 @@ struct Struct_ov017_021c62e4_3 {
 struct Struct_ov017_021c62e4_4 {
     unsigned short fieldMonsterId_0_;
     short groupIndex_2_;
-    unsigned char unknown_4_[8];
+    unsigned char enemySlots_4_[8];
 };
 
 struct Struct_ov017_021c62e4_5 {
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov017_021c62e4(int arg0, Struct_ov017_021c62e4_5* arg1,
 
     var0 = &((Struct_ov017_021c62e4_3*)(var3 + 0x1b0 + 0x8000))->enemyGroups_4_[var5->groupIndex_2_];
     for (var1 = 0; var1 < var0->enemyCount_a_0_; var1++) {
-        var0->unknown_2_[var1] = 0;
-        var0->unknown_2_[var1] = var5->unknown_4_[var1];
+        var0->enemySlots_2_[var1] = 0;
+        var0->enemySlots_2_[var1] = var5->enemySlots_4_[var1];
     }
 }

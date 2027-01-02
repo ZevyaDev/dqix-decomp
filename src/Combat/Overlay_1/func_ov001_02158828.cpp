@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-extern char data_ov001_02164d10[];
+extern char gEmptyString_ov001_02164d10[];
 
 struct Struct_ov001_02158828 {
     int type_0_;
@@ -22,6 +22,6 @@ extern "C" ARM void ClearCameraCommand_ov001_02158828(struct Struct_ov001_021588
     command->unknown_1c_ = 0;
     command->unknown_20_ = 0;
     command->isSnappedToEnd_24_ = 0;
-    strcpy(command->unknown_28_, data_ov001_02164d10);
+    strcpy(command->unknown_28_, gEmptyString_ov001_02164d10);
     command->pNextCommand_48_ = NULL;
 }

@@ -62,7 +62,7 @@ struct Struct_ov008_0218aa24_2 {
 
 struct Struct_ov008_0218aa24_3 {
     char unknown_0_[0x18];
-    char unknown_18_[0xb8 - 0x18];
+    char windowManager_18_[0xb8 - 0x18];
     short nextWidth_b8_;
     short nextHeight_ba_;
     short nextX_bc_;
@@ -78,14 +78,14 @@ struct Struct_ov008_0218aa24_3 {
     char unknown_ce_[0x1f8 - 0xce];
     Struct_ov008_0218aa24_2* pMetatiles_1f8_;
     char unknown_1fc_[0x278 - 0x1fc];
-    char unknown_278_[0x2a0 - 0x278];
+    char stringList_278_[0x2a0 - 0x278];
     char* pTextBuffer_2a0_;
 #if defined(jpn)
     char unknown_2a4_[0xdf2 - 0x2a4];
     char unknown_df2_[0xe18 - 0xdf2];
 #else
     char unknown1_2a4_[0xdf6 - 0x2a4];
-    char unknown_df6_[0xe1c - 0xdf6];
+    char playerName_df6_[0xe1c - 0xdf6];
 #endif
     unsigned int unknown_e1c_0_ : 12;
     unsigned int birthMonth_e1d_4_ : 4;
@@ -107,7 +107,7 @@ struct StringList_02072a68_2;
 struct TextWindowManager_0205de24_2;
 struct TextWindowManager_0205d81c;
 
-extern char data_ov008_0218b590[];
+extern char gBirthMonthWidthSampleText_ov008_0218b590[];
 
 extern "C" void* GetMessageWindow_020421a0();
 extern "C" void __clear(void* arg0, unsigned int arg1);
@@ -144,7 +144,7 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
 
     void* var1 = GetMessageWindow_020421a0();
     GameState* var2 = GameState::GetInstance();
-    SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)arg0->unknown_18_, 0, 2);
+    SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)arg0->windowManager_18_, 0, 2);
     arg0->nextWindowId_c9_ = 0;
     arg0->nextX_bc_ = 0x15;
     arg0->nextY_be_ = 0;
@@ -190,12 +190,12 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
         var6 = var12->color_4f_;
         var7 = (const char*)var12;
     }
-    FindTextWindow_0205d81c((TextWindowManager_0205d81c*)arg0->unknown_18_, 0);
+    FindTextWindow_0205d81c((TextWindowManager_0205d81c*)arg0->windowManager_18_, 0);
     AppendPositionTag_02041a90(arg0->pTextBuffer_2a0_, func_ov008_0218bb28(arg0, var7), 3);
     AppendText_02042058(arg0->pTextBuffer_2a0_, var7);
     AppendHorizontalLineSegmentTag_02041cf4(arg0->pTextBuffer_2a0_, 0x7fff, 2, 0x56, 0xf);
 
-    char* var13 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_278_, (short)var3);
+    char* var13 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->stringList_278_, (short)var3);
     int var14 = func_ov008_0218bb28(arg0, var13);
     if (var5 != 0) var14 -= 5;
     AppendPositionTag_02041a90(arg0->pTextBuffer_2a0_, var14, 0x12);
@@ -208,7 +208,7 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
             AppendTextColorTag_02041e70(arg0->pTextBuffer_2a0_, 5);
         }
         int var15 = var14 + strlen(var13) / 2 * 10;
-        var13 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_278_, (short)(var5 + 0x12c));
+        var13 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->stringList_278_, (short)(var5 + 0x12c));
         AppendPositionTag_02041a90(arg0->pTextBuffer_2a0_, var15, 0x11);
         AppendText_02042058(arg0->pTextBuffer_2a0_, var13);
         AppendTextColorTag_02041e70(arg0->pTextBuffer_2a0_, 0xf);
@@ -218,7 +218,7 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
     SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 0, var4);
     SetMessageNumberAlignment_020465d8((unsigned char*)var1, 0, 0);
     SetMessageNumberWidth_020465f0((unsigned char*)var1, 0, 3);
-    func_020474a8(var1, 10, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_278_, 0x1f6), var0);
+    func_020474a8(var1, 10, FindStringInList_02072a68((StringList_02072a68_2*)arg0->stringList_278_, 0x1f6), var0);
     AppendPositionTag_02041a90(arg0->pTextBuffer_2a0_, 0x1f, 0x1b);
     AppendText_02042058(arg0->pTextBuffer_2a0_, var0);
     AppendHorizontalLineSegmentTag_02041cf4(arg0->pTextBuffer_2a0_, 0x7fff, 2, 0x56, 0x28);
@@ -229,10 +229,10 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
     SetMessageNumber_020465c0((MessageWindow_020465c0*)var1, 2, arg0->birthDay_e1e_0_);
     SetMessageNumberAlignment_020465d8((unsigned char*)var1, 2, 1);
     SetMessageNumberWidth_020465f0((unsigned char*)var1, 2, 2);
-    func_020474a8(var1, 10, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_278_, 0x1f8), var0);
+    func_020474a8(var1, 10, FindStringInList_02072a68((StringList_02072a68_2*)arg0->stringList_278_, 0x1f8), var0);
     AppendXPositionTag_02041a28(arg0->pTextBuffer_2a0_, 12);
     AppendText_02042058(arg0->pTextBuffer_2a0_, var0);
-    OpenTextWindow_0205d304(arg0->unknown_18_, arg0->pTextBuffer_2a0_, 0, 0, 0, 1, 0);
+    OpenTextWindow_0205d304(arg0->windowManager_18_, arg0->pTextBuffer_2a0_, 0, 0, 0, 1, 0);
     arg0->pMetatiles_1f8_->paletteIndex_115_ = (signed char)var6;
     arg0->pMetatiles_1f8_->paletteIndex_13d_ = (signed char)var6;
 }
@@ -249,12 +249,12 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
     GameState* var20 = GameState::GetInstance();
     __clear(var17, 0x40);
     ClearMessageParams_02046380(var19);
-    SetMessageString_02046574((Struct_02046574_2*)var19, 0, data_ov008_0218b590);
+    SetMessageString_02046574((Struct_02046574_2*)var19, 0, gBirthMonthWidthSampleText_ov008_0218b590);
     SetMessageNumber_020465c0((MessageWindow_020465c0*)var19, 2, 0x21);
-    func_02046608(var19, 10, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_278_, 0x1f8), var17, 0x100, 0, 0);
+    func_02046608(var19, 10, FindStringInList_02072a68((StringList_02072a68_2*)arg0->stringList_278_, 0x1f8), var17, 0x100, 0, 0);
     int var21 = (GetTextWidth_020420e8(var17, 0) + 0x17) & ~7;
     if (var21 < 0x58) var21 = 0x58;
-    SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)arg0->unknown_18_, 0, 2);
+    SetNextTextWindowBGLayer_0205de24((TextWindowManager_0205de24_2*)arg0->windowManager_18_, 0, 2);
     arg0->nextWindowId_c9_ = 0;
     arg0->nextX_bc_ = 0x20 - (var21 >> 3);
     arg0->nextY_be_ = 0;
@@ -292,7 +292,7 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
         var22 = var31->vocation_950_;
         var25 = var31->revocationCounts_186_[var22].revocationCount_0_0_;
         var26 = var31->levels_16c_[var22];
-        var27 = arg0->unknown_df6_;
+        var27 = arg0->playerName_df6_;
         var24 = var31->gender_49c_0_;
         var23 = var30->color_56a_;
     } else {
@@ -305,16 +305,16 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
         var27 = var32;
     }
     func_02042764(var27, var18, 1);
-    FindTextWindow_0205d81c((TextWindowManager_0205d81c*)arg0->unknown_18_, 0);
+    FindTextWindow_0205d81c((TextWindowManager_0205d81c*)arg0->windowManager_18_, 0);
     AppendPositionTag_02041a90(arg0->pTextBuffer_2a0_, (var21 - GetTextWidth_020420e8(var18, 0)) / 2, 3);
     AppendText_02042058(arg0->pTextBuffer_2a0_, var18);
     AppendHorizontalLineSegmentTag_02041cf4(arg0->pTextBuffer_2a0_, 0x7fff, 2, var21 - 2, 0xf);
 
     char* var33;
     if (var24) {
-        var33 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_278_, (short)(var22 + 0x46));
+        var33 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->stringList_278_, (short)(var22 + 0x46));
     } else {
-        var33 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_278_, (short)var22);
+        var33 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->stringList_278_, (short)var22);
     }
     int var34 = (var21 - GetTextWidth_020420e8(var33, 0)) / 2;
     if (var25 != 0) var34 -= 5;
@@ -328,7 +328,7 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
             AppendTextColorTag_02041e70(arg0->pTextBuffer_2a0_, 5);
         }
         int var35 = var34 + GetTextWidth_020420e8(var33, 0);
-        var33 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_278_, (short)(var25 + 0x12c));
+        var33 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->stringList_278_, (short)(var25 + 0x12c));
         AppendPositionTag_02041a90(arg0->pTextBuffer_2a0_, var35 + 2, 0x12);
         AppendText_02042058(arg0->pTextBuffer_2a0_, var33);
         AppendTextColorTag_02041e70(arg0->pTextBuffer_2a0_, 0xf);
@@ -338,17 +338,17 @@ extern "C" ARM void func_ov008_0218aa24(Struct_ov008_0218aa24_3* arg0) {
     SetMessageNumber_020465c0((MessageWindow_020465c0*)var19, 0, var26);
     SetMessageNumberAlignment_020465d8((unsigned char*)var19, 0, 0);
     SetMessageNumberWidth_020465f0((unsigned char*)var19, 0, 3);
-    func_02046608(var19, 10, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_278_, 0x1f6), var16, 0x100, 0, 0);
+    func_02046608(var19, 10, FindStringInList_02072a68((StringList_02072a68_2*)arg0->stringList_278_, 0x1f6), var16, 0x100, 0, 0);
     AppendPositionTag_02041a90(arg0->pTextBuffer_2a0_, (var21 >> 1) - 13, 0x1e);
     AppendText_02042058(arg0->pTextBuffer_2a0_, var16);
     AppendHorizontalLineSegmentTag_02041cf4(arg0->pTextBuffer_2a0_, 0x7fff, 2, var21 - 2, 0x28);
     memset(var16, 0, 0x80);
-    SetMessageString_02046574((Struct_02046574_2*)var19, 0, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_278_, (short)(arg0->birthMonth_e1d_4_ + 0x1f9)));
+    SetMessageString_02046574((Struct_02046574_2*)var19, 0, FindStringInList_02072a68((StringList_02072a68_2*)arg0->stringList_278_, (short)(arg0->birthMonth_e1d_4_ + 0x1f9)));
     SetMessageNumber_020465c0((MessageWindow_020465c0*)var19, 2, arg0->birthDay_e1e_0_);
-    func_02046608(var19, 10, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_278_, 0x1f8), var16, 0x100, 0, 0);
+    func_02046608(var19, 10, FindStringInList_02072a68((StringList_02072a68_2*)arg0->stringList_278_, 0x1f8), var16, 0x100, 0, 0);
     AppendPositionTag_02041a90(arg0->pTextBuffer_2a0_, 12, 0x2a);
     AppendText_02042058(arg0->pTextBuffer_2a0_, var16);
-    OpenTextWindow_0205d304(arg0->unknown_18_, arg0->pTextBuffer_2a0_, 0, 0, 0, 1, 0, 0);
+    OpenTextWindow_0205d304(arg0->windowManager_18_, arg0->pTextBuffer_2a0_, 0, 0, 0, 1, 0, 0);
     arg0->pMetatiles_1f8_->paletteIndex_115_ = (signed char)var23;
     arg0->pMetatiles_1f8_->paletteIndex_13d_ = (signed char)var23;
 }

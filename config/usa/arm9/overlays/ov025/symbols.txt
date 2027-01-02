@@ -363,11 +363,11 @@ gGenericBattleEffectPathFormat_ov025_021ef509 kind:data(any) addr:0x021ef509
 gEffectPathFormats_ov025_021ef520 kind:data(any) addr:0x021ef520
 gBACTCommandHandlers_ov025_021ef538 kind:data(any) addr:0x021ef538
 gPCModelPathPrefix_ov025_021ef778 kind:data(any) addr:0x021ef778
-data_ov025_021ef781 kind:data(any) addr:0x021ef781
+gPCModelBackslashPathPrefix_ov025_021ef781 kind:data(any) addr:0x021ef781
 gCharacterFolderPrefix_ov025_021ef78a kind:data(any) addr:0x021ef78a
 gPCModelArchivePath_ov025_021ef791 kind:data(any) addr:0x021ef791
 gCharacterAnimationPathPrefix_ov025_021ef7ac kind:data(any) addr:0x021ef7ac
-data_ov025_021ef7b5 kind:data(any) addr:0x021ef7b5
+gCharacterAnimationBackslashPathPrefix_ov025_021ef7b5 kind:data(any) addr:0x021ef7b5
 gCharacterAnimationArchivePath_ov025_021ef7be kind:data(any) addr:0x021ef7be
 gMagicAnimationName_ov025_021ef7d9 kind:data(any) addr:0x021ef7d9
 gMagicVariantAnimationName_ov025_021ef7df kind:data(any) addr:0x021ef7df

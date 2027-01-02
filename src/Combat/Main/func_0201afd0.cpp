@@ -65,7 +65,7 @@ extern "C" void __clear(void*, int);
 extern "C" int func_020e0484(void*, SafeAllocator*, const char*, unsigned short*, unsigned short, bool);
 #endif
 
-extern const unsigned char data_020e6e44[15];
+extern const unsigned char gCorridorTileAdjacencyTable_020e6e44[15];
 extern const Struct_020e6df0 gGrottoChestLootFileName_020e6df0;
 extern const char* gItemDataPath_020f2a38;
 extern const char* data_020f2a30;
@@ -142,7 +142,7 @@ extern "C" ARM int PlaceGrottoChests_0201afd0(Zone3D* zone, const void* treasure
         isListedAdjacency = 0;
         if (grotto->GetActiveGrottoEnviron() == 2) {
             for (int j = 0; j < 15; j++) {
-                if (adjacency.adjacencyBits_0_ == data_020e6e44[j]) {
+                if (adjacency.adjacencyBits_0_ == gCorridorTileAdjacencyTable_020e6e44[j]) {
                     isListedAdjacency = 1;
                     break;
                 }

@@ -69,11 +69,11 @@ struct Struct_0200f3a4_3 {
 };
 
 struct Struct_0200f3a4_4 {
-    char unknown_0_[6];
-    char unknown_6_[0xb];
+    char playerId_0_[6];
+    char name_6_[0xb];
     unsigned char unknown_11_;
     Struct_0200f3a4_3 unknown_12_;
-    char unknown_14_[0x18];
+    char summary_14_[0x18];
 };
 
 struct Struct_0200f3a4_5 {
@@ -288,12 +288,12 @@ extern "C" ARM void func_0200f3a4(void* arg0) {
     *(unsigned char*)(var1 + J(0x71fc)) = 0;
 
     for (int var9 = 0; var9 < 16; var9++) {
-        VectorizedMemset(((Struct_0200f3a4_4*)(var1 + J(0x7200) + var9 * 0x2c))->unknown_0_, 0, 6);
-        memset(((Struct_0200f3a4_4*)(var1 + J(0x7200) + var9 * 0x2c))->unknown_6_, 0, 0xb);
+        VectorizedMemset(((Struct_0200f3a4_4*)(var1 + J(0x7200) + var9 * 0x2c))->playerId_0_, 0, 6);
+        memset(((Struct_0200f3a4_4*)(var1 + J(0x7200) + var9 * 0x2c))->name_6_, 0, 0xb);
         ((Struct_0200f3a4_4*)(var1 + J(0x7200) + var9 * 0x2c))->unknown_12_.sharedTimeHours_0_0_ = 0;
         *(unsigned char*)(var1 + var9 * 0x2c + J(0x7211)) = 0;
         ((Struct_0200f3a4_4*)(var1 + J(0x7200) + var9 * 0x2c))->unknown_12_.isInUse_1_6_ = 0;
-        VectorizedMemset(((Struct_0200f3a4_4*)(var1 + J(0x7200) + var9 * 0x2c))->unknown_14_, 0, 0x18);
+        VectorizedMemset(((Struct_0200f3a4_4*)(var1 + J(0x7200) + var9 * 0x2c))->summary_14_, 0, 0x18);
     }
 
     memset(var1 + J(0x74de), 0, 0x20);

@@ -19,7 +19,7 @@ struct Struct_020d4c7c_2
     char unknown_2_[0x3c - 0x2];
     unsigned short gameInfoLength_3c_;
     unsigned short elementCount_3e_;
-    unsigned char unknown_40_[1];
+    unsigned char elements_40_[1];
 };
 
 // USA: func_020d4c7c
@@ -40,7 +40,7 @@ extern "C" ARM Struct_020d4c7c func_020d4c7c(const Struct_020d4c7c_2* arg0)
         return var0;
     if (var0.elementCount_0_ > 16)
         var0.elementCount_0_ = 16;
-    var1 = arg0->unknown_40_;
+    var1 = arg0->elements_40_;
     var4 = arg0->halfwordCount_0_ * 2 - 64;
     var3 = 0;
     for (var2 = 0; var2 < var0.elementCount_0_; var2++)

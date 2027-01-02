@@ -16,7 +16,7 @@ struct Struct_ov017_021d15b0_2 {
     unsigned short unknown_12_0_ : 14;
     unsigned short isInUse_13_6_ : 1;
     unsigned short unknown_13_7_ : 1;
-    unsigned char unknown_14_[24];
+    unsigned char summary_14_[24];
 };
 struct Struct_ov017_021d15b0_3 {
 #if defined(jpn)
@@ -97,7 +97,7 @@ compared:
             if (var7 == 16) return;
         }
         Struct_ov017_021d15b0_2* var11 = &arg2->palRecords_7200_[var4->recordIndex_9_];
-        memcpy(var11->unknown_14_ + var4->byteOffset_8_, arg1->unknown_4_, arg1->length_13_2_);
+        memcpy(var11->summary_14_ + var4->byteOffset_8_, arg1->unknown_4_, arg1->length_13_2_);
         var4->byteOffset_8_ += arg1->length_13_2_;
         if (!arg1->unknown_13_6_) return;
         var4->isReceivingRecord_7_ = 0;

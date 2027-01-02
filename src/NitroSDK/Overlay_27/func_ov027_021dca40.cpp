@@ -33,12 +33,12 @@ struct Struct_ov027_021dca40_2 {
 	int unknown_14e8_[15];
 	unsigned char unknown_1524_;
 	unsigned char unknown_1525_;
-	signed char unknown_1526_[15];
+	signed char childFileIndices_1526_[15];
 	unsigned char unknown_1535_[0x1538 - 0x1535];
-	unsigned char unknown_1538_[0x1754 - 0x1538];
-	unsigned char unknown_1754_[0x1e];
+	unsigned char receiveBuffer_1538_[0x1754 - 0x1538];
+	unsigned char childCommands_1754_[0x1e];
 	unsigned char unknown_1772_[0x1788 - 0x1772];
-	unsigned char unknown_1788_[0x5d40];
+	unsigned char fileEntries_1788_[0x5d40];
 	int unknown_74c8_;
 	unsigned char unknown_74cc_[0x7d00 - 0x74cc];
 };
@@ -80,17 +80,17 @@ extern "C" ARM int func_ov027_021dca40(int arg0) {
 	gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->blockSize_1318_ = gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_500_ - 6;
 
 	SetMultibootFragmentLayout_ov027_021dd5a4(gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_502_);
-	InitMultibootFragmentBuffer_ov027_021dd5d4(gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->unknown_1538_);
+	InitMultibootFragmentBuffer_ov027_021dd5d4(gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->receiveBuffer_1538_);
 
 	for (var0 = 0; var0 < 15; var0++) {
 		gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->unknown_14e8_[var0] = 0;
-		gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->unknown_1526_[var0] = -1;
+		gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->childFileIndices_1526_[var0] = -1;
 	}
 
 	gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->unknown_1524_ = 0;
 
-	func_020ca390(0, gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->unknown_1788_, sizeof(gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->unknown_1788_));
-	VectorizedMemset(gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->unknown_1754_, 0, sizeof(gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->unknown_1754_));
+	func_020ca390(0, gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->fileEntries_1788_, sizeof(gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->fileEntries_1788_));
+	VectorizedMemset(gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->childCommands_1754_, 0, sizeof(gMultibootWireless_ov027_021e33e0.pMultibootParent_c_->childCommands_1754_));
 
 	gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->unknown_524_ = 1;
 	gMultibootWireless_ov027_021e33e0.pWirelessWork_8_->eventCallback_51c_ = func_ov027_021d8c94;

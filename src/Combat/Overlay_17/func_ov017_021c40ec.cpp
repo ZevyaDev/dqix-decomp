@@ -16,7 +16,7 @@ struct Struct_ov017_021c40ec {
     char unknown_0_[4];
     unsigned char memberIndex_4_0_ : 4;
     unsigned char requestsModelLoad_4_4_ : 1;
-    signed char unknown_5_[5];
+    signed char slots_5_[5];
     short itemIds_a_[5];
 };
 
@@ -38,7 +38,7 @@ extern "C" ARM void func_ov017_021c40ec(void* arg0, struct Struct_ov017_021c40ec
 
     int var5;
     for (var5 = 0; var5 < 5; var5++) {
-        int var6 = arg1->unknown_5_[var5];
+        int var6 = arg1->slots_5_[var5];
         int var7 = arg1->itemIds_a_[var5];
         if (var6 >= 0 && var6 < 0xa) {
             SetEquippedItem_02052d7c(var3, var6, var7);

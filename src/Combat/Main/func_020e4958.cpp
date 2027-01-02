@@ -21,7 +21,7 @@ struct Struct_020eea50 {
     signed char tagLength_8_;
     char unknown_9_[3];
 };
-extern Struct_020eea50 data_020eea50[];
+extern Struct_020eea50 gGermanArticleTags_020eea50[];
 struct Struct_020eea08 { char text_0_[6]; };
 extern Struct_020eea08 gGermanArticleTable_020eea08[];
 extern char gSpaceText_020f2dcf[];
@@ -47,7 +47,7 @@ extern "C" ARM void AppendInflectedNoun_020e4958(char** outputPosition, int noun
         if (*readPosition == 0) break;
         if (*readPosition == '[') {
             int isTagFound = 0;
-            Struct_020eea50* articleTag = data_020eea50;
+            Struct_020eea50* articleTag = gGermanArticleTags_020eea50;
             int tagLength;
             while ((tagLength = articleTag->tagLength_8_) != 0) {
                 if (memcmp(readPosition + 1, articleTag->pTag_4_, tagLength) == 0) {

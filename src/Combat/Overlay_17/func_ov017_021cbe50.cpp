@@ -5,7 +5,7 @@ extern "C" void* GetBattle_ov017_021b8470(void* battleManager);
 struct Struct_ov017_021cbe50 {
 	unsigned char unknown_0_[4];
 	unsigned short fieldMonsterId_4_;
-	unsigned char unknown_6_[8];
+	unsigned char enemyLineup_6_[8];
 };
 
 // USA: func_ov017_021cbe50
@@ -23,7 +23,7 @@ extern "C" ARM void func_ov017_021cbe50(int arg0, Struct_ov017_021cbe50* arg1, i
 	unsigned short var3 = *(unsigned short*)((char*)var2 + 0x8);
 	if (arg1->fieldMonsterId_4_ != var3) return;
 
-	unsigned char* var4 = arg1->unknown_6_;
+	unsigned char* var4 = arg1->enemyLineup_6_;
 	int var5;
 	for (var5 = 0; var5 < 8; var4++) {
 		unsigned int* var6 = (unsigned int*)((char*)var1 + 0x8000 + 0xde0 + var5 * 4);

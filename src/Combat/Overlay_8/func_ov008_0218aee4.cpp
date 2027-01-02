@@ -35,7 +35,7 @@ struct Struct_ov008_0218aee4_2 {
 
 struct Struct_ov008_0218aee4_3 {
     char unknown_0_[0x18];
-    char unknown_18_[0x1f4 - 0x18];
+    char windowManager_18_[0x1f4 - 0x18];
     void* pSpriteSet_1f4_;
     Struct_ov008_0218aee4_2* pMetatiles_1f8_;
     char unknown_1fc_[LOW_REGION(0xe95, 0xe99) - 0x1fc];
@@ -49,7 +49,7 @@ extern "C" ARM void func_ov008_0218aee4(Struct_ov008_0218aee4_3* arg0) {
     if (arg0->unknown_e99_ != 1) {
         return;
     }
-    TextWindow_0205d0e0* var0 = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)arg0->unknown_18_, 0);
+    TextWindow_0205d0e0* var0 = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)arg0->windowManager_18_, 0);
     if (var0 == NULL) {
         return;
     }

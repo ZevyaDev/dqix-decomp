@@ -47,7 +47,7 @@ struct Struct_ov012_02185ab8 {
     char* unknown_13bc_;
     char unknown_13c0_[LOW_REGION(0x1458 - 0x1418, 0x1400 - 0x13c0)];
     char unknown_1400_[0x40];
-    char unknown_1440_[0x40];
+    char locationText_1440_[0x40];
 #if !defined(jpn)
     char unknown_1480_[0x14bd - 0x1480];
     unsigned char isSecondPage_14bd_;
@@ -96,7 +96,7 @@ extern "C" ARM void RebuildProfilePage_ov012_0218adac(Struct_ov012_02185ab8* pro
     AppendFontSizeTag_02041d9c(profileMenu->unknown_1374_, 12);
     char* textBuffer = profileMenu->unknown_1374_;
     unsigned int fontSizeTagLength = strlen(textBuffer);
-    BuildProfileText_02099304(profile, profileMenu->unknown_13b0_, profileMenu->unknown_13b4_, profileMenu->unknown_13b8_, textBuffer + fontSizeTagLength, 0x800 - fontSizeTagLength, 0, profileMenu->unknown_1440_, profileMenu->unknown_1400_);
+    BuildProfileText_02099304(profile, profileMenu->unknown_13b0_, profileMenu->unknown_13b4_, profileMenu->unknown_13b8_, textBuffer + fontSizeTagLength, 0x800 - fontSizeTagLength, 0, profileMenu->locationText_1440_, profileMenu->unknown_1400_);
     memset(profileMenu->unknown_13bc_, 0, 0xf2);
     const char* profileText = profileMenu->unknown_1374_;
     memcpy(profileMenu->unknown_13bc_, profileText, strlen(profileText));

@@ -6,13 +6,13 @@ struct Struct_ov031_02213f14_3 {
 	unsigned char unknown_1_;
 	unsigned char unknown_2_;
 	unsigned char unknown_3_;
-	char unknown_4_[0x20];
+	char ssid_4_[0x20];
 };
 
 struct Struct_ov031_02213f14 {
 	char unknown_0_[0xa];
 	unsigned short ssidLength_a_;
-	char unknown_c_[0xb4];
+	char ssid_c_[0xb4];
 };
 
 struct Struct_ov031_02213f14_2 {
@@ -70,10 +70,10 @@ extern "C" ARM unsigned char func_ov031_02213f14(Struct_ov031_02213f14_2* arg0) 
 		var2 = 0;
 		if (var2 < arg0->unknown_d10_) {
 			var4 = (char*)arg0;
-			var5 = arg0->accessPointCandidates_300_[0].unknown_4_;
+			var5 = arg0->accessPointCandidates_300_[0].ssid_4_;
 			var6 = arg0->accessPointCandidates_300_;
 			do {
-				if (var0->ssidLength_a_ == *(unsigned char*)(var4 + 0x303) && strncmp(var0->unknown_c_, var5, var0->ssidLength_a_) == 0) {
+				if (var0->ssidLength_a_ == *(unsigned char*)(var4 + 0x303) && strncmp(var0->ssid_c_, var5, var0->ssidLength_a_) == 0) {
 					if (var3 == 0) {
 						var1 = *(unsigned char*)(var4 + 0x301);
 					} else {

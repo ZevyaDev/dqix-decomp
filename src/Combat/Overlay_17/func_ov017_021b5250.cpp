@@ -23,7 +23,7 @@ extern "C" void func_0206f230(void* arg0, SafeAllocator* arg1, Struct_0206efd8* 
 extern "C" void func_0206f230(void* arg0, SafeAllocator* arg1, Struct_0206efd8* arg2, int arg3, short* arg4, int arg5, SafeAllocator* arg6, unsigned char* arg7);
 #endif
 
-extern char data_ov017_021d7bc3;
+extern char gFieldMonsterDataScriptPath_ov017_021d7bc3;
 
 struct Struct_ov017_021b5250_2 {
     char unknown_0_[0x10];
@@ -74,6 +74,6 @@ extern "C" ARM void func_ov017_021b5250(Struct_ov017_021b5250* arg0) {
 
     var0->RemoveTask(arg0->loadTaskId_c_);
     arg0->loadTaskId_c_ = -1;
-    arg0->loadTaskId_c_ = var0->QueueLoadFile(&data_ov017_021d7bc3, NULL);
+    arg0->loadTaskId_c_ = var0->QueueLoadFile(&gFieldMonsterDataScriptPath_ov017_021d7bc3, NULL);
     arg0->step_10_ = 7;
 }

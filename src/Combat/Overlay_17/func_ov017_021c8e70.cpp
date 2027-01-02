@@ -20,7 +20,7 @@ struct Struct_ov017_021c8e70 {
 struct Struct_ov017_021c8e70_2 {
     unsigned short fieldMonsterId_0_;
     unsigned char unknown_2_[6];
-    unsigned char unknown_8_[3];
+    unsigned char aliveEnemyCounts_8_[3];
     unsigned char unknown_b_;
 };
 
@@ -72,7 +72,7 @@ extern "C" ARM void func_ov017_021c8e70(int arg0, Struct_ov017_021c8e70_3* arg1,
     var1 = 0;
     for (var2 = 0; var2 < var0->unknown_b_; var2++) {
         Struct_ov017_021c8e70_4* var7 = &var3->enemyGroups_4_[var2];
-        var7->aliveEnemyCount_a_4_ = var0->unknown_8_[var2];
+        var7->aliveEnemyCount_a_4_ = var0->aliveEnemyCounts_8_[var2];
         var1 += var7->aliveEnemyCount_a_4_;
     }
     var3->aliveEnemyCount_1_0_ = (unsigned char)var1;

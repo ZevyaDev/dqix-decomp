@@ -28,8 +28,8 @@ struct Struct_ov017_021c1e6c_7 { char unknown_0_[0xb]; unsigned char npcCompanio
 struct Struct_ov017_021c1e6c_7 { char unknown_0_[0x10]; unsigned char npcCompanionKind_10_0_:3, isPartyMember_10_3_:1, unknown_10_4_:4; unsigned char chrModelNumber_11_; char unknown_12_[0x12]; };
 #endif
 struct Struct_01ff8b48_14 {
-    char unknown_0_[0x56b]; unsigned char unknown_56b_0_:4, unknown_56b_4_:4;
-    void inline_ov017_021c1e6c_2(int arg0) { unsigned char var0 = arg0; unknown_56b_0_ = var0; }
+    char unknown_0_[0x56b]; unsigned char npcCompanionKind_56b_0_:4, unknown_56b_4_:4;
+    void inline_ov017_021c1e6c_2(int arg0) { unsigned char var0 = arg0; npcCompanionKind_56b_0_ = var0; }
 };
 #if defined(jpn)
 struct Struct_ov017_021c1e6c { GameObject gameObject_0_; char unknown_13c_[0x144 - 0x13c]; Struct_01ff8b48_14* pPartyMemberData_150_; char unknown_148_[0x1c4 - 0x154]; Struct_ov017_021c1e6c_7* pNPCCompanionRecord_1c4_; };

@@ -6,7 +6,7 @@ extern "C" int GetScriptValueAsInt_ov017_021d60f4(void*);
 extern "C" int TintPartyMemberPalettes_ov017_0218fcf8(int gameResources, int memberIndex, int color);
 extern "C" int TintGameObjectPaletteIfAllowed_ov017_0218f92c(int gameResources, int objectIndex, int color);
 
-struct Struct_ov001_02165880_15 { int unknown_0_; unsigned char* unknown_4_; };
+struct Struct_ov001_02165880_15 { int unknown_0_; unsigned char* pEventObjectSlots_4_; };
 extern Struct_ov001_02165880_15 data_ov001_02165880;
 
 struct Struct_ov001_0215cf98 { int objectType_0_; char unknown_4_[8]; void* pObject_c_; };
@@ -15,7 +15,7 @@ struct Struct_ov001_0215cf98 { int objectType_0_; char unknown_4_[8]; void* pObj
 extern "C" ARM int func_ov001_0215cf98(void* arg0, int arg1) {
     int var0 = (int)GetGameResources();
     int var1 = GetScriptValueAsInt_ov017_021d60f4(arg0);
-    struct Struct_ov001_0215cf98* var2 = (struct Struct_ov001_0215cf98*)(data_ov001_02165880.unknown_4_ + var1 * 0x10);
+    struct Struct_ov001_0215cf98* var2 = (struct Struct_ov001_0215cf98*)(data_ov001_02165880.pEventObjectSlots_4_ + var1 * 0x10);
 
     if (var2->objectType_0_ == 0 || var2->objectType_0_ == 1 || var2->objectType_0_ == 4 || var2->objectType_0_ == 5 || var2->objectType_0_ == 6) {
         void* var3 = var2->pObject_c_;

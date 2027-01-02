@@ -28,9 +28,9 @@ struct Struct_02001aec {
 struct Struct_ov031_0223778c_4 {
     unsigned short unknown_0_;
     unsigned short unknown_2_;
-    unsigned char unknown_4_[6];
+    unsigned char address_4_[6];
     unsigned short unknown_a_;
-    unsigned char unknown_c_[32];
+    unsigned char ssid_c_[32];
     unsigned short unknown_2c_;
     struct {
         unsigned short unknown_0_;
@@ -58,7 +58,7 @@ struct Struct_ov031_0223778c {
     unsigned short unknown_50_[16];
 };
 
-struct Struct_ov031_0223778c_2 { unsigned char unknown_0_[6]; unsigned char unknown_6_; };
+struct Struct_ov031_0223778c_2 { unsigned char address_0_[6]; unsigned char unknown_6_; };
 struct Struct_ov031_0223778c_3 { unsigned char unknown_0_[0x1300]; Struct_ov031_0223778c_2 connectors_1300_[16]; void (*callback_1370_)(int); };
 extern Struct_ov031_0223778c_3* gUSBConnectorSearch_ov031_02290d0c;
 extern unsigned char gUSBConnectorSSID_ov031_02249288[8];
@@ -73,15 +73,15 @@ extern "C" ARM void func_ov031_0223778c(Struct_ov031_0223778c* arg0) {
     do {
         var0 = arg0->pFoundAccessPoints_10_[var1];
         InvalidateDataCacheRange(var0, 0xc0);
-        if (memcmp(var0->unknown_c_, gUSBConnectorSSID_ov031_02249288, 8) == 0) {
+        if (memcmp(var0->ssid_c_, gUSBConnectorSSID_ov031_02249288, 8) == 0) {
             int var2 = 0;
             Struct_ov031_0223778c_2* var3;
             Struct_ov031_0223778c_2* var4;
             Struct_ov031_0223778c_3* const var5 = gUSBConnectorSearch_ov031_02290d0c;
             var3 = var5->connectors_1300_;
             do {
-                if (memcmp(var0->unknown_4_, var3->unknown_0_, 6) == 0) {
-                    if (var5->connectors_1300_[var2].unknown_6_ == 0 && (var0->unknown_c_[9] & 1) != 0) {
+                if (memcmp(var0->address_4_, var3->address_0_, 6) == 0) {
+                    if (var5->connectors_1300_[var2].unknown_6_ == 0 && (var0->ssid_c_[9] & 1) != 0) {
                         if (var5->callback_1370_) var5->callback_1370_(1);
                         return;
                     }
@@ -93,9 +93,9 @@ extern "C" ARM void func_ov031_0223778c(Struct_ov031_0223778c* arg0) {
             var4 = var5->connectors_1300_;
             int var6 = 0;
             do {
-                if (memcmp(var4->unknown_0_, gEmptyUSBConnectorAddress_ov031_02249280, 6) == 0) {
-                    VectorizedInvertedMemcpy(var0->unknown_4_, var5->connectors_1300_[var6].unknown_0_, 6);
-                    gUSBConnectorSearch_ov031_02290d0c->connectors_1300_[var6].unknown_6_ = (var0->unknown_c_[9] & 1) != 0;
+                if (memcmp(var4->address_0_, gEmptyUSBConnectorAddress_ov031_02249280, 6) == 0) {
+                    VectorizedInvertedMemcpy(var0->address_4_, var5->connectors_1300_[var6].address_0_, 6);
+                    gUSBConnectorSearch_ov031_02290d0c->connectors_1300_[var6].unknown_6_ = (var0->ssid_c_[9] & 1) != 0;
                     break;
                 }
                 ++var6;

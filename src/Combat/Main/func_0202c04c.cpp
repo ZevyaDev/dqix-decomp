@@ -32,7 +32,7 @@ struct Struct_0202c04c_2 {
     int isRecordShareFailed_fc0_;
     char unknown_fc4_[0x40];
     int unknown_1004_;
-    int unknown_1008_;
+    int oneShotValue_1008_;
     char unknown_100c_[0x2c];
     char unknown_1038_;
     signed char firstGuestProtagonistObjectIndex_1039_;
@@ -51,10 +51,10 @@ extern "C" ARM void UpdateOwnLocalWirelessPlayerRecord_0202c04c(Struct_0202c04c_
     Struct_0202c04c* ownPlayerRecord = &wireless->ownPlayerRecord_7c0_;
     wireless->ownPlayerRecord_7c0_.signalStrength_0_3_ = (unsigned short)GetWirelessSignalStrength_020d4ac8();
 
-    int oneShotValue = wireless->unknown_1008_;
+    int oneShotValue = wireless->oneShotValue_1008_;
     if (oneShotValue != -1) {
         ownPlayerRecord->unknown_0_5_ = (unsigned short)oneShotValue;
-        wireless->unknown_1008_ = -1;
+        wireless->oneShotValue_1008_ = -1;
     }
 
     int countdown = wireless->unknown_8_;

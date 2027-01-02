@@ -10,7 +10,7 @@ struct Struct_020c08ec {
     unsigned int bitCountLow_14_;
     unsigned int bitCountHigh_18_;
     int unknown_1c_;
-    unsigned char unknown_20_[0x40];
+    unsigned char blockBuffer_20_[0x40];
 };
 
 typedef void (*Type_0200fd14)(Struct_020c08ec*, const void*, unsigned int);
@@ -20,14 +20,14 @@ extern "C" void func_020ca3ec(int arg0, void* arg1, int arg2);
 
 // USA: func_020c0a40
 extern "C" ARM void func_020c0a40(Struct_020c08ec* arg0, unsigned char* arg1) {
-    unsigned int* var0 = (unsigned int*)arg0->unknown_20_;
+    unsigned int* var0 = (unsigned int*)arg0->blockBuffer_20_;
     int var1 = arg0->unknown_1c_ >> 2;
     int var2 = arg0->unknown_1c_;
     if ((var2 & 3) == 0) {
         var0[var1] = 0;
     }
 
-    unsigned char* var3 = arg0->unknown_20_;
+    unsigned char* var3 = arg0->blockBuffer_20_;
     var3[var2] = 0x80;
     var2 += 1;
     if (var2 & 3) {

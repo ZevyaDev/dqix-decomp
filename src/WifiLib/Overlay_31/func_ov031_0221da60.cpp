@@ -12,7 +12,7 @@ struct Struct_ov031_0221da60_2 {
     int unknown_0_;
     int keyLength_4_;
     char unknown_8_[0x28];
-    unsigned char unknown_30_[0x40];
+    unsigned char key_30_[0x40];
 };
 extern "C" void Memcpy_ov031_0221e51c(void*, const void*, unsigned int);
 
@@ -34,7 +34,7 @@ extern "C" THUMB int func_ov031_0221da60(Struct_ov031_0221da60* arg0, Struct_ov0
         switch (var0->type_0_) {
         case 0x30:
         case 0x40:
-            Memcpy_ov031_0221e51c(arg1->unknown_30_, var0->unknown_6_, var1);
+            Memcpy_ov031_0221e51c(arg1->key_30_, var0->unknown_6_, var1);
             arg1->keyLength_4_ = var1;
             break;
         case 0x35:

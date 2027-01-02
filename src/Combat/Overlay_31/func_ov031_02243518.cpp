@@ -16,7 +16,7 @@ struct Struct_ov031_02243518 {
     char unknown_45_[3];
     int pNextFileData_48_;
     void* unknown_4c_;
-    char unknown_50_[0x2c0];
+    char fileEntries_50_[0x2c0];
     char unknown_310_[0x64];
     unsigned char modeFlags_374_;
     char unknown_375_[7];
@@ -29,11 +29,11 @@ struct Struct_ov031_02243518 {
     int unknown_3a4_[11];
     unsigned char unknown_3d0_;
     char unknown_3d1_[3];
-    char unknown_3d4_[0x58];
+    char startupSettings_3d4_[0x58];
     int pSocket_42c_, unknown_430_, unknown_434_;
     unsigned char unknown_438_, unknown_439_;
     char unknown_43a_[2];
-    char unknown_43c_[0x600];
+    char accessPoints_43c_[0x600];
 };
 extern SafeAllocator gNetworkAllocator_ov031_02291e3c;
 extern "C" void VectorizedMemset(void*, int, unsigned int);
@@ -66,7 +66,7 @@ extern "C" ARM int func_ov031_02243518(Struct_ov031_02243518* arg0, int arg1) {
     arg0->foundFileFlags_40_ = 0;
     arg0->pNextFileData_48_ = 0;
     arg0->unknown_4c_ = 0;
-    VectorizedMemset(arg0->unknown_50_, 0, 0x2c0);
+    VectorizedMemset(arg0->fileEntries_50_, 0, 0x2c0);
     gNetworkAllocator_ov031_02291e3c.ResetAllocatorPointer();
     arg0->allocator_0_.ResetAllocatorPointer();
     arg0->unknown_14_.ResetAllocatorPointer();
@@ -98,12 +98,12 @@ extern "C" ARM int func_ov031_02243518(Struct_ov031_02243518* arg0, int arg1) {
     arg0->unknown_3a4_[9] = 0;
     arg0->unknown_3a4_[10] = 0;
     arg0->unknown_3d0_ = 0;
-    VectorizedMemset(arg0->unknown_3d4_, 0, 0x58);
+    VectorizedMemset(arg0->startupSettings_3d4_, 0, 0x58);
     arg0->pSocket_42c_ = -1;
     arg0->unknown_430_ = 0;
     arg0->unknown_434_ = 0;
     arg0->unknown_438_ = 0;
     arg0->unknown_439_ = 0;
-    memset(arg0->unknown_43c_, 0, 0x600);
+    memset(arg0->accessPoints_43c_, 0, 0x600);
     return 1;
 }

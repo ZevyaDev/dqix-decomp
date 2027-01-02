@@ -29,7 +29,7 @@ struct PattyMember_0201099c_20 {
     unsigned char unknown_11a_[36];
     unsigned char unknown_13e_;
     unsigned char presetIndex_13f_0_ : 3;
-    unsigned char unknown_13f_3_ : 5;
+    unsigned char tactic_13f_3_ : 5;
     unsigned char name_140_[12];
     Struct_02082cdc_2 stats_14c_[4];
     unsigned int defense_15c_0_ : 10;
@@ -79,5 +79,5 @@ extern "C" ARM void InitPattyMember_02086404(PattyMember_0201099c_20* pattyMembe
     memset(pattyMember->unknown_17c_, -1, sizeof(pattyMember->unknown_17c_));
     pattyMember->npcCompanionKind_1_5_ = 0;
     pattyMember->presetIndex_13f_0_ = 0;
-    pattyMember->unknown_13f_3_ = 5;
+    pattyMember->tactic_13f_3_ = 5;
 }

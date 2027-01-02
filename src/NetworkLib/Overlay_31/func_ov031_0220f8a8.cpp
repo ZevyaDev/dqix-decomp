@@ -23,7 +23,7 @@ struct Struct_ov031_0220f8a8_2 {
     int messageType_8_;
     int unknown_c_;
     unsigned int dataLength_10_;
-    unsigned char unknown_14_[0x400];
+    unsigned char payload_14_[0x400];
 };
 extern Struct_ov031_0220f8a8* gDataTransferWorker_ov031_0224e580;
 extern "C" int BeginDataTransferRequest_ov031_0220fe44(int (*)(int*));
@@ -44,7 +44,7 @@ extern "C" ARM void func_ov031_0220f8a8() {
     var1->messageType_8_ = 0xcd;
     var1->dataLength_10_ = gDataTransferWorker_ov031_0224e580->pCurrentRequest_24_->dataLength_14_;
     var1->unknown_c_ = gDataTransferWorker_ov031_0224e580->pCurrentRequest_24_->unknown_4_;
-    VectorizedInvertedMemcpy(var2, var1->unknown_14_, var3);
+    VectorizedInvertedMemcpy(var2, var1->payload_14_, var3);
     if (BeginDataTransferRequest_ov031_0220fe44(func_ov031_0220ff34)) {
         if (SendDataTransferMessage_ov031_0220ff18(var0)) {
             int var4 = 1;
@@ -57,7 +57,7 @@ extern "C" ARM void func_ov031_0220f8a8() {
                 var1->messageSize_0_ = var5 + 20;
                 var1->unknown_c_ = !var4;
                 var1->dataLength_10_ = var5;
-                VectorizedInvertedMemcpy(var2 + var3, var1->unknown_14_, var5);
+                VectorizedInvertedMemcpy(var2 + var3, var1->payload_14_, var5);
                 if (!SendDataTransferMessage_ov031_0220ff18(var0)) break;
                 var3 += var5;
                 gDataTransferWorker_ov031_0224e580->pCurrentRequest_24_->transferredLength_18_ = var3;

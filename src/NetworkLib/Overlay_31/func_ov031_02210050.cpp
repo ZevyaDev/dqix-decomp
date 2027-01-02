@@ -30,7 +30,7 @@ struct Struct_ov031_02210050 {
     char contextStack_ad8_[0x800];
 };
 extern Struct_ov031_02210050* gDataTransferConnection_ov031_0224e588;
-extern char data_ov031_022499f4[];
+extern char gEmptyString_ov031_022499f4[];
 extern int gSSLExpectedServerName_ov031_02249928;
 extern int gSQEXCertificateAuthorities_ov031_0224992c;
 extern "C" void func_020d2f28(char*, const char*, int);
@@ -50,7 +50,7 @@ extern "C" ARM void InitDataTransferConnection_ov031_02210050(Struct_ov031_02210
     ZeroInitializeMutex(&gDataTransferConnection_ov031_0224e588->mutex_8_);
     gDataTransferConnection_ov031_0224e588->unknown_28_ = arg1;
     gDataTransferConnection_ov031_0224e588->accountId_2c_ = accountId;
-    func_020d2f28(gDataTransferConnection_ov031_0224e588->serviceCode_38_, data_ov031_022499f4, 5);
+    func_020d2f28(gDataTransferConnection_ov031_0224e588->serviceCode_38_, gEmptyString_ov031_022499f4, 5);
     Struct_ov031_02210050* requestlessConnection = gDataTransferConnection_ov031_0224e588;
     requestlessConnection->accountRequestState_34_ = 0;
     gDataTransferConnection_ov031_0224e588->serviceHostRequestState_40_ = 0;

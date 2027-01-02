@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 struct Struct_020e7bfc { int objectIndices_0_[7]; };
-extern struct Struct_020e7bfc data_020e7bfc;
+extern struct Struct_020e7bfc gInitialPartyMemberPartObjectIndices_020e7bfc;
 
 struct Struct_02053cf8 {
     char unknown_0_[4];
@@ -14,7 +14,7 @@ extern "C" ARM void UsePartyMemberRenderConfigDiffuseColor_02053cf8(struct Struc
     GameState* gameState = GameState::GetInstance();
     ((Object3D*)member)->UseRenderConfigDiffuseColor();
     int partObjectIndexBase = member->objectIndex_4_ * 0xc;
-    struct Struct_020e7bfc partObjectIndices = data_020e7bfc;
+    struct Struct_020e7bfc partObjectIndices = gInitialPartyMemberPartObjectIndices_020e7bfc;
     partObjectIndices.objectIndices_0_[0] = partObjectIndexBase + 0x13;
     partObjectIndices.objectIndices_0_[1] = partObjectIndexBase + 0x14;
     partObjectIndices.objectIndices_0_[2] = partObjectIndexBase + 0x15;

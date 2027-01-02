@@ -5,7 +5,7 @@ struct Struct_ov031_022407f8;
 
 struct Struct_ov031_0224185c_7 {
     Struct_ov031_0224185c_7* pNextBlock_0_;
-    signed char unknown_4_[0x200];
+    signed char receivedBytes_4_[0x200];
 };
 
 struct Struct_ov031_0224185c_3 {
@@ -15,7 +15,7 @@ struct Struct_ov031_0224185c_3 {
     int unknown_c_;
     char unknown_10_[0x1c - 0x10];
     Struct_ov031_0224185c_7* pFirstBlock_1c_;
-    signed char unknown_20_[0x400];
+    signed char receivedBytes_20_[0x400];
 };
 
 struct Struct_ov031_0224185c_4 {
@@ -52,7 +52,7 @@ struct Struct_ov031_0224185c_6 {
     Struct_ov031_0224185c_5* pFormFields_38_;
     void (*pCallback_3c_)(int, Struct_ov031_0224185c_3*, void*);
     int requestMethod_40_;
-    char unknown_44_[0x16];
+    char multipartBoundary_44_[0x16];
 };
 
 struct Struct_ov031_0224185c {
@@ -339,7 +339,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                 }
                 var18 += 0x18;
                 HTTP_SEND(gMultipartContentTypeHeaderPrefix_ov031_0224c7cc, 0x2c);
-                HTTP_SEND(var20->unknown_44_ + 2, 0x12);
+                HTTP_SEND(var20->multipartBoundary_44_ + 2, 0x12);
                 HTTP_SEND(gHTTPLineBreak_ov031_0224c7c4, 2);
             } else {
                 while (var27 != 0) {
@@ -362,7 +362,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
             if (var11 != 0) {
                 Struct_ov031_0224185c_5* var29 = var20->pFormFields_38_;
                 while (var29 != 0) {
-                    HTTP_SEND(var20->unknown_44_, 0x14);
+                    HTTP_SEND(var20->multipartBoundary_44_, 0x14);
                     HTTP_SEND(gHTTPLineBreak_ov031_0224c7c4, 2);
                     HTTP_SEND(gFormDataDispositionHeaderPrefix_ov031_022494d8, 0x26);
                     var24 = GetStringLength_ov031_022415a8(var29->pName_8_);
@@ -375,7 +375,7 @@ extern "C" ARM void func_ov031_0224185c(void) {
                     if (var29 == var20->pFormFields_38_->pPrevious_0_) break;
                     var29 = var29->pNext_4_;
                 }
-                HTTP_SEND(var20->unknown_44_, 0x14);
+                HTTP_SEND(var20->multipartBoundary_44_, 0x14);
                 HTTP_SEND(gMultipartEndSuffix_ov031_0224c848, 4);
             } else {
                 Struct_ov031_0224185c_5* var30 = var20->pFormFields_38_;
@@ -414,8 +414,8 @@ extern "C" ARM void func_ov031_0224185c(void) {
                 int var33;
                 if (var20->unknown_4_ != 0) goto done;
                 if (var2 < 0x400) {
-                    var33 = ReceiveHTTPBytes_ov031_02241480(var20, var17, var22->unknown_20_ + var2, 1, 0);
-                    var0[var2 & 3] = var22->unknown_20_[var2];
+                    var33 = ReceiveHTTPBytes_ov031_02241480(var20, var17, var22->receivedBytes_20_ + var2, 1, 0);
+                    var0[var2 & 3] = var22->receivedBytes_20_[var2];
                 } else {
                     int var34 = var2 & 0x1ff;
                     if (var34 == 0) {
@@ -432,8 +432,8 @@ extern "C" ARM void func_ov031_0224185c(void) {
                         }
                         var32->pNextBlock_0_ = 0;
                     }
-                    var33 = ReceiveHTTPBytes_ov031_02241480(var20, var17, var32->unknown_4_ + var34, 1, 0);
-                    var0[var2 & 3] = var32->unknown_4_[var34];
+                    var33 = ReceiveHTTPBytes_ov031_02241480(var20, var17, var32->receivedBytes_4_ + var34, 1, 0);
+                    var0[var2 & 3] = var32->receivedBytes_4_[var34];
                 }
                 if (var33 <= 0) {
                     var13 = 10;

@@ -42,7 +42,7 @@ struct Struct_ov031_02215ce0_6 {
 struct Struct_ov031_02215ce0 {
     unsigned short unknown_0_;
     unsigned short unknown_2_;
-    unsigned char unknown_4_[6];
+    unsigned char address_4_[6];
     unsigned short unknown_a_;
     unsigned char unknown_c_[32];
     unsigned short unknown_2c_;
@@ -112,7 +112,7 @@ struct Struct_0200f3a4_17 {
 
 struct Struct_ov031_02215ce0_5 {
     unsigned char unknown_0_[0xf00] __attribute__((aligned(32)));
-    unsigned char unknown_f00_[0x400];
+    unsigned char resultBuffer_f00_[0x400];
     Struct_0200f3a4_16 unknown_1300_;
     void (*pCallback_1344_)(void*);
     Struct_ov031_02215ce0_3 accessPointSettings_1348_[16];
@@ -144,7 +144,7 @@ extern "C"
 ARM void func_ov031_02215ce0(void* arg0) {
     Struct_ov031_02215ce0_2* var0 = (Struct_ov031_02215ce0_2*)arg0;
     static const unsigned long magic = 0x57445321;
-    InvalidateDataCacheRange(gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_f00_, 0x400);
+    InvalidateDataCacheRange(gAccessPointSettingsScanWork_ov031_0224e5d8->resultBuffer_f00_, 0x400);
     if (var0->result_2_ == 0 && var0->resultKind_8_ == 5) {
         unsigned long var1 = 0;
         if (var1 < var0->unknown_e_) {
@@ -173,7 +173,7 @@ ARM void func_ov031_02215ce0(void* arg0) {
                         VectorizedInvertedMemcpy(var0->pFoundAccessPoints_10_[var1]->gameInfo_40_.encryptedSettings_10_,
                             &gAccessPointSettingsScanWork_ov031_0224e5d8->accessPointSettings_1348_[gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a8c_], 0x70);
                         VectorizedInvertedMemcpy(&magic, var6, 4);
-                        VectorizedInvertedMemcpy(var0->pFoundAccessPoints_10_[var1]->unknown_4_ + 2, var6 + 4, 4);
+                        VectorizedInvertedMemcpy(var0->pFoundAccessPoints_10_[var1]->address_4_ + 2, var6 + 4, 4);
                         InitRC4State_ov031_022118a8(&gAccessPointSettingsScanWork_ov031_0224e5d8->rc4State_1c96_, var6, 8);
                         ApplyRC4Keystream_ov031_02211938(&gAccessPointSettingsScanWork_ov031_0224e5d8->rc4State_1c96_,
                             &gAccessPointSettingsScanWork_ov031_0224e5d8->accessPointSettings_1348_[gAccessPointSettingsScanWork_ov031_0224e5d8->unknown_1a8c_], 0x70,

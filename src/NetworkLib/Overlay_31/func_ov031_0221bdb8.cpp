@@ -14,7 +14,7 @@ struct Struct_ov031_0221bdb8 {
     unsigned char unknown_0_[0xe7];
     unsigned char setupMethod_e7_;
     unsigned char unknown_e8_[8];
-    unsigned char unknown_f0_[0x10];
+    unsigned char packedCredentials_f0_[0x10];
 };
 
 // USA: func_ov031_0221bdb8
@@ -28,7 +28,7 @@ extern "C" ARM int func_ov031_0221bdb8(char* arg0) {
     GenerateWifiCredentials_ov031_0221bfe8(var0);
     void* var3 = PackWifiCredentials_ov031_0221b8e4(var0);
     for (int var4 = 0; var4 < 2; var4++) {
-        VectorizedInvertedMemcpy(var3, var1[var4].unknown_f0_, 0xe);
+        VectorizedInvertedMemcpy(var3, var1[var4].packedCredentials_f0_, 0xe);
     }
     return 0;
 }

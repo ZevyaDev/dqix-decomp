@@ -8,19 +8,19 @@ struct Struct_ov031_0221d90c_3 {
 struct Struct_ov031_0221d90c { unsigned char unknown_0_[6]; Struct_ov031_0221d90c_3 firstRecord_6_; };
 struct Struct_ov031_0221d90c_2 {
     unsigned int unknown_0_, keyLength_4_;
-    unsigned char unknown_8_[40];
-    unsigned char unknown_30_[4][64];
+    unsigned char ssid_8_[40];
+    unsigned char keys_30_[4][64];
 };
 extern "C" void Memcpy_ov031_0221e51c(void*, const void*, unsigned int);
 // USA: func_ov031_0221d90c
 extern "C" THUMB int func_ov031_0221d90c(Struct_ov031_0221d90c* arg0, Struct_ov031_0221d90c_2* arg1) {
     Struct_ov031_0221d90c_3* var0 = &arg0->firstRecord_6_;
     Struct_ov031_0221d90c_3* var1;
-    unsigned char* var2 = arg1->unknown_8_;
-    unsigned char* var3 = arg1->unknown_30_[3];
-    unsigned char* var4 = arg1->unknown_30_[2];
-    unsigned char* var5 = arg1->unknown_30_[1];
-    unsigned char* var6 = arg1->unknown_30_[0];
+    unsigned char* var2 = arg1->ssid_8_;
+    unsigned char* var3 = arg1->keys_30_[3];
+    unsigned char* var4 = arg1->keys_30_[2];
+    unsigned char* var5 = arg1->keys_30_[1];
+    unsigned char* var6 = arg1->keys_30_[0];
     var1 = var0;
     unsigned long var7;
     do {

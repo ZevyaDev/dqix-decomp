@@ -9,7 +9,7 @@ struct Struct_ov031_0223dabc_3 {
     unsigned char unknown_a_[2];
 };
 struct Struct_ov031_0223dabc {
-    unsigned char unknown_0_[0x180];
+    unsigned char nodes_0_[0x180];
     Struct_ov031_0223dabc_3 frontNode_180_;
     Struct_ov031_0223dabc_3 backNode_18c_;
     Struct_ov031_0223d858* pAllocationList_198_;
@@ -33,7 +33,7 @@ extern "C" ARM void func_ov031_0223dabc() {
     int var0 = 0;
     int var1 = 0;
     do {
-        Struct_ov031_0223dabc_2* var2 = CreateFilledPointerStack_ov031_0223beec(0x20, (int)inline_ov031_0223dabc(var1)->unknown_0_, 0xc);
+        Struct_ov031_0223dabc_2* var2 = CreateFilledPointerStack_ov031_0223beec(0x20, (int)inline_ov031_0223dabc(var1)->nodes_0_, 0xc);
         inline_ov031_0223dabc(var1)->pFreeStack_19c_ = var2;
         Struct_ov031_0223d858* var3 = CreateLinkedList_ov031_0223d858();
         inline_ov031_0223dabc(var1)->pAllocationList_198_ = var3;

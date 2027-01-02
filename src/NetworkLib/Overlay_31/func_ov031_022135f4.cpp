@@ -8,7 +8,7 @@ struct Struct_ov031_022135f4_3 {
 };
 
 struct Struct_ov031_022135f4 {
-    char unknown_0_[6];
+    char address_0_[6];
     unsigned short ssidLength_6_;
     char unknown_8_[0xb8];
 };
@@ -44,7 +44,7 @@ extern "C" ARM int func_ov031_022135f4() {
     var0 = 0;
     if ((unsigned int)var0 < (unsigned int)var5) do {
         if (var0 != var1 && var2->accessPointRecords_444_[var0].unknown_1_ < 6) {
-            if (strncmp(var4->unknown_0_, var2->accessPoints_474_[var0].unknown_0_,
+            if (strncmp(var4->address_0_, var2->accessPoints_474_[var0].address_0_,
                     var2->accessPoints_474_[var0].ssidLength_6_) == 0) return 2;
         }
         var0++;

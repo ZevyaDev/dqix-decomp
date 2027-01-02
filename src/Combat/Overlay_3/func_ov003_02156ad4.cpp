@@ -29,7 +29,7 @@ struct Struct_ov003_02156ad4_4 {
     char unknown_c_[0xc];
     void* pMenuLayout_18_;
     char unknown_1c_[0x80 - 0x1c];
-    char unknown_80_[0x80];
+    char keyRepeat_80_[0x80];
 #if defined(jpn)
     char unknown_100_[0x1dc - 0x100];
 #else
@@ -62,7 +62,7 @@ struct Struct_ov003_02156ad4 {
 
 struct Struct_ov003_02156ad4_2 {
     char unknown_0_[0xf78];
-    unsigned char unknown_f78_[4];
+    unsigned char memberObjectIndices_f78_[4];
     unsigned char memberCount_f7c_;
 };
 
@@ -78,7 +78,7 @@ extern "C" ARM void func_ov003_02156ad4(struct Struct_ov003_02156ad4_4* arg0) {
         }
         var0->cursorTextId_36_ = arg0->menuCursorTextId_1e0_;
         OpenMenuLayoutWindow_020813ec(var0, arg0->windowId_1e6_);
-        ResetKeyRepeat_0208203c(arg0->unknown_80_);
+        ResetKeyRepeat_0208203c(arg0->keyRepeat_80_);
         arg0->pCursorTextId_8_ = 0;
         arg0->step_1f9_ = arg0->step_1f9_ + 1;
         return;
@@ -89,7 +89,7 @@ extern "C" ARM void func_ov003_02156ad4(struct Struct_ov003_02156ad4_4* arg0) {
     arg0->pCursorTextId_8_ = &arg0->menuCursorTextId_1e0_;
     if (IsAbbeyConfirmPressed_ov003_021550dc(arg0) != 0) {
         PlaySoundEffect_0205eaa0(gSoundEffectManager_02108760, 1, 0);
-        ResetKeyRepeat_0208203c(arg0->unknown_80_);
+        ResetKeyRepeat_0208203c(arg0->keyRepeat_80_);
         arg0->pCursorTextId_8_ = 0;
         void* var3 = _ZN9GameState11GetInstanceEv();
         switch (arg0->menuCursorTextId_1e0_) {
@@ -135,7 +135,7 @@ extern "C" ARM void func_ov003_02156ad4(struct Struct_ov003_02156ad4_4* arg0) {
             var5 = var6->memberCount_f7c_;
             int var8;
             for (var2 = 0; var2 < var5; var2++) {
-                void* var9 = _ZN9GameState21GetPartyMemberByIndexEi(var7, var6->unknown_f78_[var2]);
+                void* var9 = _ZN9GameState21GetPartyMemberByIndexEi(var7, var6->memberObjectIndices_f78_[var2]);
                 if (var9 != 0 && GetLevel_0202053c(var9) == 0x63) {
                     var8 = 1;
                     goto found_done;

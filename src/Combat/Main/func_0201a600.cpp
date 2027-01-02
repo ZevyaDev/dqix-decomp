@@ -119,7 +119,7 @@ void __clear(void* arg0, int arg1);
 void MarkFloorMapCellExplored_02024d94(void* subScreenDisplay, unsigned short zoneId, Vector3i* position);
 }
 
-extern const unsigned char data_020e6e44[15];
+extern const unsigned char gCorridorTileAdjacencyTable_020e6e44[15];
 
 struct Struct_0201a600_7 {
     unsigned char adjacencyBits_0_;
@@ -232,7 +232,7 @@ extern "C" ARM int SetUpGrottoZoneExits_0201a600(Struct_0201a600_3* zone) {
         upStairsTransform.position_24_.y = 0;
         if (_ZNK17ActiveGrottoClass22GetActiveGrottoEnvironEv(activeGrotto) == 2) {
             for (int i = 0; i < 15; i++) {
-                if (adjacencyBits == data_020e6e44[i]) {
+                if (adjacencyBits == gCorridorTileAdjacencyTable_020e6e44[i]) {
                     isListedAdjacency = 1;
                     break;
                 }
@@ -350,7 +350,7 @@ extern "C" ARM int SetUpGrottoZoneExits_0201a600(Struct_0201a600_3* zone) {
         isListedAdjacency = 0;
         if (_ZNK17ActiveGrottoClass22GetActiveGrottoEnvironEv(activeGrotto) == 2) {
             for (int i = 0; i < 15; i++) {
-                if (adjacencyBits == data_020e6e44[i]) {
+                if (adjacencyBits == gCorridorTileAdjacencyTable_020e6e44[i]) {
                     isListedAdjacency = 1;
                     break;
                 }

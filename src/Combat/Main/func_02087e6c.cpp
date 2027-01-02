@@ -6,7 +6,7 @@ extern "C" void ClearIceBarrier_02088c9c(unsigned char* stats);
 
 struct Struct_02087e6c {
     char unknown_0_[0x14];
-    int unknown_14_;
+    int statusFlags_14_;
     char unknown_18_[0x58 - 0x18];
     int unknown_58_0_ : 21;
     int breathResistanceBuff_5a_5_ : 3;
@@ -35,7 +35,7 @@ extern "C" ARM int ChangeBreathResistanceBuff_02087e6c(struct Struct_02087e6c* s
     stats->breathResistanceBuff_5a_5_ = var0;
     stats->unknown_74_ = 5;
     stats->unknown_97_ = 0;
-    stats->unknown_14_ |= 0x20000;
+    stats->statusFlags_14_ |= 0x20000;
     ClearFireBarrier_02088c38((unsigned char*)stats);
     ClearIceBarrier_02088c9c((unsigned char*)stats);
     return stats->breathResistanceBuff_5a_5_;

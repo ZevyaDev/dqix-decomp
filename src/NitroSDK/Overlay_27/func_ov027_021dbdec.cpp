@@ -34,8 +34,8 @@ typedef void (*Type_0201282c_3)(int, void*);
 
 struct Struct_ov027_021dbdec_4 {
     unsigned char unknown_0_[0x40];
-    unsigned char unknown_40_[0x400];
-    unsigned char unknown_440_[0xc4];
+    unsigned char sendBuffer_40_[0x400];
+    unsigned char resultBuffer_440_[0xc4];
     int pReceiveBuffer_504_;
     unsigned char unknown_508_[4];
     unsigned char unknown_50c_;
@@ -129,7 +129,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
         if (var0->result_2_ != 0) {
             var1->eventCallback_51c_(0x100, var0);
         } else {
-            gMultibootWireless_ov027_021e33e0.unknown_20_.pResultBuffer_0_ = var1->unknown_440_;
+            gMultibootWireless_ov027_021e33e0.unknown_20_.pResultBuffer_0_ = var1->resultBuffer_440_;
             if (gMultibootWireless_ov027_021e33e0.unknown_20_.unknown_4_ == 0) {
                 gMultibootWireless_ov027_021e33e0.unknown_20_.unknown_4_ = 1;
             }
@@ -188,7 +188,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
                         var2[var3].unknown_c0_.unknown_36_ = var0->unknown_36_;
                         var2[var3].unknown_c0_.unknown_38_ = var0->unknown_38_;
                         InvalidateDataCacheRange(&var1->unknown_600_[var3], 0xc0);
-                        DMAMemcpySynchronous16Bit(gMultibootWireless_ov027_021e33e0.dmaChannel_0_, (unsigned int)var1->unknown_440_,
+                        DMAMemcpySynchronous16Bit(gMultibootWireless_ov027_021e33e0.dmaChannel_0_, (unsigned int)var1->resultBuffer_440_,
                             (unsigned int)&var1->unknown_600_[var3], 0xc0);
                         var1->unknown_5ec_ = var3;
                         goto found;
@@ -198,7 +198,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
                     var1->unknown_5e0_ = var3 + 1;
                     Memcpy16Bit_020ca3b8(var0, &var2[var3].unknown_c0_, 0xb8);
                     InvalidateDataCacheRange(&var1->unknown_600_[var3], 0xc0);
-                    DMAMemcpySynchronous16Bit(gMultibootWireless_ov027_021e33e0.dmaChannel_0_, (unsigned int)var1->unknown_440_,
+                    DMAMemcpySynchronous16Bit(gMultibootWireless_ov027_021e33e0.dmaChannel_0_, (unsigned int)var1->resultBuffer_440_,
                         (unsigned int)&var1->unknown_600_[var3], 0xc0);
                     var1->unknown_5ec_ = var3;
                 }
@@ -256,7 +256,7 @@ extern "C" ARM void func_ov027_021dbdec(void* arg0) {
                 var1->unknown_52a_ = 1;
                 if (SetWirelessReceiveCallback_020d4770(1, (int)func_ov027_021dbd7c, 0) != 0) return;
                 ReportMultibootCommandError_ov027_021dd0cc(0xe, func_020d57f4((int)func_ov027_021dbdec,
-                    var1->pReceiveBuffer_504_, var1->receiveBufferSize_51a_, (int)var1->unknown_40_, var1->sendBufferSize_518_,
+                    var1->pReceiveBuffer_504_, var1->receiveBufferSize_51a_, (int)var1->sendBuffer_40_, var1->sendBufferSize_518_,
                     var1->unknown_52c_ ? Enum_ov027_021dbdec_0 : Enum_ov027_021dbdec_1, 0, 0, 0, 1, 1));
                 return;
 

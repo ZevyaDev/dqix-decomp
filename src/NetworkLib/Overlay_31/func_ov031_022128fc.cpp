@@ -17,12 +17,12 @@ extern "C" int InitializeDownloadClient_ov031_0223e6c0(Type_ov031_022128fc, Type
 struct Struct_ov031_022128fc {
     void (*pCallback_0_)(int, int, int);
     char unknown_4_[4];
-    char unknown_8_[32];
-    char unknown_28_[32];
+    char gameCode_8_[32];
+    char password_28_[32];
     int unknown_48_;
     char unknown_4c_[4];
-    char unknown_50_[65];
-    char unknown_91_[1];
+    char hostName_50_[65];
+    char serviceToken_91_[1];
 };
 
 extern Struct_ov031_022128fc* gDownloadClientWork_ov031_0224e5c0;
@@ -37,19 +37,19 @@ extern "C" ARM void func_ov031_022128fc() {
         int var2 = UpdateServiceHostRequest_ov031_02212598();
         if (var2 == 3) {
             Struct_ov031_022128fc* var3 = gDownloadClientWork_ov031_0224e5c0;
-            unsigned int var4 = strlen(var3->unknown_50_);
+            unsigned int var4 = strlen(var3->hostName_50_);
             if (var4 + strlen(gDownloadURLWithoutHost_ov031_02249a8c) > 255) {
                 ReportDownloadResult_ov031_022127c0(0, 8, -1);
                 return;
             }
-            FormatToSizedBuffer_020c7170(var0, 256, gDownloadURLFormat_ov031_02249aa0, var3->unknown_50_);
+            FormatToSizedBuffer_020c7170(var0, 256, gDownloadURLFormat_ov031_02249aa0, var3->hostName_50_);
             var3 = gDownloadClientWork_ov031_0224e5c0;
-            int var5 = strlen(var3->unknown_91_);
-            if (EncodeBase64_ov031_0221aae4((int)var3->unknown_91_, var5, var1, 400) < 0) {
+            int var5 = strlen(var3->serviceToken_91_);
+            if (EncodeBase64_ov031_0221aae4((int)var3->serviceToken_91_, var5, var1, 400) < 0) {
                 ReportDownloadResult_ov031_022127c0(0, 8, -1);
                 return;
             }
-            if (!InitializeDownloadClient_ov031_0223e6c0((Type_ov031_022128fc)AllocateDownloadMemory_ov031_02212790, (Type_ov031_022128fc_2)FreeDownloadMemory_ov031_022127a8, var0, var1, gDownloadClientWork_ov031_0224e5c0->unknown_8_, gDownloadClientWork_ov031_0224e5c0->unknown_28_, (void*)ReportDownloadResult_ov031_022127c0)) {
+            if (!InitializeDownloadClient_ov031_0223e6c0((Type_ov031_022128fc)AllocateDownloadMemory_ov031_02212790, (Type_ov031_022128fc_2)FreeDownloadMemory_ov031_022127a8, var0, var1, gDownloadClientWork_ov031_0224e5c0->gameCode_8_, gDownloadClientWork_ov031_0224e5c0->password_28_, (void*)ReportDownloadResult_ov031_022127c0)) {
                 ReportDownloadResult_ov031_022127c0(0, 8, -1);
                 return;
             }

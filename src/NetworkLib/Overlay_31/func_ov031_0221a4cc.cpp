@@ -7,7 +7,7 @@ struct Struct_ov031_0221a4cc {
 
 extern "C" void ReleaseHTTPRequest_ov031_022183b4(void* request);
 extern Struct_ov031_0221a4cc* gServiceHostRequest_ov031_0224e69c;
-extern void* data_ov031_0224a254;
+extern void* gServiceHostRequestFreeDebugLabel_ov031_0224a254;
 
 // USA: ReleaseServiceHostRequest_ov031_0221a4cc
 extern "C" ARM void ReleaseServiceHostRequest_ov031_0221a4cc() {
@@ -15,6 +15,6 @@ extern "C" ARM void ReleaseServiceHostRequest_ov031_0221a4cc() {
 	if (serviceHostRequest == NULL) return;
 	ReleaseHTTPRequest_ov031_022183b4((char*)serviceHostRequest + 8);
 	serviceHostRequest = gServiceHostRequest_ov031_0224e69c;
-	serviceHostRequest->pFree_4_(&data_ov031_0224a254, serviceHostRequest, 0);
+	serviceHostRequest->pFree_4_(&gServiceHostRequestFreeDebugLabel_ov031_0224a254, serviceHostRequest, 0);
 	gServiceHostRequest_ov031_0224e69c = NULL;
 }

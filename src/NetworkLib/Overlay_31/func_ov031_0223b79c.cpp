@@ -7,7 +7,7 @@ struct Struct_ov031_0223b79c_2 {
     void* unknown_c_;
 };
 struct Struct_ov031_0223b79c {
-    unsigned char unknown_0_[0x200];
+    unsigned char nodes_0_[0x200];
     Struct_ov031_0223b79c_2 frontNode_200_;
     Struct_ov031_0223b79c_2 backNode_210_;
     char* pRangeList_220_;
@@ -32,7 +32,7 @@ extern "C" ARM void func_ov031_0223b79c(void) {
     int var0 = 0;
     int var1 = 0;
     do {
-        void* var2 = reinterpret_cast<Type_ov031_0223b79c_2>(CreateFilledPointerStack_ov031_0223beec)(32, (int)inline_ov000_0217fa60_2(var1)->unknown_0_, 16);
+        void* var2 = reinterpret_cast<Type_ov031_0223b79c_2>(CreateFilledPointerStack_ov031_0223beec)(32, (int)inline_ov000_0217fa60_2(var1)->nodes_0_, 16);
         inline_ov000_0217fa60_2(var1)->pFreeStack_224_ = var2;
         char* var3 = CreateLinkedList_ov031_0223d858();
         inline_ov000_0217fa60_2(var1)->pRangeList_220_ = var3;

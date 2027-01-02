@@ -20,8 +20,8 @@ struct Struct_ov017_021c8ab0 {
 };
 
 struct Struct_ov017_021c8ab0_2 {
-    unsigned char unknown_0_[4];
-    unsigned char unknown_4_[8];
+    unsigned char partyCells_0_[4];
+    unsigned char enemyCells_4_[8];
     unsigned short fieldMonsterId_c_;
 };
 
@@ -49,15 +49,15 @@ extern "C" ARM void func_ov017_021c8ab0(int arg0, struct Struct_ov017_021c8ab0_3
     int var3;
     for (var3 = 0; var3 < 4; var3++) {
         GameObject* var4 = arg2->GetCombatantByIndex(var3);
-        if (var4 != NULL && var2->unknown_0_[var3] != 0xff) {
-            SetCombatantCell_02049390((unsigned char*)var4, var2->unknown_0_[var3]);
+        if (var4 != NULL && var2->partyCells_0_[var3] != 0xff) {
+            SetCombatantCell_02049390((unsigned char*)var4, var2->partyCells_0_[var3]);
         }
     }
     int var5;
     for (var5 = 0; var5 < 8; var5++) {
         GameObject* var6 = arg2->GetCombatantByIndex(var5 + 0xc0);
-        if (var6 != NULL && var2->unknown_4_[var5] != 0xff) {
-            SetCombatantCell_02049390((unsigned char*)var6, var2->unknown_4_[var5]);
+        if (var6 != NULL && var2->enemyCells_4_[var5] != 0xff) {
+            SetCombatantCell_02049390((unsigned char*)var6, var2->enemyCells_4_[var5]);
         }
     }
 }

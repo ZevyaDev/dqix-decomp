@@ -39,7 +39,7 @@ struct Struct_ov003_02156d40_3 {
     char unknown_c_[0xc];
     void *pMenuLayout_18_;
     char unknown_1c_[0x80 - 0x1c];
-    char unknown_80_[0x80];
+    char keyRepeat_80_[0x80];
 #if defined(jpn)
     char unknown_100_[0x1de - 0x100];
 #else
@@ -52,7 +52,7 @@ struct Struct_ov003_02156d40_3 {
     char unknown_1ea_[2];
     short messageId_1ec_;
     char unknown_1ee_[4];
-    unsigned char unknown_1f2_[5];
+    unsigned char partyOrder_1f2_[5];
     char memberIndex_1f7_;
     unsigned char state_1f8_;
     unsigned char step_1f9_;
@@ -89,7 +89,7 @@ extern "C" ARM void func_ov003_02156d40(struct Struct_ov003_02156d40_3 *arg0) {
                     arg0->state_1f8_  = 3;
                     arg0->step_1f9_ = 0;
                 } else {
-                    arg0->memberIndex_1f7_  = arg0->unknown_1f2_[0];
+                    arg0->memberIndex_1f7_  = arg0->partyOrder_1f2_[0];
                     arg0->messageId_1ec_   = 6;
                     arg0->state_1f8_  = 2;
                     arg0->step_1f9_ = arg0->step_1f9_ + 1;
@@ -113,7 +113,7 @@ extern "C" ARM void func_ov003_02156d40(struct Struct_ov003_02156d40_3 *arg0) {
         }
         var2->cursorTextId_36_ = arg0->memberCursorTextId_1e2_;
         OpenAbbeyMemberListWindow_ov003_02158334(arg0);
-        ResetKeyRepeat_0208203c(arg0->unknown_80_);
+        ResetKeyRepeat_0208203c(arg0->keyRepeat_80_);
         arg0->pCursorTextId_8_   = 0;
         arg0->step_1f9_ = arg0->step_1f9_ + 1;
         return;
@@ -124,10 +124,10 @@ extern "C" ARM void func_ov003_02156d40(struct Struct_ov003_02156d40_3 *arg0) {
     arg0->pCursorTextId_8_ = &arg0->memberCursorTextId_1e2_;
     if (IsAbbeyConfirmPressed_ov003_021550dc(arg0) != 0) {
         PlaySoundEffect_0205eaa0(gSoundEffectManager_02108760, 1, 0);
-        ResetKeyRepeat_0208203c(arg0->unknown_80_);
+        ResetKeyRepeat_0208203c(arg0->keyRepeat_80_);
         arg0->pCursorTextId_8_  = 0;
         short var4    = (short) (arg0->memberCursorTextId_1e2_ - GetMenuLayoutWindowFirstSelectableTextId_02080468(var2, arg0->windowId_1e6_));
-        arg0->memberIndex_1f7_ = arg0->unknown_1f2_[var4];
+        arg0->memberIndex_1f7_ = arg0->partyOrder_1f2_[var4];
         if (IsAbbeyMemberDead_ov003_02155fc0(arg0, arg0->memberIndex_1f7_) != 0) {
             arg0->messageId_1ec_  = 0x31;
             arg0->state_1f8_ = 7;

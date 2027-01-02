@@ -33,7 +33,7 @@ extern "C" void __clear(void* arg0, int arg1);
 
 struct Struct_ov000_02170538_2 {
     char unknown_0_[0x10];
-    signed char unknown_10_[8];
+    signed char windowStack_10_[8];
     signed char windowStackTop_18_;
     char unknown_19_[0x1c - 0x19];
     signed char commandType_1c_;
@@ -95,7 +95,7 @@ extern "C" ARM void func_ov000_02170538(struct Struct_ov000_02170538_2* arg0, in
     struct Struct_ov000_02170538 var6 = data_ov000_021832f4.unknown_84_;
     var6.paletteIndices_0_[0] = var0;
     DrawPanelSpriteText_ov000_021704d8(&arg0->nameText_68_, var4, var5, var6.paletteIndices_0_);
-    if (arg0->unknown_10_[arg0->windowStackTop_18_] == 0x67) return;
+    if (arg0->windowStack_10_[arg0->windowStackTop_18_] == 0x67) return;
     int var7[2] = { arg0->x_44_ + 0xb3 + arg1, arg0->x_44_ + 0xb4 + arg1 };
     int var8[2][2] = { { arg0->y_48_ + 0xf + arg2, arg0->y_48_ + 0xf + arg2 }, { arg0->y_48_ + 8 + arg2, arg0->y_48_ + 8 + arg2 } };
     int var9 = 1;
@@ -129,10 +129,10 @@ extern "C" ARM void func_ov000_02170538(struct Struct_ov000_02170538_2* arg0, in
         arg0->actionId_26_ = 0;
     }
     int var14 = 3;
-    if (arg0->unknown_10_[arg0->windowStackTop_18_] != 0x66) var14 = 0;
+    if (arg0->windowStack_10_[arg0->windowStackTop_18_] != 0x66) var14 = 0;
     if (arg0->actionId_26_ == 3) var9 = 0;
     if (arg0->commandType_1c_ == 6) var9 = 0;
-    if (arg0->unknown_10_[arg0->windowStackTop_18_] < 0x64) {
+    if (arg0->windowStack_10_[arg0->windowStackTop_18_] < 0x64) {
         if (arg0->isInParty_87_) {
             var9 = 0;
         } else {

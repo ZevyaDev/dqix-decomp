@@ -28,7 +28,7 @@ struct SPRSprite_02017098_3;
 struct LocalWireless_0202c1a4;
 struct Struct_02015ef4;
 
-struct Struct_ov017_0219ad84 { unsigned short unknown_0_; };
+struct Struct_ov017_0219ad84 { unsigned short currentZoneID_0_; };
 struct Struct_ov017_0219ad84_2 {
 #if defined(jpn)
     char unknown_0_[0x868];
@@ -157,7 +157,7 @@ extern "C" ARM void func_ov017_0219ad84(GameResources* arg0) {
         if (!var16->obj3D_0_.GetInheritedAlpha()) continue;
         int var17 = 0;
         if (var16->obj3D_0_.GetFlag(0x800000) && var16->obj3D_0_.GetFlag(0x400)) var17 = 1;
-        unsigned short var18 = var1->unknown_0_;
+        unsigned short var18 = var1->currentZoneID_0_;
         unsigned short var19 = var16->obj3D_0_.GetField06();
         if (var19 != var18 && !var17) continue;
         Vector3fix var20 = var16->obj3D_0_.position_;

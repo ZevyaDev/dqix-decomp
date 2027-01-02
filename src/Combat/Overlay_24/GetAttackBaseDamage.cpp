@@ -6,7 +6,7 @@
 #include "Util/Random.h"
 
 struct Struct_ov024_021e7bc0 {
-    Random unknown_0_;
+    Random random_0_;
 };
 
 struct Struct_ov024_021e7bc0_2 {
@@ -125,29 +125,29 @@ ARM int GetAttackBaseDamage(int* param_1, int attackerId, int defenderId, int* p
                 if (var10) {
                     if (var9 <= var0) {
                         unsigned int var13 = ARG4->spread_1_0_;
-                        var4 = (float)ARG4->minAmount_5_2_ + NextRandomFloatBetween(&RNG->unknown_0_, -1.0f * (float)var13, (float)var13);
+                        var4 = (float)ARG4->minAmount_5_2_ + NextRandomFloatBetween(&RNG->random_0_, -1.0f * (float)var13, (float)var13);
                     } else if (var9 >= var1) {
                         unsigned int var14 = ARG4->spread_1_0_;
-                        var4 = (float)ARG4->maxAmount_6_4_ + NextRandomFloatBetween(&RNG->unknown_0_, -1.0f * (float)var14, (float)var14);
+                        var4 = (float)ARG4->maxAmount_6_4_ + NextRandomFloatBetween(&RNG->random_0_, -1.0f * (float)var14, (float)var14);
                     } else {
                         unsigned int var15 = ARG4->minAmount_5_2_;
                         float var16 = (float)((int)((float)(var9 - var0) * ((float)(ARG4->maxAmount_6_4_ - var15) / (float)(var1 - var0))) + var15);
                         unsigned int var17 = ARG4->spread_1_0_;
-                        var4 = var16 + NextRandomFloatBetween(&RNG->unknown_0_, -1.0f * (float)var17, (float)var17);
+                        var4 = var16 + NextRandomFloatBetween(&RNG->random_0_, -1.0f * (float)var17, (float)var17);
                     }
                 } else {
-                    float var18 = NextRandomFloatBetween(&RNG->unknown_0_, (float)ARG4->minAmount_5_2_, (float)ARG4->maxAmount_6_4_);
+                    float var18 = NextRandomFloatBetween(&RNG->random_0_, (float)ARG4->minAmount_5_2_, (float)ARG4->maxAmount_6_4_);
                     unsigned int var19 = ARG4->spread_1_0_;
-                    var4 = var18 + NextRandomFloatBetween(&RNG->unknown_0_, -1.0f * (float)var19, (float)var19);
+                    var4 = var18 + NextRandomFloatBetween(&RNG->random_0_, -1.0f * (float)var19, (float)var19);
                 }
             } else {
-                float var20 = NextRandomFloatBetween(&RNG->unknown_0_, (float)ARG4->minAmount_5_2_, (float)ARG4->maxAmount_6_4_);
+                float var20 = NextRandomFloatBetween(&RNG->random_0_, (float)ARG4->minAmount_5_2_, (float)ARG4->maxAmount_6_4_);
                 unsigned int var21 = ARG4->spread_1_0_;
-                var4 = var20 + NextRandomFloatBetween(&RNG->unknown_0_, -1.0f * (float)var21, (float)var21);
+                var4 = var20 + NextRandomFloatBetween(&RNG->random_0_, -1.0f * (float)var21, (float)var21);
             }
         } else {
             unsigned int var22 = ARG4->spread_1_0_;
-            var4 = (float)ARG4->nonPartyAmount_4_0_ + NextRandomFloatBetween(&RNG->unknown_0_, -1.0f * (float)var22, (float)var22);
+            var4 = (float)ARG4->nonPartyAmount_4_0_ + NextRandomFloatBetween(&RNG->random_0_, -1.0f * (float)var22, (float)var22);
         }
     } else {
         GameObject* attacker = GetCombatantByID((int)RNG, attackerId);
@@ -159,7 +159,7 @@ ARM int GetAttackBaseDamage(int* param_1, int attackerId, int defenderId, int* p
         if (ARG3->flags_10_ & 0x200) {
             var25 = attacker->currentStats_->primaryStats.attack;
         }
-        var4 = CalculatePhysicalDamage(RoundUp(var25 * ARG0->attackMultiplier_1c_), defender->currentStats_->primaryStats.defense, &ARG0->pBattle_10_->unknown_0_);
+        var4 = CalculatePhysicalDamage(RoundUp(var25 * ARG0->attackMultiplier_1c_), defender->currentStats_->primaryStats.defense, &ARG0->pBattle_10_->random_0_);
     }
     return (int)var4;
 }

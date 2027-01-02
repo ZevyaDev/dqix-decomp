@@ -24,7 +24,7 @@ struct Struct_ov024_021df924_8 {
 };
 struct Struct_ov024_021df924_9 {
     char unknown_0_[2];
-    unsigned char unknown_2_[2];
+    unsigned char dropRateIndices_2_[2];
     unsigned short dropItemIds_4_[2];
 };
 struct Struct_ov024_021df924_10 {
@@ -87,7 +87,7 @@ struct Struct_ov024_021df924_5 {
 };
 struct Struct_ov024_021df924_6 {
     SafeAllocator unknown_0_;
-    char unknown_14_[0x2c - sizeof(SafeAllocator)];
+    char itemTable_14_[0x2c - sizeof(SafeAllocator)];
     void* pItemTable_2c_;
     char unknown_30_[8];
 };
@@ -131,7 +131,7 @@ extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short ar
     int var3 = 0;
     unsigned char* var4;
     unsigned short* var5;
-    var4 = var2->unknown_2_;
+    var4 = var2->dropRateIndices_2_;
     var5 = var2->dropItemIds_4_;
     short var6 = (unsigned short)var0->pPartyMemberData_150_->deftness_4_0_;
     Random* var7 = (Random*)arg0->pBattle_10_;
@@ -177,7 +177,7 @@ extern "C" ARM void* func_ov024_021df924(Struct_ov024_021df924_2* arg0, short ar
             char* var21 = var20 + 0xd0;
             char* var22 = var20 + 0xe8;
             Struct_ov024_021df924_6 var14;
-            InitItemTable_020de824(var14.unknown_14_);
+            InitItemTable_020de824(var14.itemTable_14_);
             ResetItemContext_0207cbe8((char*)&var14);
             ResetItemContext_0207cbe8((char*)&var14);
             if (var16) {

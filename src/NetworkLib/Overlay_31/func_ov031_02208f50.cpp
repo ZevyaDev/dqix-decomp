@@ -72,9 +72,9 @@ struct Struct_ov031_0220871c_2 {
     unsigned char unknown_5ad_;
     unsigned char unknown_5ae_;
     unsigned char unknown_5af_;
-    char unknown_5b0_[256];
-    char unknown_6b0_[256];
-    char unknown_7b0_[80];
+    char issuerName_5b0_[256];
+    char subjectName_6b0_[256];
+    char commonName_7b0_[80];
     char* pHostName_800_;
     unsigned char* pCertificate_804_;
     int certificateLength_808_;

@@ -37,7 +37,7 @@ struct Struct_02069234 {
     void* unknown_28_;
     void* pReflexNoun_2c_;
     char unknown_30_[0x37c];
-    char unknown_3ac_[0x14d4];
+    char actorName_3ac_[0x14d4];
     signed char actorIndex_1880_;
 };
 
@@ -184,7 +184,7 @@ extern "C" ARM void func_02069234(Struct_02069234* arg0, char* arg1, char* arg2,
             }
             if (memcmp(arg1, gActorBracketTag_020f0909, 6) == 0) {
                 arg1 += 6;
-                var0 += sprintf(var0, arg0->unknown_3ac_);
+                var0 += sprintf(var0, arg0->actorName_3ac_);
                 goto skip_bracket;
             }
             *var0 = var1;

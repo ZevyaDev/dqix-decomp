@@ -51,7 +51,7 @@ struct Struct_ov017_021cd608_4 {
 struct Struct_ov017_021cd608 {
     unsigned short fieldMonsterId_0_;
     unsigned short experienceLow_2_[4];
-    unsigned char unknown_a_[4];
+    unsigned char experienceHigh_a_[4];
     unsigned char unknown_e_;
     unsigned char unknown_f_;
 };
@@ -79,7 +79,7 @@ extern "C" ARM void func_ov017_021cd608(int arg0, struct Struct_ov017_021cd608_2
         return;
     }
     for (var0 = 0; var0 < 4; var0++) {
-        var3[var0] = var2->experienceLow_2_[var0] + (var2->unknown_a_[var0] << 16);
+        var3[var0] = var2->experienceLow_2_[var0] + (var2->experienceHigh_a_[var0] << 16);
     }
     if (var2->unknown_f_) {
         int var7 = GetProtagonistObjectIndex_020100a8(GameState::GetInstance());

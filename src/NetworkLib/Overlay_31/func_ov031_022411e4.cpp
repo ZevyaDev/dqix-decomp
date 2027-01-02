@@ -5,7 +5,7 @@ extern "C" void* (* volatile gHTTPAllocateFunction_ov031_02290fc4)(int, int);
 extern "C" int FindHTTPHeaderValue_ov031_022410d8(void* response, void* headerName, int* outValuePosition);
 extern "C" void CopyHTTPHeaderBytes_ov031_022406f8(void* response, void* destination, int position, int length);
 extern "C" int func_ov031_02241534(const char* arg0, const char* arg1);
-extern const char data_ov031_0224c784[];
+extern const char gHTTPStatusCodeKey_ov031_0224c784[];
 
 struct Struct_ov031_022411e4 {
     unsigned char unknown_0_[0x8];
@@ -31,7 +31,7 @@ extern "C" ARM int GetHTTPHeaderValue_ov031_022411e4(Struct_ov031_022411e4* resp
         *outHeaderValue = response->pHeaderValue_14_;
         return valueLength;
     }
-    int nameDifference = func_ov031_02241534(data_ov031_0224c784, (const char*)headerName);
+    int nameDifference = func_ov031_02241534(gHTTPStatusCodeKey_ov031_0224c784, (const char*)headerName);
     if (nameDifference != 0) return -1;
     void* statusCodeText = gHTTPAllocateFunction_ov031_02290fc4(4, 4);
     response->pHeaderValue_14_ = statusCodeText;

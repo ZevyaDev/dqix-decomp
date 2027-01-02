@@ -7,7 +7,7 @@ extern "C" void* GetWirelessDriver_020d41d8(void);
 extern "C" void SetWirelessCommandCallback_020d404c(int command, int callback);
 extern "C" int SendWirelessRequest_020d4168(void* request, unsigned int requestSize);
 
-struct Struct_020d54d0 { unsigned short unknown_0_; };
+struct Struct_020d54d0 { unsigned short halfwordCount_0_; };
 
 struct Struct_020d54d0_2 {
     unsigned short command_0_;
@@ -28,7 +28,7 @@ extern "C" ARM int func_020d54d0(int arg0, Struct_020d54d0* arg1, const void* ar
     if (arg1 == NULL) {
         return 6;
     }
-    CleanCacheRange(arg1, arg1->unknown_0_ << 1);
+    CleanCacheRange(arg1, arg1->halfwordCount_0_ << 1);
     void* var1 = GetWirelessDriver_020d41d8();
     *(unsigned short*)((char*)var1 + 0x150) = 0;
     *(int*)((char*)var1 + 0x14c) = 0;

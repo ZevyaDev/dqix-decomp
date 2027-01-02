@@ -43,11 +43,11 @@ static inline Struct_ov024_021fc754_6* inline_ov024_021fc754(GameObject* arg0) {
 }
 struct Struct_ov024_021fc754 { unsigned char unknown_0_; signed char unknown_1_; };
 struct Struct_ov024_021fc754_2 { signed char unknown_0_; signed char unknown_1_; };
-union Struct_ov024_021ff026 { Struct_ov024_021fc754 unknown_0_[22]; signed char unknown1_0_[44]; };
+union Struct_ov024_021ff026 { Struct_ov024_021fc754 unknown_0_[22]; signed char statusEffectWeightBytes_0_[44]; };
 union Struct_ov024_021fefd6 { Struct_ov024_021fc754_2 statBuffWeights_0_[10]; signed char statBuffWeightBytes_0_[20]; };
 extern const Struct_ov024_021ff026 gInitialStatusEffectWeights_ov024_021ff026;
 extern const Struct_ov024_021fefd6 gInitialStatBuffWeights_ov024_021fefd6;
-struct Struct_ov024_021fc754_3 { float amount_0_; unsigned char unknown_4_, isEnemyTarget_5_, unknown_6_, chance_7_, kind_8_; };
+struct Struct_ov024_021fc754_3 { float amount_0_; unsigned char unknown_4_, isEnemyTarget_5_, targetIndex_6_, chance_7_, kind_8_; };
 struct ActionEffectList_ov024_021f6a1c { Struct_ov024_021fc754_3 unknown_0_[16]; int count_c0_; float unknown_c4_; };
 extern "C" void AppendActionEffect_ov024_021f6a1c(ActionEffectList_ov024_021f6a1c*, void*);
 struct Struct_ov024_021fc754_4 {
@@ -92,8 +92,8 @@ extern "C" ARM void func_ov024_021fc754(Struct_ov024_021fc754_4* arg0) {
         var4.unknown_0_[20].unknown_0_ = HasRoughNTumble_ov024_021fcac0((Struct_ov024_021fc754_5*)var2);
         var4.unknown_0_[21].unknown_0_ = (inline_ov024_021fc754(var2)->unknown_18_ & 0x100) != 0;
         for (int var5 = 0; var5 < 22; var5++) {
-            unsigned char var6 = (unsigned char)var4.unknown1_0_[var5 * 2];
-            int var7 = var4.unknown1_0_[var5 * 2 + 1];
+            unsigned char var6 = (unsigned char)var4.statusEffectWeightBytes_0_[var5 * 2];
+            int var7 = var4.statusEffectWeightBytes_0_[var5 * 2 + 1];
             if (var6) var3 += var7;
         }
         Struct_ov024_021fefd6 var8 = gInitialStatBuffWeights_ov024_021fefd6;
@@ -121,7 +121,7 @@ extern "C" ARM void func_ov024_021fc754(Struct_ov024_021fc754_4* arg0) {
         Struct_ov024_021fc754_3 var13;
         var13.amount_0_ = var0;
         var13.isEnemyTarget_5_ = 1;
-        var13.unknown_6_ = 0;
+        var13.targetIndex_6_ = 0;
         var13.chance_7_ = 100;
         var13.kind_8_ = 6;
         AppendActionEffect_ov024_021f6a1c(&var12, &var13);

@@ -6100,7 +6100,7 @@ gChestSpriteViewUpVector_020e6e14 kind:data(any) addr:0x020e76b8
 gPotBarrelBoxTestScale_020e6e20 kind:data(any) addr:0x020e76c4
 gChestModelScale_020e6e2c kind:data(any) addr:0x020e76d0
 gChestLidOffset_020e6e38 kind:data(any) addr:0x020e76dc
-data_020e6e44 kind:data(any) addr:0x020e76e8
+gCorridorTileAdjacencyTable_020e6e44 kind:data(any) addr:0x020e76e8
 gBMDJEntryVisibilityTable_020e6e53 kind:data(any) addr:0x020e76f7
 data_020e6e54 kind:data(any) addr:0x020e76f8
 data_020e6e55 kind:data(any) addr:0x020e76f9
@@ -6206,7 +6206,7 @@ screenDimLookup$820 kind:data(any) addr:0x020e8574 local
 screenDataSizeLookup$826 kind:data(any) addr:0x020e8594 local
 @246 kind:data(any) addr:0x020e85b4 local
 gGenderFileNameLetters_020e7bf8 kind:data(any) addr:0x020e85d0
-data_020e7bfc kind:data(any) addr:0x020e85d4
+gInitialPartyMemberPartObjectIndices_020e7bfc kind:data(any) addr:0x020e85d4
 gPartyMemberSlotAllocatorSizeTable_020e7c40 kind:data(any) addr:0x020e85f0
 gNPCCompanionSlotAllocatorSizeTable_020e7c18 kind:data(any) addr:0x020e8618
 gGestureSoundEffects_020e7c94 kind:data(any) addr:0x020e866c
@@ -6934,7 +6934,7 @@ gRightLowerLegBoneName_020f04ad kind:data(any) addr:0x020f051a
 gArchiveMountName_020f04b4 kind:data(any) addr:0x020f0520
 gBeffExtension_020f04b8 kind:data(any) addr:0x020f0524
 @stringBase0 kind:data(byte[0x14]) addr:0x020f0570 local
-data_020f051c kind:data(any) addr:0x020f0584
+gZoneSettingScriptOpcodes_020f051c kind:data(any) addr:0x020f0584
 gNonBattleSoundEffectPath_020f057c kind:data(any) addr:0x020f05e4
 gBattleSoundEffectPath_020f0594 kind:data(any) addr:0x020f05fc
 gTimeOfDayDurations_020f05ac kind:data(any) addr:0x020f0614
@@ -7114,7 +7114,7 @@ gShopScriptOpcodes_020f0ca0 kind:data(any) addr:0x020f0d98
 gStringListScriptOpcodes_020f0cc8 kind:data(any) addr:0x020f0dc0
 gStringFormat_020f0cf0 kind:data(any) addr:0x020f0de8
 gPartyMemberAnimationNameFormat_020f0cf4 kind:data(any) addr:0x020f0dec
-data_020f0cff kind:data(any) addr:0x020f0df7
+gAnimationNameLetterFormat_020f0cff kind:data(any) addr:0x020f0df7
 gCharacterTextureExtension_020f0d04 kind:data(any) addr:0x020f0dfc
 gCharacterPartFileNameFormat_020f0d0a kind:data(any) addr:0x020f0e02
 gTimeOfDayDurations_020f0d1c kind:data(any) addr:0x020f0e14
@@ -7364,11 +7364,11 @@ data_020f2438 kind:data(any) addr:0x020f2438
 gNPCCompanionTableScriptOpcodes_020f22d0 kind:data(any) addr:0x020f243c
 gNPCCompanionTablePath_jpn_020f244c kind:data(any) addr:0x020f244c
 gClockSeededSequenceNumber_020f2304 kind:data(any) addr:0x020f2460
-data_020f2308 kind:data(any) addr:0x020f2464
+gBattleQuestMessageScriptOpcodes_020f2308 kind:data(any) addr:0x020f2464
 gStringFormat_020f2330 kind:data(any) addr:0x020f248c
 gTreasureMapMenuFileName_020f2334 kind:data(any) addr:0x020f2490
 gAttributesMenuFileName_020f233d kind:data(any) addr:0x020f2499
-data_020f2348 kind:data(any) addr:0x020f24a4
+gTimedMessageFormat_020f2348 kind:data(any) addr:0x020f24a4
 gTreasureMapTutorialStringPath_jpn_020f24b8 kind:data(any) addr:0x020f24b8
 data_020f24d0 kind:data(any) addr:0x020f24d0
 data_020f2974 kind:data(any) addr:0x020f2974
@@ -7648,9 +7648,9 @@ gSelectionScript_02109d8c kind:bss addr:0x02109a44
 gROMFileTables_02109d90 kind:bss addr:0x02109a48
 data_02109d94 kind:bss addr:0x02109a4c
 data_02109d96 kind:bss addr:0x02109a4e
-data_02109d98 kind:bss addr:0x02109a50
-data_02109d9c kind:bss addr:0x02109a54
-data_02109da0 kind:bss addr:0x02109a58
+gAccoladeTable_02109d98 kind:bss addr:0x02109a50
+gAccoladeAllocator_02109d9c kind:bss addr:0x02109a54
+gAccoladeIdFilter_02109da0 kind:bss addr:0x02109a58
 gOverlayStacks_02109da4 kind:bss addr:0x02109a5c
 data_02109da6 kind:bss addr:0x02109a5e
 data_02109dae kind:bss addr:0x02109a66

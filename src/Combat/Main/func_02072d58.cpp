@@ -13,7 +13,7 @@ extern "C" void FormatPartyMemberAnimationName_02072c9c(int memberIndex, char* a
 struct QueueNode_02015438;
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
 
-extern char data_020f0cff[];
+extern char gAnimationNameLetterFormat_020f0cff[];
 
 // USA: FormatPartyMemberAnimationNames_02072d58
 extern "C" ARM void FormatPartyMemberAnimationNames_02072d58(int memberIndex, char* animationName, char* extraAnimationName) {
@@ -31,11 +31,11 @@ extern "C" ARM void FormatPartyMemberAnimationNames_02072d58(int memberIndex, ch
     }
 
     if (var2 != 0) {
-        sprintf(extraAnimationName, data_020f0cff, animationName, 0x62);
-        sprintf(animationName, data_020f0cff, animationName, 0x66);
+        sprintf(extraAnimationName, gAnimationNameLetterFormat_020f0cff, animationName, 0x62);
+        sprintf(animationName, gAnimationNameLetterFormat_020f0cff, animationName, 0x66);
     } else {
-        sprintf(animationName, data_020f0cff, animationName, 0x6e);
-        sprintf(extraAnimationName, data_020f0cff, animationName, 0x65);
+        sprintf(animationName, gAnimationNameLetterFormat_020f0cff, animationName, 0x6e);
+        sprintf(extraAnimationName, gAnimationNameLetterFormat_020f0cff, animationName, 0x65);
     }
 
     GameObject* partyMemberBase = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), memberIndex);

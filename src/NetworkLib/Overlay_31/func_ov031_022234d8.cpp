@@ -3,11 +3,11 @@
 extern "C" ARM void LoadFileToVRAM_ov031_022234d8(int path, void* loadToVRAM);
 extern "C" extern int LoadToMainBG2ScreenData(int arg0, int arg1, unsigned int arg2);
 
-extern int data_ov031_0224b870;
+extern int gOptionsMessageMainBGScreenDataFileName_ov031_0224b870;
 
 // USA: SetUpWifiEraseConfirmationPageBGs_ov031_022285e4
 extern "C" ARM void SetUpWifiEraseConfirmationPageBGs_ov031_022285e4(void) {
-    LoadFileToVRAM_ov031_022234d8((int)&data_ov031_0224b870, (void*)LoadToMainBG2ScreenData);
+    LoadFileToVRAM_ov031_022234d8((int)&gOptionsMessageMainBGScreenDataFileName_ov031_0224b870, (void*)LoadToMainBG2ScreenData);
 
     volatile unsigned short* subBGControl = (volatile unsigned short*)0x4001008;
     volatile unsigned short* bg0Control = (volatile unsigned short*)0x4000008;

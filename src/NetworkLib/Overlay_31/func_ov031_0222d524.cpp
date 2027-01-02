@@ -2,7 +2,7 @@
 
 struct Struct_ov031_0222d524 {
     char unknown_0_[8];
-    unsigned char unknown_8_[0x20];
+    unsigned char enteredText_8_[0x20];
 };
 
 extern Struct_ov031_0222d524* gTextEntryPage_ov031_02290c94;
@@ -21,14 +21,14 @@ extern "C" ARM int func_ov031_0222d524() {
     }
     GetWifiSetupPageArguments_ov031_02227520(&var0, &var1);
     if (var0 == 0) {
-        return gTextEntryPage_ov031_02290c94->unknown_8_[0] != 0;
+        return gTextEntryPage_ov031_02290c94->enteredText_8_[0] != 0;
     }
     if (var1 == 1) {
-        if (gTextEntryPage_ov031_02290c94->unknown_8_[0] == 0) {
+        if (gTextEntryPage_ov031_02290c94->enteredText_8_[0] == 0) {
             return 0;
         }
     }
-    int var2 = GetBoundedStringLength_ov031_0223dd34(gTextEntryPage_ov031_02290c94->unknown_8_, 0x20);
+    int var2 = GetBoundedStringLength_ov031_0223dd34(gTextEntryPage_ov031_02290c94->enteredText_8_, 0x20);
     switch (var2) {
     case 0:
     case 5:
@@ -39,7 +39,7 @@ extern "C" ARM int func_ov031_0222d524() {
     case 26:
     case 32:
         for (int var3 = 0; var3 < var2; var3++) {
-            unsigned int var4 = gTextEntryPage_ov031_02290c94->unknown_8_[var3];
+            unsigned int var4 = gTextEntryPage_ov031_02290c94->enteredText_8_[var3];
             if (!((var4 >= '0' && var4 <= '9') || (var4 >= 'A' && var4 <= 'F') || (var4 >= 'a' && var4 <= 'f'))) {
                 return 0;
             }

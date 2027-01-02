@@ -6,7 +6,7 @@ struct Struct_020bc948 {
     char unknown_0_[0x44];
     int unknown_44_;
     int channelCount_48_;
-    unsigned char unknown_4c_[1];
+    unsigned char channelNumbers_4c_[1];
 };
 
 // USA: func_020bc948
@@ -15,7 +15,7 @@ extern "C" ARM int func_020bc948(struct Struct_020bc948* arg0, int arg1, unsigne
     int var1 = 0;
     if (var1 < arg1) {
         do {
-            arg0->unknown_4c_[var1] = arg2[var1];
+            arg0->channelNumbers_4c_[var1] = arg2[var1];
             var0 |= 1 << arg2[var1];
             var1++;
         } while (var1 < arg1);
