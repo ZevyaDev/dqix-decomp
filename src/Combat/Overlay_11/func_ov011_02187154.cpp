@@ -27,13 +27,13 @@ public:
     virtual void inline_ov011_02187154_9(int arg0);
 };
 
-// USA: func_ov011_02187154
-extern "C" ARM int func_ov011_02187154(struct ScriptValue_ov011_02184c30* arg0) {
-    int var0 = func_ov011_02184c30(arg0);
-    int var1 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 8));
-    Struct_ov011_02187154* var2 = (Struct_ov011_02187154*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(GetCurrentMenu_ov017_021b2164()), var0);
-    if (!var2) return 0;
-    if (func_ov023_021f6f10(var2) != 7) return 0;
-    var2->inline_ov011_02187154_9(var1);
+// USA: SetCurrentMenuGridSelectCallback_ov011_02187154
+extern "C" ARM int SetCurrentMenuGridSelectCallback_ov011_02187154(struct ScriptValue_ov011_02184c30* params) {
+    int gridId = func_ov011_02184c30(params);
+    int callbackIndex = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)params + 8));
+    Struct_ov011_02187154* grid = (Struct_ov011_02187154*)FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(GetCurrentMenu_ov017_021b2164()), gridId);
+    if (!grid) return 0;
+    if (func_ov023_021f6f10(grid) != 7) return 0;
+    grid->inline_ov011_02187154_9(callbackIndex);
     return 1;
 }

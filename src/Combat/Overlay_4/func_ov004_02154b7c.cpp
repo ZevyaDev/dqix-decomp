@@ -13,32 +13,32 @@ extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" int func_ov023_021f6f10(void* arg0);
 extern "C" int RedrawMenuWindow_ov023_021f809c(void*, void*);
 
-// USA: func_ov004_02154b7c
-extern "C" ARM int func_ov004_02154b7c(void* arg0) {
-    short var0, var1, var2;
-    GetWardrobeCursorCategory_ov004_02153978(arg0, &var0, &var1, &var2);
+// USA: ShowWardrobeCollectedCount_ov004_02154b7c
+extern "C" ARM int ShowWardrobeCollectedCount_ov004_02154b7c(void* menu) {
+    short categoryGroup, category, subcategory;
+    GetWardrobeCursorCategory_ov004_02153978(menu, &categoryGroup, &category, &subcategory);
 
-    int var3 = 0x32;
-    unsigned short var4;
-    if (var0 == 0) {
-        var4 = (unsigned short)(short)(int)*(short*)(gWardrobeCompletion_ov004_021707c0 + 0x7a);
-    } else if (var1 == 0) {
-        var4 = CountCollectedWeapons_ov004_021537e0();
-        var3 = 0x33;
-    } else if (var0 == 3) {
-        var4 = CountCollectedAccessories_ov004_021538f0();
-        var3 = 0x34;
+    int stringId = 0x32;
+    unsigned short collectedCount;
+    if (categoryGroup == 0) {
+        collectedCount = (unsigned short)(short)(int)*(short*)(gWardrobeCompletion_ov004_021707c0 + 0x7a);
+    } else if (category == 0) {
+        collectedCount = CountCollectedWeapons_ov004_021537e0();
+        stringId = 0x33;
+    } else if (categoryGroup == 3) {
+        collectedCount = CountCollectedAccessories_ov004_021538f0();
+        stringId = 0x34;
     } else {
-        var4 = CountCollectedArmour_ov004_02153860();
-        var3 = 0x34;
+        collectedCount = CountCollectedArmour_ov004_02153860();
+        stringId = 0x34;
     }
 
-    SetMenuTextLabelStringId_ov023_021f645c(arg0, 7, var3, 0xf);
-    SetMenuNumberLabelValue_ov023_021f64a8(arg0, 0x14, var4, 0xf);
+    SetMenuTextLabelStringId_ov023_021f645c(menu, 7, stringId, 0xf);
+    SetMenuNumberLabelValue_ov023_021f64a8(menu, 0x14, collectedCount, 0xf);
 
-    void* var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x10);
-    if (!var5) return 0;
-    if (func_ov023_021f6f10(var5) != 6) return 0;
-    RedrawMenuWindow_ov023_021f809c(var5, arg0);
+    void* window = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x10);
+    if (!window) return 0;
+    if (func_ov023_021f6f10(window) != 6) return 0;
+    RedrawMenuWindow_ov023_021f809c(window, menu);
     return 0;
 }

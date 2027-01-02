@@ -29,14 +29,14 @@ public:
 };
 extern "C" struct Struct_ov011_02185fa8* FindMenuObjectById_ov023_021f6880(void*, int);
 
-// USA: func_ov011_02185fa8
-extern "C" ARM int func_ov011_02185fa8(struct ScriptValue_ov011_02184c30* arg0) {
-    int var0 = func_ov011_02184c30(arg0);
-    int var1 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 8));
-    int var2 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 0x10));
-    int var3 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 0x18));
-    struct Struct_ov011_02185fa8* var4 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(GetCurrentMenu_ov017_021b2164()), var0);
-    if (!var4) return 0;
-    var4->inline_ov011_02185fa8_27(var1, var2, var3);
+// USA: SetCurrentMenuBackgroundSprite_ov011_02185fa8
+extern "C" ARM int SetCurrentMenuBackgroundSprite_ov011_02185fa8(struct ScriptValue_ov011_02184c30* params) {
+    int id = func_ov011_02184c30(params);
+    int objIdx = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)params + 8));
+    int destTileX = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)params + 0x10));
+    int destTileY = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)params + 0x18));
+    struct Struct_ov011_02185fa8* object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(GetCurrentMenu_ov017_021b2164()), id);
+    if (!object) return 0;
+    object->inline_ov011_02185fa8_27(objIdx, destTileX, destTileY);
     return 1;
 }

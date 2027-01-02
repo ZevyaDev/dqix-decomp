@@ -177,7 +177,7 @@ extern "C" int SetupWardrobeMenu_ov004_0215502c(SafeAllocator* allocator, int me
 extern "C" int SetupItemListMenu_ov004_021560b0(SafeAllocator* allocator, int menu);
 extern "C" int SetupAccoladesMenu_ov004_02156dc8(SafeAllocator* allocator, int menu);
 extern "C" int SetupQuestListMenu_ov004_021677b4(SafeAllocator* allocator, void* menu);
-extern "C" int func_ov004_0216aa70(SafeAllocator* arg0, void* arg1);
+extern "C" int SetupPalsMenu_ov004_0216aa70(SafeAllocator* allocator, void* menu);
 
 extern AllocatorUnion gMainHeap_02114e20;
 extern int gMusicManager_02109bf4;
@@ -424,7 +424,7 @@ extern "C" ARM void UpdateBattleRecordsTask_ov017_021c0850(Struct_ov017_021c0850
             OpenBattleRecordsList_ov017_021c0580(recordsMenu, 5, gQuestListMenuFileName_ov017_021d7f19, (void*)SetupQuestListMenu_ov004_021677b4);
             return;
         case 7:
-            OpenBattleRecordsList_ov017_021c0580(recordsMenu, 6, gPalsPastAndPresentMenuFileName_ov017_021d7f22, (void*)func_ov004_0216aa70);
+            OpenBattleRecordsList_ov017_021c0580(recordsMenu, 6, gPalsPastAndPresentMenuFileName_ov017_021d7f22, (void*)SetupPalsMenu_ov004_0216aa70);
             return;
         case 0: {
             SetMainBrightness(gameResources, 0, 0xf);

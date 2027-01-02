@@ -17,27 +17,27 @@ extern "C" void StartInnReceptionMessage_ov003_0216d8d4(char* reception, int str
 #endif
 extern "C" void ResetMessageWindow_02043204(char* window);
 
-// USA: func_ov003_0216d3f0
-extern "C" ARM void func_ov003_0216d3f0(char* arg0) {
-    char* var0 = (char*)GetMessageWindow_020421a0();
-    short var1 = *(short*)(arg0 + 6);
-    if (var1 == 0) {
+// USA: UpdateInnReceptionFarewell_ov003_0216d3f0
+extern "C" ARM void UpdateInnReceptionFarewell_ov003_0216d3f0(char* reception) {
+    char* messageWindow = (char*)GetMessageWindow_020421a0();
+    short step = *(short*)(reception + 6);
+    if (step == 0) {
 #if defined(jpn)
-        StartInnReceptionMessage_ov003_0216d8d4(arg0, 0x1c);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x1c);
 #else
-        StartInnReceptionMessage_ov003_0216d8d4(arg0, 0x1c, -1, -1, -1);
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x1c, -1, -1, -1);
 #endif
-        *(int*)(var0 + Enum_ov003_0216d3f0_2456) = 1;
-        *(short*)(arg0 + 6) = 1;
+        *(int*)(messageWindow + Enum_ov003_0216d3f0_2456) = 1;
+        *(short*)(reception + 6) = 1;
         return;
     }
-    switch (var1) {
+    switch (step) {
     case 1:
-        if (*(int*)(var0 + Enum_ov003_0216d3f0_2464) != 0) break;
-        if (*(int*)(var0 + Enum_ov003_0216d3f0_2456) != 0) break;
-        ResetMessageWindow_02043204(var0);
-        *(short*)(arg0 + 4) = 7;
-        *(short*)(arg0 + 6) = 0;
+        if (*(int*)(messageWindow + Enum_ov003_0216d3f0_2464) != 0) break;
+        if (*(int*)(messageWindow + Enum_ov003_0216d3f0_2456) != 0) break;
+        ResetMessageWindow_02043204(messageWindow);
+        *(short*)(reception + 4) = 7;
+        *(short*)(reception + 6) = 0;
         break;
     }
 }

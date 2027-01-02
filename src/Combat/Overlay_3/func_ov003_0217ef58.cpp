@@ -43,7 +43,7 @@ extern "C" void VectorizedMemset(void* dst, int val, unsigned int len);
 extern "C" void func_020a1df8(int overlayEntry);
 extern "C" void ResetInnReception_ov003_0216d63c(Struct_ov003_0217ef58* reception);
 extern "C" void AllocateInnReceptionBuffers_ov003_0216ae0c(Struct_ov003_0217ef58* receptionAddress, SafeAllocator* allocator);
-extern "C" int func_ov003_0216af14(Struct_ov003_0217ef58* arg0);
+extern "C" int UpdateInnReception_ov003_0216af14(Struct_ov003_0217ef58* reception);
 extern "C" void DisablePlayerControl_020397cc(Struct_02018300_3* object, int standStill);
 extern "C" int GetFollowCamera_020100f8(char* gameState);
 extern "C" void DisableCameraTurning_020a27b8(unsigned char* camera);
@@ -87,7 +87,7 @@ extern "C" ARM void UpdateInnReceptionTask_ov003_0217ef58(Struct_ov003_0217ef58_
         DisableCameraTurning_020a27b8((unsigned char*)GetFollowCamera_020100f8((char*)gameState));
         task->state_10_ = 1;
     } else if (task->state_10_ == 1) {
-        if (func_ov003_0216af14(task->pReception_c_) == 0) {
+        if (UpdateInnReception_ov003_0216af14(task->pReception_c_) == 0) {
             task->state_10_ = 2;
         }
         IsLocalWirelessHostDisconnected_ov017_021959b4();
@@ -104,7 +104,7 @@ extern "C" ARM void UpdateInnReceptionTask_ov003_0217ef58(Struct_ov003_0217ef58_
         ClearFlags04(GetGameResources(), 0xc0);
         task->state_10_ = -1;
     } else if (task->state_10_ == 3) {
-        if (func_ov003_0216af14(task->pReception_c_) == 0) {
+        if (UpdateInnReception_ov003_0216af14(task->pReception_c_) == 0) {
             EndInnReceptionTaskAndRestoreControl_ov003_0217f1b8((unsigned char*)task);
         }
     }

@@ -26,33 +26,33 @@ extern char gTextLabelMenuObjectVtable_ov023_021fe708;
 
 struct Struct_ov011_0218598c { void* pVtable_0_; char unknown_4_[0x50 - 4]; };
 
-// USA: func_ov011_0218598c
-extern "C" ARM int func_ov011_0218598c(char* arg0) {
-    int var0 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)arg0);
-    int var1 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)(arg0 + 8));
-    int var2 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)(arg0 + 0x10));
-    int var3 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)(arg0 + 0x18));
-    int var4 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)(arg0 + 0x20));
-    int var5 = (int)GetScriptValueAsFloat_ov011_02184c4c((struct Struct_ov011_02184c4c*)(arg0 + 0x28));
-    int var6 = (int)GetScriptValueAsFloat_ov011_02184c4c((struct Struct_ov011_02184c4c*)(arg0 + 0x30));
-    int var7 = (int)GetScriptValueAsFloat_ov011_02184c4c((struct Struct_ov011_02184c4c*)(arg0 + 0x38));
-    int var8 = (int)GetScriptValueAsFloat_ov011_02184c4c((struct Struct_ov011_02184c4c*)(arg0 + 0x40));
+// USA: AddCurrentMenuTextLabel_ov011_0218598c
+extern "C" ARM int AddCurrentMenuTextLabel_ov011_0218598c(char* params) {
+    int id = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)params);
+    int heapId = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)(params + 8));
+    int windowId = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)(params + 0x10));
+    int stringListId = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)(params + 0x18));
+    int stringId = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)(params + 0x20));
+    int x = (int)GetScriptValueAsFloat_ov011_02184c4c((struct Struct_ov011_02184c4c*)(params + 0x28));
+    int y = (int)GetScriptValueAsFloat_ov011_02184c4c((struct Struct_ov011_02184c4c*)(params + 0x30));
+    int fontSize = (int)GetScriptValueAsFloat_ov011_02184c4c((struct Struct_ov011_02184c4c*)(params + 0x38));
+    int colorIndex = (int)GetScriptValueAsFloat_ov011_02184c4c((struct Struct_ov011_02184c4c*)(params + 0x40));
 
-    void* var9 = GetCurrentMenu_ov017_021b2164();
-    void* var10 = func_ov011_021845f8(var9, var1);
-    if (var10 == 0) return 0;
+    void* menu = GetCurrentMenu_ov017_021b2164();
+    void* heap = func_ov011_021845f8(menu, heapId);
+    if (heap == 0) return 0;
 
-    ((SafeAllocator*)((char*)var10 + 4))->GetSizeWithLargestBlockRemoved();
-    void* var11 = ((SafeAllocator*)((char*)var10 + 4))->Allocate(0x50);
-    if (var11 == 0) return 0;
+    ((SafeAllocator*)((char*)heap + 4))->GetSizeWithLargestBlockRemoved();
+    void* object = ((SafeAllocator*)((char*)heap + 4))->Allocate(0x50);
+    if (object == 0) return 0;
 
-    struct Struct_ov011_0218598c var12;
-    var12.pVtable_0_ = &gTextLabelMenuObjectVtable_ov023_021fe708;
-    memcpy(var11, &var12, sizeof(Struct_ov011_0218598c));
+    struct Struct_ov011_0218598c objectTemplate;
+    objectTemplate.pVtable_0_ = &gTextLabelMenuObjectVtable_ov023_021fe708;
+    memcpy(object, &objectTemplate, sizeof(Struct_ov011_0218598c));
 
-    if (InitMenuTextLabel_ov023_021f89f4(var11, var9, var0, var1, var2, var3, var4, var5, var6, var7, var8) == 0) return 0;
+    if (InitMenuTextLabel_ov023_021f89f4(object, menu, id, heapId, windowId, stringListId, stringId, x, y, fontSize, colorIndex) == 0) return 0;
 
-    void* var13 = GetMenuObjectList_ov011_021849c8(var9);
-    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)var13, (struct MenuObject_ov004_0215c30c_2*)var11);
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)objectList, (struct MenuObject_ov004_0215c30c_2*)object);
     return 1;
 }

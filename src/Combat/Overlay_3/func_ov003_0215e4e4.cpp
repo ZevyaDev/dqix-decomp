@@ -9,11 +9,11 @@ extern "C" void AllocateKeys_ov003_0215e750(struct Struct_ov003_0215e4e4* keyLis
 
 extern int gKeyListScriptContext_ov003_02180cb8;
 
-// USA: func_ov003_0215e4e4
-extern "C" ARM int func_ov003_0215e4e4(struct Struct_0201c1c8* arg0) {
-	int var0 = ((Script::Parameter*)arg0)->ToInt();
-	SafeAllocator* var1 = (SafeAllocator*)*(int*)&gKeyListScriptContext_ov003_02180cb8;
-	struct Struct_ov003_0215e4e4* var2 = (struct Struct_ov003_0215e4e4*)*(int*)((char*)&gKeyListScriptContext_ov003_02180cb8 + 4);
-	AllocateKeys_ov003_0215e750(var2, var1, (short)var0);
+// USA: RunAllocateKeysCommand_ov003_0215e4e4
+extern "C" ARM int RunAllocateKeysCommand_ov003_0215e4e4(struct Struct_0201c1c8* params) {
+	int keyCapacity = ((Script::Parameter*)params)->ToInt();
+	SafeAllocator* allocator = (SafeAllocator*)*(int*)&gKeyListScriptContext_ov003_02180cb8;
+	struct Struct_ov003_0215e4e4* keyList = (struct Struct_ov003_0215e4e4*)*(int*)((char*)&gKeyListScriptContext_ov003_02180cb8 + 4);
+	AllocateKeys_ov003_0215e750(keyList, allocator, (short)keyCapacity);
 	return 1;
 }
