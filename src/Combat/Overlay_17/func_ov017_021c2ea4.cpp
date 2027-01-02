@@ -45,9 +45,9 @@ extern "C" ARM void StartSafePassageWithMessage_ov017_021c2ea4(unsigned char* ta
 #endif
     void* timedMessageQueue = GetTimedMessageQueue_020d7a50();
 #if defined(jpn)
-    func_020d7e10(timedMessageQueue, messageText, 0, 0, 1);
+    QueueTimedMessage_020d7e10(timedMessageQueue, messageText, 0, 0, 1);
 #else
-    func_020d7e10(timedMessageQueue, messageText, 0, 0, 1, 1);
+    QueueTimedMessage_020d7e10(timedMessageQueue, messageText, 0, 0, 1, 1);
 #endif
     Struct_0208b494* walkingEffects = func_0208a9b4();
     StartSafePassage_0208b494(walkingEffects);

@@ -93,9 +93,9 @@ extern "C" ARM void UpdateHidingFromMonsters_02052bfc(struct Struct_02052bfc_2* 
 #endif
         }
         #if defined(jpn)
-        func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1);
+        QueueTimedMessage_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1);
 #else
-        func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1, 1);
+        QueueTimedMessage_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1, 1);
 #endif
     }
     SetCombatantAppearanceFlags_ov017_02191aac((char*)gameResources, 0, objectIndex, 2);

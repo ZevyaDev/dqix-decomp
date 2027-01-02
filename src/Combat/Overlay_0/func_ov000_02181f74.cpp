@@ -2,7 +2,7 @@
 
 extern "C" int CollectEffectObjectIndex_ov000_02181990(int, void*);
 
-// USA: func_ov000_02181f74
-extern "C" ARM int func_ov000_02181f74(int arg0, int arg1, void* arg2) {
-	return CollectEffectObjectIndex_ov000_02181990(2, arg2);
+// USA: CollectThirdEffectObjectIndex_ov000_02181f74
+extern "C" ARM int CollectThirdEffectObjectIndex_ov000_02181f74(int battle, int action, void* indices) {
+	return CollectEffectObjectIndex_ov000_02181990(2, indices);
 }

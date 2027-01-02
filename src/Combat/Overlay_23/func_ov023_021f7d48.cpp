@@ -13,12 +13,12 @@ struct Struct_ov023_021f7d48 {
     short positionY_52_;
 };
 
-// USA: func_ov023_021f7d48
-extern "C" ARM Vector3fix func_ov023_021f7d48(void* arg0) {
-    const Struct_ov023_021f7d48* var0 = (const Struct_ov023_021f7d48*)arg0;
-    Vector3fix var1;
-    var1.x = var0->positionX_50_ * 4096;
-    var1.y = var0->positionY_52_ * 4096;
-    var1.z = 0;
-    return var1;
+// USA: GetBackgroundMenuObjectPosition_ov023_021f7d48
+extern "C" ARM Vector3fix GetBackgroundMenuObjectPosition_ov023_021f7d48(void* object) {
+    const Struct_ov023_021f7d48* backgroundObject = (const Struct_ov023_021f7d48*)object;
+    Vector3fix position;
+    position.x = backgroundObject->positionX_50_ * 4096;
+    position.y = backgroundObject->positionY_52_ * 4096;
+    position.z = 0;
+    return position;
 }

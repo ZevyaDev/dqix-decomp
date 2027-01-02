@@ -11,14 +11,14 @@ struct Struct_ov000_02181c6c {
     struct Struct_ov000_02181c6c_2* pFirstActor_10_;
 };
 
-// USA: func_ov000_02181c6c
-extern "C" ARM int func_ov000_02181c6c(void* arg0, struct Struct_ov000_02181c6c* arg1, int* arg2) {
-    struct Struct_ov000_02181c6c_2* var0 = arg1->pFirstActor_10_;
-    int var1 = 0;
-    while (var0) {
-        arg2[var1] = var0->combatantIndex_20_;
-        var0 = var0->pNext_30_;
-        var1++;
+// USA: CollectActionActorCombatantIndices_ov000_02181c6c
+extern "C" ARM int CollectActionActorCombatantIndices_ov000_02181c6c(void* battle, struct Struct_ov000_02181c6c* action, int* indices) {
+    struct Struct_ov000_02181c6c_2* actor = action->pFirstActor_10_;
+    int count = 0;
+    while (actor) {
+        indices[count] = actor->combatantIndex_20_;
+        actor = actor->pNext_30_;
+        count++;
     }
-    return var1;
+    return count;
 }

@@ -10,11 +10,11 @@ struct Struct_02068894 {
     struct Struct_02068894_2* pActorNoun_0_;
 };
 
-// USA: func_02068894
-extern "C" ARM int func_02068894(int arg0, struct Struct_02068894* arg1) {
-    struct Struct_02068894_2* var0 = arg1->pActorNoun_0_;
-    if (var0 != 0) {
-        return var0->gender_b_0_;
+// USA: GetActorNounGender_02068894
+extern "C" ARM int GetActorNounGender_02068894(int gameState, struct Struct_02068894* messageWindow) {
+    struct Struct_02068894_2* noun = messageWindow->pActorNoun_0_;
+    if (noun != 0) {
+        return noun->gender_b_0_;
     }
     return 0;
 }

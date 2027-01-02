@@ -7,13 +7,13 @@ struct Struct_ov023_021f86b8 {
     unsigned char isHighlighted_45_0_ : 1;
 };
 
-// USA: func_ov023_021f86b8
-extern "C" ARM unsigned int func_ov023_021f86b8(struct Struct_ov023_021f86b8* arg0) {
-    unsigned char var0;
-    if (arg0->isHighlighted_45_0_) {
-        var0 = 5;
+// USA: GetMenuTextLabelColorIndex_ov023_021f86b8
+extern "C" ARM unsigned int GetMenuTextLabelColorIndex_ov023_021f86b8(struct Struct_ov023_021f86b8* textLabel) {
+    unsigned char colorIndex;
+    if (textLabel->isHighlighted_45_0_) {
+        colorIndex = 5;
     } else {
-        var0 = arg0->textColorIndex_44_4_;
+        colorIndex = textLabel->textColorIndex_44_4_;
     }
-    return var0 & 0xff;
+    return colorIndex & 0xff;
 }

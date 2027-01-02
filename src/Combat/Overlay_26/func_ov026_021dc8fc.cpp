@@ -84,7 +84,7 @@ struct Struct_ov026_021dc8fc_3 {
 
 extern "C" int func_02053c6c(unsigned char*);
 extern "C" Struct_ov026_021db090_4* FindPartyMemberPanel_ov026_021dae60(Struct_ov026_021d8ba0_4*, int);
-extern "C" void func_ov000_0217193c(Struct_ov000_0217193c*);
+extern "C" void ClearPartyMemberPanelAbilities_ov000_0217193c(Struct_ov000_0217193c*);
 extern "C" void ClearPartyMemberPanelSpells_ov000_02171614(Struct_ov000_02171614*);
 extern "C" ItemData_0201099c_9* FindItemData_020dedd0(ItemTable_0201099c_10*, int);
 extern "C" void LearnSkillEntry_02083acc(unsigned char*, int);
@@ -114,7 +114,7 @@ extern "C" ARM void FillPartyMemberPanel_ov026_021dc8fc(void*, void*, void*, Str
     if (!memberData) return;
     Struct_ov026_021db090_4* panel = FindPartyMemberPanel_ov026_021dae60(battleUI, memberIndex);
     if (!panel) return;
-    func_ov000_0217193c((Struct_ov000_0217193c*)panel);
+    ClearPartyMemberPanelAbilities_ov000_0217193c((Struct_ov000_0217193c*)panel);
     ClearPartyMemberPanelSpells_ov000_02171614((Struct_ov000_02171614*)panel);
     short actionIds[0x11f];
     unsigned char spellIds[0x42];

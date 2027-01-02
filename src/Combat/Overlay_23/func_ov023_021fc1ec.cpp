@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_ov023_021fc1ec
-extern "C" ARM void* func_ov023_021fc1ec(void *arg0) {
-	return (char*)arg0 + 0x34;
+// USA: GetMenuObjectItemTable_ov023_021fc1ec
+extern "C" ARM void* GetMenuObjectItemTable_ov023_021fc1ec(void *menuItemTable) {
+	return (char*)menuItemTable + 0x34;
 }

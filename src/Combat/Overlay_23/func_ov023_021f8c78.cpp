@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_ov023_021f8c78
-extern "C" ARM void func_ov023_021f8c78(unsigned char* arg0, short arg1) {
-    *(short*)(arg0 + 0x48) = arg1;
+// USA: SetMenuTextLabelConfirmCallback_ov023_021f8c78
+extern "C" ARM void SetMenuTextLabelConfirmCallback_ov023_021f8c78(unsigned char* textLabel, short callbackIndex) {
+    *(short*)(textLabel + 0x48) = callbackIndex;
 }

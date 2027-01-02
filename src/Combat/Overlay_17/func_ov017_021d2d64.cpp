@@ -94,14 +94,14 @@ extern "C" void SetMessageNumber_020465c0(MessageWindow_020465c0* window, int in
 #if defined(jpn)
 extern "C" void SetMessageString_02046574(void* window, int index, char* text);
 extern "C" void func_020474a8(void* arg0, int arg1, char* arg2, char* arg3);
-extern "C" void func_020d7e10(void* arg0, void* arg1, int arg2, int arg3, int arg4);
+extern "C" void QueueTimedMessage_020d7e10(void* timedMessageQueue, void* messageText, int arg2, int arg3, int arg4);
 extern char gFieldMenuStringPath_ov017_jpn_021d8b4c[];
 static inline char* inline_ov017_021d2d64(GameObject* arg0) { SDK_NULL_ASSERT(arg0); return arg0->baseStats_->unk; }
 #else
 extern "C" void InitNoun_020e46c4(void* noun);
 extern "C" void InitPartyMemberNoun_020e4bf4(void* noun, int partyMemberIndex);
 extern "C" void func_02046608(void* arg0, int arg1, char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
-extern "C" void func_020d7e10(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" void QueueTimedMessage_020d7e10(void* timedMessageQueue, void* messageText, int arg2, int arg3, int arg4, int arg5);
 #endif
 extern "C" void SendMemberRecovery_ov017_021d2cc0(void* body);
 extern "C" void HandleFieldMenuMemberRecoveryReply_ov017_021a5a88(int fieldMenuTask, int memberIndices, int replyEffectResults, int replySecondEffectResults, unsigned char memberCount);
@@ -295,10 +295,10 @@ extern "C" ARM void HandleMemberRecoveryPacket_ov017_021d2d64(void* senderIndex,
                         __clear(text, 0x80);
 #if defined(jpn)
                         func_020474a8(messageWindow, 0xc, format, text);
-                        func_020d7e10(timedMessageQueue, text, 0, 0, 1);
+                        QueueTimedMessage_020d7e10(timedMessageQueue, text, 0, 0, 1);
 #else
                         func_02046608(messageWindow, 0xc, format, text, 0xe3, 0, 1);
-                        func_020d7e10(timedMessageQueue, text, 0, 0, 1, 1);
+                        QueueTimedMessage_020d7e10(timedMessageQueue, text, 0, 0, 1, 1);
 #endif
                     }
                 }

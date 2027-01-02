@@ -5,7 +5,7 @@
 struct Struct_02072398 {
     short shopId_0_;
     short stringFileNumber_2_;
-    short unknown_4_[18];
+    short itemIds_4_[18];
     unsigned short pricePercent_28_;
     unsigned char shopKind_2a_;
     unsigned char unknown_2b_;
@@ -19,41 +19,41 @@ struct Struct_02072560 {
 
 struct Struct_02108da8_2 {
     int unknown_0_;
-    struct Struct_02072560* unknown_4_;
+    struct Struct_02072560* pShopTable_4_;
 };
 
 extern "C" void AppendShopRecord_02072560(struct Struct_02072560* shopTable, struct Struct_02072398* shopRecord);
 
 extern Struct_02108da8_2 gShopScriptContext_02108da8;
 
-// USA: func_02072398
-extern "C" ARM int func_02072398(Script::Parameter* arg0, int arg1) {
-    struct Struct_02072398 var0;
-    var0.shopId_0_ = -1;
-    var0.stringFileNumber_2_ = -1;
-    unsigned char var1 = 0;
-    while (var1 < 18) {
-        var0.unknown_4_[var1] = -1;
-        var1++;
+// USA: RunAppendShopRecordCommand_02072398
+extern "C" ARM int RunAppendShopRecordCommand_02072398(Script::Parameter* params, int numParams) {
+    struct Struct_02072398 shopRecord;
+    shopRecord.shopId_0_ = -1;
+    shopRecord.stringFileNumber_2_ = -1;
+    unsigned char i = 0;
+    while (i < 18) {
+        shopRecord.itemIds_4_[i] = -1;
+        i++;
     }
-    var0.pricePercent_28_ = 100;
-    var0.shopKind_2a_ = 0;
-    var0.shopId_0_ = (arg0++)->ToInt();
-    var0.stringFileNumber_2_ = (arg0++)->ToInt();
-    arg1 -= 2;
-    for (int var2 = 0; var2 < 18; var2++) {
-        var0.unknown_4_[var2] = arg0[0].ToInt();
-        arg0++;
-        arg1--;
+    shopRecord.pricePercent_28_ = 100;
+    shopRecord.shopKind_2a_ = 0;
+    shopRecord.shopId_0_ = (params++)->ToInt();
+    shopRecord.stringFileNumber_2_ = (params++)->ToInt();
+    numParams -= 2;
+    for (int i = 0; i < 18; i++) {
+        shopRecord.itemIds_4_[i] = params[0].ToInt();
+        params++;
+        numParams--;
     }
-    if (arg1 != 0) {
-        var0.pricePercent_28_ = arg0[0].ToInt();
-        arg0++;
-        arg1--;
+    if (numParams != 0) {
+        shopRecord.pricePercent_28_ = params[0].ToInt();
+        params++;
+        numParams--;
     }
-    if (arg1 != 0) {
-        var0.shopKind_2a_ = arg0[0].ToInt();
+    if (numParams != 0) {
+        shopRecord.shopKind_2a_ = params[0].ToInt();
     }
-    AppendShopRecord_02072560(gShopScriptContext_02108da8.unknown_4_, &var0);
+    AppendShopRecord_02072560(gShopScriptContext_02108da8.pShopTable_4_, &shopRecord);
     return 1;
 }

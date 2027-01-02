@@ -2,7 +2,7 @@
 
 extern "C" int UpdateItemInfoPanelLoadAndBG0_ov023_021dfad8(void *panel, int arg1, int arg2, int arg3);
 
-// USA: func_ov023_021fbdac
-extern "C" ARM int func_ov023_021fbdac(void *arg0, int arg1, int arg2, int arg3) {
-    return UpdateItemInfoPanelLoadAndBG0_ov023_021dfad8((char*)arg0 + 0x20, arg1, arg2, arg3);
+// USA: UpdateMenuObjectItemInfoPanelLoad_ov023_021fbdac
+extern "C" ARM int UpdateMenuObjectItemInfoPanelLoad_ov023_021fbdac(void *object, int arg1, int arg2, int arg3) {
+    return UpdateItemInfoPanelLoadAndBG0_ov023_021dfad8((char*)object + 0x20, arg1, arg2, arg3);
 }

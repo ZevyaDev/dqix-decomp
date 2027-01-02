@@ -6,7 +6,7 @@ struct Struct_ov023_021f86e4 {
     unsigned char numberColorIndex_3a_4_ : 4;
 };
 
-// USA: func_ov023_021f86e4
-extern "C" ARM unsigned int func_ov023_021f86e4(struct Struct_ov023_021f86e4 *arg0) {
-    return arg0->numberColorIndex_3a_4_;
+// USA: GetNumberLabelColorIndex_ov023_021f86e4
+extern "C" ARM unsigned int GetNumberLabelColorIndex_ov023_021f86e4(struct Struct_ov023_021f86e4 *numberLabel) {
+    return numberLabel->numberColorIndex_3a_4_;
 }

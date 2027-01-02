@@ -67,9 +67,9 @@ extern "C" ARM void CancelBattleJoin_ov017_021b86f8(Struct_ov017_021b86f8* battl
     if (protagonist != NULL) {
         if (isMessageShown) {
 #if defined(jpn)
-            func_020d7e10(GetTimedMessageQueue_020d7a50(), data_ov017_021d83e7, 0, 0, 1);
+            QueueTimedMessage_020d7e10(GetTimedMessageQueue_020d7a50(), data_ov017_021d83e7, 0, 0, 1);
 #else
-            func_020d7e10(GetTimedMessageQueue_020d7a50(), (void*)((int)GetGameString((eGameString)(0x23))), 0, 0, 1
+            QueueTimedMessage_020d7e10(GetTimedMessageQueue_020d7a50(), (void*)((int)GetGameString((eGameString)(0x23))), 0, 0, 1
 #if !defined(jpn)
                 , 1
 #endif

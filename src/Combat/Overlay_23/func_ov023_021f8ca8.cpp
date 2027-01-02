@@ -6,7 +6,7 @@ struct Struct_ov023_021f8ca8 {
 	unsigned char unknown_45_1_ : 7;
 };
 
-// USA: func_ov023_021f8ca8
-extern "C" ARM int func_ov023_021f8ca8(struct Struct_ov023_021f8ca8 *arg0) {
-	return arg0->isHighlighted_45_0_ != 0;
+// USA: IsMenuTextLabelHighlighted_ov023_021f8ca8
+extern "C" ARM int IsMenuTextLabelHighlighted_ov023_021f8ca8(struct Struct_ov023_021f8ca8 *textLabel) {
+	return textLabel->isHighlighted_45_0_ != 0;
 }

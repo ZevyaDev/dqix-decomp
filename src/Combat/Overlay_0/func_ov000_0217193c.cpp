@@ -18,11 +18,11 @@ struct Struct_ov000_0217193c {
 	int abilities_1a4_[0x93];
 };
 
-// USA: func_ov000_0217193c
-extern "C" ARM void func_ov000_0217193c(struct Struct_ov000_0217193c* arg0) {
-	int var0;
-	for (var0 = 0; var0 < 0x93; var0++) {
-		arg0->abilities_1a4_[var0] = 0;
+// USA: ClearPartyMemberPanelAbilities_ov000_0217193c
+extern "C" ARM void ClearPartyMemberPanelAbilities_ov000_0217193c(struct Struct_ov000_0217193c* panel) {
+	int i;
+	for (i = 0; i < 0x93; i++) {
+		panel->abilities_1a4_[i] = 0;
 	}
-	arg0->abilityCount_84_ = 0;
+	panel->abilityCount_84_ = 0;
 }
