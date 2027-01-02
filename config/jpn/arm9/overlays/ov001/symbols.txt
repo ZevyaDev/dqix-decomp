@@ -533,7 +533,7 @@ gNPCSpriteFileNameFormat_ov001_02164c4a kind:data(any) addr:0x021661e1
 data_ov001_021661e8 kind:data(any) addr:0x021661e8
 gCameraCommandHandlers_ov001_02164c54 kind:data(any) addr:0x02166220
 gEventActorCommandHandlers_ov001_02164ca4 kind:data(any) addr:0x02166270
-data_ov001_02164d10 kind:data(any) addr:0x021662dc
+gEmptyString_ov001_02164d10 kind:data(any) addr:0x021662dc
 gTimeOfDayDurations_ov001_02164d14 kind:data(any) addr:0x021662e0
 gTimeOfDayStartTimes_ov001_02164d24 kind:data(any) addr:0x021662f0
 gTimeOfDayStartTimes_ov001_02164d34 kind:data(any) addr:0x02166300
@@ -541,7 +541,7 @@ gPartyMemberPartObjectIndices_ov001_02164d44 kind:data(any) addr:0x02166310
 gEventScriptOpcodes_ov001_02164d6c kind:data(any) addr:0x02166338
 data_ov001_02166494 kind:data(any) addr:0x02166494 ambiguous
 gPCModelPathPrefix_ov001_021656f4 kind:data(any) addr:0x02166cb8
-data_ov001_021656fd kind:data(any) addr:0x02166cc1
+gPCModelBackslashPathPrefix_ov001_021656fd kind:data(any) addr:0x02166cc1
 gCharacterFolderPrefix_ov001_02165706 kind:data(any) addr:0x02166cca
 gPCModelArchivePath_ov001_0216570d kind:data(any) addr:0x02166cd1
 gMONExtension_ov001_02165728 kind:data(any) addr:0x02166cec

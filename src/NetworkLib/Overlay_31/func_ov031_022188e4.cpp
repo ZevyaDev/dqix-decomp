@@ -3,7 +3,7 @@
 
 struct Struct_ov031_022188e4 {
 	unsigned char unknown_0_[0x1024];
-	char unknown_1024_[0x100];
+	char url_1024_[0x100];
 	char* pHostName_1124_;
 	char* unknown_1128_;
 	unsigned char unknown_112c_[4];
@@ -25,16 +25,16 @@ extern "C" ARM int func_ov031_022188e4(void* arg0, const char* arg1) {
 	if (strlen(arg1) >= 0x100) {
 		return 0;
 	}
-	strncpy(var0->unknown_1024_, arg1, 0x100);
-	if (strlen(arg1) != strlen(var0->unknown_1024_)) {
+	strncpy(var0->url_1024_, arg1, 0x100);
+	if (strlen(arg1) != strlen(var0->url_1024_)) {
 		return 0;
 	}
-	if (strstr(var0->unknown_1024_, (const char*)&gHTTPURLPrefix_ov031_02249f24) != NULL) {
-		var0->pHostName_1124_ = var0->unknown_1024_ + 7;
+	if (strstr(var0->url_1024_, (const char*)&gHTTPURLPrefix_ov031_02249f24) != NULL) {
+		var0->pHostName_1124_ = var0->url_1024_ + 7;
 		var0->unknown_1130_ = 0;
 		var0->port_1134_ = 0x50;
 	} else {
-		char* var2 = strstr(var0->unknown_1024_, (const char*)&gHTTPSURLPrefix_ov031_02249f2c);
+		char* var2 = strstr(var0->url_1024_, (const char*)&gHTTPSURLPrefix_ov031_02249f2c);
 		if (var2 == NULL) {
 			return 0;
 		}

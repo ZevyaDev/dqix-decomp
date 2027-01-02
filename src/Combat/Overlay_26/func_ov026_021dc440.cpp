@@ -65,7 +65,7 @@ struct Struct_ov026_021dc440 { signed char animationName_0_[2]; };
 extern const Struct_ov026_021de6e8 gPartyLineupPartySizeScales_ov026_021de6e8;
 extern const char gPartyLineupPositionFileName_ov026_021dee8f[];
 struct Struct_ov026_021d8ba0_3 {
-    char unknown_0_[8][3];
+    char boneNameTexts_0_[8][3];
     int loadTaskId_18_;
     const char* boneNames_1c_[8];
 };

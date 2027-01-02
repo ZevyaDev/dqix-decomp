@@ -9,7 +9,7 @@ extern "C" void LoadToMainBGStandardPalette(int, int, unsigned int);
 extern "C" void LoadToMainBG2ScreenData(int, int, unsigned int);
 
 struct Struct_ov031_02248dae {
-	unsigned char unknown_0_[22];
+	unsigned char fileName_0_[22];
 };
 
 extern Struct_ov031_02248dae gWifiSetupMenuAndConnectionListChosenButtonPaletteFileName_ov031_02248dae;
@@ -26,7 +26,7 @@ extern "C" ARM void func_ov031_022280a0(void) {
 	LoadFileToVRAM_ov031_022234d8(gWifiSetupMenuAndConnectionListMainBGPaletteFileName_ov031_0224b844, (void*)LoadToMainBGStandardPalette);
 	LoadFileToVRAM_ov031_022234d8(gWifiSetupMenuMainBGScreenDataFileName_ov031_0224b85c, (void*)LoadToMainBG2ScreenData);
 
-	int var1 = GetLocalizedPath_ov031_02223478(var0.unknown_0_);
+	int var1 = GetLocalizedPath_ov031_02223478(var0.fileName_0_);
 	int var2 = LoadFile_ov031_0223b61c(var1, 0, 4);
 	*(int*)(gWifiSetupMenuPage_ov031_02290c50 + 4) = var2;
 

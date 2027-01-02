@@ -9,7 +9,7 @@ struct Struct_020887d0;
 
 struct Struct_02000c9c_28 {
     char unknown_0_[0x3e];
-    unsigned char unknown_3e_[21];
+    unsigned char attributeSusceptibilities_3e_[21];
 };
 
 extern "C" int HasHolyImpregnable_ov000_02156c94(GameObject* combatant);
@@ -21,7 +21,7 @@ extern "C" int HasFunerealFource_02088788(struct Struct_02088788* stats);
 extern "C" int HasLifeFource_020887d0(struct Struct_020887d0* stats);
 
 static inline unsigned char* inline_ov000_02156b38(ModifiableCombatStats* arg0) {
-    return ((struct Struct_02000c9c_28*)arg0)->unknown_3e_;
+    return ((struct Struct_02000c9c_28*)arg0)->attributeSusceptibilities_3e_;
 }
 
 // USA: GetAttributeSusceptibility_ov000_02156b38

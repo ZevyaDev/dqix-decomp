@@ -14,12 +14,12 @@ extern "C" Struct_ov031_0223b4d4* gUtilityArchive_ov031_02290d24;
 namespace DuplicatePool {
     extern "C" Struct_ov031_0223b4d4* gUtilityArchive_ov031_02290d24;
 }
-extern char data_ov031_0224c564[];
+extern char gROMFilesystemRootPath_ov031_0224c564[];
 extern "C" unsigned int FreeAndClearPointer_ov031_0223cf70(void**);
 
 // USA: func_ov031_0223b4d4
 extern "C" ARM void func_ov031_0223b4d4(void) {
-    SetROMFilesystemRoot(data_ov031_0224c564);
+    SetROMFilesystemRoot(gROMFilesystemRootPath_ov031_0224c564);
     NitroHandle_ReleaseFileTables(&gUtilityArchive_ov031_02290d24->nitroHandle_88_);
     NitroHandle_Destroy(&gUtilityArchive_ov031_02290d24->nitroHandle_88_);
     NitroHandle_RemoveFromHandleList(&gUtilityArchive_ov031_02290d24->nitroHandle_88_);

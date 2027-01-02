@@ -3,14 +3,14 @@
 #include "GameState/GameState.h"
 
 #if defined(jpn)
-struct Struct_ov000_02175808_2 { char unknown_0_[0x8b8]; int unknown_950_; };
+struct Struct_ov000_02175808_2 { char unknown_0_[0x8b8]; int vocation_950_; };
 #else
-struct Struct_ov000_02175808_2 { char unknown_0_[0x950]; int unknown_950_; };
+struct Struct_ov000_02175808_2 { char unknown_0_[0x950]; int vocation_950_; };
 #endif
 #if defined(jpn)
-struct Struct_ov000_02175808_3 : GameObject { char unknown_13c_[8]; Struct_ov000_02175808_2* unknown_150_; };
+struct Struct_ov000_02175808_3 : GameObject { char unknown_13c_[8]; Struct_ov000_02175808_2* pPartyMemberData_150_; };
 #else
-struct Struct_ov000_02175808_3 : GameObject { char unknown_13c_[0x14]; Struct_ov000_02175808_2* unknown_150_; };
+struct Struct_ov000_02175808_3 : GameObject { char unknown_13c_[0x14]; Struct_ov000_02175808_2* pPartyMemberData_150_; };
 #endif
 struct TextWindowManager_0205d6a0 { int unknown_0_; };
 struct Struct_ov000_021735d0_3 {
@@ -28,7 +28,7 @@ struct Struct_ov000_021735d0_3 {
 #else
     char unknown1_18c_[0x1d60-0x18c];
 #endif
-    unsigned char unknown_1d60_[8];
+    unsigned char windowStack_1d60_[8];
     signed char windowStackTop_1d68_;
     char unknown_1d69_[4];
     unsigned char coOpActionRow_1d6d_;
@@ -59,7 +59,7 @@ extern "C" ARM void func_ov000_02175808(Struct_ov000_021735d0_3* arg0) {
     for (signed char var3 = 0; var3 < 4; ++var3) {
         Struct_ov000_02175808_3* var4 = (Struct_ov000_02175808_3*)var2->GetPartyMemberByIndex(var3);
         if (!var4) return;
-        int var5 = var4->unknown_150_->unknown_950_;
+        int var5 = var4->pPartyMemberData_150_->vocation_950_;
         if (arg0->unknown_20_ >= 0 && gVocationCoOpDeGraceActionIds_ov000_0218342a[var5] == 0x20a) continue;
         var0[var5] = 1;
     }
@@ -82,7 +82,7 @@ extern "C" ARM void func_ov000_02175808(Struct_ov000_021735d0_3* arg0) {
     CloseTextWindows_0205d6a0(&arg0->windowManager_188_, 1);
     arg0->coOpActionRow_1d6d_ = 0;
     ++arg0->windowStackTop_1d68_;
-    arg0->unknown_1d60_[arg0->windowStackTop_1d68_] = 0x17;
+    arg0->windowStack_1d60_[arg0->windowStackTop_1d68_] = 0x17;
     int var12 = GetSelectedMemberPanel_ov000_0217f8c0(arg0);
     OpenPanelMenu_ov000_02176634(arg0, var12, 0x17, gPartyMemberPanelCount_ov000_02183ff0, gBattleUIContext_ov000_02184288[1]);
     arg0->unknown_1d81_ = 0;

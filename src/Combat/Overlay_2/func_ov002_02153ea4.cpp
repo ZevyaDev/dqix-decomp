@@ -25,7 +25,7 @@ struct Struct_ov002_02153ea4_2 {
     unsigned char unknown_0_[2];
     signed char casterIndex_2_;
     unsigned char targetCount_3_;
-    signed char unknown_4_[4];
+    signed char targetIndices_4_[4];
     Struct_ov002_02153ea4 effectResults_8_[4];
     Struct_ov002_02153ea4 addedEffectResults_20_[4];
 };
@@ -49,7 +49,7 @@ extern "C" ARM int func_ov002_02153ea4(void *arg0, Struct_ov002_02153ea4_2 *arg1
     }
     for (int var5 = 0; var5 < arg1->targetCount_3_; var5++) {
         Struct_ov002_02153ea4 *var6 = &var3[var5];
-        int var7           = arg1->unknown_4_[var5];
+        int var7           = arg1->targetIndices_4_[var5];
         if (!IsInParty_02086ef0(var0, var7)) var6->unknown_4_ = 1;
         if (!ArePartyMembersInSameZone_ov002_02154a6c(arg0, var7, arg1->casterIndex_2_)) {
             var6->result_0_ = 1;

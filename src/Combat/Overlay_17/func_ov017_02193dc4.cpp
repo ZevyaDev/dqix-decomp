@@ -21,7 +21,7 @@ struct Struct_ov017_02192b48_5 {
 };
 
 struct Struct_ov017_02192b48_6 {
-    Struct_ov017_02192b48_5* unknown_0_;
+    Struct_ov017_02192b48_5* pHeader_0_;
     unsigned char unknown_4_[0x10];
     Struct_02033f6c* pTriangleAttributes_14_;
 };
@@ -134,7 +134,7 @@ extern "C" ARM int UpdateStarflightGroundAttributes_ov017_02193dc4(Struct_ov017_
                 Struct_ov017_02192b48_7* collisionResource;
                 Struct_ov017_02192b48_6* collision;
                 if (collisionEntry != NULL && (collisionResource = collisionEntry->pResource_24_) != NULL && (collision = collisionResource->pCollision_4_) != NULL) {
-                    if (collision->unknown_0_->unknown_0_ == 3) {
+                    if (collision->pHeader_0_->unknown_0_ == 3) {
                         Struct_02033f6c groundAttributes = collision->pTriangleAttributes_14_[packedTriangles.triangleAttributeIndices_920_[groundTriangleIndex]];
                         SetGroundAttributes_02033f6c(starflight, &groundAttributes);
                     }

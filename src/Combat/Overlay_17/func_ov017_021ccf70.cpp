@@ -18,7 +18,7 @@ struct Struct_ov017_021ccf70 {
 
 struct Struct_ov017_021ccf70_2 {
     Struct_ov017_021ccf70 memberIndexAndSpellCount_0_;
-    unsigned char unknown_1_[15];
+    unsigned char spellIds_1_[15];
 };
 
 struct Struct_ov017_021ccf70_3 {
@@ -37,6 +37,6 @@ extern "C" ARM void func_ov017_021ccf70(int arg0, unsigned char* arg1, GameState
 	if (!var3) return;
 
 	for (int var4 = 0; var4 < var1->spellCount_0_3_; var4++) {
-        LearnSpell_02083b60(var3, var0->unknown_1_[var4]);
+        LearnSpell_02083b60(var3, var0->spellIds_1_[var4]);
 	}
 }

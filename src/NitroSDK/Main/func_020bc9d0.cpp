@@ -33,7 +33,7 @@ struct Struct_020bc9d0_2 {
     int alarmIndex_40_;
     unsigned long unknown_44_;
     int channelCount_48_;
-    unsigned char unknown_4c_[16];
+    unsigned char channelNumbers_4c_[16];
 };
 
 extern Struct_0210fcf4 gSoundStreamChannels_0210fcf4[16];
@@ -64,7 +64,7 @@ extern "C" ARM int func_020bc9d0(Struct_020bc9d0_2* arg0, int arg1, void* arg2, 
         return 0;
 
     for (var4 = 0; var4 < arg0->channelCount_48_; var4++) {
-        var3 = arg0->unknown_4c_[var4];
+        var3 = arg0->channelNumbers_4c_[var4];
         var0 = &gSoundStreamChannels_0210fcf4[var3];
         var0->pBuffer_0_ = (unsigned char*)arg2 + arg0->channelBufferSize_28_ * var4;
         var0->volumeOffset_4_ = 0;

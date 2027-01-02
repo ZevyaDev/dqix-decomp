@@ -6278,7 +6278,7 @@ gChestSpriteViewUpVector_020e6e14 kind:data(any) addr:0x020e6e24
 gPotBarrelBoxTestScale_020e6e20 kind:data(any) addr:0x020e6e30
 gChestModelScale_020e6e2c kind:data(any) addr:0x020e6e3c
 gChestLidOffset_020e6e38 kind:data(any) addr:0x020e6e48
-data_020e6e44 kind:data(any) addr:0x020e6e54
+gCorridorTileAdjacencyTable_020e6e44 kind:data(any) addr:0x020e6e54
 gBMDJEntryVisibilityTable_020e6e53 kind:data(any) addr:0x020e6e63
 data_020e6e54 kind:data(any) addr:0x020e6e64
 data_020e6e55 kind:data(any) addr:0x020e6e65
@@ -6377,7 +6377,7 @@ gFontDefaultWidths_020e7bd8 kind:data(any) addr:0x020e7be8
 gPageNumberSeparatorText_020e7bda kind:data(any) addr:0x020e7bea
 gFontDefaultWidths_020e7bdc kind:data(any) addr:0x020e7bec
 gGenderFileNameLetters_020e7bf8 kind:data(any) addr:0x020e7c08
-data_020e7bfc kind:data(any) addr:0x020e7c0c
+gInitialPartyMemberPartObjectIndices_020e7bfc kind:data(any) addr:0x020e7c0c
 gNPCCompanionSlotAllocatorSizeTable_020e7c18 kind:data(any) addr:0x020e7c28
 gPartyMemberSlotAllocatorSizeTable_020e7c40 kind:data(any) addr:0x020e7c50
 gGestureSoundEffects_020e7c94 kind:data(any) addr:0x020e7ca4
@@ -6585,7 +6585,7 @@ gInitialVocationLevelFilePaths_020ee9cc kind:data(any) addr:0x020ee9dc
 gInflectionEndings_020ee9d8 kind:data(any) addr:0x020ee9e8
 gNounFormHandlers_020ee9f0 kind:data(any) addr:0x020eea00
 gGermanArticleTable_020eea08 kind:data(any) addr:0x020eea18
-data_020eea50 kind:data(any) addr:0x020eea60
+gGermanArticleTags_020eea50 kind:data(any) addr:0x020eea60
 gInflectionEndingIndices_020eeab0 kind:data(any) addr:0x020eeac0
 .p__sinit_020e5920 kind:data(word) addr:0x020eeb28
 .p__sinit_020e59c8 kind:data(word) addr:0x020eeb2c
@@ -6965,7 +6965,7 @@ gSmallFontName_020f0079 kind:data(any) addr:0x020f0079
 gLargeFontName_020f007c kind:data(any) addr:0x020f007c
 gTopMenuSpritePath_020f007f kind:data(any) addr:0x020f007f
 gTopMenuSpriteFileName_020f0093 kind:data(any) addr:0x020f0093
-data_020f00a3 kind:data(any) addr:0x020f00a3
+gTimeTag_020f00a3 kind:data(any) addr:0x020f00a3
 gMessageWindowRectTag_020f00a9 kind:data(any) addr:0x020f00a9
 data_020f00b0 kind:data(any) addr:0x020f00b0
 gCenterTextTag_020f00b6 kind:data(any) addr:0x020f00b6
@@ -7064,7 +7064,7 @@ gArchiveMountName_020f04b4 kind:data(any) addr:0x020f04b4
 gBeffExtension_020f04b8 kind:data(any) addr:0x020f04b8
 @stringBase0 kind:data(any) addr:0x020f0504 local
 gDecimalFormat_020f0518 kind:data(any) addr:0x020f0518
-data_020f051c kind:data(any) addr:0x020f051c
+gZoneSettingScriptOpcodes_020f051c kind:data(any) addr:0x020f051c
 gNonBattleSoundEffectPath_020f057c kind:data(any) addr:0x020f057c
 gBattleSoundEffectPath_020f0594 kind:data(any) addr:0x020f0594
 gTimeOfDayDurations_020f05ac kind:data(any) addr:0x020f05ac
@@ -7240,7 +7240,7 @@ gShopScriptOpcodes_020f0ca0 kind:data(any) addr:0x020f0ca0
 gStringListScriptOpcodes_020f0cc8 kind:data(any) addr:0x020f0cc8
 gStringFormat_020f0cf0 kind:data(any) addr:0x020f0cf0
 gPartyMemberAnimationNameFormat_020f0cf4 kind:data(any) addr:0x020f0cf4
-data_020f0cff kind:data(any) addr:0x020f0cff
+gAnimationNameLetterFormat_020f0cff kind:data(any) addr:0x020f0cff
 gCharacterTextureExtension_020f0d04 kind:data(any) addr:0x020f0d04
 gCharacterPartFileNameFormat_020f0d0a kind:data(any) addr:0x020f0d0a
 gTimeOfDayDurations_020f0d1c kind:data(any) addr:0x020f0d1c
@@ -7489,11 +7489,11 @@ gNPCCompanionTableScriptOpcodes_020f22d0 kind:data(any) addr:0x020f22d0
 gNPCCompanionTablePath_020f22e0 kind:data(any) addr:0x020f22e0
 data_020f22f4 kind:data(any) addr:0x020f22f4
 gClockSeededSequenceNumber_020f2304 kind:data(any) addr:0x020f2304
-data_020f2308 kind:data(any) addr:0x020f2308
+gBattleQuestMessageScriptOpcodes_020f2308 kind:data(any) addr:0x020f2308
 gStringFormat_020f2330 kind:data(any) addr:0x020f2330
 gTreasureMapMenuFileName_020f2334 kind:data(any) addr:0x020f2334
 gAttributesMenuFileName_020f233d kind:data(any) addr:0x020f233d
-data_020f2348 kind:data(any) addr:0x020f2348
+gTimedMessageFormat_020f2348 kind:data(any) addr:0x020f2348
 gTreasureMapTutorialStringPath_020f235c kind:data(any) addr:0x020f235c
 gTreasureMapTutorialStringFileName_020f2371 kind:data(any) addr:0x020f2371
 data_020f2384 kind:data(any) addr:0x020f2384

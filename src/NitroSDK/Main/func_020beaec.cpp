@@ -10,7 +10,7 @@ extern "C" void func_020bf1a0(void* arg0);
 
 struct Struct_020beaec {
     unsigned char playerChannelCount_0_;
-    unsigned char unknown_1_[16];
+    unsigned char channelNumbers_1_[16];
     unsigned char unknown_11_[7];
 };
 
@@ -18,7 +18,7 @@ struct Struct_02110a4c_2 {
     char unknown_0_[0x124];
     unsigned char playerChannelCount_124_;
     unsigned char unknown_125_;
-    unsigned char unknown_126_[6];
+    unsigned char channelNumbers_126_[6];
     void* unknown_12c_;
     unsigned int bufferSize_130_;
     char unknown_134_[0x174 - 0x134];
@@ -45,7 +45,7 @@ extern "C" ARM int func_020beaec(struct Struct_020bbf84_2* arg0)
 
         var2->playerChannelCount_124_ = var1->playerChannelCount_0_;
         for (var5 = 0; var5 < var1->playerChannelCount_0_; var5++) {
-            var2->unknown_126_[var5] = var1->unknown_1_[var5];
+            var2->channelNumbers_126_[var5] = var1->channelNumbers_1_[var5];
         }
 
         if (arg0 != NULL) {

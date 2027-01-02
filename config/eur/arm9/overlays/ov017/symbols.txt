@@ -1341,7 +1341,7 @@ data_ov017_021d7358 kind:data(any) addr:0x021d7358
 gTitleMenuFileName_ov017_021d736c kind:data(any) addr:0x021d736c
 gUploadMenuFileName_ov017_021d7378 kind:data(any) addr:0x021d7378
 gMiniMedalEffectPath_ov017_021d7383 kind:data(any) addr:0x021d7383
-data_ov017_021d739f kind:data(any) addr:0x021d739f
+gMiniMedalEffectAnimationName_ov017_021d739f kind:data(any) addr:0x021d739f
 gStandAnimationName_ov017_021d73a4 kind:data(any) addr:0x021d73a4
 gTimeOfDayDurations_ov017_021d73d8 kind:data(any) addr:0x021d73d8
 gTimeOfDayDurations_ov017_021d73e8 kind:data(any) addr:0x021d73e8
@@ -1467,7 +1467,7 @@ gBattleEncounterScriptPath_ov017_021d7b71 kind:data(any) addr:0x021d7b71
 gMonsterPaddingSizeTablePath_ov017_021d7b85 kind:data(any) addr:0x021d7b85
 gMonsterDataPath_ov017_021d7b9b kind:data(any) addr:0x021d7b9b
 gMonsterDataFileName_ov017_021d7bb1 kind:data(any) addr:0x021d7bb1
-data_ov017_021d7bc3 kind:data(any) addr:0x021d7bc3
+gFieldMonsterDataScriptPath_ov017_021d7bc3 kind:data(any) addr:0x021d7bc3
 gMonsterBattleDataOverridesPath_ov017_021d7bdc kind:data(any) addr:0x021d7bdc
 gItemSpritePathFormat_ov017_021d7bf8 kind:data(any) addr:0x021d7bf8
 gEventBattleDataPath_ov017_021d7c10 kind:data(any) addr:0x021d7c10

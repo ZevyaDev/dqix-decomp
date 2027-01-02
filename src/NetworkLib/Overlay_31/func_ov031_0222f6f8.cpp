@@ -21,7 +21,7 @@ struct Struct_ov031_0222f6f8 {
 };
 
 extern struct Struct_ov031_02290ca0_8 gConnectionSettingsPage_ov031_02290ca0;
-extern int data_ov031_0224bb64;
+extern int gWifiSetupMainObjPaletteFileName_ov031_0224bb64;
 extern void* data_ov031_02290ca8;
 
 extern "C" int IsBrightnessFadeActive_ov031_0223c054(int);
@@ -86,7 +86,7 @@ extern "C" ARM void CloseConnectionSettingsPage_ov031_0222f6f8(void) {
         paletteIndex++;
     } while (paletteIndex < 2);
 
-    LoadFileToVRAM_ov031_022234d8((int)&data_ov031_0224bb64, LoadToMainObjStandardPalette);
+    LoadFileToVRAM_ov031_022234d8((int)&gWifiSetupMainObjPaletteFileName_ov031_0224bb64, LoadToMainObjStandardPalette);
 
     HideScreenLayers_ov031_0223cbbc(1, 1);
     HideScreenLayers_ov031_0223cbbc(0, 0x1d);

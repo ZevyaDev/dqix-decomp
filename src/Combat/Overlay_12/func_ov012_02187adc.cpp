@@ -42,7 +42,7 @@ struct Struct_ov012_02187adc
 {
 #if defined(jpn)
     char unknown1_0_[0x90];
-    char unknown_ac_[0x1340 - 0x90];
+    char windowManager_ac_[0x1340 - 0x90];
     unsigned char step_1370_;
     unsigned char activeWindowId_1371_;
     char unknown_1342_[0x1368 - 0x1342];
@@ -55,7 +55,7 @@ struct Struct_ov012_02187adc
     char unknown_1374_[0x1454 - 0x1374];
 #else
     char unknown_0_[0xac];
-    char unknown_ac_[0x1370 - 0xac];
+    char windowManager_ac_[0x1370 - 0xac];
     unsigned char step_1370_;
     unsigned char activeWindowId_1371_;
     char unknown_1372_[0x13a0 - 0x1372];
@@ -74,7 +74,7 @@ struct Struct_ov012_02187adc
 
 struct Struct_ov012_0218af9e
 {
-    unsigned char unknown_0_[12];
+    unsigned char dayCounts_0_[12];
 };
 
 struct TextWindowManager_0205d6a0;
@@ -143,7 +143,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
         UpdateBirthDateArrowFlags_ov023_021e61f4(arg0);
         Struct_ov012_0218af9e var3 = gMonthDayCounts_ov012_0218af9e;
         if (arg0->birthYear_13fc_ % 4 == 0)
-            var3.unknown_0_[1] = 29;
+            var3.dayCounts_0_[1] = 29;
         if (g_keyManager.TestKeysPressed(0x80) || arg0->unknown_13a9_ <= -3)
         {
             if (arg0->enabledArrowFlags_13ab_ & 8)
@@ -152,7 +152,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
                 arg0->birthMonth_13fe_--;
                 arg0->pressedArrowIndex_13a8_ = 3;
                 arg0->unknown_13aa_ = 1;
-                signed char var4 = var3.unknown_0_[arg0->birthMonth_13fe_ - 1];
+                signed char var4 = var3.dayCounts_0_[arg0->birthMonth_13fe_ - 1];
                 if (arg0->birthDay_13ff_ > var4)
                 {
                     arg0->birthDay_13ff_ = var4;
@@ -173,7 +173,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
                 arg0->birthMonth_13fe_++;
                 arg0->pressedArrowIndex_13a8_ = 2;
                 arg0->unknown_13aa_ = 1;
-                signed char var5 = var3.unknown_0_[arg0->birthMonth_13fe_ - 1];
+                signed char var5 = var3.dayCounts_0_[arg0->birthMonth_13fe_ - 1];
                 if (arg0->birthDay_13ff_ > var5)
                 {
                     arg0->birthDay_13ff_ = var5;
@@ -187,11 +187,11 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
             arg0->unknown_13a9_ = 0;
         }
 #if defined(jpn)
-        else if (g_keyManager.TestKeysPressed(0x10) || IsTextWindowTouched_0205df38(arg0->unknown_ac_, 9))
+        else if (g_keyManager.TestKeysPressed(0x10) || IsTextWindowTouched_0205df38(arg0->windowManager_ac_, 9))
         {
             func_ov023_021e65e8(arg0);
 #else
-        else if (g_keyManager.TestKeysPressed(0x20) || IsTextWindowTouched_0205df38(arg0->unknown_ac_, 9))
+        else if (g_keyManager.TestKeysPressed(0x20) || IsTextWindowTouched_0205df38(arg0->windowManager_ac_, 9))
         {
             SetActiveBirthDateWindow_ov023_021e6378(arg0, 9, 1, 1, 0);
 #endif
@@ -200,12 +200,12 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
             RebuildProfileWindowText_ov012_02185bf0(arg0, 8, 1);
         }
 #if defined(jpn)
-        else if (g_keyManager.TestKeysPressed(0x20) || IsTextWindowTouched_0205df38(arg0->unknown_ac_, 7))
+        else if (g_keyManager.TestKeysPressed(0x20) || IsTextWindowTouched_0205df38(arg0->windowManager_ac_, 7))
         {
             GameState::GetInstance();
             func_ov023_021e655c(arg0);
 #else
-        else if (g_keyManager.TestKeysPressed(0x10) || IsTextWindowTouched_0205df38(arg0->unknown_ac_, 7))
+        else if (g_keyManager.TestKeysPressed(0x10) || IsTextWindowTouched_0205df38(arg0->windowManager_ac_, 7))
         {
             GameState::GetInstance();
             SetActiveBirthDateWindow_ov023_021e6378(arg0, 7, 0, 1, 1);
@@ -214,7 +214,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
             var1 = 0;
             RebuildProfileWindowText_ov012_02185bf0(arg0, 8, 1);
         }
-        else if (IsTextWindowTouched_0205df38(arg0->unknown_ac_, 8))
+        else if (IsTextWindowTouched_0205df38(arg0->windowManager_ac_, 8))
         {
             var1 = 0;
         }
@@ -225,7 +225,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
         }
 
         int var6 = 0;
-        if (IsProfileMenuConfirmPressed_ov023_021e6de4(arg0) || IsTextWindowTouched_0205df38(arg0->unknown_ac_, 0x10))
+        if (IsProfileMenuConfirmPressed_ov023_021e6de4(arg0) || IsTextWindowTouched_0205df38(arg0->windowManager_ac_, 0x10))
         {
             GameState* var7 = GameState::GetInstance();
             Struct_ov012_02187adc_2* var8 = inline_ov012_02187adc(var7);
@@ -250,7 +250,7 @@ extern "C" ARM void func_ov012_02187adc(Struct_ov012_02187adc* arg0)
         }
         if (var6)
         {
-            CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->unknown_ac_, 1);
+            CloseTextWindows_0205d6a0((TextWindowManager_0205d6a0*)arg0->windowManager_ac_, 1);
             arg0->step_1370_++;
             return;
         }

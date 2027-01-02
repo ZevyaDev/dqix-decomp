@@ -49,7 +49,7 @@ struct PattyMember_0201099c_20 {
     unsigned char unknown_11a_[36];
     unsigned char unknown_13e_;
     unsigned char presetIndex_13f_0_ : 3;
-    unsigned char unknown_13f_3_ : 5;
+    unsigned char tactic_13f_3_ : 5;
     unsigned char name_140_[12];
     Struct_02086f24_3 stats_14c_[4];
     unsigned int defense_15c_0_ : 10;

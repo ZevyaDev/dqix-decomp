@@ -20,7 +20,7 @@ struct Struct_ov000_0217e558_3 { unsigned char unknown_0_[0xf78]; signed char me
 struct Struct_ov000_0217e558_4 { int unknown_0_; unsigned int id_4_0_ : 12; unsigned int unknown_5_4_ : 20; unsigned int unknown_8_; };
 struct Struct_ov000_0217e558_5 {
     unsigned char unknown_0_[0x10];
-    signed char unknown_10_[8];
+    signed char windowStack_10_[8];
     signed char windowStackTop_18_;
     unsigned char unknown_19_[4];
     signed char enemyTargetSlot_1d_;
@@ -48,7 +48,7 @@ struct Struct_ov000_0217e558 {
 #else
     unsigned char unknown1_957_[0x1d60 - 0x957];
 #endif
-    signed char unknown_1d60_[8];
+    signed char windowStack_1d60_[8];
     signed char windowStackTop_1d68_;
     unsigned char unknown_1d69_[4];
     signed char coOpActionRow_1d6d_;
@@ -96,7 +96,7 @@ extern "C" ARM void func_ov000_0217e558(Struct_ov000_0217e558* arg0, int arg1, i
     PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
     if ((unsigned short)arg0->actionIds_10_[arg0->coOpActionRow_1d6d_] == 0) {
         arg0->windowStackTop_1d68_++;
-        arg0->unknown_1d60_[arg0->windowStackTop_1d68_] = 100;
+        arg0->windowStack_1d60_[arg0->windowStackTop_1d68_] = 100;
         Struct_ov000_0217e558_3* var2 = (Struct_ov000_0217e558_3*)GetParty_02010828(var0);
         unsigned char var3 = var2->memberCount_f7c_;
         for (unsigned char var4 = 0; var4 < var3; var4++) {
@@ -105,7 +105,7 @@ extern "C" ARM void func_ov000_0217e558(Struct_ov000_0217e558* arg0, int arg1, i
                 var5->inline_ov000_0217e558_3(var5->inline_ov000_0217e558());
                 var5->actionId_26_ = 0;
                 var5->inline_ov000_0217e558_4(var5->inline_ov000_0217e558_2());
-                var5->unknown_10_[var5->windowStackTop_18_] = 100;
+                var5->windowStack_10_[var5->windowStackTop_18_] = 100;
                 RefreshPartyMemberPanelCommandText_ov000_02170db0(var5);
             }
         }
@@ -119,10 +119,10 @@ extern "C" ARM void func_ov000_0217e558(Struct_ov000_0217e558* arg0, int arg1, i
         Struct_ov000_0217e558_3* var9 = (Struct_ov000_0217e558_3*)GetParty_02010828(var8);
         Struct_ov000_0217e558_5* var10 = FindPartyMemberPanel_ov000_02161318(arg0, GetProtagonistObjectIndex_020100a8(var8));
         if (!var10) return;
-        switch (arg0->unknown_1d60_[arg0->windowStackTop_1d68_]) {
-        case 14: arg0->unknown_1d60_[arg0->windowStackTop_1d68_] = 25; arg0->unknown_1d79_ = 0; break;
+        switch (arg0->windowStack_1d60_[arg0->windowStackTop_1d68_]) {
+        case 14: arg0->windowStack_1d60_[arg0->windowStackTop_1d68_] = 25; arg0->unknown_1d79_ = 0; break;
         case 18:
-        case 19: arg0->unknown_1d60_[arg0->windowStackTop_1d68_] = 100; break;
+        case 19: arg0->windowStack_1d60_[arg0->windowStackTop_1d68_] = 100; break;
         }
         signed char var11 = -1;
         int var12 = var11;
@@ -136,12 +136,12 @@ extern "C" ARM void func_ov000_0217e558(Struct_ov000_0217e558* arg0, int arg1, i
                 var16->enemyTargetSlot_1d_ = var11;
                 var16->actionId_26_ = var7->id_4_0_;
                 var16->targetMemberIndex_2e_ = var12;
-                var16->unknown_10_[var16->windowStackTop_18_] = arg0->unknown_1d60_[arg0->windowStackTop_1d68_];
+                var16->windowStack_10_[var16->windowStackTop_18_] = arg0->windowStack_1d60_[arg0->windowStackTop_1d68_];
                 RefreshPartyMemberPanelCommandText_ov000_02170db0(var16);
             }
         }
     }
-    if (arg0->unknown_1d60_[arg0->windowStackTop_1d68_] != 25) return;
+    if (arg0->windowStack_1d60_[arg0->windowStackTop_1d68_] != 25) return;
     RebuildBattleMenuWindowText_ov000_02176e3c(arg0, 0, 23, G02184294(1), G02184294(0), 1);
     arg0->selectedEnemyIndex_1c_ = 0;
     int var17 = GetSelectedMemberPanel_ov000_0217f8c0((Struct_ov000_021735d0_3*)arg0);

@@ -21,20 +21,20 @@ struct Struct_020d39dc_3 {
 
 struct Struct_020d3cf0 {
     struct Struct_020d39dc_3 companionRecords_0_[5];
-    int unknown_b4_;
+    int companionCount_b4_;
 };
 
 // USA: func_020d3cf0
 extern "C" ARM void func_020d3cf0(struct Struct_020d3cf0* arg0, struct Struct_020d39dc_3* arg1) {
-    int var0 = arg0->unknown_b4_;
+    int var0 = arg0->companionCount_b4_;
     struct Struct_020d39dc_3* var1;
     if (var0 >= 5) return;
 #if defined(jpn)
-    arg0->unknown_b4_ = var0 + 1;
+    arg0->companionCount_b4_ = var0 + 1;
     var1 = &arg0->companionRecords_0_[var0];
 #else
     var1 = &arg0->companionRecords_0_[var0];
-    arg0->unknown_b4_ = var0 + 1;
+    arg0->companionCount_b4_ = var0 + 1;
 #endif
     var1->unknown_0_ = arg1->unknown_0_;
     var1->unknown_10_ = arg1->unknown_10_;

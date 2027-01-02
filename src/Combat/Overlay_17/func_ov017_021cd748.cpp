@@ -50,11 +50,11 @@ struct Struct_ov017_021cd748_7 {
     char unknown_180_[0x48];
 };
 #if defined(jpn)
-struct Struct_ov017_021cd748 { unsigned short unknown_0_; char unknown_2_[0x2814]; unsigned short endedEventId_27d6_; };
+struct Struct_ov017_021cd748 { unsigned short currentZoneID_0_; char unknown_2_[0x2814]; unsigned short endedEventId_27d6_; };
 #else
-struct Struct_ov017_021cd748 { unsigned short unknown_0_; char unknown_2_[0x27d4]; unsigned short endedEventId_27d6_; };
+struct Struct_ov017_021cd748 { unsigned short currentZoneID_0_; char unknown_2_[0x27d4]; unsigned short endedEventId_27d6_; };
 #endif
-struct Struct_ov017_021cd748_2 { unsigned short unknown_0_; };
+struct Struct_ov017_021cd748_2 { unsigned short zoneId_0_; };
 struct Struct_ov017_021cd748_3 { char unknown_0_[3]; unsigned char unknown_3_; };
 #if defined(jpn)
 struct Struct_ov017_021cd748_4 { char unknown_0_[0x5a4c]; unsigned char unknown_5cac_; };
@@ -92,7 +92,7 @@ extern "C" ARM void func_ov017_021cd748(int arg0, Struct_ov017_021cd748_6* arg1,
     var2 = (Struct_ov017_021cd748_7*)arg3->unknown_ptr_array_371c[6];
     func_0205ec34();
     Struct_ov017_021cd748* var5 = GetZone3D_02012fe4();
-    var3 = var5->unknown_0_;
+    var3 = var5->currentZoneID_0_;
     if ((IsLocalWirelessGuest_0202c540(arg4) && arg0 == 0) || arg1->unknown_e_) {
         if (arg1->unknown_f_ >= 0 && arg1->unknown_f_ != GetOwnProtagonistObjectIndex_0202c1a4(arg4)) return;
         if (((Struct_ov017_021cd748_4*)var1)->unknown_5cac_) return;
@@ -100,7 +100,7 @@ extern "C" ARM void func_ov017_021cd748(int arg0, Struct_ov017_021cd748_6* arg1,
         if (var3 == arg1->unknown_4_) var0 = 1;
         if (var3 == arg1->unknown_a_) var0 = 1;
         if (!var0 && ((Struct_ov017_021cd748_3*)arg3->unknown_ptr_array_36fc[4])->unknown_3_) {
-            unsigned short var6 = ((Struct_ov017_021cd748_2*)GetZoneEntry_0200fd0c(arg2))->unknown_0_;
+            unsigned short var6 = ((Struct_ov017_021cd748_2*)GetZoneEntry_0200fd0c(arg2))->zoneId_0_;
             if (var6 == arg1->unknown_4_) var0 = 1;
             if (var6 == arg1->unknown_a_) var0 = 1;
         }

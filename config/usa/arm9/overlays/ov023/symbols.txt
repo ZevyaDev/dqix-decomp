@@ -987,7 +987,7 @@ gStringListMenuObjectStateMethods_ov023_021fea0c kind:data(any) addr:0x021fea0c
 data_ov023_021fea0c_dup kind:data(any) addr:0x021fea0c
 gStringListMenuObjectVtable_ov023_021fea34 kind:data(any) addr:0x021fea34 ambiguous
 gDataPathPrefix_ov023_021feb30 kind:data(any) addr:0x021feb30
-data_ov023_021feb40 kind:data(any) addr:0x021feb40 ambiguous
+gSpriteSetMenuObjectVtable_ov023_021feb40 kind:data(any) addr:0x021feb40 ambiguous
 gDataPathFormat_ov023_021fec3c kind:data(any) addr:0x021fec3c
 gNCERExtension_ov023_021fec44 kind:data(any) addr:0x021fec44
 gNCGRExtension_ov023_021fec49 kind:data(any) addr:0x021fec49

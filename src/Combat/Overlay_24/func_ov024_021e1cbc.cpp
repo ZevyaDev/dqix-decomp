@@ -3,7 +3,7 @@
 #include "GameState/GameState.h"
 
 struct Struct_02070b6c_3;
-struct Struct_ov024_021e1cbc_4 { char unknown_0_[8]; void* unknown_8_; };
+struct Struct_ov024_021e1cbc_4 { char unknown_0_[8]; void* rewardExp_8_; };
 extern "C" Struct_ov024_021e1cbc_4* FindMonsterBattleData_02070fd0(Struct_02070b6c_3* table, int monsterId);
 extern "C" void* GetNextActionResult_ov000_0215e958(void* battle);
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, int flags, int isCriticalHit, int arg6);
@@ -16,7 +16,7 @@ struct Struct_ov024_021e1cbc_5 {
 };
 struct Struct_ov024_021e1cbc_6 { char unknown_0_[0x20]; Struct_ov024_021e1cbc_5 messageIds_20_; Struct_ov024_021e1cbc_5 resultMessageIds_24_; };
 
-struct Struct_ov024_021e1cbc_7 { unsigned short unknown_0_; char unknown_2_[0x18 - 2]; };
+struct Struct_ov024_021e1cbc_7 { unsigned short monsterId_0_; char unknown_2_[0x18 - 2]; };
 struct Struct_ov024_021e1cbc_8 { unsigned char unknown_0_0_ : 4; unsigned char enemyGroupCount_0_4_ : 2; unsigned char unknown_0_6_ : 2; };
 struct Struct_ov024_021e1cbc_9 {
     char unknown_0_[0x81b1];
@@ -46,8 +46,8 @@ extern "C" ARM void* func_ov024_021e1cbc(Struct_ov024_021e1cbc_3* arg0, int arg1
 	int var1 = 0;
 	char* var2 = arg0->pBattle_10_->pBattleSetup_8e18_;
 	for (int var3 = 0; var3 < arg0->pBattle_10_->encounterCounts_81b1_.enemyGroupCount_0_4_; var3++) {
-		Struct_ov024_021e1cbc_4* var4 = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(var2 + 0x684), arg0->pBattle_10_->enemyGroups_81b4_[var3].unknown_0_);
-		if (var4 && var4->unknown_8_) var1 = 1;
+		Struct_ov024_021e1cbc_4* var4 = FindMonsterBattleData_02070fd0((Struct_02070b6c_3*)(var2 + 0x684), arg0->pBattle_10_->enemyGroups_81b4_[var3].monsterId_0_);
+		if (var4 && var4->rewardExp_8_) var1 = 1;
 	}
 	if (!var1) {
 		arg0->pCurrentAction_4_->enemyMessageId_1c_ = 0x1f;

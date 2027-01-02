@@ -80,7 +80,7 @@ struct Struct_ov026_021de6dc { int unknown_0_[3]; };
 struct Struct_ov026_021d8ba0_2 { int x_0_, z_4_; };
 struct Struct_020e6e88 { char unknown_0_[0x80]; };
 struct Struct_ov026_021d8ba0_3 {
-    char unknown_0_[8][3];
+    char boneNameTexts_0_[8][3];
     int loadTaskId_18_;
 #if defined(jpn)
     const char* unknown_1c_[4];
@@ -100,7 +100,7 @@ inline Struct_ov026_021d8ba0_3& inline_ov026_021d8ba0_2() {
 #else
         {"f4", "f3", "f1", "f2", "b4", "b1", "b2", "b3"},
         -1,
-        {s.unknown_0_[2], s.unknown_0_[3], s.unknown_0_[1], s.unknown_0_[0], s.unknown_0_[5], s.unknown_0_[6], s.unknown_0_[7], s.unknown_0_[4]},
+        {s.boneNameTexts_0_[2], s.boneNameTexts_0_[3], s.boneNameTexts_0_[1], s.boneNameTexts_0_[0], s.boneNameTexts_0_[5], s.boneNameTexts_0_[6], s.boneNameTexts_0_[7], s.boneNameTexts_0_[4]},
 #endif
     };
     return s;

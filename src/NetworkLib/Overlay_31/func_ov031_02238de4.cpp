@@ -15,7 +15,7 @@ struct Struct_ov031_02238de4_2 {
 
 struct Struct_ov031_02238de4_3 {
 	struct Struct_ov031_02238de4_2 unknown_0_;
-	unsigned char unknown_16_[6];
+	unsigned char macAddress_16_[6];
 	unsigned short childId_1c_;
 };
 
@@ -43,7 +43,7 @@ struct Struct_ov031_02238de4_6 {
 	unsigned short unknown_4_;
 	unsigned short unknown_6_;
 	unsigned short unknown_8_;
-	unsigned char unknown_a_[6];
+	unsigned char macAddress_a_[6];
 };
 
 struct Struct_ov031_02238de4 {
@@ -81,8 +81,8 @@ extern "C" ARM void func_ov031_02238de4(unsigned short arg0, unsigned int arg1, 
 		}
 		{
 			int var2 = (arg0 - 1) * sizeof(struct Struct_ov031_02238de4_3);
-			const unsigned char* var3 = ((struct Struct_ov031_02238de4_6*)arg2)->unknown_a_;
-			unsigned char* var4 = sChildInfo[0].unknown_16_ + var2;
+			const unsigned char* var3 = ((struct Struct_ov031_02238de4_6*)arg2)->macAddress_a_;
+			unsigned char* var4 = sChildInfo[0].macAddress_16_ + var2;
 			*var4 = *var3;
 			*(var4 + 1) = *(var3 + 1);
 			*(var4 + 2) = *(var3 + 2);

@@ -12,13 +12,13 @@ struct Struct_ov031_0224e6a0_2 {
 extern Struct_ov031_0224e6a0_2 gConnectionSettingsStorage_ov031_0224e6a0;
 
 struct Struct_ov031_0221b0ac {
-	unsigned char unknown_0_[0xfe];
+	unsigned char settingsBytes_0_[0xfe];
 	unsigned short checksum_fe_;
 };
 
 struct Struct_ov031_0221b0ac_2 {
 	Struct_ov031_0221b0ac savedSettings_0_[4];
-	unsigned char unknown_400_[0x100];
+	unsigned char readbackBuffer_400_[0x100];
 	unsigned short checksumTable_500_[0x100];
 };
 
@@ -31,10 +31,10 @@ extern "C" ARM int func_ov031_0221b0ac(int arg0) {
 	for (var1 = 0; var1 < 4; var1++) {
 		Struct_ov031_0221b0ac* var3 = &var0->savedSettings_0_[var1];
 		int var4 = var2 + var1 * 0x100;
-		var0->savedSettings_0_[var1].checksum_fe_ = func_020d1cc8(var0->checksumTable_500_, var3->unknown_0_, 0xfe);
+		var0->savedSettings_0_[var1].checksum_fe_ = func_020d1cc8(var0->checksumTable_500_, var3->settingsBytes_0_, 0xfe);
 		do {
 			WriteNVRAM_ov031_0221b780(var4, 0x100, (int)var3);
-		} while (VerifyNVRAMBlock_ov031_0221b7fc((int)var3, var4, 0x100, (int)var0->unknown_400_) == 0);
+		} while (VerifyNVRAMBlock_ov031_0221b7fc((int)var3, var4, 0x100, (int)var0->readbackBuffer_400_) == 0);
 	}
 
 	return DisableNVRAMWrites_ov031_0221b848() != 0;

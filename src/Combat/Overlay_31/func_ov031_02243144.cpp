@@ -4,7 +4,7 @@
 #include "std_library_functions.h"
 
 struct Struct_ov031_02243144_2 { unsigned char unknown_0_[6]; unsigned char unknown_6_; unsigned char unknown_7_; };
-struct Struct_ov031_02243144 { int unknown_0_; unsigned char unknown_4_[6]; };
+struct Struct_ov031_02243144 { int unknown_0_; unsigned char address_4_[6]; };
 #if defined(jpn)
 struct Struct_ov031_02291e04 {
     unsigned char unknown_0_; unsigned char unknown_6_; unsigned char unknown_2_; unsigned char unknown_3_;
@@ -27,7 +27,7 @@ extern "C" ARM int func_ov031_02243144(Script::Parameter* arg0) {
     arg0++->ToInt();
     unsigned char var0[6];
     for(int var1=0;var1<6;++var1) var0[var1]=(arg0++)->ToInt();
-    if(!memcmp(var0, data_ov031_02291e04.unknown_18_->unknown_4_, 6)) {
+    if(!memcmp(var0, data_ov031_02291e04.unknown_18_->address_4_, 6)) {
         data_ov031_02291e04.unknown_6_=1;
         int var2=-1;
         int var3=-1;

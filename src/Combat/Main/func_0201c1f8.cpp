@@ -5,7 +5,7 @@ struct Struct_0201c1f8;
 struct Struct_0201c1f8_2 {
     unsigned short zoneId_0_, zoneGroupId_2_;
     unsigned char groupIndex_4_;
-    char unknown_5_[8], unknown_d_[28];
+    char mapShortName_5_[8], mapName_d_[28];
     unsigned char zoneType_29_0_ : 3;
     unsigned char unknown_29_3_ : 1;
     unsigned char unknown_29_4_ : 1;
@@ -33,7 +33,7 @@ extern "C" ARM int func_0201c1f8(Script::Parameter* arg0) {
     int var1 = 0;
     var0.zoneId_0_ = 0;
     var0.zoneGroupId_2_ = 0;
-    var0.unknown_5_[0] = 0;
+    var0.mapShortName_5_[0] = 0;
     var0.groupIndex_4_ = 0;
     var0.zoneType_29_0_ = 0;
     var0.unknown_29_4_ = 1;
@@ -56,12 +56,12 @@ extern "C" ARM int func_0201c1f8(Script::Parameter* arg0) {
     if (var4 == NULL) {
         var1 = 0;
     } else {
-        memcpy(var0.unknown_5_, var3, sizeof(var0.unknown_5_));
-        var0.unknown_5_[7] = 0;
-        memcpy(var0.unknown_d_, var4, sizeof(var0.unknown_d_));
+        memcpy(var0.mapShortName_5_, var3, sizeof(var0.mapShortName_5_));
+        var0.mapShortName_5_[7] = 0;
+        memcpy(var0.mapName_d_, var4, sizeof(var0.mapName_d_));
         Struct_020fdc14_2* var5 = &gMapListScriptContext_020fdc14;
         Struct_0201c1f8* var6 = var5->unknown_8_;
-        var0.unknown_d_[27] = 0;
+        var0.mapName_d_[27] = 0;
         AddMapListRecord_0201c4d4(var6, &var0);
         var1 = 1;
     }

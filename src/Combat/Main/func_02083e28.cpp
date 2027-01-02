@@ -54,7 +54,7 @@ struct ItemData_0208358c_2 {
 struct Struct_02083e28_11 {
     char unknown_0_[0x14];
     struct Struct_02083e28_8 attributeSusceptibilityModifiers_14_[5];
-    short unknown_28_;
+    short itemId_28_;
     char unknown_2a_[2];
 };
 
@@ -303,7 +303,7 @@ extern "C" ARM void CalculatePartyMemberStats_02083e28(struct PartyMemberData_02
         }
         for (int i = 0; i < 8; i++) {
             struct Struct_02083e28_11* var38 = &memberData->unknown_2f4_[i];
-            if (var38->unknown_28_ > 0) {
+            if (var38->itemId_28_ > 0) {
                 var35[0] += var38->attributeSusceptibilityModifiers_14_[0].unknown_0_0_;
                 var35[1] += var38->attributeSusceptibilityModifiers_14_[0].unknown_1_0_;
                 var35[2] += var38->attributeSusceptibilityModifiers_14_[0].unknown_2_0_;

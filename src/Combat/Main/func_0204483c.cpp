@@ -13,7 +13,7 @@ extern "C" ARM int StringStartsWithIgnoreCase_020d85dc(const char* arg0, const c
 extern "C" ARM int ParseDecimal_02005a94(const char* string);
 extern "C" ARM void QueueMessageWaitTime_020457e8(struct Struct_0204483c_2* messageWindow, int waitTime);
 
-extern char data_020f00a3[];
+extern char gTimeTag_020f00a3[];
 
 enum Enum_0204483c { Enum_0204483c_65281 = 0xff01, Enum_0204483c_65304 = 0xff18, Enum_0204483c_65306 = 0xff1a };
 
@@ -50,7 +50,7 @@ extern "C" ARM void func_0204483c(struct Struct_0204483c_2* arg0, const char* ar
                 break;
             }
             const char* var6 = var0 + 1;
-            if (StringStartsWithIgnoreCase_020d85dc(arg1 + 1, data_020f00a3)) {
+            if (StringStartsWithIgnoreCase_020d85dc(arg1 + 1, gTimeTag_020f00a3)) {
                 int var7 = ParseDecimal_02005a94(arg1 + 6);
                 if (var7 < 0) {
                     var7 = 0;

@@ -21,12 +21,12 @@ struct Struct_ov001_02160da8 {
 };
 struct Struct_ov001_02160da8_2 {
     #if defined(jpn)
-    char unknown_0_[0xcc]; Struct_ov001_02160da8* unknown_d0_;
+    char unknown_0_[0xcc]; Struct_ov001_02160da8* pActorEntries_d0_;
 #else
-    char unknown1_0_[0xd0]; Struct_ov001_02160da8* unknown_d0_;
+    char unknown1_0_[0xd0]; Struct_ov001_02160da8* pActorEntries_d0_;
 #endif
     char unknown_d4_[0xf8 - 0xd4]; unsigned int unknown_f8_0_ : 27; unsigned int unknown_fb_3_ : 5;
-    char unknown_fc_[0x116 - 0xfc]; signed char unknown_116_;
+    char unknown_fc_[0x116 - 0xfc]; signed char starterMemberIndex_116_;
 };
 struct PartyMember_0205faf4_11;
 extern "C" int GetScriptValueAsInt_ov017_021d60f4(Struct_ov001_0215b72c*);
@@ -69,7 +69,7 @@ extern "C" ARM int func_ov001_02160da8(Struct_ov001_0215b72c* arg0, int arg1) {
         var1->actorIndex_1_ = GetScriptValueAsInt_ov017_021d60f4(arg0 + 1);
         if (var1->actorType_0_0_ == 1) var1->index_2_ = GetOwnPartyLeaderObjectIndex_020100b0(var0);
         else if (var1->actorType_0_0_ == 9) {
-            var1->index_2_ = var2->unknown_116_;
+            var1->index_2_ = var2->starterMemberIndex_116_;
             if (!GetPartyMemberBaseByIndex_0200ff1c(var0, var1->index_2_)) var1->index_2_ = GetOwnPartyLeaderObjectIndex_020100b0(var0);
         }
         if (var1->index_2_ == 0) var1->unknown_0_4_ = 1;
@@ -157,9 +157,9 @@ extern "C" ARM int func_ov001_02160da8(Struct_ov001_0215b72c* arg0, int arg1) {
     default:
         return 0;
     }
-    if (!var2->unknown_d0_) var2->unknown_d0_ = var1;
+    if (!var2->pActorEntries_d0_) var2->pActorEntries_d0_ = var1;
     else {
-        Struct_ov001_02160da8* var11 = var2->unknown_d0_;
+        Struct_ov001_02160da8* var11 = var2->pActorEntries_d0_;
         while (var11->pNext_34_) var11 = var11->pNext_34_;
         var11->pNext_34_ = var1;
     }

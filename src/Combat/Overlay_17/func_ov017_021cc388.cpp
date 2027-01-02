@@ -13,7 +13,7 @@ struct Struct_ov017_021cc388 {
 	unsigned char unknown_0_[4];
 	signed char recipientIndex_4_;
 	unsigned char memberCount_5_;
-	unsigned char unknown_6_[3];
+	unsigned char memberIndices_6_[3];
 	unsigned char unknown_9_[3];
 };
 
@@ -42,7 +42,7 @@ extern "C" ARM void func_ov017_021cc388(int arg0, Struct_ov017_021cc388* arg1, G
 	int var2 = 0x3ff - 0x180;
 	int var3, var4;
 	for (int var5 = 0; var5 < var1; var5++) {
-		unsigned char var6 = arg1->unknown_6_[var5];
+		unsigned char var6 = arg1->memberIndices_6_[var5];
 		int var7 = var6;
 		int var8 = arg1->unknown_9_[var5];
 		if (GetCompanionByIndex_0200ff58(arg2, var7)) {

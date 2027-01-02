@@ -3,13 +3,13 @@
 #include "std_library_functions.h"
 
 typedef void (*Type_02001aec)(char*);
-struct Struct_ov031_02248ef8 { Type_02001aec unknown_0_[5]; };
-struct Struct_ov031_02248ee0 { unsigned char unknown_0_[8]; unsigned char unknown_8_[5]; unsigned char unknown_d_[0x18 - 0xd]; };
+struct Struct_ov031_02248ef8 { Type_02001aec loadProcs_0_[5]; };
+struct Struct_ov031_02248ee0 { unsigned char unknown_0_[8]; unsigned char messageIndices_8_[5]; unsigned char unknown_d_[0x18 - 0xd]; };
 struct Struct_ov031_0222d720 { unsigned char unknown_0_[4]; unsigned short unknown_4_0_ : 10; unsigned short priority_5_2_ : 2; };
 struct Struct_ov031_0222d720_2 {
     int pTextLayer_0_;
     Struct_ov031_0222d720* pCursorOAMEntry_4_;
-    char unknown_8_[12];
+    char addressDigits_8_[12];
     unsigned char octetIndex_14_;
     unsigned char unknown_15_;
 };
@@ -36,22 +36,22 @@ extern "C" void func_ov031_0222d950(void);
 extern "C" ARM void func_ov031_0222d720(void) {
     Struct_ov031_02248ef8 var0 = gAddressEntryLoadProcs_ov031_02248ef8;
     unsigned char var1[5];
-    var1[0] = gAddressEntryPageParameters_ov031_02248ee0.unknown_8_[0];
-    var1[1] = gAddressEntryPageParameters_ov031_02248ee0.unknown_8_[1];
-    var1[2] = gAddressEntryPageParameters_ov031_02248ee0.unknown_8_[2];
-    var1[3] = gAddressEntryPageParameters_ov031_02248ee0.unknown_8_[3];
-    var1[4] = gAddressEntryPageParameters_ov031_02248ee0.unknown_8_[4];
+    var1[0] = gAddressEntryPageParameters_ov031_02248ee0.messageIndices_8_[0];
+    var1[1] = gAddressEntryPageParameters_ov031_02248ee0.messageIndices_8_[1];
+    var1[2] = gAddressEntryPageParameters_ov031_02248ee0.messageIndices_8_[2];
+    var1[3] = gAddressEntryPageParameters_ov031_02248ee0.messageIndices_8_[3];
+    var1[4] = gAddressEntryPageParameters_ov031_02248ee0.messageIndices_8_[4];
     gAddressEntryPage_ov031_02290c98 = (Struct_ov031_0222d720_2*)AllocateZeroedMemory_ov031_0223cf4c(0x18, 4);
 
     int var2;
     GetWifiSetupPageArguments_ov031_02227520(&var2, 0);
-    var0.unknown_0_[var2](gAddressEntryPage_ov031_02290c98->unknown_8_);
+    var0.loadProcs_0_[var2](gAddressEntryPage_ov031_02290c98->addressDigits_8_);
 
     Struct_ov031_0222d720_2* var3 = gAddressEntryPage_ov031_02290c98;
-    if (memcmp(var3->unknown_8_, gZeroOctetText_ov031_0224ba7c, 3) != 0) {
+    if (memcmp(var3->addressDigits_8_, gZeroOctetText_ov031_0224ba7c, 3) != 0) {
         var3->octetIndex_14_ = 3;
     } else {
-        VectorizedMemset(var3->unknown_8_, 0, 0xc);
+        VectorizedMemset(var3->addressDigits_8_, 0, 0xc);
         gAddressEntryPage_ov031_02290c98->octetIndex_14_ = 0;
     }
     SetUpAddressEntryPageGraphics_ov031_0222d894();

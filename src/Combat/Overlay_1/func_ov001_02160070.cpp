@@ -9,7 +9,7 @@ struct NPCSprite_0203fc5c;
 extern "C" void SetNPCSpriteWalkAnimationEnabled_0203cec4(struct Struct_0203cec4* sprite, int isEnabled);
 extern "C" ARM int SetNPCSpriteAnimationSpeed_0203fc5c(struct NPCSprite_0203fc5c* sprite, float speed);
 
-struct Struct_ov001_02165880_39 { void* unknown_0_; char* unknown_4_; };
+struct Struct_ov001_02165880_39 { void* unknown_0_; char* pEventObjectSlots_4_; };
 extern Struct_ov001_02165880_39 data_ov001_02165880;
 extern int gRunAnimationName_ov001_021657db;
 
@@ -20,7 +20,7 @@ struct Struct_ov001_02160070_2 { char unknown_0_[0x14]; void* pSprite_14_; };
 extern "C" ARM int func_ov001_02160070(char* arg0) {
     int var0 = GetScriptValueAsInt_ov017_021d60f4(arg0);
     float var1 = GetScriptValueAsFloat_ov017_021d6110(arg0 + 8);
-    Struct_ov001_02160070* var2 = (Struct_ov001_02160070*)data_ov001_02165880.unknown_4_;
+    Struct_ov001_02160070* var2 = (Struct_ov001_02160070*)data_ov001_02165880.pEventObjectSlots_4_;
     int var3 = var2[var0].objectType_0_;
     if (var3 == 2 || var3 == 6) {
         Struct_ov001_02160070_2* var4 = 0;

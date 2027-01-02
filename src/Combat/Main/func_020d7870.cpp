@@ -16,7 +16,7 @@ struct Struct_0214e33c {
     void* pMessageList_c_;
 };
 extern struct Struct_0214e33c gBattleQuestMessageScriptContext_0214e33c;
-extern int data_020f2308;
+extern int gBattleQuestMessageScriptOpcodes_020f2308;
 
 // USA: LoadBattleQuestMessages_020d7870
 extern "C" ARM void LoadBattleQuestMessages_020d7870(void* messageList, void* allocator, struct Struct_02013fb4* fileData, int fileSize, unsigned char isQuestIdFilterUnchanged) {
@@ -28,7 +28,7 @@ extern "C" ARM void LoadBattleQuestMessages_020d7870(void* messageList, void* al
         gBattleQuestMessageScriptContext_0214e33c.questIdCount_0_ = *(short*)((char*)messageList + 0x14);
     }
     ((Script*)((struct Struct_0201f040*)script))->Initialize();
-    ((Script*)((struct Struct_0201f040*)script))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&data_020f2308);
+    ((Script*)((struct Struct_0201f040*)script))->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gBattleQuestMessageScriptOpcodes_020f2308);
     ((Script*)((struct Struct_0201f040_2*)script))->Load(fileData, fileSize);
     ((Script*)((struct Struct_0201f040_3*)script))->Execute();
 }

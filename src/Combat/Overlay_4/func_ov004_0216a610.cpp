@@ -40,7 +40,7 @@ public:
 
 struct Struct_ov004_0216a610 {
     char unknown_0_[6];
-    char unknown_6_[0xb];
+    char name_6_[0xb];
     unsigned char sharedTimeMinutes_11_;
     unsigned short sharedTimeHours_12_0_ : 14;
     unsigned short isInUse_13_6_ : 1;
@@ -56,7 +56,7 @@ struct Struct_ov004_0216a610_2 {
 
 struct Struct_ov004_0216a610_3 {
 #if !defined(jpn)
-    char unknown_0_[8][0x30];
+    char nameBuffers_0_[8][0x30];
 #endif
     char unknown_180_[0x10];
     struct Struct_ov004_0216a610_2* pPalsList_190_;
@@ -97,10 +97,10 @@ extern "C" ARM int func_ov004_0216a610(void* arg0) {
         struct Struct_ov004_0216a610* var9 = &var0->palRecords_4_[var4 + var2 * 8];
         if (var9->isInUse_13_6_) {
 #if defined(jpn)
-            var5->pText_20_ = var9->unknown_6_;
+            var5->pText_20_ = var9->name_6_;
 #else
-            char* var10 = gPalsMenu_ov004_02171030->unknown_0_[var4];
-            func_02042764(var9->unknown_6_, var10, 1);
+            char* var10 = gPalsMenu_ov004_02171030->nameBuffers_0_[var4];
+            func_02042764(var9->name_6_, var10, 1);
             var5->pText_20_ = var10;
 #endif
             var7->inline_ov004_0216a610_30(var9->sharedTimeHours_12_0_);

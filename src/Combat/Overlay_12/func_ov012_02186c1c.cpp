@@ -135,7 +135,7 @@ struct Struct_ov012_02185ab8 {
     char unknown_13c6_[0x13d8 - 0x13c6];
     int unknown_13d8_;
     char unknown_13dc_[0x1440 - 0x13dc];
-    char unknown_1440_[0x40];
+    char locationText_1440_[0x40];
 };
 
 static inline Struct_ov012_02186c1c_3* inline_ov012_02186c1c_2(GameState* arg0) {
@@ -203,9 +203,9 @@ extern "C" ARM void func_ov012_02186c1c(Struct_ov012_02185ab8* arg0) {
             GameState* var8 = GameState::GetInstance();
             const char* var9 = (const char*)FindStringInList_02072a68(&arg0->unknown_133c_, 0x6d);
             inline_ov012_02186c1c_2(var8)->locationId_5_1_ = 300;
-            memset(arg0->unknown_1440_, 0, sizeof(arg0->unknown_1440_));
+            memset(arg0->locationText_1440_, 0, sizeof(arg0->locationText_1440_));
             int var10 = strlen(var9);
-            memcpy(arg0->unknown_1440_, var9, var10);
+            memcpy(arg0->locationText_1440_, var9, var10);
             RebuildProfilePage_ov012_0218adac(arg0, 0, -1, 0);
             CloseProfileChoiceWindows_ov012_0218930c(arg0, var7);
             break;

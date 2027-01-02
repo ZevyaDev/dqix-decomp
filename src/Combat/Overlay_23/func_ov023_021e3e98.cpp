@@ -11,7 +11,7 @@ extern "C" int FindTouchedLayoutGroup_ov023_021e29d0(void* layout);
 struct Struct_ov023_021e3e98 {
     void* pEquipMenuUI_0_;
     char unknown_4_[0xd4 - 4];
-    char unknown_d4_[1];
+    char layout_d4_[1];
     char unknown_d5_[Enum_ov023_021e3e98_1252 - 0xd5];
     unsigned char step_4e4_;
     char unknown_4e5_[1];
@@ -23,7 +23,7 @@ struct Struct_ov023_021e3e98 {
 
 // USA: func_ov023_021e3e98
 extern "C" ARM void func_ov023_021e3e98(struct Struct_ov023_021e3e98* arg0) {
-    int var0 = (FindTouchedLayoutGroup_ov023_021e29d0(&arg0->unknown_d4_) == 0x1f);
+    int var0 = (FindTouchedLayoutGroup_ov023_021e29d0(&arg0->layout_d4_) == 0x1f);
     if (var0) {
         arg0->unknown_634_ |= 0x800;
     }

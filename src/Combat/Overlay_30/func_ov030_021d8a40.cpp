@@ -48,7 +48,7 @@ struct Struct_ov030_021d8a40_2 {
     unsigned char unknown_2a78_[0x2b0c - 0x2a78];
     SafeAllocator allocator_2b0c_;
     unsigned char unknown_2b20_[0x2b90 - 0x2b20];
-    unsigned char unknown_2b90_[0x12][0x88];
+    unsigned char sprites_2b90_[0x12][0x88];
     unsigned char unknown_3520_[0x88];
     unsigned char unknown_35a8_[0x88];
     unsigned char unknown_3630_[0x36c8 - 0x3630];
@@ -59,11 +59,11 @@ struct Struct_ov030_021d8a40_2 {
     void* pBGLayer_36d8_;
     void* unknown_36dc_[8];
     void* unknown_36fc_[16];
-    unsigned char unknown_373c_[0xc][0x48];
-    unsigned char unknown_3a9c_[4][Enum_ov030_021d8a40_24];
+    unsigned char modelLoadTasks_373c_[0xc][0x48];
+    unsigned char zoneMonsterLoadTasks_3a9c_[4][Enum_ov030_021d8a40_24];
     void* pTasks_3afc_[51];
-    unsigned char unknown_3bc8_[3][0x14];
-    unsigned char unknown_3c04_[4][0x28];
+    unsigned char guestRecordsSendTasks_3bc8_[3][0x14];
+    unsigned char vocationLevelTasks_3c04_[4][0x28];
     void* unknown_3ca4_;
     void* pSavedBG1Control_3ca8_;
     void* pSavedBG2Control_3cac_;
@@ -294,7 +294,7 @@ extern "C" ARM Struct_ov030_021d8a40_2* func_ov030_021d8a40(AllocatorUnion* arg0
             var86++;
         } while (var86 < var0->partyMemberSlots_12c8_ + 4);
         var0->allocator_2b0c_.ResetAllocatorPointer();
-        __cxa_vec_ctor(var0->unknown_2b90_, 0x12, 0x88, (void*)ConstructSPRSprite_0201c0e8, (void*)DestroySPRSprite_0201c108);
+        __cxa_vec_ctor(var0->sprites_2b90_, 0x12, 0x88, (void*)ConstructSPRSprite_0201c0e8, (void*)DestroySPRSprite_0201c108);
         ConstructSPRSprite_0201c0e8(var0->unknown_3520_);
         ConstructSPRSprite_0201c0e8(var0->unknown_35a8_);
 
@@ -318,8 +318,8 @@ extern "C" ARM Struct_ov030_021d8a40_2* func_ov030_021d8a40(AllocatorUnion* arg0
         var0->unknown_36fc_[13] = var19;
         var0->unknown_36fc_[14] = var20;
         var0->unknown_36fc_[15] = var21;
-        __cxa_vec_ctor(var0->unknown_373c_, 0xc, 0x48, (void*)func_ov030_021d9250, (void*)func_ov030_021d9264);
-        __cxa_vec_ctor(var0->unknown_3a9c_, 4, Enum_ov030_021d8a40_24, (void*)func_ov030_021d9278, (void*)func_ov030_021d928c);
+        __cxa_vec_ctor(var0->modelLoadTasks_373c_, 0xc, 0x48, (void*)func_ov030_021d9250, (void*)func_ov030_021d9264);
+        __cxa_vec_ctor(var0->zoneMonsterLoadTasks_3a9c_, 4, Enum_ov030_021d8a40_24, (void*)func_ov030_021d9278, (void*)func_ov030_021d928c);
 
         var0->pTasks_3afc_[0] = var22;
         var0->pTasks_3afc_[1] = var23;
@@ -372,8 +372,8 @@ extern "C" ARM Struct_ov030_021d8a40_2* func_ov030_021d8a40(AllocatorUnion* arg0
         var0->pTasks_3afc_[48] = var70;
         var0->pTasks_3afc_[49] = var71;
         var0->pTasks_3afc_[50] = var72;
-        __cxa_vec_ctor(var0->unknown_3bc8_, 3, 0x14, (void*)func_ov030_021d92a0, (void*)func_ov030_021d92b4);
-        __cxa_vec_ctor(var0->unknown_3c04_, 4, 0x28, (void*)func_ov030_021d92c8, (void*)func_ov030_021d92dc);
+        __cxa_vec_ctor(var0->guestRecordsSendTasks_3bc8_, 3, 0x14, (void*)func_ov030_021d92a0, (void*)func_ov030_021d92b4);
+        __cxa_vec_ctor(var0->vocationLevelTasks_3c04_, 4, 0x28, (void*)func_ov030_021d92c8, (void*)func_ov030_021d92dc);
 
         var0->unknown_3ca4_ = var83;
         var0->pSavedBG1Control_3ca8_ = var73;

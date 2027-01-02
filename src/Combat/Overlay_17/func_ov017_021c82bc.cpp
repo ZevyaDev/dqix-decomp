@@ -17,8 +17,8 @@ struct Struct_ov017_021c82bc {
     unsigned char recipientIndex_4_0_ : 4;
     unsigned char unknown_4_4_ : 1;
     unsigned char unknown_4_5_ : 3;
-    unsigned char unknown_5_[4];
-    unsigned char unknown_9_[8];
+    unsigned char partyCells_5_[4];
+    unsigned char enemyCells_9_[8];
 };
 
 // USA: func_ov017_021c82bc
@@ -39,15 +39,15 @@ extern "C" ARM void func_ov017_021c82bc(int arg0, struct Struct_ov017_021c82bc* 
     int var2;
     for (var2 = 0; var2 < 4; var2++) {
         GameObject* var3 = var1->GetCombatantByIndex(var2);
-        if (var3 != NULL && arg1->unknown_5_[var2] != 0xff) {
-            SetCombatantCell_02049390((unsigned char*)var3, arg1->unknown_5_[var2]);
+        if (var3 != NULL && arg1->partyCells_5_[var2] != 0xff) {
+            SetCombatantCell_02049390((unsigned char*)var3, arg1->partyCells_5_[var2]);
         }
     }
     int var4;
     for (var4 = 0; var4 < 8; var4++) {
         GameObject* var5 = var1->GetCombatantByIndex(var4 + 0xc0);
-        if (var5 != NULL && arg1->unknown_9_[var4] != 0xff) {
-            SetCombatantCell_02049390((unsigned char*)var5, arg1->unknown_9_[var4]);
+        if (var5 != NULL && arg1->enemyCells_9_[var4] != 0xff) {
+            SetCombatantCell_02049390((unsigned char*)var5, arg1->enemyCells_9_[var4]);
         }
     }
 

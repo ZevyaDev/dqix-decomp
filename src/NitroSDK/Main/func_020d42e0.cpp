@@ -104,7 +104,7 @@ struct Struct_020d42e0_3
     unsigned short unknown_4_;
     unsigned short unknown_6_;
     unsigned short eventType_8_;
-    unsigned char unknown_a_[6];
+    unsigned char macAddress_a_[6];
     unsigned short remoteConsoleIndex_10_;
     unsigned short unknown_12_;
     unsigned char unknown_14_[24];
@@ -122,7 +122,7 @@ struct Struct_020d42e0_4
     unsigned short localConsoleIndex_a_;
     unsigned short unknown_c_;
     unsigned short unknown_e_;
-    unsigned char unknown_10_[6];
+    unsigned char macAddress_10_[6];
     unsigned short unknown_16_;
     unsigned short unknown_18_;
 };
@@ -228,7 +228,7 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
                 var6 = var14->eventType_8_;
                 var7 = var14->remoteConsoleIndex_10_;
                 var8 = 0;
-                var10 = var14->unknown_a_;
+                var10 = var14->macAddress_a_;
                 var11 = var14->unknown_14_;
                 var9 = var14->unknown_12_;
                 var12 = var14->unknown_2c_;
@@ -240,7 +240,7 @@ extern "C" ARM void func_020d42e0(unsigned int arg0, unsigned int arg1, unsigned
                 var6 = var15->eventType_8_;
                 var7 = 0;
                 var8 = var15->localConsoleIndex_a_;
-                var10 = var15->unknown_10_;
+                var10 = var15->macAddress_10_;
                 var11 = NULL;
                 var9 = var15->unknown_c_;
                 var12 = var15->unknown_16_;

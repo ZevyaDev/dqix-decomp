@@ -18,7 +18,7 @@ extern "C" void StartMessage_0204500c(void*, void*, int, int);
 #endif
 extern "C" void SetMessageWindowBottomLayout_02042b3c(void*);
 extern "C" void ResetMessageWindow_02043204(char*);
-extern char data_020f2348[];
+extern char gTimedMessageFormat_020f2348[];
 
 struct Struct_020d7b04_2 {
 #if defined(jpn)
@@ -110,7 +110,7 @@ extern "C" ARM void UpdateTimedMessageQueue_020d7b04(Struct_020d7b04_3* queue) {
                 return;
             }
         }
-        sprintf(messageText, data_020f2348, queue->messages_0_[0].text_0_);
+        sprintf(messageText, gTimedMessageFormat_020f2348, queue->messages_0_[0].text_0_);
         if (queue->messageCount_150_0_ > 1) {
             queue->remainingTimeMs_152_ = 1000;
         } else {

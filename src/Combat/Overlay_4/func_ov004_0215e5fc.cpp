@@ -124,7 +124,7 @@ extern char* gAttributesEquipmentNames_ov004_021704a4[8][4];
 extern short gEquippedWeaponTypes_ov004_02170818[];
 extern unsigned char gIsShieldEquipped_ov004_02170814[];
 extern short gAttributesEquipmentItemIds_ov004_02170888[][4];
-extern char data_ov004_02170524[];
+extern char gEmptyString_ov004_02170524[];
 extern char gNewlineText_ov004_02170525[];
 
 #if defined(jpn)
@@ -297,7 +297,7 @@ extern "C" ARM void UpdateAttributesEquipment_ov004_0215e5fc(void* menu, int mem
         if (func_ov023_021f6f10(itemLabel) != 8) continue;
         short shownItemId = gAttributesEquipmentItemIds_ov004_02170888[i][memberIndex];
         if (shownItemId < 10000 || (shownItemId >= 14000 && shownItemId < 15000)) {
-            itemLabel->pText_20_ = data_ov004_02170524;
+            itemLabel->pText_20_ = gEmptyString_ov004_02170524;
             Struct_ov004_0215e5fc_2* emptySlotObject = (Struct_ov004_0215e5fc_2*)FindMenuObjectById_ov023_021f6880(objectList, i + 0x141);
             if (emptySlotObject != 0) {
                 emptySlotObject->flags_c_ &= ~8;

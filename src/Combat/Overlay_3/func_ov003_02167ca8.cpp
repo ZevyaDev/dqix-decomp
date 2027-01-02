@@ -16,11 +16,11 @@ extern "C" int GetPattyMemberVocation_020865b0(PattyMember_0201099c_16* pattyMem
 
 struct Struct_ov003_02167ca8_3 {
     unsigned char unknown_0_[2];
-    unsigned char unknown_2_[13];
-    unsigned char unknown_f_[13];
+    unsigned char levels_2_[13];
+    unsigned char revocationCounts_f_[13];
     int experience_1c_[13];
     unsigned char unknown_50_[0xf6 - 0x50];
-    unsigned char unknown_f6_[0x14c - 0xf6];
+    unsigned char skillPoints_f6_[0x14c - 0xf6];
     struct { unsigned int unknown_0_0_ : 10; unsigned int unknown_1_2_ : 10; unsigned int unknown_2_4_ : 10; } stats_14c_;
     struct { unsigned int unknown_0_0_ : 10; unsigned int unknown_1_2_ : 10; unsigned int unknown_2_4_ : 10; } stats_150_;
     struct { unsigned int unknown_0_0_ : 10; } stats_154_;
@@ -34,7 +34,7 @@ struct Struct_ov003_02167ca8 {
     void* unknown_0_[4];
     void* pMenuLayout_10_;
     char unknown_14_[0x2e - 0x14];
-    char unknown_2e_[0x30];
+    char nameBuffer_2e_[0x30];
     char unknown_5e_[0x76 - 0x5e];
     signed char memberIndex_76_;
 };
@@ -57,8 +57,8 @@ extern "C" ARM void func_ov003_02167ca8(Struct_ov003_02167ca8_2* arg0) {
     }
     int var1 = GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var0);
     FillMemberInfoPanelProfile_ov003_02167e28(arg0, (unsigned char*)var0 + 0x140, var0->gender_174_0_, (unsigned char)var1,
-                        var0->unknown_f_[var1], var0->unknown_2_[var1], var0->experience_1c_[var1]);
-    FillMemberInfoPanelSkills_ov003_02167fa4(arg0, GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var0) & 0xff, var0->unknown_f6_);
+                        var0->revocationCounts_f_[var1], var0->levels_2_[var1], var0->experience_1c_[var1]);
+    FillMemberInfoPanelSkills_ov003_02167fa4(arg0, GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var0) & 0xff, var0->skillPoints_f6_);
     int var2[12];
     int var3 = var0->stats_14c_.unknown_0_0_;
     int var4 = var3;
@@ -100,11 +100,11 @@ extern "C" ARM void func_ov003_02167ca8(Struct_ov003_02167ca8* arg0) {
         return;
     }
     int var20 = GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var19);
-    memset(arg0->unknown_2e_, 0, 0x30);
-    func_02042764((unsigned char*)var19 + 0x140, arg0->unknown_2e_, 1);
-    FillMemberInfoPanelProfile_ov003_02167e28(arg0, arg0->unknown_2e_, var19->gender_174_0_, (unsigned char)var20,
-                        var19->unknown_f_[var20], var19->unknown_2_[var20], var19->experience_1c_[var20]);
-    FillMemberInfoPanelSkills_ov003_02167fa4(arg0, GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var19) & 0xff, var19->unknown_f6_);
+    memset(arg0->nameBuffer_2e_, 0, 0x30);
+    func_02042764((unsigned char*)var19 + 0x140, arg0->nameBuffer_2e_, 1);
+    FillMemberInfoPanelProfile_ov003_02167e28(arg0, arg0->nameBuffer_2e_, var19->gender_174_0_, (unsigned char)var20,
+                        var19->revocationCounts_f_[var20], var19->levels_2_[var20], var19->experience_1c_[var20]);
+    FillMemberInfoPanelSkills_ov003_02167fa4(arg0, GetPattyMemberVocation_020865b0((PattyMember_0201099c_16*)var19) & 0xff, var19->skillPoints_f6_);
     int var21[12];
     int var22 = var19->stats_14c_.unknown_0_0_;
     int var23 = var22;

@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 
 extern const char gPCModelPathPrefix_ov001_021656f4[];
-extern const char data_ov001_021656fd[];
+extern const char gPCModelBackslashPathPrefix_ov001_021656fd[];
 extern const char gCharacterFolderPrefix_ov001_02165706[];
 extern const char gPCModelArchivePath_ov001_0216570d[];
 extern const char gMONExtension_ov001_02165728[];
@@ -12,7 +12,7 @@ extern const char gEnemyModelArchivePath_ov001_0216572d[];
 extern "C" ARM int ResolveModelArchivePath_ov001_0215ad3c(char* filename, char* path, char* archivePath) {
     char* pcModelPath = strstr(filename, gPCModelPathPrefix_ov001_021656f4);
     if (pcModelPath == NULL) {
-        strstr(filename, data_ov001_021656fd);
+        strstr(filename, gPCModelBackslashPathPrefix_ov001_021656fd);
     }
     if (pcModelPath != NULL) {
         strcpy(path, pcModelPath + strlen(gCharacterFolderPrefix_ov001_02165706));

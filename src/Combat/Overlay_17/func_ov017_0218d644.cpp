@@ -15,7 +15,7 @@ struct SoundEffectManager_02108760;
 extern "C" void PlaySoundEffect_0205eaa0(struct SoundEffectManager_02108760* manager, int soundEffectIndex, int handle);
 
 extern int gSoundEffectManager_02108760;
-extern char data_ov017_021d739f;
+extern char gMiniMedalEffectAnimationName_ov017_021d739f;
 
 struct Struct_ov017_0218d644 {
     char animName_0_[0x10];
@@ -64,7 +64,7 @@ extern "C" ARM void PlayMiniMedalEffect_ov017_0218d644(GameResources* gameResour
     effectParams.scaleZ_4c_ = 0x1000;
     effectParams.isClipped_11_2_ = 0;
     effectParams.startDelay_12_ = (short)startDelay;
-    strcpy(effectParams.animName_0_, &data_ov017_021d739f);
+    strcpy(effectParams.animName_0_, &gMiniMedalEffectAnimationName_ov017_021d739f);
 
     effectParams.scaleX_44_ = 0x10a;
     effectParams.scaleY_48_ = 0x10a;

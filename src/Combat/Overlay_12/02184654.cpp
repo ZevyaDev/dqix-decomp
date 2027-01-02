@@ -172,12 +172,12 @@ struct Struct_0201099c_3;
 struct Struct_ov012_02184654_7
 {
     char unknown_0_[0x133c];
-    char unknown_133c_[8];
-    char unknown_1344_[0x13b0 - 0x1344];
+    char stringList_133c_[8];
+    char accoladeNames_1344_[0x13b0 - 0x1344];
     void* pName_13b0_;
     char unknown_13b4_[0x1400 - 0x13b4];
-    char unknown_1400_[0x40];
-    char unknown_1440_[0x40];
+    char titleText_1400_[0x40];
+    char locationText_1440_[0x40];
 };
 
 extern "C" void* func_0202ae18();
@@ -233,14 +233,14 @@ extern "C" ARM void func_ov012_02184654(Struct_ov012_02184654_7* arg0)
 
     var12->age_4_0_ = CalculateAge_02098f20(var12->birthYear_0_0_, var12->birthMonth_1_4_, var12->birthDay_2_0_);
 
-    var15 = FindStringInList_02072a68((struct StringList_02072a68_2*)arg0->unknown_133c_, (short)(var12->locationId_5_1_ + 10000));
-    memcpy(arg0->unknown_1440_, var15, strlen((char*)var15));
+    var15 = FindStringInList_02072a68((struct StringList_02072a68_2*)arg0->stringList_133c_, (short)(var12->locationId_5_1_ + 10000));
+    memcpy(arg0->locationText_1440_, var15, strlen((char*)var15));
 
     if (var12->titleId_6_3_ < 700)
-        var15 = (void*)((int)((StringList*)((struct Struct_0201099c_3*)arg0->unknown_1344_))->GetString((short)var12->titleId_6_3_));
+        var15 = (void*)((int)((StringList*)((struct Struct_0201099c_3*)arg0->accoladeNames_1344_))->GetString((short)var12->titleId_6_3_));
     else
-        var15 = FindStringInList_02072a68((struct StringList_02072a68_2*)arg0->unknown_133c_, (short)(var12->titleId_6_3_ + 20000));
-    memcpy(arg0->unknown_1400_, var15, strlen((char*)var15));
+        var15 = FindStringInList_02072a68((struct StringList_02072a68_2*)arg0->stringList_133c_, (short)(var12->titleId_6_3_ + 20000));
+    memcpy(arg0->titleText_1400_, var15, strlen((char*)var15));
 
     SetProfileSettingsDefaultTexts_ov023_021e66ac(arg0);
 }

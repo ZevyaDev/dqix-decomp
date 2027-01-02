@@ -16,7 +16,7 @@ struct Struct_020bcd30 {
     int unknown_38_;
     char unknown_3c_[0x48 - 0x3c];
     int channelCount_48_;
-    unsigned char unknown_4c_[1];
+    unsigned char channelNumbers_4c_[1];
 };
 
 struct Struct_020bcd30_2 {
@@ -33,7 +33,7 @@ extern "C" ARM void func_020bcd30(Struct_020bcd30* arg0, void* arg1) {
     int var2 = 0;
     if (arg0->channelCount_48_ > 0) {
         do {
-            unsigned char var3 = arg0->unknown_4c_[var2];
+            unsigned char var3 = arg0->channelNumbers_4c_[var2];
             int var4 = ((Struct_020bcd30_2*)&gSoundStreamChannels_0210fcf4)[var3].unknown_0_;
             ((int*)&gSoundStreamCallbackBuffers_0210fcb4)[var2] = var4 + var1;
             var2++;

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 typedef void (*Type_ov031_02226fe4)(void*);
-struct Struct_ov031_02248f0c { Type_ov031_02226fe4 unknown_0_[5]; };
+struct Struct_ov031_02248f0c { Type_ov031_02226fe4 storeProcs_0_[5]; };
 extern Struct_ov031_02248f0c gEnteredAddressStoreProcs_ov031_02248f0c;
 
 extern "C" bool IsDialogOpen_ov031_02237eb0(void);
@@ -35,6 +35,6 @@ extern "C" ARM void func_ov031_0222e0f8(void) {
 	int var2;
 	GetWifiSetupPageArguments_ov031_02227520(&var2, NULL);
 	var1 = gAddressEntryPage_ov031_02290c98;
-	var0.unknown_0_[var2]((char*)var1 + 8);
+	var0.storeProcs_0_[var2]((char*)var1 + 8);
 	SetWifiSetupFrameHandler_ov031_022274c0((int)func_ov031_0222dee0);
 }

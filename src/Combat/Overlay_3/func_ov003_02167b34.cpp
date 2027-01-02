@@ -26,8 +26,8 @@ struct Struct_ov003_02167b34 {
     unsigned char unknown_e_[0x138 - 0x10];
     int experience_138_[0xd];
     unsigned short levels_16c_[0xd];
-    unsigned char unknown_186_[0x464 - 0x186];
-    unsigned char unknown_464_[0x49c - 0x464];
+    unsigned char revocationCounts_186_[0x464 - 0x186];
+    unsigned char skillPoints_464_[0x49c - 0x464];
     unsigned char gender_49c_0_ : 1;
     unsigned char unknown_49d_[Enum_ov003_02167b34_2384 - 0x49d];
     int vocation_950_;
@@ -56,8 +56,8 @@ extern "C" ARM void func_ov003_02167b34(Struct_ov003_02167b34_3* arg0) {
     if (var0 == 0) return;
     Struct_ov003_02167b34* var1 = (Struct_ov003_02167b34*)func_02053c6c((unsigned char*)var0);
     CalculatePartyMemberStats_02083e28(var1, 0);
-    FillMemberInfoPanelProfile_ov003_02167e28(arg0, inline_02069120(var0), var1->gender_49c_0_, var1->vocation_950_, var1->unknown_186_[var1->vocation_950_], var1->levels_16c_[var1->vocation_950_], var1->experience_138_[var1->vocation_950_]);
-    FillMemberInfoPanelSkills_ov003_02167fa4(arg0, var1->vocation_950_ & 0xff, var1->unknown_464_);
+    FillMemberInfoPanelProfile_ov003_02167e28(arg0, inline_02069120(var0), var1->gender_49c_0_, var1->vocation_950_, var1->revocationCounts_186_[var1->vocation_950_], var1->levels_16c_[var1->vocation_950_], var1->experience_138_[var1->vocation_950_]);
+    FillMemberInfoPanelSkills_ov003_02167fa4(arg0, var1->vocation_950_ & 0xff, var1->skillPoints_464_);
     int var2[12];
     var2[0] = var1->strength_0_0_;
     var2[1] = var1->agility_1_2_;

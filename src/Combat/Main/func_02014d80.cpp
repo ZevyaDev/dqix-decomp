@@ -20,7 +20,7 @@ struct Struct_02014d80_3 {
     Struct_02014d80_3* pNextVariant_8_;
 };
 struct Struct_0201f368 { unsigned char unknown_0_[0x18]; const char* textureFileNames_18_[8]; unsigned char textureFileNameCount_38_; };
-struct Struct_02014d80_4 { int unknown_0_; Struct_0201f368 unknown_4_; };
+struct Struct_02014d80_4 { int unknown_0_; Struct_0201f368 bmdjData_4_; };
 struct Struct_02014d80_5 {
     unsigned int flag_0_;
     char extension_4_[8];
@@ -77,7 +77,7 @@ extern "C" ARM int LoadBMDJModel_02014d80(Zone3D* zone, void* bmdjStruct, Struct
             int i;
             for (i = 0; i < 8; i++) {
                 if (resourceRecord->textureFileMask_3_ & (1 << i)) {
-                    textureFileName = GetBMDJTextureFileName_0201f368(&bmdj->unknown_4_, i);
+                    textureFileName = GetBMDJTextureFileName_0201f368(&bmdj->bmdjData_4_, i);
                     if (textureFileName) {
                         textureSourceNode = firstModelNode;
                         while (textureSourceNode) {

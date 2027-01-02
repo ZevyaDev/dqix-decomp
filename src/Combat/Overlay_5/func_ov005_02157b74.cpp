@@ -66,7 +66,7 @@ struct Struct_ov005_02157b74_2 {
     char unknown_0_[0xdf4];
     void* pItemTable_df4_;
     char unknown_df8_[LOW_REGION(0x19ac - 0xdf8, 0x1a34 - 0xdf8)];
-    char unknown_1a34_[0x2d90 - 0x1a34];
+    char selectionFrame_1a34_[0x2d90 - 0x1a34];
     Struct_ov005_02157b74 itemSlots_2d90_[0x18];
     char unknown_3030_[0x3da8 - 0x3030];
     unsigned char changedIconStep_3da8_;
@@ -330,8 +330,8 @@ extern "C" ARM void func_ov005_02157b74(Struct_ov005_02157b74_2* arg0, int arg1,
     arg0->changedIconStep_3da8_ = 0;
     arg0->reloadSlotIndex_3dac_ = arg0->categoryIndex_3dbc_;
     arg0->selectionIndex_3dbb_ = arg0->categoryIndex_3dbc_;
-    SetSelectionFrameTargetPosition_ov005_02154d18(arg0->unknown_1a34_, 0x85000, 0x17000);
-    SetSelectionFrameTargetSize_ov005_02154d50(arg0->unknown_1a34_, 0x76000, 0x16000);
+    SetSelectionFrameTargetPosition_ov005_02154d18(arg0->selectionFrame_1a34_, 0x85000, 0x17000);
+    SetSelectionFrameTargetSize_ov005_02154d50(arg0->selectionFrame_1a34_, 0x76000, 0x16000);
     FillEquipMenuItemGrid_ov005_021555c0(arg0);
     for (int var25 = 8; var25 < 0x18; var25++) {
         if (var17 == arg0->itemSlots_2d90_[var25].itemId_0_ && arg0->itemSlots_2d90_[var25].count_2_ == 1) {

@@ -592,7 +592,7 @@ gAccoladeTableFileName_ov004_021703af kind:data(any) addr:0x021703af
 @stringBase0 kind:data(any) addr:0x021703c0 local
 gAttributesMenuCallbacks_ov004_02170444 kind:data(any) addr:0x02170444
 gAttributesEquipmentNames_ov004_021704a4 kind:data(any) addr:0x021704a4
-data_ov004_02170524 kind:data(any) addr:0x02170524
+gEmptyString_ov004_02170524 kind:data(any) addr:0x02170524
 gNewlineText_ov004_02170525 kind:data(any) addr:0x02170525
 gReservedWidthTraitMarker_ov004_02170527 kind:data(any) addr:0x02170527
 gVocationLevelDataPathFormat_ov004_0217052d kind:data(any) addr:0x0217052d

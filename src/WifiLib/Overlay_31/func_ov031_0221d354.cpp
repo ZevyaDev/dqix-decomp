@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov031_0221d354 {
-    unsigned char unknown_0_[6];
+    unsigned char macAddress_0_[6];
     unsigned short randomNumber_6_;
 };
 
@@ -16,7 +16,7 @@ extern "C" THUMB void func_ov031_0221d354(int arg0, Struct_ov031_0221d354* arg1,
     Struct_ov031_0221d354* var1 = arg1;
     var0 = 0;
     if (arg0 > 0) do {
-        Memcpy_ov031_0221e51c(var1->unknown_0_, arg2, 6);
+        Memcpy_ov031_0221e51c(var1->macAddress_0_, arg2, 6);
         var1->randomNumber_6_ = GenerateAOSSRandomNumber_ov031_0221e664();
         var1->randomNumber_6_ = SwapBytes16_ov031_0221e5f8(var1->randomNumber_6_);
         ++var0;

@@ -33,7 +33,7 @@ struct Struct_020d03fc_2 {
     unsigned int flags_120_;
     unsigned int unknown_124_;
     unsigned int unknown_128_;
-    unsigned char unknown_12c_[0x100];
+    unsigned char transferBuffer_12c_[0x100];
 };
 
 struct Struct_021118e0 {
@@ -69,7 +69,7 @@ extern "C" ARM void func_020d03fc(Struct_020d03fc_2* arg0) {
     const int var0 = arg0->request_2c_;
     const int var1 = arg0->unknown_34_;
     const int var2 = arg0->maxAttemptCount_30_;
-    unsigned int var3 = sizeof(arg0->unknown_12c_);
+    unsigned int var3 = sizeof(arg0->transferBuffer_12c_);
     ReferenceLibraryTag_02000b9c(BACKUP_MIDDLEWARE);
     if (var0 == 11) {
         var3 = func_020d06e8();
@@ -86,16 +86,16 @@ extern "C" ARM void func_020d03fc(Struct_020d03fc_2* arg0) {
         }
         switch (var1) {
         case 0:
-            InvalidateDataCacheRange(arg0->unknown_12c_, var4);
+            InvalidateDataCacheRange(arg0->transferBuffer_12c_, var4);
             arg0->pSharedData_0_->source_c_ = arg0->cartridgeReadOffset_1c_;
-            arg0->pSharedData_0_->destination_10_ = (unsigned int)arg0->unknown_12c_;
+            arg0->pSharedData_0_->destination_10_ = (unsigned int)arg0->transferBuffer_12c_;
             break;
         case 1:
         case 2:
-            VectorizedInvertedMemcpy((const void*)arg0->cartridgeReadOffset_1c_, arg0->unknown_12c_, var4);
-            CleanInvalidateCacheRange((const void*)(arg0->unknown_12c_), var4);
+            VectorizedInvertedMemcpy((const void*)arg0->cartridgeReadOffset_1c_, arg0->transferBuffer_12c_, var4);
+            CleanInvalidateCacheRange((const void*)(arg0->transferBuffer_12c_), var4);
             DrainWriteBuffer();
-            arg0->pSharedData_0_->source_c_ = (unsigned int)arg0->unknown_12c_;
+            arg0->pSharedData_0_->source_c_ = (unsigned int)arg0->transferBuffer_12c_;
             arg0->pSharedData_0_->destination_10_ = arg0->writeDst_20_;
             break;
         case 3:
@@ -108,7 +108,7 @@ extern "C" ARM void func_020d03fc(Struct_020d03fc_2* arg0) {
             if (SendCardRequest_020d0fc4(arg0, 9, 1)) goto advanceChunk;
             break;
         } else if (var1 == 0) {
-            VectorizedInvertedMemcpy(arg0->unknown_12c_, (void*)arg0->writeDst_20_, var4);
+            VectorizedInvertedMemcpy(arg0->transferBuffer_12c_, (void*)arg0->writeDst_20_, var4);
         }
 advanceChunk:
         arg0->cartridgeReadOffset_1c_ += var4;

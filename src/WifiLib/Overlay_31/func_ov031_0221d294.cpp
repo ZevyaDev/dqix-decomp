@@ -2,7 +2,7 @@
 
 struct Struct_ov031_0221d294_2 {
     int ssidLength_0_;
-    char unknown_4_[0x20];
+    char ssid_4_[0x20];
     int unknown_24_;
     unsigned int unknown_28_;
     char unknown_2c_[0x24];
@@ -33,7 +33,7 @@ extern "C" THUMB int func_ov031_0221d294(Struct_ov031_0221d294* arg0) {
     for (var3 = 0; var3 < var2; var3++) {
         if ((arg0->accessPoints_4_[var3].unknown_50_ & 1) != 0 &&
             arg0->accessPoints_4_[var3].ssidLength_0_ == GetStringLength_ov031_0221e650(gAOSSAccessPointSSID_ov031_0224b0d0) &&
-            CompareBytes_ov031_0221e4fc((unsigned char*)arg0->accessPoints_4_[var3].unknown_4_, (unsigned char*)gAOSSAccessPointSSID_ov031_0224b0d0,
+            CompareBytes_ov031_0221e4fc((unsigned char*)arg0->accessPoints_4_[var3].ssid_4_, (unsigned char*)gAOSSAccessPointSSID_ov031_0224b0d0,
                                 GetStringLength_ov031_0221e650(gAOSSAccessPointSSID_ov031_0224b0d0)) == 0) {
             var1++;
         }

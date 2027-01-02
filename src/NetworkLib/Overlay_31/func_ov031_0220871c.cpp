@@ -72,9 +72,9 @@ struct Struct_ov031_0220871c_2 {
     unsigned char unknown_5ad_;
     unsigned char unknown_5ae_;
     unsigned char unknown_5af_;
-    char unknown_5b0_[256];
-    char unknown_6b0_[256];
-    char unknown_7b0_[80];
+    char issuerName_5b0_[256];
+    char subjectName_6b0_[256];
+    char commonName_7b0_[80];
     char* pHostName_800_;
     unsigned char* pCertificate_804_;
     int certificateLength_808_;
@@ -115,7 +115,7 @@ extern "C" ARM void func_ov031_0220871c(Struct_ov031_0220871c_2* arg0, unsigned 
     GetCurrentDate_020cf0fc((int)&var0);
     arg0->currentDate_80c_ = ((var0.year_0_ + 2000) << 16) + (var0.month_4_ << 8) + var0.day_8_;
     var1 = 0;
-    arg0->unknown_6b0_[0] = 0;
+    arg0->subjectName_6b0_[0] = 0;
     arg0->exponentLength_5a0_ = 0;
     arg0->modulusLength_594_ = 0;
     var5 = 0;
@@ -127,9 +127,9 @@ extern "C" ARM void func_ov031_0220871c(Struct_ov031_0220871c_2* arg0, unsigned 
         arg0->unknown_5ad_ = 0;
         arg0->unknown_5ac_ = 0;
         arg0->unknown_5af_ = 0;
-        arg0->unknown_6b0_[0] = 0;
-        arg0->unknown_5b0_[0] = 0;
-        arg0->unknown_7b0_[0] = 0;
+        arg0->subjectName_6b0_[0] = 0;
+        arg0->issuerName_5b0_[0] = 0;
+        arg0->commonName_7b0_[0] = 0;
         arg0->pCertificate_804_ = arg1;
         arg0->certificateLength_808_ = var3;
         int var6 = ParseCertificateElement_ov031_02207f10(arg0, &arg1, 0, 0, var1);
@@ -138,7 +138,7 @@ extern "C" ARM void func_ov031_0220871c(Struct_ov031_0220871c_2* arg0, unsigned 
             return;
         }
         var2 = VerifyCertificate_ov031_022085a8(arg0);
-        if (!var5 && arg0->pHostName_800_ && CompareHostNameWithPattern_ov031_022086b0(arg0->pHostName_800_, arg0->unknown_7b0_)) var2 |= 0x4000;
+        if (!var5 && arg0->pHostName_800_ && CompareHostNameWithPattern_ov031_022086b0(arg0->pHostName_800_, arg0->commonName_7b0_)) var2 |= 0x4000;
         var1 = var2 & 0xff;
         if (var1 == 1 && var4) {
             unsigned char* var7 = arg1 + 3;

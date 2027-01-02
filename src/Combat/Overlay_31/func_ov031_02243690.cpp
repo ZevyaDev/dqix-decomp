@@ -6,12 +6,12 @@ struct Struct_ov017_021b1e24 {
 };
 
 typedef signed char (*Type_ov017_021b1e24)(Struct_ov017_021b1e24*);
-extern Type_ov017_021b1e24 data_ov031_0224c8a8[];
+extern Type_ov017_021b1e24 gWirelessSessionStateHandlers_ov031_0224c8a8[];
 
 // USA: func_ov031_02243690
 extern "C" ARM int func_ov031_02243690(Struct_ov017_021b1e24* arg0) {
     if (arg0->unknown_2c_ >= 0) {
-        arg0->unknown_2c_ = data_ov031_0224c8a8[arg0->unknown_2c_](arg0);
+        arg0->unknown_2c_ = gWirelessSessionStateHandlers_ov031_0224c8a8[arg0->unknown_2c_](arg0);
     }
     return 1;
 }

@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 struct Struct_ov031_0220e7b0_2 { unsigned short unknown_0_; unsigned short unknown_2_; };
-struct Struct_020d54d0 { unsigned short unknown_0_; };
+struct Struct_020d54d0 { unsigned short halfwordCount_0_; };
 struct Struct_ov031_0220e7b0 {
     unsigned char unknown_0_[0x2140];
     Struct_020d54d0 unknown_2140_;

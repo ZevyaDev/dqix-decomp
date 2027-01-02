@@ -35,9 +35,9 @@ struct Struct_0205337c {
 };
 
 struct Struct_02000c9c_22 {
-    signed char unknown_0_[5];
+    signed char gestureIds_0_[5];
     signed char gestureIndex_5_;
-    signed char* inline_0205337c() { return unknown_0_; }
+    signed char* inline_0205337c() { return gestureIds_0_; }
     int inline_0205337c_2() const { return gestureIndex_5_; }
 };
 

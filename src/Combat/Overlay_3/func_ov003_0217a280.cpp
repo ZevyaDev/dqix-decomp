@@ -30,7 +30,7 @@ struct Struct_ov003_0217a280 {
 #else
     char unknown1_0_[0x88c];
 #endif
-    char unknown_88c_[0x89c - 0x88c];
+    char keyRepeat_88c_[0x89c - 0x88c];
     struct MenuLayout_0207fdcc_2* pMenuLayout_89c_;
     char unknown_8a0_[0xff8 - 0x8a0];
     short* pCursorTextId_ff8_;
@@ -71,14 +71,14 @@ extern "C" ARM void func_ov003_0217a280(struct Struct_ov003_0217a280* arg0) {
         }
         var0->cursorTextId_36_ = arg0->sellKindCursorTextId_100c_;
         OpenMenuLayoutWindow_020813ec(var0, arg0->windowId_ffe_);
-        ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_88c_);
+        ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->keyRepeat_88c_);
         arg0->pCursorTextId_ff8_ = 0;
         arg0->step_103f_++;
     } else if (arg0->step_103f_ == 1) {
         arg0->pCursorTextId_ff8_ = &arg0->sellKindCursorTextId_100c_;
         if (IsShopConfirmPressed_ov003_021765b4(arg0)) {
             PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 1, 0);
-            ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_88c_);
+            ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->keyRepeat_88c_);
             arg0->pCursorTextId_ff8_ = 0;
             switch (arg0->sellKindCursorTextId_100c_) {
             case 0x76:
@@ -98,7 +98,7 @@ extern "C" ARM void func_ov003_0217a280(struct Struct_ov003_0217a280* arg0) {
                 break;
             }
         } else if (IsShopCancelPressed_ov003_021766e8(arg0)) {
-            ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->unknown_88c_);
+            ResetKeyRepeat_0208203c((struct KeyRepeat_02081f20_2*)arg0->keyRepeat_88c_);
             arg0->pCursorTextId_ff8_ = 0;
             arg0->messageId_1036_ = 0xa;
             arg0->state_103e_ = 1;

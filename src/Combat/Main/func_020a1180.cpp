@@ -26,9 +26,9 @@ extern "C" void AppendAccoladeEntry_020a1568(struct Struct_020a1568* table, stru
 
 unsigned char data_02109d94;
 unsigned short data_02109d96;
-struct Struct_020a1568* data_02109d98;
-SafeAllocator* data_02109d9c;
-short* data_02109da0;
+struct Struct_020a1568* gAccoladeTable_02109d98;
+SafeAllocator* gAccoladeAllocator_02109d9c;
+short* gAccoladeIdFilter_02109da0;
 
 extern const char gStringFormat_020f1914[];
 
@@ -40,10 +40,10 @@ extern "C" ARM int RunAppendAccoladeEntryCommand_020a1180(Script::Parameter* par
 
     entry.id_0_0_ = params[0].ToInt();
 
-    if (data_02109da0 != 0 && data_02109d96 != 0) {
+    if (gAccoladeIdFilter_02109da0 != 0 && data_02109d96 != 0) {
         bool isInIdFilter = false;
         for (int i = 0; i < data_02109d96; i++) {
-            if (entry.id_0_0_ == data_02109da0[i]) {
+            if (entry.id_0_0_ == gAccoladeIdFilter_02109da0[i]) {
                 isInIdFilter = true;
                 break;
             }
@@ -74,10 +74,10 @@ extern "C" ARM int RunAppendAccoladeEntryCommand_020a1180(Script::Parameter* par
 
     const char* text = params[5].ToString();
     int textLength = func_020d2ff0(text);
-    entry.pText_4_ = (int)data_02109d9c->Allocate(textLength + 1);
+    entry.pText_4_ = (int)gAccoladeAllocator_02109d9c->Allocate(textLength + 1);
     sprintf((char*)entry.pText_4_, gStringFormat_020f1914, text);
     ((char*)entry.pText_4_)[textLength] = 0;
-    AppendAccoladeEntry_020a1568(data_02109d98, (struct Struct_020a1180_2*)&entry);
+    AppendAccoladeEntry_020a1568(gAccoladeTable_02109d98, (struct Struct_020a1180_2*)&entry);
 
     return 1;
 }

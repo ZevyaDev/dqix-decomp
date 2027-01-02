@@ -1896,7 +1896,7 @@ extern "C" ARM int SetDQVCPurchaseMessageParams_ov004_02159650(void* menu) {
 extern "C" void func_ov023_021f66bc(void* arg0, int arg1, void* arg2);
 extern "C" int ShowDQVCPurchaseCountAndTotal_ov004_02159384(void* menu);
 
-struct Struct_ov004_02159888 { short unknown_0_; short unknown_2_; unsigned int remainingStock_4_0_ : 7; };
+struct Struct_ov004_02159888 { short itemId_0_; short unknown_2_; unsigned int remainingStock_4_0_ : 7; };
 struct Struct_ov004_02159888_2 { char unknown_0_[8]; unsigned int category_8_0_ : 4; };
 
 // USA: func_ov004_02159888
@@ -1919,7 +1919,7 @@ extern "C" ARM int func_ov004_02159888(void* arg0) {
     struct Struct_ov004_02159888_2* var5 = ((struct Struct_ov004_02159888_2*)FindItemData_020dedd0(var4, *(short*)(gDQVCScreen_ov004_021707e0 + 0xe)));
     if (!var5) return 0;
 
-    unsigned int var6 = ((unsigned int)GetDQVCItemRemainingCapacity_ov004_0215799c(var2, var1->unknown_0_, (int)var5->category_8_0_, *(short*)(gDQVCScreen_ov004_021707e0 + 0x3a)));
+    unsigned int var6 = ((unsigned int)GetDQVCItemRemainingCapacity_ov004_0215799c(var2, var1->itemId_0_, (int)var5->category_8_0_, *(short*)(gDQVCScreen_ov004_021707e0 + 0x3a)));
     if (gDQVCScreen_ov004_021707e0[0x11] >= var6) return 0;
 
     gDQVCScreen_ov004_021707e0[0x11] = gDQVCScreen_ov004_021707e0[0x11] + 1;
@@ -1952,7 +1952,7 @@ extern "C" ARM int func_ov004_021599b4(void* arg0) {
 
 struct Struct_ov004_02159a2c { char unknown_0_[0x32]; short memberSelection_32_[4]; short memberCount_3a_; };
 
-struct Struct_ov004_0216fb50 { int unknown_0_[4]; };
+struct Struct_ov004_0216fb50 { int memberIndices_0_[4]; };
 extern Struct_ov004_0216fb50 gInitialDQVCMemberIndices_ov004_0216fb50;
 struct Struct_ov004_02159a2c_2 { char unknown_0_[8]; unsigned int category_8_0_ : 4; };
 extern "C" int GetEquipRestrictions_020dd4c4(int, struct ItemData_020dd4c4_3*);
@@ -1977,11 +1977,11 @@ extern "C" ARM int func_ov004_02159a2c(void* arg0) {
         Struct_ov004_02159a2c* var7 = ((Struct_ov004_02159a2c*)gDQVCScreen_ov004_021707e0);
         int var8 = var7->memberCount_3a_;
         for (var0 = 0; var0 < var8; var0++) {
-            var6.unknown_0_[var0] = var7->memberSelection_32_[var0];
+            var6.memberIndices_0_[var0] = var7->memberSelection_32_[var0];
         }
         int var9;
         for (var9 = 0; var9 < var8; var9++) {
-            if (!GetEquipRestrictions_020dd4c4((signed char)var6.unknown_0_[var9], (ItemData_020dd4c4_3*)var4)) break;
+            if (!GetEquipRestrictions_020dd4c4((signed char)var6.memberIndices_0_[var9], (ItemData_020dd4c4_3*)var4)) break;
         }
         if (var9 == var8) {
             PutPurchasedDQVCEquipmentInBag_ov004_02159bcc(arg0);

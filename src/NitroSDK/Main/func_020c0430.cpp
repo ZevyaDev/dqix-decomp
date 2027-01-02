@@ -6,7 +6,7 @@ struct Struct_020c0430 {
     unsigned long long unknown_10_;
     union {
         unsigned long blockBuffer_18_[16];
-        unsigned char unknown1_18_[64];
+        unsigned char blockBytes_18_[64];
     };
 };
 
@@ -26,13 +26,13 @@ extern "C" ARM void func_020c0430(unsigned char* arg0, Struct_020c0430* arg1) {
     var1 = (unsigned long)(arg1->unknown_10_ & (64 - 1));
     var2 = 64 - var1;
     if (var2 < sizeof(var0)) {
-        VectorizedMemset(&arg1->unknown1_18_[var1], 0, var2);
+        VectorizedMemset(&arg1->blockBytes_18_[var1], 0, var2);
         func_020c04e8(arg1);
         var1 = 0;
         var2 = 64;
     }
     if (var2 > sizeof(var0))
-        VectorizedMemset(&arg1->unknown1_18_[var1], 0, var2 - sizeof(var0));
+        VectorizedMemset(&arg1->blockBytes_18_[var1], 0, var2 - sizeof(var0));
 
     arg1->blockBuffer_18_[14] = (unsigned long)var0;
     arg1->blockBuffer_18_[15] = (unsigned long)(var0 >> 32);

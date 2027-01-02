@@ -2050,7 +2050,7 @@ data_ov031_02248da0 kind:data(any) addr:0x02249994
 data_ov031_02248da2 kind:data(any) addr:0x02249996
 data_ov031_02248da4 kind:data(any) addr:0x02249998
 gWifiSetupMenuAndConnectionListChosenButtonPaletteFileName_ov031_02248dae kind:data(any) addr:0x022499a2
-data_ov031_02248dc4 kind:data(any) addr:0x022499b8
+gOptionsChosenButtonPaletteIndices_ov031_02248dc4 kind:data(any) addr:0x022499b8
 gOptionsMainBGPaletteFileName_ov031_02248dcc kind:data(any) addr:0x022499c0
 gOptionsChosenButtonPaletteFileName_ov031_02248de2 kind:data(any) addr:0x022499d6
 gOptionsTouchRects_ov031_02248dfa kind:data(any) addr:0x022499ee
@@ -2156,7 +2156,7 @@ gFullScreenTouchRect_ov031_022493b8 kind:data(any) addr:0x02249fac
 gTaskListCapacities_ov031_022493c0 kind:data(any) addr:0x02249fb4
 gBase64Alphabet_ov031_022493c4 kind:data(any) addr:0x02249fb8
 gAccessPointInfoTemplate_ov031_02249408 kind:data(any) addr:0x02249ffc
-data_ov031_02249418 kind:data(any) addr:0x0224a00c
+gCountActionValue_ov031_02249418 kind:data(any) addr:0x0224a00c
 gListActionValue_ov031_02249424 kind:data(any) addr:0x0224a018
 gContentsActionValue_ov031_02249430 kind:data(any) addr:0x0224a024
 gDecimalPlaceValues64_ov031_02249440 kind:data(any) addr:0x0224a034
@@ -2206,7 +2206,7 @@ data_ov031_0224a530 kind:data(any) addr:0x0224a530
 data_ov031_0224a544 kind:data(any) addr:0x0224a544
 data_ov031_0224a550 kind:data(any) addr:0x0224a550
 data_ov031_0224a574 kind:data(any) addr:0x0224a574
-data_ov031_022499f4 kind:data(any) addr:0x0224a5f4
+gEmptyString_ov031_022499f4 kind:data(any) addr:0x0224a5f4
 gDefaultServerHostName_ov031_022499f8 kind:data(any) addr:0x0224a5f8
 gTestAccountServerURL_ov031_02249a14 kind:data(any) addr:0x0224a614
 data_ov031_02249a3c kind:data(any) addr:0x0224a63c
@@ -2350,7 +2350,7 @@ data_ov031_0224adf0 kind:data(any) addr:0x0224adf0
 gMonthNames_ov031_0224a1f4 kind:data(any) addr:0x0224adf4
 gHTTPDateTemplate_ov031_0224a224 kind:data(any) addr:0x0224ae24
 gServiceHostRequestAllocDebugLabel_ov031_0224a244 kind:data(any) addr:0x0224ae44
-data_ov031_0224a254 kind:data(any) addr:0x0224ae54
+gServiceHostRequestFreeDebugLabel_ov031_0224a254 kind:data(any) addr:0x0224ae54
 gAccountServerURL_ov031_0224a264 kind:data(any) addr:0x0224ae64
 gActionKey_ov031_0224a284 kind:data(any) addr:0x0224ae84
 gServiceHostActionValue_ov031_0224a28c kind:data(any) addr:0x0224ae8c
@@ -2484,7 +2484,7 @@ gConnectionListSubBGScreenDataFileName_ov031_0224b818 kind:data(any) addr:0x0224
 gWifiSetupMenuAndConnectionListMainBGCharacterDataFileName_ov031_0224b82c kind:data(any) addr:0x0224c42c
 gWifiSetupMenuAndConnectionListMainBGPaletteFileName_ov031_0224b844 kind:data(any) addr:0x0224c444
 gWifiSetupMenuMainBGScreenDataFileName_ov031_0224b85c kind:data(any) addr:0x0224c45c
-data_ov031_0224b870 kind:data(any) addr:0x0224c470
+gOptionsMessageMainBGScreenDataFileName_ov031_0224b870 kind:data(any) addr:0x0224c470
 gOptionsMessageMainBGScreenDataFileName_ov031_0224b884 kind:data(any) addr:0x0224c484
 gSystemInformationMainBGScreenDataFileName_ov031_0224b898 kind:data(any) addr:0x0224c498
 gMACAddressTextFormat_ov031_0224b8ac kind:data(any) addr:0x0224c4ac
@@ -2520,7 +2520,7 @@ gSettingsEntryMainObjPaletteFileName_ov031_0224bb0c kind:data(any) addr:0x0224c7
 gSetupMethodAndConnectionSettingsMainBGCharacterDataFileName_ov031_0224bb20 kind:data(any) addr:0x0224c720
 gConnectionSettingsMainBG2CharacterDataFileName_ov031_0224bb38 kind:data(any) addr:0x0224c738
 gConnectionSettingsMainBG3ScreenDataFileName_ov031_0224bb50 kind:data(any) addr:0x0224c750
-data_ov031_0224bb64 kind:data(any) addr:0x0224c764
+gWifiSetupMainObjPaletteFileName_ov031_0224bb64 kind:data(any) addr:0x0224c764
 gIPAddressTextFormat_ov031_0224bb7c kind:data(any) addr:0x0224c77c
 gConnectionSetupMainBGCharacterDataFileName_ov031_0224bb8c kind:data(any) addr:0x0224c78c
 gConnectionSetupMainBGPaletteFileName_ov031_0224bba4 kind:data(any) addr:0x0224c7a4
@@ -2616,7 +2616,7 @@ gWirelessAlreadyIdleDebugLabel_ov031_0224c4fc kind:data(any) addr:0x0224d0fc
 gWirelessFinalizeStateLogFormat_ov031_0224c520 kind:data(any) addr:0x0224d120
 gUtilityArchivePath_ov031_0224c544 kind:data(any) addr:0x0224d144
 gUtilityArchiveRootPathFormat_ov031_0224c55c kind:data(any) addr:0x0224d15c
-data_ov031_0224c564 kind:data(any) addr:0x0224d164
+gROMFilesystemRootPath_ov031_0224c564 kind:data(any) addr:0x0224d164
 gCompressedFileExtension_ov031_0224c56c kind:data(any) addr:0x0224d16c
 gKoreanScreenTextFontFileNames_ov031_0224c570 kind:data(any) addr:0x0224d170
 gScreenTextFontFileNames_ov031_0224c578 kind:data(any) addr:0x0224d178
@@ -2650,7 +2650,7 @@ gContentsKey_ov031_0224c754 kind:data(any) addr:0x0224d354
 gContentLengthHeader_ov031_0224c760 kind:data(any) addr:0x0224d360
 gHTTPURLPrefix_ov031_0224c770 kind:data(any) addr:0x0224d370
 gHTTPSURLPrefix_ov031_0224c778 kind:data(any) addr:0x0224d378
-data_ov031_0224c784 kind:data(any) addr:0x0224d384
+gHTTPStatusCodeKey_ov031_0224c784 kind:data(any) addr:0x0224d384
 gGetMethodPrefix_ov031_0224c794 kind:data(any) addr:0x0224d394
 gPostMethodPrefix_ov031_0224c79c kind:data(any) addr:0x0224d39c
 gHeadMethodPrefix_ov031_0224c7a4 kind:data(any) addr:0x0224d3a4
@@ -2673,7 +2673,7 @@ gKeepAliveValue_ov031_0224c87c kind:data(any) addr:0x0224d47c
 gTransferEncodingHeader_ov031_0224c888 kind:data(any) addr:0x0224d488
 gChunkedValue_ov031_0224c89c kind:data(any) addr:0x0224d49c
 gIsHostLookupMutexUninitialized_ov031_0224c8a4 kind:data(any) addr:0x0224d4a4
-data_ov031_0224c8a8 kind:data(any) addr:0x0224d4a8
+gWirelessSessionStateHandlers_ov031_0224c8a8 kind:data(any) addr:0x0224d4a8
 gAccessPointNameOpcodes_ov031_jpn_0224d4bc kind:data(any) addr:0x0224d4bc
 gNetworkSessionOpcodes_ov031_0224c8dc kind:data(any) addr:0x0224d4dc
 gAccessPointInfoPath_ov031_0224c90c kind:data(any) addr:0x0224d50c

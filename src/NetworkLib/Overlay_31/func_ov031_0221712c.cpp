@@ -4,12 +4,12 @@
 struct Struct_ov031_0221712c {
     char unknown_0_[0x1008];
     int resultCode_1008_;
-    char unknown_100c_[4];
-    char unknown_1010_[0xf];
-    char unknown_101f_[0x33];
-    char unknown_1052_[0x12d];
-    char unknown_117f_[9];
-    char unknown_1188_[0x41];
+    char returnCodeText_100c_[4];
+    char dateTime_1010_[0xf];
+    char locator_101f_[0x33];
+    char token_1052_[0x12d];
+    char challenge_117f_[9];
+    char cookie_1188_[0x41];
     char unknown_11c9_[0x14b];
     void* pRequest_1314_;
 };
@@ -43,34 +43,34 @@ extern "C" ARM int func_ov031_0221712c() {
         return 18;
     }
     if (DecodeHTTPResponseValue_ov031_02218e84(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_, (int)gReturnCodeKey_ov031_02249c08,
-                                  gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_100c_, 4) <= 0) {
+                                  gAccountRequest_ov031_0224e5e8.pWork_8_->returnCodeText_100c_, 4) <= 0) {
         gAccountRequest_ov031_0224e5e8.pWork_8_->resultCode_1008_ = 0x4e85;
         return 14;
     }
-    var1 = ParseIntegerInBase_020059cc(gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_100c_, &var0, 10);
+    var1 = ParseIntegerInBase_020059cc(gAccountRequest_ov031_0224e5e8.pWork_8_->returnCodeText_100c_, &var0, 10);
     Struct_ov031_0221712c* var2 = gAccountRequest_ov031_0224e5e8.pWork_8_;
-    if (var0 != var2->unknown_100c_ + strlen(var2->unknown_100c_)) {
+    if (var0 != var2->returnCodeText_100c_ + strlen(var2->returnCodeText_100c_)) {
         var2->resultCode_1008_ = 0x4e85;
         return 12;
     }
     var2->resultCode_1008_ = var1 + 20000;
     if (var1 < 100) {
-    gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1052_[0] = 0;
-    gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_101f_[0] = 0;
-    gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_117f_[0] = 0;
-    gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1010_[0] = 0;
-    gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1188_[0] = 0;
+    gAccountRequest_ov031_0224e5e8.pWork_8_->token_1052_[0] = 0;
+    gAccountRequest_ov031_0224e5e8.pWork_8_->locator_101f_[0] = 0;
+    gAccountRequest_ov031_0224e5e8.pWork_8_->challenge_117f_[0] = 0;
+    gAccountRequest_ov031_0224e5e8.pWork_8_->dateTime_1010_[0] = 0;
+    gAccountRequest_ov031_0224e5e8.pWork_8_->cookie_1188_[0] = 0;
     DecodeHTTPResponseValue_ov031_02218e84(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_, (int)gTokenKey_ov031_02249c14,
-                              gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1052_, 0x12d);
+                              gAccountRequest_ov031_0224e5e8.pWork_8_->token_1052_, 0x12d);
     DecodeHTTPResponseValue_ov031_02218e84(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_, (int)gLocatorKey_ov031_02249c1c,
-                              gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_101f_, 0x33);
+                              gAccountRequest_ov031_0224e5e8.pWork_8_->locator_101f_, 0x33);
     DecodeHTTPResponseValue_ov031_02218e84(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_, (int)gChallengeKey_ov031_02249c24,
-                              gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_117f_, 9);
+                              gAccountRequest_ov031_0224e5e8.pWork_8_->challenge_117f_, 9);
     DecodeHTTPResponseValue_ov031_02218e84(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_, (int)gDateTimeKey_ov031_02249c30,
-                              gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1010_, 0xf);
+                              gAccountRequest_ov031_0224e5e8.pWork_8_->dateTime_1010_, 0xf);
     CopyHTTPResponseValue_ov031_02218ed8(gAccountRequest_ov031_0224e5e8.pWork_8_->pRequest_1314_, gSetCookieHeader_ov031_02249c3c,
-                        gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1188_, 0x41);
-    gAccountRequest_ov031_0224e5e8.pWork_8_->unknown_1188_[0x2b] = 0;
+                        gAccountRequest_ov031_0224e5e8.pWork_8_->cookie_1188_, 0x41);
+    gAccountRequest_ov031_0224e5e8.pWork_8_->cookie_1188_[0x2b] = 0;
     if (var1 != 40) gAccountRequest_ov031_0224e5e8.unknown_0_ = 1;
     else gAccountRequest_ov031_0224e5e8.unknown_0_ = 2;
     }

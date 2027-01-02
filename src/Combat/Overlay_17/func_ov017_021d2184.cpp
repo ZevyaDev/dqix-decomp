@@ -21,7 +21,7 @@ extern "C" void* func_0205ec34(void);
 extern "C" void QueueOutgoingPacket_0205e330(void* packetQueue, void* packet, int flags);
 
 struct Struct_ov017_021d2184 {
-    unsigned char unknown_0_[14];
+    unsigned char chunkData_0_[14];
     unsigned short chunkSize_e_0_ : 4;
     unsigned short joiningPlayerIndex_e_4_ : 2;
     unsigned short chunkIndex_e_6_ : 10;
@@ -51,7 +51,7 @@ extern "C" ARM void func_ov017_021d2184(unsigned short arg0) {
                 var2->chunkSize_e_0_ = var4;
             }
             var2->chunkIndex_e_6_ = var5;
-            memcpy(var2->unknown_0_, var3, var2->chunkSize_e_0_);
+            memcpy(var2->chunkData_0_, var3, var2->chunkSize_e_0_);
             QueueOutgoingPacket_0205e330(var1, &var0, 0);
             var3 += 14;
             var4 -= 14;

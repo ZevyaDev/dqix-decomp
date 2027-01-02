@@ -11,7 +11,7 @@ struct Struct_ov024_021eecc8 {
 	unsigned char enemyGroupCount_1_4_ : 2;
 	unsigned char unknown_1_6_ : 2;
 	char unknown_2_[4];
-	unsigned char unknown_6_[8];
+	unsigned char enemySlots_6_[8];
 	unsigned char enemyCount_e_0_ : 4;
 	unsigned char unknown_e_4_ : 4;
 	char unknown_f_[0x18 - 0xf];
@@ -40,7 +40,7 @@ extern "C" ARM int func_ov024_021eecc8(struct Struct_ov024_021eecc8_3* arg0, int
 	for (int var6 = 0; var6 < var0->enemyGroupCount_1_4_; var6++) {
 		struct Struct_ov024_021eecc8* var7 = &var0[var6];
 		for (int var8 = 0; var8 < var7->enemyCount_e_0_; var8++) {
-			int var9 = var7->unknown_6_[var8] + 0xc0;
+			int var9 = var7->enemySlots_6_[var8] + 0xc0;
 			GameObject* var10 = GetCombatantByID(arg0->pBattle_0_, (short)var9);
 			if (!var10) continue;
 			if (((struct Struct_ov024_021eecc8_2*)var10->currentStats_)->unknown_18_ & 0x2000) continue;

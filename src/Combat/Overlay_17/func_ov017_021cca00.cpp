@@ -10,7 +10,7 @@ extern "C" int func_02053c6c(unsigned char* gameObject);
 struct Struct_ov017_021cca00 {
     unsigned short memberIndex_0_;
     unsigned short takenVocations_2_;
-    unsigned char unknown_4_[12];
+    unsigned char revocationCounts_4_[12];
 };
 
 struct Struct_ov017_021cca00_2 {
@@ -21,7 +21,7 @@ struct Struct_ov017_021cca00_2 {
 
 struct Struct_ov017_021cca00_3 {
     char unknown_0_[0x186];
-    unsigned char unknown_186_[13];
+    unsigned char revocationCounts_186_[13];
 #if defined(jpn)
     char unknown_193_[0x8b8 - 0x193];
 #else
@@ -39,6 +39,6 @@ extern "C" ARM void func_ov017_021cca00(int arg0, unsigned char* arg1, GameState
     if (var2 == NULL) return;
     var2->takenVocations_954_ = var0->takenVocations_2_;
     for (int var3 = 0; var3 < 12; ++var3) {
-        var2->unknown_186_[var3 + 1] = var0->unknown_4_[var3];
+        var2->revocationCounts_186_[var3 + 1] = var0->revocationCounts_4_[var3];
     }
 }
