@@ -24,40 +24,40 @@ struct Struct_02092f80 {
     unsigned char unknown_20_[0xc];
     int loadTaskId_2c_;
     unsigned char unknown_30_[0x34 - 0x30];
-    unsigned char unknown_34_;
-    unsigned char unknown_35_;
+    unsigned char step_34_;
+    unsigned char subStep_35_;
     unsigned char unknown_36_;
-    unsigned char unknown_37_;
+    unsigned char flags_37_;
 };
 
-// USA: func_02092f80
-extern "C" ARM void func_02092f80(Struct_02092f80* arg0) {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    unsigned char var1 = arg0->unknown_35_;
+// USA: UpdateCallToArmsLoad_02092f80
+extern "C" ARM void UpdateCallToArmsLoad_02092f80(Struct_02092f80* callToArms) {
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    unsigned char subStep = callToArms->subStep_35_;
 
-    if (var1 == 0) {
+    if (subStep == 0) {
 #if defined(jpn)
-        arg0->loadTaskId_2c_ = var0->QueueLoadFile(gCallToArmsStringPath_jpn_020f143c, NULL);
+        callToArms->loadTaskId_2c_ = backgroundLoader->QueueLoadFile(gCallToArmsStringPath_jpn_020f143c, NULL);
 #else
-        arg0->loadTaskId_2c_ = var0->QueueLoadFileInGP2(gCallToArmsStringPath_020f1368, gCallToArmsStringFileName_020f1382, NULL);
+        callToArms->loadTaskId_2c_ = backgroundLoader->QueueLoadFileInGP2(gCallToArmsStringPath_020f1368, gCallToArmsStringFileName_020f1382, NULL);
 #endif
-        arg0->unknown_35_++;
-    } else if (var1 == 1) {
-        if (var0->GetTaskStatus(arg0->loadTaskId_2c_)) {
-            void* var2;
-            unsigned int var3;
-            var0->GetLoadedFileByID(arg0->loadTaskId_2c_, &var2, &var3);
-            arg0->allocator_0_.Reset();
-            ((StringList*)(&arg0->stringList_14_))->LoadFromMemory((SafeAllocator*)(&arg0->allocator_0_), (const void*)(var2), var3);
-            var0->RemoveTask(arg0->loadTaskId_2c_);
-            arg0->loadTaskId_2c_ = -1;
-            arg0->unknown_35_++;
+        callToArms->subStep_35_++;
+    } else if (subStep == 1) {
+        if (backgroundLoader->GetTaskStatus(callToArms->loadTaskId_2c_)) {
+            void* fileData;
+            unsigned int fileSize;
+            backgroundLoader->GetLoadedFileByID(callToArms->loadTaskId_2c_, &fileData, &fileSize);
+            callToArms->allocator_0_.Reset();
+            ((StringList*)(&callToArms->stringList_14_))->LoadFromMemory((SafeAllocator*)(&callToArms->allocator_0_), (const void*)(fileData), fileSize);
+            backgroundLoader->RemoveTask(callToArms->loadTaskId_2c_);
+            callToArms->loadTaskId_2c_ = -1;
+            callToArms->subStep_35_++;
         }
-    } else if (var1 == 2) {
-        arg0->unknown_34_ = 3;
-        arg0->unknown_35_ = 0;
-        if (arg0->unknown_37_ & 0x1) arg0->unknown_34_ = 1;
-        if (!(arg0->unknown_37_ & 0x8)) arg0->unknown_37_ |= 0x4;
-        arg0->unknown_36_ = 0;
+    } else if (subStep == 2) {
+        callToArms->step_34_ = 3;
+        callToArms->subStep_35_ = 0;
+        if (callToArms->flags_37_ & 0x1) callToArms->step_34_ = 1;
+        if (!(callToArms->flags_37_ & 0x8)) callToArms->flags_37_ |= 0x4;
+        callToArms->unknown_36_ = 0;
     }
 }

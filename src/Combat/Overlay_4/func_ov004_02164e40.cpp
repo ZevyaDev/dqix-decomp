@@ -31,92 +31,92 @@ extern "C" void SetMessageName_020464e8(char* messageWindow, int arg1, char* nam
 
 extern unsigned char* gTreasureMapScreen_ov004_02171010;
 
-// USA: func_ov004_02164e40
-extern "C" ARM int func_ov004_02164e40(void* arg0) {
-    void* var0 = (void*)GetMessageWindow_020421a0();
-    ClearMessageParams_02046380(var0);
+// USA: SetSelectedTreasureMapMessageParams_ov004_02164e40
+extern "C" ARM int SetSelectedTreasureMapMessageParams_ov004_02164e40(void* menu) {
+    void* messageWindow = (void*)GetMessageWindow_020421a0();
+    ClearMessageParams_02046380(messageWindow);
 
-    GameState* var1 = GameState::GetInstance();
-    GetProtagonistObjectIndex_020100a8(var1);
-    GameObject* var2 = var1->GetUnknownGameObject();
+    GameState* gameState = GameState::GetInstance();
+    GetProtagonistObjectIndex_020100a8(gameState);
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
 
-    void* var3 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0xa);
-    if (!var3) return 0;
-    if (func_ov023_021f6f10(var3) != 7) return 0;
+    void* grid = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0xa);
+    if (!grid) return 0;
+    if (func_ov023_021f6f10(grid) != 7) return 0;
 
-    unsigned int var4 = GetMenuGridCursorRow_ov023_021f9bb0((struct MenuGrid_ov004_021549e4_2*)var3);
+    unsigned int cursorRow = GetMenuGridCursorRow_ov023_021f9bb0((struct MenuGrid_ov004_021549e4_2*)grid);
 
 #if defined(jpn)
-    char var5[32];
-    char var6[32];
-    char var7[32];
-    char var8[32];
-    VectorizedMemset(var5, 0, 32);
-    VectorizedMemset(var6, 0, 32);
-    VectorizedMemset(var7, 0, 32);
-    VectorizedMemset(var8, 0, 32);
+    char firstNamePart[32];
+    char secondNamePart[32];
+    char thirdNamePart[32];
+    char fourthNamePart[32];
+    VectorizedMemset(firstNamePart, 0, 32);
+    VectorizedMemset(secondNamePart, 0, 32);
+    VectorizedMemset(thirdNamePart, 0, 32);
+    VectorizedMemset(fourthNamePart, 0, 32);
 
-    unsigned int var9 = var4 * 0x1e4;
-    unsigned char* var10 = gTreasureMapScreen_ov004_02171010;
-    unsigned char* var11 = var10 + 0xad5;
-    var11 = var11 + var9;
-    unsigned char var12 = *var11;
-    if (var12 == 1) {
-        char* var13 = (char*)var10 + 0xb20 + var9;
-        strcpy(var5, var13 + 0x3b);
-        char* var14 = (char*)gTreasureMapScreen_ov004_02171010 + 0xb20;
-        var14 = var14 + var9;
-        strcpy(var6, var14 + 0x5b);
-        strcpy(var7, &data_ov004_02170e42);
-        char* var15 = (char*)gTreasureMapScreen_ov004_02171010 + 0xb20;
-        var15 = var15 + var9;
-        strcpy(var8, var15 + 0x9b);
-    } else if (var12 == 2) {
-        char* var16 = (char*)var10 + 0xb20 + var9;
-        strcpy(var5, var16 + 0x90);
-        char* var17 = (char*)gTreasureMapScreen_ov004_02171010 + 0xb20;
-        var17 = var17 + var9;
-        strcpy(var6, var17 + 0xb0);
-        strcpy(var7, &data_ov004_02170598);
-        char* var18 = (char*)gTreasureMapScreen_ov004_02171010 + 0xb20;
-        var18 = var18 + var9;
-        strcpy(var8, var18 + 0xd0);
+    unsigned int mapDetailsOffset = cursorRow * 0x1e4;
+    unsigned char* screen = gTreasureMapScreen_ov004_02171010;
+    unsigned char* mapTypeAddress = screen + 0xad5;
+    mapTypeAddress = mapTypeAddress + mapDetailsOffset;
+    unsigned char mapType = *mapTypeAddress;
+    if (mapType == 1) {
+        char* regularMap = (char*)screen + 0xb20 + mapDetailsOffset;
+        strcpy(firstNamePart, regularMap + 0x3b);
+        char* regularMapForSuffix = (char*)gTreasureMapScreen_ov004_02171010 + 0xb20;
+        regularMapForSuffix = regularMapForSuffix + mapDetailsOffset;
+        strcpy(secondNamePart, regularMapForSuffix + 0x5b);
+        strcpy(thirdNamePart, &data_ov004_02170e42);
+        char* regularMapForLevel = (char*)gTreasureMapScreen_ov004_02171010 + 0xb20;
+        regularMapForLevel = regularMapForLevel + mapDetailsOffset;
+        strcpy(fourthNamePart, regularMapForLevel + 0x9b);
+    } else if (mapType == 2) {
+        char* legacyMap = (char*)screen + 0xb20 + mapDetailsOffset;
+        strcpy(firstNamePart, legacyMap + 0x90);
+        char* legacyMapForFixedString = (char*)gTreasureMapScreen_ov004_02171010 + 0xb20;
+        legacyMapForFixedString = legacyMapForFixedString + mapDetailsOffset;
+        strcpy(secondNamePart, legacyMapForFixedString + 0xb0);
+        strcpy(thirdNamePart, &data_ov004_02170598);
+        char* legacyMapForLevel = (char*)gTreasureMapScreen_ov004_02171010 + 0xb20;
+        legacyMapForLevel = legacyMapForLevel + mapDetailsOffset;
+        strcpy(fourthNamePart, legacyMapForLevel + 0xd0);
     }
-    if (var2) {
-        SetMessageString_02046574((Struct_02046574_2*)var0, 0, (char*)var2->baseStats_);
+    if (currentLeader) {
+        SetMessageString_02046574((Struct_02046574_2*)messageWindow, 0, (char*)currentLeader->baseStats_);
     }
-    SetMessageString_02046574((Struct_02046574_2*)var0, 1, var5);
-    SetMessageString_02046574((Struct_02046574_2*)var0, 2, var6);
-    SetMessageString_02046574((Struct_02046574_2*)var0, 3, var7);
-    SetMessageString_02046574((Struct_02046574_2*)var0, 4, var8);
-    SetMessageString_02046574((Struct_02046574_2*)var0, 5, (char*)GetTreasureMapRequestName_02011aa0((char*)var1, 0));
-    SetMessageString_02046574((Struct_02046574_2*)var0, 6, (char*)GetTreasureMapRequestName_02011aa0((char*)var1, 1));
-    SetMessageString_02046574((Struct_02046574_2*)var0, 7, (char*)GetTreasureMapRequestName_02011aa0((char*)var1, 2));
-    SetMessageString_02046574((Struct_02046574_2*)var0, 8, (char*)GetTreasureMapRequestName_02011aa0((char*)var1, 3));
+    SetMessageString_02046574((Struct_02046574_2*)messageWindow, 1, firstNamePart);
+    SetMessageString_02046574((Struct_02046574_2*)messageWindow, 2, secondNamePart);
+    SetMessageString_02046574((Struct_02046574_2*)messageWindow, 3, thirdNamePart);
+    SetMessageString_02046574((Struct_02046574_2*)messageWindow, 4, fourthNamePart);
+    SetMessageString_02046574((Struct_02046574_2*)messageWindow, 5, (char*)GetTreasureMapRequestName_02011aa0((char*)gameState, 0));
+    SetMessageString_02046574((Struct_02046574_2*)messageWindow, 6, (char*)GetTreasureMapRequestName_02011aa0((char*)gameState, 1));
+    SetMessageString_02046574((Struct_02046574_2*)messageWindow, 7, (char*)GetTreasureMapRequestName_02011aa0((char*)gameState, 2));
+    SetMessageString_02046574((Struct_02046574_2*)messageWindow, 8, (char*)GetTreasureMapRequestName_02011aa0((char*)gameState, 3));
 #else
-    char var19[0x40];
-    VectorizedMemset(var19, 0, 0x40);
+    char topScreenName[0x40];
+    VectorizedMemset(topScreenName, 0, 0x40);
 
-    unsigned char* var20 = gTreasureMapScreen_ov004_02171010;
-    unsigned int var21 = var4 * 0x1c4;
-    unsigned char* var22 = var20 + 0xad5;
-    var22 = var22 + var21;
-    unsigned char var23 = *var22;
-    if (var23 == 1) {
-        char* var24 = (char*)var20 + 0xb20;
-        var24 = var24 + var21;
-        strcpy(var19, var24 + 0x63);
-    } else if (var23 == 2) {
-        char* var25 = (char*)var20 + 0xb20;
-        var25 = var25 + var21;
-        strcpy(var19, var25 + 0xf8);
+    unsigned char* screen = gTreasureMapScreen_ov004_02171010;
+    unsigned int mapDetailsOffset = cursorRow * 0x1c4;
+    unsigned char* mapTypeAddress = screen + 0xad5;
+    mapTypeAddress = mapTypeAddress + mapDetailsOffset;
+    unsigned char mapType = *mapTypeAddress;
+    if (mapType == 1) {
+        char* regularMap = (char*)screen + 0xb20;
+        regularMap = regularMap + mapDetailsOffset;
+        strcpy(topScreenName, regularMap + 0x63);
+    } else if (mapType == 2) {
+        char* legacyMap = (char*)screen + 0xb20;
+        legacyMap = legacyMap + mapDetailsOffset;
+        strcpy(topScreenName, legacyMap + 0xf8);
     }
 
-    if (var2) {
-        char* var26 = (char*)var2->baseStats_;
-        SetMessageString_02046574((struct Struct_02046574_2*)var0, 0, var26);
+    if (currentLeader) {
+        char* leaderName = (char*)currentLeader->baseStats_;
+        SetMessageString_02046574((struct Struct_02046574_2*)messageWindow, 0, leaderName);
     }
-    SetMessageName_020464e8((char*)var0, 0, var19);
+    SetMessageName_020464e8((char*)messageWindow, 0, topScreenName);
 #endif
     return 0;
 }

@@ -34,7 +34,7 @@ struct PattyMember_020830cc_2 {
     unsigned char learnedSpells_111_[9];
     unsigned char learnedSkillEntries_11a_[0x24];
     unsigned char flags_13e_;
-    unsigned char unknown_13f_0_ : 3;
+    unsigned char presetIndex_13f_0_ : 3;
     unsigned char tactic_13f_3_ : 5;
     unsigned char name_140_[0xc];
     struct Struct_02082cdc_2 packedStats_14c_[5];
@@ -145,7 +145,7 @@ extern "C" ARM void BuildPattyMember_020830cc(struct PartyMemberData_020830cc* m
     packedStats[4].unknown_1_2_ = memberData->stats_0_[3].unknown_0_0_;
     memcpy(pattyMember->unknown_160_, memberData->unknown_488_, 0x1c);
     pattyMember->npcCompanionKind_1_5_ = memberData->npcCompanionKind_56b_0_;
-    pattyMember->unknown_13f_0_ = memberData->unknown_56b_4_;
+    pattyMember->presetIndex_13f_0_ = memberData->unknown_56b_4_;
     memcpy(pattyMember->unknown_17c_, memberData->unknown_4a4_, 0xc0);
     pattyMember->tactic_13f_3_ = memberData->tactic_94c_;
 }

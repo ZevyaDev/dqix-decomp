@@ -148,7 +148,7 @@ static inline int inline_0205faf4_2(void* arg0) {
 static inline char* inline_0205faf4_3(void* arg0) {
     return (char*)arg0 + REGION_VALUE(0x543c, 0x569c);
 }
-struct Struct_0205faf4_18 { int unknown_0_0_:19, unknown_2_3_:11; };
+struct Struct_0205faf4_18 { int unknown_0_0_:19, titleId_2_3_:11; };
 static inline struct Struct_0205faf4_6* inline_0205faf4_4(struct Struct_0203d028_3* arg0, unsigned char arg1) {
     return (struct Struct_0205faf4_6*)(*(char**)((char*)arg0 + REGION_VALUE(0x144, 0x150)) + 0x194 + arg1 * 0x20);
 }
@@ -389,7 +389,7 @@ extern "C" ARM int IsConditionMet_0205faf4(struct Struct_0203d028_2* flagManager
     }
     case 43: {
         char* var39 = inline_0205faf4_3((void*)GameState::GetInstance());
-        return ((struct Struct_0205faf4_18*)(var39 + 4))->unknown_2_3_ == CU16(2);
+        return ((struct Struct_0205faf4_18*)(var39 + 4))->titleId_2_3_ == CU16(2);
     }
     case 44: {
         struct Struct_0203d028_2* var40 = (struct Struct_0203d028_2*)(void*)GameState::GetInstance();

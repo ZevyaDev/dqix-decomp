@@ -10,7 +10,7 @@ struct Struct_ov004_02171034_6 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
     unsigned char unknown_2_;
-    unsigned char unknown_3_;
+    unsigned char titleState_3_;
     unsigned char unknown_4_;
     unsigned char unknown_5_;
     unsigned char playSeconds_6_;
@@ -26,42 +26,42 @@ extern Struct_ov004_02171034_6 gTitleMenuContext_ov004_02171034;
 extern "C" ARM int func_ov004_0216dad0(void) {
     GameState* var0 = GameState::GetInstance();
     SetTitleIdleTimeoutEnabled_02012028(var0, 1);
-    gTitleMenuContext_ov004_02171034.unknown_3_ = 0;
+    gTitleMenuContext_ov004_02171034.titleState_3_ = 0;
     gTitleMenuContext_ov004_02171034.unknown_0_ = 0;
     int var1 = GetSaveHeaderStatus_020ab9c0(0);
     int var2 = GetSaveHeaderStatus_020ab9c0(1);
     if (var1 == 1 || var2 == 1) {
-        gTitleMenuContext_ov004_02171034.unknown_3_ = 6;
+        gTitleMenuContext_ov004_02171034.titleState_3_ = 6;
         return 0;
     }
     if (var2 == 4) {
-        gTitleMenuContext_ov004_02171034.unknown_3_ = 0;
+        gTitleMenuContext_ov004_02171034.titleState_3_ = 0;
         if (var1 == 3) {
             gTitleMenuContext_ov004_02171034.unknown_0_ = 1;
         }
         return 0;
     }
     if (var2 == 2) {
-        gTitleMenuContext_ov004_02171034.unknown_3_ = 7;
+        gTitleMenuContext_ov004_02171034.titleState_3_ = 7;
         return 0;
     }
     if (var1 == 2) {
-        gTitleMenuContext_ov004_02171034.unknown_3_ = 4;
+        gTitleMenuContext_ov004_02171034.titleState_3_ = 4;
         return 0;
     }
     if (var1 == 0) {
-        gTitleMenuContext_ov004_02171034.unknown_3_ = 1;
+        gTitleMenuContext_ov004_02171034.titleState_3_ = 1;
     } else if (var1 == 3) {
-        gTitleMenuContext_ov004_02171034.unknown_3_ = 2;
+        gTitleMenuContext_ov004_02171034.titleState_3_ = 2;
     }
-    if (gTitleMenuContext_ov004_02171034.unknown_3_ == 1) {
+    if (gTitleMenuContext_ov004_02171034.titleState_3_ == 1) {
         unsigned char var3[3];
         if (LoadSaveSummary_020ab5d4(gTitleMenuContext_ov004_02171034.pSaveProgress_10_, 0, 0, var3) == 0) {
             unsigned char var4 = var0->unknown_5cc8_;
             if (var4 == 0) {
-                gTitleMenuContext_ov004_02171034.unknown_3_ = 6;
+                gTitleMenuContext_ov004_02171034.titleState_3_ = 6;
             } else if (var4 == 2) {
-                gTitleMenuContext_ov004_02171034.unknown_3_ = 4;
+                gTitleMenuContext_ov004_02171034.titleState_3_ = 4;
             }
             return 0;
         }

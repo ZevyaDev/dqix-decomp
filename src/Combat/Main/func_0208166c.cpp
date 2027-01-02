@@ -10,7 +10,7 @@ struct Struct_0208166c {
     unsigned char color_0_4_ : 4;
 };
 struct Struct_0208166c_2 {
-    unsigned char unknown_0_0_ : 2;
+    unsigned char alignment_0_0_ : 2;
     unsigned char unknown_0_2_ : 6;
 };
 
@@ -60,7 +60,7 @@ extern "C" ARM void func_0208166c(void* arg0, void* arg1, void* arg2) {
     }
 
     int var11 = 0;
-    if (F14(var2)->unknown_0_0_) {
+    if (F14(var2)->alignment_0_0_) {
         var11 = GetTextWidth_020420e8(var5, 0);
     }
 

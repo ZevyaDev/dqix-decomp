@@ -22,7 +22,7 @@ struct Struct_020d424c_2
 
 struct Struct_021142e0_3
 {
-    unsigned short unknown_0_;
+    unsigned short isDriverStarted_0_;
     Struct_020d424c_2* pDriver_4_;
 };
 

@@ -10,16 +10,16 @@ extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* 
 struct Struct_ov024_021e0b48 { unsigned char unknown_0_0_ : 7; unsigned char isCriticalHit_0_7_ : 1; };
 struct Struct_ov024_021e0b48_2 { char unknown_0_[0xc]; void* pTarget_c_; void* pBattle_10_; };
 
-// USA: func_ov024_021e0b48
-extern "C" ARM void* func_ov024_021e0b48(struct Struct_ov024_021e0b48_2* arg0, int arg1, int arg2) {
-	GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
-	if (!var0) return 0;
-	if (TryEnrageEnemy_ov024_021eb08c(arg0, arg1, arg2, 0x11) != 0) {
-		QueueRageAction_ov000_0215a908(arg0->pBattle_10_, arg2);
+// USA: ApplyEnrageEffect_ov024_021e0b48
+extern "C" ARM void* ApplyEnrageEffect_ov024_021e0b48(struct Struct_ov024_021e0b48_2* actionRunner, int actorIndex, int targetIndex) {
+	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
+	if (!target) return 0;
+	if (TryEnrageEnemy_ov024_021eb08c(actionRunner, actorIndex, targetIndex, 0x11) != 0) {
+		QueueRageAction_ov000_0215a908(actionRunner->pBattle_10_, targetIndex);
 	}
-	void* var1 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-	if (!var1) return 0;
-	struct Struct_ov024_021e0b48* var2 = (struct Struct_ov024_021e0b48*)((char*)arg0->pTarget_c_ + 0x1c);
-	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var1, var0, 0, 0, 0, var2->isCriticalHit_0_7_ != 0);
-	return var1;
+	void* actionResult = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+	if (!actionResult) return 0;
+	struct Struct_ov024_021e0b48* targetFlags = (struct Struct_ov024_021e0b48*)((char*)actionRunner->pTarget_c_ + 0x1c);
+	SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_, actionResult, target, 0, 0, 0, targetFlags->isCriticalHit_0_7_ != 0);
+	return actionResult;
 }

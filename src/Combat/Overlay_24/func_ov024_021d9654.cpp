@@ -4,14 +4,14 @@
 
 struct Struct_ov024_021d9654 { struct Random* pBattle_0_; };
 
-// USA: func_ov024_021d9654
-extern "C" ARM int func_ov024_021d9654(struct Struct_ov024_021d9654* arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
-	GameState* var0 = GameState::GetInstance();
-	GameObject* var1 = var0->GetCombatantByIndex(arg1);
-	if (!var1) return arg5;
-	struct Random* var2 = arg0->pBattle_0_;
-	if (NextRandomMax(var2, 2) > 0) return 0;
-	unsigned short var3 = var1->baseStats_->primaryStats.attack;
-	float var4 = NextRandomFloatBetween(var2, 0.95f, 1.05f);
-	return (int)((float)var3 * var4);
+// USA: CalculateFullAttackStatDamage_ov024_021d9654
+extern "C" ARM int CalculateFullAttackStatDamage_ov024_021d9654(struct Struct_ov024_021d9654* damageState, int actorIndex, int targetIndex, int targetCount, int actionData, int baseDamage) {
+	GameState* gameState = GameState::GetInstance();
+	GameObject* actor = gameState->GetCombatantByIndex(actorIndex);
+	if (!actor) return baseDamage;
+	struct Random* random = damageState->pBattle_0_;
+	if (NextRandomMax(random, 2) > 0) return 0;
+	unsigned short attack = actor->baseStats_->primaryStats.attack;
+	float multiplier = NextRandomFloatBetween(random, 0.95f, 1.05f);
+	return (int)((float)attack * multiplier);
 }

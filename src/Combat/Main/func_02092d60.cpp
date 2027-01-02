@@ -23,7 +23,7 @@ struct Struct_02092d60 {
     int x_0_, unknown_4_, unknown_8_;
 };
 
-extern "C" void func_ov017_021cf3c0(struct Struct_02092d60 arg0, int arg1, int arg2, int arg3, int arg4);
+extern "C" void QueueCallToArmsStatePacket_ov017_021cf3c0(struct Struct_02092d60 position, int zoneId, int arg2, int arg3, int callerIndex);
 
 struct Struct_02092d60_2 {
     unsigned short currentZoneID_0_;
@@ -56,6 +56,6 @@ extern "C" ARM void SendCallToArmsState_02092d60(struct Struct_02092d60_3* callT
         struct Struct_02092d60_2* zone = (struct Struct_02092d60_2*)GetZone3D_02012fe4();
         unsigned short currentZoneId = zone->currentZoneID_0_;
         int isCallerInRealmOfTheMighty = TestRealmOfTheMightyFlags_02011b50(gameState, 1);
-        func_ov017_021cf3c0(callerPosition, currentZoneId, isCallToArmsActive, isCallerInRealmOfTheMighty, callToArms->callerIndex_38_);
+        QueueCallToArmsStatePacket_ov017_021cf3c0(callerPosition, currentZoneId, isCallToArmsActive, isCallerInRealmOfTheMighty, callToArms->callerIndex_38_);
     }
 }

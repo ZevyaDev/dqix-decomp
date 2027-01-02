@@ -39,41 +39,41 @@ struct Struct_ov001_02155bb8_3 {
     unsigned char unknown_100_;
 };
 
-// USA: func_ov001_02155bb8
-extern "C" ARM int func_ov001_02155bb8(struct Struct_ov001_02155bb8_3* arg0) {
-    int var0 = (int)BackgroundLoader::GetInstance();
+// USA: UpdateEventActorLoadState_ov001_02155bb8
+extern "C" ARM int UpdateEventActorLoadState_ov001_02155bb8(struct Struct_ov001_02155bb8_3* eventTask) {
+    int backgroundLoader = (int)BackgroundLoader::GetInstance();
 
-    struct Struct_ov001_02155bb8* var1 = arg0->pActorEntries_d0_;
-    while (var1) {
-        if (var1->loadTaskId_2c_ > -1 && var1->unknown_31_ == 0) {
-            if (((BackgroundLoader*)((void*)var0))->GetTaskStatus((int)(var1->loadTaskId_2c_)) == 0) {
-                return arg0->state_a_;
+    struct Struct_ov001_02155bb8* actorEntry = eventTask->pActorEntries_d0_;
+    while (actorEntry) {
+        if (actorEntry->loadTaskId_2c_ > -1 && actorEntry->unknown_31_ == 0) {
+            if (((BackgroundLoader*)((void*)backgroundLoader))->GetTaskStatus((int)(actorEntry->loadTaskId_2c_)) == 0) {
+                return eventTask->state_a_;
             }
         }
-        var1 = var1->pNext_34_;
+        actorEntry = actorEntry->pNext_34_;
     }
 
-    struct Struct_ov001_02155bb8_2* var2 = arg0->pAnimationFiles_d4_;
-    while (var2) {
-        if (var2->loadTaskId_24_ > -1 && var2->unknown_2c_ == 0) {
-            if (((BackgroundLoader*)((void*)var0))->GetTaskStatus((int)(var2->loadTaskId_24_)) == 0) {
-                return arg0->state_a_;
+    struct Struct_ov001_02155bb8_2* animationFile = eventTask->pAnimationFiles_d4_;
+    while (animationFile) {
+        if (animationFile->loadTaskId_24_ > -1 && animationFile->unknown_2c_ == 0) {
+            if (((BackgroundLoader*)((void*)backgroundLoader))->GetTaskStatus((int)(animationFile->loadTaskId_24_)) == 0) {
+                return eventTask->state_a_;
             }
         }
-        var2 = var2->pNext_28_;
+        animationFile = animationFile->pNext_28_;
     }
 
-    if (arg0->fileLoadTaskId_f4_ > -1) {
-        if (((BackgroundLoader*)((void*)var0))->GetTaskStatus((int)(arg0->fileLoadTaskId_f4_)) == 0) {
-            return arg0->state_a_;
+    if (eventTask->fileLoadTaskId_f4_ > -1) {
+        if (((BackgroundLoader*)((void*)backgroundLoader))->GetTaskStatus((int)(eventTask->fileLoadTaskId_f4_)) == 0) {
+            return eventTask->state_a_;
         }
     }
 
-    SetupEventActors_ov001_021539d8(arg0);
-    if (arg0->unknown_100_ == 0) {
-        QueueEventActorFileLoads_ov001_02154c64(arg0);
-        return arg0->state_a_;
+    SetupEventActors_ov001_021539d8(eventTask);
+    if (eventTask->unknown_100_ == 0) {
+        QueueEventActorFileLoads_ov001_02154c64(eventTask);
+        return eventTask->state_a_;
     }
-    StartEventScriptEntry_ov001_02153948(arg0->scriptEntryId_4a_);
+    StartEventScriptEntry_ov001_02153948(eventTask->scriptEntryId_4a_);
     return 4;
 }
