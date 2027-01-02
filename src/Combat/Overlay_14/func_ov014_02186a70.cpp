@@ -4,7 +4,7 @@ struct StringTable_0201099c_14;
 struct KeyRepeat_02081ee4;
 struct RepeatedKey_02081ee4_2;
 
-extern "C" void func_ov014_021844c4(void* arg0);
+extern "C" void ResetMonsterPage_ov014_021844c4(void* monsterPage);
 extern "C" void ClearMonsterListTable_020972b0(int* monsterListTable);
 extern "C" void InitKeyRepeat_02081ee4(KeyRepeat_02081ee4* keyRepeat, RepeatedKey_02081ee4_2* repeatedKey);
 #include "std_library_functions.h"
@@ -13,7 +13,7 @@ extern "C" void InitKeyRepeat_02081ee4(KeyRepeat_02081ee4* keyRepeat, RepeatedKe
 
 // USA: ResetDefeatedMonsterListMenu_ov014_02186a70
 extern "C" ARM void ResetDefeatedMonsterListMenu_ov014_02186a70(char* defeatedMonsterList) {
-    func_ov014_021844c4(defeatedMonsterList);
+    ResetMonsterPage_ov014_021844c4(defeatedMonsterList);
     ClearMonsterListTable_020972b0((int*)(defeatedMonsterList + 0xa4));
     *(int*)(defeatedMonsterList + 0xb4) = 0;
     *(int*)(defeatedMonsterList + 0xb8) = 0;

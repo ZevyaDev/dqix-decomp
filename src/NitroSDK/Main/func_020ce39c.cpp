@@ -5,7 +5,7 @@ unsigned int SetIRQInterruptState(int mask);
 extern "C" int func_020ce128(void);
 extern "C" void func_020ce870(int arg0);
 extern "C" void BusyWait_020c976c(int);
-extern "C" void func_020ce234(int arg0, int* arg1);
+extern "C" void StorePowerCommandResult_020ce234(int result, int* outResult);
 
 typedef void (*Type_01ff8300_3)(int result, int* arg);
 
@@ -34,7 +34,7 @@ extern "C" ARM void func_020ce39c(int* arg0, int arg1) {
             continue;
         }
         var0 = -0x10000;
-        gPowerControl_021117ec.unknown_1c_.callback_4_ = func_020ce234;
+        gPowerControl_021117ec.unknown_1c_.callback_4_ = StorePowerCommandResult_020ce234;
         gPowerControl_021117ec.unknown_1c_.pCallbackUserdata_8_ = (void*)&var0;
         for (var1 = 0; var1 < arg1; var1++) {
             func_020ce870(arg0[var1]);

@@ -50,7 +50,7 @@ struct Struct_020bc2f0_4
     unsigned char unknown_3d_;
     short appliedDecibelTenths_3e_;
     unsigned char volume_40_;
-    unsigned char unknown_41_;
+    unsigned char volume_41_;
     unsigned short unknown_42_;
 };
 
@@ -59,7 +59,7 @@ extern "C" int IsSoundCommandBatchDone_020d2718(unsigned int batchNumber);
 extern "C" void ReleaseSoundSlot_020bc79c(Struct_020bc2f0_4* slot);
 extern "C" void AdvanceVolumeFade_020c0260(Struct_020bc180_2* fade);
 extern "C" int GetVolumeFadeValue_020c022c(Struct_020bc180_2* fade);
-extern "C" void func_020d1e70(int arg0, int arg1);
+extern "C" void QueueSoundSlotVolumeCommand_020d1e70(int slotIndex, int decibelTenths);
 extern "C" int IsVolumeFadeFinished_020c0278(Struct_020bc2f0* fade);
 extern "C" void StopSoundSlotNow_020bc6fc(Struct_020bc2f0_2* slot);
 extern "C" void func_020d1e30(int arg0);
@@ -77,66 +77,66 @@ static inline Struct_020bc2f0_4* inline_020bc2f0_2(Struct_020bc2f0_4* arg0)
     return (Struct_020bc2f0_4*)gActiveSoundList_0210f3d8.ElementAfter((SignedAllocatorHeader*)arg0);
 }
 
-// USA: func_020bc2f0
-extern "C" ARM void func_020bc2f0()
+// USA: UpdateActiveSoundSlots_020bc2f0
+extern "C" ARM void UpdateActiveSoundSlots_020bc2f0()
 {
-    Struct_020bc2f0_4* var0;
-    Struct_020bc2f0_4* var1;
+    Struct_020bc2f0_4* slot;
+    Struct_020bc2f0_4* nextSlot;
     unsigned long var2;
-    int var3;
+    int decibelTenths;
 
     var2 = func_020d29f4();
 
-    var0 = inline_020bc2f0_2(NULL);
-    if (var0 == NULL)
+    slot = inline_020bc2f0_2(NULL);
+    if (slot == NULL)
         return;
 
     do
     {
-        var1 = inline_020bc2f0_2(var0);
+        nextSlot = inline_020bc2f0_2(slot);
 
-        if (!var0->isCommandBatchDone_2d_)
+        if (!slot->isCommandBatchDone_2d_)
         {
-            if (IsSoundCommandBatchDone_020d2718(var0->batchNumber_30_))
-                var0->isCommandBatchDone_2d_ = 1;
+            if (IsSoundCommandBatchDone_020d2718(slot->batchNumber_30_))
+                slot->isCommandBatchDone_2d_ = 1;
         }
 
-        if (var0->isCommandBatchDone_2d_)
+        if (slot->isCommandBatchDone_2d_)
         {
-            if ((var2 & (1 << var0->slotIndex_3c_)) == 0)
+            if ((var2 & (1 << slot->slotIndex_3c_)) == 0)
             {
-                ReleaseSoundSlot_020bc79c(var0);
+                ReleaseSoundSlot_020bc79c(slot);
                 continue;
             }
         }
 
-        AdvanceVolumeFade_020c0260(&var0->volumeFade_1c_);
+        AdvanceVolumeFade_020c0260(&slot->volumeFade_1c_);
 
-        var3 = inline_020bc2f0(var0->volume_40_) + inline_020bc2f0(var0->unknown_41_)
-            + inline_020bc2f0(var0->pGroup_4_->volume_20_)
-            + inline_020bc2f0(GetVolumeFadeValue_020c022c(&var0->volumeFade_1c_) >> 8);
+        decibelTenths = inline_020bc2f0(slot->volume_40_) + inline_020bc2f0(slot->volume_41_)
+            + inline_020bc2f0(slot->pGroup_4_->volume_20_)
+            + inline_020bc2f0(GetVolumeFadeValue_020c022c(&slot->volumeFade_1c_) >> 8);
 
-        if (var3 < -32768)
-            var3 = -32768;
-        else if (var3 > 32767)
-            var3 = 32767;
+        if (decibelTenths < -32768)
+            decibelTenths = -32768;
+        else if (decibelTenths > 32767)
+            decibelTenths = 32767;
 
-        if (var3 != var0->appliedDecibelTenths_3e_)
+        if (decibelTenths != slot->appliedDecibelTenths_3e_)
         {
-            func_020d1e70(var0->slotIndex_3c_, var3);
-            var0->appliedDecibelTenths_3e_ = (short)var3;
+            QueueSoundSlotVolumeCommand_020d1e70(slot->slotIndex_3c_, decibelTenths);
+            slot->appliedDecibelTenths_3e_ = (short)decibelTenths;
         }
 
-        if (var0->state_2c_ == 2)
+        if (slot->state_2c_ == 2)
         {
-            if (IsVolumeFadeFinished_020c0278((Struct_020bc2f0*)&var0->volumeFade_1c_))
-                StopSoundSlotNow_020bc6fc((Struct_020bc2f0_2*)var0);
+            if (IsVolumeFadeFinished_020c0278((Struct_020bc2f0*)&slot->volumeFade_1c_))
+                StopSoundSlotNow_020bc6fc((Struct_020bc2f0_2*)slot);
         }
 
-        if (var0->isCommandPending_2f_)
+        if (slot->isCommandPending_2f_)
         {
-            func_020d1e30(var0->slotIndex_3c_);
-            var0->isCommandPending_2f_ = 0;
+            func_020d1e30(slot->slotIndex_3c_);
+            slot->isCommandPending_2f_ = 0;
         }
-    } while ((var0 = var1) != NULL);
+    } while ((slot = nextSlot) != NULL);
 }

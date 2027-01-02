@@ -4,51 +4,51 @@ extern "C" void func_020d21f8(void);
 extern "C" void func_020d220c(void);
 void CleanCacheRange(const void* addr, unsigned int size);
 
-// USA: func_020d2b34
-extern "C" ARM void func_020d2b34(char* arg0, int arg1, char* arg2) {
+// USA: LinkSoundFile_020d2b34
+extern "C" ARM void LinkSoundFile_020d2b34(char* fileData, int fileSlot, char* linkedFileData) {
     func_020d21f8();
-    int var0 = (int)arg0 + arg1 * 8;
-    char* var1 = *(char**)(var0 + 0x18);
-    if (var1 == 0) {
+    int linkBaseAddress = (int)fileData + fileSlot * 8;
+    char* previousFileData = *(char**)(linkBaseAddress + 0x18);
+    if (previousFileData == 0) {
         goto tail;
     }
-    if (arg2 == var1) {
+    if (linkedFileData == previousFileData) {
         func_020d220c();
         return;
     }
     {
-        int var2 = (int)(arg0 + 0x18) + arg1 * 8;
-        char* var3 = *(char**)(var1 + 0x18);
-        if (var2 == (int)var3) {
-            char* var4 = *(char**)(var0 + 0x1c);
-            *(char**)(var1 + 0x18) = var4;
-            char* var5 = *(char**)(var0 + 0x18);
-            CleanCacheRange(var5, 0x3c);
+        int link = (int)(fileData + 0x18) + fileSlot * 8;
+        char* listHead = *(char**)(previousFileData + 0x18);
+        if (link == (int)listHead) {
+            char* nextLink = *(char**)(linkBaseAddress + 0x1c);
+            *(char**)(previousFileData + 0x18) = nextLink;
+            char* unlinkedFileData = *(char**)(linkBaseAddress + 0x18);
+            CleanCacheRange(unlinkedFileData, 0x3c);
             goto tail;
         } else {
-            char* var6 = var3;
-            if (var6 != 0) {
-                char* var7;
+            char* previousLink = listHead;
+            if (previousLink != 0) {
+                char* nextLink;
                 do {
-                    var7 = *(char**)(var6 + 0x4);
-                    if (var2 == (int)var7) break;
-                    var6 = var7;
-                } while (var7 != 0);
+                    nextLink = *(char**)(previousLink + 0x4);
+                    if (link == (int)nextLink) break;
+                    previousLink = nextLink;
+                } while (nextLink != 0);
             }
-            char* var8 = *(char**)((arg0 + arg1 * 8) + 0x1c);
-            *(char**)(var6 + 0x4) = var8;
-            CleanCacheRange(var6, 8);
+            char* nextLink = *(char**)((fileData + fileSlot * 8) + 0x1c);
+            *(char**)(previousLink + 0x4) = nextLink;
+            CleanCacheRange(previousLink, 8);
         }
     }
 tail:
     {
-        char* var9 = (arg0 + 0x18) + arg1 * 8;
-        char* var10 = *(char**)(arg2 + 0x18);
-        *(char**)(arg2 + 0x18) = var9;
-        *(char**)((arg0 + arg1 * 8) + 0x1c) = var10;
-        *(char**)((arg0 + arg1 * 8) + 0x18) = arg2;
+        char* link = (fileData + 0x18) + fileSlot * 8;
+        char* listHead = *(char**)(linkedFileData + 0x18);
+        *(char**)(linkedFileData + 0x18) = link;
+        *(char**)((fileData + fileSlot * 8) + 0x1c) = listHead;
+        *(char**)((fileData + fileSlot * 8) + 0x18) = linkedFileData;
         func_020d220c();
-        CleanCacheRange(arg0, 0x3c);
-        CleanCacheRange(arg2, 0x3c);
+        CleanCacheRange(fileData, 0x3c);
+        CleanCacheRange(linkedFileData, 0x3c);
     }
 }

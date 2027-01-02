@@ -39,7 +39,7 @@ typedef int (*Type_020df850_2)(void *);
 extern "C" void *FindTextGroupById_020dfb48(struct Struct_020df850_5 *, int, Type_020df850_2);
 
 extern "C" char *func_020da150(SafeAllocator *, const char *);
-extern "C" short func_020df774(short *);
+extern "C" short GetTextGroupId_020df774(short *);
 
 // USA: LoadGroupedTextTable_020df850
 extern "C" ARM int LoadGroupedTextTable_020df850(struct Struct_020df850_3 *table, SafeAllocator *allocator,
@@ -76,7 +76,7 @@ extern "C" ARM int LoadGroupedTextTable_020df850(struct Struct_020df850_3 *table
         memset(&fileTable, 0, 0x10);
         InitGroupedTextTableFromFile_020dfabc(&fileTable, fileData, &isAlreadyResolved, ResolveTextGroupEntryPointers_020df77c);
         group = (struct Struct_020df850_2 *)FindTextGroupById_020dfb48(
-            (struct Struct_020df850_5 *)&fileTable, groupId, (Type_020df850_2)func_020df774);
+            (struct Struct_020df850_5 *)&fileTable, groupId, (Type_020df850_2)GetTextGroupId_020df774);
         if (group != NULL) {
             memset(table, 0, 0x10);
             table->groupCount_0_ = 1;

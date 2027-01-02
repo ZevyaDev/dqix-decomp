@@ -1,17 +1,17 @@
 #include <globaldefs.h>
 
 extern "C" void func_020d21c0(void);
-extern "C" void func_020bbdd8(void);
+extern "C" void FlushSoundCommandsForSleep_020bbdd8(void);
 extern "C" void func_020bbe10(void);
 extern "C" void func_020bbf18(void);
 extern "C" void func_020bce9c(void);
 extern "C" void InitializeSoundSlotsAndGroups_020bc23c(void);
 
 struct Struct_0210cfd0 { char unknown_0_[8]; struct Struct_0210cfd0* unknown_8_; };
-extern "C" void func_020cef34(struct Struct_0210cfd0* arg0);
+extern "C" void RegisterSleepCallback_020cef34(struct Struct_0210cfd0* callbackEntry);
 
-struct Struct_0210cfdc { char unknown_0_[8]; struct Struct_0210cfdc* unknown_8_; };
-extern "C" void func_020cef4c(struct Struct_0210cfdc* arg0);
+struct Struct_0210cfdc { char unknown_0_[8]; struct Struct_0210cfdc* pNext_8_; };
+extern "C" void RegisterWakeCallback_020cef4c(struct Struct_0210cfdc* callbackEntry);
 
 extern struct Struct_0210cfd0 gSoundSleepCallback_0210cfd0;
 extern struct Struct_0210cfdc gSoundWakeCallback_0210cfdc;
@@ -35,12 +35,12 @@ extern "C" ARM void func_020bbd14(void) {
     if (data_0210cfc0.unknown_c_ != 0) return;
     data_0210cfc0.unknown_c_ = 1;
     func_020d21c0();
-    data_0210cfc0.pSleepCallback_10_ = func_020bbdd8;
+    data_0210cfc0.pSleepCallback_10_ = FlushSoundCommandsForSleep_020bbdd8;
     data_0210cfc0.sleepCallbackUserdata_14_ = 0;
     data_0210cfc0.pWakeCallback_1c_ = func_020bbe10;
     data_0210cfc0.wakeCallbackUserdata_20_ = 0;
-    func_020cef34(&gSoundSleepCallback_0210cfd0);
-    func_020cef4c(&gSoundWakeCallback_0210cfdc);
+    RegisterSleepCallback_020cef34(&gSoundSleepCallback_0210cfd0);
+    RegisterWakeCallback_020cef4c(&gSoundWakeCallback_0210cfdc);
     func_020bbf18();
     func_020bce9c();
     InitializeSoundSlotsAndGroups_020bc23c();

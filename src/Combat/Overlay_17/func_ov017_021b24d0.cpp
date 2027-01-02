@@ -25,7 +25,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void LoadOverlay_020a1940(unsigned int overlayId);
 extern "C" void PushSubOverlay_020a1ef0(int subOverlayEntry);
 extern "C" void func_020a1df8(int overlayEntry);
-extern "C" void func_ov011_0218438c(char* arg0);
+extern "C" void ResetMenu_ov011_0218438c(char* menu);
 extern "C" void InitMenuScript_ov011_02184550(char* menu, SafeAllocator* allocator, void* scriptData, unsigned int scriptSize);
 extern "C" void CreateMenuHeap_ov011_021845c8(char* menu, void* bufferStart, unsigned int bufferSize);
 extern "C" void InitMenuTextureArena_ov011_02184640(char* menu, char* parentArena);
@@ -91,7 +91,7 @@ extern "C" ARM int CreateMenuWhenLoaded_ov017_021b24d0(Struct_ov017_021b24d0_3* 
     if (data_ov017_021d83f0.pCurrentMenu_4_ == NULL) {
         func_020c9be0();
     }
-    func_ov011_0218438c(data_ov017_021d83f0.pCurrentMenu_4_);
+    ResetMenu_ov011_0218438c(data_ov017_021d83f0.pCurrentMenu_4_);
     InitMenuScript_ov011_02184550(data_ov017_021d83f0.pCurrentMenu_4_, &menuTask->allocator_10_, scriptData, scriptSize);
     if (menuTask->setupFunction_30_ != NULL) {
         menuTask->setupFunction_30_(&menuTask->allocator_10_, data_ov017_021d83f0.pCurrentMenu_4_);

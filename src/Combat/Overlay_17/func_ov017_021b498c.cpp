@@ -29,33 +29,33 @@ struct Struct_ov017_021b498c {
     int unknown_14_;
 };
 
-// USA: func_ov017_021b498c
-extern "C" ARM void func_ov017_021b498c(struct Struct_ov017_021b498c* arg0) {
+// USA: FinishZoneNodeGraphLoad_ov017_021b498c
+extern "C" ARM void FinishZoneNodeGraphLoad_ov017_021b498c(struct Struct_ov017_021b498c* task) {
     GameState::GetInstance();
-    int var0 = (int)BackgroundLoader::GetInstance();
-    if (!((BackgroundLoader*)(var0))->GetTaskStatus((int)(arg0->loadTaskId_c_))) {
+    int loader = (int)BackgroundLoader::GetInstance();
+    if (!((BackgroundLoader*)(loader))->GetTaskStatus((int)(task->loadTaskId_c_))) {
         return;
     }
 
-    if (((BackgroundLoader*)((struct Struct_020534ac_2*)var0))->GetDetailedTaskStatus((int)(arg0->loadTaskId_c_)) == 2) {
-        int var1, var2;
-        ((BackgroundLoader*)((struct Struct_020534ac*)var0))->GetLoadedFileByID((int)(arg0->loadTaskId_c_), (void**)(&var2), (unsigned int*)(&var1));
-        if (var2 != 0) {
-            unsigned int var3;
-            const void* var4;
-            FindFilesInNarcBySubstring((const void*)var2, &gNodeGraphExtension_ov017_021d7b4f, &var4, &var3, 1);
-            if (var4 != 0) {
-                char* var5 = (char*)arg0->pActiveZone_8_;
-                ResetNodeGraph_020280b0((struct Struct_0201a300_5*)(var5 + Enum_ov017_021b498c_24));
-                LoadNodeGraph_02028104((struct Struct_02028104*)(var5 + Enum_ov017_021b498c_24), *(int*)((char*)arg0->pActiveZone_8_ + 0x10), (int)var4, (int)var3);
-                LinkNodeGraphNodes_02028214(var5 + Enum_ov017_021b498c_24, *(int*)((char*)arg0->pActiveZone_8_ + 0x10));
-                var5[0xc] = 1;
+    if (((BackgroundLoader*)((struct Struct_020534ac_2*)loader))->GetDetailedTaskStatus((int)(task->loadTaskId_c_)) == 2) {
+        int fileSize, fileData;
+        ((BackgroundLoader*)((struct Struct_020534ac*)loader))->GetLoadedFileByID((int)(task->loadTaskId_c_), (void**)(&fileData), (unsigned int*)(&fileSize));
+        if (fileData != 0) {
+            unsigned int nodeGraphSize;
+            const void* nodeGraphData;
+            FindFilesInNarcBySubstring((const void*)fileData, &gNodeGraphExtension_ov017_021d7b4f, &nodeGraphData, &nodeGraphSize, 1);
+            if (nodeGraphData != 0) {
+                char* zone = (char*)task->pActiveZone_8_;
+                ResetNodeGraph_020280b0((struct Struct_0201a300_5*)(zone + Enum_ov017_021b498c_24));
+                LoadNodeGraph_02028104((struct Struct_02028104*)(zone + Enum_ov017_021b498c_24), *(int*)((char*)task->pActiveZone_8_ + 0x10), (int)nodeGraphData, (int)nodeGraphSize);
+                LinkNodeGraphNodes_02028214(zone + Enum_ov017_021b498c_24, *(int*)((char*)task->pActiveZone_8_ + 0x10));
+                zone[0xc] = 1;
             }
         }
     }
 
-    ((BackgroundLoader*)(var0))->RemoveTask((int)(arg0->loadTaskId_c_));
-    arg0->loadTaskId_c_ = -1;
-    arg0->loadTaskId_c_ = ((BackgroundLoader*)(var0))->QueueLoadFile((const char*)((int)&gZoneMonsterIdsScriptPath_ov017_021d7b3a), (SafeAllocator*)(0));
-    arg0->step_10_ = 3;
+    ((BackgroundLoader*)(loader))->RemoveTask((int)(task->loadTaskId_c_));
+    task->loadTaskId_c_ = -1;
+    task->loadTaskId_c_ = ((BackgroundLoader*)(loader))->QueueLoadFile((const char*)((int)&gZoneMonsterIdsScriptPath_ov017_021d7b3a), (SafeAllocator*)(0));
+    task->step_10_ = 3;
 }

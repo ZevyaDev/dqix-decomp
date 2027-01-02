@@ -12,7 +12,7 @@ extern "C" int PrepareItemInfoPanelTextWindow_ov023_021ddc34(void* textWindow, s
 extern "C" void MoveTextWindowToLayoutGroup_ov023_021db45c(void* layout, struct Struct_ov023_021db45c* textWindow, int groupId, short* outGroupX, short* outGroupY);
 extern "C" void* FindLayoutGroup_ov023_021db4e4(void* layout, int groupId);
 extern "C" void __clear(void* arg0, int arg1);
-extern "C" void func_ov023_021dbb34(void* arg0, struct Struct_ov023_021dbb34* arg1);
+extern "C" void GetEquipItemStats_ov023_021dbb34(void* itemData, struct Struct_ov023_021dbb34* itemStats);
 extern "C" void GetEquipStatValues_ov023_021dbc58(void*, Struct_ov023_021dbc58_2*, int);
 extern "C" void SetLayoutGroupText_ov023_021e23d0(void* layout, int groupId, int text, unsigned char fontSize, unsigned char colorIndex);
 extern "C" void GetLayoutGroupFirstElementPosition_ov023_021e2bdc(void* layout, int groupId, short* outX, short* outY);
@@ -154,7 +154,7 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
         unsigned char shownStatIndices[6];
         __clear(itemStats, 0x30);
         __clear(shownStatIndices, 6);
-        func_ov023_021dbb34(itemData, (struct Struct_ov023_021dbb34*)itemStats);
+        GetEquipItemStats_ov023_021dbb34(itemData, (struct Struct_ov023_021dbb34*)itemStats);
         statCount = 0;
         __clear(shownValues, 0x18);
         for (i = 0; i < 12; i++) {
@@ -265,7 +265,7 @@ extern "C" ARM void DrawItemInfoPanelStats_ov023_021ddf5c(struct Struct_ov023_02
         __clear(itemStats, 0x30);
         __clear(shownStatIndices, 6);
         GetEquipStatValues_ov023_021dbc58((void*)memberIndex, (Struct_ov023_021dbc58_2*)currentStats, (int)0);
-        func_ov023_021dbb34(itemData, (struct Struct_ov023_021dbb34*)itemStats);
+        GetEquipItemStats_ov023_021dbb34(itemData, (struct Struct_ov023_021dbb34*)itemStats);
         statCount = 0;
         __clear(shownValues, 0x18);
         for (i = 0; i < 12; i++) {

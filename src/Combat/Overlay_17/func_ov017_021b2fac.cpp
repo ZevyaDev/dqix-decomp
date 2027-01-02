@@ -58,7 +58,7 @@ struct Struct_020d3c28;
 struct Struct_02013fb4;
 extern "C" void func_020d3c84(Struct_020d3c28*, Struct_02013fb4*, int);
 struct Struct_020d3d90;
-extern "C" void* func_020d3d90(Struct_020d3d90*, int);
+extern "C" void* FindCompanionRecord_020d3d90(Struct_020d3d90*, int);
 extern "C" void ApplyNPCCompanionRecord_ov017_02191508(int memberIndex, void* companionRecord);
 struct ObjectArchiveLoadInfo_0203d028_11;
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(ObjectArchiveLoadInfo_0203d028_11*);
@@ -178,7 +178,7 @@ extern "C" ARM void UpdatePartyMemberModelLoadTask_ov017_021b2fac(struct Struct_
                     ClearNPCCompanionTable_020d3c08(companionTable);
                     func_020d3c84((Struct_020d3c28*)companionTable, (Struct_02013fb4*)tableFileData, tableFileSize);
                     npcCompanionKind = partyMemberBase->pPartyMemberData_150_ != 0 ? partyMemberBase->pPartyMemberData_150_->npcCompanionKind_56b_0_ : 0;
-                    companionRecord = func_020d3d90((Struct_020d3d90*)companionTable, npcCompanionKind);
+                    companionRecord = FindCompanionRecord_020d3d90((Struct_020d3d90*)companionTable, npcCompanionKind);
                     companionRecordCopy = ((SafeAllocator*)((char*)partyMemberBase->pModelMemory_154_ + 0x18))->Allocate(Enum_ov017_021b2fac_36);
                     if (companionRecordCopy != 0) {
                         memcpy(companionRecordCopy, companionRecord, Enum_ov017_021b2fac_36);

@@ -7,7 +7,7 @@ extern char gWirelessReceiveBuffer_02101f80;
 extern "C" void func_0202cb50();
 extern "C" void SetLocalWirelessLinkError_0202c848(int errorCode);
 extern "C" int func_020d559c(int arg0, unsigned int arg1);
-extern "C" int func_020d5898(int arg0, int arg1, int arg2, int arg3, unsigned short arg4, unsigned short arg5);
+extern "C" int StartWirelessExchange_020d5898(int callback, int receiveBuffer, int receiveBufferSize, int sendBuffer, unsigned short sendBufferSize, unsigned short arg5);
 
 // USA: HandleLocalWirelessHostingEvent_0202c9ac
 extern "C" ARM void HandleLocalWirelessHostingEvent_0202c9ac(unsigned short* replyRecord) {
@@ -47,7 +47,7 @@ extern "C" ARM void HandleLocalWirelessHostingEvent_0202c9ac(unsigned short* rep
         int requestResult;
         if (!(linkState != 4 && linkState != 6 && linkState != 5)) { isExchangeStarted = 1; goto done0; }
         *(int*)(&gLocalWirelessLink_021015a0 + 0x10) = 4;
-        requestResult = func_020d5898((int)func_0202cb50, (int)&gWirelessReceiveBuffer_02101f80,
+        requestResult = StartWirelessExchange_020d5898((int)func_0202cb50, (int)&gWirelessReceiveBuffer_02101f80,
                                      (unsigned short)*(int*)((char*)&gLocalWirelessLink_021015a0 + 0x2c),
                                      (int)&gWirelessSendBuffer_021017a0,
                                      (unsigned short)*(int*)((char*)&gLocalWirelessLink_021015a0 + 0x38),

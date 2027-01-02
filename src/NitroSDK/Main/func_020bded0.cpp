@@ -16,7 +16,7 @@ extern "C" void* GetLoadedSoundFile_020bd8ac(unsigned int fileId);
 extern "C" Struct_020bded0* func_020bd580(int arg0);
 extern "C" int func_020be010(int arg0, unsigned int arg1, int arg2, int arg3, int* arg4);
 extern "C" int func_020be604(void* arg0, void* arg1, int arg2, int arg3, int arg4);
-extern "C" void func_020d2b34(void* arg0, int arg1, void* arg2);
+extern "C" void LinkSoundFile_020d2b34(void* fileData, int fileSlot, void* linkedFileData);
 
 // USA: LoadSoundRecordWithLinkedFiles_020bded0
 extern "C" ARM int LoadSoundRecordWithLinkedFiles_020bded0(int recordIndex, unsigned long loadFlags, int heap, int isLoadedAddressStored, void** outLoadedAddress) {
@@ -59,7 +59,7 @@ extern "C" ARM int LoadSoundRecordWithLinkedFiles_020bded0(int recordIndex, unsi
         }
 
         if (fileData != NULL && linkedFileData != NULL)
-            func_020d2b34(fileData, i, linkedFileData);
+            LinkSoundFile_020d2b34(fileData, i, linkedFileData);
     }
 
     if (outLoadedAddress != NULL)

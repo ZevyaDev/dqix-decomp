@@ -18,7 +18,7 @@
 struct Struct_ov003_0216bcfc_2 {
 #if defined(jpn)
     char unknown_0_[0x28];
-    char *unknown_28_;
+    char *pTextBuffer_28_;
     char unknown_2c_[0x868 - 0x2c];
 #else
     char unknown1_0_[0x5c];
@@ -38,12 +38,12 @@ struct Struct_ov003_0216bcfc_3 {
     int loadTaskId_c_;
 #if defined(jpn)
     char unknown_10_[0x428 - 0x10];
-    char unknown_410_[0x500 - 0x428];
+    char guestList_410_[0x500 - 0x428];
     void *pStringList_4e8_;
     char unknown_504_[0x10f4 - 0x504];
 #else
     char unknown1_10_[0x410 - 0x10];
-    char unknown_410_[0x4e8 - 0x410];
+    char guestList_410_[0x4e8 - 0x410];
     void *pStringList_4e8_;
     char unknown_4ec_[0x1264 - 0x4ec];
 #endif
@@ -60,7 +60,7 @@ struct Struct_ov003_0216bcfc_3 {
     SafeAllocator serviceAllocator_12d4_;
     char unknown_12e8_[0x1310 - 0x12e8];
     SafeAllocator spriteAllocator_1310_[1];
-    char unknown_1324_[0x1334 - 0x1324];
+    char stringList_1324_[0x1334 - 0x1324];
 };
 
 struct AllocatorUnion;
@@ -92,92 +92,92 @@ extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
 extern AllocatorUnion gMainHeap_02114e20;
 extern char gInnSpritePath_ov003_021801c9[];
 
-// USA: func_ov003_0216bcfc
-extern "C" ARM void func_ov003_0216bcfc(Struct_ov003_0216bcfc_3 *arg0) {
-    Struct_ov003_0216bcfc_2 *var0   = (Struct_ov003_0216bcfc_2 *) GetMessageWindow_020421a0();
-    BackgroundLoader *var1 = BackgroundLoader::GetInstance();
-    void *var2                = func_0202ae18();
+// USA: UpdateInnReceptionGuestList_ov003_0216bcfc
+extern "C" ARM void UpdateInnReceptionGuestList_ov003_0216bcfc(Struct_ov003_0216bcfc_3 *reception) {
+    Struct_ov003_0216bcfc_2 *messageWindow   = (Struct_ov003_0216bcfc_2 *) GetMessageWindow_020421a0();
+    BackgroundLoader *loader = BackgroundLoader::GetInstance();
+    void *wireless                = func_0202ae18();
 
-    if (arg0->step_6_ == 0) {
+    if (reception->step_6_ == 0) {
         UpdateLocalWirelessPlayerCount_0202c288();
-        if (IsLocalWirelessOn_0202b7d8((int *) var2) != 0 && (int) *((unsigned char *) var2 + 0x100d) > 1) {
-            StartInnReceptionMessage_ov003_0216d8d4(arg0, 0x5d, -1, -1, -1);
-            arg0->step_6_  = 0;
-            arg0->state_4_ = 2;
-            arg0->step_6_  = 0;
+        if (IsLocalWirelessOn_0202b7d8((int *) wireless) != 0 && (int) *((unsigned char *) wireless + 0x100d) > 1) {
+            StartInnReceptionMessage_ov003_0216d8d4(reception, 0x5d, -1, -1, -1);
+            reception->step_6_  = 0;
+            reception->state_4_ = 2;
+            reception->step_6_  = 0;
             return;
         }
-        Struct_ov003_0216bcfc_2 *var3 = (Struct_ov003_0216bcfc_2 *) GetMessageWindow_020421a0();
+        Struct_ov003_0216bcfc_2 *messageWindow = (Struct_ov003_0216bcfc_2 *) GetMessageWindow_020421a0();
 #if defined(jpn)
-        memset(var3->unknown_28_, 0, 0x800);
+        memset(messageWindow->pTextBuffer_28_, 0, 0x800);
 #else
-        memset(var3->pTextBuffer_5c_, 0, 0x960);
+        memset(messageWindow->pTextBuffer_5c_, 0, 0x960);
 #endif
-        void *var4 = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x8000);
-        VectorizedMemset(var4, 0, 0x8000);
-        arg0->serviceAllocator_12d4_.CreateTypeA(var4, 0x8000);
-        arg0->serviceAllocator_12d4_.Reset();
-        InitGuestList_ov003_021700bc((Struct_ov003_0216bcfc *) arg0->unknown_410_);
-        AllocateGuestListBuffers_ov003_0216e02c(arg0->unknown_410_, &arg0->serviceAllocator_12d4_);
-        arg0->pStringList_4e8_ = &arg0->unknown_1324_;
-        char var5[0x20];
-        memset(var5, 0, 0x20);
-        CleanInvalidateCacheRange((const void*)(var5), 0x20);
-        LoadToMainBG1CharacterData(var5, 0, 0x20);
-        arg0->step_6_ = 1;
-        CloseMessageWindow_02043124(var3);
+        void *block = AllocateRoundedSize_02012d88(&gMainHeap_02114e20, 0x8000);
+        VectorizedMemset(block, 0, 0x8000);
+        reception->serviceAllocator_12d4_.CreateTypeA(block, 0x8000);
+        reception->serviceAllocator_12d4_.Reset();
+        InitGuestList_ov003_021700bc((Struct_ov003_0216bcfc *) reception->guestList_410_);
+        AllocateGuestListBuffers_ov003_0216e02c(reception->guestList_410_, &reception->serviceAllocator_12d4_);
+        reception->pStringList_4e8_ = &reception->stringList_1324_;
+        char characterData[0x20];
+        memset(characterData, 0, 0x20);
+        CleanInvalidateCacheRange((const void*)(characterData), 0x20);
+        LoadToMainBG1CharacterData(characterData, 0, 0x20);
+        reception->step_6_ = 1;
+        CloseMessageWindow_02043124(messageWindow);
     }
-    if (arg0->step_6_ == 1) {
-        if (UpdateGuestList_ov003_0216e124(arg0->unknown_410_) == 0) arg0->step_6_ = 2;
+    if (reception->step_6_ == 1) {
+        if (UpdateGuestList_ov003_0216e124(reception->guestList_410_) == 0) reception->step_6_ = 2;
     }
-    if (arg0->step_6_ == 2) {
-        CloseGuestList_ov003_021700dc(arg0->unknown_410_);
-        SignedAllocatorHeader *var6 = arg0->serviceAllocator_12d4_.GetSignedAllocator();
-        if (var6 != 0) {
-            arg0->serviceAllocator_12d4_.Destroy();
-            func_02012da4(&gMainHeap_02114e20, var6);
+    if (reception->step_6_ == 2) {
+        CloseGuestList_ov003_021700dc(reception->guestList_410_);
+        SignedAllocatorHeader *block = reception->serviceAllocator_12d4_.GetSignedAllocator();
+        if (block != 0) {
+            reception->serviceAllocator_12d4_.Destroy();
+            func_02012da4(&gMainHeap_02114e20, block);
         }
 #if defined(jpn)
-        ((OBJSpriteSet*)((char *) arg0 + 0x10fc))->Destroy();
+        ((OBJSpriteSet*)((char *) reception + 0x10fc))->Destroy();
 #else
-        ((OBJSpriteSet*)((char *) arg0 + 0x126c))->Destroy();
+        ((OBJSpriteSet*)((char *) reception + 0x126c))->Destroy();
 #endif
-        arg0->unknown_12bc_ = 0;
-        arg0->pMetatiles_12ac_ = arg0->pMetatiles_1264_;
-        arg0->metatileCount_12b8_ = 0xf;
-        arg0->pSpriteList_12a8_ = arg0->pSpriteList_1268_;
-        arg0->spriteAllocator_1310_[0].Reset();
-        arg0->loadTaskId_c_ = var1->QueueLoadFile(gInnSpritePath_ov003_021801c9, 0);
-        arg0->step_6_ = 3;
+        reception->unknown_12bc_ = 0;
+        reception->pMetatiles_12ac_ = reception->pMetatiles_1264_;
+        reception->metatileCount_12b8_ = 0xf;
+        reception->pSpriteList_12a8_ = reception->pSpriteList_1268_;
+        reception->spriteAllocator_1310_[0].Reset();
+        reception->loadTaskId_c_ = loader->QueueLoadFile(gInnSpritePath_ov003_021801c9, 0);
+        reception->step_6_ = 3;
     }
-    if (arg0->step_6_ == 3 && var1->GetTaskStatus(arg0->loadTaskId_c_) != 0) {
-        void *var7;
-        void *var8;
-        unsigned int var9;
-        int var10;
-        var1->GetLoadedFileByID(arg0->loadTaskId_c_, &var8, &var9);
-        int var11            = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4 *) var8));
-        SafeAllocator *var12 = &arg0->spriteAllocator_1310_[0];
-        for (int var13 = 0; var13 < var11; var13++) {
-            void *var14 = GetFileInPACByIndex((void*)((PacEntry_02020aec *) var8), var13, (const char**)(&var7), (unsigned int*)(&var10));
+    if (reception->step_6_ == 3 && loader->GetTaskStatus(reception->loadTaskId_c_) != 0) {
+        void *fileName;
+        void *pacData;
+        unsigned int pacSize;
+        int fileSize;
+        loader->GetLoadedFileByID(reception->loadTaskId_c_, &pacData, &pacSize);
+        int fileCount            = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4 *) pacData));
+        SafeAllocator *spriteAllocator = &reception->spriteAllocator_1310_[0];
+        for (int i = 0; i < fileCount; i++) {
+            void *file = GetFileInPACByIndex((void*)((PacEntry_02020aec *) pacData), i, (const char**)(&fileName), (unsigned int*)(&fileSize));
 #if defined(jpn)
-            ((OBJSpriteSet*)((char *) arg0 + 0x10fc))->LoadFromNitroFile((void*)(var14), var10, (SafeAllocator*)(var12));
+            ((OBJSpriteSet*)((char *) reception + 0x10fc))->LoadFromNitroFile((void*)(file), fileSize, (SafeAllocator*)(spriteAllocator));
 #else
-            ((OBJSpriteSet*)((char *) arg0 + 0x126c))->LoadFromNitroFile((void*)(var14), var10, (SafeAllocator*)(var12));
+            ((OBJSpriteSet*)((char *) reception + 0x126c))->LoadFromNitroFile((void*)(file), fileSize, (SafeAllocator*)(spriteAllocator));
 #endif
         }
-        var1->RemoveTask(arg0->loadTaskId_c_);
-        arg0->loadTaskId_c_ = -1;
-        StartInnReceptionMessage_ov003_0216d8d4(arg0, 0x29, -1, -1, -1);
-        var0->isOpen_998_ = 1;
-        arg0->step_6_     = 0;
-        arg0->state_4_    = 2;
-        arg0->step_6_     = 0;
+        loader->RemoveTask(reception->loadTaskId_c_);
+        reception->loadTaskId_c_ = -1;
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x29, -1, -1, -1);
+        messageWindow->isOpen_998_ = 1;
+        reception->step_6_     = 0;
+        reception->state_4_    = 2;
+        reception->step_6_     = 0;
     }
-    if (arg0->step_6_ == 0xc8 && var0->messageState_9a0_ == 0) {
-        StartInnReceptionMessage_ov003_0216d8d4(arg0, 0x29, -1, -1, -1);
-        arg0->step_6_  = 0;
-        arg0->state_4_ = 2;
-        arg0->step_6_  = 0;
+    if (reception->step_6_ == 0xc8 && messageWindow->messageState_9a0_ == 0) {
+        StartInnReceptionMessage_ov003_0216d8d4(reception, 0x29, -1, -1, -1);
+        reception->step_6_  = 0;
+        reception->state_4_ = 2;
+        reception->step_6_  = 0;
     }
 }

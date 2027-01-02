@@ -29,9 +29,9 @@ struct Struct_ov023_021e68cc_2 {
 #endif
 
 #if defined(jpn)
-    char unknown_ac_[0x1334 - 0x90];
+    char windowManager_ac_[0x1334 - 0x90];
 #else
-    char unknown_ac_[0x135c - 0xac];
+    char windowManager_ac_[0x135c - 0xac];
 #endif
 
     void* pSpriteSet_135c_;
@@ -58,50 +58,50 @@ struct Struct_ov023_021e68cc_2 {
 
 extern "C" Struct_ov023_021e68cc_3* FindTextWindow_0205d81c(TextWindowManager_0205d81c* windowManager, int windowId);
 
-// USA: func_ov023_021e68cc
-extern "C" ARM void func_ov023_021e68cc(Struct_ov023_021e68cc_2* arg0) {
+// USA: DrawProfileMenuArrows_ov023_021e68cc
+extern "C" ARM void DrawProfileMenuArrows_ov023_021e68cc(Struct_ov023_021e68cc_2* profileMenu) {
 #if defined(jpn)
  enum {Enum_ov023_021e68cc_19=0x11};
 #else
  enum {Enum_ov023_021e68cc_19=0x13};
 #endif
-    unsigned char var0 = arg0->activeWindowId_1371_;
-    if (var0 != 7 && var0 != 8 && var0 != 9)
+    unsigned char windowId = profileMenu->activeWindowId_1371_;
+    if (windowId != 7 && windowId != 8 && windowId != 9)
         return;
-    if (arg0->step_1370_ != 4)
+    if (profileMenu->step_1370_ != 4)
         return;
 
-    int var1;
-    signed char var2 = 0;
-    unsigned char var3 = Enum_ov023_021e68cc_19;
-    for (int var4 = 0; var4 < 3; var4++) {
-        Struct_ov023_021e68cc_3* var5 = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)arg0->unknown_ac_, (unsigned char)(var4 + 7));
-        var1 = ((short)(var5->tileX_ac_ * 8) + 10) << 12;
-        short var6 = var5->tileY_ae_ * 8;
-        for (int var7 = 0; var7 < 2; var7++) {
-            int var8 = 0x10;
-            int var9 = 0xd;
-            int var10 = 1;
-            if (var7 == 1) {
-                var8 = 0x1c;
-                var9 = 0xe;
-                var10 = -1;
+    int x;
+    signed char arrowIndex = 0;
+    unsigned char objIndex = Enum_ov023_021e68cc_19;
+    for (int i = 0; i < 3; i++) {
+        Struct_ov023_021e68cc_3* textWindow = FindTextWindow_0205d81c((TextWindowManager_0205d81c*)profileMenu->windowManager_ac_, (unsigned char)(i + 7));
+        x = ((short)(textWindow->tileX_ac_ * 8) + 10) << 12;
+        short windowY = textWindow->tileY_ae_ * 8;
+        for (int j = 0; j < 2; j++) {
+            int offsetY = 0x10;
+            int metatileIndex = 0xd;
+            int pressedShift = 1;
+            if (j == 1) {
+                offsetY = 0x1c;
+                metatileIndex = 0xe;
+                pressedShift = -1;
             }
-            Struct_ov023_021e68cc* var11 = &arg0->pMetatiles_1364_[var9];
-            int var12 = var6 + var8;
-            var11->positionX_14_ = var1;
-            var11->positionY_18_ = var12 << 12;
-            var11->destinationObjIndex_22_ = var3++;
-            var11->paletteIndex_25_ = 7;
-            if (var2 == arg0->pressedArrowIndex_13a8_) {
-                var11->positionX_14_ = var1;
-                var11->positionY_18_ = (var12 - var10) << 12;
+            Struct_ov023_021e68cc* metatile = &profileMenu->pMetatiles_1364_[metatileIndex];
+            int y = windowY + offsetY;
+            metatile->positionX_14_ = x;
+            metatile->positionY_18_ = y << 12;
+            metatile->destinationObjIndex_22_ = objIndex++;
+            metatile->paletteIndex_25_ = 7;
+            if (arrowIndex == profileMenu->pressedArrowIndex_13a8_) {
+                metatile->positionX_14_ = x;
+                metatile->positionY_18_ = (y - pressedShift) << 12;
             }
-            if (!(arg0->enabledArrowFlags_13ab_ & (1 << var2)))
-                var11->paletteIndex_25_ = 0xd;
-            ((OBJSpriteSet*)(arg0->pSpriteSet_135c_))->DrawMetatile((OBJSpriteSet::Metatile*)(var11));
-            var2++;
+            if (!(profileMenu->enabledArrowFlags_13ab_ & (1 << arrowIndex)))
+                metatile->paletteIndex_25_ = 0xd;
+            ((OBJSpriteSet*)(profileMenu->pSpriteSet_135c_))->DrawMetatile((OBJSpriteSet::Metatile*)(metatile));
+            arrowIndex++;
         }
     }
-    arg0->pressedArrowIndex_13a8_ = -1;
+    profileMenu->pressedArrowIndex_13a8_ = -1;
 }

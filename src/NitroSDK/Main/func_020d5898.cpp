@@ -17,12 +17,12 @@ struct Struct_020d5898 {
 
 extern "C" void func_020d5684(int, int, int, int, unsigned short, struct Struct_020d5898*);
 
-// USA: func_020d5898
-extern "C" ARM void func_020d5898(int arg0, int arg1, int arg2, int arg3, unsigned short arg4, unsigned short arg5) {
-    struct Struct_020d5898 var0;
-    func_020ca3ec(0, &var0, 0x10);
-    var0.unknown_0_ = 3;
-    var0.unknown_4_ = arg5;
-    var0.unknown_6_ = arg5;
-    func_020d5684(arg0, arg1, arg2, arg3, arg4, &var0);
+// USA: StartWirelessExchange_020d5898
+extern "C" ARM void StartWirelessExchange_020d5898(int callback, int receiveBuffer, int receiveBufferSize, int sendBuffer, unsigned short sendBufferSize, unsigned short arg5) {
+    struct Struct_020d5898 parameterBlock;
+    func_020ca3ec(0, &parameterBlock, 0x10);
+    parameterBlock.unknown_0_ = 3;
+    parameterBlock.unknown_4_ = arg5;
+    parameterBlock.unknown_6_ = arg5;
+    func_020d5684(callback, receiveBuffer, receiveBufferSize, sendBuffer, sendBufferSize, &parameterBlock);
 }

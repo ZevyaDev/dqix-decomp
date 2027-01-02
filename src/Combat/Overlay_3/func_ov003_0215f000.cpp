@@ -38,7 +38,7 @@ extern "C" struct Struct_ov003_0215e930* GetActiveKeyGrid_ov003_0215e8f4(struct 
 extern "C" int FindKeyGridPosition_ov003_0215e930(struct Struct_ov003_0215e930* keyGrid, short keyId, signed char* column, signed char* row);
 extern "C" void MoveKeyboardSelection_ov003_0215e9ec(struct Struct_ov003_0215e8f4* keyboard, int columnStep, int rowStep);
 extern "C" int PressSelectedKeyboardKey_ov003_0215ef54(struct Struct_ov003_0215e8f4* keyboard);
-extern "C" int func_ov003_0215eeb8(struct Struct_ov003_0215e8f4* arg0);
+extern "C" int DeleteLastKeyboardCharacter_ov003_0215eeb8(struct Struct_ov003_0215e8f4* keyboard);
 extern "C" void GetButtonSize_ov003_0215ec68(int sizeType, short* width, short* height);
 
 // USA: UpdateKeyboard_ov003_0215f000
@@ -139,7 +139,7 @@ extern "C" ARM int UpdateKeyboard_ov003_0215f000(struct Struct_ov003_0215e8f4* k
             || (isLButtonEnabled && g_keyManager.TestKeysPressed(0x200))) {
             keyboardEvent = PressSelectedKeyboardKey_ov003_0215ef54(keyboard);
         } else if (isBButtonDeleteEnabled && g_keyManager.TestKeysPressed(2)) {
-            keyboardEvent = func_ov003_0215eeb8(keyboard);
+            keyboardEvent = DeleteLastKeyboardCharacter_ov003_0215eeb8(keyboard);
         } else {
             keyboardEvent = 0;
         }

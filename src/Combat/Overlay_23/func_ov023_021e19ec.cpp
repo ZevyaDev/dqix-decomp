@@ -18,54 +18,54 @@ struct Struct_ov023_021e19ec {
     short entryCount_8_;
 };
 
-// USA: func_ov023_021e19ec
-extern "C" ARM struct Struct_021e12cc* func_ov023_021e19ec(struct Struct_ov023_021e19ec* arg0, int arg1, int arg2, int arg3, int arg4) {
-    unsigned short var0 = 0xffff;
+// USA: TakeNextItemByName_ov023_021e19ec
+extern "C" ARM struct Struct_021e12cc* TakeNextItemByName_ov023_021e19ec(struct Struct_ov023_021e19ec* sortList, int categoryGroup, int category, int subcategory, int arg4) {
+    unsigned short lowestSortIndex = 0xffff;
     int var1;
-    struct Struct_021e12cc* var2;
-    struct Struct_021e12cc* var3 = 0;
-    struct Struct_021e12cc* var4 = arg0->pEntries_4_;
-    short var5 = arg0->entryCount_8_;
-    for (short var6 = 0; var6 < var5; var6++) {
-        var2 = &var4[var6];
-        if (var2->isListed_e_0_) {
+    struct Struct_021e12cc* entry;
+    struct Struct_021e12cc* foundEntry = 0;
+    struct Struct_021e12cc* entries = sortList->pEntries_4_;
+    short entryCount = sortList->entryCount_8_;
+    for (short i = 0; i < entryCount; i++) {
+        entry = &entries[i];
+        if (entry->isListed_e_0_) {
             continue;
         }
-        if (var0 < var2->nameSortIndex_c_) {
+        if (lowestSortIndex < entry->nameSortIndex_c_) {
             continue;
         }
-        if (arg4 && !var2->isCollected_e_1_) {
+        if (arg4 && !entry->isCollected_e_1_) {
             continue;
         }
-        if (arg1 == 0) {
-            var1 = (var2->category_e_2_ >= 8 && var2->category_e_2_ <= 9) ? 1 : 0;
+        if (categoryGroup == 0) {
+            var1 = (entry->category_e_2_ >= 8 && entry->category_e_2_ <= 9) ? 1 : 0;
             if (!var1) {
                 continue;
             }
         } else {
-            if (arg2 >= 0 && arg3 >= 0) {
-                if (var2->subcategory_f_ == arg3) {
-                    if (var2->category_e_2_ != arg2) {
+            if (category >= 0 && subcategory >= 0) {
+                if (entry->subcategory_f_ == subcategory) {
+                    if (entry->category_e_2_ != category) {
                         continue;
                     }
                 } else {
                     continue;
                 }
-            } else if (arg2 >= 0) {
-                if (var2->category_e_2_ != arg2) {
+            } else if (category >= 0) {
+                if (entry->category_e_2_ != category) {
                     continue;
                 }
-            } else if (arg3 >= 0) {
-                if (var2->subcategory_f_ != arg3) {
+            } else if (subcategory >= 0) {
+                if (entry->subcategory_f_ != subcategory) {
                     continue;
                 }
             }
         }
-        var0 = var2->nameSortIndex_c_;
-        var3 = var2;
+        lowestSortIndex = entry->nameSortIndex_c_;
+        foundEntry = entry;
     }
-    if (var3 != 0) {
-        var3->isListed_e_0_ = 1;
+    if (foundEntry != 0) {
+        foundEntry->isListed_e_0_ = 1;
     }
-    return var3;
+    return foundEntry;
 }

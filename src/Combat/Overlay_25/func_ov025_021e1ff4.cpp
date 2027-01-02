@@ -16,32 +16,32 @@ struct Struct_ov025_021e1ff4_2 {
     unsigned char* pCombatant_8_;
 };
 
-// USA: func_ov025_021e1ff4
-extern "C" ARM void func_ov025_021e1ff4(unsigned char* arg0, int arg1, unsigned char* arg2, Struct_ov025_021e1ff4* arg3,
-                                        Struct_ov025_021e1ff4* arg4, Struct_ov025_021e1ff4_2* arg5, int arg6) {
-    if (arg3 == 0 || arg4 == 0) {
+// USA: BlockCellsAndDisplaceOthers_ov025_021e1ff4
+extern "C" ARM void BlockCellsAndDisplaceOthers_ov025_021e1ff4(unsigned char* cells, int cellCount, unsigned char* cellMap, Struct_ov025_021e1ff4* actorObject,
+                                        Struct_ov025_021e1ff4* targetObject, Struct_ov025_021e1ff4_2* combatants, int combatantCount) {
+    if (actorObject == 0 || targetObject == 0) {
         return;
     }
-    for (int var0 = 0; var0 < arg1; var0++) {
-        if (arg0[var0] >= 0x51) {
+    for (int i = 0; i < cellCount; i++) {
+        if (cells[i] >= 0x51) {
             continue;
         }
-        if (arg0[var0] < 0x51) {
-            arg2[arg0[var0]] = 0xff;
+        if (cells[i] < 0x51) {
+            cellMap[cells[i]] = 0xff;
         }
-        for (int var1 = 0; var1 < arg6; var1++) {
-            unsigned char* var2 = arg5[var1].pCombatant_8_;
-            int var3 = arg5[var1].combatantIndex_0_;
-            if (var3 == arg3->objectIndex_4_ || var3 == arg4->objectIndex_4_) {
+        for (int j = 0; j < combatantCount; j++) {
+            unsigned char* combatant = combatants[j].pCombatant_8_;
+            int combatantIndex = combatants[j].combatantIndex_0_;
+            if (combatantIndex == actorObject->objectIndex_4_ || combatantIndex == targetObject->objectIndex_4_) {
                 continue;
             }
-            int var4 = GetCombatantReservedCell_020493ec(var2);
-            if (var4 >= 0x51) {
-                var4 = GetCombatantCell_020493a4(var2);
+            int occupiedCell = GetCombatantReservedCell_020493ec(combatant);
+            if (occupiedCell >= 0x51) {
+                occupiedCell = GetCombatantCell_020493a4(combatant);
             }
-            if (var4 == arg0[var0]) {
-                arg5[var1].isDisplaced_4_ = 1;
-                SetCombatantReservedCell_020493dc(var2, 0xff);
+            if (occupiedCell == cells[i]) {
+                combatants[j].isDisplaced_4_ = 1;
+                SetCombatantReservedCell_020493dc(combatant, 0xff);
             }
         }
     }

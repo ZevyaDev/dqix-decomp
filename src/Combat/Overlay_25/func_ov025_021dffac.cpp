@@ -35,7 +35,7 @@ extern "C" int IsCombatantImmobile_02048bd0(unsigned char*);
 extern "C" Struct_ov025_021dffac_8 GetCellPosition_ov000_0216f74c(int*);
 extern "C" void __clear(void*, int);
 extern "C" int GetDistanceToSegment_02031468(const Vector3fix*, const Vector3fix*, const Vector3fix*, Vector3fix*);
-extern "C" void func_ov025_021e1ff4(unsigned char*, unsigned char, unsigned char*, GameObject*, GameObject*, Struct_ov025_021dffac_7*, int);
+extern "C" void BlockCellsAndDisplaceOthers_ov025_021e1ff4(unsigned char*, unsigned char, unsigned char*, GameObject*, GameObject*, Struct_ov025_021dffac_7*, int);
 extern "C" int CanPlanCombatantDestination_ov025_021e1f40(GameObject*, int);
 extern "C" void PlanCombatantDestination_ov025_021e16c8(Struct_ov025_021dffac_7*, Struct_ov025_021dffac_7*, unsigned char*, Struct_ov025_021dffac_3*, void*, Struct_ov025_021dffac_7*, int);
 extern "C" void PlanCombatantDestinationInOpenArea_ov025_021e1d54(Struct_ov025_021dffac_7*, unsigned char*);
@@ -132,7 +132,7 @@ extern "C" ARM int PlanCombatantDestinations_ov025_021dffac(Struct_ov025_021dffa
                     if (GetDistanceToSegment_02031468(&actorPosition.vector_0_, &targetPosition.vector_0_, &cellPosition.vector_0_, &nearestPoint.vector_0_) < 0x1800)
                         lineCells[lineCellCount++] = j;
                 }
-                func_ov025_021e1ff4(lineCells, (unsigned char)lineCellCount, cellMap, actorObject, targetObject, combatants, combatantCount);
+                BlockCellsAndDisplaceOthers_ov025_021e1ff4(lineCells, (unsigned char)lineCellCount, cellMap, actorObject, targetObject, combatants, combatantCount);
             }
         }
         if (!CanPlanCombatantDestination_ov025_021e1f40(actorObject, targetIndex)) continue;

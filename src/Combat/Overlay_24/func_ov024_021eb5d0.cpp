@@ -315,7 +315,7 @@ extern "C" void InitActionTarget_ov000_0215fef0(Struct_ov000_0215fef0*);
 extern "C" short ReplaceUnavailablePickedTargetIndex_ov000_02154c68(void* battle, int targetIndex, struct Struct_ov024_021eaa50_2* actionData);
 extern "C" int RedirectToCoveringAlly_ov024_021e9b74(struct Struct_ov024_021ea4d0* actionRunner, int actorIndex, short* targetIndex, struct Struct_ov024_021eaa50_2* actionData);
 extern "C" int RedirectOrCounterAction_ov024_021e9f68(struct Struct_ov024_021ea4d0* actionRunner, short* actorIndex, short* targetIndex, struct Struct_ov024_021eaa50_2* actionData, unsigned char* isReflected);
-extern "C" int func_ov024_021ea584(struct Struct_ov024_021ea4d0* arg0, int arg1, int arg2, struct Struct_ov024_021eaa50_2* arg3);
+extern "C" int UpdateActionChain_ov024_021ea584(struct Struct_ov024_021ea4d0* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021eaa50_2* actionData);
 extern "C" void ResetActionChain_ov000_0215cd80(void* battle);
 extern "C" int RollEvasion_ov000_02156f98(void* battle, int targetIndex, struct Struct_ov024_021eaa50_2* actionData);
 extern "C" int RollBlock_ov000_02156e30(void* battle, int attackerIndex, int targetIndex, struct Struct_ov024_021eaa50_2* actionData);
@@ -646,7 +646,7 @@ extern "C" ARM void RunBattleAction_ov024_021eb5d0(struct Struct_ov024_021ea4d0*
             if (IN_RANGE_021eb5d0(targetIndexBeforeRedirect)) actionRunner->pCurrentAction_4_->flags_c_.unknown_0_2_ = 1;
             else actionRunner->pCurrentAction_4_->flags_c_.unknown_0_5_ = 1;
         }
-        if (isCounterattack == 0 && actionRunner->isRedirected_77_ == 0) func_ov024_021ea584(actionRunner, currentActorIndex, currentTargetIndex, actionData);
+        if (isCounterattack == 0 && actionRunner->isRedirected_77_ == 0) UpdateActionChain_ov024_021ea584(actionRunner, currentActorIndex, currentTargetIndex, actionData);
         else ResetActionChain_ov000_0215cd80(actionRunner->pBattle_10_);
         if (effectType != 0x12 && effectType != 0x21) {
             struct Struct_ov024_021eb5d0_12* currentTarget = (struct Struct_ov024_021eb5d0_12*)GetCombatantByID((int)actionRunner->pBattle_10_, currentTargetIndex);

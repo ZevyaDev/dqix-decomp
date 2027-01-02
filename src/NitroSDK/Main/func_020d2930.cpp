@@ -3,15 +3,15 @@
 struct Struct_02114260 { void (*pCallback_0_)(int); int callbackArgument_4_; unsigned char unknown_8_; };
 extern struct Struct_02114260 gSoundAlarmHandlers_02114260[8];
 
-// USA: func_020d2930
-extern "C" ARM void func_020d2930() {
-    int var0 = 0;
-    struct Struct_02114260* var1 = gSoundAlarmHandlers_02114260;
+// USA: ClearSoundAlarmHandlers_020d2930
+extern "C" ARM void ClearSoundAlarmHandlers_020d2930() {
+    int i = 0;
+    struct Struct_02114260* handler = gSoundAlarmHandlers_02114260;
     do {
-        var1->pCallback_0_ = 0;
-        var1->callbackArgument_4_ = 0;
-        var1->unknown_8_ = 0;
-        var0++;
-        var1++;
-    } while (var0 < 8);
+        handler->pCallback_0_ = 0;
+        handler->callbackArgument_4_ = 0;
+        handler->unknown_8_ = 0;
+        i++;
+        handler++;
+    } while (i < 8);
 }

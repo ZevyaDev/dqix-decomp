@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int func_020d1e70(int arg0, int arg1);
+extern "C" int QueueSoundSlotVolumeCommand_020d1e70(int slotIndex, int decibelTenths);
 extern "C" int QueueStopSoundSlotCommand_020d1de8(int slotIndex);
 extern "C" void ReleaseSoundSlot_020bc79c(void*);
 
@@ -14,7 +14,7 @@ struct Struct_020bc2f0_2 {
 // USA: StopSoundSlotNow_020bc6fc
 extern "C" ARM void StopSoundSlotNow_020bc6fc(struct Struct_020bc2f0_2* slot) {
     if (slot->state_2c_ == 2) {
-        func_020d1e70(slot->slotIndex_3c_, 0xfffffd2d);
+        QueueSoundSlotVolumeCommand_020d1e70(slot->slotIndex_3c_, 0xfffffd2d);
     }
     QueueStopSoundSlotCommand_020d1de8(slot->slotIndex_3c_);
     ReleaseSoundSlot_020bc79c(slot);

@@ -39,8 +39,8 @@ struct Struct_020d135c_3 {
 extern Struct_02112148 data_02112148;
 
 extern "C" void AcquireGBABusWithIRQDisabled_020d14e4(unsigned short owner, Struct_020d135c_3* lockState);
-extern "C" void func_020d1468(int* arg0);
-extern "C" void func_020d14b0(int* arg0);
+extern "C" void SaveAndSetGBABusBits_020d1468(int* savedBits);
+extern "C" void RestoreGBABusBits_020d14b0(int* savedBits);
 extern "C" unsigned int ReleaseGBABusAndRestoreInterrupts_020d1540(int owner, Struct_020d135c_3* lockState);
 
 // USA: func_020d135c
@@ -62,7 +62,7 @@ extern "C" ARM int func_020d135c() {
         int var4[2];
         unsigned char var5;
 
-        func_020d1468(var4);
+        SaveAndSetGBABusBits_020d1468(var4);
         var5 = var2->unknown_b2_;
         if (var5 == 0x96 && var3->unknown_0_ != var2->unknown_be_ ||
             var5 != 0x96 && var3->unknown_0_ != *(unsigned short*)0x0801fffe ||
@@ -70,7 +70,7 @@ extern "C" ARM int func_020d135c() {
             var3->unknown_5_1_ = true;
             var0 = false;
         }
-        func_020d14b0(var4);
+        RestoreGBABusBits_020d14b0(var4);
     }
     ReleaseGBABusAndRestoreInterrupts_020d1540(data_02112148.lockOwnerId_6_, &var1);
     return var0;

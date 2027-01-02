@@ -2,7 +2,7 @@
 
 unsigned int DisableIRQInterrupts(void);
 unsigned int SetIRQInterruptState(int mask);
-extern "C" int func_020cf89c(void);
+extern "C" int SendTimeRequestToArm7_020cf89c(void);
 
 struct Struct_02111818_2 {
     unsigned char unknown_0_[0xc];
@@ -31,5 +31,5 @@ extern "C" ARM int RequestCurrentTime_020cf134(int time, int callback, int callb
     gClockState_02111818.pDestination_14_ = time;
     gClockState_02111818.pCallback_10_ = callback;
     gClockState_02111818.callbackArgument_1c_ = callbackArgument;
-    return func_020cf89c() ? 0 : 3;
+    return SendTimeRequestToArm7_020cf89c() ? 0 : 3;
 }

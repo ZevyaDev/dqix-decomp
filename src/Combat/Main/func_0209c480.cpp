@@ -3,7 +3,7 @@
 extern "C" int IsMusicUnloadedForBattle_0209c0f4(int musicIndex, int battleMusicIndex);
 extern "C" void RestoreInitialSoundHeapState_0203aa44(void* manager);
 extern "C" int SaveSoundHeapState_0203aa64(void* manager);
-extern "C" void* func_020bc068(void* arg0, int);
+extern "C" void* SetSoundHandlePaused_020bc068(void* handle, int);
 extern "C" void RestoreSoundHeapState_0203aa80(void* manager, int heapState);
 extern "C" int LoadSequence_0203aaf8(void* manager, void* sequenceIndex, int* heapState);
 struct MusicManager_0203aba8;
@@ -35,7 +35,7 @@ extern "C" ARM void StartBattleMusic_0209c480(struct Struct_0209c480* manager, i
         RestoreInitialSoundHeapState_0203aa44(manager);
         manager->heapState_b4_ = SaveSoundHeapState_0203aa64(manager);
     } else {
-        func_020bc068(&manager->musicHandle_bc_, 1);
+        SetSoundHandlePaused_020bc068(&manager->musicHandle_bc_, 1);
         if (manager->heapState_b4_ > 0) {
             RestoreSoundHeapState_0203aa80(manager, manager->heapState_b4_);
         }

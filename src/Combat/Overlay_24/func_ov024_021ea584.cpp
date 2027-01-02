@@ -48,29 +48,29 @@ extern "C" int IsDoubleAttackWeaponEquipped_020850d0(unsigned char*);
 extern "C" void ResetActionChain_ov000_0215cd80(void*);
 static inline int inline_ov000_02169850(int arg0) { return arg0 >= 0 && arg0 <= 3; }
 
-// USA: func_ov024_021ea584
-extern "C" ARM void func_ov024_021ea584(Struct_ov024_021ea584* arg0, int arg1, int arg2, Struct_ov024_021ea584_2* arg3) {
-    if (arg3->id_4_0_ == 0x61 && arg0->hitIndex_18_ > 0) return;
-    if (arg3->unknown_1d_6_ && arg0->hitIndex_18_ > 0) return;
-    if (arg0->unknown_78_ && arg0->hitIndex_18_ > 0) return;
-    if (inline_ov000_02169850(arg1)) {
-        Struct_ov024_021ea584_4* var0 = (Struct_ov024_021ea584_4*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), arg1);
-        if (var0 && (arg3->flags_10_ & 0x100000) && IsDoubleAttackWeaponEquipped_020850d0(var0->pPartyMemberData_150_) && arg0->hitIndex_18_ > 0) return;
+// USA: UpdateActionChain_ov024_021ea584
+extern "C" ARM void UpdateActionChain_ov024_021ea584(Struct_ov024_021ea584* actionRunner, int actorIndex, int targetIndex, Struct_ov024_021ea584_2* actionData) {
+    if (actionData->id_4_0_ == 0x61 && actionRunner->hitIndex_18_ > 0) return;
+    if (actionData->unknown_1d_6_ && actionRunner->hitIndex_18_ > 0) return;
+    if (actionRunner->unknown_78_ && actionRunner->hitIndex_18_ > 0) return;
+    if (inline_ov000_02169850(actorIndex)) {
+        Struct_ov024_021ea584_4* partyMember = (Struct_ov024_021ea584_4*)GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), actorIndex);
+        if (partyMember && (actionData->flags_10_ & 0x100000) && IsDoubleAttackWeaponEquipped_020850d0(partyMember->pPartyMemberData_150_) && actionRunner->hitIndex_18_ > 0) return;
     }
-    if (arg3->isChainable_2f_3_) {
-        if (inline_ov000_02169850(arg1)) {
-            if (arg0->pBattle_10_->chainSide_8e82_ != 1) arg0->pBattle_10_->unknown_8e83_ = 0;
-            else if (arg0->pBattle_10_->pChainAction_8e58_ != arg0->pCurrentAction_4_) arg0->pBattle_10_->unknown_8e83_++;
-            arg0->pBattle_10_->chainSide_8e82_ = 1;
+    if (actionData->isChainable_2f_3_) {
+        if (inline_ov000_02169850(actorIndex)) {
+            if (actionRunner->pBattle_10_->chainSide_8e82_ != 1) actionRunner->pBattle_10_->unknown_8e83_ = 0;
+            else if (actionRunner->pBattle_10_->pChainAction_8e58_ != actionRunner->pCurrentAction_4_) actionRunner->pBattle_10_->unknown_8e83_++;
+            actionRunner->pBattle_10_->chainSide_8e82_ = 1;
         } else {
-            if (arg0->pBattle_10_->chainSide_8e82_ != 2) arg0->pBattle_10_->unknown_8e83_ = 0;
-            else if (arg0->pBattle_10_->pChainAction_8e58_ != arg0->pCurrentAction_4_) arg0->pBattle_10_->unknown_8e83_++;
-            arg0->pBattle_10_->chainSide_8e82_ = 2;
+            if (actionRunner->pBattle_10_->chainSide_8e82_ != 2) actionRunner->pBattle_10_->unknown_8e83_ = 0;
+            else if (actionRunner->pBattle_10_->pChainAction_8e58_ != actionRunner->pCurrentAction_4_) actionRunner->pBattle_10_->unknown_8e83_++;
+            actionRunner->pBattle_10_->chainSide_8e82_ = 2;
         }
-        if (arg3->id_4_0_ != arg0->pBattle_10_->chainActionId_8e52_) arg0->pBattle_10_->unknown_8e83_ = 0;
-        arg0->pBattle_10_->chainActionId_8e52_ = arg3->id_4_0_;
-        if (arg2 != arg0->pBattle_10_->chainTargetIndex_8e50_) arg0->pBattle_10_->unknown_8e83_ = 0;
-        arg0->pBattle_10_->chainTargetIndex_8e50_ = arg2;
-        arg0->pBattle_10_->pChainAction_8e58_ = arg0->pCurrentAction_4_;
-    } else ResetActionChain_ov000_0215cd80(arg0->pBattle_10_);
+        if (actionData->id_4_0_ != actionRunner->pBattle_10_->chainActionId_8e52_) actionRunner->pBattle_10_->unknown_8e83_ = 0;
+        actionRunner->pBattle_10_->chainActionId_8e52_ = actionData->id_4_0_;
+        if (targetIndex != actionRunner->pBattle_10_->chainTargetIndex_8e50_) actionRunner->pBattle_10_->unknown_8e83_ = 0;
+        actionRunner->pBattle_10_->chainTargetIndex_8e50_ = targetIndex;
+        actionRunner->pBattle_10_->pChainAction_8e58_ = actionRunner->pCurrentAction_4_;
+    } else ResetActionChain_ov000_0215cd80(actionRunner->pBattle_10_);
 }

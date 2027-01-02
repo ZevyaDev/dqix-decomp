@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-// USA: func_02069b84
-extern "C" ARM int func_02069b84(void** arg0) {
-    void* var0 = *arg0;
-    unsigned short var1 = 0xff08;
-    memcpy(var0, &var1, 2);
+// USA: ApplyUkeyameTag_02069b84
+extern "C" ARM int ApplyUkeyameTag_02069b84(void** output) {
+    void* destination = *output;
+    unsigned short code = 0xff08;
+    memcpy(destination, &code, 2);
     return 2;
 }

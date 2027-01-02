@@ -12,26 +12,26 @@ struct Struct_ov003_0216fba0 {
     char unknown_3c_[0x48 - 0x3c];
 };
 
-// USA: func_ov003_0216fba0
-extern "C" ARM void func_ov003_0216fba0(Struct_ov003_0216fba0* arg0) {
+// USA: AdvanceGuestListFadeOut_ov003_0216fba0
+extern "C" ARM void AdvanceGuestListFadeOut_ov003_0216fba0(Struct_ov003_0216fba0* guestList) {
     ClearFlags04(GetGameResources(), 0xc8e);
 
-    volatile unsigned short* var0 = (volatile unsigned short*)0x4000008;
-    unsigned int* var1 = (unsigned int*)((char*)var0 + 0x48);
-    var0[0] = (var0[0] & ~3) | 3;
-    var0[1] = (var0[1] & ~3);
-    var0[2] = (var0[2] & ~3) | 1;
-    var0[3] = (var0[3] & ~3) | 2;
+    volatile unsigned short* bgControlRegisters = (volatile unsigned short*)0x4000008;
+    unsigned int* blendRegisters = (unsigned int*)((char*)bgControlRegisters + 0x48);
+    bgControlRegisters[0] = (bgControlRegisters[0] & ~3) | 3;
+    bgControlRegisters[1] = (bgControlRegisters[1] & ~3);
+    bgControlRegisters[2] = (bgControlRegisters[2] & ~3) | 1;
+    bgControlRegisters[3] = (bgControlRegisters[3] & ~3) | 2;
 
-    unsigned char var2 = arg0->blendAlpha_3b_;
-    ColorEffect_ConfigureAlphaBlend(var1, 0x18, 1, var2, 0x10 - var2);
+    unsigned char blendAlpha = guestList->blendAlpha_3b_;
+    ColorEffect_ConfigureAlphaBlend(blendRegisters, 0x18, 1, blendAlpha, 0x10 - blendAlpha);
 
-    volatile unsigned int* var3 = (volatile unsigned int*)0x4000000;
-    *var3 = (*var3 & ~0x1f00) | 0xf00;
+    volatile unsigned int* displayControl = (volatile unsigned int*)0x4000000;
+    *displayControl = (*displayControl & ~0x1f00) | 0xf00;
 
-    arg0->blendAlpha_3b_ -= 4;
-    if (arg0->blendAlpha_3b_ == 0) {
-        arg0->state_1_ = 7;
-        arg0->step_2_ = 0;
+    guestList->blendAlpha_3b_ -= 4;
+    if (guestList->blendAlpha_3b_ == 0) {
+        guestList->state_1_ = 7;
+        guestList->step_2_ = 0;
     }
 }
