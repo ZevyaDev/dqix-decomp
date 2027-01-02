@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "NitroSDK/LoadToVRAM.h"
 
-struct Struct_ov031_02248e43 { char unknown_0_[25]; };
+struct Struct_ov031_02248e43 { char fileName_0_[25]; };
 struct Struct_ov031_02248e2d { char fileName_0_[22]; };
 extern const Struct_ov031_02248e43 gAccessPointListMainBG2ScreenDataFileName_ov031_02248e43;
 extern const Struct_ov031_02248e2d gAccessPointListChosenButtonPaletteFileName_ov031_02248e2d;
@@ -36,7 +36,7 @@ extern "C" ARM void func_ov031_0222b71c() {
     Struct_ov031_02248e43 var0 = gAccessPointListMainBG2ScreenDataFileName_ov031_02248e43;
     Struct_ov031_02248e2d var1 = gAccessPointListChosenButtonPaletteFileName_ov031_02248e2d;
     LoadFileToVRAM_ov031_022234d8(gAccessPointListMainBG3ScreenDataFileName_ov031_0224b9f4, LoadToMainBG3ScreenData);
-    gAccessPointListPage_ov031_02290c8c.pWork_4_->pScreenDataFile_4_ = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var0.unknown_0_), 0, 4);
+    gAccessPointListPage_ov031_02290c8c.pWork_4_->pScreenDataFile_4_ = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var0.fileName_0_), 0, 4);
     CreateMainBG2ScreenBuffer_ov031_02234ea8(gAccessPointListPage_ov031_02290c8c.pWork_4_->pScreenDataFile_4_);
     MarkMainBG2ScreenForUpload_ov031_02234f34();
     gAccessPointListPage_ov031_02290c8c.pWork_4_->pChosenButtonPaletteFile_8_ = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var1.fileName_0_), 0, 4);

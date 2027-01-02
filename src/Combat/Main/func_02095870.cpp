@@ -15,7 +15,7 @@ struct Struct_02109404_7 {
     char unknown_3_[3];
     unsigned short entryCount_6_;
 };
-extern struct Struct_02109404_7 data_02109404;
+extern struct Struct_02109404_7 gQuestScriptContext_02109404;
 extern short gLookedUpQuestId_020f13d8;
 extern char gQuestScriptOpcodes_020f13fc[];
 
@@ -23,9 +23,9 @@ extern char gQuestScriptOpcodes_020f13fc[];
 extern "C" ARM int LookUpExtraQuestFlag_02095870(void* questManager, struct Struct_02013fb4* questOrderData, int questOrderSize, int questId, unsigned char* isExtraQuest) {
     char runner[0x430];
 
-    data_02109404.entryCount_6_ = 0;
-    data_02109404.isCountOnly_1_ = 0;
-    data_02109404.isExtraQuest_2_ = 0;
+    gQuestScriptContext_02109404.entryCount_6_ = 0;
+    gQuestScriptContext_02109404.isCountOnly_1_ = 0;
+    gQuestScriptContext_02109404.isExtraQuest_2_ = 0;
     gLookedUpQuestId_020f13d8 = (short)questId;
 
     if (questId <= 0) {
@@ -37,6 +37,6 @@ extern "C" ARM int LookUpExtraQuestFlag_02095870(void* questManager, struct Stru
     ((Script*)((struct Struct_0201f040_2*)runner))->Load(questOrderData, questOrderSize);
     ((Script*)((struct Struct_0201f040_3*)runner))->Execute();
 
-    *isExtraQuest = data_02109404.isExtraQuest_2_;
+    *isExtraQuest = gQuestScriptContext_02109404.isExtraQuest_2_;
     return 0;
 }

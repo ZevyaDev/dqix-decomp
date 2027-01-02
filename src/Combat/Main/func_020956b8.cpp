@@ -6,7 +6,7 @@
 #include "Resource/QuestScriptOwner.h"
 
 unsigned char* data_02109414;
-unsigned char data_02109404;
+unsigned char gQuestScriptContext_02109404;
 unsigned char data_02109405;
 unsigned char data_02109408;
 unsigned char data_02109407;
@@ -48,7 +48,7 @@ extern "C" ARM void LoadQuestRecords_020956b8(struct Struct_020956b8* questManag
         *(short*)0x020f13d8 = -1;
 #endif
         questManager->pQuestRecords_a0_ = 0;
-        data_02109404 = 0;
+        gQuestScriptContext_02109404 = 0;
         Script runner;
         runner.Initialize();
         runner.SetOpcodeLookup(gQuestRecordScriptOpcodes_020f141c);
@@ -64,7 +64,7 @@ extern "C" ARM void RunQuestCancelScript_0209576c(Struct_020956b8* questManager,
     if (allocator != NULL && fileData != NULL && fileSize != 0) {
         data_02109410 = allocator;
         questManager->pCancelRecords_a4_ = NULL;
-        data_02109404 = isAllQuestsIncluded;
+        gQuestScriptContext_02109404 = isAllQuestsIncluded;
         data_02109406 = 0;
         gLookedUpQuestId_020f13d8 = -1;
         Script runner;

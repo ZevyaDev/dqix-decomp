@@ -46,9 +46,9 @@ extern int gDownloadMACAddressText_ov031_02290de0;
 extern int gActionKey_ov031_0224c710;
 struct Struct_ov031_02290dc8 { int pFirstAttribute_0_; int pSecondAttribute_4_; int pThirdAttribute_8_; };
 extern Struct_ov031_02290dc8 data_ov031_02290dc8;
-extern int data_ov031_0224c718;
-extern int data_ov031_0224c720;
-extern int data_ov031_0224c728;
+extern int gFirstAttributeKey_ov031_0224c718;
+extern int gSecondAttributeKey_ov031_0224c720;
+extern int gThirdAttributeKey_ov031_0224c728;
 extern int data_ov031_02290da4;
 extern int gAccessPointInfoKey_ov031_0224c730;
 extern int gDownloadAccessPointInfoText_ov031_02290df4;
@@ -92,13 +92,13 @@ extern "C" ARM int CreateDownloadRequest_ov031_0223ede0(void** outContext, void*
     if (!AddHTTPFormField_ov031_02240074((void*)request, &gMACAddressKey_ov031_0224c708, (int)&gDownloadMACAddressText_ov031_02290de0)) goto fail;
     if (!AddHTTPFormField_ov031_02240074((void*)request, &gActionKey_ov031_0224c710, (int)action)) goto fail;
     if (data_ov031_02290dc8.pFirstAttribute_0_) {
-        if (!AddHTTPFormField_ov031_02240074((void*)request, &data_ov031_0224c718, data_ov031_02290dc8.pFirstAttribute_0_)) goto fail;
+        if (!AddHTTPFormField_ov031_02240074((void*)request, &gFirstAttributeKey_ov031_0224c718, data_ov031_02290dc8.pFirstAttribute_0_)) goto fail;
     }
     if (data_ov031_02290dc8.pSecondAttribute_4_) {
-        if (!AddHTTPFormField_ov031_02240074((void*)request, &data_ov031_0224c720, data_ov031_02290dc8.pSecondAttribute_4_)) goto fail;
+        if (!AddHTTPFormField_ov031_02240074((void*)request, &gSecondAttributeKey_ov031_0224c720, data_ov031_02290dc8.pSecondAttribute_4_)) goto fail;
     }
     if (data_ov031_02290dc8.pThirdAttribute_8_) {
-        if (!AddHTTPFormField_ov031_02240074((void*)request, &data_ov031_0224c728, data_ov031_02290dc8.pThirdAttribute_8_)) goto fail;
+        if (!AddHTTPFormField_ov031_02240074((void*)request, &gThirdAttributeKey_ov031_0224c728, data_ov031_02290dc8.pThirdAttribute_8_)) goto fail;
     }
     if (data_ov031_02290da4) {
         if (!AddHTTPFormField_ov031_02240074((void*)request, &gAccessPointInfoKey_ov031_0224c730, (int)&gDownloadAccessPointInfoText_ov031_02290df4)) goto fail;

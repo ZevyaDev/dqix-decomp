@@ -8,7 +8,7 @@ struct Struct_02110a4c_4 {
     unsigned char unknown_0_[0x110];
     int unknown_110_0_ : 1;
     unsigned char unknown_111_[0x12c - 0x114];
-    void* unknown_12c_;
+    void* pBuffer_12c_;
     unsigned char unknown_130_[0x14c - 0x130];
     void** pHandle_14c_;
     int priority_150_;
@@ -22,7 +22,7 @@ extern "C" ARM void* func_020bee20(void** arg0, int arg1, int arg2) {
         func_020bec80((struct Struct_020bec80_2*)arg0);
     }
     Struct_02110a4c_4* var0 = &gStreamPlayers_02110a4c[arg1];
-    if (var0->unknown_12c_ == NULL) {
+    if (var0->pBuffer_12c_ == NULL) {
         return NULL;
     }
     if (var0->unknown_110_0_) {

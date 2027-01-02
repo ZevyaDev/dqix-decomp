@@ -144,8 +144,8 @@ gPCModelArchivePath_ov015_021940c0 kind:data(any) addr:0x021940c0
 gWaistBoneName_ov015_021940db kind:data(any) addr:0x021940db
 gRightLowerArmBoneName_ov015_021940e1 kind:data(any) addr:0x021940e1
 gLeftLowerArmBoneName_ov015_021940e7 kind:data(any) addr:0x021940e7
-data_ov015_021940ed kind:data(any) addr:0x021940ed
-data_ov015_021940f0 kind:data(any) addr:0x021940f0
+gViewerPCModelName_ov015_021940ed kind:data(any) addr:0x021940ed
+gViewerDollModelName_ov015_021940f0 kind:data(any) addr:0x021940f0
 gFieldMonsterFileNameFormat_ov015_021940f5 kind:data(any) addr:0x021940f5
 gMonsterFileNameFormat_ov015_021940fe kind:data(any) addr:0x021940fe
 gEnemyModelArchivePath_ov015_02194105 kind:data(any) addr:0x02194105

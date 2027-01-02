@@ -1,6 +1,6 @@
 #include "NitroSDK/OverlayResponse.h"
 
-extern unsigned char data_ov031_0224eda0[];
+extern unsigned char gAOSSKeySets_ov031_0224eda0[];
 struct Struct_ov031_0224e720;
 extern Struct_ov031_0224e720 gAOSSFirstReplyRecords_ov031_0224e720;
 extern unsigned char gAOSSSession_ov031_0224e6e0[];
@@ -35,9 +35,9 @@ extern "C" THUMB int func_ov031_0221d52c(int arg0, Struct_ov031_0221d3b0_2* arg1
             SetAOSSSessionStatus_ov031_0221d060(24);
         return -1;
     }
-    Memset_ov031_0221e52c(data_ov031_0224eda0, 0, 0x6a0);
+    Memset_ov031_0221e52c(gAOSSKeySets_ov031_0224eda0, 0, 0x6a0);
     if (ReadAOSSKeyBlock_ov031_0221db48(0, var1, SwapBytes16_ov031_0221e638(var0->bodyLength_a_),
-            data_ov031_0224eda0, &gAOSSFirstReplyRecords_ov031_0224e720) < 0) {
+            gAOSSKeySets_ov031_0224eda0, &gAOSSFirstReplyRecords_ov031_0224e720) < 0) {
         ++*arg2;
         return arg0;
     }

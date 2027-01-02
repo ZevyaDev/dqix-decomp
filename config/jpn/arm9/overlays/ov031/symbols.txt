@@ -2194,7 +2194,7 @@ gKeyDerivationMiddleBlockSalt_ov031_0224974c kind:data(any) addr:0x0224a34c
 gKeyDerivationLastBlockSalt_ov031_02249750 kind:data(any) addr:0x0224a350
 gServerHandshakeHashSalt_ov031_02249754 kind:data(any) addr:0x0224a354
 gClientHandshakeHashSalt_ov031_0224975c kind:data(any) addr:0x0224a35c
-data_ov031_02249764 kind:data(any) addr:0x0224a364
+gDigest128MessageWordOrder_ov031_02249764 kind:data(any) addr:0x0224a364
 gMD5Padding_ov031_022497a4 kind:data(any) addr:0x0224a3a4
 gDigest128RoundConstants_ov031_022497e4 kind:data(any) addr:0x0224a3e4
 gSHA1Padding_ov031_022498e4 kind:data(any) addr:0x0224a4e4
@@ -2209,7 +2209,7 @@ data_ov031_0224a574 kind:data(any) addr:0x0224a574
 data_ov031_022499f4 kind:data(any) addr:0x0224a5f4
 gDefaultServerHostName_ov031_022499f8 kind:data(any) addr:0x0224a5f8
 gTestAccountServerURL_ov031_02249a14 kind:data(any) addr:0x0224a614
-data_ov031_02249a3c kind:data(any) addr:0x0224a63c
+gDevAccountServerURL_ov031_02249a3c kind:data(any) addr:0x0224a63c
 gAccountServerURL_ov031_02249a60 kind:data(any) addr:0x0224a660
 gDefaultServiceCode_ov031_02249a80 kind:data(any) addr:0x0224a680
 data_ov031_02249a88 kind:data(any) addr:0x0224a688
@@ -2243,10 +2243,10 @@ gSetCookieHeader_ov031_02249c3c kind:data(any) addr:0x0224a83c
 gAccountCreateActionValue_ov031_02249c48 kind:data(any) addr:0x0224a848
 gActionKey_ov031_02249c54 kind:data(any) addr:0x0224a854
 gLoginActionValue_ov031_02249c5c kind:data(any) addr:0x0224a85c
-data_ov031_02249c64 kind:data(any) addr:0x0224a864
+gGSBRCDKey_ov031_02249c64 kind:data(any) addr:0x0224a864
 gYesValue_ov031_02249c6c kind:data(any) addr:0x0224a86c
-data_ov031_02249c70 kind:data(any) addr:0x0224a870
-data_ov031_02249c78 kind:data(any) addr:0x0224a878
+gIsWFCKey_ov031_02249c70 kind:data(any) addr:0x0224a870
+gInGameNameKey_ov031_02249c78 kind:data(any) addr:0x0224a878
 gUserIdFormat_ov031_02249c84 kind:data(any) addr:0x0224a884
 gPasswordFormat_ov031_02249c8c kind:data(any) addr:0x0224a88c
 gHexByteFormat_ov031_02249c94 kind:data(any) addr:0x0224a894
@@ -2367,7 +2367,7 @@ data_ov031_0224af24 kind:data(any) addr:0x0224af24
 data_ov031_0224af28 kind:data(any) addr:0x0224af28
 data_ov031_0224af3c kind:data(any) addr:0x0224af3c
 data_ov031_0224af70 kind:data(any) addr:0x0224af70
-data_ov031_0224a470 kind:data(any) addr:0x0224b070
+gBaltimoreCyberTrustRootCertificateAuthorityExponent_ov031_0224a470 kind:data(any) addr:0x0224b070
 data_ov031_0224b074 kind:data(any) addr:0x0224b074
 data_ov031_0224b088 kind:data(any) addr:0x0224b088
 data_ov031_0224b0c0 kind:data(any) addr:0x0224b0c0
@@ -2639,9 +2639,9 @@ gTokenKey_ov031_0224c6f8 kind:data(any) addr:0x0224d2f8
 gUserIdKey_ov031_0224c700 kind:data(any) addr:0x0224d300
 gMACAddressKey_ov031_0224c708 kind:data(any) addr:0x0224d308
 gActionKey_ov031_0224c710 kind:data(any) addr:0x0224d310
-data_ov031_0224c718 kind:data(any) addr:0x0224d318
-data_ov031_0224c720 kind:data(any) addr:0x0224d320
-data_ov031_0224c728 kind:data(any) addr:0x0224d328
+gFirstAttributeKey_ov031_0224c718 kind:data(any) addr:0x0224d318
+gSecondAttributeKey_ov031_0224c720 kind:data(any) addr:0x0224d320
+gThirdAttributeKey_ov031_0224c728 kind:data(any) addr:0x0224d328
 gAccessPointInfoKey_ov031_0224c730 kind:data(any) addr:0x0224d330
 gOptionalLogDataKey_ov031_0224c738 kind:data(any) addr:0x0224d338
 gOffsetKey_ov031_0224c748 kind:data(any) addr:0x0224d348
@@ -2751,7 +2751,7 @@ gConnectionTest_ov031_0224e60c kind:bss addr:0x0224f20c
 data_ov031_0224e610 kind:bss addr:0x0224f210
 data_ov031_0224e624 kind:bss addr:0x0224f224
 gConnectionTestAccountParameters_ov031_0224e640 kind:bss addr:0x0224f240
-data_ov031_0224e688 kind:bss addr:0x0224f288
+gServerTimeSync_ov031_0224e688 kind:bss addr:0x0224f288
 data_ov031_0224e68c kind:bss addr:0x0224f28c
 data_ov031_0224e694 kind:bss addr:0x0224f294
 gServiceHostRequest_ov031_0224e69c kind:bss addr:0x0224f29c
@@ -2768,7 +2768,7 @@ data_ov031_0224e700 kind:bss addr:0x0224f300
 data_ov031_0224e704 kind:bss addr:0x0224f304
 gAOSSFirstReplyRecords_ov031_0224e720 kind:bss addr:0x0224f320
 gCRC32Table_ov031_0224e9a0 kind:bss addr:0x0224f5a0
-data_ov031_0224f9a0 kind:bss addr:0x0224f9a0
+gAOSSKeySets_ov031_0224eda0 kind:bss addr:0x0224f9a0
 data_ov031_0224eda8 kind:bss addr:0x0224f9a8
 data_ov031_0224eed8 kind:bss addr:0x0224fad8
 data_ov031_0224f008 kind:bss addr:0x0224fc08
@@ -2935,7 +2935,7 @@ data_ov031_02291e04 kind:bss addr:0x02292a04
 gNetworkAllocator_ov031_02291e3c kind:bss addr:0x02292a3c
 gHostLookupMutex_ov031_02291e50 kind:bss addr:0x02292a50
 gWifiAccountRecord_ov031_02291e68 kind:bss addr:0x02292a68
-data_ov031_02292aa8 kind:bss addr:0x02292aa8
+gWirelessConnectSettings_ov031_02291ea8 kind:bss addr:0x02292aa8
 data_ov031_02292aae kind:bss addr:0x02292aae
 gWirelessConnectState_ov031_02291f24 kind:bss addr:0x02292b24
 gWirelessConnectWaitList_ov031_02291f3c kind:bss addr:0x02292b3c

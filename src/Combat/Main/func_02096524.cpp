@@ -10,7 +10,7 @@ struct Struct_02109404_2 {
     char unknown_0_[0x10];
     char* pQuestIdTable_10_;
 };
-extern struct Struct_02109404_2 data_02109404;
+extern struct Struct_02109404_2 gQuestScriptContext_02109404;
 
 // USA: LoadQuestIdTable_02096524
 extern "C" ARM void LoadQuestIdTable_02096524(char* questManager) {
@@ -21,7 +21,7 @@ extern "C" ARM void LoadQuestIdTable_02096524(char* questManager) {
     void* fileData = LoadFileIntoMemory(gQuestIdTablePath_020f14b0, g_fileScratchSpace, &fileSize);
     if (fileData != 0) {
         char* questIdTable = questManager + 0xac;
-        struct Struct_02109404_2* scriptContext = &data_02109404;
+        struct Struct_02109404_2* scriptContext = &gQuestScriptContext_02109404;
         scriptContext->pQuestIdTable_10_ = questIdTable;
         unsigned int length = fileSize;
         script.Initialize();

@@ -1,6 +1,5 @@
 #if defined(jpn)
 #define R(j,u) (j)
-#define data_ov014_02189480 data_ov014_0218a2c0
 #define data_ov015_02194570 data_ov015_02195190
 #define data_ov015_021945a0 data_ov015_021951c0
 #define data_ov015_021945d0 data_ov015_021951f0
@@ -45,7 +44,7 @@ struct Struct_ov014_02184300_3 {
 struct Struct_ov014_02189498 { unsigned int sizes_0_[6]; };
 extern "C" {
 extern const Struct_ov014_02189498 gMonsterPageAllocatorSizes_ov014_02189498;
-extern const unsigned int data_ov014_02189480[3];
+extern const unsigned int gMonsterPageBGFileBufferSizes_ov014_02189480[3];
 }
 
 extern "C" ARM void AllocateMonsterPageBuffers_ov014_02184300(Struct_ov014_02184300_3* monsterPage, SafeAllocator* allocator) {
@@ -54,7 +53,7 @@ extern "C" ARM void AllocateMonsterPageBuffers_ov014_02184300(Struct_ov014_02184
         monsterPage->pAllocators_3c_ = (SafeAllocator*)allocator->Allocate(0x78);
         monsterPage->pBGFileBuffers_0_ = (void**)allocator->Allocate(0xc);
         for (int i = 0; i < 3; ++i) {
-            monsterPage->pBGFileBuffers_0_[i] = allocator->Allocate(data_ov014_02189480[i]);
+            monsterPage->pBGFileBuffers_0_[i] = allocator->Allocate(gMonsterPageBGFileBufferSizes_ov014_02189480[i]);
         }
         monsterPage->pModelObject_40_ = (Object3D*)allocator->Allocate(0xac);
         monsterPage->pCamera_44_ = allocator->Allocate(0x2c8);

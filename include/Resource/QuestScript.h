@@ -2,7 +2,7 @@
 
 #include "Resource/QuestScriptOwner.h"
 
-// Existing 20-byte script state at data_02109404.
+// Existing 20-byte script state at gQuestScriptContext_02109404.
 struct Struct_02109404 {
     unsigned char unknown_0_;
     unsigned char unknown_1_;
@@ -17,4 +17,4 @@ struct Struct_02109404 {
     unsigned char* unknown_10_;
 };
 
-extern Struct_02109404 data_02109404;
+extern Struct_02109404 gQuestScriptContext_02109404;

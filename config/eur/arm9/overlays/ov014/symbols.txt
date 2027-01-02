@@ -67,7 +67,7 @@ GetFirstMonsterHaunt_ov014_021893e4 kind:function(arm,size=0x28) addr:0x021893e4
 GetMonsterHaunt_ov014_0218940c kind:function(arm,size=0x24) addr:0x0218940c
 GetMonsterHauntNamePointer_ov014_02189430 kind:function(arm,size=0x38) addr:0x02189430
 gButtonIconElementIds_ov014_02189478 kind:data(any) addr:0x02189478
-data_ov014_02189480 kind:data(any) addr:0x02189480
+gMonsterPageBGFileBufferSizes_ov014_02189480 kind:data(any) addr:0x02189480
 gButtonIconPressOffsets_ov014_0218948c kind:data(any) addr:0x0218948c
 data_ov014_0218948e kind:data(any) addr:0x0218948e
 gMonsterPageAllocatorSizes_ov014_02189498 kind:data(any) addr:0x02189498

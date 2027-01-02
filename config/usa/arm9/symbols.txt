@@ -6312,7 +6312,7 @@ gDefaultWirelessHostAddress_020e73b4 kind:data(any) addr:0x020e73b4
 gCameraUpVector_020e73c0 kind:data(any) addr:0x020e73c0
 gCameraMotionSetterMethods_020e73cc kind:data(any) addr:0x020e73cc
 gCameraOrbitMotionSetterMethods_020e73e4 kind:data(any) addr:0x020e73e4
-data_020e73fc kind:data(any) addr:0x020e73fc
+gInitialWindowBorderPieceScales_020e73fc kind:data(any) addr:0x020e73fc
 gShiftJISLineSymbolTable_020e743c kind:data(any) addr:0x020e743c
 gShiftJISJapanesePunctuationTable_020e74bc kind:data(any) addr:0x020e74bc
 gShiftJISPunctuationTable_020e74c8 kind:data(any) addr:0x020e74c8
@@ -6502,7 +6502,7 @@ gSlimeBGStateMethods_020e907c kind:data(any) addr:0x020e907c
 gBloomingdaleLandingPosition_020e909c kind:data(any) addr:0x020e909c
 gDPadHeadingTable_020e90a8 kind:data(any) addr:0x020e90a8
 gStoryBossMonsterIds_020e90d4 kind:data(any) addr:0x020e90d4
-data_020e9100 kind:data(any) addr:0x020e9100
+gStarflightExpressRotation_020e9100 kind:data(any) addr:0x020e9100
 gStarflightExpressScale_020e910c kind:data(any) addr:0x020e910c
 gDPadHeadingTable_020e9118 kind:data(any) addr:0x020e9118
 gToggledBMDJEntryEventFlags_020e9138 kind:data(any) addr:0x020e9138
@@ -6536,7 +6536,7 @@ data_020ed668 kind:data(any) addr:0x020ed668
 data_020ed66a kind:data(any) addr:0x020ed66a
 data_020ed66c kind:data(any) addr:0x020ed66c
 defaultCommands$319 kind:data(any) addr:0x020ed6c8 local
-data_020ed6ec kind:data(any) addr:0x020ed6ec
+gDownloadPlayOverlayDigestKey_020ed6ec kind:data(any) addr:0x020ed6ec
 gVolumeToDecibelTenthsTable_020ed82c kind:data(any) addr:0x020ed82c
 gDecibelTenthsToVolumeTable_020edf2c kind:data(any) addr:0x020edf2c
 gCombatantEffectSharedModelScale_020ee200 kind:data(any) addr:0x020ee200
@@ -6636,7 +6636,7 @@ gDoubleInfinity_020eeccc kind:data(any) addr:0x020eeccc
 data_020eecd4 kind:data(any) addr:0x020eecd4
 data_020eecd8 kind:data(any) addr:0x020eecd8
 data_020eecdc kind:data(any) addr:0x020eecdc
-data_020eece4 kind:data(any) addr:0x020eece4
+gCharacterConversionProcs_020eece4 kind:data(any) addr:0x020eece4
 data_020eecec kind:data(any) addr:0x020eecec
 data_020eecfc kind:data(any) addr:0x020eecfc
 data_020eed1c kind:data(any) addr:0x020eed1c
@@ -7098,8 +7098,8 @@ gFemaleSageGuestSpriteName_020f06a8 kind:data(any) addr:0x020f06a8
 gFemaleLuminaryGuestSpriteName_020f06ae kind:data(any) addr:0x020f06ae
 gFemaleRangerGuestSpriteName_020f06b4 kind:data(any) addr:0x020f06b4
 gDefaultFemaleGuestSpriteName_020f06ba kind:data(any) addr:0x020f06ba
-data_020f06c0 kind:data(any) addr:0x020f06c0
-data_020f06c3 kind:data(any) addr:0x020f06c3
+gXPositionTag_020f06c0 kind:data(any) addr:0x020f06c0
+gXOffsetTag_020f06c3 kind:data(any) addr:0x020f06c3
 gXYOffsetTag_020f06c6 kind:data(any) addr:0x020f06c6
 gPartyMemberPanelRedrawTag_020f06ca kind:data(any) addr:0x020f06ca
 gJumpTargetTagPrefix_020f06ce kind:data(any) addr:0x020f06ce
@@ -7249,11 +7249,11 @@ gEventBattleDataPath_020f0d40 kind:data(any) addr:0x020f0d40
 data_020f0d5c kind:data(any) addr:0x020f0d5c
 gPublicRandomName_020f0d66 kind:data(any) addr:0x020f0d66
 data_020f0d70 kind:data(any) addr:0x020f0d70
-data_020f0d73 kind:data(any) addr:0x020f0d73
-data_020f0d76 kind:data(any) addr:0x020f0d76
-data_020f0d79 kind:data(any) addr:0x020f0d79
-data_020f0d7c kind:data(any) addr:0x020f0d7c
-data_020f0d7f kind:data(any) addr:0x020f0d7f
+gItalianLanguageCode_020f0d73 kind:data(any) addr:0x020f0d73
+gFrenchLanguageCode_020f0d76 kind:data(any) addr:0x020f0d76
+gSpanishLanguageCode_020f0d79 kind:data(any) addr:0x020f0d79
+gEnglishLanguageCode_020f0d7c kind:data(any) addr:0x020f0d7c
+gJapaneseLanguageCode_020f0d7f kind:data(any) addr:0x020f0d7f
 data_020f0d8c kind:data(any) addr:0x020f0d8c
 data_020f0da0 kind:data(any) addr:0x020f0da0
 data_020f0db8 kind:data(any) addr:0x020f0db8
@@ -7765,7 +7765,7 @@ gFieldItemSpotMarkersDestructorNode_02109014 kind:bss addr:0x02109014
 gFieldItemSpotMarkers_02109020 kind:bss addr:0x02109020
 gNoticeQueue_02109030 kind:bss addr:0x02109030
 data_02109400 kind:bss addr:0x02109400
-data_02109404 kind:bss addr:0x02109404
+gQuestScriptContext_02109404 kind:bss addr:0x02109404
 data_02109405 kind:bss addr:0x02109405
 data_02109406 kind:bss addr:0x02109406
 data_02109407 kind:bss addr:0x02109407
@@ -7800,7 +7800,7 @@ data_02109cc4 kind:bss addr:0x02109cc4
 gQuestBattleScript_02109d88 kind:bss addr:0x02109d88
 gSelectionScript_02109d8c kind:bss addr:0x02109d8c
 gROMFileTables_02109d90 kind:bss addr:0x02109d90
-data_02109d94 kind:bss addr:0x02109d94
+gAccoladeTableScriptContext_02109d94 kind:bss addr:0x02109d94
 data_02109d96 kind:bss addr:0x02109d96
 data_02109d98 kind:bss addr:0x02109d98
 data_02109d9c kind:bss addr:0x02109d9c

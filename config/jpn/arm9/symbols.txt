@@ -6142,7 +6142,7 @@ gDefaultWirelessHostAddress_020e73b4 kind:data(any) addr:0x020e7cf8
 gCameraUpVector_020e73c0 kind:data(any) addr:0x020e7d04
 gCameraMotionSetterMethods_020e73cc kind:data(any) addr:0x020e7d10
 gCameraOrbitMotionSetterMethods_020e73e4 kind:data(any) addr:0x020e7d28
-data_020e73fc kind:data(any) addr:0x020e7d40
+gInitialWindowBorderPieceScales_020e73fc kind:data(any) addr:0x020e7d40
 gShiftJISLineSymbolTable_020e743c kind:data(any) addr:0x020e7d80
 gShiftJISJapanesePunctuationTable_020e74bc kind:data(any) addr:0x020e7e00
 gShiftJISPunctuationTable_020e74c8 kind:data(any) addr:0x020e7e0c
@@ -6325,7 +6325,7 @@ gSlimeBGStateMethods_020e907c kind:data(any) addr:0x020e9188
 gBloomingdaleLandingPosition_020e909c kind:data(any) addr:0x020e91a8
 gDPadHeadingTable_020e90a8 kind:data(any) addr:0x020e91b4
 gStoryBossMonsterIds_020e90d4 kind:data(any) addr:0x020e91e0
-data_020e9100 kind:data(any) addr:0x020e920c
+gStarflightExpressRotation_020e9100 kind:data(any) addr:0x020e920c
 gStarflightExpressScale_020e910c kind:data(any) addr:0x020e9218
 gDPadHeadingTable_020e9118 kind:data(any) addr:0x020e9224
 gToggledBMDJEntryEventFlags_020e9138 kind:data(any) addr:0x020e9244
@@ -7611,7 +7611,7 @@ gFieldItemSpotMarkersDestructorNode_02109014 kind:bss addr:0x02108f58
 gFieldItemSpotMarkers_02109020 kind:bss addr:0x02108f64
 gNoticeQueue_02109030 kind:bss addr:0x02108f74
 data_02109400 kind:bss addr:0x021090b4
-data_02109404 kind:bss addr:0x021090bc
+gQuestScriptContext_02109404 kind:bss addr:0x021090bc
 data_02109405 kind:bss addr:0x021090bd
 data_02109406 kind:bss addr:0x021090be
 data_02109407 kind:bss addr:0x021090bf
@@ -7646,7 +7646,7 @@ data_0210997c kind:bss addr:0x0210997c
 gQuestBattleScript_02109d88 kind:bss addr:0x02109a40
 gSelectionScript_02109d8c kind:bss addr:0x02109a44
 gROMFileTables_02109d90 kind:bss addr:0x02109a48
-data_02109d94 kind:bss addr:0x02109a4c
+gAccoladeTableScriptContext_02109d94 kind:bss addr:0x02109a4c
 data_02109d96 kind:bss addr:0x02109a4e
 data_02109d98 kind:bss addr:0x02109a50
 data_02109d9c kind:bss addr:0x02109a54

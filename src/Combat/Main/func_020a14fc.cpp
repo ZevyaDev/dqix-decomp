@@ -5,7 +5,7 @@ struct Struct_02109d94_4 {
     char unknown_0_[8];
     SafeAllocator* pAllocator_8_;
 };
-extern struct Struct_02109d94_4 data_02109d94;
+extern struct Struct_02109d94_4 gAccoladeTableScriptContext_02109d94;
 
 struct Struct_020a14fc {
     void* pEntries_0_;              // 0x0
@@ -20,10 +20,10 @@ extern "C" ARM void AllocateAccoladeTable_020a14fc(struct Struct_020a14fc* table
     int bitArraySize;
     if (allocator == NULL || capacity == 0) return;
 
-    table->pEntries_0_ = data_02109d94.pAllocator_8_->Allocate(capacity * 0xc);
+    table->pEntries_0_ = gAccoladeTableScriptContext_02109d94.pAllocator_8_->Allocate(capacity * 0xc);
     table->capacity_4_ = (unsigned short)capacity;
     table->count_6_ = 0;
 
     bitArraySize = (table->capacity_4_ - 1) / 8 + 1;
-    table->pEntryBits_c_ = data_02109d94.pAllocator_8_->Allocate(bitArraySize);
+    table->pEntryBits_c_ = gAccoladeTableScriptContext_02109d94.pAllocator_8_->Allocate(bitArraySize);
 }

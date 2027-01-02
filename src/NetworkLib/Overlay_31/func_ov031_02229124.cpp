@@ -11,7 +11,7 @@ extern "C" int GetLocalizedPath_ov031_02223478(const char*);
 extern "C" Struct_ov031_02229124* LoadFile_ov031_0223b61c(int, int, int);
 extern "C" void UnpackWifiCredentials_ov031_0221ae00(unsigned int*);
 extern "C" void FreeLoadedFile_ov031_0223b710(void*);
-struct Struct_ov031_02248dcc { char unknown_0_[22]; };
+struct Struct_ov031_02248dcc { char fileName_0_[22]; };
 struct Struct_ov031_02248de2 { char fileName_0_[23]; };
 extern Struct_ov031_02248dcc gOptionsMainBGPaletteFileName_ov031_02248dcc;
 extern Struct_ov031_02248de2 gOptionsChosenButtonPaletteFileName_ov031_02248de2;
@@ -30,7 +30,7 @@ extern "C" ARM void func_ov031_02229124() {
     LoadFileToVRAM_ov031_022234d8(gOptionsMainBGCharacterDataFileName_ov031_0224b8f4, LoadToMainBG2CharacterData);
     LoadFileToVRAM_ov031_022234d8(gOptionsMainBGScreenDataFileName_ov031_0224b90c, LoadToMainBG2ScreenData);
     gOptionsPage_ov031_02290c5c.pLoadedFile_4_ = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var5.fileName_0_), 0, 4);
-    var3 = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var4.unknown_0_), 0, 4);
+    var3 = LoadFile_ov031_0223b61c(GetLocalizedPath_ov031_02223478(var4.fileName_0_), 0, 4);
     UnpackWifiCredentials_ov031_0221ae00(var6);
     unsigned int var7 = var6[1];
     unsigned int var8 = var6[0];

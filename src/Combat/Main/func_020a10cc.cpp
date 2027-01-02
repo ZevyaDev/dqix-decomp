@@ -21,7 +21,7 @@ struct Struct_02109d94 {
     void* pAllocator_8_;
     int pIdFilter_c_;
 };
-extern struct Struct_02109d94 data_02109d94;
+extern struct Struct_02109d94 gAccoladeTableScriptContext_02109d94;
 
 // USA: RunAllocateAccoladeTableCommand_020a10cc
 extern "C" ARM int RunAllocateAccoladeTableCommand_020a10cc(struct Struct_020a10cc* params) {
@@ -31,15 +31,15 @@ extern "C" ARM int RunAllocateAccoladeTableCommand_020a10cc(struct Struct_020a10
     unsigned short var3 = (unsigned short)((Script::Parameter*)&params->unknown_10_)->ToInt();
     unsigned short var4 = (unsigned short)((Script::Parameter*)&params->unknown_18_)->ToInt();
 
-    if (data_02109d94.categoryMask_0_ & 1) capacity += var1;
-    if (data_02109d94.categoryMask_0_ & 2) capacity += var2;
-    if (data_02109d94.categoryMask_0_ & 4) capacity += var3;
-    if (data_02109d94.categoryMask_0_ & 8) capacity += var4;
+    if (gAccoladeTableScriptContext_02109d94.categoryMask_0_ & 1) capacity += var1;
+    if (gAccoladeTableScriptContext_02109d94.categoryMask_0_ & 2) capacity += var2;
+    if (gAccoladeTableScriptContext_02109d94.categoryMask_0_ & 4) capacity += var3;
+    if (gAccoladeTableScriptContext_02109d94.categoryMask_0_ & 8) capacity += var4;
 
-    if (data_02109d94.pIdFilter_c_ != 0 && data_02109d94.idFilterCount_2_ != 0) {
-        capacity = data_02109d94.idFilterCount_2_;
+    if (gAccoladeTableScriptContext_02109d94.pIdFilter_c_ != 0 && gAccoladeTableScriptContext_02109d94.idFilterCount_2_ != 0) {
+        capacity = gAccoladeTableScriptContext_02109d94.idFilterCount_2_;
     }
 
-    AllocateAccoladeTable_020a14fc(data_02109d94.pTable_4_, data_02109d94.pAllocator_8_, capacity);
+    AllocateAccoladeTable_020a14fc(gAccoladeTableScriptContext_02109d94.pTable_4_, gAccoladeTableScriptContext_02109d94.pAllocator_8_, capacity);
     return 1;
 }

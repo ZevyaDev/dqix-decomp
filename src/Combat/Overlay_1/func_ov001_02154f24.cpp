@@ -79,7 +79,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState*);
 extern "C" void AddEventSyncPlayer_020e39d4(EventSyncEntry_020e385c*, int, int, int);
 extern AllocatorUnion gMainHeap_02114e20;
 extern const char gZoneEntryEventPathFormat_ov001_02164bef[];
-extern const char data_ov001_02164c01[];
+extern const char gEvsptLv5EventPathFormat_ov001_02164c01[];
 extern const char gEventPathFormat_ov001_02164c13[];
 #if defined(jpn)
 extern const char data_ov001_021661c1[];
@@ -163,7 +163,7 @@ extern "C" ARM int UpdateEventLoadState_ov001_02154f24(Struct_ov001_02154f24_3* 
     }
     else if (eventTask->isEvsptLv5Event_13_)
     {
-        sprintf(archivePath, data_ov001_02164c01, eventTask->filename_3e_);
+        sprintf(archivePath, gEvsptLv5EventPathFormat_ov001_02164c01, eventTask->filename_3e_);
     }
     else
     {

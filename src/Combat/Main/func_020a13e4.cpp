@@ -37,7 +37,7 @@ struct Struct_02109d94_2 {
     void* pAllocator_8_;
     int pIdFilter_c_;
 };
-extern struct Struct_02109d94_2 data_02109d94;
+extern struct Struct_02109d94_2 gAccoladeTableScriptContext_02109d94;
 
 extern int gAccoladeTablePath_020f1917;
 extern int gAccoladeTableFileName_020f192c;
@@ -48,11 +48,11 @@ extern "C" ARM void LoadAccoladeTable_020a13e4(void* table, void* allocator, int
     if (allocator != 0) {
         int scriptSize;
         void* scriptData;
-        data_02109d94.pTable_4_ = table;
-        data_02109d94.pAllocator_8_ = allocator;
-        data_02109d94.pIdFilter_c_ = idFilter;
-        data_02109d94.idFilterCount_2_ = idFilterCount;
-        data_02109d94.categoryMask_0_ = categoryMask;
+        gAccoladeTableScriptContext_02109d94.pTable_4_ = table;
+        gAccoladeTableScriptContext_02109d94.pAllocator_8_ = allocator;
+        gAccoladeTableScriptContext_02109d94.pIdFilter_c_ = idFilter;
+        gAccoladeTableScriptContext_02109d94.idFilterCount_2_ = idFilterCount;
+        gAccoladeTableScriptContext_02109d94.categoryMask_0_ = categoryMask;
         BackgroundLoader::AddLockGlobal();
         scriptSize = 0;
         #if defined(jpn)

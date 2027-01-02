@@ -6,7 +6,7 @@ struct Struct_ov031_0220abc4 {
 
 extern "C" ARM void ReadWordsLowestByteFirst_ov031_0220abac(void* words, const void* bytes, unsigned int length);
 
-extern unsigned char data_ov031_02249764[];
+extern unsigned char gDigest128MessageWordOrder_ov031_02249764[];
 extern unsigned int gDigest128RoundConstants_ov031_022497e4[];
 
 #define MD5_F(x, y, z) ((z) ^ ((x) & ((y) ^ (z))))
@@ -15,7 +15,7 @@ extern unsigned int gDigest128RoundConstants_ov031_022497e4[];
 #define MD5_I(x, y, z) ((y) ^ ((x) | ~(z)))
 #define MD5_ROTL(v, s) (((v) << (s)) | ((v) >> (32 - (s))))
 #define MD5_STEP(f, a, b, c, d, j, s) \
-	a += f(b, c, d) + blockWords[data_ov031_02249764[stepIndex + (j)]] + gDigest128RoundConstants_ov031_022497e4[stepIndex + (j)]; \
+	a += f(b, c, d) + blockWords[gDigest128MessageWordOrder_ov031_02249764[stepIndex + (j)]] + gDigest128RoundConstants_ov031_022497e4[stepIndex + (j)]; \
 	a = b + MD5_ROTL(a, s)
 
 // USA: MixBlockIntoMD5Hash_ov031_0220abc4

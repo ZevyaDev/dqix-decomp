@@ -7,7 +7,7 @@
 struct Struct_020e73fc {
     int pieceScales_0_[8][2];
 };
-extern struct Struct_020e73fc data_020e73fc;
+extern struct Struct_020e73fc gInitialWindowBorderPieceScales_020e73fc;
 
 struct Struct_0202f45c {
     char unknown_0_[0x18];
@@ -63,7 +63,7 @@ extern "C" ARM void DrawWindowFrameBackgroundAndBorder_0202f45c(void* frame, int
     piecePositions[7][0] = x - 0x1000;
     piecePositions[7][1] = (y + 0x3000) - (verticalEdgeScale & ~0xfff);
 
-    struct Struct_020e73fc borderScales = data_020e73fc;
+    struct Struct_020e73fc borderScales = gInitialWindowBorderPieceScales_020e73fc;
     borderScales.pieceScales_0_[1][0] = horizontalEdgeScale;
     borderScales.pieceScales_0_[5][0] = horizontalEdgeScale;
     borderScales.pieceScales_0_[3][1] = verticalEdgeScale;

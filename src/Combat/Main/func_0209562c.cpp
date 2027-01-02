@@ -16,7 +16,7 @@ struct Struct_02109404_5 {
     unsigned char unknown_a_[2];
     unsigned int pAllocator_c_;
 };
-extern struct Struct_02109404_5 data_02109404;
+extern struct Struct_02109404_5 gQuestScriptContext_02109404;
 extern int gQuestManagerScriptOpcodes_020f1444;
 
 struct Struct_0201f040 {
@@ -43,12 +43,12 @@ struct Struct_0201f040_3;
 // USA: RunZoneQuestScript_0209562c
 extern "C" ARM void RunZoneQuestScript_0209562c(struct Struct_02095578* questManager, int allocator, struct Struct_02013fb4* fileData, int fileSize, unsigned short zoneId, int storyChapter, int storyStep) {
     if (allocator != 0 && fileData != 0 && fileSize != 0) {
-        data_02109404.zoneId_8_ = zoneId;
-        data_02109404.storyChapter_3_ = storyChapter;
-        data_02109404.storyStep_4_ = storyStep;
-        data_02109404.pAllocator_c_ = allocator;
+        gQuestScriptContext_02109404.zoneId_8_ = zoneId;
+        gQuestScriptContext_02109404.storyChapter_3_ = storyChapter;
+        gQuestScriptContext_02109404.storyStep_4_ = storyStep;
+        gQuestScriptContext_02109404.pAllocator_c_ = allocator;
         questManager->pQuestRecords_a0_ = 0;
-        data_02109404.isAllQuestsIncluded_0_ = 0;
+        gQuestScriptContext_02109404.isAllQuestsIncluded_0_ = 0;
         struct Struct_0201f040 runner;
         ((Script*)&runner)->Initialize();
         ((Script*)&runner)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gQuestManagerScriptOpcodes_020f1444);
