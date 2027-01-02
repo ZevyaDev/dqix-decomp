@@ -45,7 +45,7 @@ struct Struct_02094d88 {
 extern "C" void AddQuestRecord_020958fc(struct Struct_02109418* questManager, struct Struct_02094d88* record);
 
 struct Struct_02109404_2 { unsigned char unknown_0_[0xc]; SafeAllocator* pAllocator_c_; };
-extern Struct_02109404_2 data_02109404;
+extern Struct_02109404_2 gQuestScriptContext_02109404;
 extern Struct_02109418 gQuestManager_02109418;
 
 // USA: RunAddQuestRecordCommand_02094fe4
@@ -65,7 +65,7 @@ extern "C" ARM int RunAddQuestRecordCommand_02094fe4(struct Struct_0201c1c8* par
         }
     }
 
-    struct Struct_02094d88* record = (struct Struct_02094d88*)data_02109404.pAllocator_c_->Allocate(0x10);
+    struct Struct_02094d88* record = (struct Struct_02094d88*)gQuestScriptContext_02109404.pAllocator_c_->Allocate(0x10);
     record->unknown_0_ = zoneId;
     record->unknown_2_0_ = questId;
     record->unknown_4_0_ = npcId;
@@ -86,7 +86,7 @@ extern "C" ARM int RunAddQuestRecordCommand_02094fe4(struct Struct_0201c1c8* par
     record->pNext_c_ = 0;
 
     int actions = 0;
-    ParseConditionsAndActions_0205ec70(data_02109404.pAllocator_c_, numParams - 0xb, &params[11], &record->unknown_8_, &actions);
+    ParseConditionsAndActions_0205ec70(gQuestScriptContext_02109404.pAllocator_c_, numParams - 0xb, &params[11], &record->unknown_8_, &actions);
 
     AddQuestRecord_020958fc(&gQuestManager_02109418, record);
     return 1;

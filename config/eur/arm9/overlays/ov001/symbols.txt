@@ -528,7 +528,7 @@ gCCHRExtension_ov001_02164bcb kind:data(any) addr:0x02164bcb
 gStandAnimationName_ov001_02164bd1 kind:data(any) addr:0x02164bd1
 gEnemyModelArchivePath_ov001_02164bd7 kind:data(any) addr:0x02164bd7
 gZoneEntryEventPathFormat_ov001_02164bef kind:data(any) addr:0x02164bef
-data_ov001_02164c01 kind:data(any) addr:0x02164c01
+gEvsptLv5EventPathFormat_ov001_02164c01 kind:data(any) addr:0x02164c01
 gEventPathFormat_ov001_02164c13 kind:data(any) addr:0x02164c13
 gGP2Extension_ov001_02164c21 kind:data(any) addr:0x02164c21
 gEventScriptFileNameFormat_ov001_02164c26 kind:data(any) addr:0x02164c26

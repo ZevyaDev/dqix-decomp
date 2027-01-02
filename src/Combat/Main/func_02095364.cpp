@@ -20,14 +20,14 @@ struct Struct_02109418_2 {
     char unknown_0_[0xa8];
     Struct_02095364* pQuestSummaries_a8_;
 };
-extern Struct_02109404_3 data_02109404 __attribute__((aligned(4)));
+extern Struct_02109404_3 gQuestScriptContext_02109404 __attribute__((aligned(4)));
 extern Struct_02109418_2 gQuestManager_02109418;
 extern short gLookedUpQuestId_020f13d8;
 
 // USA: RunQuestSummaryCommand_02095364
 extern "C" ARM int RunQuestSummaryCommand_02095364(Script::Parameter* params) {
-    if (data_02109404.isCountOnly_1_ != 0) {
-        data_02109404.entryCount_6_++;
+    if (gQuestScriptContext_02109404.isCountOnly_1_ != 0) {
+        gQuestScriptContext_02109404.entryCount_6_++;
         return 1;
     }
     unsigned short questId = params[0].ToInt();
@@ -37,17 +37,17 @@ extern "C" ARM int RunQuestSummaryCommand_02095364(Script::Parameter* params) {
     unsigned short var4 = params[9].ToInt();
     Struct_02095364* questSummaries = gQuestManager_02109418.pQuestSummaries_a8_;
     if (questSummaries != 0) {
-        int summaryIndex = data_02109404.entryCount_6_;
+        int summaryIndex = gQuestScriptContext_02109404.entryCount_6_;
         questSummaries[summaryIndex].questId_0_0_ = questId;
         questSummaries[summaryIndex].isNonStoryQuest_1_1_ = isNonStoryQuest;
         questSummaries[summaryIndex].isRepeatable_1_3_ = isRepeatable;
         questSummaries[summaryIndex].isExtraQuest_1_2_ = isExtraQuest;
         questSummaries[summaryIndex].unknown_1_4_ = var4;
     }
-    int newEntryCount = data_02109404.entryCount_6_ + 1;
+    int newEntryCount = gQuestScriptContext_02109404.entryCount_6_ + 1;
     int lookedUpQuestId = gLookedUpQuestId_020f13d8;
-    data_02109404.entryCount_6_ = newEntryCount;
+    gQuestScriptContext_02109404.entryCount_6_ = newEntryCount;
     if (lookedUpQuestId >= 0 && questId == lookedUpQuestId)
-        data_02109404.isExtraQuest_2_ = isExtraQuest != 0;
+        gQuestScriptContext_02109404.isExtraQuest_2_ = isExtraQuest != 0;
     return 1;
 }

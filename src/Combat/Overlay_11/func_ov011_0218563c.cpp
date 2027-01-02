@@ -31,7 +31,7 @@ extern "C" void AppendMenuObject_ov023_021f67ac(struct MenuObjectList_ov004_0215
 extern "C" int InitStringListMenuObject_ov023_jpn_021f9724(void* object, int menu, int id, int heapId, int fileName, int genderMode);
 extern int gStringListMenuObjectVtable_ov023_021fea34;
 #else
-extern int data_ov024_021fea34;
+extern int gInitialPartyCombatantIndices_ov024_021fea34;
 #endif
 
 struct Struct_ov011_0218563c {
@@ -66,7 +66,7 @@ extern "C" ARM int func_ov011_0218563c(struct Struct_ov011_0218563c_2* arg0) {
 #if defined(jpn)
     var7.pVtable_0_ = &gStringListMenuObjectVtable_ov023_021fea34;
 #else
-    var7.pVtable_0_ = &data_ov024_021fea34;
+    var7.pVtable_0_ = &gInitialPartyCombatantIndices_ov024_021fea34;
 #endif
     memcpy(var6, &var7, sizeof(Struct_ov011_0218563c));
 

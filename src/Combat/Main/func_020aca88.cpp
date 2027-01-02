@@ -47,7 +47,7 @@ extern const char gStarflightTrailingCarModelPath_020f1c20[];
 extern const char gStarflightFrontCarShadowModelPath_020f1c38[];
 extern const char gStarflightTrailingCarShadowModelPath_020f1c51[];
 extern const Vector3i gStarflightExpressScale_020e910c;
-extern const Vector3i data_020e9100;
+extern const Vector3i gStarflightExpressRotation_020e9100;
 extern struct Struct_ov017_021d82fc_3 gVehicleEffects_ov017_021d82fc;
 
 // USA: LoadStarflight_020aca88
@@ -86,7 +86,7 @@ extern "C" ARM void LoadStarflight_020aca88(GameResources* gameResources, int zo
         Vector3i position = currentLeader->obj3D_.position_;
         position.y += 0xa000;
         Vector3i scale = gStarflightExpressScale_020e910c;
-        Vector3i rotation = data_020e9100;
+        Vector3i rotation = gStarflightExpressRotation_020e9100;
         starflight->obj3D_0_.rotation_ = rotation;
         starflight->obj3D_0_.position_ = position;
         starflight->unknown_154_ = position;

@@ -44,9 +44,9 @@ struct Struct_ov027_021dd940_9 {
     unsigned char unknown_27_[0x29 - 0x27];
     unsigned char nextSequenceNumber_29_;
     unsigned char unknown_2a_[0x40 - 0x2a];
-    unsigned int unknown_40_;
+    unsigned int gameId_40_;
     unsigned char unknown_44_;
-    unsigned char unknown_45_;
+    unsigned char fileNumber_45_;
     unsigned char consoleListRevision_46_;
     unsigned char sequenceNumber_47_;
     unsigned short checksum_48_;
@@ -70,9 +70,9 @@ extern "C" ARM void func_ov027_021db154(int arg0, unsigned short arg1, unsigned 
 
     gMultibootHostInfoSender_ov027_021dd940.unknown_44_ = (gMultibootHostInfoSender_ov027_021dd940.unknown_44_ & ~3) | 2;
     Struct_ov027_021db154* var0 = gMultibootHostInfoSender_ov027_021dd940.pCurrentHostInfo_1c_;
-    gMultibootHostInfoSender_ov027_021dd940.unknown_45_ = var0->unknown_4b3_;
+    gMultibootHostInfoSender_ov027_021dd940.fileNumber_45_ = var0->unknown_4b3_;
     gMultibootHostInfoSender_ov027_021dd940.consoleListRevision_46_ = gMultibootHostInfoSender_ov027_021dd940.consoleListRevision_26_;
-    gMultibootHostInfoSender_ov027_021dd940.unknown_40_ = var0->unknown_4b8_;
+    gMultibootHostInfoSender_ov027_021dd940.gameId_40_ = var0->unknown_4b8_;
     gMultibootHostInfoSender_ov027_021dd940.unknown_44_ = (gMultibootHostInfoSender_ov027_021dd940.unknown_44_ & ~0xfc) | (((unsigned int)var0->unknown_4b5_ << 26) >> 24);
     unsigned char var1 = gMultibootHostInfoSender_ov027_021dd940.nextSequenceNumber_29_;
     gMultibootHostInfoSender_ov027_021dd940.nextSequenceNumber_29_ = var1 + 1;

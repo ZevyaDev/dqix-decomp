@@ -56,7 +56,7 @@ extern char gWaistBoneName_ov015_021940db;
 extern char gRightLowerArmBoneName_ov015_021940e1;
 extern char gLeftLowerArmBoneName_ov015_021940e7;
 extern int gViewerSkinColorPartIndices_ov015_02193d48[];
-extern char data_ov015_021940ed;
+extern char gViewerPCModelName_ov015_021940ed;
 
 // USA: LoadViewerPCModel_ov015_0218cc24
 extern "C" ARM int LoadViewerPCModel_ov015_0218cc24(Struct_ov015_0218cc24_2* model) {
@@ -224,7 +224,7 @@ extern "C" ARM int LoadViewerPCModel_ov015_0218cc24(Struct_ov015_0218cc24_2* mod
     }
     BackgroundLoader::RemoveLockGlobal();
     model->reloadState_2c_ = 0;
-    model->pName_c_ = &data_ov015_021940ed;
+    model->pName_c_ = &gViewerPCModelName_ov015_021940ed;
     int isLoaded = 1;
     gpcReadPair.Reset();
     ZeroDestroyGPCPointer(&gpcReadPair.pGPCFile);

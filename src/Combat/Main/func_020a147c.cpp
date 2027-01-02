@@ -30,7 +30,7 @@ struct Struct_02109d94_3 {
     void* pAllocator_8_;
     int pIdFilter_c_;
 };
-extern struct Struct_02109d94_3 data_02109d94;
+extern struct Struct_02109d94_3 gAccoladeTableScriptContext_02109d94;
 
 extern int gAccoladeTableScriptOpcodes_020f18ec;
 
@@ -38,11 +38,11 @@ extern int gAccoladeTableScriptOpcodes_020f18ec;
 extern "C" ARM void RunAccoladeTableScript_020a147c(void* table, void* allocator, struct Struct_02013fb4* scriptData, int scriptSize, int idFilter, unsigned short idFilterCount, unsigned char categoryMask) {
     if (allocator != 0 && scriptData != 0 && scriptSize != 0) {
         struct Struct_0201f040 script;
-        data_02109d94.pTable_4_ = table;
-        data_02109d94.pAllocator_8_ = allocator;
-        data_02109d94.pIdFilter_c_ = idFilter;
-        data_02109d94.idFilterCount_2_ = idFilterCount;
-        data_02109d94.categoryMask_0_ = categoryMask;
+        gAccoladeTableScriptContext_02109d94.pTable_4_ = table;
+        gAccoladeTableScriptContext_02109d94.pAllocator_8_ = allocator;
+        gAccoladeTableScriptContext_02109d94.pIdFilter_c_ = idFilter;
+        gAccoladeTableScriptContext_02109d94.idFilterCount_2_ = idFilterCount;
+        gAccoladeTableScriptContext_02109d94.categoryMask_0_ = categoryMask;
         ((Script*)&script)->Initialize();
         ((Script*)&script)->SetOpcodeLookup((Script::OpcodeLookupEntry*)&gAccoladeTableScriptOpcodes_020f18ec);
         ((Script*)((struct Struct_0201f040_2*)&script))->Load(scriptData, scriptSize);

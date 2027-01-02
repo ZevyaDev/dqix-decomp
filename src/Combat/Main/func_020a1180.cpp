@@ -24,7 +24,7 @@ struct Struct_020a1180_2;
 struct Struct_020a1568;
 extern "C" void AppendAccoladeEntry_020a1568(struct Struct_020a1568* table, struct Struct_020a1180_2* entry);
 
-unsigned char data_02109d94;
+unsigned char gAccoladeTableScriptContext_02109d94;
 unsigned short data_02109d96;
 struct Struct_020a1568* data_02109d98;
 SafeAllocator* data_02109d9c;
@@ -57,16 +57,16 @@ extern "C" ARM int RunAppendAccoladeEntryCommand_020a1180(Script::Parameter* par
     entry.femaleNameSortIndex_2_2_ = params[2].ToInt();
     entry.category_3_3_ = params[3].ToInt();
 
-    if (!(data_02109d94 & 1)) {
+    if (!(gAccoladeTableScriptContext_02109d94 & 1)) {
         if (entry.category_3_3_ == 0 || entry.category_3_3_ == 1) return 1;
     }
-    if (!(data_02109d94 & 2)) {
+    if (!(gAccoladeTableScriptContext_02109d94 & 2)) {
         if (entry.category_3_3_ == 2) return 1;
     }
-    if (!(data_02109d94 & 4)) {
+    if (!(gAccoladeTableScriptContext_02109d94 & 4)) {
         if (entry.category_3_3_ == 7) return 1;
     }
-    if (!(data_02109d94 & 8)) {
+    if (!(gAccoladeTableScriptContext_02109d94 & 8)) {
         if (entry.category_3_3_ == 3 || entry.category_3_3_ == 4 || entry.category_3_3_ == 5 || entry.category_3_3_ == 6) return 1;
     }
 

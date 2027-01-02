@@ -60,7 +60,7 @@ struct Struct_ov015_0218d50c {
 
 extern char gCharacterModelArchivePath_ov015_02194094;
 extern int gViewerDollSkinColorPartIndices_ov015_02193d64[];
-extern char data_ov015_021940f0;
+extern char gViewerDollModelName_ov015_021940f0;
 
 // USA: LoadViewerDollModel_ov015_0218d50c
 extern "C" ARM int LoadViewerDollModel_ov015_0218d50c(Struct_ov015_0218d50c_3* model) {
@@ -191,7 +191,7 @@ extern "C" ARM int LoadViewerDollModel_ov015_0218d50c(Struct_ov015_0218d50c_3* m
         LoadViewerDollAnimations_ov015_0218c920(model, 0);
     }
     model->reloadState_2c_ = 0;
-    model->pName_c_ = &data_ov015_021940f0;
+    model->pName_c_ = &gViewerDollModelName_ov015_021940f0;
     BackgroundLoader::RemoveLockGlobal();
     int isLoaded = 1;
     gpcReadPair.Reset();

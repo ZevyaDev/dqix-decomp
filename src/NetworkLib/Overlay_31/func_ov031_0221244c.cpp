@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern void* data_ov031_0224e688;
+extern void* gServerTimeSync_ov031_0224e688;
 extern long long data_ov031_0224e68c;
 extern long long data_ov031_0224e694;
 
@@ -11,7 +11,7 @@ extern "C" void func_020cfb74(void* arg0, struct Struct_020cfaf4* arg1, long lon
 
 // USA: GetServerDateTime_ov031_0221244c
 extern "C" ARM int GetServerDateTime_ov031_0221244c(void* date, void* time) {
-    if (data_ov031_0224e688 == NULL) return 0;
+    if (gServerTimeSync_ov031_0224e688 == NULL) return 0;
     if (func_020cf25c(date, time) != 0) return 0;
     long long deviceTime = func_020cf990((int)date, (unsigned char*)time);
     if (deviceTime == -1LL) return 0;

@@ -28,7 +28,7 @@ struct Struct_ov031_0224e688 {
 
 extern char gHTTPDateTemplate_ov031_0224a224[];
 extern const char* gMonthNames_ov031_0224a1f4[12];
-extern Struct_ov031_0224e688 data_ov031_0224e688;
+extern Struct_ov031_0224e688 gServerTimeSync_ov031_0224e688;
 extern int gErrorNumber_020f3390;
 
 // USA: SyncServerTimeFromHTTPDate_ov031_0221a218
@@ -104,9 +104,9 @@ extern "C" ARM int SyncServerTimeFromHTTPDate_ov031_0221a218(const char* dateTex
     if (serverTime == -1) {
         goto fail;
     }
-    data_ov031_0224e688.deviceTimeLead_c_ = deviceTime - serverTime;
-    data_ov031_0224e688.deviceTimeAtSync_4_ = deviceTime;
-    data_ov031_0224e688.isServerTimeKnown_0_ = 1;
+    gServerTimeSync_ov031_0224e688.deviceTimeLead_c_ = deviceTime - serverTime;
+    gServerTimeSync_ov031_0224e688.deviceTimeAtSync_4_ = deviceTime;
+    gServerTimeSync_ov031_0224e688.isServerTimeKnown_0_ = 1;
     return 1;
 fail:
     return 0;

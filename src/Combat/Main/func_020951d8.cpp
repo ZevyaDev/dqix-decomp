@@ -12,7 +12,7 @@ struct Struct_02109404_2 {
     unsigned char unknown_1_[0xb];
     SafeAllocator* pAllocator_c_;
 };
-extern Struct_02109404_2 data_02109404;
+extern Struct_02109404_2 gQuestScriptContext_02109404;
 
 struct Struct_0210941c {
     unsigned int questId_0_0_ : 9;
@@ -50,7 +50,7 @@ extern "C" ARM int RunAddQuestCancelRecordCommand_020951d8(struct Struct_0201c1c
     int isCancellable = ((Script::Parameter*)cancellableParam)->ToInt();
     int acceptedQuestCount = gQuestManager_02109418[0];
     struct Struct_0210941c* acceptedQuests = data_0210941c;
-    if (data_02109404.unknown_0_ == 0) {
+    if (gQuestScriptContext_02109404.unknown_0_ == 0) {
         int i;
         for (i = 0; i < acceptedQuestCount; i++) {
             if (acceptedQuests[i].questId_0_0_ == questId) {
@@ -61,7 +61,7 @@ extern "C" ARM int RunAddQuestCancelRecordCommand_020951d8(struct Struct_0201c1c
             return 0;
         }
     }
-    record = (struct Struct_020951d8*)data_02109404.pAllocator_c_->Allocate(0x2c);
+    record = (struct Struct_020951d8*)gQuestScriptContext_02109404.pAllocator_c_->Allocate(0x2c);
     record->questId_0_0_ = questId;
     record->unknown_1_1_ = var2;
     record->isCancellable_1_2_ = isCancellable;

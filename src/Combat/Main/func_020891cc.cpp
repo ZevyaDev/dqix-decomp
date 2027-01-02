@@ -43,7 +43,7 @@ struct ModifiableCombatStats_020891cc_3 {
     unsigned char unknown_21_;
     unsigned short statusFields_22_;
     unsigned char tensionStage_24_;
-    unsigned char unknown_25_;
+    unsigned char nameSuffixIndex_25_;
     unsigned char unknown_26_;
     unsigned char unknown_27_;
     short unknown_28_;
@@ -92,7 +92,7 @@ extern "C" ARM void InitModifiableCombatStats_020891cc(struct ModifiableCombatSt
     stats->statusFields_22_ &= ~0x3000;
     stats->tensionStage_24_ = 0;
     stats->statusFields_22_ &= ~0x4000;
-    stats->unknown_25_ = 0;
+    stats->nameSuffixIndex_25_ = 0;
     stats->unknown_26_ = 0;
     stats->unknown_28_ = -1;
     stats->unknown_2a_ = -1;
