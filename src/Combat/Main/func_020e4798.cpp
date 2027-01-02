@@ -7,10 +7,10 @@ struct Struct_020e4798 {
     int pPluralText_4_;
 };
 
-// USA: func_020e4798
-extern "C" ARM int func_020e4798(int arg0, struct Struct_020e4798* arg1) {
-    if (arg1->pPluralText_4_ != 0) {
-        return arg0 + sprintf(arg0, arg1->pPluralText_4_);
+// USA: AppendPluralName_020e4798
+extern "C" ARM int AppendPluralName_020e4798(int outText, struct Struct_020e4798* noun) {
+    if (noun->pPluralText_4_ != 0) {
+        return outText + sprintf(outText, noun->pPluralText_4_);
     }
-    return arg0;
+    return outText;
 }

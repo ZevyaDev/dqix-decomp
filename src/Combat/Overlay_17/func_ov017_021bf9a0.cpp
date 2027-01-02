@@ -114,9 +114,9 @@ extern "C" ARM int CollectContainerLoot_ov017_021bf9a0(Struct_ov017_021bf9a0_2* 
             itemContext.pItemTable_2c_ = (ItemTable_0201099c_10*)zone->itemTable_2754_;
             if (CollectLoot_0207d538(&itemContext, container->lootType, container->itemIDOrRank, message, 1)) {
 #if defined(jpn)
-                func_020d7e10(GetTimedMessageQueue_020d7a50(), message, 0, 0, 1);
+                QueueTimedMessage_020d7e10(GetTimedMessageQueue_020d7a50(), message, 0, 0, 1);
 #else
-                func_020d7e10(GetTimedMessageQueue_020d7a50(), message, 0, 0, 1, 0);
+                QueueTimedMessage_020d7e10(GetTimedMessageQueue_020d7a50(), message, 0, 0, 1, 0);
 #endif
                 GameResources* gameResources = GetGameResources();
                 if (task->isMiniMedal_48_) PlayMiniMedalEffect_ov017_0218d644(gameResources, &task->position_28_, 0);

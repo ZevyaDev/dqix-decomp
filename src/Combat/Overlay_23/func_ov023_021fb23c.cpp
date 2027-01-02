@@ -13,9 +13,9 @@ struct Struct_ov023_021fb23c {
     short releaseCallbackIndex_40_;
 };
 
-// USA: func_ov023_021fb23c
-extern "C" ARM void func_ov023_021fb23c(struct Struct_ov023_021fb23c *arg0, short arg1, short arg2, short arg3) {
-    arg0->pressCallbackIndex_3c_ = arg1;
-    arg0->holdCallbackIndex_3e_ = arg2;
-    arg0->releaseCallbackIndex_40_ = arg3;
+// USA: SetMenuSpriteTouchCallbacks_ov023_021fb23c
+extern "C" ARM void SetMenuSpriteTouchCallbacks_ov023_021fb23c(struct Struct_ov023_021fb23c *menuSprite, short pressCallbackIndex, short holdCallbackIndex, short releaseCallbackIndex) {
+    menuSprite->pressCallbackIndex_3c_ = pressCallbackIndex;
+    menuSprite->holdCallbackIndex_3e_ = holdCallbackIndex;
+    menuSprite->releaseCallbackIndex_40_ = releaseCallbackIndex;
 }

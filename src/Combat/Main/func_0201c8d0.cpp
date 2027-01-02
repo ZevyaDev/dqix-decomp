@@ -2,18 +2,18 @@
 #include "std_library_functions.h"
 #include "World/ZoneWarpScript.h"
 
-// USA: func_0201c8d0
-extern "C" ARM int func_0201c8d0(Script::Parameter* arg0, int arg1) {
-    TileFeaturePlacementData var0;
-    var0.bmdjId_0_ = arg0->ToInt();
-    Script::Parameter* var1 = arg0 + 1;
-    arg0 += 2;
-    strcpy(var0.tilename, var1->ToString());
-    int var2;
-    for (var2 = 0; var2 < 9; var2++) {
-        var0.directionBitmasks[var2] = arg0->ToInt();
-        arg0++;
+// USA: RunAppendTileFeaturePlacementCommand_0201c8d0
+extern "C" ARM int RunAppendTileFeaturePlacementCommand_0201c8d0(Script::Parameter* params, int numParams) {
+    TileFeaturePlacementData placement;
+    placement.bmdjId_0_ = params->ToInt();
+    Script::Parameter* var1 = params + 1;
+    params += 2;
+    strcpy(placement.tilename, var1->ToString());
+    int i;
+    for (i = 0; i < 9; i++) {
+        placement.directionBitmasks[i] = params->ToInt();
+        params++;
     }
-    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e3c4(var0);
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e3c4(placement);
     return 1;
 }

@@ -8,26 +8,26 @@ extern struct Struct_ov023_021fd9a4 gInitialItemTableMenuObjectStateMethods_ov02
 
 struct Struct_ov023_021fbe70 { unsigned int handlerAddress_0_; unsigned int thisAdjustment_4_; };
 
-// USA: func_ov023_021fbe70
-extern "C" ARM int func_ov023_021fbe70(void* arg0, void* arg1) {
-    struct Struct_ov023_021fd9a4 var0;
-    var0 = gInitialItemTableMenuObjectStateMethods_ov023_021fd9a4;
-    unsigned int var1 = gNullMemberFunctionPointer_020e6d5c.thisAdjustment_4_;
-    unsigned int var2 = gNullMemberFunctionPointer_020e6d5c.handlerAddress_0_;
-    var0.stateMethodWords_0_[7] = var1;
-    var0.stateMethodWords_0_[6] = var2;
-    struct Struct_ov023_021fbe70* var3 = (struct Struct_ov023_021fbe70*)&var0;
+// USA: RunMenuItemTableState_ov023_021fbe70
+extern "C" ARM int RunMenuItemTableState_ov023_021fbe70(void* menuItemTable, void* menu) {
+    struct Struct_ov023_021fd9a4 stateMethods;
+    stateMethods = gInitialItemTableMenuObjectStateMethods_ov023_021fd9a4;
+    unsigned int nullThisAdjustment = gNullMemberFunctionPointer_020e6d5c.thisAdjustment_4_;
+    unsigned int nullHandlerAddress = gNullMemberFunctionPointer_020e6d5c.handlerAddress_0_;
+    stateMethods.stateMethodWords_0_[7] = nullThisAdjustment;
+    stateMethods.stateMethodWords_0_[6] = nullHandlerAddress;
+    struct Struct_ov023_021fbe70* stateMethodEntries = (struct Struct_ov023_021fbe70*)&stateMethods;
 
-    int var4 = *(int*)((char*)arg0 + 0x1c);
-    struct Struct_ov023_021fbe70* var5 = &var3[var4];
-    void* var6 = (char*)arg0 + ((int)var5->thisAdjustment_4_ >> 1);
-    void* var7;
-    if (var5->thisAdjustment_4_ & 1) {
-        var7 = *(void**)((char*)*(void**)var6 + var5->handlerAddress_0_);
+    int state = *(int*)((char*)menuItemTable + 0x1c);
+    struct Struct_ov023_021fbe70* stateMethod = &stateMethodEntries[state];
+    void* adjustedThis = (char*)menuItemTable + ((int)stateMethod->thisAdjustment_4_ >> 1);
+    void* stateFunction;
+    if (stateMethod->thisAdjustment_4_ & 1) {
+        stateFunction = *(void**)((char*)*(void**)adjustedThis + stateMethod->handlerAddress_0_);
     } else {
-        var7 = (void*)var5->handlerAddress_0_;
+        stateFunction = (void*)stateMethod->handlerAddress_0_;
     }
-    int var8 = ((int(*)(void*, void*))var7)(var6, arg1);
-    *(int*)((char*)arg0 + 0x1c) = var8;
-    return var8;
+    int nextState = ((int(*)(void*, void*))stateFunction)(adjustedThis, menu);
+    *(int*)((char*)menuItemTable + 0x1c) = nextState;
+    return nextState;
 }

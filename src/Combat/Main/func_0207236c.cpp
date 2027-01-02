@@ -7,14 +7,14 @@ extern "C" void AllocateShopTable_020724f4(int shopTable, int allocator, int cap
 
 struct Struct_02108da8 {
     int pAllocator_0_;
-    int unknown_4_;
+    int pShopTable_4_;
 };
 
 extern struct Struct_02108da8 gShopScriptContext_02108da8;
 
-// USA: func_0207236c
-extern "C" ARM int func_0207236c(Script::Parameter* arg0) {
-    const Script::Parameter* var0 = arg0;
-    AllocateShopTable_020724f4(gShopScriptContext_02108da8.unknown_4_, gShopScriptContext_02108da8.pAllocator_0_, (unsigned short)var0[0].ToInt());
+// USA: RunAllocateShopTableCommand_0207236c
+extern "C" ARM int RunAllocateShopTableCommand_0207236c(Script::Parameter* params) {
+    const Script::Parameter* capacityParam = params;
+    AllocateShopTable_020724f4(gShopScriptContext_02108da8.pShopTable_4_, gShopScriptContext_02108da8.pAllocator_0_, (unsigned short)capacityParam[0].ToInt());
     return 1;
 }

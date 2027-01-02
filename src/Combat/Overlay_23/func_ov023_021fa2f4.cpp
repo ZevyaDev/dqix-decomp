@@ -24,13 +24,13 @@ extern Type_ov023_021fa2f4 gNullMemberFunctionPointer_020e6d5c;
 extern Type_ov023_021fa2f4 gStringListMenuObjectStateMethods_ov023_021fea0c[4];
 extern Type_ov023_021fa2f4 data_ov023_021fea0c_dup[4];
 
-// USA: func_ov023_021fa2f4
-extern "C" ARM void func_ov023_021fa2f4(Struct_ov023_021fa2f4* arg0, void* arg1)
+// USA: RunStringListMenuObjectState_ov023_021fa2f4
+extern "C" ARM void RunStringListMenuObjectState_ov023_021fa2f4(Struct_ov023_021fa2f4* object, void* menu)
 {
     if (!(gIsStringListMenuObjectStateMethodsInitialized_ov023_021fff28 & 1))
     {
         data_ov023_021fea0c_dup[3] = gNullMemberFunctionPointer_020e6d5c;
         gIsStringListMenuObjectStateMethodsInitialized_ov023_021fff28 |= 1;
     }
-    arg0->state_1c_ = (arg0->*gStringListMenuObjectStateMethods_ov023_021fea0c[arg0->state_1c_])(arg1);
+    object->state_1c_ = (object->*gStringListMenuObjectStateMethods_ov023_021fea0c[object->state_1c_])(menu);
 }

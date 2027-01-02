@@ -80,16 +80,16 @@ extern "C" int func_0201c8a8(Script::Parameter* arg0, int arg1)
     return 1;
 }
 
-extern "C" int func_0201c8d0(Script::Parameter* arg0, int arg1)
+extern "C" int RunAppendTileFeaturePlacementCommand_0201c8d0(Script::Parameter* params, int numParams)
 {
-    TileFeaturePlacementData var0;
-    var0.bmdjId_0_ = (arg0++)->ToInt();
-    strcpy(var0.tilename, (arg0++)->ToString());
+    TileFeaturePlacementData placement;
+    placement.bmdjId_0_ = (params++)->ToInt();
+    strcpy(placement.tilename, (params++)->ToString());
 
     for (int var1 = 0; var1 < 9; var1++)
-        var0.directionBitmasks[var1] = (arg0++)->ToInt();
+        placement.directionBitmasks[var1] = (params++)->ToInt();
 
-    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e3c4(var0);
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e3c4(placement);
     return 1;
 }
 

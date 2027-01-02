@@ -14,15 +14,15 @@ struct Struct_ov023_021f7d14 { fix32_t x_0_; fix32_t y_4_; };
 
 struct Struct_ov023_021f7d14_2 {
     unsigned char unknown_0_[Enum_ov023_021f7d14_40];
-    unsigned char unknown_28_[Enum_ov023_021f7d14_80 - Enum_ov023_021f7d14_40];
+    unsigned char bgLayer_28_[Enum_ov023_021f7d14_80 - Enum_ov023_021f7d14_40];
     short positionX_50_;
     short positionY_52_;
 };
 
-// USA: func_ov023_021f7d14
-extern "C" ARM void func_ov023_021f7d14(char* arg0, struct Struct_ov023_021f7d14* arg1) {
-    Struct_ov023_021f7d14_2* var0 = (Struct_ov023_021f7d14_2*)arg0;
-    var0->positionX_50_ = (short)(arg1->x_0_ >> 12);
-    var0->positionY_52_ = (short)(arg1->y_4_ >> 12);
-    ((BGLayer*)((BGLayer_02020cb8_5*)var0->unknown_28_))->SetOffset(var0->positionX_50_, var0->positionY_52_);
+// USA: SetBackgroundMenuObjectPosition_ov023_021f7d14
+extern "C" ARM void SetBackgroundMenuObjectPosition_ov023_021f7d14(char* object, struct Struct_ov023_021f7d14* position) {
+    Struct_ov023_021f7d14_2* backgroundObject = (Struct_ov023_021f7d14_2*)object;
+    backgroundObject->positionX_50_ = (short)(position->x_0_ >> 12);
+    backgroundObject->positionY_52_ = (short)(position->y_4_ >> 12);
+    ((BGLayer*)((BGLayer_02020cb8_5*)backgroundObject->bgLayer_28_))->SetOffset(backgroundObject->positionX_50_, backgroundObject->positionY_52_);
 }

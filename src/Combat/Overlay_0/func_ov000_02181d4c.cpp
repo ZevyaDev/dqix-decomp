@@ -2,7 +2,7 @@
 
 extern "C" int CollectActionCombatantIndex_ov000_021818e0(int mode, int index, void* record, int* indices);
 
-// USA: func_ov000_02181d4c
-extern "C" ARM int func_ov000_02181d4c(int arg0, void* arg1, int* arg2) {
-    return CollectActionCombatantIndex_ov000_021818e0(1, 0, arg1, arg2);
+// USA: CollectFirstActionActorCombatantIndex_ov000_02181d4c
+extern "C" ARM int CollectFirstActionActorCombatantIndex_ov000_02181d4c(int battle, void* action, int* indices) {
+    return CollectActionCombatantIndex_ov000_021818e0(1, 0, action, indices);
 }

@@ -177,9 +177,9 @@ extern "C" ARM void UpdateFieldItemSpotPickupTask_ov017_021ae85c(Struct_ov017_02
         itemContext.pItemTable_2c_ = &zone->itemTable_2754_;
         if (CollectLoot_0207d538(&itemContext, 2, (unsigned short)task->itemId_c_, message, 1))
 #if defined(jpn)
-            func_020d7e10(GetTimedMessageQueue_020d7a50(), message, 0, 0, 1);
+            QueueTimedMessage_020d7e10(GetTimedMessageQueue_020d7a50(), message, 0, 0, 1);
 #else
-            func_020d7e10(GetTimedMessageQueue_020d7a50(), message, 0, 0, 1, 1);
+            QueueTimedMessage_020d7e10(GetTimedMessageQueue_020d7a50(), message, 0, 0, 1, 1);
 #endif
         PlaySoundEffect_0205eaa0(&gSoundEffectManager_02108760, 14, 0);
         task->step_8_ = 5; task->stepTimer_a_ = 20; task->fadeTimer_24_ = 61;

@@ -195,12 +195,12 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
             char messageText[0x50];
 #if defined(jpn)
             sprintf(messageText, data_ov017_021d7f9c[2], member->baseStats_->unk);
-            func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1);
+            QueueTimedMessage_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1);
 #else
             InitPartyMemberNoun_020e4bf4(noun, task->partyMemberIndex_8_);
             *(char**)messageWindow = noun;
             func_02046608(messageWindow, 0xc, ((int)GetGameString((eGameString)(0x28))), messageText, 0xe3, 0, 1);
-            func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1, 1);
+            QueueTimedMessage_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1, 1);
 #endif
             EndChestOpeningTask_ov017_021ae760(task);
         } else if (container && container->unk_4_0 != 0) {
@@ -224,7 +224,7 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
 #if defined(jpn)
                 char messageText[0x78];
                 sprintf(messageText, data_ov017_021d8068, data_ov017_021d7f9c[1], member->baseStats_->unk);
-                func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1);
+                QueueTimedMessage_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1);
 #else
                 char messageText[0x100];
                 char noun[0xc];
@@ -234,7 +234,7 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
                 InitPartyMemberNoun_020e4bf4(noun, task->partyMemberIndex_8_);
                 *(char**)messageWindow = noun;
                 func_02046608(messageWindow, 0xc, (int)unformattedText, messageText, 0xe3, 0, 1);
-                func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1, 1);
+                QueueTimedMessage_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1, 1);
 #endif
                 task->openDelay_c_ = 0xf;
                 task->step_9_ = 9;
@@ -246,7 +246,7 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
                 } else {
                     sprintf(messageText, data_ov017_021d80ac, data_ov017_021d7f9c[1]);
                 }
-                func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1);
+                QueueTimedMessage_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1);
 #else
                 char messageText[0x100];
                 if (thiefsKeyCount > 0 || magicKeyCount > 0) {
@@ -255,7 +255,7 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
                 } else {
                     sprintf(messageText, gStringFormat_ov017_021d79a2, ((int)GetGameString((eGameString)(0x29))));
                 }
-                func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1, 1);
+                QueueTimedMessage_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1, 1);
 #endif
                 task->lockedMessageTime_e_ = 0;
                 task->step_9_ = 8;
@@ -394,9 +394,9 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
                 int lootType = container->lootType;
                 if (lootType != 4) {
 #if defined(jpn)
-                    func_020d7e10(timedMessageQueue, *(char**)((char*)messageWindow + Enum_ov017_021adcb0_96), lootType == 2, container->lootType == 2, 0);
+                    QueueTimedMessage_020d7e10(timedMessageQueue, *(char**)((char*)messageWindow + Enum_ov017_021adcb0_96), lootType == 2, container->lootType == 2, 0);
 #else
-                    func_020d7e10(timedMessageQueue, *(char**)((char*)messageWindow + Enum_ov017_021adcb0_96), lootType == 2, container->lootType == 2, 0, 0);
+                    QueueTimedMessage_020d7e10(timedMessageQueue, *(char**)((char*)messageWindow + Enum_ov017_021adcb0_96), lootType == 2, container->lootType == 2, 0, 0);
 #endif
                     if (task->isAmbush_21_) {
                         UnloadExtraSoundSet_0205eb80(&gSoundEffectManager_02108760);
@@ -461,9 +461,9 @@ extern "C" ARM void UpdateChestOpeningTask_ov017_021adcb0(Struct_ov017_021adcb0_
                 }
             }
 #if defined(jpn)
-            func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1);
+            QueueTimedMessage_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1);
 #else
-            func_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1, 1);
+            QueueTimedMessage_020d7e10(GetTimedMessageQueue_020d7a50(), messageText, 0, 0, 1, 1);
 #endif
             ResetMonsterSummonTask_ov017_021c2744((Struct_ov017_021adcb0*)monsterSummonTask);
             monsterSummonTask->partyMemberIndex_14_ = member->obj3D_.unknown_4_;

@@ -7,43 +7,43 @@ extern "C" int GetMenuLoadTaskId_ov023_021f6bb8(void* objectList);
 extern "C" void SetMenuLoadTaskId_ov023_021f6bb0(void* objectList, int taskId);
 extern char gDataPathFormat_ov023_021fec3c;
 
-// USA: func_ov023_021fa8fc
+// USA: QueueSpriteSetMenuObjectLoad_ov023_021fa8fc
 #if defined(jpn)
 extern char data_ov023_021fdef4;
 
-extern "C" ARM int func_ov023_021fa8fc(void* arg0, int arg1) {
-    void* var0 = GetMenuObjectList_ov011_021849c8(arg1);
-    if (GetMenuLoadTaskId_ov023_021f6bb8(var0) >= 0) {
-        return *(int*)((char*)arg0 + 0x1c);
+extern "C" ARM int QueueSpriteSetMenuObjectLoad_ov023_021fa8fc(void* object, int menu) {
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    if (GetMenuLoadTaskId_ov023_021f6bb8(objectList) >= 0) {
+        return *(int*)((char*)object + 0x1c);
     }
-    int var1 = (int)BackgroundLoader::GetInstance();
-    char var2[0x50];
-    sprintf(var2, &data_ov023_021fdef4, *(int*)((char*)arg0 + 0x10));
-    int var3 = ((BackgroundLoader*)(var1))->QueueLoadFile((const char*)((int)var2), (SafeAllocator*)(0));
-    SetMenuLoadTaskId_ov023_021f6bb0(var0, var3);
+    int backgroundLoader = (int)BackgroundLoader::GetInstance();
+    char path[0x50];
+    sprintf(path, &data_ov023_021fdef4, *(int*)((char*)object + 0x10));
+    int queuedTaskId = ((BackgroundLoader*)(backgroundLoader))->QueueLoadFile((const char*)((int)path), (SafeAllocator*)(0));
+    SetMenuLoadTaskId_ov023_021f6bb0(objectList, queuedTaskId);
     return 1;
 }
 #else
-extern "C" ARM int func_ov023_021fa8fc(void* arg0, int arg1) {
-    void* var4 = GetMenuObjectList_ov011_021849c8(arg1);
-    int var5 = GetMenuLoadTaskId_ov023_021f6bb8(var4);
-    if (var5 < 0) {
-        int var6 = (int)BackgroundLoader::GetInstance();
-        char var7[0x50];
-        if (*(int*)((char*)arg0 + 0x20) != 0) {
-            sprintf(var7, &gDataPathFormat_ov023_021fec3c, *(int*)((char*)arg0 + 0x20));
+extern "C" ARM int QueueSpriteSetMenuObjectLoad_ov023_021fa8fc(void* object, int menu) {
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    int loadTaskId = GetMenuLoadTaskId_ov023_021f6bb8(objectList);
+    if (loadTaskId < 0) {
+        int backgroundLoader = (int)BackgroundLoader::GetInstance();
+        char path[0x50];
+        if (*(int*)((char*)object + 0x20) != 0) {
+            sprintf(path, &gDataPathFormat_ov023_021fec3c, *(int*)((char*)object + 0x20));
         } else {
-            sprintf(var7, &gDataPathFormat_ov023_021fec3c, *(int*)((char*)arg0 + 0x10));
+            sprintf(path, &gDataPathFormat_ov023_021fec3c, *(int*)((char*)object + 0x10));
         }
-        int var8;
-        if (*(int*)((char*)arg0 + 0x20) != 0) {
-            var8 = ((BackgroundLoader*)(var6))->QueueLoadFileInGP2((const char*)((int)var7), (const char*)(*(int*)((char*)arg0 + 0x10)), (SafeAllocator*)(0));
+        int queuedTaskId;
+        if (*(int*)((char*)object + 0x20) != 0) {
+            queuedTaskId = ((BackgroundLoader*)(backgroundLoader))->QueueLoadFileInGP2((const char*)((int)path), (const char*)(*(int*)((char*)object + 0x10)), (SafeAllocator*)(0));
         } else {
-            var8 = ((BackgroundLoader*)(var6))->QueueLoadFile((const char*)((int)var7), (SafeAllocator*)(0));
+            queuedTaskId = ((BackgroundLoader*)(backgroundLoader))->QueueLoadFile((const char*)((int)path), (SafeAllocator*)(0));
         }
-        SetMenuLoadTaskId_ov023_021f6bb0(var4, var8);
+        SetMenuLoadTaskId_ov023_021f6bb0(objectList, queuedTaskId);
         return 1;
     }
-    return *(int*)((char*)arg0 + 0x1c);
+    return *(int*)((char*)object + 0x1c);
 }
 #endif

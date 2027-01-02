@@ -234,9 +234,9 @@ extern "C" void StartMessage_0204500c(void* window, char* text, int isDrawnOnBG,
 #endif
 extern "C" void SetMessageWindowBottomLayout_02042b3c(void* messageWindow);
 #if defined(jpn)
-extern "C" void func_020d7e10(void* arg0, char* arg1, int arg2, int arg3, int arg4);
+extern "C" void QueueTimedMessage_020d7e10(void* timedMessageQueue, char* messageText, int arg2, int arg3, int arg4);
 #else
-extern "C" void func_020d7e10(void* arg0, char* arg1, int arg2, int arg3, int arg4, int arg5);
+extern "C" void QueueTimedMessage_020d7e10(void* timedMessageQueue, char* messageText, int arg2, int arg3, int arg4, int arg5);
 #endif
 extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int mask);
 extern "C" void SendBattlePresenceQueryOrReply_ov017_021cbf18(unsigned char isReply, unsigned short battleId);
@@ -464,9 +464,9 @@ extern "C" ARM void UpdateBattleManager_ov017_021b790c(Struct_ov017_021b790c_4* 
                 SetMessageWindowBottomLayout_02042b3c(messageWindow);
             } else {
 #if defined(jpn)
-                func_020d7e10(timedMessageQueue, var34, 0, 0, 1);
+                QueueTimedMessage_020d7e10(timedMessageQueue, var34, 0, 0, 1);
 #else
-                func_020d7e10(timedMessageQueue, text, 0, 0, 1, 1);
+                QueueTimedMessage_020d7e10(timedMessageQueue, text, 0, 0, 1, 1);
 #endif
             }
             if (IsScriptedBattle_020a3694((int*)battleManager->battleSetup_1c_)) {
