@@ -22,24 +22,24 @@ struct Struct_ov017_021ce054 {
     unsigned short memberIndexOrBits_8_;
 };
 
-// USA: func_ov017_021ce054
-extern "C" ARM void func_ov017_021ce054(int arg0, struct Struct_ov017_021ce054* arg1, GameState* arg2, char* arg3) {
-    int var0 = (arg0 >= 0) && (arg0 <= 3);
+// USA: HandleFieldActionEffectPacket_ov017_021ce054
+extern "C" ARM void HandleFieldActionEffectPacket_ov017_021ce054(int senderIndex, struct Struct_ov017_021ce054* packet, GameState* gameState, char* gameResources) {
+    int var0 = (senderIndex >= 0) && (senderIndex <= 3);
     if (!var0) return;
-    GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(arg2, arg1->memberIndexOrBits_8_);
-    if (!var1) return;
-    unsigned char* var2 = (unsigned char*)func_02053c6c((unsigned char*)var1);
-    void* var3 = func_0202ae18();
-    if (arg1->effectKind_4_ != 1) return;
-    if (arg1->effectValue_6_ > 0) {
-        SetCombatantAppearanceFlags_ov017_02191aac(arg3, 1, var1->obj3D_.unknown_4_, 2);
-        var2[0x56c] = 1;
-        if (IsLocalWirelessGuest_0202c540(var3)) return;
-        unsigned long long var4 = GetCurrentTimestamp();
-        *(unsigned int*)(var2 + 0x480) = (unsigned int)var4;
-        *(unsigned int*)(var2 + 0x484) = (unsigned int)(var4 >> 32);
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, packet->memberIndexOrBits_8_);
+    if (!partyMember) return;
+    unsigned char* memberData = (unsigned char*)func_02053c6c((unsigned char*)partyMember);
+    void* wireless = func_0202ae18();
+    if (packet->effectKind_4_ != 1) return;
+    if (packet->effectValue_6_ > 0) {
+        SetCombatantAppearanceFlags_ov017_02191aac(gameResources, 1, partyMember->obj3D_.unknown_4_, 2);
+        memberData[0x56c] = 1;
+        if (IsLocalWirelessGuest_0202c540(wireless)) return;
+        unsigned long long timestamp = GetCurrentTimestamp();
+        *(unsigned int*)(memberData + 0x480) = (unsigned int)timestamp;
+        *(unsigned int*)(memberData + 0x484) = (unsigned int)(timestamp >> 32);
     } else {
-        var2[0x56c] = 0;
-        SetCombatantAppearanceFlags_ov017_02191aac(arg3, 0, var1->obj3D_.unknown_4_, 2);
+        memberData[0x56c] = 0;
+        SetCombatantAppearanceFlags_ov017_02191aac(gameResources, 0, partyMember->obj3D_.unknown_4_, 2);
     }
 }

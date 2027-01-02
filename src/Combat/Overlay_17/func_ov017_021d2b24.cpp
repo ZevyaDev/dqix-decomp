@@ -36,44 +36,44 @@ struct Struct_ov017_021d2b24_2 {
     unsigned char unknown_103_;
 };
 
-// USA: func_ov017_021d2b24
-extern "C" ARM void func_ov017_021d2b24(void* arg0, struct Struct_ov017_021d2b24* arg1, int arg2, void* arg3) {
-    unsigned char* var0 = (unsigned char*)arg3;
-    GameState* var1 = GameState::GetInstance();
+// USA: HandlePartyMemberPositionPacket_ov017_021d2b24
+extern "C" ARM void HandlePartyMemberPositionPacket_ov017_021d2b24(void* senderIndex, struct Struct_ov017_021d2b24* packet, int gameState, void* gameResources) {
+    unsigned char* resourcesBytes = (unsigned char*)gameResources;
+    GameState* gameStateInstance = GameState::GetInstance();
 
-    if (arg1->objectIndex_4_ == 0xce) {
-        SetVector3iComponents_ov017_021c3f68((struct Struct_ov017_021c3e18*)((char*)var1 + Enum_ov017_021d2b24_32608), arg1->positionX_8_, arg1->positionY_c_, arg1->positionZ_10_);
+    if (packet->objectIndex_4_ == 0xce) {
+        SetVector3iComponents_ov017_021c3f68((struct Struct_ov017_021c3e18*)((char*)gameStateInstance + Enum_ov017_021d2b24_32608), packet->positionX_8_, packet->positionY_c_, packet->positionZ_10_);
     }
 
-    GameObject* var2 = var1->GetPartyMemberByIndex(arg1->objectIndex_4_);
-    if (var2 == NULL) {
+    GameObject* partyMember = gameStateInstance->GetPartyMemberByIndex(packet->objectIndex_4_);
+    if (partyMember == NULL) {
         return;
     }
 
-    struct Struct_ov017_021d2b24_2* var3 = *(struct Struct_ov017_021d2b24_2**)(var0 + 0x3000 + Enum_ov017_021d2b24_1844);
-    if (var3->isRunning_3_ != 0 && var3->unknown_103_ != 0) {
+    struct Struct_ov017_021d2b24_2* eventTask = *(struct Struct_ov017_021d2b24_2**)(resourcesBytes + 0x3000 + Enum_ov017_021d2b24_1844);
+    if (eventTask->isRunning_3_ != 0 && eventTask->unknown_103_ != 0) {
         return;
     }
 
-    void* var4 = *(void**)(var0 + 0x3000 + Enum_ov017_021d2b24_1816);
-    if (*(unsigned char*)((char*)var4 + 0x2) != 0 && GetBattleManagerState_ov017_021b8480(var4) == 0) {
+    void* battleManager = *(void**)(resourcesBytes + 0x3000 + Enum_ov017_021d2b24_1816);
+    if (*(unsigned char*)((char*)battleManager + 0x2) != 0 && GetBattleManagerState_ov017_021b8480(battleManager) == 0) {
         return;
     }
 
-    ResetFollowTrail_02039d24((unsigned char*)var2);
-    SetObject3DPosition_020407b4((struct Struct_02040774_2*)var2, arg1->positionX_8_, arg1->positionY_c_, arg1->positionZ_10_);
+    ResetFollowTrail_02039d24((unsigned char*)partyMember);
+    SetObject3DPosition_020407b4((struct Struct_02040774_2*)partyMember, packet->positionX_8_, packet->positionY_c_, packet->positionZ_10_);
 
-    if (arg1->unknown_5_ != 0) {
-        struct Struct_ov017_021c3e18 var5;
-        SetVector3iComponents_ov017_021c3f68(&var5, arg1->positionX_8_, arg1->positionY_c_, arg1->positionZ_10_);
-        *(Vector3i*)((int*)((char*)var2 + 0xd4)) = *(Vector3i const*)((int*)&var5);
-        *(unsigned char*)((char*)var2 + 0xe0) |= 0x20;
+    if (packet->unknown_5_ != 0) {
+        struct Struct_ov017_021c3e18 position;
+        SetVector3iComponents_ov017_021c3f68(&position, packet->positionX_8_, packet->positionY_c_, packet->positionZ_10_);
+        *(Vector3i*)((int*)((char*)partyMember + 0xd4)) = *(Vector3i const*)((int*)&position);
+        *(unsigned char*)((char*)partyMember + 0xe0) |= 0x20;
     }
 
-    *(unsigned short*)((char*)var2 + 0xac) = 0;
+    *(unsigned short*)((char*)partyMember + 0xac) = 0;
 
-    if (arg1->objectIndex_4_ == 0xce) {
-        SetObject3DPosition_020407b4((struct Struct_02040774_2*)var2, arg1->positionX_8_, arg1->positionY_c_, arg1->positionZ_10_);
+    if (packet->objectIndex_4_ == 0xce) {
+        SetObject3DPosition_020407b4((struct Struct_02040774_2*)partyMember, packet->positionX_8_, packet->positionY_c_, packet->positionZ_10_);
     }
 }
 

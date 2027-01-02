@@ -114,191 +114,191 @@ struct BGLayer_02020cb8_6;
 #define ClrBit0(e, id) FLAGOP(e, id, p->flags_16_ &= ~1)
 
 // JPN: DrawDefeatedMonsterPage_ov014_02185c90
-extern "C" ARM void DrawDefeatedMonsterPage_ov014_02185c90(struct Struct_ov000_0217c638_2* arg0) {
-    BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-    if ((arg0->flags_81_ & 1) && arg0->step_7f_ == 5 && var0->GetTaskStatus(arg0->pageBGLoadTaskId_8c_)) {
-        void* var1;
-        void* var2;
-        unsigned int var3;
-        int var4;
-        struct Struct_ov014_02185c90 var5;
-        struct Struct_ov014_02185c90_6 var11;
-        int var12;
-        var0->GetLoadedFileByID(arg0->pageBGLoadTaskId_8c_, &var2, &var3);
-        var12 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var2));
-        if (var12 != 0) {
-            char* var13 = (char*)GetFileInPACByIndex((void*)((PacEntry_02020aec*)var2), 0, (const char**)(&var1), (unsigned int*)(&var4));
-            if (var13 != 0) {
-                InitTextWindow_0204c684(&var5);
-                var5.width_a8_ = 0x20;
-                var5.height_aa_ = 0x18;
-                var5.characterAdvance_b4_ = 0xa;
-                var5.lineHeight_b6_ = 0xb;
-                var5.pCharacterData_8_ = var13 + 0x10;
-                FindMonsterInfo_02097224((Struct_02097054_5*)((char*)arg0 + 0xc), arg0->pMonsterListItem_48_->monsterId_c_);
-                void* var18;
-                void* var19;
-                struct Struct_ov014_02185c90_2* var20;
-                struct Struct_ov014_02185c90_4* var21;
-                unsigned char var22;
-                short var23;
-                short var24;
-                short var25;
+extern "C" ARM void DrawDefeatedMonsterPage_ov014_02185c90(struct Struct_ov000_0217c638_2* monsterPage) {
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+    if ((monsterPage->flags_81_ & 1) && monsterPage->step_7f_ == 5 && backgroundLoader->GetTaskStatus(monsterPage->pageBGLoadTaskId_8c_)) {
+        void* fileName;
+        void* bgPacData;
+        unsigned int bgPacSize;
+        int bgFileSize;
+        struct Struct_ov014_02185c90 textWindow;
+        struct Struct_ov014_02185c90_6 bgLayer;
+        int bgFileCount;
+        backgroundLoader->GetLoadedFileByID(monsterPage->pageBGLoadTaskId_8c_, &bgPacData, &bgPacSize);
+        bgFileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)bgPacData));
+        if (bgFileCount != 0) {
+            char* characterFile = (char*)GetFileInPACByIndex((void*)((PacEntry_02020aec*)bgPacData), 0, (const char**)(&fileName), (unsigned int*)(&bgFileSize));
+            if (characterFile != 0) {
+                InitTextWindow_0204c684(&textWindow);
+                textWindow.width_a8_ = 0x20;
+                textWindow.height_aa_ = 0x18;
+                textWindow.characterAdvance_b4_ = 0xa;
+                textWindow.lineHeight_b6_ = 0xb;
+                textWindow.pCharacterData_8_ = characterFile + 0x10;
+                FindMonsterInfo_02097224((Struct_02097054_5*)((char*)monsterPage + 0xc), monsterPage->pMonsterListItem_48_->monsterId_c_);
+                void* layout;
+                void* stringList;
+                struct Struct_ov014_02185c90_2* monsterListEntry;
+                struct Struct_ov014_02185c90_4* monsterListItem;
+                unsigned char textPage;
+                short suffixGroupId;
+                short countGroupId;
+                short nameGroupId;
                 int var26;
-                const char* var14 = arg0->pFirstDropItemName_60_;
-                const char* var15 = arg0->pSecondDropItemName_64_;
-                char* var16 = (char*)arg0->pText_68_;
-                var22 = arg0->textPage_80_;
-                var18 = arg0->pLayout_58_;
-                var20 = arg0->pMonsterListEntry_50_;
-                var19 = arg0->pStringList_5c_;
-                var21 = arg0->pMonsterListItem_48_;
-                if (var18 && var21 && var19 && var20 && var20->defeatCount_0_0_) {
-                    SetLayoutGroupNumber_ov023_021e24b0(var18, 2, var21->monsterListId_1a_, 8, 0xf, 1, 3, 0, 1);
-                    SetLayoutGroupText_ov023_021e23d0(var18, 3, var21->pName_8_, 0xa, 0xf);
-                    SetLayoutGroupText_ov023_021e23d0(var18, 4, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString((unsigned short)var21->family_12_))), 0xa, 0xf);
-                    if (&arg0->monsterRewards_9c_ && arg0->monsterRewards_9c_.monsterId_4_ > 0) {
-                        SetLayoutGroupNumber_ov023_021e24b0(var18, 5, arg0->monsterRewards_9c_.experience_0_, 8, 0xf, 1, 6, 0, 0);
-                        SetLayoutGroupNumber_ov023_021e24b0(var18, 6, arg0->monsterRewards_9c_.gold_6_, 8, 0xf, 1, 6, 0, 0);
+                const char* firstDropName = monsterPage->pFirstDropItemName_60_;
+                const char* secondDropName = monsterPage->pSecondDropItemName_64_;
+                char* description = (char*)monsterPage->pText_68_;
+                textPage = monsterPage->textPage_80_;
+                layout = monsterPage->pLayout_58_;
+                monsterListEntry = monsterPage->pMonsterListEntry_50_;
+                stringList = monsterPage->pStringList_5c_;
+                monsterListItem = monsterPage->pMonsterListItem_48_;
+                if (layout && monsterListItem && stringList && monsterListEntry && monsterListEntry->defeatCount_0_0_) {
+                    SetLayoutGroupNumber_ov023_021e24b0(layout, 2, monsterListItem->monsterListId_1a_, 8, 0xf, 1, 3, 0, 1);
+                    SetLayoutGroupText_ov023_021e23d0(layout, 3, monsterListItem->pName_8_, 0xa, 0xf);
+                    SetLayoutGroupText_ov023_021e23d0(layout, 4, (int)(((void*)((StringList*)((Struct_0201099c_3*)stringList))->GetString((unsigned short)monsterListItem->family_12_))), 0xa, 0xf);
+                    if (&monsterPage->monsterRewards_9c_ && monsterPage->monsterRewards_9c_.monsterId_4_ > 0) {
+                        SetLayoutGroupNumber_ov023_021e24b0(layout, 5, monsterPage->monsterRewards_9c_.experience_0_, 8, 0xf, 1, 6, 0, 0);
+                        SetLayoutGroupNumber_ov023_021e24b0(layout, 6, monsterPage->monsterRewards_9c_.gold_6_, 8, 0xf, 1, 6, 0, 0);
                     }
-                    SetLayoutGroupNumber_ov023_021e24b0(var18, 7, var20->defeatCount_0_0_, 8, 0xf, 1, 6, 0, 0);
-                    ClrBit0(var18, 8);
-                    ClrBit0(var18, 0xa);
-                    ClrBit0(var18, 0xc);
-                    ClrBit0(var18, 9);
-                    ClrBit0(var18, 0xb);
-                    ClrBit0(var18, 0xd);
-                    ClrBit0(var18, 0x16);
-                    ClrBit0(var18, 0x14);
-                    ClrBit0(var18, 0x1a);
-                    ClrBit0(var18, 0x1b);
-                    ClrBit0(var18, 0x17);
-                    ClrBit0(var18, 0x18);
-                    ClrBit0(var18, 0x19);
-                    SetBit0(var18, 0x15);
+                    SetLayoutGroupNumber_ov023_021e24b0(layout, 7, monsterListEntry->defeatCount_0_0_, 8, 0xf, 1, 6, 0, 0);
+                    ClrBit0(layout, 8);
+                    ClrBit0(layout, 0xa);
+                    ClrBit0(layout, 0xc);
+                    ClrBit0(layout, 9);
+                    ClrBit0(layout, 0xb);
+                    ClrBit0(layout, 0xd);
+                    ClrBit0(layout, 0x16);
+                    ClrBit0(layout, 0x14);
+                    ClrBit0(layout, 0x1a);
+                    ClrBit0(layout, 0x1b);
+                    ClrBit0(layout, 0x17);
+                    ClrBit0(layout, 0x18);
+                    ClrBit0(layout, 0x19);
+                    SetBit0(layout, 0x15);
                     var26 = 0;
-                    var25 = 8;
-                    var24 = 0xa;
-                    var23 = 0xc;
-                    if (var20->isFullyRecorded_1_2_ || var20->defeatCount_0_0_) {
+                    nameGroupId = 8;
+                    countGroupId = 0xa;
+                    suffixGroupId = 0xc;
+                    if (monsterListEntry->isFullyRecorded_1_2_ || monsterListEntry->defeatCount_0_0_) {
                         var26 = 1;
-                        if (var14[0] != 0) {
-                            SetBit0(var18, 8);
-                            SetBit0(var18, 0xa);
-                            SetBit0(var18, 0xc);
-                            SetLayoutGroupText_ov023_021e23d0(var18, 8, (int)var14, 0xa, 0xf);
-                            SetLayoutGroupNumber_ov023_021e24b0(var18, 0xa, var20->firstDropCount_1_3_, 8, 0xf, 1, 3, 0, 0);
-                            SetLayoutGroupText_ov023_021e23d0(var18, 0xc, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString(0xf))), 0xa, 0xf);
-                            var25 = 9;
-                            var24 = 0xb;
-                            var23 = 0xd;
+                        if (firstDropName[0] != 0) {
+                            SetBit0(layout, 8);
+                            SetBit0(layout, 0xa);
+                            SetBit0(layout, 0xc);
+                            SetLayoutGroupText_ov023_021e23d0(layout, 8, (int)firstDropName, 0xa, 0xf);
+                            SetLayoutGroupNumber_ov023_021e24b0(layout, 0xa, monsterListEntry->firstDropCount_1_3_, 8, 0xf, 1, 3, 0, 0);
+                            SetLayoutGroupText_ov023_021e23d0(layout, 0xc, (int)(((void*)((StringList*)((Struct_0201099c_3*)stringList))->GetString(0xf))), 0xa, 0xf);
+                            nameGroupId = 9;
+                            countGroupId = 0xb;
+                            suffixGroupId = 0xd;
                         }
                     }
-                    if (var20->secondDropCount_2_2_ || var20->isFullyRecorded_1_2_) {
-                        if (var15[0] != 0) {
+                    if (monsterListEntry->secondDropCount_2_2_ || monsterListEntry->isFullyRecorded_1_2_) {
+                        if (secondDropName[0] != 0) {
                             var26 = 1;
-                            SetBit0(var18, var25);
-                            SetBit0(var18, var24);
-                            SetBit0(var18, var23);
-                            SetLayoutGroupText_ov023_021e23d0(var18, var25, (int)var15, 0xa, 0xf);
-                            SetLayoutGroupNumber_ov023_021e24b0(var18, var24, var20->secondDropCount_2_2_, 8, 0xf, 1, 3, 0, 0);
-                            SetLayoutGroupText_ov023_021e23d0(var18, var23, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString(0xf))), 0xa, 0xf);
+                            SetBit0(layout, nameGroupId);
+                            SetBit0(layout, countGroupId);
+                            SetBit0(layout, suffixGroupId);
+                            SetLayoutGroupText_ov023_021e23d0(layout, nameGroupId, (int)secondDropName, 0xa, 0xf);
+                            SetLayoutGroupNumber_ov023_021e24b0(layout, countGroupId, monsterListEntry->secondDropCount_2_2_, 8, 0xf, 1, 3, 0, 0);
+                            SetLayoutGroupText_ov023_021e23d0(layout, suffixGroupId, (int)(((void*)((StringList*)((Struct_0201099c_3*)stringList))->GetString(0xf))), 0xa, 0xf);
                         }
                     }
                     if (var26 == 0) {
-                        SetBit0(var18, 0x16);
-                        SetLayoutGroupText_ov023_021e23d0(var18, 0x16, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString(0xe))), 0xa, 0xf);
+                        SetBit0(layout, 0x16);
+                        SetLayoutGroupText_ov023_021e23d0(layout, 0x16, (int)(((void*)((StringList*)((Struct_0201099c_3*)stringList))->GetString(0xe))), 0xa, 0xf);
                     }
-                    SetLayoutGroupText_ov023_021e23d0(var18, 0x13, (int)var16, 0xa, 0xf);
-                    if (var20->isFullyRecorded_1_2_) {
-                        ClrBit0(var18, 0x14);
-                        SetBit0(var18, 0x17);
-                        SetLayoutGroupText_ov023_021e23d0(var18, 0x17, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString(0x1c))), 8, 0xf);
-                        SetBit0(var18, 0x18);
-                        SetLayoutGroupNumber_ov023_021e24b0(var18, 0x18, var22 + 1, 8, 0xf, 1, 1, 0, 0);
-                        SetBit0(var18, 0x19);
-                        SetLayoutGroupNumber_ov023_021e24b0(var18, 0x19, 2, 8, 0xf, 1, 1, 0, 0);
+                    SetLayoutGroupText_ov023_021e23d0(layout, 0x13, (int)description, 0xa, 0xf);
+                    if (monsterListEntry->isFullyRecorded_1_2_) {
+                        ClrBit0(layout, 0x14);
+                        SetBit0(layout, 0x17);
+                        SetLayoutGroupText_ov023_021e23d0(layout, 0x17, (int)(((void*)((StringList*)((Struct_0201099c_3*)stringList))->GetString(0x1c))), 8, 0xf);
+                        SetBit0(layout, 0x18);
+                        SetLayoutGroupNumber_ov023_021e24b0(layout, 0x18, textPage + 1, 8, 0xf, 1, 1, 0, 0);
+                        SetBit0(layout, 0x19);
+                        SetLayoutGroupNumber_ov023_021e24b0(layout, 0x19, 2, 8, 0xf, 1, 1, 0, 0);
                     }
-                    ClrBit0(var18, 0xe);
-                    ClrBit0(var18, 0xf);
-                    ClrBit0(var18, 0x10);
-                    int var27;
-                    short var28;
-                    struct Struct_ov014_02185c90_5* var29 = (struct Struct_ov014_02185c90_5*)GetMonsterHauntsEntry_ov014_021893c4((Struct_ov014_02185c90_3*)arg0->monsterHaunts_1c_, -1);
-                    if (var29) {
-                        var28 = 0xe;
-                        for (var27 = 0; var27 < 2; var27++) {
-                            if (var27 < var29->hauntCount_3_4_) {
-                                SetBit0(var18, var28);
-                                struct Struct_ov000_021700dc* var30 = GetMonsterHaunt_ov014_0218940c(arg0->monsterHaunts_1c_, var27, var29);
-                                int* var31 = GetMonsterHauntNamePointer_ov014_02189430(arg0->monsterHaunts_1c_, var27, var29);
-                                if (var30->unknown_2_0_) {
-                                    SetLayoutGroupText_ov023_021e23d0(var18, var28, (int)((void*)*var31), 0xa, 0xf);
+                    ClrBit0(layout, 0xe);
+                    ClrBit0(layout, 0xf);
+                    ClrBit0(layout, 0x10);
+                    int i;
+                    short hauntGroupId;
+                    struct Struct_ov014_02185c90_5* monsterHauntsEntry = (struct Struct_ov014_02185c90_5*)GetMonsterHauntsEntry_ov014_021893c4((Struct_ov014_02185c90_3*)monsterPage->monsterHaunts_1c_, -1);
+                    if (monsterHauntsEntry) {
+                        hauntGroupId = 0xe;
+                        for (i = 0; i < 2; i++) {
+                            if (i < monsterHauntsEntry->hauntCount_3_4_) {
+                                SetBit0(layout, hauntGroupId);
+                                struct Struct_ov000_021700dc* haunt = GetMonsterHaunt_ov014_0218940c(monsterPage->monsterHaunts_1c_, i, monsterHauntsEntry);
+                                int* hauntName = GetMonsterHauntNamePointer_ov014_02189430(monsterPage->monsterHaunts_1c_, i, monsterHauntsEntry);
+                                if (haunt->unknown_2_0_) {
+                                    SetLayoutGroupText_ov023_021e23d0(layout, hauntGroupId, (int)((void*)*hauntName), 0xa, 0xf);
                                 } else {
-                                    SetLayoutGroupText_ov023_021e23d0(var18, var28, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString(0x15))), 0xa, 0xf);
+                                    SetLayoutGroupText_ov023_021e23d0(layout, hauntGroupId, (int)(((void*)((StringList*)((Struct_0201099c_3*)stringList))->GetString(0x15))), 0xa, 0xf);
                                 }
-                                var28++;
+                                hauntGroupId++;
                             }
                         }
-                        if (var29->hauntCount_3_4_ >= 3) {
-                            if (GetMonsterHaunt_ov014_0218940c(arg0->monsterHaunts_1c_, 2, var29)->unknown_2_0_) {
-                                SetBit0(var18, 0x10);
-                                SetLayoutGroupText_ov023_021e23d0(var18, 0x10, (int)(((void*)((StringList*)((Struct_0201099c_3*)var19))->GetString(0x10))), 0xa, 0xf);
+                        if (monsterHauntsEntry->hauntCount_3_4_ >= 3) {
+                            if (GetMonsterHaunt_ov014_0218940c(monsterPage->monsterHaunts_1c_, 2, monsterHauntsEntry)->unknown_2_0_) {
+                                SetBit0(layout, 0x10);
+                                SetLayoutGroupText_ov023_021e23d0(layout, 0x10, (int)(((void*)((StringList*)((Struct_0201099c_3*)stringList))->GetString(0x10))), 0xa, 0xf);
                             }
                         }
                     }
                 }
-                struct Struct_ov014_02185c90_7* var32 = arg0->pLayout_58_;
-                var32->pTextWindow_4_ = &var5;
-                var32->unknown_12_ = 1;
-                DrawLayoutElements_ov023_021e257c(arg0->pLayout_58_);
-                ((BGLayer*)((BGLayer_02020cb8*)&var11))->Reset();
-                ((BGLayer*)((unsigned char*)&var11))->ConfigureTextMode(0);
-                var11.isSubScreen_1c_0_ = 0;
-                var11.bgIndex_1c_4_ = 1;
-                ((BGLayer*)(&var11))->SetPriority(1);
-                ((BGLayer*)((BGLayer_02020cb8_5*)&var11))->SetOffset(0, 0);
-                for (int var33 = 0; var33 < var12; var33++) {
-                    void* var34 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var2), var33, (const char**)(&var1), (unsigned int*)(&var4));
-                    if (var34) {
-                        memcpy(arg0->unknown_0_[var33], var34, var4);
-                        ((BGLayer*)(&var11))->StageGraphicsFileBuffer2((const void*)(arg0->unknown_0_[var33]));
+                struct Struct_ov014_02185c90_7* pageLayout = monsterPage->pLayout_58_;
+                pageLayout->pTextWindow_4_ = &textWindow;
+                pageLayout->unknown_12_ = 1;
+                DrawLayoutElements_ov023_021e257c(monsterPage->pLayout_58_);
+                ((BGLayer*)((BGLayer_02020cb8*)&bgLayer))->Reset();
+                ((BGLayer*)((unsigned char*)&bgLayer))->ConfigureTextMode(0);
+                bgLayer.isSubScreen_1c_0_ = 0;
+                bgLayer.bgIndex_1c_4_ = 1;
+                ((BGLayer*)(&bgLayer))->SetPriority(1);
+                ((BGLayer*)((BGLayer_02020cb8_5*)&bgLayer))->SetOffset(0, 0);
+                for (int i = 0; i < bgFileCount; i++) {
+                    void* bgFileData = GetFileInPACByIndex((void*)((PacEntry_02020aec*)bgPacData), i, (const char**)(&fileName), (unsigned int*)(&bgFileSize));
+                    if (bgFileData) {
+                        memcpy(monsterPage->unknown_0_[i], bgFileData, bgFileSize);
+                        ((BGLayer*)(&bgLayer))->StageGraphicsFileBuffer2((const void*)(monsterPage->unknown_0_[i]));
                     }
                 }
-                arg0->flags_81_ &= ~0x20;
+                monsterPage->flags_81_ &= ~0x20;
             }
         }
-        var0->RemoveTask(arg0->pageBGLoadTaskId_8c_);
-        arg0->pageBGLoadTaskId_8c_ = -1;
-        arg0->step_7f_++;
+        backgroundLoader->RemoveTask(monsterPage->pageBGLoadTaskId_8c_);
+        monsterPage->pageBGLoadTaskId_8c_ = -1;
+        monsterPage->step_7f_++;
     }
-    if ((arg0->flags_81_ & 0x10) && arg0->emblemBGLoadStep_7e_ == 1 && var0->GetTaskStatus(arg0->emblemBGLoadTaskId_70_)) {
-        void* var35;
-        void* var36;
-        unsigned int var37;
-        int var38;
-        struct Struct_ov014_02185c90_6 var39;
-        var0->GetLoadedFileByID(arg0->emblemBGLoadTaskId_70_, &var36, &var37);
-        int var40 = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)var36));
-        ((BGLayer*)((BGLayer_02020cb8*)&var39))->Reset();
-        ((BGLayer*)((unsigned char*)&var39))->ConfigureTextMode(0);
-        var39.isSubScreen_1c_0_ = 0;
-        var39.bgIndex_1c_4_ = 1;
-        ((BGLayer*)(&var39))->SetPriority(1);
-        ((BGLayer*)((BGLayer_02020cb8_5*)&var39))->SetOffset(0, 0);
-        for (int var41 = 0; var41 < var40; var41++) {
-            void* var42 = GetFileInPACByIndex((void*)((PacEntry_02020aec*)var36), var41, (const char**)(&var35), (unsigned int*)(&var38));
-            if (var42) {
-                ((BGLayer*)(&var39))->ProcessGraphicsFileMetadata((const void*)((char*)var42));
-                ((BGLayer*)((BGLayer_02020cb8_6*)&var39))->StageGraphicsFileBuffer((const void*)((char*)var42));
+    if ((monsterPage->flags_81_ & 0x10) && monsterPage->emblemBGLoadStep_7e_ == 1 && backgroundLoader->GetTaskStatus(monsterPage->emblemBGLoadTaskId_70_)) {
+        void* fileName;
+        void* bgPacData;
+        unsigned int bgPacSize;
+        int bgFileSize;
+        struct Struct_ov014_02185c90_6 bgLayer;
+        backgroundLoader->GetLoadedFileByID(monsterPage->emblemBGLoadTaskId_70_, &bgPacData, &bgPacSize);
+        int bgFileCount = GetNumFilesInPAC((const void*)((PacEntry_02020cb8_4*)bgPacData));
+        ((BGLayer*)((BGLayer_02020cb8*)&bgLayer))->Reset();
+        ((BGLayer*)((unsigned char*)&bgLayer))->ConfigureTextMode(0);
+        bgLayer.isSubScreen_1c_0_ = 0;
+        bgLayer.bgIndex_1c_4_ = 1;
+        ((BGLayer*)(&bgLayer))->SetPriority(1);
+        ((BGLayer*)((BGLayer_02020cb8_5*)&bgLayer))->SetOffset(0, 0);
+        for (int i = 0; i < bgFileCount; i++) {
+            void* bgFileData = GetFileInPACByIndex((void*)((PacEntry_02020aec*)bgPacData), i, (const char**)(&fileName), (unsigned int*)(&bgFileSize));
+            if (bgFileData) {
+                ((BGLayer*)(&bgLayer))->ProcessGraphicsFileMetadata((const void*)((char*)bgFileData));
+                ((BGLayer*)((BGLayer_02020cb8_6*)&bgLayer))->StageGraphicsFileBuffer((const void*)((char*)bgFileData));
             }
         }
-        var0->RemoveTask(arg0->emblemBGLoadTaskId_70_);
-        arg0->emblemBGLoadTaskId_70_ = -1;
-        arg0->emblemBGLoadStep_7e_ = 0;
-        arg0->flags_81_ &= ~0x10;
-        arg0->isButtonIconShown_94_ = arg0->isButtonIconPending_93_;
-        arg0->isButtonIconPending_93_ = 0;
+        backgroundLoader->RemoveTask(monsterPage->emblemBGLoadTaskId_70_);
+        monsterPage->emblemBGLoadTaskId_70_ = -1;
+        monsterPage->emblemBGLoadStep_7e_ = 0;
+        monsterPage->flags_81_ &= ~0x10;
+        monsterPage->isButtonIconShown_94_ = monsterPage->isButtonIconPending_93_;
+        monsterPage->isButtonIconPending_93_ = 0;
     }
 }
 

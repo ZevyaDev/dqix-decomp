@@ -23,7 +23,7 @@ struct Struct_020d03fc_2 {
     unsigned int unknown_28_;
     int request_2c_;
     int maxAttemptCount_30_;
-    int unknown_34_;
+    int transferMode_34_;
     void (*onComplete_38_)(void*);
     void* pHandle_3c_;
     unsigned int unknown_40_;
@@ -67,7 +67,7 @@ static inline void inline_020d03fc_2(Struct_020d03fc_2* arg0, int arg1) {
 // USA: func_020d03fc
 extern "C" ARM void func_020d03fc(Struct_020d03fc_2* arg0) {
     const int var0 = arg0->request_2c_;
-    const int var1 = arg0->unknown_34_;
+    const int var1 = arg0->transferMode_34_;
     const int var2 = arg0->maxAttemptCount_30_;
     unsigned int var3 = sizeof(arg0->unknown_12c_);
     ReferenceLibraryTag_02000b9c(BACKUP_MIDDLEWARE);

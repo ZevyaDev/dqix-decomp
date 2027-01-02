@@ -21,107 +21,107 @@ extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" const char* FindStringInList_02072a68(StringList_02072a68_2* stringList, short stringId);
 
 // JPN: DrawGreetingKeyboard_ov012_0218ab34
-extern "C" ARM void DrawGreetingKeyboard_ov012_0218ab34(Struct_ov012_0218b634* arg0, char* arg1) {
-    char var1[3];
-    char var0[3];
-    const char* var3;
-    int var2;
-    if (arg1 == NULL) {
+extern "C" ARM void DrawGreetingKeyboard_ov012_0218ab34(Struct_ov012_0218b634* profileMenu, char* textBuffer) {
+    char rowCharacter[3];
+    char labelCharacter[3];
+    const char* rowText;
+    int i;
+    if (textBuffer == NULL) {
         return;
     }
-    var1[2] = 0;
-    AppendFontSizeTag_02041d9c(arg1, 12);
-    AppendXPositionTag_02041a28(arg1, 0x32);
-    AppendTitleTag_02041fac(arg1, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, 0xe), 0x18);
-    if (arg0->unknown_1374_ == 0) {
-        for (var2 = 0; var2 < 6; var2++) {
-            var3 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, var2 + 0xc8);
-            AppendYPositionTag_02041a5c(arg1, var2 * 16 + 0x1d);
-            for (int var4 = 0; var4 < 5; var4++) {
-                memcpy(var1, var3 + var4 * 2, 2);
-                AppendXPositionTag_02041a28(arg1, var4 * 16 + 0x10);
-                AppendText_02042058(arg1, var1);
+    rowCharacter[2] = 0;
+    AppendFontSizeTag_02041d9c(textBuffer, 12);
+    AppendXPositionTag_02041a28(textBuffer, 0x32);
+    AppendTitleTag_02041fac(textBuffer, FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->unknown_1314_, 0xe), 0x18);
+    if (profileMenu->unknown_1374_ == 0) {
+        for (i = 0; i < 6; i++) {
+            rowText = FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->unknown_1314_, i + 0xc8);
+            AppendYPositionTag_02041a5c(textBuffer, i * 16 + 0x1d);
+            for (int j = 0; j < 5; j++) {
+                memcpy(rowCharacter, rowText + j * 2, 2);
+                AppendXPositionTag_02041a28(textBuffer, j * 16 + 0x10);
+                AppendText_02042058(textBuffer, rowCharacter);
             }
         }
-        const char* var5 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, 0xce);
-        AppendYPositionTag_02041a5c(arg1, 0x7d);
-        for (int var6 = 0; var6 < 4; var6++) {
-            memcpy(var1, var5 + var6 * 2, 2);
-            AppendXPositionTag_02041a28(arg1, var6 * 16 + 0x10);
-            AppendText_02042058(arg1, var1);
+        const char* lastRowText = FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->unknown_1314_, 0xce);
+        AppendYPositionTag_02041a5c(textBuffer, 0x7d);
+        for (int i = 0; i < 4; i++) {
+            memcpy(rowCharacter, lastRowText + i * 2, 2);
+            AppendXPositionTag_02041a28(textBuffer, i * 16 + 0x10);
+            AppendText_02042058(textBuffer, rowCharacter);
         }
-        for (var2 = 0; var2 < 6; var2++) {
-            var3 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, var2 + 0xcf);
-            AppendYPositionTag_02041a5c(arg1, var2 * 16 + 0x1d);
-            for (int var9 = 0; var9 < 5; var9++) {
-                memcpy(var1, var3 + var9 * 2, 2);
-                AppendXPositionTag_02041a28(arg1, var9 * 16 + 0x68);
-                AppendText_02042058(arg1, var1);
+        for (i = 0; i < 6; i++) {
+            rowText = FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->unknown_1314_, i + 0xcf);
+            AppendYPositionTag_02041a5c(textBuffer, i * 16 + 0x1d);
+            for (int j = 0; j < 5; j++) {
+                memcpy(rowCharacter, rowText + j * 2, 2);
+                AppendXPositionTag_02041a28(textBuffer, j * 16 + 0x68);
+                AppendText_02042058(textBuffer, rowCharacter);
             }
         }
     } else {
-        for (var2 = 0; var2 < 6; var2++) {
-            var3 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, var2 + 0x12c);
-            AppendYPositionTag_02041a5c(arg1, var2 * 16 + 0x1d);
-            for (int var4 = 0; var4 < 5; var4++) {
-                memcpy(var1, var3 + var4 * 2, 2);
-                AppendXPositionTag_02041a28(arg1, var4 * 16 + 0x10);
-                AppendText_02042058(arg1, var1);
+        for (i = 0; i < 6; i++) {
+            rowText = FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->unknown_1314_, i + 0x12c);
+            AppendYPositionTag_02041a5c(textBuffer, i * 16 + 0x1d);
+            for (int j = 0; j < 5; j++) {
+                memcpy(rowCharacter, rowText + j * 2, 2);
+                AppendXPositionTag_02041a28(textBuffer, j * 16 + 0x10);
+                AppendText_02042058(textBuffer, rowCharacter);
             }
         }
-        const char* var5 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, 0x132);
-        AppendYPositionTag_02041a5c(arg1, 0x7d);
-        for (int var6 = 0; var6 < 4; var6++) {
-            memcpy(var1, var5 + var6 * 2, 2);
-            AppendXPositionTag_02041a28(arg1, var6 * 16 + 0x10);
-            AppendText_02042058(arg1, var1);
+        const char* lastRowText = FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->unknown_1314_, 0x132);
+        AppendYPositionTag_02041a5c(textBuffer, 0x7d);
+        for (int i = 0; i < 4; i++) {
+            memcpy(rowCharacter, lastRowText + i * 2, 2);
+            AppendXPositionTag_02041a28(textBuffer, i * 16 + 0x10);
+            AppendText_02042058(textBuffer, rowCharacter);
         }
-        for (var2 = 0; var2 < 6; var2++) {
-            var3 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, var2 + 0x133);
-            AppendYPositionTag_02041a5c(arg1, var2 * 16 + 0x1d);
-            for (int var9 = 0; var9 < 5; var9++) {
-                memcpy(var1, var3 + var9 * 2, 2);
-                AppendXPositionTag_02041a28(arg1, var9 * 16 + 0x68);
-                AppendText_02042058(arg1, var1);
+        for (i = 0; i < 6; i++) {
+            rowText = FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->unknown_1314_, i + 0x133);
+            AppendYPositionTag_02041a5c(textBuffer, i * 16 + 0x1d);
+            for (int j = 0; j < 5; j++) {
+                memcpy(rowCharacter, rowText + j * 2, 2);
+                AppendXPositionTag_02041a28(textBuffer, j * 16 + 0x68);
+                AppendText_02042058(textBuffer, rowCharacter);
             }
         }
     }
-    var0[2] = 0;
-    int var10 = 0xcb;
-    const char* var11;
-    int var12;
-    if (arg0->unknown_1374_ == 0) {
-        var11 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, 0xd5);
+    labelCharacter[2] = 0;
+    int labelX = 0xcb;
+    const char* labelText;
+    int characterIndex;
+    if (profileMenu->unknown_1374_ == 0) {
+        labelText = FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->unknown_1314_, 0xd5);
     } else {
-        var11 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, var10 + 0x6e);
+        labelText = FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->unknown_1314_, labelX + 0x6e);
     }
-    AppendFontSizeTag_02041d9c(arg1, 10);
-    for (var12 = 0; var12 < 2; var12++, var10 += 10) {
-        AppendPositionTag_02041a90(arg1, var10, 0x1e);
-        memcpy(var0, var11 + var12 * 2, 2);
-        AppendText_02042058(arg1, var0);
+    AppendFontSizeTag_02041d9c(textBuffer, 10);
+    for (characterIndex = 0; characterIndex < 2; characterIndex++, labelX += 10) {
+        AppendPositionTag_02041a90(textBuffer, labelX, 0x1e);
+        memcpy(labelCharacter, labelText + characterIndex * 2, 2);
+        AppendText_02042058(textBuffer, labelCharacter);
     }
-    AppendPositionTag_02041a90(arg1, 0xd3, 0x2d);
-    AppendText_02042058(arg1, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, 0x191));
-    AppendPositionTag_02041a90(arg1, 0xd3, 0x3d);
-    AppendText_02042058(arg1, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, 0x192));
-    AppendPositionTag_02041a90(arg1, 0xc7, 0x4f);
-    AppendText_02042058(arg1, FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, 0x193));
-    var11 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, 0x194);
-    var10 = 0xc6;
-    AppendFontSizeTag_02041d9c(arg1, 10);
-    for (var12 = 0; var12 < 3; var12++, var10 += 10) {
-        AppendPositionTag_02041a90(arg1, var10, 0x5f);
-        memcpy(var0, var11 + var12 * 2, 2);
-        AppendText_02042058(arg1, var0);
+    AppendPositionTag_02041a90(textBuffer, 0xd3, 0x2d);
+    AppendText_02042058(textBuffer, FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->unknown_1314_, 0x191));
+    AppendPositionTag_02041a90(textBuffer, 0xd3, 0x3d);
+    AppendText_02042058(textBuffer, FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->unknown_1314_, 0x192));
+    AppendPositionTag_02041a90(textBuffer, 0xc7, 0x4f);
+    AppendText_02042058(textBuffer, FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->unknown_1314_, 0x193));
+    labelText = FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->unknown_1314_, 0x194);
+    labelX = 0xc6;
+    AppendFontSizeTag_02041d9c(textBuffer, 10);
+    for (characterIndex = 0; characterIndex < 3; characterIndex++, labelX += 10) {
+        AppendPositionTag_02041a90(textBuffer, labelX, 0x5f);
+        memcpy(labelCharacter, labelText + characterIndex * 2, 2);
+        AppendText_02042058(textBuffer, labelCharacter);
     }
-    var11 = FindStringInList_02072a68((StringList_02072a68_2*)arg0->unknown_1314_, 0x190);
-    var10 = 0xc5;
-    AppendFontSizeTag_02041d9c(arg1, 10);
-    for (int var13 = 0; var13 < 3; var13++, var10 += 10) {
-        AppendPositionTag_02041a90(arg1, var10, 0x6e);
-        memcpy(var0, var11 + var13 * 2, 2);
-        AppendText_02042058(arg1, var0);
+    labelText = FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->unknown_1314_, 0x190);
+    labelX = 0xc5;
+    AppendFontSizeTag_02041d9c(textBuffer, 10);
+    for (int i = 0; i < 3; i++, labelX += 10) {
+        AppendPositionTag_02041a90(textBuffer, labelX, 0x6e);
+        memcpy(labelCharacter, labelText + i * 2, 2);
+        AppendText_02042058(textBuffer, labelCharacter);
     }
 }
 

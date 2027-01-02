@@ -261,27 +261,27 @@ extern "C" const char gTopMenuSpritePath_ov012_jpn_0218bfad[];
 // USA: UpdateProfileMenuLoad_ov012_021863fc
 extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_10* profileMenu)
 {
-    GameState* var0 = GameState::GetInstance();
-    GameResources* var1 = (GameResources*)GetResources_0200fb8c((int*)var0);
-    BackgroundLoader* var2 = BackgroundLoader::GetInstance();
+    GameState* gameState = GameState::GetInstance();
+    GameResources* gameResources = (GameResources*)GetResources_0200fb8c((int*)gameState);
+    BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
     GetFontLoader_02094a00();
     if (profileMenu->unknown_1340_ == 0)
     {
-        if (IsQueueEmpty_02046b08(*(void***)((char*)var1 + 0x34f0)))
+        if (IsQueueEmpty_02046b08(*(void***)((char*)gameResources + 0x34f0)))
         {
-            SetFlags00(var1, 0x10);
+            SetFlags00(gameResources, 0x10);
             SetGlobalFlags_020466e4((unsigned int*)func_020d6c00(), 0xf);
             profileMenu->unknown_1344_ = (char*)((Struct_ov012_021863fc_4*)GetMessageWindow_020421a0())->unknown_28_;
-            unsigned int var3 = 0;
-            Struct_ov012_021863fc_6* var4 = (Struct_ov012_021863fc_6*)var0->GetProtagonist();
-            if (var4 != 0)
-                var3 = var4->unknown_144_->unknown_488_.gender_14_0_;
-            char var5[0x40];
-            sprintf(var5, gProfileTitlePathFormat_ov012_jpn_0218bf66, var3);
-            profileMenu->unknown_1350_[0] = var2->QueueLoadFile(gProfileStringPath_ov012_jpn_0218bf81, 0);
-            profileMenu->unknown_1350_[1] = var2->QueueLoadFile(var5, 0);
-            profileMenu->unknown_1350_[2] = var2->QueueLoadFile(gTopMenuBGPath_ov012_jpn_0218bf9a, 0);
-            profileMenu->unknown_1350_[3] = var2->QueueLoadFile(gTopMenuSpritePath_ov012_jpn_0218bfad, 0);
+            unsigned int gender = 0;
+            Struct_ov012_021863fc_6* protagonist = (Struct_ov012_021863fc_6*)gameState->GetProtagonist();
+            if (protagonist != 0)
+                gender = protagonist->unknown_144_->unknown_488_.gender_14_0_;
+            char titlePath[0x40];
+            sprintf(titlePath, gProfileTitlePathFormat_ov012_jpn_0218bf66, gender);
+            profileMenu->unknown_1350_[0] = backgroundLoader->QueueLoadFile(gProfileStringPath_ov012_jpn_0218bf81, 0);
+            profileMenu->unknown_1350_[1] = backgroundLoader->QueueLoadFile(titlePath, 0);
+            profileMenu->unknown_1350_[2] = backgroundLoader->QueueLoadFile(gTopMenuBGPath_ov012_jpn_0218bf9a, 0);
+            profileMenu->unknown_1350_[3] = backgroundLoader->QueueLoadFile(gTopMenuSpritePath_ov012_jpn_0218bfad, 0);
             SuspendMapDisplay_020dc2bc();
             profileMenu->unknown_1340_++;
         }
@@ -289,17 +289,17 @@ extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_1
     }
     else if (profileMenu->unknown_1340_ == 1)
     {
-        int var6;
-        int var7 = 0;
-        for (var6 = 0; var6 < 4; var6++)
+        int i;
+        int finishedCount = 0;
+        for (i = 0; i < 4; i++)
         {
-            if (profileMenu->unknown_1350_[var6] == -1)
+            if (profileMenu->unknown_1350_[i] == -1)
             {
-                var7++;
+                finishedCount++;
             }
-            else if (var2->GetTaskStatus(profileMenu->unknown_1350_[var6]))
+            else if (backgroundLoader->GetTaskStatus(profileMenu->unknown_1350_[i]))
             {
-                switch (var6)
+                switch (i)
                 {
                     case 0:
                         LoadProfileMenuStrings_ov012_02185e18((Struct_ov012_021863fc_2*)profileMenu);
@@ -317,7 +317,7 @@ extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_1
                 break;
             }
         }
-        if (var7 == 4)
+        if (finishedCount == 4)
             profileMenu->unknown_1340_++;
         return;
     }
@@ -329,16 +329,16 @@ extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_1
         BG2CNT = (BG2CNT & ~3) | 1;
         BG3CNT = (BG3CNT & ~3) | 0;
         DISPCNT = (DISPCNT & ~0x1f00) | 0x1f00;
-        FontLoader_0208cb08* var8 = GetFontLoader_02094a00();
-        CancelFontLoad_02094ab0(var8);
-        RequestFontLoad_02094b34(var8, 0x6e, 0x1ff, 0, 0);
-        SetSubBrightness(var1, -16, 15);
+        FontLoader_0208cb08* fontLoader = GetFontLoader_02094a00();
+        CancelFontLoad_02094ab0(fontLoader);
+        RequestFontLoad_02094b34(fontLoader, 0x6e, 0x1ff, 0, 0);
+        SetSubBrightness(gameResources, -16, 15);
         profileMenu->unknown_1340_++;
         return;
     }
     else if (profileMenu->unknown_1340_ == 3)
     {
-        if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00()) && !IsSubBrightnessTransitionActive(var1))
+        if (UpdateFontLoad_02094b4c(GetFontLoader_02094a00()) && !IsSubBrightnessTransitionActive(gameResources))
         {
             SuspendMapDisplay_020dc2bc();
             profileMenu->unknown_18_[2].Reset();
@@ -360,28 +360,28 @@ extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_1
     {
         if (func_ov012_02186f3c(&profileMenu->unknown_14d8_) && UpdatePlayerInfoPanelLoad_ov023_021e76c4(&profileMenu->unknown_d0c_))
         {
-            SetPlayerInfoPanelBackgroundPalette_ov023_021e7b34(&profileMenu->unknown_d0c_, GetProtagonistObjectIndex_020100a8(var0));
+            SetPlayerInfoPanelBackgroundPalette_ov023_021e7b34(&profileMenu->unknown_d0c_, GetProtagonistObjectIndex_020100a8(gameState));
             RebuildProfilePage_ov012_0218adac(profileMenu, 1, -1);
-            SetSubBrightness(var1, 0, 15);
-            void* var9 = func_0205ec34();
-            for (int var10 = 0; var10 < 0x12; var10++)
+            SetSubBrightness(gameResources, 0, 15);
+            void* flagManager = func_0205ec34();
+            for (int i = 0; i < 0x12; i++)
             {
-                if (func_0206dfb0((int)var9, (unsigned char*)var9 + 0x8c, var10 + 0x200))
+                if (func_0206dfb0((int)flagManager, (unsigned char*)flagManager + 0x8c, i + 0x200))
                 {
-                    profileMenu->unknown_1418_[profileMenu->unknown_141c_0_] = var10;
+                    profileMenu->unknown_1418_[profileMenu->unknown_141c_0_] = i;
                     profileMenu->unknown_141c_0_++;
                 }
             }
-            for (int var11 = 0; var11 < 0x1e0; var11++)
+            for (int i = 0; i < 0x1e0; i++)
             {
-                if (profileMenu->unknown_1424_[var11 / 32] & (1 << (var11 % 32)))
+                if (profileMenu->unknown_1424_[i / 32] & (1 << (i % 32)))
                 {
-                    profileMenu->unknown_1420_[profileMenu->unknown_141c_5_] = var11;
+                    profileMenu->unknown_1420_[profileMenu->unknown_141c_5_] = i;
                     profileMenu->unknown_141c_5_++;
                 }
             }
-            Struct_ov012_021863fc_13* var12 = inline_ov012_021863fc_2(var0);
-            if (var12->hasSeenIntroduction_7_6_ == 0)
+            Struct_ov012_021863fc_13* profile = inline_ov012_021863fc_2(gameState);
+            if (profile->hasSeenIntroduction_7_6_ == 0)
             {
                 profileMenu->unknown_1340_++;
                 return;
@@ -393,9 +393,9 @@ extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_1
     }
     else if (profileMenu->unknown_1340_ == 5)
     {
-        Struct_ov012_021863fc_4* var13 = (Struct_ov012_021863fc_4*)GetMessageWindow_020421a0();
-        StartMessage_0204500c(var13, FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->unknown_1314_, 500), 0);
-        var13->unknown_868_ = 1;
+        Struct_ov012_021863fc_4* messageWindow = (Struct_ov012_021863fc_4*)GetMessageWindow_020421a0();
+        StartMessage_0204500c(messageWindow, FindStringInList_02072a68((StringList_02072a68_2*)profileMenu->unknown_1314_, 500), 0);
+        messageWindow->unknown_868_ = 1;
         profileMenu->unknown_1340_++;
         return;
     }
@@ -403,8 +403,8 @@ extern "C" ARM void UpdateProfileMenuLoad_ov012_021863fc(Struct_ov012_021863fc_1
     {
         if (((Struct_ov012_021863fc_4*)GetMessageWindow_020421a0())->unknown_868_ == 0)
         {
-            Struct_ov012_021863fc_13* var14 = inline_ov012_021863fc_2(var0);
-            var14->hasSeenIntroduction_7_6_ = 1;
+            Struct_ov012_021863fc_13* profile = inline_ov012_021863fc_2(gameState);
+            profile->hasSeenIntroduction_7_6_ = 1;
             profileMenu->unknown_1341_ = 1;
             profileMenu->unknown_1340_ = 0;
         }

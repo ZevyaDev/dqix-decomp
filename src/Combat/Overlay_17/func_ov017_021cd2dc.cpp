@@ -25,25 +25,25 @@ struct Struct_ov017_021cd2dc {
 };
 struct Struct_ov017_021cd2dc_2 { unsigned char unknown_0_[8]; unsigned short unknown_8_; };
 
-// USA: func_ov017_021cd2dc
-extern "C" ARM void func_ov017_021cd2dc(int arg0, Struct_ov017_021cd2dc* arg1, int arg2, unsigned char* arg3) {
+// USA: HandleBattleResultPacket_ov017_021cd2dc
+extern "C" ARM void HandleBattleResultPacket_ov017_021cd2dc(int senderIndex, Struct_ov017_021cd2dc* packet, int gameState, unsigned char* gameResources) {
 #if defined(jpn)
  enum {Enum_ov017_021cd2dc_1816=0x508};
 #else
  enum {Enum_ov017_021cd2dc_1816=0x718};
 #endif
-    arg3 += 0x3000;
-    void* var0 = *(void**)(arg3 + Enum_ov017_021cd2dc_1816);
-    Struct_ov017_021cd2dc_2* var1 = (Struct_ov017_021cd2dc_2*)func_ov017_021b8478(var0);
-    if (*(unsigned short*)((char*)var1 + 8) != arg1->fieldMonsterId_4_0_) return;
+    gameResources += 0x3000;
+    void* battleManager = *(void**)(gameResources + Enum_ov017_021cd2dc_1816);
+    Struct_ov017_021cd2dc_2* battleSetup = (Struct_ov017_021cd2dc_2*)func_ov017_021b8478(battleManager);
+    if (*(unsigned short*)((char*)battleSetup + 8) != packet->fieldMonsterId_4_0_) return;
 
-    void* var2 = func_ov017_021b8468(var0);
-    if (!var2) return;
+    void* battleScene = func_ov017_021b8468(battleManager);
+    if (!battleScene) return;
 
-    unsigned short var3 = arg1->resultMessageKind_c_0_;
-    unsigned short var4 = arg1->resultMonsterId_a_4_;
-    unsigned short var5 = arg1->totalGold_6_;
-    unsigned short var6 = arg1->turnCount_8_;
+    unsigned short resultMessageKind = packet->resultMessageKind_c_0_;
+    unsigned short resultMonsterId = packet->resultMonsterId_a_4_;
+    unsigned short totalGold = packet->totalGold_6_;
+    unsigned short var6 = packet->turnCount_8_;
 
-    ((Type_ov017_021cd2dc)SetBattleResult_ov000_02163344)(var2, var5, var6, arg1->livingMemberMask_a_0_, var3, var4);
+    ((Type_ov017_021cd2dc)SetBattleResult_ov000_02163344)(battleScene, totalGold, var6, packet->livingMemberMask_a_0_, resultMessageKind, resultMonsterId);
 }

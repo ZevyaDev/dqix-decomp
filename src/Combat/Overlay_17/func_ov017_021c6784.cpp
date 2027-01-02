@@ -31,29 +31,29 @@ struct Struct_ov017_021c6784_3 {
 	Struct_ov017_021c6784_2 monsterKinds_4c_[1];
 };
 
-// USA: func_ov017_021c6784
-extern "C" ARM void func_ov017_021c6784(int arg0, Struct_ov017_021c6784* arg1, GameState* arg2, char* arg3) {
+// USA: HandleEncounterMonsterKindPacket_ov017_021c6784
+extern "C" ARM void HandleEncounterMonsterKindPacket_ov017_021c6784(int senderIndex, Struct_ov017_021c6784* packet, GameState* gameState, char* gameResources) {
 #if defined(jpn)
  enum {Enum_ov017_021c6784_1816=0x508};
 #else
  enum {Enum_ov017_021c6784_1816=0x718};
 #endif
-	void* var0 = *(void**)(arg3 + 0x3000 + Enum_ov017_021c6784_1816);
+	void* battleManager = *(void**)(gameResources + 0x3000 + Enum_ov017_021c6784_1816);
 
-	void* var1 = func_ov017_021b8478(var0);
-	if (!var1) return;
+	void* battleSetup = func_ov017_021b8478(battleManager);
+	if (!battleSetup) return;
 
-	void* var2 = GetBattle_ov017_021b8470(var0);
-	if (!var2) return;
+	void* battle = GetBattle_ov017_021b8470(battleManager);
+	if (!battle) return;
 
-	int var3 = GetProtagonistObjectIndex_020100a8(arg2);
-	if (*((signed char*)var1 + 0x2a) == var3) return;
-	if (*(unsigned short*)((char*)var1 + 0x8) != arg1->fieldMonsterId_8_) return;
+	int protagonistObjectIndex = GetProtagonistObjectIndex_020100a8(gameState);
+	if (*((signed char*)battleSetup + 0x2a) == protagonistObjectIndex) return;
+	if (*(unsigned short*)((char*)battleSetup + 0x8) != packet->fieldMonsterId_8_) return;
 
-	Struct_ov017_021c6784_3* var4 = (Struct_ov017_021c6784_3*)((char*)var2 + 0x1b0 + 0x8000);
-	Struct_ov017_021c6784_2* var5 = &var4->monsterKinds_4c_[arg1->monsterKindIndex_e_];
-	var5->monsterId_2_ = arg1->monsterId_a_;
-	var5->enemyCount_1_ = arg1->enemyCount_c_;
-	var5->nextNameSuffix_0_ = arg1->nextNameSuffix_d_;
-	var5->unknown_4_ = arg1->usedNameSuffixes_4_;
+	Struct_ov017_021c6784_3* encounter = (Struct_ov017_021c6784_3*)((char*)battle + 0x1b0 + 0x8000);
+	Struct_ov017_021c6784_2* monsterKind = &encounter->monsterKinds_4c_[packet->monsterKindIndex_e_];
+	monsterKind->monsterId_2_ = packet->monsterId_a_;
+	monsterKind->enemyCount_1_ = packet->enemyCount_c_;
+	monsterKind->nextNameSuffix_0_ = packet->nextNameSuffix_d_;
+	monsterKind->unknown_4_ = packet->usedNameSuffixes_4_;
 }

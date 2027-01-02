@@ -9,7 +9,7 @@ struct TextWindowManager_0205d274;
 extern "C" void FlushTextWindowManagerBGScreenData_0205d274(struct TextWindowManager_0205d274* windowManager);
 extern "C" void DrawGuestListCursor_ov003_0217033c(char* guestList);
 #if defined(jpn)
-extern "C" void DrawGuestListCloseButton_ov003_021702e4(void* arg0);
+extern "C" void DrawGuestListCloseButton_ov003_021702e4(void* guestList);
 #else
 struct Struct_ov003_0217019c;
 extern "C" void DrawGuestListCloseButton_ov003_021702e4(struct Struct_ov003_0217019c* guestList);

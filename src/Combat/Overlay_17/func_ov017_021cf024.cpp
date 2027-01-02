@@ -22,7 +22,7 @@ extern "C" void SetFleeResult_ov000_02163338(unsigned char* battleScene, unsigne
 struct Struct_ov017_021cf024 {
     unsigned char unknown_0_[4];
     unsigned short fieldMonsterId_4_;
-    unsigned char unknown_6_;
+    unsigned char fleeResult_6_;
     unsigned char unknown_7_;
 };
 
@@ -36,17 +36,17 @@ struct Struct_ov017_021cf024_3 {
     unsigned char unknown_7748_;
 };
 
-// USA: func_ov017_021cf024
-extern "C" ARM void func_ov017_021cf024(int arg0, Struct_ov017_021cf024* arg1, int arg2, GameResources* arg3) {
-    void* var0 = arg3->unknown_ptr_3718;
-    Struct_ov017_021cf024_2* var1 = (Struct_ov017_021cf024_2*)func_ov017_021b8478(var0);
-    Struct_ov017_021cf024_3* var2 = (Struct_ov017_021cf024_3*)func_ov017_021b8468(var0);
-    if (var2 == NULL) {
+// USA: HandleFleeResultPacket_ov017_021cf024
+extern "C" ARM void HandleFleeResultPacket_ov017_021cf024(int senderIndex, Struct_ov017_021cf024* packet, int gameState, GameResources* gameResources) {
+    void* battleManager = gameResources->unknown_ptr_3718;
+    Struct_ov017_021cf024_2* battleSetup = (Struct_ov017_021cf024_2*)func_ov017_021b8478(battleManager);
+    Struct_ov017_021cf024_3* battleScene = (Struct_ov017_021cf024_3*)func_ov017_021b8468(battleManager);
+    if (battleScene == NULL) {
         return;
     }
-    if (var1->fieldMonsterId_8_ != arg1->fieldMonsterId_4_) {
+    if (battleSetup->fieldMonsterId_8_ != packet->fieldMonsterId_4_) {
         return;
     }
-    SetFleeResult_ov000_02163338((unsigned char*)var2, arg1->unknown_6_);
-    var2->unknown_7748_ = arg1->unknown_7_;
+    SetFleeResult_ov000_02163338((unsigned char*)battleScene, packet->fleeResult_6_);
+    battleScene->unknown_7748_ = packet->unknown_7_;
 }

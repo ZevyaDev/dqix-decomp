@@ -216,67 +216,67 @@ extern char gProfileTitleFileNameFormat_ov003_02180a63[];
 // USA: UpdateCanvassingWait_ov003_02172e84
 #if defined(jpn)
 extern "C" ARM void UpdateCanvassingWait_ov003_02172e84(Struct_ov003_02172e84_7 *canvassingScreen) {
-    GameResources *var0 = GetGameResources();
-    Struct_ov003_02172e84_3 *var1 = GetMessageWindow_020421a0();
-    Struct_ov003_02172e84_2 *var2 = (Struct_ov003_02172e84_2 *) var0->unknown_ptr_array_3afc[19];
+    GameResources *gameResources = GetGameResources();
+    Struct_ov003_02172e84_3 *messageWindow = GetMessageWindow_020421a0();
+    Struct_ov003_02172e84_2 *wirelessTask = (Struct_ov003_02172e84_2 *) gameResources->unknown_ptr_array_3afc[19];
     if (canvassingScreen->step_ea_ == 0) {
-        if (IsMainBrightnessTransitionActive(var0) == 0) {
-            StartMessage_0204500c(var1, data_ov003_0217eb9b, 0);
-            var1->isDismissDisabled_17ee_ = 1;
-            var1->isOpen_868_ = 1;
+        if (IsMainBrightnessTransitionActive(gameResources) == 0) {
+            StartMessage_0204500c(messageWindow, data_ov003_0217eb9b, 0);
+            messageWindow->isDismissDisabled_17ee_ = 1;
+            messageWindow->isOpen_868_ = 1;
             canvassingScreen->step_ea_ = 1;
         }
     } else if (canvassingScreen->step_ea_ == 1) {
-        Struct_ov003_02172e84_6 *var3 = GetZone3D_02012fe4();
-        Struct_ov003_02172e84_5 *var4 = &var3->questersRest_840_;
-        unsigned char var5 = canvassingScreen->unknown_cc_->guestCount_614_;
-        unsigned int var6 = canvassingScreen->unknown_cc_->suiteGuestBits_738_ & ~1;
-        var6 &= var6 ^ var4->unknown_1000_.suiteGuestBits_b48_;
-        if (var2->legacyBossID_28_ != 0) {
+        Struct_ov003_02172e84_6 *zone3D = GetZone3D_02012fe4();
+        Struct_ov003_02172e84_5 *questersRest = &zone3D->questersRest_840_;
+        unsigned char guestCount = canvassingScreen->unknown_cc_->guestCount_614_;
+        unsigned int newSuiteGuestBits = canvassingScreen->unknown_cc_->suiteGuestBits_738_ & ~1;
+        newSuiteGuestBits &= newSuiteGuestBits ^ questersRest->unknown_1000_.suiteGuestBits_b48_;
+        if (wirelessTask->legacyBossID_28_ != 0) {
             if (!inline_ov003_02172e84_3(canvassingScreen->unknown_cc_)) {
                 canvassingScreen->hasLegacyBossMap_350_ = 1;
             }
         }
-        if (var6 != 0 && canvassingScreen->unknown_d0_ < 3) {
+        if (newSuiteGuestBits != 0 && canvassingScreen->unknown_d0_ < 3) {
             canvassingScreen->unknown_d0_++;
             canvassingScreen->hasNewGuest_c9_ = 1;
             canvassingScreen->isNewSuiteGuest_1_ = 1;
-            int var7;
-            for (var7 = 1; var7 < 24; var7++) {
-                if (var6 & (1 << var7)) break;
+            int i;
+            for (i = 1; i < 24; i++) {
+                if (newSuiteGuestBits & (1 << i)) break;
             }
-            var4->unknown_1000_.suiteGuestBits_b48_ |= 1 << var7;
-            var4->unknown_1000_.suiteGuestEventBits_b4c_ |= 1 << var7;
-            sprintf(canvassingScreen->unknown_2_, gStringFormat_ov003_jpn_0217ebff, FindStringInList_02072a68(&canvassingScreen->stringList_1e4_, (short) var7));
+            questersRest->unknown_1000_.suiteGuestBits_b48_ |= 1 << i;
+            questersRest->unknown_1000_.suiteGuestEventBits_b4c_ |= 1 << i;
+            sprintf(canvassingScreen->unknown_2_, gStringFormat_ov003_jpn_0217ebff, FindStringInList_02072a68(&canvassingScreen->stringList_1e4_, (short) i));
             canvassingScreen->suiteGuestCount_c2_++;
             canvassingScreen->step_ea_ = 99;
-        } else if (canvassingScreen->shownGuestCount_d1_ != var5 && canvassingScreen->unknown_d0_ < 3) {
-            Struct_ov003_02172e84_9 *var8 = &canvassingScreen->unknown_cc_->guests_35c_[canvassingScreen->shownGuestCount_d1_];
+        } else if (canvassingScreen->shownGuestCount_d1_ != guestCount && canvassingScreen->unknown_d0_ < 3) {
+            Struct_ov003_02172e84_9 *guest = &canvassingScreen->unknown_cc_->guests_35c_[canvassingScreen->shownGuestCount_d1_];
             canvassingScreen->shownGuestCount_d1_++;
             canvassingScreen->hasNewGuest_c9_ = 1;
             canvassingScreen->unknown_d0_++;
-            sprintf(canvassingScreen->unknown_2_, gStringFormat_ov003_jpn_0217ebff, var8);
-            int var9 = inline_ov003_02172e84_2(inline_ov003_02172e84(var8));
-            if (var9 < 700) {
-                GetStringFromNAT(canvassingScreen->guestTitle_42_, gProfileTitlePathFormat_ov003_jpn_0217ec02, (short) var9, var8->profile_6c_.gender_3_1_, 1);
+            sprintf(canvassingScreen->unknown_2_, gStringFormat_ov003_jpn_0217ebff, guest);
+            int titleId = inline_ov003_02172e84_2(inline_ov003_02172e84(guest));
+            if (titleId < 700) {
+                GetStringFromNAT(canvassingScreen->guestTitle_42_, gProfileTitlePathFormat_ov003_jpn_0217ec02, (short) titleId, guest->profile_6c_.gender_3_1_, 1);
             } else {
                 sprintf(canvassingScreen->guestTitle_42_, gStringFormat_ov003_jpn_0217ebff,
-                        FindStringInList_02072a68(&canvassingScreen->titleStringList_1dc_, (short) (var8->profile_6c_.titleId_6_3_ + 20000)));
+                        FindStringInList_02072a68(&canvassingScreen->titleStringList_1dc_, (short) (guest->profile_6c_.titleId_6_3_ + 20000)));
             }
             canvassingScreen->step_ea_ = 99;
         } else if (canvassingScreen->hasLegacyBossMap_350_ != 0 && !((*(unsigned short *) 0x27fffa8 & 0x8000) >> 15)) {
             canvassingScreen->pScrollingBackground_34c_ = canvassingScreen->unknown_d4_;
             AllocateLegacyBossMapGiftBuffers_ov003_0217bd38(canvassingScreen->legacyBossMapGift_1ec_, canvassingScreen->pAllocator_1cc_);
-            canvassingScreen->legacyBossID_319_ = GetWirelessLegacyBossID_ov017_021b1fa8(var2);
+            canvassingScreen->legacyBossID_319_ = GetWirelessLegacyBossID_ov017_021b1fa8(wirelessTask);
             canvassingScreen->state_e8_ = 5;
             canvassingScreen->step_ea_ = 0;
         } else {
-            int var10 = g_touchInput.pressX_;
-            int var11 = g_touchInput.pressY_;
-            int var12;
-            int var13;
-            g_touchInput.GetTouchPoint(&var12, &var13);
-            if (IsPointInFinishButton_ov003_021734dc((int) canvassingScreen, var10, var11) && IsPointInFinishButton_ov003_021734dc((int) canvassingScreen, var12, var13)) {
+            int pressX = g_touchInput.pressX_;
+            int pressY = g_touchInput.pressY_;
+            int touchX;
+            int touchY;
+            g_touchInput.GetTouchPoint(&touchX, &touchY);
+            if (IsPointInFinishButton_ov003_021734dc((int) canvassingScreen, pressX, pressY) && IsPointInFinishButton_ov003_021734dc((int) canvassingScreen, touchX, touchY)) {
                 canvassingScreen->isFinishButtonPressed_0_ = 1;
                 if (g_touchInput.released_ != 0) {
                     canvassingScreen->step_ea_ = 2;
@@ -289,20 +289,20 @@ extern "C" ARM void UpdateCanvassingWait_ov003_02172e84(Struct_ov003_02172e84_7 
             }
         }
     } else if (canvassingScreen->step_ea_ == 2) {
-        StartMessage_0204500c(var1, data_ov003_0217ec1d, 0);
-        var1->isOpen_868_ = 1;
+        StartMessage_0204500c(messageWindow, data_ov003_0217ec1d, 0);
+        messageWindow->isOpen_868_ = 1;
         canvassingScreen->step_ea_ = 3;
     } else if (canvassingScreen->step_ea_ == 3) {
-        GameState *var14 = GameState::GetInstance();
-        var1->pSpriteSet_228_ = canvassingScreen->spriteSet_13c_;
-        var1->pMetatiles_22c_ = canvassingScreen->pMetatiles_134_;
-        var1->pSpriteList_230_ = canvassingScreen->pSpriteList_138_;
+        GameState *gameState = GameState::GetInstance();
+        messageWindow->pSpriteSet_228_ = canvassingScreen->spriteSet_13c_;
+        messageWindow->pMetatiles_22c_ = canvassingScreen->pMetatiles_134_;
+        messageWindow->pSpriteList_230_ = canvassingScreen->pSpriteList_138_;
         canvassingScreen->isFinishButtonPressed_0_ = 0;
-        SpriteList_0205a330 *var15 = var1->pSpriteList_230_;
-        ((OBJSpriteSet::List*)(var15))->UpdateAll(var14->GetTickCount() >> 2);
-        if (var1->messageState_870_ == 0) {
-            var1->isOpen_868_ = 1;
-            if (GetMessageChoice_020457e0(var1) == 0) {
+        SpriteList_0205a330 *spriteList = messageWindow->pSpriteList_230_;
+        ((OBJSpriteSet::List*)(spriteList))->UpdateAll(gameState->GetTickCount() >> 2);
+        if (messageWindow->messageState_870_ == 0) {
+            messageWindow->isOpen_868_ = 1;
+            if (GetMessageChoice_020457e0(messageWindow) == 0) {
                 canvassingScreen->isFinishing_c8_ = 1;
                 canvassingScreen->step_ea_ = 4;
             } else {

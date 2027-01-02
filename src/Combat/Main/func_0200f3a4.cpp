@@ -26,7 +26,7 @@ struct Struct_0200f3a4_11;
 extern "C" void ResetPalTimer_0200fad4(Struct_0200f3a4_11* timer);
 
 struct Struct_020f33b4 {
-    unsigned char unknown_0_;
+    unsigned char isTitleBackgroundIndexInitialized_0_;
     float unknown_4_;
     float unknown_8_;
     float unknown_c_;
@@ -279,9 +279,9 @@ extern "C" ARM void func_0200f3a4(void* arg0) {
     }
     *(unsigned char*)(var1 + J(0x7f70)) = 0;
     *(unsigned char*)(var1 + J(0x63d5)) = 1;
-    if (data_020f33b4.unknown_0_ == 0) {
+    if (data_020f33b4.isTitleBackgroundIndexInitialized_0_ == 0) {
         *(unsigned char*)(var1 + J(0x7f71)) = 0;
-        data_020f33b4.unknown_0_ = 1;
+        data_020f33b4.isTitleBackgroundIndexInitialized_0_ = 1;
     }
 
     *(int*)(var1 + J(0x71f8)) = 0;

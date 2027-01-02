@@ -185,7 +185,7 @@ extern "C" void SetCamera_020100c4(GameState* gameState, int camera);
 struct Struct_02046958;
 extern "C" void ResetQueue_02046958(Struct_02046958*);
 extern "C" void ResetEquipMenuTask_ov017_021a124c(void* task);
-extern "C" void CreatePartyMemberObject_ov017_0218f064(void* gameResources, int memberIndex, int kind, int requestModelLoad, int arg4);
+extern "C" void CreatePartyMemberObject_ov017_0218f064(void* gameResources, int memberIndex, int kind, int requestModelLoad, int npcCompanionKind);
 extern "C" int GetPartyMemberNPCCompanionKind_02011ff0(void* gameState, int memberIndex);
 extern "C" void* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" void SetLeaderObjectIndex_020546a0(void* companion, int leaderObjectIndex);

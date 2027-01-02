@@ -18,34 +18,34 @@ struct Struct_ov017_021ca4a8 {
 	int timedEffectFlags_10_;
 };
 
-// USA: func_ov017_021ca4a8
-extern "C" ARM void func_ov017_021ca4a8(int arg0, struct Struct_ov017_021ca4a8* arg1, GameState* arg2, unsigned char* arg3) {
+// USA: HandleEnemyStatusPacket_ov017_021ca4a8
+extern "C" ARM void HandleEnemyStatusPacket_ov017_021ca4a8(int senderIndex, struct Struct_ov017_021ca4a8* packet, GameState* gameState, unsigned char* gameResources) {
 #if defined(jpn)
  enum {Enum_ov017_021ca4a8_1816=0x508};
 #else
  enum {Enum_ov017_021ca4a8_1816=0x718};
 #endif
-	void* var0 = *(void**)(arg3 + 0x3000 + Enum_ov017_021ca4a8_1816);
-	unsigned char* var1 = (unsigned char*)func_ov017_021b8478(var0);
-	if (var1 == NULL) {
+	void* battleManager = *(void**)(gameResources + 0x3000 + Enum_ov017_021ca4a8_1816);
+	unsigned char* battleSetup = (unsigned char*)func_ov017_021b8478(battleManager);
+	if (battleSetup == NULL) {
 		return;
 	}
-	if (*(signed char*)(var1 + 0x2a) == GetProtagonistObjectIndex_020100a8(arg2)) {
+	if (*(signed char*)(battleSetup + 0x2a) == GetProtagonistObjectIndex_020100a8(gameState)) {
 		return;
 	}
-	if (*(unsigned short*)(var1 + 8) != arg1->fieldMonsterId_4_) {
+	if (*(unsigned short*)(battleSetup + 8) != packet->fieldMonsterId_4_) {
 		return;
 	}
-	int var2 = arg1->combatantIndex_6_ - 0xc0;
-	if (var2 < 0) {
+	int enemySlot = packet->combatantIndex_6_ - 0xc0;
+	if (enemySlot < 0) {
 		return;
 	}
-	if (var2 >= 8) {
+	if (enemySlot >= 8) {
 		return;
 	}
-	unsigned char* var3 = var1 + 0x158 + var2 * 0xa4;
-	*(unsigned short*)(var3 + 0) = arg1->currHP_8_;
-	*(unsigned short*)(var3 + 2) = arg1->currMP_a_;
-	*(int*)(var3 + 0x14) = arg1->statusFlags_c_;
-	*(int*)(var3 + 0x18) = arg1->timedEffectFlags_10_;
+	unsigned char* currentStats = battleSetup + 0x158 + enemySlot * 0xa4;
+	*(unsigned short*)(currentStats + 0) = packet->currHP_8_;
+	*(unsigned short*)(currentStats + 2) = packet->currMP_a_;
+	*(int*)(currentStats + 0x14) = packet->statusFlags_c_;
+	*(int*)(currentStats + 0x18) = packet->timedEffectFlags_10_;
 }

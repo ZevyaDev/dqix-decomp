@@ -32,56 +32,56 @@ struct Struct_ov017_021cac7c_3 {
     unsigned short unknown_e_;
     unsigned char unknown_10_;
     struct Struct_ov017_021cac7c unknown_11_;
-    unsigned char unknown_12_;
+    unsigned char stolenDropSlot_12_;
     struct Struct_ov017_021cac7c_2 unknown_13_;
 };
 
-// USA: func_ov017_021cac7c
-extern "C" ARM void func_ov017_021cac7c(int arg0, struct Struct_ov017_021cac7c_3* arg1, GameState* arg2, unsigned char* arg3) {
+// USA: HandleEnemyLastActorsAndFlagsPacket_ov017_021cac7c
+extern "C" ARM void HandleEnemyLastActorsAndFlagsPacket_ov017_021cac7c(int senderIndex, struct Struct_ov017_021cac7c_3* packet, GameState* gameState, unsigned char* gameResources) {
 #if defined(jpn)
-    void* var0 = *(void**)(arg3 + 0x3000 + 0x508);
+    void* battleManager = *(void**)(gameResources + 0x3000 + 0x508);
 #else
-    void* var0 = *(void**)(arg3 + 0x3000 + 0x718);
+    void* battleManager = *(void**)(gameResources + 0x3000 + 0x718);
 #endif
-    void* var1 = GetBattle_ov017_021b8470(var0);
-    if (var1 == NULL) {
+    void* battle = GetBattle_ov017_021b8470(battleManager);
+    if (battle == NULL) {
         return;
     }
-    unsigned char* var2 = *(unsigned char**)((char*)var1 + 0x8000 + 0xe18);
-    if (var2 == NULL) {
+    unsigned char* battleSetup = *(unsigned char**)((char*)battle + 0x8000 + 0xe18);
+    if (battleSetup == NULL) {
         return;
     }
-    if (*(signed char*)(var2 + 0x2a) == GetProtagonistObjectIndex_020100a8(arg2)) {
+    if (*(signed char*)(battleSetup + 0x2a) == GetProtagonistObjectIndex_020100a8(gameState)) {
         return;
     }
-    if (*(unsigned short*)(var2 + 8) != arg1->fieldMonsterId_4_) {
+    if (*(unsigned short*)(battleSetup + 8) != packet->fieldMonsterId_4_) {
         return;
     }
-    int var3 = arg1->combatantIndex_6_ - 0xc0;
-    if (var3 < 0) {
+    int enemySlot = packet->combatantIndex_6_ - 0xc0;
+    if (enemySlot < 0) {
         return;
     }
-    if (var3 >= 8) {
+    if (enemySlot >= 8) {
         return;
     }
-    unsigned char* var4 = var2 + 0x158 + var3 * 0xa4;
-    *(short*)(var4 + 0x32) = arg1->lastActorIndex_8_;
-    *(short*)(var4 + 0x34) = arg1->previousActorIndex_a_;
-    *(unsigned short*)(var4 + 0x30) = arg1->unknown_e_;
-    *(var4 + 0x38) = arg1->unknown_10_;
-    ((struct Struct_ov017_021cac7c*)(var4 + 0x3b))->unknown_0_0_ = arg1->unknown_11_.unknown_0_0_;
-    ((struct Struct_ov017_021cac7c*)(var4 + 0x3b))->unknown_0_1_ = arg1->unknown_11_.unknown_0_1_;
-    ((struct Struct_ov017_021cac7c*)(var4 + 0x3b))->unknown_0_2_ = arg1->unknown_11_.unknown_0_2_;
-    ((struct Struct_ov017_021cac7c*)(var4 + 0x3b))->unknown_0_3_ = arg1->unknown_11_.unknown_0_3_;
-    ((struct Struct_ov017_021cac7c*)(var4 + 0x3b))->unknown_0_4_ = arg1->unknown_11_.unknown_0_4_;
-    *(var4 + 0x39) = 0;
-    ((struct Struct_ov017_021cac7c_2*)(var4 + 0x3c))->unknown_0_0_ = arg1->unknown_13_.unknown_0_0_;
-    ((struct Struct_ov017_021cac7c_2*)(var4 + 0x3c))->unknown_0_1_ = arg1->unknown_13_.unknown_0_1_;
-    ((struct Struct_ov017_021cac7c_2*)(var4 + 0x3c))->unknown_0_2_ = arg1->unknown_13_.unknown_0_2_;
-    ((struct Struct_ov017_021cac7c_2*)(var4 + 0x3c))->unknown_0_3_ = arg1->unknown_13_.unknown_0_3_;
-    ((struct Struct_ov017_021cac7c_2*)(var4 + 0x3c))->unknown_0_4_ = arg1->unknown_13_.unknown_0_4_;
-    ((struct Struct_ov017_021cac7c_2*)(var4 + 0x3c))->unknown_0_5_ = arg1->unknown_13_.unknown_0_5_;
-    ((struct Struct_ov017_021cac7c_2*)(var4 + 0x3c))->unknown_0_6_ = arg1->unknown_13_.unknown_0_6_;
-    *(var4 + 0x3d) = arg1->unknown_12_;
-    *(unsigned short*)(var4 + 0xc) = arg1->agility_c_;
+    unsigned char* currentStats = battleSetup + 0x158 + enemySlot * 0xa4;
+    *(short*)(currentStats + 0x32) = packet->lastActorIndex_8_;
+    *(short*)(currentStats + 0x34) = packet->previousActorIndex_a_;
+    *(unsigned short*)(currentStats + 0x30) = packet->unknown_e_;
+    *(currentStats + 0x38) = packet->unknown_10_;
+    ((struct Struct_ov017_021cac7c*)(currentStats + 0x3b))->unknown_0_0_ = packet->unknown_11_.unknown_0_0_;
+    ((struct Struct_ov017_021cac7c*)(currentStats + 0x3b))->unknown_0_1_ = packet->unknown_11_.unknown_0_1_;
+    ((struct Struct_ov017_021cac7c*)(currentStats + 0x3b))->unknown_0_2_ = packet->unknown_11_.unknown_0_2_;
+    ((struct Struct_ov017_021cac7c*)(currentStats + 0x3b))->unknown_0_3_ = packet->unknown_11_.unknown_0_3_;
+    ((struct Struct_ov017_021cac7c*)(currentStats + 0x3b))->unknown_0_4_ = packet->unknown_11_.unknown_0_4_;
+    *(currentStats + 0x39) = 0;
+    ((struct Struct_ov017_021cac7c_2*)(currentStats + 0x3c))->unknown_0_0_ = packet->unknown_13_.unknown_0_0_;
+    ((struct Struct_ov017_021cac7c_2*)(currentStats + 0x3c))->unknown_0_1_ = packet->unknown_13_.unknown_0_1_;
+    ((struct Struct_ov017_021cac7c_2*)(currentStats + 0x3c))->unknown_0_2_ = packet->unknown_13_.unknown_0_2_;
+    ((struct Struct_ov017_021cac7c_2*)(currentStats + 0x3c))->unknown_0_3_ = packet->unknown_13_.unknown_0_3_;
+    ((struct Struct_ov017_021cac7c_2*)(currentStats + 0x3c))->unknown_0_4_ = packet->unknown_13_.unknown_0_4_;
+    ((struct Struct_ov017_021cac7c_2*)(currentStats + 0x3c))->unknown_0_5_ = packet->unknown_13_.unknown_0_5_;
+    ((struct Struct_ov017_021cac7c_2*)(currentStats + 0x3c))->unknown_0_6_ = packet->unknown_13_.unknown_0_6_;
+    *(currentStats + 0x3d) = packet->stolenDropSlot_12_;
+    *(unsigned short*)(currentStats + 0xc) = packet->agility_c_;
 }

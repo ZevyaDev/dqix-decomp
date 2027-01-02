@@ -40,24 +40,24 @@ extern "C" ARM void SetNextTextWindow_ov012_021893b4(void* profileMenu, int wind
     for (i = 0; gProfileMenuTextWindowEntries_ov012_0218b008[i].windowId_0_ != 0xff; i++) {
         struct TextWindowEntry_ov012_0218b008* windowEntry = &gProfileMenuTextWindowEntries_ov012_0218b008[i];
         if (windowEntry->windowId_0_ == windowId) {
-            unsigned char var3, var4;
+            unsigned char textY, textX;
             signed char height, width;
-            unsigned char var7, var8;
+            unsigned char lineHeight, characterAdvance;
             var0->nextWindowId_b1_ = windowEntry->windowId_0_;
             var0->nextX_a4_ = x;
             var0->nextY_a6_ = y;
-            var3 = windowEntry->textY_2_;
-            var4 = windowEntry->textX_1_;
-            var0->nextTextX_a8_ = var4;
-            var0->nextTextY_aa_ = var3;
+            textY = windowEntry->textY_2_;
+            textX = windowEntry->textX_1_;
+            var0->nextTextX_a8_ = textX;
+            var0->nextTextY_aa_ = textY;
             height = windowEntry->height_4_;
             width = windowEntry->width_3_;
             var0->nextWidth_a0_ = width;
             var0->nextHeight_a2_ = height;
-            var7 = windowEntry->lineHeight_6_;
-            var8 = windowEntry->characterAdvance_5_;
-            var0->nextCharacterAdvance_ac_ = var8;
-            var0->nextLineHeight_ae_ = var7;
+            lineHeight = windowEntry->lineHeight_6_;
+            characterAdvance = windowEntry->characterAdvance_5_;
+            var0->nextCharacterAdvance_ac_ = characterAdvance;
+            var0->nextLineHeight_ae_ = lineHeight;
             var0->unknown_b5_ = 1;
             return;
         }

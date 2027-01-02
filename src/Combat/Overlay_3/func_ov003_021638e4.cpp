@@ -173,11 +173,11 @@ extern "C" ARM void UpdateRapportalTravel_ov003_021638e4(Struct_ov003_02154af4_3
         }
     } else if (step == 3) {
         if (pattyMenu->flags_464_ & 0x40) {
-            Vector3i var12[4];
+            Vector3i partyMemberPositions[4];
             for (int i = 0; i < 4; i++) {
                 GameObject *partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, (party + i)[0xf78]);
                 if (partyMember != 0) {
-                    var12[i] = partyMember->obj3D_.position_;
+                    partyMemberPositions[i] = partyMember->obj3D_.position_;
                     partyMember->obj3D_.MakeVisible();
                 }
             }

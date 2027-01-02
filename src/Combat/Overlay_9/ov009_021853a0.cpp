@@ -1522,11 +1522,11 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
     if (subStep == 0)
     {
         menu->unknown_0_[1].Reset();
-        void* var4 = menu->unknown_0_[1].Allocate(0x1800);
-        unsigned int var5;
-        LoadFileIntoMemory(gCharacterCreationStringPath_ov009_0218acb0, var4, &var5);
+        void* stringFile = menu->unknown_0_[1].Allocate(0x1800);
+        unsigned int stringFileSize;
+        LoadFileIntoMemory(gCharacterCreationStringPath_ov009_0218acb0, stringFile, &stringFileSize);
         menu->unknown_0_[5].Reset();
-        ((StringList*)(menu->unknown_e0_))->LoadFromMemory((SafeAllocator*)(&menu->unknown_0_[5]), (const void*)(var4), var5);
+        ((StringList*)(menu->unknown_e0_))->LoadFromMemory((SafeAllocator*)(&menu->unknown_0_[5]), (const void*)(stringFile), stringFileSize);
         menu->unknown_d8_ = *(int*)(GetMessageWindow_020421a0() + 0x28);
         func_020de848(menu->unknown_c8_);
         const int var99 = 0x29;
@@ -1617,17 +1617,17 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_021842a0_6
         appearance->skinColor_14_1_ = menu->unknown_daa_[menu->unknown_da3_];
         int eyeColor = menu->unknown_da8_[menu->unknown_da3_];
         {
-            Struct_ov009_02185634_4 var24 = *(Struct_ov009_02185634_4*)gInitialAppearanceChoiceOrder_ov009_0218a9bc;
+            Struct_ov009_02185634_4 choiceOrderCopy = *(Struct_ov009_02185634_4*)gInitialAppearanceChoiceOrder_ov009_0218a9bc;
         }
         appearance->eyeColor_14_4_ = eyeColor;
         {
-            signed char var30[10];
+            signed char choiceOrderCopy[10];
             int i;
             unsigned char* destination;
             unsigned char* source;
             int hairColor = menu->unknown_dae_[menu->unknown_da3_];
             source = (unsigned char*)gInitialAppearanceChoiceOrder_ov009_0218a9bc;
-            destination = (unsigned char*)var30;
+            destination = (unsigned char*)choiceOrderCopy;
             i = 10;
             do {
                 unsigned char value = *source;
@@ -2363,60 +2363,60 @@ extern "C" ARM void UpdateCompanionCreationConfirmation_ov009_0218742c(Struct_ov
             CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc((TextWindowManager_0205d2bc*)menu->subWindowManager_2b4_);
             SetCompanionCreationStep_ov009_021855dc((unsigned char*)menu, 10);
         } else if (menu->isCompanion_d95_ == 1) {
-            void* var7 = GetParty_02010828(gameState);
-            Struct_ov009_0218742c var8;
-            InitPattyMember_02086404(&var8);
+            void* party = GetParty_02010828(gameState);
+            Struct_ov009_0218742c pattyMember;
+            InitPattyMember_02086404(&pattyMember);
             SetVocation_02083ca0((unsigned char*)menu->pMemberData_d88_, menu->vocation_da2_);
             menu->pMemberData_d88_->experience_138_[menu->vocation_da2_] = 0;
             menu->pMemberData_d88_->levels_16c_[menu->vocation_da2_] = 1;
             menu->pMemberData_d88_->color_56a_ = NextRandomMax(GetBTRandom(), 16);
-            char var9[32];
-            int var10 = menu->pMemberData_d88_->vocation_950_;
-            sprintf(var9, gVocationLevelDataPathFormat_ov009_0218ad2c, var10);
-            Struct_ov009_0218742c_2 var11;
-            ClearLevelEntries_0208247c(&var11);
+            char levelFileName[32];
+            int vocation = menu->pMemberData_d88_->vocation_950_;
+            sprintf(levelFileName, gVocationLevelDataPathFormat_ov009_0218ad2c, vocation);
+            Struct_ov009_0218742c_2 levelEntries;
+            ClearLevelEntries_0208247c(&levelEntries);
             BackgroundLoader::AddLockGlobal();
-            unsigned int var12;
-            void* var13 = LoadFileIntoMemory(var9, g_fileScratchSpace, &var12);
-            if (var13) ReadLevelEntries_02082490(&var11, var13, var12, menu->pMemberData_d88_->levels_16c_[menu->vocation_da2_], 0);
-            SetLevelStats_02083cbc(menu->pMemberData_d88_, &var11, var11.attributeSusceptibilities_3c_);
+            unsigned int levelFileSize;
+            void* levelFile = LoadFileIntoMemory(levelFileName, g_fileScratchSpace, &levelFileSize);
+            if (levelFile) ReadLevelEntries_02082490(&levelEntries, levelFile, levelFileSize, menu->pMemberData_d88_->levels_16c_[menu->vocation_da2_], 0);
+            SetLevelStats_02083cbc(menu->pMemberData_d88_, &levelEntries, levelEntries.attributeSusceptibilities_3c_);
             BackgroundLoader::RemoveLockGlobal();
-            short* var14 = menu->pMemberData_d88_->equippedItems_488_;
-            for (int var15 = 0; var15 < 7; ++var15) {
-                void* var16 = FindItemData_020dedd0((ItemTable_0201099c_10*)menu->unknown_a8_, var14[gCompanionCreationEquipmentSlots_ov009_0218aac8[var15].itemSlot_0_]);
-                if (var16) memcpy(&menu->pMemberData_d88_->equipment_194_[gCompanionCreationEquipmentSlots_ov009_0218aac8[var15].equipmentSlot_1_], var16, 32);
+            short* equippedItems = menu->pMemberData_d88_->equippedItems_488_;
+            for (int i = 0; i < 7; ++i) {
+                void* itemData = FindItemData_020dedd0((ItemTable_0201099c_10*)menu->unknown_a8_, equippedItems[gCompanionCreationEquipmentSlots_ov009_0218aac8[i].itemSlot_0_]);
+                if (itemData) memcpy(&menu->pMemberData_d88_->equipment_194_[gCompanionCreationEquipmentSlots_ov009_0218aac8[i].equipmentSlot_1_], itemData, 32);
             }
             CalculatePartyMemberStats_02083e28(menu->pMemberData_d88_, 0);
             ClearPartyMemberFlagsAndRefillHPAndMP_020863c4((unsigned char*)menu->pMemberData_d88_);
-            Struct_ov009_0218742c_7* var17 = inline_ov009_0218742c_4(&var8);
-            Struct_ov009_0218742c_9* var18 = menu->pMemberData_d88_;
-            var17[0].unknown_0_0_ = var18->stats_0_[0].unknown_0_0_;
-            var17[0].unknown_1_2_ = var18->stats_0_[0].unknown_1_2_;
-            var17[0].unknown_2_4_ = var18->stats_0_[0].unknown_2_4_;
-            var17[1].unknown_0_0_ = var18->stats_0_[1].unknown_0_0_;
-            var17[1].unknown_1_2_ = var18->stats_0_[1].unknown_1_2_;
-            var17[1].unknown_2_4_ = var18->stats_0_[1].unknown_2_4_;
-            var17[2].unknown_0_0_ = var18->stats_0_[2].unknown_0_0_;
-            var17[2].unknown_1_2_ = var18->maxHP_6c_;
-            var17[2].unknown_2_4_ = var18->maxMP_6e_;
-            var17[3].inline_ov009_0218742c_3(var18->maxHP_6c_);
-            var17[3].unknown_1_2_ = var18->maxMP_6e_;
-            var17[3].unknown_2_4_ = var18->attack_70_;
-            var17[4].unknown_0_0_ = var18->defense_72_;
-            var17[4].unknown_1_2_ = var18->stats_0_[3].unknown_0_0_;
-            int var19;
-            ClearSpellTable_0209a804(&var19);
-            Struct_ov009_0218742c_4 var20;
-            LoadSpellTable_0209a810((SpellTable_0201099c_18*)&var19, &var20);
-            unsigned char var21 = menu->pMemberData_d88_->vocation_950_;
-            unsigned char var22 = menu->pMemberData_d88_->levels_16c_[menu->pMemberData_d88_->vocation_950_];
-            Struct_ov009_0218742c_3* var23 = var20.spellsByVocation_10c_[var21];
-            for (int var24 = 0; var24 < 20; ++var24) {
-                if (var22 >= var23[var24].level_2_ && var23[var24].level_2_ != 0)
-                    LearnSpell_02083b60((unsigned char*)menu->pMemberData_d88_, var23[var24].spellId_0_);
+            Struct_ov009_0218742c_7* packedStats = inline_ov009_0218742c_4(&pattyMember);
+            Struct_ov009_0218742c_9* memberData = menu->pMemberData_d88_;
+            packedStats[0].unknown_0_0_ = memberData->stats_0_[0].unknown_0_0_;
+            packedStats[0].unknown_1_2_ = memberData->stats_0_[0].unknown_1_2_;
+            packedStats[0].unknown_2_4_ = memberData->stats_0_[0].unknown_2_4_;
+            packedStats[1].unknown_0_0_ = memberData->stats_0_[1].unknown_0_0_;
+            packedStats[1].unknown_1_2_ = memberData->stats_0_[1].unknown_1_2_;
+            packedStats[1].unknown_2_4_ = memberData->stats_0_[1].unknown_2_4_;
+            packedStats[2].unknown_0_0_ = memberData->stats_0_[2].unknown_0_0_;
+            packedStats[2].unknown_1_2_ = memberData->maxHP_6c_;
+            packedStats[2].unknown_2_4_ = memberData->maxMP_6e_;
+            packedStats[3].inline_ov009_0218742c_3(memberData->maxHP_6c_);
+            packedStats[3].unknown_1_2_ = memberData->maxMP_6e_;
+            packedStats[3].unknown_2_4_ = memberData->attack_70_;
+            packedStats[4].unknown_0_0_ = memberData->defense_72_;
+            packedStats[4].unknown_1_2_ = memberData->stats_0_[3].unknown_0_0_;
+            int spellTable;
+            ClearSpellTable_0209a804(&spellTable);
+            Struct_ov009_0218742c_4 spellTableData;
+            LoadSpellTable_0209a810((SpellTable_0201099c_18*)&spellTable, &spellTableData);
+            unsigned char spellVocation = menu->pMemberData_d88_->vocation_950_;
+            unsigned char level = menu->pMemberData_d88_->levels_16c_[menu->pMemberData_d88_->vocation_950_];
+            Struct_ov009_0218742c_3* vocationSpells = spellTableData.spellsByVocation_10c_[spellVocation];
+            for (int i = 0; i < 20; ++i) {
+                if (level >= vocationSpells[i].level_2_ && vocationSpells[i].level_2_ != 0)
+                    LearnSpell_02083b60((unsigned char*)menu->pMemberData_d88_, vocationSpells[i].spellId_0_);
             }
-            BuildPattyMember_020830cc(menu->pMemberData_d88_, &var8);
-            AddPattyMember_02086778(var7, &var8, 0, 0);
+            BuildPattyMember_020830cc(menu->pMemberData_d88_, &pattyMember);
+            AddPattyMember_02086778(party, &pattyMember, 0, 0);
             menu->flags_d9c_ |= 0x400;
             SetCompanionCreationStep_ov009_021855dc((unsigned char*)menu, 11);
         }

@@ -23,7 +23,7 @@ extern "C" GameObject* GetPlayerByIndex_0200fee0(GameState* gameState, int index
 
 extern "C" void RemovePartyMember_ov017_02190264(unsigned char* gameResources, int memberIndex);
 extern "C" void RemovePlayerFromSession_ov017_021905b8(unsigned char* gameResources, int playerIndex, int isJoinCleared);
-extern "C" void CreatePartyMemberObject_ov017_0218f064(unsigned char* gameResources, int memberIndex, int kind, int requestModelLoad, int arg4);
+extern "C" void CreatePartyMemberObject_ov017_0218f064(unsigned char* gameResources, int memberIndex, int kind, int requestModelLoad, int npcCompanionKind);
 
 extern "C" void SendMemberDetailsRequest_ov017_021cc4b8(unsigned char memberIndex, int recipientIndex, int requestedDetails);
 extern "C" ARM void DisablePartyMemberPanelDraw_020263b0(unsigned char* subScreenDisplay, unsigned int memberIndex);

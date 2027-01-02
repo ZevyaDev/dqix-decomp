@@ -243,14 +243,14 @@ extern "C" ARM int UpdateBattleEndLevelUpPhase_ov023_021f0a5c(BattleScene_ov000_
         displayedGains = &battleScene->levelEntries_5770_[levelUpMemberIndex].levelUpGains_28_;
         if (battleScene->pResultPanel_5588_) SetResultPanelLevelUp_ov023_021d8e4c(battleScene->pResultPanel_5588_, levelUpMemberIndex, requestedLevelEntry, displayedGains);
 #if defined(jpn)
-        Struct_ov023_021f03a0* var34 = FindBattleEndMemberRecord_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, levelUpMemberIndex);
-        if (var34) {
+        Struct_ov023_021f03a0* levelUpMemberRecord = FindBattleEndMemberRecord_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, levelUpMemberIndex);
+        if (levelUpMemberRecord) {
             reachedLevelEntry = &battleScene->levelEntries_5770_[(unsigned int)levelUpMemberIndex].reachedLevelEntry_14_;
-            char* var35 = (char*)(var34 + 1);
+            char* memberName = (char*)(levelUpMemberRecord + 1);
             if (reachedLevelEntry->level_4_0_ - requestedLevelEntry->level_4_0_ > 1) {
-                sprintf(levelUpText, FindStringInList_02072a68(&battleScene->resultStringList_5904_, 0x16), var35, requestedLevelEntry->level_4_0_, reachedLevelEntry->level_4_0_, var35);
+                sprintf(levelUpText, FindStringInList_02072a68(&battleScene->resultStringList_5904_, 0x16), memberName, requestedLevelEntry->level_4_0_, reachedLevelEntry->level_4_0_, memberName);
             } else {
-                sprintf(levelUpText, FindStringInList_02072a68(&battleScene->resultStringList_5904_, 0xa), var35, reachedLevelEntry->level_4_0_, var35);
+                sprintf(levelUpText, FindStringInList_02072a68(&battleScene->resultStringList_5904_, 0xa), memberName, reachedLevelEntry->level_4_0_, memberName);
             }
             strcat(levelUpText, addTag);
             StartMessage_0204500c(messageWindow, levelUpText, 1);
@@ -288,9 +288,9 @@ extern "C" ARM int UpdateBattleEndLevelUpPhase_ov023_021f0a5c(BattleScene_ov000_
     } else if (phaseState->state_0_ == 5) {
         if (IsMessageDismissed_ov023_021f4fc8()) {
 #if defined(jpn)
-            Struct_ov023_021f03a0* var36 = FindBattleEndMemberRecord_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, phaseState->memberIndex_18_);
-            if (var36) {
-                sprintf(attributesText, FindStringInList_02072a68(&battleScene->resultStringList_5904_, 0x26), (char*)(var36 + 1));
+            Struct_ov023_021f03a0* attributesMemberRecord = FindBattleEndMemberRecord_ov023_021f0360(_ZZ21inline_ov023_021f4c04vE1s, phaseState->memberIndex_18_);
+            if (attributesMemberRecord) {
+                sprintf(attributesText, FindStringInList_02072a68(&battleScene->resultStringList_5904_, 0x26), (char*)(attributesMemberRecord + 1));
                 strcat(attributesText, addTag);
                 StartMessage_0204500c(messageWindow, attributesText, 1);
                 messageWindow->hasTextSound_17e2_ = 0;

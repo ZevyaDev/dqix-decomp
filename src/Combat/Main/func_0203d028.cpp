@@ -140,7 +140,7 @@ extern "C" void SetGlobalFlags_020466e4(unsigned int* globalFlags, unsigned int 
 extern "C" int func_020cede0(void);
 extern "C" int SetScreenPower_020cedc0(int isOn);
 
-extern "C" void CreatePartyMemberObject_ov017_0218f064(void* gameResources, int memberIndex, int kind, int requestModelLoad, int arg4);
+extern "C" void CreatePartyMemberObject_ov017_0218f064(void* gameResources, int memberIndex, int kind, int requestModelLoad, int npcCompanionKind);
 
 struct Struct_0203d028_3;
 

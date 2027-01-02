@@ -66,7 +66,7 @@ struct Struct_ov024_021da9e0_2 {
     char unknown_6f_;
     unsigned char unknown_70_;
     char unknown_71_[9];
-    unsigned char unknown_7a_;
+    unsigned char isMultiHit_7a_;
 };
 
 extern "C" float GetHPRatio_ov024_021db358(GameObject* combatant);
@@ -122,7 +122,7 @@ extern "C" ARM struct Struct_ov024_021da9e0_10* ApplyDamageEffect_ov024_021da9e0
             }
         }
     }
-    if (arg0->unknown_7a_ != 0 || arg0->hitIndex_18_ != 0) {
+    if (arg0->isMultiHit_7a_ != 0 || arg0->hitIndex_18_ != 0) {
         int var5 = 0;
         for (int var6 = 0; var6 < 8; var6++) {
             struct Struct_ov024_021da9e0* var7 = arg0->pRecordedTargets_48_[var6];

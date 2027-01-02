@@ -140,7 +140,7 @@ extern "C" ARM int RefreshQuestList_ov004_02166bd8(void* menu) {
     QuestManager_02065990_3* questManager = GetQuestManager_02094d6c();
     GetMessageWindow_020421a0();
 #if !defined(jpn)
-    unsigned char* var11 = questManager->unknown_a8_;
+    unsigned char* questBits = questManager->unknown_a8_;
 #endif
     for (short row = 0; row < 8; rowTextId++, hiddenObjectId++, stateIconId++, storyIconId++, row++) {
         int isRowFilled = 0;
@@ -156,8 +156,8 @@ extern "C" ARM int RefreshQuestList_ov004_02166bd8(void* menu) {
                 int isStoryIconShown = 0;
                 if (!quest->isNonStoryQuest_2_4_) {
 #if defined(jpn)
-                    Struct_ov004_0215de9c* var25 = inline_ov004_02166bd8(FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), storyIconId));
-                    Struct_ov004_0215de9c* storyIcon = (var25 == NULL) ? NULL : var25->inline_ov004_02166bd8_2(6);
+                    Struct_ov004_0215de9c* storyIconObject = inline_ov004_02166bd8(FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), storyIconId));
+                    Struct_ov004_0215de9c* storyIcon = (storyIconObject == NULL) ? NULL : storyIconObject->inline_ov004_02166bd8_2(6);
                     func_ov023_021fa62c(storyIcon, 0x40004000);
                     func_ov023_021fa634(storyIcon, -1);
                     if (row >= 1 && row <= 3)
@@ -188,7 +188,7 @@ extern "C" ARM int RefreshQuestList_ov004_02166bd8(void* menu) {
                 }
 #if defined(jpn)
                 unsigned short metatileIndex = 5;
-                unsigned short var24 = 0xf;
+                unsigned short colorIndex = 0xf;
                 unsigned int questId = GetQuestIdByNumber_020965ac(questManager, (unsigned char)quest->questNumber_0_);
                 int isQuestAccepted = IsQuestBitSet_02096100((int)questManager, questManager->unknown_a8_ + 0x400, questId);
                 if (quest->isExtraQuest_2_2_ && !isQuestAccepted)
@@ -203,16 +203,16 @@ extern "C" ARM int RefreshQuestList_ov004_02166bd8(void* menu) {
                     break;
                 case 2:
                     metatileIndex = 6;
-                    var24 = 0xd;
+                    colorIndex = 0xd;
                     break;
                 case 3:
                     metatileIndex = 7;
-                    var24 = 9;
+                    colorIndex = 9;
                     break;
                 }
 #else
                 unsigned int questId = GetQuestIdByNumber_020965ac(questManager, (unsigned char)quest->questNumber_0_);
-                int isQuestAccepted = IsQuestBitSet_02096100((int)questManager, var11 + 0x400, questId);
+                int isQuestAccepted = IsQuestBitSet_02096100((int)questManager, questBits + 0x400, questId);
                 int metatileIndex = 10;
                 const char* title = questMessage->pTitle_4_;
                 switch (quest->questState_2_0_) {
@@ -247,7 +247,7 @@ extern "C" ARM int RefreshQuestList_ov004_02166bd8(void* menu) {
                     AppendText_02042058(rowText, title);
                 SetMenuTextLabelText_ov023_021f63f8(menu, rowTextId, rowText, 0xf);
 #if defined(jpn)
-                SetMenuTextLabelStringId_ov023_021f645c(menu, stateIconId, metatileIndex, var24);
+                SetMenuTextLabelStringId_ov023_021f645c(menu, stateIconId, metatileIndex, colorIndex);
 #else
                 SetMenuObjectSpriteIdById_ov004_02165ea4(menu, stateIconId, metatileIndex)->isShortenedUnderWindow_3a_ = 0;
 #endif

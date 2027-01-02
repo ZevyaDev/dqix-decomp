@@ -14,21 +14,21 @@ struct Struct_ov017_021c91f4 {
     int positionZ_10_;
 };
 
-// USA: func_ov017_021c91f4
-extern "C" ARM void func_ov017_021c91f4(int arg0, Struct_ov017_021c91f4* arg1) {
-    int var0[3];
-    if (!FindPacketFieldMonster_ov017_021d446c((char*)arg1 + 4, var0, -1)) return;
-    if (*(int*)((char*)var0[2] + 0x130) == 9) return;
-    Vector3i var1;
-    var1.x = arg1->positionX_c_;
-    var1.z = arg1->positionZ_10_;
-    int var2 = arg1->facing_a_;
-    unsigned short var3 = arg1->targetNodeId_8_;
-    var1.y = *(int*)((char*)var0[2] + 0x48);
-    *(Vector3i*)((char*)var0[2] + 0x44) = var1;
-    SetFacingInstantly_02033874((Struct_02033834*)var0[2], var2);
-    *(unsigned short*)((char*)var0[2] + 0x100 + 0x64) = var3;
-    SetFieldMonsterState_02076ccc((void*)var0[2], 2);
+// USA: HandleFieldMonsterWalkStatePacket_ov017_021c91f4
+extern "C" ARM void HandleFieldMonsterWalkStatePacket_ov017_021c91f4(int senderIndex, Struct_ov017_021c91f4* packet) {
+    int foundMonster[3];
+    if (!FindPacketFieldMonster_ov017_021d446c((char*)packet + 4, foundMonster, -1)) return;
+    if (*(int*)((char*)foundMonster[2] + 0x130) == 9) return;
+    Vector3i position;
+    position.x = packet->positionX_c_;
+    position.z = packet->positionZ_10_;
+    int facing = packet->facing_a_;
+    unsigned short targetNodeId = packet->targetNodeId_8_;
+    position.y = *(int*)((char*)foundMonster[2] + 0x48);
+    *(Vector3i*)((char*)foundMonster[2] + 0x44) = position;
+    SetFacingInstantly_02033874((Struct_02033834*)foundMonster[2], facing);
+    *(unsigned short*)((char*)foundMonster[2] + 0x100 + 0x64) = targetNodeId;
+    SetFieldMonsterState_02076ccc((void*)foundMonster[2], 2);
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

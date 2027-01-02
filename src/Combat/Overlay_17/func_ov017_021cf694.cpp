@@ -20,32 +20,32 @@ struct Struct_ov017_021cf694 {
 	unsigned short fieldMonsterId_c_;
 };
 
-// USA: func_ov017_021cf694
-extern "C" ARM void func_ov017_021cf694(int arg0, Struct_ov017_021cf694* arg1, int arg2, unsigned char* arg3) {
+// USA: HandleBattleRandomStatePacket_ov017_021cf694
+extern "C" ARM void HandleBattleRandomStatePacket_ov017_021cf694(int senderIndex, Struct_ov017_021cf694* packet, int gameState, unsigned char* gameResources) {
 #if defined(jpn)
  enum {Enum_ov017_021cf694_1816=0x508, Enum_ov017_021cf694_24576=0x7000, Enum_ov017_021cf694_3644=0x2c, Enum_ov017_021cf694_3648=0x30};
 #else
  enum {Enum_ov017_021cf694_1816=0x718, Enum_ov017_021cf694_24576=0x6000, Enum_ov017_021cf694_3644=0xe3c, Enum_ov017_021cf694_3648=0xe40};
 #endif
-	void* var0 = *(void**)(arg3 + 0x3000 + Enum_ov017_021cf694_1816);
-	void* var1 = func_ov017_021b8478(var0);
-	if (var1 == NULL) {
+	void* battleManager = *(void**)(gameResources + 0x3000 + Enum_ov017_021cf694_1816);
+	void* battleSetup = func_ov017_021b8478(battleManager);
+	if (battleSetup == NULL) {
 		return;
 	}
-	int var2 = func_ov017_021b8468(var0);
-	if (var2 == 0) {
+	int battleScene = func_ov017_021b8468(battleManager);
+	if (battleScene == 0) {
 		return;
 	}
-	if (GetBattle_ov017_021b8470(var0) == NULL) {
+	if (GetBattle_ov017_021b8470(battleManager) == NULL) {
 		return;
 	}
-	if (arg1->fieldMonsterId_c_ != *(unsigned short*)((char*)var1 + 8)) {
+	if (packet->fieldMonsterId_c_ != *(unsigned short*)((char*)battleSetup + 8)) {
 		return;
 	}
-	int var3 = arg1->randomStateHi_4_;
-	int var4 = arg1->randomStateLo_8_;
-	unsigned char* var5 = (unsigned char*)var2 + Enum_ov017_021cf694_24576;
-	*(int*)(var5 + Enum_ov017_021cf694_3644) = var3;
-	*(int*)(var5 + Enum_ov017_021cf694_3648) = var4;
-	SetBattleSceneFlags_ov000_02160fa8((void*)var2, 0x20000);
+	int randomStateHi = packet->randomStateHi_4_;
+	int randomStateLo = packet->randomStateLo_8_;
+	unsigned char* battleSceneView = (unsigned char*)battleScene + Enum_ov017_021cf694_24576;
+	*(int*)(battleSceneView + Enum_ov017_021cf694_3644) = randomStateHi;
+	*(int*)(battleSceneView + Enum_ov017_021cf694_3648) = randomStateLo;
+	SetBattleSceneFlags_ov000_02160fa8((void*)battleScene, 0x20000);
 }

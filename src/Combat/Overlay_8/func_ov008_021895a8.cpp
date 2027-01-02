@@ -248,10 +248,10 @@ extern "C" ARM void UpdateBattleRecordsDialogLoad_ov008_021895a8(Struct_ov008_02
             gender = guest->battleRecords_38_.gender_16_0_;
         }
 #if defined(jpn)
-        char var8[0x40];
-        sprintf(var8, gProfileTitlePathFormat_ov008_0218b4c8, gender);
+        char titlePath[0x40];
+        sprintf(titlePath, gProfileTitlePathFormat_ov008_0218b4c8, gender);
         battleRecordsDialog->stringLoadTaskId_ea0_ = backgroundLoader->QueueLoadFile(gPlayerDetailsStringPath_ov008_0218b4f2, NULL);
-        battleRecordsDialog->accoladeNamesLoadTaskId_eb4_ = backgroundLoader->QueueLoadFile(var8, NULL);
+        battleRecordsDialog->accoladeNamesLoadTaskId_eb4_ = backgroundLoader->QueueLoadFile(titlePath, NULL);
 #else
         char accoladeArchiveName[0x40];
         char accoladeFileName[0x20];

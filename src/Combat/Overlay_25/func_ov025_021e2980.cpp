@@ -10,7 +10,7 @@
 struct Struct_ov025_021e2980 {
     unsigned char unknown_0_[8];
     const char* pAnimationName_8_;
-    unsigned short unknown_c_;
+    unsigned short animationFlags_c_;
     unsigned char selector_e_;
     unsigned char suppressFlags_f_;
 };
@@ -72,7 +72,7 @@ extern "C" ARM int RunBACTSetAnimationCommand_ov025_021e2980(Struct_ov025_021e29
             Object3D* var2 = GetBoneCameraObject_0204a438((Struct_0204a438*)var1);
             if (var2) {
                 SetCameraFieldOfView_0202e9a4((Struct_0202df68*)var1, 0xf000);
-                var2->MaybeSetRegularAnimation(command->pAnimationName_8_, command->unknown_c_);
+                var2->MaybeSetRegularAnimation(command->pAnimationName_8_, command->animationFlags_c_);
                 UpdateBoneCamera_0204a170((int)var1);
                 data_ov025_021ef988.flags_1c_ |= 8;
             }
@@ -93,10 +93,10 @@ extern "C" ARM int RunBACTSetAnimationCommand_ov025_021e2980(Struct_ov025_021e29
             }
             var6->obj3D_0_.SetAnimationPlaybackSpeed(0x1000, 0);
             var6->obj3D_0_.SkipAnimationTransition();
-            if (!var6->obj3D_0_.MaybeSetRegularAnimation(command->pAnimationName_8_, command->unknown_c_) &&
+            if (!var6->obj3D_0_.MaybeSetRegularAnimation(command->pAnimationName_8_, command->animationFlags_c_) &&
                 strcmp(command->pAnimationName_8_, gMagicAnimationName_ov025_021ef7d9) == 0) {
-                if (!var6->obj3D_0_.MaybeSetRegularAnimation(gMagicVariantAnimationName_ov025_021ef7df, command->unknown_c_))
-                    var6->obj3D_0_.MaybeSetRegularAnimation(gMagicInAnimationName_ov025_021ef7e6, command->unknown_c_);
+                if (!var6->obj3D_0_.MaybeSetRegularAnimation(gMagicVariantAnimationName_ov025_021ef7df, command->animationFlags_c_))
+                    var6->obj3D_0_.MaybeSetRegularAnimation(gMagicInAnimationName_ov025_021ef7e6, command->animationFlags_c_);
             }
         }
         LightingManager* var8 = LightingManager::GetInstance();

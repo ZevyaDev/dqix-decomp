@@ -17,11 +17,11 @@ struct Struct_ov017_021d097c {
 	unsigned short value_8_;
 };
 
-// USA: func_ov017_021d097c
-extern "C" ARM void func_ov017_021d097c(int arg0, Struct_ov017_021d097c* arg1, int arg2, unsigned char* arg3) {
-	void* var0 = func_0205ec34();
-	AddPendingFlagManagerChange_0206e748(var0, arg1->changeType_4_, arg1->slot_5_, arg1->index_6_, arg1->value_8_);
-	if (arg1->changeType_4_ == 0 || arg1->changeType_4_ == 2 || arg1->changeType_4_ == 7) {
-		RequestGuestReloadCheck_ov017_021a01bc(arg3);
+// USA: HandleFlagManagerChangePacket_ov017_021d097c
+extern "C" ARM void HandleFlagManagerChangePacket_ov017_021d097c(int senderIndex, Struct_ov017_021d097c* packet, int gameState, unsigned char* gameResources) {
+	void* flagManager = func_0205ec34();
+	AddPendingFlagManagerChange_0206e748(flagManager, packet->changeType_4_, packet->slot_5_, packet->index_6_, packet->value_8_);
+	if (packet->changeType_4_ == 0 || packet->changeType_4_ == 2 || packet->changeType_4_ == 7) {
+		RequestGuestReloadCheck_ov017_021a01bc(gameResources);
 	}
 }

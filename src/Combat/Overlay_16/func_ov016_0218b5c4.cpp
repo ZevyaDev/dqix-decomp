@@ -118,11 +118,11 @@ extern "C" void OpenMusicArchive_0209c290(void* manager);
 extern "C" void func_02012da4(AllocatorUnion* allocator, void* block);
 extern "C" void LoadFileTables_020a0c0c();
 #if defined(jpn)
-extern "C" void PlayTwoScreenMovie_ov016_0218d2f4(char* arg0, char* arg1, Struct_ov016_0218b5c4* arg2, Struct_ov016_0218b5c4_2* arg3, int arg4);
+extern "C" void PlayTwoScreenMovie_ov016_0218d2f4(char* arg0, char* arg1, Struct_ov016_0218b5c4* arg2, Struct_ov016_0218b5c4_2* arg3, int playbackOptions);
 extern "C" void func_ov016_0218caa8(char* arg0, Struct_ov016_0218b5c4* arg1, Struct_ov016_0218b5c4_2* arg2, int arg3);
 #define SCRIPT_ARG_0218b5c4
 #else
-extern "C" void PlayTwoScreenMovie_ov016_0218d2f4(char* topScreenPath, char* bottomScreenPath, Struct_ov016_0218b5c4* allocator, Struct_ov016_0218b5c4_2* entry, int arg4, Struct_020e57e0* subtitles);
+extern "C" void PlayTwoScreenMovie_ov016_0218d2f4(char* topScreenPath, char* bottomScreenPath, Struct_ov016_0218b5c4* allocator, Struct_ov016_0218b5c4_2* entry, int playbackOptions, Struct_020e57e0* subtitles);
 extern "C" void func_ov016_0218caa8(char* arg0, Struct_ov016_0218b5c4* arg1, Struct_ov016_0218b5c4_2* arg2, int arg3, Struct_020e57e0* arg4);
 #define SCRIPT_ARG_0218b5c4 , &subtitles
 #endif

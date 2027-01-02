@@ -42,39 +42,39 @@ struct Struct_ov017_021c5b44_2 {
     unsigned int isJoiningLate_14_;
 };
 
-// USA: func_ov017_021c5b44
-extern "C" ARM void func_ov017_021c5b44(unsigned char arg0, int arg1, unsigned int arg2, unsigned char arg3, unsigned char arg4) {
+// USA: QueueBattle_ov017_021c5b44
+extern "C" ARM void QueueBattle_ov017_021c5b44(unsigned char protagonistObjectIndex, int battleId, unsigned int scriptedBattleId, unsigned char surpriseSide, unsigned char timeOfDayIndex) {
     GameState::GetInstance();
-    void* var0 = (void*)(int)((int)GetGameResources());
-    struct Struct_ov017_021c5b44* var1 = (struct Struct_ov017_021c5b44*)((char*)var0 + 0x3000);
-    int var2 = -1;
-    void* var3 = var1->pTaskQueue_6fc_;
-    void* var4 = var1->pBattleManager_718_;
+    void* gameResources = (void*)(int)((int)GetGameResources());
+    struct Struct_ov017_021c5b44* resourcesBase = (struct Struct_ov017_021c5b44*)((char*)gameResources + 0x3000);
+    int monsterIndex = -1;
+    void* queue = resourcesBase->pTaskQueue_6fc_;
+    void* battleManager = resourcesBase->pBattleManager_718_;
 
-    GameObject* var5 = FindFieldMonsterById_ov017_021a278c(var0, arg1);
-    if (var5 != 0) {
-        var2 = var5->obj3D_.unknown_4_;
+    GameObject* monster = FindFieldMonsterById_ov017_021a278c(gameResources, battleId);
+    if (monster != 0) {
+        monsterIndex = monster->obj3D_.unknown_4_;
     }
 
-    if (!IsNodeInQueue_02046b38((struct Queue_02046b38*)var3, (struct QueueNode_02046b38_2*)var4)) {
-        ResetBattleManager_ov017_021b6f18(var4);
+    if (!IsNodeInQueue_02046b38((struct Queue_02046b38*)queue, (struct QueueNode_02046b38_2*)battleManager)) {
+        ResetBattleManager_ov017_021b6f18(battleManager);
 
-        struct Struct_ov017_021c5b44_2 var6;
-        ResetBattleRequest_ov017_02196c08((unsigned char*)&var6);
+        struct Struct_ov017_021c5b44_2 request;
+        ResetBattleRequest_ov017_02196c08((unsigned char*)&request);
 
-        var6.unknown_0_ = 0;
-        var6.protagonistObjectIndex_1_ = arg0;
-        var6.battleId_4_ = arg1;
-        var6.monsterIndex_2_ = var2;
-        var6.scriptedBattleId_8_ = arg2;
-        var6.surpriseSide_f_ = arg3;
+        request.unknown_0_ = 0;
+        request.protagonistObjectIndex_1_ = protagonistObjectIndex;
+        request.battleId_4_ = battleId;
+        request.monsterIndex_2_ = monsterIndex;
+        request.scriptedBattleId_8_ = scriptedBattleId;
+        request.surpriseSide_f_ = surpriseSide;
 
-        SetTreasureMapBossFlags_ov017_021b6e70(&var6, var2);
+        SetTreasureMapBossFlags_ov017_021b6e70(&request, monsterIndex);
 
-        var6.timeOfDayIndex_12_ = arg4;
+        request.timeOfDayIndex_12_ = timeOfDayIndex;
 
-        ApplyBattleRequest_ov017_021b7104((unsigned char*)var4, &var6);
+        ApplyBattleRequest_ov017_021b7104((unsigned char*)battleManager, &request);
 
-        AppendToQueue_020469b4((struct Queue_0201bdac_2*)var3, (struct QueueNode_0201bdac*)var4);
+        AppendToQueue_020469b4((struct Queue_0201bdac_2*)queue, (struct QueueNode_0201bdac*)battleManager);
     }
 }

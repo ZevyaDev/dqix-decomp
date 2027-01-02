@@ -251,7 +251,7 @@ extern "C" ARM unsigned short ComputeCurrentKeys_ov016_0218d2bc(void) {
 
 // USA: PlayTwoScreenMovie_ov016_0218d2f4
 extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath, const char* bottomScreenPath, SafeAllocator* allocator, Struct_ov016_0218d2f4_2* entry,
-	Struct_ov016_0218d2f4 arg4) {
+	Struct_ov016_0218d2f4 playbackOptions) {
 	NitroVM bottomScreenMachine;
 	NitroVM topScreenMachine;
 	int i;
@@ -261,7 +261,7 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 	gPlayingTwoScreenMovieEntry_ov016_0219d154 = entry;
 	gTwoScreenMovieStartTime_ov016_0219d180 = 0;
 	data_ov016_0219d150 = entry->unknown_10_ < 0 ? 1 : 0;
-	data_ov016_0219cfb4 = arg4.skipMode_0_;
+	data_ov016_0219cfb4 = playbackOptions.skipMode_0_;
 	WriteBrightnessRegister_020c39a0((short*)0x400006c, -16);
 	WriteBrightnessRegister_020c39a0((short*)0x400106c, -16);
 #else
@@ -270,7 +270,7 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 	gPlayingTwoScreenMovieEntry_ov016_0219d154 = entry;
 	gTwoScreenMovieStartTime_ov016_0219d180 = 0;
 	data_ov016_0219d150 = entry->musicIndex_12_ < 0 ? 1 : 0;
-	data_ov016_0219d0c0 = arg4.skipMode_0_;
+	data_ov016_0219d0c0 = playbackOptions.skipMode_0_;
 	ClearSoundHandle_020bc078(&gTwoScreenMovieSequenceHandle_ov016_0219d14c);
 	if (gPlayingTwoScreenMovieEntry_ov016_0219d154->unknown_10_ == 0) {
 		RestoreInitialSoundHeapState_0203aa44(&gMusicManager_02109bf4);
@@ -483,7 +483,7 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 #if defined(jpn)
 					DrawOrSkipTwoScreenMovieFrame_ov016_0218d0d4(topScreenDecoder, bottomScreenDecoder);
 #else
-					DrawOrSkipTwoScreenMovieFrame_ov016_0218d0d4(topScreenDecoder, bottomScreenDecoder, arg4.subtitles_4_);
+					DrawOrSkipTwoScreenMovieFrame_ov016_0218d0d4(topScreenDecoder, bottomScreenDecoder, playbackOptions.subtitles_4_);
 #endif
 					isFrameSkipped = 0;
 				}
@@ -541,7 +541,7 @@ extern "C" ARM void PlayTwoScreenMovie_ov016_0218d2f4(const char* topScreenPath,
 #if defined(jpn)
 				DrawOrSkipTwoScreenMovieFrame_ov016_0218d0d4(topScreenDecoder, bottomScreenDecoder);
 #else
-				DrawOrSkipTwoScreenMovieFrame_ov016_0218d0d4(topScreenDecoder, bottomScreenDecoder, arg4.subtitles_4_);
+				DrawOrSkipTwoScreenMovieFrame_ov016_0218d0d4(topScreenDecoder, bottomScreenDecoder, playbackOptions.subtitles_4_);
 #endif
 			}
 		}

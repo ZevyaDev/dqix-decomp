@@ -11,10 +11,10 @@ struct Struct_ov017_021cbeec {
     unsigned short battleId_6_;
 };
 
-// USA: func_ov017_021cbeec
-extern "C" ARM void func_ov017_021cbeec(int arg0, Struct_ov017_021cbeec* arg1, GameState* arg2, unsigned char* arg3) {
-    unsigned int var0 = (unsigned int)arg2->GetPartyMemberByIndex(arg1->memberIndex_4_);
-    if (var0 != 0) {
-        SetPartyMemberBattleId_02053f7c((PartyMember_02053f7c_3*)var0, arg1->battleId_6_, 1);
+// USA: HandlePartyMemberBattleIdPacket_ov017_021cbeec
+extern "C" ARM void HandlePartyMemberBattleIdPacket_ov017_021cbeec(int senderIndex, Struct_ov017_021cbeec* packet, GameState* gameState, unsigned char* gameResources) {
+    unsigned int partyMember = (unsigned int)gameState->GetPartyMemberByIndex(packet->memberIndex_4_);
+    if (partyMember != 0) {
+        SetPartyMemberBattleId_02053f7c((PartyMember_02053f7c_3*)partyMember, packet->battleId_6_, 1);
     }
 }

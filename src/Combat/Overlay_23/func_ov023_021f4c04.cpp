@@ -286,8 +286,8 @@ extern "C" ARM void UpdatePartyWipeout_ov023_021f4c04(BattleScene_ov000_02160da0
 #endif
         ResetBattleCamera_ov000_0216d370(battleScene->unknown_c18_, 0, 0, 1);
 #if defined(jpn)
-        int var21 = *(int*)((char*)gameState->GetProtagonist() + 0x134);
-        sprintf(textBuffer, (const char*)FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 0x14), var21);
+        int protagonistName = *(int*)((char*)gameState->GetProtagonist() + 0x134);
+        sprintf(textBuffer, (const char*)FindStringInList_02072a68((StringList_02072a68_2*)battleScene->resultStringList_5904_, 0x14), protagonistName);
         StartMessage_0204500c(messageWindow, textBuffer, 1);
 #else
         gameState->GetProtagonist();

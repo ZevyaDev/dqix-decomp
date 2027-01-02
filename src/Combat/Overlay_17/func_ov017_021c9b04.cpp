@@ -2,7 +2,7 @@
 
 extern "C" int EndBattle_ov017_021c9954(int battleId, int arg1, int isFieldMonsterKept, int memberIndex);
 
-// USA: func_ov017_021c9b04
-extern "C" ARM int func_ov017_021c9b04(void* arg0, char* arg1) {
-    return EndBattle_ov017_021c9954(*(unsigned short*)(arg1 + 6), 0, 0, (int)arg0);
+// USA: HandleBattleEndPacket_ov017_021c9b04
+extern "C" ARM int HandleBattleEndPacket_ov017_021c9b04(void* senderIndex, char* packet) {
+    return EndBattle_ov017_021c9954(*(unsigned short*)(packet + 6), 0, 0, (int)senderIndex);
 }

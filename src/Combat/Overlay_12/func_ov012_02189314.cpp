@@ -106,7 +106,7 @@ extern "C" void func_ov023_021e6808(Struct_ov012_02189314* arg0, char* arg1);
 extern "C" void func_ov023_021e68d8(Struct_ov012_02189314* arg0, char* arg1);
 extern "C" char* FindStringInList_02072a68(StringList_02072a68_2* stringList, short stringId);
 extern "C" void RebuildProfilePage_ov012_0218adac(Struct_ov012_02189314* profileMenu, int isPageOpening, int previewSpeechStyle);
-extern "C" int HasBannedWord_ov012_02184d80(void* arg0, const char* arg1);
+extern "C" int HasBannedWord_ov012_02184d80(void* bannedWordChecker, const char* text);
 extern "C" void SetTextWindowVisible_0205def8(void* windowManager, int isVisible, int windowId);
 extern "C" void OpenProfileSettingsWindow_ov012_0218943c(Struct_ov012_02189314* arg0);
 extern "C" Struct_ov012_02189314_3* GetMessageWindow_020421a0();

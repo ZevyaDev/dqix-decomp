@@ -18,7 +18,7 @@ extern "C" void DrawPlayerInfoPanelGreetingCharacter_ov023_021e709c(void* textWi
 void CleanCacheRange(void const*, unsigned int);
 
 struct Struct_ov023_021ffa44 {
-    int unknown_0_;
+    int initGuard_0_;
     void (*pLoadProc_4_)(void*, void*, unsigned);
 };
 extern struct Struct_ov023_021ffa44 gCachedCharVRAMLoadProc_ov023_021ffa44;
@@ -59,10 +59,10 @@ extern "C" ARM void func_ov023_021e8270(char* arg0) {
     DrawPlayerInfoPanelGreetingCharacter_ov023_021e709c(var1, var8, var9);
     DrawPlayerInfoPanelGreetingCharacter_ov023_021e709c(var1, var8, var9 + 1);
 
-    if (!(gCachedCharVRAMLoadProc_ov023_021ffa44.unknown_0_ & 1)) {
+    if (!(gCachedCharVRAMLoadProc_ov023_021ffa44.initGuard_0_ & 1)) {
         struct Struct_ov023_021e8270* var10 = (struct Struct_ov023_021e8270*)((char*)var6 + 0x1c);
         gCachedCharVRAMLoadProc_ov023_021ffa44.pLoadProc_4_ = (void(*)(void*, void*, unsigned))((void*)GetCharVRAMLoadProc(var10->isSubScreen_0_0_, var10->bgIndex_0_4_));
-        gCachedCharVRAMLoadProc_ov023_021ffa44.unknown_0_ |= 1;
+        gCachedCharVRAMLoadProc_ov023_021ffa44.initGuard_0_ |= 1;
     }
     CleanInvalidateCacheRange((const void*)(var2), var4);
     gCachedCharVRAMLoadProc_ov023_021ffa44.pLoadProc_4_(var2, (void*)var3, var4);

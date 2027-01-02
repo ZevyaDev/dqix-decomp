@@ -88,20 +88,20 @@ extern "C" ARM int UpdateBattleEndLearnedSpellPhase_ov023_021f2368(unsigned char
             void* actionData = FindActionData_02079e2c((char*)actionTables, actionId);
             if (actionData != NULL) {
 #if defined(jpn)
-                GameObject* var10;
-                if ((var10 = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex)) != 0 && isInParty != 0) {
+                GameObject* partyMember;
+                if ((partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex)) != 0 && isInParty != 0) {
 #else
                 if (GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex) != 0 && isInParty != 0) {
 #endif
 
 #if defined(jpn)
-                    char* var11 = *(char**)((char*)var10 + 0x134);
-                    char var12[0x100];
-                    char* var13 = (char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(battleScene + Enum_ov023_021f2368_23284), 0xc);
-                    sprintf(var12, var13, var11, *(char**)actionData);
-                    char* var14 = (char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(battleScene + Enum_ov023_021f2368_23284), 0x22);
-                    strcat(var12, var14);
-                    StartMessage_0204500c(messageWindow, var12, 1);
+                    char* memberName = *(char**)((char*)partyMember + 0x134);
+                    char text[0x100];
+                    char* spellMessage = (char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(battleScene + Enum_ov023_021f2368_23284), 0xc);
+                    sprintf(text, spellMessage, memberName, *(char**)actionData);
+                    char* addTag = (char*)FindStringInList_02072a68((struct StringList_02072a68_2*)(battleScene + Enum_ov023_021f2368_23284), 0x22);
+                    strcat(text, addTag);
+                    StartMessage_0204500c(messageWindow, text, 1);
 
 #else
                     char noun[0xc];

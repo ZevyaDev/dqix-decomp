@@ -20,7 +20,7 @@ extern "C" void* FindPartyMemberDataByIndex_020108f0(void* gameState, int member
 extern "C" char* FindFreePartyMemberData_02010954(char* gameState);
 extern "C" void ResetSavedMenuSelections_02086380(unsigned char* memberData);
 extern "C" void BuildPartyMemberData_02082d6c(void* memberData, void* pattyMember);
-extern "C" void CreatePartyMemberObject_ov017_0218f064(void* gameResources, int memberIndex, int kind, int requestModelLoad, int arg4);
+extern "C" void CreatePartyMemberObject_ov017_0218f064(void* gameResources, int memberIndex, int kind, int requestModelLoad, int npcCompanionKind);
 extern "C" GameObject* GetCompanionByIndex_0200ff58(GameState* gameState, int index);
 extern "C" void RestorePattyMemberHeldItems_020875c4(Struct_02087574* party, int pattyMemberId, int memberIndex);
 extern "C" unsigned char GetProtagonistObjectIndex_020100a8(GameState* gameState);

@@ -89,7 +89,7 @@ static inline Struct_ov017_0218f064_8* inline_ov017_0218f064_2(GameResources* ar
 
 // USA: CreatePartyMemberObject_ov017_0218f064
 // JPN: func_ov017_0218fc44
-extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameResources, int memberIndex, int kind, int requestModelLoad, int arg4) {
+extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameResources, int memberIndex, int kind, int requestModelLoad, int npcCompanionKind) {
     GameState* gameState = GameState::GetInstance();
 #if !defined(jpn)
     Zone3D* zone;
@@ -103,44 +103,44 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
     func_0202ae18();
     int hasPartObjects = 1;
     SafeAllocator* allocator;
-    Struct_020545b8* var6;
+    Struct_020545b8* partyMemberSlot;
     if (kind == 0x4000) {
 #if defined(jpn)
-        var6 = var3->unknown_1b58_;
+        partyMemberSlot = var3->unknown_1b58_;
 #else
-        var6 = inline_ov017_0218f064(zone)->pPartyMemberSlot_b58_;
+        partyMemberSlot = inline_ov017_0218f064(zone)->pPartyMemberSlot_b58_;
 #endif
-        if (!var6) return;
-        SafeAllocator* var7 = gameResources->allocator_array_1a0;
-        SafeAllocator* var8 = &var7[3];
-        allocator = &var6->allocator_5d8_;
-        Struct_ov017_0218f064_8* var9 = inline_ov017_0218f064_2(gameResources);
-        var8->Reset();
-        Struct_ov017_0218f064_8* var10 = &var9[21];
-        ((TextureArena*)((TextureVRAMArea_0203d028*)var10))->Reset();
-        DestroyPartyMemberSlotAllocators_020545b8(var6);
-        InitPartyMemberSlotAllocators_020542b4(var6, var8, var10);
+        if (!partyMemberSlot) return;
+        SafeAllocator* allocators = gameResources->allocator_array_1a0;
+        SafeAllocator* npcSourceAllocator = &allocators[3];
+        allocator = &partyMemberSlot->allocator_5d8_;
+        Struct_ov017_0218f064_8* textureArenas = inline_ov017_0218f064_2(gameResources);
+        npcSourceAllocator->Reset();
+        Struct_ov017_0218f064_8* npcTextureArena = &textureArenas[21];
+        ((TextureArena*)((TextureVRAMArea_0203d028*)npcTextureArena))->Reset();
+        DestroyPartyMemberSlotAllocators_020545b8(partyMemberSlot);
+        InitPartyMemberSlotAllocators_020542b4(partyMemberSlot, npcSourceAllocator, npcTextureArena);
     } else {
         if (ShouldDeferPartyMemberChanges_ov017_021925e0()) {
             for (int i = 0; i < 4; ++i) {
                 if (((Struct_020545b8*)&gameResources->substruct_array_12c8[i])->unknown_0_ == memberIndex) return;
             }
         }
-        var6 = (Struct_020545b8*)FindFreePartyMemberSlot_ov017_021a11b4((Struct_ov017_0218f064_6*)gameResources);
-        if (!var6) return;
-        allocator = &var6->allocator_5d8_;
-        int var12 = var6->unknown_2_ + 1;
-        SafeAllocator* var13 = &gameResources->allocator_array_38[var12];
-        Struct_ov017_0218f064_8* var14 = &((Struct_ov017_0218f064_9*)gameResources)->textureArenas_2cc_[var12];
-        DestroyPartyMemberSlotAllocators_020545b8(var6);
-        if (kind == 4) InitNPCCompanionSlotAllocators_02054464(var6, var13, var14);
-        else InitPartyMemberSlotAllocators_020542b4(var6, var13, var14);
+        partyMemberSlot = (Struct_020545b8*)FindFreePartyMemberSlot_ov017_021a11b4((Struct_ov017_0218f064_6*)gameResources);
+        if (!partyMemberSlot) return;
+        allocator = &partyMemberSlot->allocator_5d8_;
+        int allocatorIndex = partyMemberSlot->unknown_2_ + 1;
+        SafeAllocator* sourceAllocator = &gameResources->allocator_array_38[allocatorIndex];
+        Struct_ov017_0218f064_8* textureArena = &((Struct_ov017_0218f064_9*)gameResources)->textureArenas_2cc_[allocatorIndex];
+        DestroyPartyMemberSlotAllocators_020545b8(partyMemberSlot);
+        if (kind == 4) InitNPCCompanionSlotAllocators_02054464(partyMemberSlot, sourceAllocator, textureArena);
+        else InitPartyMemberSlotAllocators_020542b4(partyMemberSlot, sourceAllocator, textureArena);
     }
-    Struct_ov017_0218f064* var15 = (Struct_ov017_0218f064*)gameResources;
-    if (var15->pWingsObject_4334_) { var15->pWingsObject_4334_->Destroy(); var15->pWingsObject_4334_ = 0; }
-    if (var15->pHaloObject_4338_) { var15->pHaloObject_4338_->Destroy(); var15->pHaloObject_4338_ = 0; }
-    if (var15->pMenuWingsObject_433c_) { var15->pMenuWingsObject_433c_->Destroy(); var15->pMenuWingsObject_433c_ = 0; }
-    if (var15->pMenuHaloObject_4340_) { var15->pMenuHaloObject_4340_->Destroy(); var15->pMenuHaloObject_4340_ = 0; }
+    Struct_ov017_0218f064* gameResourcesForWingsAndHalos = (Struct_ov017_0218f064*)gameResources;
+    if (gameResourcesForWingsAndHalos->pWingsObject_4334_) { gameResourcesForWingsAndHalos->pWingsObject_4334_->Destroy(); gameResourcesForWingsAndHalos->pWingsObject_4334_ = 0; }
+    if (gameResourcesForWingsAndHalos->pHaloObject_4338_) { gameResourcesForWingsAndHalos->pHaloObject_4338_->Destroy(); gameResourcesForWingsAndHalos->pHaloObject_4338_ = 0; }
+    if (gameResourcesForWingsAndHalos->pMenuWingsObject_433c_) { gameResourcesForWingsAndHalos->pMenuWingsObject_433c_->Destroy(); gameResourcesForWingsAndHalos->pMenuWingsObject_433c_ = 0; }
+    if (gameResourcesForWingsAndHalos->pMenuHaloObject_4340_) { gameResourcesForWingsAndHalos->pMenuHaloObject_4340_->Destroy(); gameResourcesForWingsAndHalos->pMenuHaloObject_4340_ = 0; }
     allocator->Reset();
     Struct_ov017_0218f064_5* partyMember = 0;
     if (kind == 0x800) {
@@ -164,8 +164,8 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
     }
     if (!partyMember) func_020c9be0();
     partyMember->obj3D_0_.unknown_4_ = (short)memberIndex;
-    partyMember->pModelMemory_154_ = var6;
-    var6->unknown_0_ = (short)memberIndex;
+    partyMember->pModelMemory_154_ = partyMemberSlot;
+    partyMemberSlot->unknown_0_ = (short)memberIndex;
     SetGameObjectByIndex_0200fd38(gameState, memberIndex, (GameObject*)partyMember);
     if (hasPartObjects) {
         Struct_ov017_0218f064_7* partObjects = (Struct_ov017_0218f064_7*)allocator->Allocate(0x764);
@@ -208,13 +208,13 @@ extern "C" ARM void CreatePartyMemberObject_ov017_0218f064(GameResources* gameRe
     SetMotion_02033b88((Struct_02010604*)partyMember, 0);
     if (kind == 0x4000) {
 #if defined(jpn)
-        char* var23 = var3->unknown_1b5c_;
+        char* partyMemberData = var3->unknown_1b5c_;
 #else
-        char* var23 = inline_ov017_0218f064(zone)->pPartyMemberData_b5c_;
+        char* partyMemberData = inline_ov017_0218f064(zone)->pPartyMemberData_b5c_;
 #endif
-        if (var23) AttachPartyMemberData_02053c4c((char*)partyMember, var23);
+        if (partyMemberData) AttachPartyMemberData_02053c4c((char*)partyMember, partyMemberData);
     } else AssignPartyMemberData_02053c74((char*)partyMember, memberIndex);
-    if (arg4 > 0) SetPartyMemberNPCCompanionKind_ov017_0218f57c(partyMember, arg4);
+    if (npcCompanionKind > 0) SetPartyMemberNPCCompanionKind_ov017_0218f57c(partyMember, npcCompanionKind);
     if (requestModelLoad) QueuePartyMemberModelLoad_ov017_0218f5a4(gameResources, memberIndex, 0, 0, 0);
 }
 
