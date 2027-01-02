@@ -7,16 +7,16 @@ extern float data_ov017_021d8424[8];
 
 // USA: func_ov017_021d7178
 extern "C" __declspec(initcode) ARM void __sinit_ov017_021d7178(void) {
-    float cumulativeDuration;
-    float duration;
-    float lastDuration;
+    float var0;
+    float var1;
+    float var2;
     data_ov017_021d8424[4] = gTimeOfDayDurations_ov017_021d7c2c[0] + (gTimeOfDayDurations_ov017_021d7c2c[1] + (gTimeOfDayDurations_ov017_021d7c2c[3] + gTimeOfDayDurations_ov017_021d7c2c[2]));
-    cumulativeDuration = data_ov017_021d8424[3] + gTimeOfDayDurations_ov017_021d7c2c[3];
-    duration = gTimeOfDayDurations_ov017_021d7c2c[2];
-    data_ov017_021d8424[2] = cumulativeDuration;
-    cumulativeDuration = cumulativeDuration + duration;
-    lastDuration = gTimeOfDayDurations_ov017_021d7c2c[1];
-    data_ov017_021d8424[1] = cumulativeDuration;
-    cumulativeDuration = cumulativeDuration + lastDuration;
-    data_ov017_021d8424[0] = cumulativeDuration;
+    var0 = data_ov017_021d8424[3] + gTimeOfDayDurations_ov017_021d7c2c[3];
+    var1 = gTimeOfDayDurations_ov017_021d7c2c[2];
+    data_ov017_021d8424[2] = var0;
+    var0 = var0 + var1;
+    var2 = gTimeOfDayDurations_ov017_021d7c2c[1];
+    data_ov017_021d8424[1] = var0;
+    var0 = var0 + var2;
+    data_ov017_021d8424[0] = var0;
 }
