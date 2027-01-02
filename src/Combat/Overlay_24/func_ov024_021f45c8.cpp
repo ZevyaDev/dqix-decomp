@@ -17,7 +17,7 @@ struct Struct_ov024_021f45c8 {
 	unsigned short monsterId_4_;
 	char unknown_6_[8];
 	unsigned char unknown_e_0_ : 4;
-	unsigned char unknown_e_4_ : 4;
+	unsigned char aliveEnemyCount_e_4_ : 4;
 	char unknown_f_[0x18 - 0xf];
 };
 struct Struct_ov024_021f45c8_2 { int pBattle_0_; };
@@ -33,37 +33,37 @@ struct Struct_ov024_021f45c8_4 {
 };
 extern struct Struct_ov024_021fea1c gInitialEnemyGroupIndexLists_ov024_021fea1c[];
 
-// USA: func_ov024_021f45c8
-extern "C" ARM int func_ov024_021f45c8(struct Struct_ov024_021f45c8_2* arg0, int arg1, struct Struct_ov024_021f45c8_4* arg2, int* arg3, short* arg4) {
-	GameObject* var0;
-	void* var1;
-	int var2;
-	int var3;
-	var0 = GetEnemyByID_ov000_021536f8(arg0->pBattle_0_, arg1);
-	if (!var0) return 0;
-	var1 = GetBattleScene_ov000_02160130();
-	if (!var1) return 0;
-	struct Struct_ov024_021f45c8* var4 = (struct Struct_ov024_021f45c8*)((char*)arg0->pBattle_0_ + 0x81b0);
-	if (!var4) return 0;
-	if (arg2->effectType_18_5_ == 0xc) {
-		struct Struct_ov024_021fea1c var5;
-		var5.unknown_0_[1] = gInitialEnemyGroupIndexLists_ov024_021fea1c[63].unknown_0_[1];
-		var5.unknown_0_[0] = gInitialEnemyGroupIndexLists_ov024_021fea1c[63].unknown_0_[0];
-		var2 = GetCalledMonsterIds_ov000_0215fb54(arg0->pBattle_0_, arg2->id_4_0_, &var5);
-		for (var3 = 0; var3 < var2; var3++) {
-			if (!FindEnemyModel_ov000_02162d88(var1, var5.unknown_0_[var3])) return 0;
-			if (((struct Struct_ov024_021f45c8_3*)var4)->enemyGroupCount_1_4_ >= 3) {
+// USA: SelectSelfForMonsterCall_ov024_021f45c8
+extern "C" ARM int SelectSelfForMonsterCall_ov024_021f45c8(struct Struct_ov024_021f45c8_2* targetSelector, int actorIndex, struct Struct_ov024_021f45c8_4* actionData, int* count, short* targetIndices) {
+	GameObject* actor;
+	void* battleScene;
+	int calledMonsterIdCount;
+	int i;
+	actor = GetEnemyByID_ov000_021536f8(targetSelector->pBattle_0_, actorIndex);
+	if (!actor) return 0;
+	battleScene = GetBattleScene_ov000_02160130();
+	if (!battleScene) return 0;
+	struct Struct_ov024_021f45c8* enemyGroups = (struct Struct_ov024_021f45c8*)((char*)targetSelector->pBattle_0_ + 0x81b0);
+	if (!enemyGroups) return 0;
+	if (actionData->effectType_18_5_ == 0xc) {
+		struct Struct_ov024_021fea1c calledMonsterIds;
+		calledMonsterIds.unknown_0_[1] = gInitialEnemyGroupIndexLists_ov024_021fea1c[63].unknown_0_[1];
+		calledMonsterIds.unknown_0_[0] = gInitialEnemyGroupIndexLists_ov024_021fea1c[63].unknown_0_[0];
+		calledMonsterIdCount = GetCalledMonsterIds_ov000_0215fb54(targetSelector->pBattle_0_, actionData->id_4_0_, &calledMonsterIds);
+		for (i = 0; i < calledMonsterIdCount; i++) {
+			if (!FindEnemyModel_ov000_02162d88(battleScene, calledMonsterIds.unknown_0_[i])) return 0;
+			if (((struct Struct_ov024_021f45c8_3*)enemyGroups)->enemyGroupCount_1_4_ >= 3) {
 				int var6 = 0;
-				int var7;
-				for (var7 = 0; var7 < var4->enemyGroupCount_1_4_; var7++) {
-					if (var4[var7].monsterId_4_ == var5.unknown_0_[var3]) {
+				int j;
+				for (j = 0; j < enemyGroups->enemyGroupCount_1_4_; j++) {
+					if (enemyGroups[j].monsterId_4_ == calledMonsterIds.unknown_0_[i]) {
 						var6 = 1;
 						break;
 					}
 				}
 				if (!var6) {
-					for (var7 = 0; var7 < var4->enemyGroupCount_1_4_; var7++) {
-						if (var4[var7].unknown_e_4_ == 0) {
+					for (j = 0; j < enemyGroups->enemyGroupCount_1_4_; j++) {
+						if (enemyGroups[j].aliveEnemyCount_e_4_ == 0) {
 							var6 = 1;
 							break;
 						}
@@ -73,10 +73,10 @@ extern "C" ARM int func_ov024_021f45c8(struct Struct_ov024_021f45c8_2* arg0, int
 			}
 		}
 	}
-	int var8 = 5;
-	if (var0->obj3D_.unknown_2_ == 0x10a) var8 = 8;
-	if (var8 <= var4->aliveEnemyCount_1_0_) return 0;
-	*arg3 = 1;
-	*arg4 = arg1;
+	int aliveEnemyLimit = 5;
+	if (actor->obj3D_.unknown_2_ == 0x10a) aliveEnemyLimit = 8;
+	if (aliveEnemyLimit <= enemyGroups->aliveEnemyCount_1_0_) return 0;
+	*count = 1;
+	*targetIndices = actorIndex;
 	return 1;
 }

@@ -220,8 +220,8 @@ inline void inline_02000c9c_4(GameState* arg0) {
 
 // USA: func_02000c9c
 extern "C" ARM void main() {
-    GameState* var0 = GameState::GetInstance();
-    char* var1 = (char*)GetParty_02010828(var0);
+    GameState* gameState = GameState::GetInstance();
+    char* party = (char*)GetParty_02010828(gameState);
     TurnOffMainDisplay_020c3898();
     DISPCNTSUB &= ~0x10000;
     InitSystem_02012c34();
@@ -242,75 +242,75 @@ extern "C" ARM void main() {
     UnloadOverlay_020a1bb4(&OVERLAY_29_ID);
     LoadOverlay_020a1940(&OVERLAY_32_ID);
     InitVRAMStaging_020dc034();
-    Struct_02000c9c_18* var2 = func_020daf90();
+    Struct_02000c9c_18* indicator = func_020daf90();
     InitLoadingIndicator_020dafd4();
-    LoadLoadingIndicatorGraphics_020db0f0(var2);
-    StartLoadingIndicatorAlarm_020db228(var2);
+    LoadLoadingIndicatorGraphics_020db0f0(indicator);
+    StartLoadingIndicatorAlarm_020db228(indicator);
     InitMusicManager_0209c174((MusicManager_02000c9c_16*)gMusicManager_02109bf4);
     OpenMusicArchive_0209c290(gMusicManager_02109bf4);
     InitSoundEffectManager_0205e88c((SoundEffectManager_02000c9c_17*)gSoundEffectManager_02108760);
     LoadSoundEffectSet_0205ea20(gSoundEffectManager_02108760, 100);
-    SafeAllocator var3;
-    var3.CreateTypeA(gStartupAllocatorMemory_02114ec4, STARTUP_ALLOCATOR_SIZE);
-    var3.Reset();
-    CreateMessageWindow_020421c4(&var3);
+    SafeAllocator allocator;
+    allocator.CreateTypeA(gStartupAllocatorMemory_02114ec4, STARTUP_ALLOCATOR_SIZE);
+    allocator.Reset();
+    CreateMessageWindow_020421c4(&allocator);
     InitEventDoneFlagBases_02071688();
-    char* var4 = GetCharacterPalettes_02099cac();
+    char* characterPalettes = GetCharacterPalettes_02099cac();
     if (*(int*)0x027ffc20 != 0) {
-        SetGameMode_0200fb94((char*)var0, 6);
-        SetTitleState_02012010(var0, 0);
+        SetGameMode_0200fb94((char*)gameState, 6);
+        SetTitleState_02012010(gameState, 0);
     }
     ClearSaveDataIfSignatureMissing_020ac910();
 
     for (;;) {
-        if (IsErrorScreenRequested_02011570((Struct_02000c9c_9*)var0)) {
-            ClearErrorScreenRequest_0201155c((Struct_02000c9c_11*)var0);
+        if (IsErrorScreenRequested_02011570((Struct_02000c9c_9*)gameState)) {
+            ClearErrorScreenRequest_0201155c((Struct_02000c9c_11*)gameState);
             RUNTITLE();
         }
-        if (GetTitleState_0201201c(var0) != 5) {
-            InitParty_0208660c(var1);
+        if (GetTitleState_0201201c(gameState) != 5) {
+            InitParty_0208660c(party);
         }
-        LoadCharacterPalettes_02099cb8(var4);
+        LoadCharacterPalettes_02099cb8(characterPalettes);
 
         bool var5 = false;
-        if (GetTitleState_0201201c(var0) != 5) {
-            inline_02000c9c_4(var0);
-            inline_02000c9c_4(var0);
-            if (GetGameMode_0200fb9c((char*)var0) != 6) {
+        if (GetTitleState_0201201c(gameState) != 5) {
+            inline_02000c9c_4(gameState);
+            inline_02000c9c_4(gameState);
+            if (GetGameMode_0200fb9c((char*)gameState) != 6) {
                 RUNOV20();
-            } else if (GetGameMode_0200fb9c((char*)var0) == 6) {
+            } else if (GetGameMode_0200fb9c((char*)gameState) == 6) {
                 RUNOV20();
-                if (*(unsigned char*)&var0->unk_6fc0[SCENE_SKIP_MEMBER_INDEX] == 0) {
-                    SetRequestedMovie_020115b4((Struct_02000c9c_13*)var0, 1);
+                if (*(unsigned char*)&gameState->unk_6fc0[SCENE_SKIP_MEMBER_INDEX] == 0) {
+                    SetRequestedMovie_020115b4((Struct_02000c9c_13*)gameState, 1);
                     LoadOverlay_020a1940(&OVERLAY_16_ID);
                     int var6 = 1;
                     while (var6) {
                         RUNOV16(var6);
                     }
                     UnloadOverlay_020a1bb4(&OVERLAY_16_ID);
-                    ClearRequestedMovie_020115c0((Struct_02000c9c_14*)var0);
+                    ClearRequestedMovie_020115c0((Struct_02000c9c_14*)gameState);
                 } else {
-                    *(unsigned char*)&var0->unk_6fc0[SCENE_SKIP_MEMBER_INDEX] = 0;
+                    *(unsigned char*)&gameState->unk_6fc0[SCENE_SKIP_MEMBER_INDEX] = 0;
                 }
             }
             var5 = true;
         }
 
-        switch (GetGameMode_0200fb9c((char*)var0)) {
+        switch (GetGameMode_0200fb9c((char*)gameState)) {
         case 2:
-            SetTitleState_02012010(var0, 0);
+            SetTitleState_02012010(gameState, 0);
             break;
         case 0:
             if (var5 != true) {
-                SetTitleState_02012010(var0, 0);
+                SetTitleState_02012010(gameState, 0);
             }
             break;
         case 7:
-            SetGameMode_0200fb94((char*)var0, 0);
+            SetGameMode_0200fb94((char*)gameState, 0);
             break;
         case 5:
-            if (GetTitleState_0201201c(var0) != 6) {
-                SetTitleState_02012010(var0, 0);
+            if (GetTitleState_0201201c(gameState) != 6) {
+                SetTitleState_02012010(gameState, 0);
             }
             break;
         }
@@ -318,23 +318,23 @@ extern "C" ARM void main() {
         bool var7 = true;
         while (var7) {
             var7 = false;
-            switch (GetGameMode_0200fb9c((char*)var0)) {
+            switch (GetGameMode_0200fb9c((char*)gameState)) {
             case 0:
             case 4:
             case 5:
             case 9:
                 RUNOV17();
-                if (GetRequestedMovie_020115a8((GameState_02000c9c_12*)var0)) {
-                    SetGameMode_0200fb94((char*)var0, 3);
+                if (GetRequestedMovie_020115a8((GameState_02000c9c_12*)gameState)) {
+                    SetGameMode_0200fb94((char*)gameState, 3);
                     var7 = true;
                 }
                 break;
             case 2:
                 RUNOV21();
-                if (((unsigned char*)var0)[MOVIE_RETURN_FLAG_OFFSET] != 0) {
+                if (((unsigned char*)gameState)[MOVIE_RETURN_FLAG_OFFSET] != 0) {
                     RUNOV17();
-                    if (GetRequestedMovie_020115a8((GameState_02000c9c_12*)var0)) {
-                        SetGameMode_0200fb94((char*)var0, 3);
+                    if (GetRequestedMovie_020115a8((GameState_02000c9c_12*)gameState)) {
+                        SetGameMode_0200fb94((char*)gameState, 3);
                         var7 = true;
                     }
                 }
@@ -349,8 +349,8 @@ extern "C" ARM void main() {
                     RUNOV16(var8);
                 }
                 UnloadOverlay_020a1bb4(&OVERLAY_16_ID);
-                if (GetRequestedMovie_020115a8((GameState_02000c9c_12*)var0)) {
-                    SetGameMode_0200fb94((char*)var0, 0);
+                if (GetRequestedMovie_020115a8((GameState_02000c9c_12*)gameState)) {
+                    SetGameMode_0200fb94((char*)gameState, 0);
                     var7 = true;
                 }
                 break;
@@ -367,7 +367,7 @@ extern "C" ARM void main() {
 #if defined(jpn)
                 func_ov031_0222708c(0, 0x10);
 #else
-                switch (func_0200fb08((Struct_02000c9c_8*)var0)) {
+                switch (func_0200fb08((Struct_02000c9c_8*)gameState)) {
                 case 1:
                     func_ov031_0222708c(1, 0);
                     break;
@@ -408,14 +408,14 @@ extern "C" ARM void main() {
                 BG0CNT &= ~0x40;
                 REG_POWCNT1 &= ~0x8000;
                 WaitForVBlank_020c9820();
-                SetGameMode_0200fb94((char*)var0, 6);
-                SetTitleState_02012010(var0, 1);
+                SetGameMode_0200fb94((char*)gameState, 6);
+                SetTitleState_02012010(gameState, 1);
                 var7 = false;
                 break;
             }
         }
-        if (IsErrorScreenRequested_02011570((Struct_02000c9c_9*)var0)) {
-            ClearErrorScreenRequest_0201155c((Struct_02000c9c_11*)var0);
+        if (IsErrorScreenRequested_02011570((Struct_02000c9c_9*)gameState)) {
+            ClearErrorScreenRequest_0201155c((Struct_02000c9c_11*)gameState);
             RUNTITLE();
         }
     }

@@ -2,7 +2,7 @@
 
 extern "C" int SelectPartyTargetsIfMostCanFallAsleep_ov024_021f0810(int, int, int, int, int);
 
-// USA: func_ov024_021f090c
-extern "C" ARM int func_ov024_021f090c(int arg0, int arg1, int arg2, int arg3, int arg4) {
-    return SelectPartyTargetsIfMostCanFallAsleep_ov024_021f0810(arg0, arg1, arg2, arg3, arg4);
+// USA: SelectPartyTargetsIfMostCanFallAsleep_ov024_021f090c
+extern "C" ARM int SelectPartyTargetsIfMostCanFallAsleep_ov024_021f090c(int targetSelector, int actorIndex, int actionData, int count, int targetIndices) {
+    return SelectPartyTargetsIfMostCanFallAsleep_ov024_021f0810(targetSelector, actorIndex, actionData, count, targetIndices);
 }

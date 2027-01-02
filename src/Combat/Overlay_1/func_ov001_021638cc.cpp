@@ -10,21 +10,21 @@ extern "C" void ClearSoundHandle_020bc078(int* handle);
 extern int gEventScriptSoundHandles_ov001_02165958[16];
 extern int gSoundEffectManager_02108760;
 
-// USA: func_ov001_021638cc
-extern "C" ARM int func_ov001_021638cc(Struct_ov001_021638cc* arg0, int arg1) {
-    int var0 = GetScriptValueAsInt_ov017_021d60f4(arg0);
-    if ((unsigned int)var0 >= 0x10) {
+// USA: RunStopSoundEffectScriptCommand_ov001_021638cc
+extern "C" ARM int RunStopSoundEffectScriptCommand_ov001_021638cc(Struct_ov001_021638cc* args, int argCount) {
+    int soundHandleIndex = GetScriptValueAsInt_ov017_021d60f4(args);
+    if ((unsigned int)soundHandleIndex >= 0x10) {
         return 0;
     }
-    int* var1 = &gEventScriptSoundHandles_ov001_02165958[var0];
-    if (*var1 == 0) {
+    int* soundHandle = &gEventScriptSoundHandles_ov001_02165958[soundHandleIndex];
+    if (*soundHandle == 0) {
         return 0;
     }
-    int var2 = 0;
-    if (arg1 >= 2) {
-        var2 = GetScriptValueAsInt_ov017_021d60f4((Struct_ov001_021638cc*)((char*)arg0 + 8));
+    int fadeDuration = 0;
+    if (argCount >= 2) {
+        fadeDuration = GetScriptValueAsInt_ov017_021d60f4((Struct_ov001_021638cc*)((char*)args + 8));
     }
-    StopSoundEffect_0205ebb4(&gSoundEffectManager_02108760, var1, var2);
-    ClearSoundHandle_020bc078(var1);
+    StopSoundEffect_0205ebb4(&gSoundEffectManager_02108760, soundHandle, fadeDuration);
+    ClearSoundHandle_020bc078(soundHandle);
     return 1;
 }

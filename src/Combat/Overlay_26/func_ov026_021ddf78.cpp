@@ -119,24 +119,24 @@ extern const char gSurpriseMessageCloseTag_ov026_jpn_021df639[];
 extern const char gEncounterMessageCloseTag_ov026_jpn_021df64a[];
 
 // JPN: StartBattleOpeningMessage_ov026_021dd8a8
-extern "C" ARM void StartBattleOpeningMessage_ov026_021dd8a8(Struct_ov026_021ddf78_5* arg0, Struct_ov026_021ddf78_6* arg1) {
-    char var0[0xc8];
-    char var1[0x28];
-    short var2[8];
-    unsigned short var3[3];
-    GameState* var4 = GameState::GetInstance();
-    Struct_ov026_021ddf78_7* var5 = GetMessageWindow_020421a0();
-    if (arg0->unknown_8e24_ != 0) {
+extern "C" ARM void StartBattleOpeningMessage_ov026_021dd8a8(Struct_ov026_021ddf78_5* battle, Struct_ov026_021ddf78_6* battleSetup) {
+    char message[0xc8];
+    char enemySideName[0x28];
+    short combatantIndices[8];
+    unsigned short groupMonsterIds[3];
+    GameState* gameState = GameState::GetInstance();
+    Struct_ov026_021ddf78_7* messageWindow = GetMessageWindow_020421a0();
+    if (battle->unknown_8e24_ != 0) {
         return;
     }
-    ClearMessageParams_02046380(var5);
-    Struct_ov026_021ddf78_4* var6 = &arg0->unknown_81b0_;
-    int var7 = 0;
-    Struct_ov026_021ddf78_2* var8 = var6->unknown_4_;
-    for (int var9 = 0; var9 < var6->unknown_1_4_; var8++, var9++) {
+    ClearMessageParams_02046380(messageWindow);
+    Struct_ov026_021ddf78_4* encounter = &battle->unknown_81b0_;
+    int enemyNameCount = 0;
+    Struct_ov026_021ddf78_2* enemyGroup = encounter->unknown_4_;
+    for (int groupIndex = 0; groupIndex < encounter->unknown_1_4_; enemyGroup++, groupIndex++) {
         int var10 = 0;
-        for (int var11 = 0; var11 < var7; var11++) {
-            if (var8->unknown_0_ == var3[var11] || var8->unknown_0_ == 0) {
+        for (int i = 0; i < enemyNameCount; i++) {
+            if (enemyGroup->unknown_0_ == groupMonsterIds[i] || enemyGroup->unknown_0_ == 0) {
                 var10 = 1;
                 break;
             }
@@ -144,117 +144,117 @@ extern "C" ARM void StartBattleOpeningMessage_ov026_021dd8a8(Struct_ov026_021ddf
         if (var10) {
             continue;
         }
-        var3[var7] = var8->unknown_0_;
-        for (int var12 = 0; var12 < var8->unknown_a_0_; var12++) {
-            Struct_ov026_021ddf78_8* var13 = GetEnemyByIndex_0200fea4(var4, var8->unknown_2_[var12] + 0xc0);
-            if (var13 == 0 || IsDead_02010088((Struct_02010088*)var13) || HasLeftBattle_ov026_021dd3c4((Struct_ov026_021d8ba0_10*)var13)) {
+        groupMonsterIds[enemyNameCount] = enemyGroup->unknown_0_;
+        for (int j = 0; j < enemyGroup->unknown_a_0_; j++) {
+            Struct_ov026_021ddf78_8* enemy = GetEnemyByIndex_0200fea4(gameState, enemyGroup->unknown_2_[j] + 0xc0);
+            if (enemy == 0 || IsDead_02010088((Struct_02010088*)enemy) || HasLeftBattle_ov026_021dd3c4((Struct_ov026_021d8ba0_10*)enemy)) {
                 continue;
             }
-            if (var13->unknown_148_ == 0) {
+            if (enemy->unknown_148_ == 0) {
                 continue;
             }
-            SetMessageString_02046574(var5, var7, var13->unknown_148_ + 0x2c);
-            var7++;
+            SetMessageString_02046574(messageWindow, enemyNameCount, enemy->unknown_148_ + 0x2c);
+            enemyNameCount++;
             break;
         }
     }
 
-    GameResources* var14 = GetGameResources();
+    GameResources* gameResources = GetGameResources();
     void* var15 = 0;
-    Struct_ov026_021ddf78_9* var16 = 0;
-    int var18 = -1;
-    if (var14 != 0) {
-        var15 = var14->unknown_ptr_3718;
+    Struct_ov026_021ddf78_9* currentSetup = 0;
+    int scriptedBattleId = -1;
+    if (gameResources != 0) {
+        var15 = gameResources->unknown_ptr_3718;
     }
     if (var15 != 0) {
-        var16 = func_ov017_021b8478(var15);
+        currentSetup = func_ov017_021b8478(var15);
     }
-    if (var16 != 0) {
-        var18 = var16->unknown_c_;
+    if (currentSetup != 0) {
+        scriptedBattleId = currentSetup->unknown_c_;
     }
 
-    switch (var7) {
+    switch (enemyNameCount) {
     case 1:
-        strcpy(var0, data_ov026_021df56b);
+        strcpy(message, data_ov026_021df56b);
         break;
     case 2:
-        strcpy(var0, data_ov026_021df587);
+        strcpy(message, data_ov026_021df587);
         break;
     default:
-        if (var18 == 0x36 || var18 == 0x43 || var18 == 0x50) {
-            strcpy(var0, data_ov026_021df5bc);
+        if (scriptedBattleId == 0x36 || scriptedBattleId == 0x43 || scriptedBattleId == 0x50) {
+            strcpy(message, data_ov026_021df5bc);
         } else {
-            strcpy(var0, data_ov026_021df5db);
+            strcpy(message, data_ov026_021df5db);
         }
         break;
     }
 
-    __clear(var1, 0x28);
-    Struct_ov026_021ddf78_4* var19 = &arg0->unknown_81b0_;
-    int var20 = func_02070094();
-    if (var19->unknown_1_6_ == 1) {
-        int var22 = 0;
-        Struct_ov026_021ddf78_3* var21 = var19->unknown_4c_;
-        for (; var22 < 4; var21++, var22++) {
-            const char** var23 = FindMonsterData_0206f4f0(var20, var21->unknown_2_);
-            if (var23 != 0) {
-                if (CollectAllEnemyCombatantIndices_ov000_0215ec1c(arg0, var2, 8, 0) <= 1) {
-                    strcpy(var1, *var23);
+    __clear(enemySideName, 0x28);
+    Struct_ov026_021ddf78_4* encounterForName = &battle->unknown_81b0_;
+    int monsterTable = func_02070094();
+    if (encounterForName->unknown_1_6_ == 1) {
+        int i = 0;
+        Struct_ov026_021ddf78_3* monsterKind = encounterForName->unknown_4c_;
+        for (; i < 4; monsterKind++, i++) {
+            const char** monsterData = FindMonsterData_0206f4f0(monsterTable, monsterKind->unknown_2_);
+            if (monsterData != 0) {
+                if (CollectAllEnemyCombatantIndices_ov000_0215ec1c(battle, combatantIndices, 8, 0) <= 1) {
+                    strcpy(enemySideName, *monsterData);
                 } else {
-                    sprintf(var1, data_ov026_021df5fa, *var23);
+                    sprintf(enemySideName, data_ov026_021df5fa, *monsterData);
                 }
                 break;
             }
         }
     } else {
-        GameResources* var24 = GetGameResources();
-        Struct_ov026_021ddf78_9* var26;
-        void* var25;
-        var25 = 0;
-        var26 = 0;
-        int var28 = -1;
-        if (var24 != 0) {
-            var25 = var24->unknown_ptr_3718;
+        GameResources* gameResourcesForName = GetGameResources();
+        Struct_ov026_021ddf78_9* currentSetupForName;
+        void* battleManagerForName;
+        battleManagerForName = 0;
+        currentSetupForName = 0;
+        int scriptedBattleIdForName = -1;
+        if (gameResourcesForName != 0) {
+            battleManagerForName = gameResourcesForName->unknown_ptr_3718;
         }
-        if (var25 != 0) {
-            var26 = func_ov017_021b8478(var25);
+        if (battleManagerForName != 0) {
+            currentSetupForName = func_ov017_021b8478(battleManagerForName);
         }
-        if (var26 != 0) {
-            var28 = var26->unknown_c_;
+        if (currentSetupForName != 0) {
+            scriptedBattleIdForName = currentSetupForName->unknown_c_;
         }
-        if (var28 == 0x36 || var28 == 0x43 || var28 == 0x50) {
-            strcpy(var1, data_ov026_021df601);
+        if (scriptedBattleIdForName == 0x36 || scriptedBattleIdForName == 0x43 || scriptedBattleIdForName == 0x50) {
+            strcpy(enemySideName, data_ov026_021df601);
         } else {
-            strcpy(var1, data_ov026_021df60e);
+            strcpy(enemySideName, data_ov026_021df60e);
         }
     }
 
-    if (arg0->unknown_8e49_ == 1) {
-        strcat(var0, data_ov026_021df61b);
-        strcat(var0, var1);
-        Struct_ov026_021ddf78_11* var29 = (Struct_ov026_021ddf78_11*)GetBattleUI_ov000_02160f08(func_ov017_021b8468(var15));
-        unsigned char var30 = arg1->unknown_8_ % 2;
-        if (var29 != 0) {
-            var29->unknown_955_ = var30;
+    if (battle->unknown_8e49_ == 1) {
+        strcat(message, data_ov026_021df61b);
+        strcat(message, enemySideName);
+        Struct_ov026_021ddf78_11* surpriseBattleUI = (Struct_ov026_021ddf78_11*)GetBattleUI_ov000_02160f08(func_ov017_021b8468(var15));
+        unsigned char var30 = battleSetup->unknown_8_ % 2;
+        if (surpriseBattleUI != 0) {
+            surpriseBattleUI->unknown_955_ = var30;
         }
-        strcat(var0, _ZZ23inline_ov026_021d8ba0_2vE1s.unknown_24_[var30]);
-    } else if (arg0->unknown_8e49_ == 2) {
-        strcat(var0, data_ov026_021df62e);
-        strcat(var0, var1);
-        strcat(var0, _ZZ23inline_ov026_021d8ba0_2vE1s.unknown_1c_[arg1->unknown_8_ % 2]);
+        strcat(message, _ZZ23inline_ov026_021d8ba0_2vE1s.unknown_24_[var30]);
+    } else if (battle->unknown_8e49_ == 2) {
+        strcat(message, data_ov026_021df62e);
+        strcat(message, enemySideName);
+        strcat(message, _ZZ23inline_ov026_021d8ba0_2vE1s.unknown_1c_[battleSetup->unknown_8_ % 2]);
     }
-    if (arg0->unknown_8e49_ != 0) {
-        strcat(var0, gSurpriseMessageCloseTag_ov026_jpn_021df639);
+    if (battle->unknown_8e49_ != 0) {
+        strcat(message, gSurpriseMessageCloseTag_ov026_jpn_021df639);
     } else {
-        strcat(var0, gEncounterMessageCloseTag_ov026_jpn_021df64a);
+        strcat(message, gEncounterMessageCloseTag_ov026_jpn_021df64a);
     }
-    StartMessage_0204500c(var5, var0, 0);
-    var5->unknown_17e1_ = 0;
-    var5->unknown_1730_ = 0xc;
-    var5->unknown_1734_ = 0x12;
-    SetMessageWindowRect_02042b98(var5, 0xc, 0x80, 0x100, 0x40);
-    var5->unknown_17e2_ = 0;
-    var5->unknown_1789_ |= 2;
-    var5->unknown_868_ = 1;
+    StartMessage_0204500c(messageWindow, message, 0);
+    messageWindow->unknown_17e1_ = 0;
+    messageWindow->unknown_1730_ = 0xc;
+    messageWindow->unknown_1734_ = 0x12;
+    SetMessageWindowRect_02042b98(messageWindow, 0xc, 0x80, 0x100, 0x40);
+    messageWindow->unknown_17e2_ = 0;
+    messageWindow->unknown_1789_ |= 2;
+    messageWindow->unknown_868_ = 1;
 }
 #endif
