@@ -9,37 +9,37 @@ struct Struct_ov017_021ca918 {
     char unknown_0_[4];
     unsigned short fieldMonsterId_4_;
     unsigned short combatantIndex_6_;
-    unsigned char unknown_8_[4];
+    unsigned char buffStages_8_[4];
     short enthrallerIndex_c_;
     short whippingBoyTargetIndex_e_;
     short whippingBoyUserIndex_10_;
     short rageTargetIndex_12_;
 };
 
-// USA: func_ov017_021ca918
-extern "C" ARM void func_ov017_021ca918(int arg0, struct Struct_ov017_021ca918* arg1, GameState* arg2, unsigned char* arg3) {
+// USA: HandleEnemyBuffStagesAndTargetsPacket_ov017_021ca918
+extern "C" ARM void HandleEnemyBuffStagesAndTargetsPacket_ov017_021ca918(int senderIndex, struct Struct_ov017_021ca918* packet, GameState* gameState, unsigned char* gameResources) {
 #if defined(jpn)
  enum {Enum_ov017_021ca918_1816=0x508};
 #else
  enum {Enum_ov017_021ca918_1816=0x718};
 #endif
-    void* var0 = *(void**)(arg3 + 0x3000 + Enum_ov017_021ca918_1816);
-    void* var1 = GetBattle_ov017_021b8470(var0);
-    if (var1 == NULL) return;
-    unsigned char* var2 = *(unsigned char**)((char*)var1 + 0x8000 + 0xe18);
-    if (var2 == NULL) return;
+    void* battleManager = *(void**)(gameResources + 0x3000 + Enum_ov017_021ca918_1816);
+    void* battle = GetBattle_ov017_021b8470(battleManager);
+    if (battle == NULL) return;
+    unsigned char* battleSetup = *(unsigned char**)((char*)battle + 0x8000 + 0xe18);
+    if (battleSetup == NULL) return;
 
-    if (*(signed char*)(var2 + 0x2a) == GetProtagonistObjectIndex_020100a8(arg2)) return;
-    if (*(unsigned short*)(var2 + 8) != arg1->fieldMonsterId_4_) return;
+    if (*(signed char*)(battleSetup + 0x2a) == GetProtagonistObjectIndex_020100a8(gameState)) return;
+    if (*(unsigned short*)(battleSetup + 8) != packet->fieldMonsterId_4_) return;
 
-    int var3 = arg1->combatantIndex_6_ - 0xc0;
-    if (var3 < 0) return;
-    if (var3 >= 8) return;
+    int enemySlot = packet->combatantIndex_6_ - 0xc0;
+    if (enemySlot < 0) return;
+    if (enemySlot >= 8) return;
 
-    unsigned char* var4 = var2 + 0x158 + var3 * 0xa4;
-    memcpy(var4 + 0x58, arg1->unknown_8_, 4);
-    *(short*)(var4 + 0x28) = arg1->enthrallerIndex_c_;
-    *(short*)(var4 + 0x2a) = arg1->whippingBoyTargetIndex_e_;
-    *(short*)(var4 + 0x2c) = arg1->whippingBoyUserIndex_10_;
-    *(short*)(var4 + 0x2e) = arg1->rageTargetIndex_12_;
+    unsigned char* currentStats = battleSetup + 0x158 + enemySlot * 0xa4;
+    memcpy(currentStats + 0x58, packet->buffStages_8_, 4);
+    *(short*)(currentStats + 0x28) = packet->enthrallerIndex_c_;
+    *(short*)(currentStats + 0x2a) = packet->whippingBoyTargetIndex_e_;
+    *(short*)(currentStats + 0x2c) = packet->whippingBoyUserIndex_10_;
+    *(short*)(currentStats + 0x2e) = packet->rageTargetIndex_12_;
 }

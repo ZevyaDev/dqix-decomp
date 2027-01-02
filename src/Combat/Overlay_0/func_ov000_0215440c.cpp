@@ -2,7 +2,7 @@
 #include "Resource/ActionDataTables.h"
 #include "std_library_functions.h"
 struct Struct_ov000_021537b8_5 { char unknown_0_[0x2e]; short unknown_2e_; };
-struct GameObject { char unknown_0_[0x138]; Struct_ov000_021537b8_5* unknown_138_; char unknown_13c_[0x17c - 0x13c]; unsigned char unknown_17c_; char unknown_17d_[2]; unsigned char unknown_17f_; unsigned char unknown_180_; };
+struct GameObject { char unknown_0_[0x138]; Struct_ov000_021537b8_5* unknown_138_; char unknown_13c_[0x17c - 0x13c]; unsigned char unknown_17c_; char unknown_17d_[2]; unsigned char hasNewRageTarget_17f_; unsigned char unknown_180_; };
 class GameState {public: static GameState* GetInstance();GameObject* GetCombatantByIndex(int);};
 struct Struct_02010088;extern "C" int IsDead_02010088(Struct_02010088*);
 extern "C" int HasLeftBattle_ov000_02153c0c(GameObject*);
@@ -37,7 +37,7 @@ extern "C" ARM int CollectPlannedEnemyActionTargets_ov000_0215440c(Random* battl
  GameObject* actor=inline_ov000_0215440c_2(inline_ov000_0215440c(plannedAction->unknown_10_));if(!actor)return count;
  int isPlanIgnored=0;
  if(GetEnemyActionChoiceTiming_ov000_02159d94(battle, inline_ov000_0215440c(plannedAction->unknown_10_))!=2){
-  if(actor->unknown_17f_){
+  if(actor->hasNewRageTarget_17f_){
    if((actionData->targetScope_17_4_==2||actionData->targetScope_17_4_==5)&&actionData->unknown_9_0_==1){
     GameObject* rageTarget=inline_ov000_021537b8_2(inline_ov000_0215440c(actor->unknown_138_));
     if(rageTarget&&!IsDead_02010088((Struct_02010088*)rageTarget)&&!HasLeftBattle_ov000_02153c0c(rageTarget)){targetIndices[0]=inline_ov000_0215440c(actor->unknown_138_);count++;isPlanIgnored=1;}

@@ -49,58 +49,58 @@ struct Struct_ov017_021c68e8_2 {
     short itemId_8_;
     unsigned short actionId_a_;
     signed char targetMemberIndex_c_;
-    unsigned char unknown_d_;
-    unsigned char unknown_e_;
-    unsigned char unknown_f_;
-    unsigned char unknown_10_;
-    unsigned char unknown_11_0_ : 1;
-    unsigned char unknown_11_1_ : 1;
+    unsigned char windowId_d_;
+    unsigned char commandType_e_;
+    unsigned char enemyTargetGroupIndex_f_;
+    unsigned char enemyTargetCombatantIndex_10_;
+    unsigned char isInputDone_11_0_ : 1;
+    unsigned char isCommandLocked_11_1_ : 1;
     unsigned char senderIndex_11_2_ : 6;
     signed char recipientIndex_12_;
 };
 
-// USA: func_ov017_021c68e8
-extern "C" ARM void func_ov017_021c68e8(int arg0, Struct_ov017_021c68e8_2* arg1, GameState* arg2, unsigned char* arg3, struct LocalWireless_0202c1a4* arg4) {
+// USA: HandlePartyMemberCommandPacket_ov017_021c68e8
+extern "C" ARM void HandlePartyMemberCommandPacket_ov017_021c68e8(int senderIndex, Struct_ov017_021c68e8_2* packet, GameState* gameState, unsigned char* gameResources, struct LocalWireless_0202c1a4* wireless) {
 #if defined(jpn)
-    void* var0 = *(void**)(arg3 + 0x3000 + 0x508);
+    void* battleManager = *(void**)(gameResources + 0x3000 + 0x508);
 #else
-    void* var0 = *(void**)(arg3 + 0x3000 + 0x718);
+    void* battleManager = *(void**)(gameResources + 0x3000 + 0x718);
 #endif
-    Struct_ov017_021c68e8* var1 = (Struct_ov017_021c68e8*)func_ov017_021b8478(var0);
-    if (!var1) return;
-    void* var2 = func_ov017_021b8468(var0);
-    if (!var2) return;
-    void* var3 = GetBattle_ov017_021b8470(var0);
-    if (!var3) return;
-    if (var1->fieldMonsterId_8_ != arg1->fieldMonsterId_4_) return;
+    Struct_ov017_021c68e8* battleSetup = (Struct_ov017_021c68e8*)func_ov017_021b8478(battleManager);
+    if (!battleSetup) return;
+    void* battleScene = func_ov017_021b8468(battleManager);
+    if (!battleScene) return;
+    void* battle = GetBattle_ov017_021b8470(battleManager);
+    if (!battle) return;
+    if (battleSetup->fieldMonsterId_8_ != packet->fieldMonsterId_4_) return;
 
-    if (arg1->recipientIndex_12_ > -1 && arg1->recipientIndex_12_ != GetOwnProtagonistObjectIndex_0202c1a4(arg4)) {
-        if (arg1->unknown_11_1_) {
-            SetMemberCommandLocked_ov000_02162b70(var2, (signed char)arg1->memberIndex_6_, 1);
+    if (packet->recipientIndex_12_ > -1 && packet->recipientIndex_12_ != GetOwnProtagonistObjectIndex_0202c1a4(wireless)) {
+        if (packet->isCommandLocked_11_1_) {
+            SetMemberCommandLocked_ov000_02162b70(battleScene, (signed char)packet->memberIndex_6_, 1);
         }
         return;
     }
 
-    struct Struct_ov000_02162aac var4;
+    struct Struct_ov000_02162aac command;
     int var5 = 1;
-    var4.windowId_0_ = arg1->unknown_d_;
-    var4.commandType_1_ = arg1->unknown_e_;
-    var4.enemyTargetGroupIndex_2_ = arg1->unknown_f_;
-    var4.enemyTargetCombatantIndex_3_ = arg1->unknown_10_;
-    var4.itemId_6_ = arg1->itemId_8_;
-    var4.targetMemberIndex_4_ = arg1->targetMemberIndex_c_;
-    var4.actionId_8_ = arg1->actionId_a_;
+    command.windowId_0_ = packet->windowId_d_;
+    command.commandType_1_ = packet->commandType_e_;
+    command.enemyTargetGroupIndex_2_ = packet->enemyTargetGroupIndex_f_;
+    command.enemyTargetCombatantIndex_3_ = packet->enemyTargetCombatantIndex_10_;
+    command.itemId_6_ = packet->itemId_8_;
+    command.targetMemberIndex_4_ = packet->targetMemberIndex_c_;
+    command.actionId_8_ = packet->actionId_a_;
 
-    if (var4.commandType_1_ != 6 && var4.windowId_0_ != 0xd) {
-        if (GetCompanionByIndex_0200ff58(arg2, arg1->memberIndex_6_) != NULL) {
-            GameObject* var6 = GetPartyMemberBaseByIndex_0200ff1c(arg2, arg1->memberIndex_6_);
-            if (var6 != NULL) {
-                int var7 = func_02053c6c((unsigned char*)var6);
-                if (var7 != 0) {
+    if (command.commandType_1_ != 6 && command.windowId_0_ != 0xd) {
+        if (GetCompanionByIndex_0200ff58(gameState, packet->memberIndex_6_) != NULL) {
+            GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, packet->memberIndex_6_);
+            if (partyMember != NULL) {
+                int memberData = func_02053c6c((unsigned char*)partyMember);
+                if (memberData != 0) {
 #if defined(jpn)
-                    var5 = (signed char)*(int*)(var7 + 0x8b4) == 5;
+                    var5 = (signed char)*(int*)(memberData + 0x8b4) == 5;
 #else
-                    var5 = (signed char)*(int*)(var7 + 0x94c) == 5;
+                    var5 = (signed char)*(int*)(memberData + 0x94c) == 5;
 #endif
                 }
             }
@@ -108,10 +108,10 @@ extern "C" ARM void func_ov017_021c68e8(int arg0, Struct_ov017_021c68e8_2* arg1,
     }
 
     if (var5) {
-        ApplyMemberCommandToPanel_ov000_02162aac(var2, arg1->memberIndex_6_, &var4);
+        ApplyMemberCommandToPanel_ov000_02162aac(battleScene, packet->memberIndex_6_, &command);
     }
-    SetMemberInputDone_ov000_02162c90((char*)var2, (signed char)arg1->senderIndex_11_2_, arg1->unknown_11_0_ ? 1 : 0);
-    if (arg1->unknown_11_1_) {
-        SetMemberCommandLocked_ov000_02162b70(var2, (signed char)arg1->memberIndex_6_, 1);
+    SetMemberInputDone_ov000_02162c90((char*)battleScene, (signed char)packet->senderIndex_11_2_, packet->isInputDone_11_0_ ? 1 : 0);
+    if (packet->isCommandLocked_11_1_) {
+        SetMemberCommandLocked_ov000_02162b70(battleScene, (signed char)packet->memberIndex_6_, 1);
     }
 }

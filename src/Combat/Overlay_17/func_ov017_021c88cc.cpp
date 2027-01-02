@@ -26,25 +26,25 @@ struct Struct_ov017_021c88cc_2 {
 	unsigned short fieldMonsterId_12_;
 };
 
-// USA: func_ov017_021c88cc
-extern "C" ARM void func_ov017_021c88cc(int arg0, Struct_ov017_021c88cc_2* arg1, GameState* arg2, unsigned char* arg3) {
+// USA: HandleCombatantCellPositionPacket_ov017_021c88cc
+extern "C" ARM void HandleCombatantCellPositionPacket_ov017_021c88cc(int senderIndex, Struct_ov017_021c88cc_2* packet, GameState* gameState, unsigned char* gameResources) {
 #if defined(jpn)
  enum {Enum_ov017_021c88cc_1816=0x508};
 #else
  enum {Enum_ov017_021c88cc_1816=0x718};
 #endif
-	unsigned char* var0 = arg3 + 0x3000;
-	void* var1 = *(void**)(var0 + Enum_ov017_021c88cc_1816);
-	Struct_ov017_021c88cc* var2 = (Struct_ov017_021c88cc*)func_ov017_021b8478(var1);
-	if (!var2) return;
-	if (!func_ov017_021b8468(var1)) return;
-	if (!GetBattle_ov017_021b8470(var1)) return;
-	if (var2->fieldMonsterId_8_ != arg1->fieldMonsterId_12_) return;
-	GameObject* var3 = arg2->GetCombatantByIndex(arg1->combatantIndex_10_);
-	if (!var3) return;
-	int* var4 = *(int**)((unsigned char*)var3 + 0x13c);
-	if (!var4) return;
-	*(Vector3i*)((int*)((unsigned char*)var4 + 0x10)) = *(Vector3i const*)arg1->cellPosition_4_;
+	unsigned char* resourcesBase = gameResources + 0x3000;
+	void* battleManager = *(void**)(resourcesBase + Enum_ov017_021c88cc_1816);
+	Struct_ov017_021c88cc* battleSetup = (Struct_ov017_021c88cc*)func_ov017_021b8478(battleManager);
+	if (!battleSetup) return;
+	if (!func_ov017_021b8468(battleManager)) return;
+	if (!GetBattle_ov017_021b8470(battleManager)) return;
+	if (battleSetup->fieldMonsterId_8_ != packet->fieldMonsterId_12_) return;
+	GameObject* combatant = gameState->GetCombatantByIndex(packet->combatantIndex_10_);
+	if (!combatant) return;
+	int* battleState = *(int**)((unsigned char*)combatant + 0x13c);
+	if (!battleState) return;
+	*(Vector3i*)((int*)((unsigned char*)battleState + 0x10)) = *(Vector3i const*)packet->cellPosition_4_;
 }
 
 void force_emission_of_vector3_copy_assignment_operator(Vector3fix* a)

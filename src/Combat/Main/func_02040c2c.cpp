@@ -23,9 +23,9 @@ struct Struct_02040c2c_3 {
     Object3D obj3D_0_;
     unsigned short flags_ac_;
     char unknown_ae_[0xc0 - 0xae];
-    unsigned int unknown_c0_;
+    unsigned int idleTime_c0_;
 
-    unsigned int inline_02040c2c_2() { return unknown_c0_; }
+    unsigned int inline_02040c2c_2() { return idleTime_c0_; }
 };
 
 struct Struct_02040c2c_2 {

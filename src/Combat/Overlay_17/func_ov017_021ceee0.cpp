@@ -32,43 +32,43 @@ struct Struct_ov017_021ceee0 {
     unsigned char unknown_13_;
 };
 
-// USA: func_ov017_021ceee0
-extern "C" ARM void func_ov017_021ceee0(void* arg0, struct Struct_ov017_021ceee0* arg1, GameState* arg2, char* arg3) {
-    GameObject* var0;
-    struct QueueNode_02015438** var1 = *(struct QueueNode_02015438***)(arg3 + 0x3000 + Enum_ov017_021ceee0_1788);
-    var0 = arg2->GetMaybeWanderingMonsterByIndex(arg1->objectIndex_12_);
-    if (IsInParty_02086ef0((struct Party_02048150*)GetParty_02010828(arg2), arg1->objectIndex_12_)) {
+// USA: HandleObjectPositionPacket_ov017_021ceee0
+extern "C" ARM void HandleObjectPositionPacket_ov017_021ceee0(void* senderIndex, struct Struct_ov017_021ceee0* packet, GameState* gameState, char* gameResources) {
+    GameObject* object;
+    struct QueueNode_02015438** queue = *(struct QueueNode_02015438***)(gameResources + 0x3000 + Enum_ov017_021ceee0_1788);
+    object = gameState->GetMaybeWanderingMonsterByIndex(packet->objectIndex_12_);
+    if (IsInParty_02086ef0((struct Party_02048150*)GetParty_02010828(gameState), packet->objectIndex_12_)) {
         return;
     }
-    if (!var0) {
+    if (!object) {
         return;
     }
-    if (GetQueueHeadType_02046b24(var1) == 0xa) {
-        int var2 = arg1->objectIndex_12_ <= 3;
+    if (GetQueueHeadType_02046b24(queue) == 0xa) {
+        int var2 = packet->objectIndex_12_ <= 3;
         if (!var2) {
             return;
         }
-        if (!(var0->obj3D_.unknown_0_ & 0x80)) {
+        if (!(object->obj3D_.unknown_0_ & 0x80)) {
             return;
         }
-        GameObject* var3 = GetPartyMemberBaseByIndex_0200ff1c(arg2, arg1->objectIndex_12_);
-        if (!var3) {
+        GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, packet->objectIndex_12_);
+        if (!partyMember) {
             return;
         }
-        int var4[3];
-        __clear(var4, 0xc);
-        var4[1] = arg1->facing_10_;
-        *(Vector3i*)((int*)((char*)var3 + Enum_ov017_021ceee0_352)) = *(Vector3i const*)arg1->position_4_;
-        *(Vector3i*)((int*)((char*)var3 + Enum_ov017_021ceee0_364)) = *(Vector3i const*)var4;
+        int rotation[3];
+        __clear(rotation, 0xc);
+        rotation[1] = packet->facing_10_;
+        *(Vector3i*)((int*)((char*)partyMember + Enum_ov017_021ceee0_352)) = *(Vector3i const*)packet->position_4_;
+        *(Vector3i*)((int*)((char*)partyMember + Enum_ov017_021ceee0_364)) = *(Vector3i const*)rotation;
         return;
     }
-    if (GetQueueHeadType_02046b24(var1) == 4) {
+    if (GetQueueHeadType_02046b24(queue) == 4) {
         return;
     }
-    *(Vector3i*)(&var0->obj3D_.position_.x) = *(Vector3i const*)arg1->position_4_;
-    if (arg1->unknown_13_ == 0) {
-        SetFacing_02033834((struct Struct_02033834_2*)var0, arg1->facing_10_);
+    *(Vector3i*)(&object->obj3D_.position_.x) = *(Vector3i const*)packet->position_4_;
+    if (packet->unknown_13_ == 0) {
+        SetFacing_02033834((struct Struct_02033834_2*)object, packet->facing_10_);
     } else {
-        SetFacingInstantly_02033874((struct Struct_02033834*)var0, arg1->facing_10_);
+        SetFacingInstantly_02033874((struct Struct_02033834*)object, packet->facing_10_);
     }
 }

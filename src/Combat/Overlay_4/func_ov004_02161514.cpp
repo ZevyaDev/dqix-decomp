@@ -101,7 +101,7 @@ extern "C" ARM int ShowVocationSpells_ov004_02161514(void* menu) {
     int listEntryCount;
     Struct_ov004_02161514* listEntries;
     unsigned char shownSpellCount;
-    int var11;
+    int i;
     int clearedLabelId;
     unsigned char titleIndex;
     int isCurrentVocation;
@@ -136,7 +136,7 @@ extern "C" ARM int ShowVocationSpells_ov004_02161514(void* menu) {
         listEntries = block.listEntries_10c_[gListedVocations_ov004_02170854[data_ov004_021707e8.vocationSlot_8_]];
         shownSpellCount = 0;
 
-        for (var11 = 0xc; var11 < 0x30; var11++) SetMenuTextLabelStringId_ov004_0215e49c(menu, var11, 0x3a);
+        for (i = 0xc; i < 0x30; i++) SetMenuTextLabelStringId_ov004_0215e49c(menu, i, 0x3a);
         SetMenuTextLabelStringId_ov004_0215e49c(menu, 0x31, 0x3a);
         SetMenuTextLabelStringId_ov004_0215e49c(menu, 0x32, 0x3a);
         SetMenuTextLabelStringId_ov004_0215e49c(menu, 0xc, 0x3b);
@@ -163,9 +163,9 @@ extern "C" ARM int ShowVocationSpells_ov004_02161514(void* menu) {
             if (textObject) textObject->inline_ov004_02161514_44(0xf);
         }
 
-        for (var11 = 0; var11 < listEntryCount; var11++) {
-            unsigned short spellId = listEntries[var11].spellId_0_;
-            unsigned short requiredLevel = listEntries[var11].requiredLevel_2_;
+        for (i = 0; i < listEntryCount; i++) {
+            unsigned short spellId = listEntries[i].spellId_0_;
+            unsigned short requiredLevel = listEntries[i].requiredLevel_2_;
             if (requiredLevel != 0 && requiredLevel <= level) {
                 int colorIndex;
                 SetMenuTextLabelStringId_ov004_0215e49c(menu, shownSpellCount + 0xf, spellId + 0x3f);

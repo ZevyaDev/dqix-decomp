@@ -152,9 +152,9 @@ extern "C" ARM int RefreshTreasureMapList_ov004_02164084(void* menu) {
         if (!levelLabel) continue;
         if (func_ov023_021f6f10(levelLabel) != 8) return 0;
 #if defined(jpn)
-        Struct_ov004_02164084* var20 = FindMenuObjectById_ov023_021f6880(objectList, i + 0x50);
-        if (!var20) continue;
-        if (func_ov023_021f6f10(var20) != 8) return 0;
+        Struct_ov004_02164084* discoveryLabel = FindMenuObjectById_ov023_021f6880(objectList, i + 0x50);
+        if (!discoveryLabel) continue;
+        if (func_ov023_021f6f10(discoveryLabel) != 8) return 0;
         gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[i].BlankFunction();
 #else
         func_ov023_021f65d4(menu, i + 0x226, 8);
@@ -173,8 +173,8 @@ extern "C" ARM int RefreshTreasureMapList_ov004_02164084(void* menu) {
         levelLabel->flags_c_ |= 8;
 #if defined(jpn)
         SetMenuGridCell_ov023_021f9b30(grid, 0, i, 1);
-        var20->pText_20_ = 0;
-        var20->flags_c_ |= 8;
+        discoveryLabel->pText_20_ = 0;
+        discoveryLabel->flags_c_ |= 8;
         SetMenuGridCell_ov023_021f9b30(grid, 0, i, 2);
 #endif
         if (mapIndex >= gTreasureMapScreen_ov004_02171010.pScreen_0_->mapCount_18f4_) continue;
@@ -191,37 +191,37 @@ extern "C" ARM int RefreshTreasureMapList_ov004_02164084(void* menu) {
             nameLabel->pText_20_ = gTreasureMapScreen_ov004_02171010.pScreen_0_->inline_ov004_02164084_58(i)->mapNameNoLevel_;
             levelLabel->pText_20_ = gTreasureMapScreen_ov004_02171010.pScreen_0_->inline_ov004_02164084_58(i)->mapLevelString_;
         }
-        var20->flags_c_ &= ~8;
+        discoveryLabel->flags_c_ &= ~8;
         SetMenuGridCell_ov023_021f9b30(grid, (unsigned short)(i + 0x50), i, 2);
         GameState* gameState = GameState::GetInstance();
         nameLabel->inline_ov004_02164084_47(0xf);
         levelLabel->inline_ov004_02164084_47(0xf);
         if (gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[i].discoveryState_ == 1) {
-            var20->inline_ov004_02164084_47(0xf);
-            var20->pText_20_ = data_ov004_02170e2c;
+            discoveryLabel->inline_ov004_02164084_47(0xf);
+            discoveryLabel->pText_20_ = data_ov004_02170e2c;
         } else if (gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[i].discoveryState_ == 2) {
-            var20->inline_ov004_02164084_47(0xd);
-            var20->pText_20_ = data_ov004_02170e33;
+            discoveryLabel->inline_ov004_02164084_47(0xd);
+            discoveryLabel->pText_20_ = data_ov004_02170e33;
         } else if (gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[i].discoveryState_ == 3) {
-            var20->inline_ov004_02164084_47(7);
-            var20->pText_20_ = data_ov004_02170e3a;
+            discoveryLabel->inline_ov004_02164084_47(7);
+            discoveryLabel->pText_20_ = data_ov004_02170e3a;
         }
         if (GetCanvassMapAndChoosingFlag_020119f8((char*)gameState, 0)) {
             if (gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[i].discoveryState_ == 1) {
                 nameLabel->inline_ov004_02164084_47(4);
                 levelLabel->inline_ov004_02164084_47(4);
-                var20->inline_ov004_02164084_47(4);
+                discoveryLabel->inline_ov004_02164084_47(4);
             } else if (gTreasureMapScreen_ov004_02171010.pScreen_0_->pageMapDetails_ad4_[i].discoveryState_ == 2) {
                 nameLabel->inline_ov004_02164084_47(4);
                 levelLabel->inline_ov004_02164084_47(4);
-                var20->inline_ov004_02164084_47(4);
+                discoveryLabel->inline_ov004_02164084_47(4);
             }
         } else {
             if (!GetTreasureMapRequest_02011930(gameState, 0, 0, 0)) continue;
             if (!gTreasureMapScreen_ov004_02171010.pScreen_0_->maps_0_[mapIndex].GetInitialByteUnknownBit()) continue;
             nameLabel->inline_ov004_02164084_47(4);
             levelLabel->inline_ov004_02164084_47(4);
-            var20->inline_ov004_02164084_47(4);
+            discoveryLabel->inline_ov004_02164084_47(4);
         }
 #else
         if (mapDetails->mapType_ == 1) {

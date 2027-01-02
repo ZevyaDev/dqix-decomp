@@ -22,61 +22,61 @@ inline int inline_ov012_02185db4(char arg0) {
 }
 
 // JPN: HasBannedWord_ov012_02184d80
-extern "C" ARM int HasBannedWord_ov012_02184d80(Struct_ov012_02185db4* arg0, const char* arg1) {
+extern "C" ARM int HasBannedWord_ov012_02184d80(Struct_ov012_02185db4* bannedWordChecker, const char* text) {
     int var19;
-    int var0 = strlen(arg1);
-    while (*arg1 != 0 || var0 > 2) {
-        Struct_ov012_02185db4_2* var9;
-        Struct_ov012_02185db4_2* var12;
-        int var7;
-        int var6;
-        unsigned int var5;
-        Struct_ov012_02185db4_2* var4;
-        unsigned char* var3;
-        Struct_ov012_02185db4_2* var2;
-        int var1;
-        const char* var17;
-        var1 = arg0->unknown_0_0_;
-        if (var1 > 0 && arg0->unknown_4_ != 0) {
-            var2 = arg0->unknown_4_;
+    int remainingLength = strlen(text);
+    while (*text != 0 || remainingLength > 2) {
+        Struct_ov012_02185db4_2* middleEntry;
+        Struct_ov012_02185db4_2* firstMatchingEntry;
+        int upperBound;
+        int lowerBound;
+        unsigned int characterCode;
+        Struct_ov012_02185db4_2* entry;
+        unsigned char* entryTexts;
+        Struct_ov012_02185db4_2* entries;
+        int entryCount;
+        const char* textCursor;
+        entryCount = bannedWordChecker->unknown_0_0_;
+        if (entryCount > 0 && bannedWordChecker->unknown_4_ != 0) {
+            entries = bannedWordChecker->unknown_4_;
         } else {
-            var2 = 0;
+            entries = 0;
         }
-        var3 = arg0->unknown_8_;
-        var5 = func_ov012_02185fd4(((unsigned char)*arg1 << 8) | (unsigned char)arg1[1]);
-        var6 = 0;
-        var7 = var1 - 1;
-        while (var6 <= var7) {
-            int var8 = var6 + (var7 - var6 + 1) / 2;
-            var9 = &var2[var8];
-            unsigned char* var10 = var3 + var2[var8].unknown_0_5_;
-            int var11 = (var10[0] << 8) | var10[1];
-            if (var5 == var11) {
-                var12 = var9;
-                var4 = var9 - 1;
-                while (var4 >= var2) {
-                    unsigned char* var13 = var3 + var4->unknown_0_5_;
-                    if (var5 != ((var13[0] << 8) | var13[1])) {
+        entryTexts = bannedWordChecker->unknown_8_;
+        characterCode = func_ov012_02185fd4(((unsigned char)*text << 8) | (unsigned char)text[1]);
+        lowerBound = 0;
+        upperBound = entryCount - 1;
+        while (lowerBound <= upperBound) {
+            int middleIndex = lowerBound + (upperBound - lowerBound + 1) / 2;
+            middleEntry = &entries[middleIndex];
+            unsigned char* middleEntryText = entryTexts + entries[middleIndex].unknown_0_5_;
+            int middleCharacterCode = (middleEntryText[0] << 8) | middleEntryText[1];
+            if (characterCode == middleCharacterCode) {
+                firstMatchingEntry = middleEntry;
+                entry = middleEntry - 1;
+                while (entry >= entries) {
+                    unsigned char* previousEntryText = entryTexts + entry->unknown_0_5_;
+                    if (characterCode != ((previousEntryText[0] << 8) | previousEntryText[1])) {
                         break;
                     }
-                    var12 = var4;
-                    var4--;
+                    firstMatchingEntry = entry;
+                    entry--;
                 }
-                Struct_ov012_02185db4_2* var14 = var2 + var1;
-                var4 = var12;
-                while (var4 < var14) {
-                    unsigned char* var15 = var3 + var4->unknown_0_5_;
-                    if (var5 != ((var15[0] << 8) | var15[1])) {
+                Struct_ov012_02185db4_2* entriesEnd = entries + entryCount;
+                entry = firstMatchingEntry;
+                while (entry < entriesEnd) {
+                    unsigned char* entryText = entryTexts + entry->unknown_0_5_;
+                    if (characterCode != ((entryText[0] << 8) | entryText[1])) {
                         break;
                     }
-                    int var16;
-                    var16 = var4->unknown_0_0_ ? var4->unknown_0_1_ * 2 : var4->unknown_0_1_;
-                    if (var16 <= var0) {
-                        var17 = arg1;
+                    int remainingEntryLength;
+                    remainingEntryLength = entry->unknown_0_0_ ? entry->unknown_0_1_ * 2 : entry->unknown_0_1_;
+                    if (remainingEntryLength <= remainingLength) {
+                        textCursor = text;
                         int var18;
-                        for (; *var17 != 0 && var16 > 0; var15 += var19, var17 += var19, var16 -= var19) {
-                            var19 = inline_ov012_02185db4(*var17);
-                            if (func_ov012_02185fd4(func_ov012_0218606c(var17, var19)) != func_ov012_0218606c((const char*)var15, var19)) {
+                        for (; *textCursor != 0 && remainingEntryLength > 0; entryText += var19, textCursor += var19, remainingEntryLength -= var19) {
+                            var19 = inline_ov012_02185db4(*textCursor);
+                            if (func_ov012_02185fd4(func_ov012_0218606c(textCursor, var19)) != func_ov012_0218606c((const char*)entryText, var19)) {
                                 var18 = 0;
                                 goto done;
                             }
@@ -87,24 +87,24 @@ extern "C" ARM int HasBannedWord_ov012_02184d80(Struct_ov012_02185db4* arg0, con
                             goto found;
                         }
                     }
-                    var4++;
+                    entry++;
                 }
-                var4 = 0;
+                entry = 0;
                 goto found;
-            } else if (var5 < var11) {
-                var7 = var8 - 1;
+            } else if (characterCode < middleCharacterCode) {
+                upperBound = middleIndex - 1;
             } else {
-                var6 = var8 + 1;
+                lowerBound = middleIndex + 1;
             }
         }
-        var4 = 0;
+        entry = 0;
     found:
-        if (var4 != 0) {
+        if (entry != 0) {
             return 1;
         }
-        int var20 = (*arg1 & 0x80) ? 2 : 1;
-        arg1 += var20;
-        var0 -= var20;
+        int skippedLength = (*text & 0x80) ? 2 : 1;
+        text += skippedLength;
+        remainingLength -= skippedLength;
     }
     return 0;
 }

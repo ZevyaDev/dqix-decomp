@@ -26,29 +26,29 @@ struct Struct_ov017_021ce8ac_2 {
     Struct_02084a64 strengthAgilityAndResilience_4_;
     Struct_02084a64 deftnessCharmAndMagicalMending_8_;
     Struct_02084a64 magicalMightMaxHPAndMaxMP_c_;
-    Struct_ov017_021ce8ac unknown_10_;
+    Struct_ov017_021ce8ac memberIndexWord_10_;
 };
 
-// USA: func_ov017_021ce8ac
-extern "C" ARM void func_ov017_021ce8ac(int arg0, Struct_ov017_021ce8ac_2* arg1, GameState* arg2) {
-    GameObject* var0 = GetPartyMemberBaseByIndex_0200ff1c(arg2, arg1->unknown_10_.memberIndex_1_2_);
-    if (!var0) return;
-    unsigned char* var1 = (unsigned char*)func_02053c6c((unsigned char*)var0);
-    if (!var1) return;
+// USA: HandlePartyMemberLevelStatsPacket_ov017_021ce8ac
+extern "C" ARM void HandlePartyMemberLevelStatsPacket_ov017_021ce8ac(int senderIndex, Struct_ov017_021ce8ac_2* packet, GameState* gameState) {
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, packet->memberIndexWord_10_.memberIndex_1_2_);
+    if (!partyMember) return;
+    unsigned char* memberData = (unsigned char*)func_02053c6c((unsigned char*)partyMember);
+    if (!memberData) return;
 #if defined(jpn)
-    Struct_02084a64* var2 = (Struct_02084a64*)(var1 + 0x884);
+    Struct_02084a64* levelStats = (Struct_02084a64*)(memberData + 0x884);
 #else
-    Struct_02084a64* var2 = (Struct_02084a64*)(var1 + 0x91c);
+    Struct_02084a64* levelStats = (Struct_02084a64*)(memberData + 0x91c);
 #endif
-    var2[0].unknown_0_0_ = arg1->strengthAgilityAndResilience_4_.unknown_0_0_;
-    var2[0].unknown_1_2_ = arg1->strengthAgilityAndResilience_4_.unknown_1_2_;
-    var2[0].unknown_2_4_ = arg1->strengthAgilityAndResilience_4_.unknown_2_4_;
-    var2[1].unknown_0_0_ = arg1->deftnessCharmAndMagicalMending_8_.unknown_0_0_;
-    var2[1].unknown_1_2_ = arg1->deftnessCharmAndMagicalMending_8_.unknown_1_2_;
-    var2[1].unknown_2_4_ = arg1->deftnessCharmAndMagicalMending_8_.unknown_2_4_;
-    var2[2].unknown_0_0_ = arg1->magicalMightMaxHPAndMaxMP_c_.unknown_0_0_;
-    var2[2].unknown_1_2_ = arg1->magicalMightMaxHPAndMaxMP_c_.unknown_1_2_;
-    var2[2].unknown_2_4_ = arg1->magicalMightMaxHPAndMaxMP_c_.unknown_2_4_;
-    var2[3].unknown_0_0_ = arg1->unknown_10_.unknown_0_0_;
-    CalculatePartyMemberStats_02083e28(var1, 0);
+    levelStats[0].unknown_0_0_ = packet->strengthAgilityAndResilience_4_.unknown_0_0_;
+    levelStats[0].unknown_1_2_ = packet->strengthAgilityAndResilience_4_.unknown_1_2_;
+    levelStats[0].unknown_2_4_ = packet->strengthAgilityAndResilience_4_.unknown_2_4_;
+    levelStats[1].unknown_0_0_ = packet->deftnessCharmAndMagicalMending_8_.unknown_0_0_;
+    levelStats[1].unknown_1_2_ = packet->deftnessCharmAndMagicalMending_8_.unknown_1_2_;
+    levelStats[1].unknown_2_4_ = packet->deftnessCharmAndMagicalMending_8_.unknown_2_4_;
+    levelStats[2].unknown_0_0_ = packet->magicalMightMaxHPAndMaxMP_c_.unknown_0_0_;
+    levelStats[2].unknown_1_2_ = packet->magicalMightMaxHPAndMaxMP_c_.unknown_1_2_;
+    levelStats[2].unknown_2_4_ = packet->magicalMightMaxHPAndMaxMP_c_.unknown_2_4_;
+    levelStats[3].unknown_0_0_ = packet->memberIndexWord_10_.unknown_0_0_;
+    CalculatePartyMemberStats_02083e28(memberData, 0);
 }

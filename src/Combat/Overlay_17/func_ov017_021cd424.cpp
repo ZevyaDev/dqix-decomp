@@ -38,26 +38,26 @@ struct Struct_ov017_021cd424_2 {
     signed char memberIndex_c_;
 };
 
-// USA: func_ov017_021cd424
-extern "C" ARM void func_ov017_021cd424(int arg0, Struct_ov017_021cd424_2* arg1, int arg2, unsigned char* arg3) {
+// USA: HandleBattleDropPacket_ov017_021cd424
+extern "C" ARM void HandleBattleDropPacket_ov017_021cd424(int senderIndex, Struct_ov017_021cd424_2* packet, int gameState, unsigned char* gameResources) {
 #if defined(jpn)
  enum {Enum_ov017_021cd424_1816=0x508};
 #else
  enum {Enum_ov017_021cd424_1816=0x718};
 #endif
-    unsigned char* var0 = *(unsigned char**)(arg3 + 0x3000 + Enum_ov017_021cd424_1816);
-    Struct_ov017_021cd424* var1 = (Struct_ov017_021cd424*)func_ov017_021b8478(var0);
-    if (var1->fieldMonsterId_8_ != arg1->fieldMonsterId_4_) return;
-    unsigned char* var2 = (unsigned char*)func_ov017_021b8468(var0);
-    if (!var2) return;
-    Struct_ov000_021633b8 var3;
-    var3.itemId_0_ = arg1->itemId_6_;
-    var3.unknown_2_0_ = arg1->monsterId_8_;
-    var3.dropSlot_4_ = arg1->dropSlot_b_;
-    var3.memberIndex_5_ = arg1->memberIndex_c_;
-    AddBattleDrop_ov000_021633b8((char*)var2, &var3);
-    if (arg1->dropRecipientMask_a_ >= 0) {
-        ((Type_ov017_021cd424)SetDropRecipientMask_ov000_02163404)(var2, arg1->dropRecipientMask_a_);
+    unsigned char* battleManager = *(unsigned char**)(gameResources + 0x3000 + Enum_ov017_021cd424_1816);
+    Struct_ov017_021cd424* battleSetup = (Struct_ov017_021cd424*)func_ov017_021b8478(battleManager);
+    if (battleSetup->fieldMonsterId_8_ != packet->fieldMonsterId_4_) return;
+    unsigned char* battleScene = (unsigned char*)func_ov017_021b8468(battleManager);
+    if (!battleScene) return;
+    Struct_ov000_021633b8 drop;
+    drop.itemId_0_ = packet->itemId_6_;
+    drop.unknown_2_0_ = packet->monsterId_8_;
+    drop.dropSlot_4_ = packet->dropSlot_b_;
+    drop.memberIndex_5_ = packet->memberIndex_c_;
+    AddBattleDrop_ov000_021633b8((char*)battleScene, &drop);
+    if (packet->dropRecipientMask_a_ >= 0) {
+        ((Type_ov017_021cd424)SetDropRecipientMask_ov000_02163404)(battleScene, packet->dropRecipientMask_a_);
     }
-    SetBattleSceneFlags_ov000_02160fa8(var2, 0x8000);
+    SetBattleSceneFlags_ov000_02160fa8(battleScene, 0x8000);
 }

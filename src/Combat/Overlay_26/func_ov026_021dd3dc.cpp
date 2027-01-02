@@ -179,9 +179,9 @@ extern "C" ARM int ResolveFleeAttempt_ov026_021dd3dc(Struct_ov000_02161e30* batt
     }
     if (result != 1) {
         GetBattleRecords_020ac4c0(&battleRecords);
-        Struct_ov026_021dd3dc* var26 = &battleRecords.unknown_68_;
+        Struct_ov026_021dd3dc* secondRecords = &battleRecords.unknown_68_;
         AddFleeAttemptCount_020a0780((Struct_020a0780*)&battleRecords, 1);
-        AddFleeAttemptCountToSecondRecords_020a0068((Struct_020a0068*)var26, 1);
+        AddFleeAttemptCountToSecondRecords_020a0068((Struct_020a0068*)secondRecords, 1);
         if (result == 2) {
             int battleMemberCount = CollectPartyCombatantIndices_ov000_0215e9fc(battle, battleMemberIndices, 4, 0);
             int hasDeadMember = 0;
@@ -195,7 +195,7 @@ extern "C" ARM int ResolveFleeAttempt_ov026_021dd3dc(Struct_ov000_02161e30* batt
             }
             if (!hasDeadMember) {
                 AddFleeWithoutDeadMemberCount_020a07b0((Struct_020a07b0*)&battleRecords, 1);
-                AddFleeWithoutDeadMemberCountToSecondRecords_020a00a4((Struct_020a00a4*)var26, 1);
+                AddFleeWithoutDeadMemberCountToSecondRecords_020a00a4((Struct_020a00a4*)secondRecords, 1);
             }
         }
         SetBattleRecords_020ac494(&battleRecords);

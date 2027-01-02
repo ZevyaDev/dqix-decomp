@@ -59,13 +59,13 @@ extern "C" ARM int RunBrightnessScriptCommand_ov001_0215b074(int command, char* 
     if (command % 6 < 4 && var4) {
         var1 = 1;
     }
-    char* var5 = (char*)GetGameResources()->unknown_ptr_array_371c[6];
+    char* eventTask = (char*)GetGameResources()->unknown_ptr_array_371c[6];
     if (var1) {
-        if (*(unsigned short*)(var5 + 0xa) <= 3) {
+        if (*(unsigned short*)(eventTask + 0xa) <= 3) {
             #if defined(jpn)
-            var5[0xfe] = 1;
+            eventTask[0xfe] = 1;
 #else
-            var5[0x102] = 1;
+            eventTask[0x102] = 1;
 #endif
         }
     }

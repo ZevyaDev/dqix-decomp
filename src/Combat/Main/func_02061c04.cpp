@@ -250,7 +250,7 @@ union Struct_02061c04_31 { unsigned int unknown_0_; struct { unsigned int unknow
 struct Struct_02061c04_32 { unsigned int unknown_0_0_ : 10; unsigned int unknown_1_2_ : 1; unsigned int unknown_1_3_ : 21; };
 struct Struct_02061c04_33 { unsigned short unknown_0_0_ : 2; unsigned short unknown_0_2_ : 1; unsigned short unknown_0_3_ : 13; };
 
-struct Struct_02061c04_4 { short recipeId_0_; unsigned short unknown_2_; unsigned short storyChapter_4_, unknown_6_, unknown_8_, storyChapter_a_, unknown_c_, unknown_e_; };
+struct Struct_02061c04_4 { short recipeId_0_; unsigned short unknown_2_; unsigned short storyChapter_4_, unknown_6_, unknown_8_, storyChapter_a_, storyStep_c_, unknown_e_; };
 
 static inline char *inline_02061c04(void *arg0) { return (char *)arg0 + REGION_VALUE(0x2c4, 0x104); }
 static inline char *inline_02061c04_2(char *arg0) { return arg0 + REGION_VALUE(0x7000, 0x7400); }
@@ -521,12 +521,12 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
     case 0x84: {
         GameState *var52 = GameState::GetInstance();
         var17.unknown_14_.storyChapter_a_ = GetStoryChapter_0201079c((char*)var52);
-        var17.unknown_14_.unknown_c_ = GetStoryStep_020107d0((char*)var52);
+        var17.unknown_14_.storyStep_c_ = GetStoryStep_020107d0((char*)var52);
         var17.unknown_14_.unknown_e_ = GetStorySubStep_02010804((char*)var52);
         DeferTriggerAction_0206445c((int)flagManager, (Struct_02061c04_25 *)action, (Struct_02061c04_26 *)triggerResult);
         if (var17.unknown_14_.storyChapter_a_ != action->unknown_4_)
             ClearStoryChapterFlags_0206e080((char*)flagManager, *((unsigned char *)flagManager + 0x332));
-        if (var17.unknown_14_.unknown_c_ != action->unknown_6_)
+        if (var17.unknown_14_.storyStep_c_ != action->unknown_6_)
             ClearStoryStepFlags_0206e0d0((char*)flagManager, *((unsigned char *)flagManager + 0x332));
         return 1;
     }

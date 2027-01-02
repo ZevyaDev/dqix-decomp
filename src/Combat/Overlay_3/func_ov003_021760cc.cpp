@@ -122,72 +122,72 @@ extern const unsigned char data_ov003_0217e320[];
 
 // USA: UpdateShopMessage_ov003_021760cc
 extern "C" ARM void UpdateShopMessage_ov003_021760cc(Struct_ov003_021760cc_2 *shop) {
-    BackgroundLoader *var0 = BackgroundLoader::GetInstance();
-    Struct_ov003_021760cc_4 *var1   = GetMessageWindow_020421a0();
+    BackgroundLoader *backgroundLoader = BackgroundLoader::GetInstance();
+    Struct_ov003_021760cc_4 *messageWindow   = GetMessageWindow_020421a0();
     if (shop->messageStep_fbc_ == 0) {
         if (shop->loadTaskId_f68_ > 0) {
-            var0->RemoveTask(shop->loadTaskId_f68_);
+            backgroundLoader->RemoveTask(shop->loadTaskId_f68_);
             shop->loadTaskId_f68_ = -1;
         }
-        shop->loadTaskId_f68_ = var0->QueueLoadFile(data_ov003_0217eddd, 0);
+        shop->loadTaskId_f68_ = backgroundLoader->QueueLoadFile(data_ov003_0217eddd, 0);
         shop->messageStep_fbc_++;
     } else if (shop->messageStep_fbc_ == 1) {
-        if (var0->GetTaskStatus(shop->loadTaskId_f68_)) {
-            char var2[0x40];
-            __clear(var2, 0x40);
-            void *var3;
-            unsigned int var4;
-            var0->GetLoadedFileByID(shop->loadTaskId_f68_, &var3, &var4);
-            if (var3) {
+        if (backgroundLoader->GetTaskStatus(shop->loadTaskId_f68_)) {
+            char itemName[0x40];
+            __clear(itemName, 0x40);
+            void *itemNameFile;
+            unsigned int itemNameFileSize;
+            backgroundLoader->GetLoadedFileByID(shop->loadTaskId_f68_, &itemNameFile, &itemNameFileSize);
+            if (itemNameFile) {
                 if (shop->messageId_fb2_ == 0x1e && shop->equippedItemId_fc4_ != -1) {
-                    GetStringFromNAT((char*)(var2), (void*)(var3), var4, shop->equippedItemId_fc4_);
+                    GetStringFromNAT((char*)(itemName), (void*)(itemNameFile), itemNameFileSize, shop->equippedItemId_fc4_);
                 } else {
-                    GetStringFromNAT((char*)(var2), (void*)(var3), var4, shop->itemId_fb6_);
+                    GetStringFromNAT((char*)(itemName), (void*)(itemNameFile), itemNameFileSize, shop->itemId_fb6_);
                 }
             }
-            var0->RemoveTask(shop->loadTaskId_f68_);
-            short var5 = shop->messageId_fb2_;
-            ClearMessageParams_02046380(var1);
-            GameObject *var6 = GameState::GetInstance()->GetPartyMemberByIndex(shop->memberIndex_fbf_);
-            if (var6) {
-                SetMessageString_02046574((Struct_02046574_2 *) var1, 0, (char *) var6->baseStats_);
+            backgroundLoader->RemoveTask(shop->loadTaskId_f68_);
+            short messageId = shop->messageId_fb2_;
+            ClearMessageParams_02046380(messageWindow);
+            GameObject *partyMember = GameState::GetInstance()->GetPartyMemberByIndex(shop->memberIndex_fbf_);
+            if (partyMember) {
+                SetMessageString_02046574((Struct_02046574_2 *) messageWindow, 0, (char *) partyMember->baseStats_);
             }
-            Struct_ov003_021760cc *var7 = FindItemData_020dedd0((ItemTable_0201099c_10 *) shop->itemTable_7f0_, shop->itemId_fb6_);
-            if (var7) {
-                int var8;
+            Struct_ov003_021760cc *item = FindItemData_020dedd0((ItemTable_0201099c_10 *) shop->itemTable_7f0_, shop->itemId_fb6_);
+            if (item) {
+                int totalPrice;
                 if (shop->mainMenuCursorTextId_f80_ == 4) {
-                    var8 = GetShopItemPrice_ov003_02175898((char *) shop, var7);
+                    totalPrice = GetShopItemPrice_ov003_02175898((char *) shop, item);
                 } else {
-                    var8 = var7->sellPrice_1a_;
+                    totalPrice = item->sellPrice_1a_;
                 }
-                var8 *= shop->quantity_fb8_;
-                SetMessageString_02046574((Struct_02046574_2 *) var1, 1, var2);
-                SetMessageNumber_020465c0((MessageWindow_020465c0 *) var1, 0, var8);
-                SetMessageNumber_020465c0((MessageWindow_020465c0 *) var1, 1, shop->quantity_fb8_);
+                totalPrice *= shop->quantity_fb8_;
+                SetMessageString_02046574((Struct_02046574_2 *) messageWindow, 1, itemName);
+                SetMessageNumber_020465c0((MessageWindow_020465c0 *) messageWindow, 0, totalPrice);
+                SetMessageNumber_020465c0((MessageWindow_020465c0 *) messageWindow, 1, shop->quantity_fb8_);
             }
             unsigned char var9 = shop->unknown_7ec_;
             char *var10  = (char *) ((StringList*)((Struct_0201099c_3 *) shop->stringList_c_))->GetString((short) (data_ov003_0217e326[var9] + 0x25));
             char *var11 = (char *) ((StringList*)((Struct_0201099c_3 *) shop->stringList_c_))->GetString((short) (data_ov003_0217e320[var9] + 0x25));
-            SetMessageString_02046574((Struct_02046574_2 *) var1, 2, var10);
-            SetMessageString_02046574((Struct_02046574_2 *) var1, 3, var11);
+            SetMessageString_02046574((Struct_02046574_2 *) messageWindow, 2, var10);
+            SetMessageString_02046574((Struct_02046574_2 *) messageWindow, 3, var11);
             if (shop->flags_fc2_ & 0x200) {
-                char *var12 = var1->pWorkBuffer_2c_;
-                AppendText_02042058(var12, ((StringList*)((Struct_0201099c_3 *) shop->stringList_c_))->GetString(var5));
-                char *var13 = var1->pSecondWorkBuffer_30_;
-                memset(var13, 0, 0x800);
-                memcpy(var13, var12, 0x800);
-                StartMessage_0204500c(var1, var13, 0);
+                char *appendedText = messageWindow->pWorkBuffer_2c_;
+                AppendText_02042058(appendedText, ((StringList*)((Struct_0201099c_3 *) shop->stringList_c_))->GetString(messageId));
+                char *messageText = messageWindow->pSecondWorkBuffer_30_;
+                memset(messageText, 0, 0x800);
+                memcpy(messageText, appendedText, 0x800);
+                StartMessage_0204500c(messageWindow, messageText, 0);
                 shop->flags_fc2_ &= ~0x200;
             } else {
-                StartMessage_0204500c(var1, ((StringList*)((Struct_0201099c_3 *) shop->stringList_c_))->GetString(var5), 0);
+                StartMessage_0204500c(messageWindow, ((StringList*)((Struct_0201099c_3 *) shop->stringList_c_))->GetString(messageId), 0);
             }
-            var1->textSoundType_86c_ = shop->textSoundType_f6c_;
-            var1->isOpen_868_     = 1;
+            messageWindow->textSoundType_86c_ = shop->textSoundType_f6c_;
+            messageWindow->isOpen_868_     = 1;
             shop->messageStep_fbc_++;
         }
     } else if (shop->messageStep_fbc_ == 2) {
         if (!(shop->flags_fc2_ & 0x40)) {
-            if (var1->isOpen_868_ == 0) {
+            if (messageWindow->isOpen_868_ == 0) {
                 shop->messageId_fb2_       = shop->nextMessageId_fb4_;
                 shop->nextMessageId_fb4_      = -1;
                 shop->state_fba_ = 9;
@@ -196,14 +196,14 @@ extern "C" ARM void UpdateShopMessage_ov003_021760cc(Struct_ov003_021760cc_2 *sh
                     CloseShopItemInfoPanel_ov003_021749c0((char *) shop);
                     shop->flags_fc2_ &= ~0x2000;
                 }
-            } else if (var1->messageState_870_ == 3) {
+            } else if (messageWindow->messageState_870_ == 3) {
                 *(unsigned char *) ((char *) GetMessageWindow_020421a0() + 0x17de) = 0;
                 shop->messageId_fb2_  = shop->nextMessageId_fb4_;
                 shop->nextMessageId_fb4_ = -1;
                 if (shop->messageId_fb2_ < 0) {
                     if (shop->flags_fc2_ & 0x20) {
-                        ResetMessageWindow_02043204((char *) var1);
-                        CloseMessageWindow_02043124(var1);
+                        ResetMessageWindow_02043204((char *) messageWindow);
+                        CloseMessageWindow_02043124(messageWindow);
                         shop->flags_fc2_ &= ~0x20;
                     }
                     if (shop->flags_fc2_ & 0x2000) {

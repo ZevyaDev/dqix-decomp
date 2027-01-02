@@ -773,11 +773,11 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
     {
 #if defined(jpn)
         menu->allocators_0_[1].Reset();
-        void* var4 = menu->allocators_0_[1].Allocate(0x1800);
-        unsigned int var5;
-        LoadFileIntoMemory(gCharacterCreationStringPath_ov009_0218acb0, var4, &var5);
+        void* stringFile = menu->allocators_0_[1].Allocate(0x1800);
+        unsigned int stringFileSize;
+        LoadFileIntoMemory(gCharacterCreationStringPath_ov009_0218acb0, stringFile, &stringFileSize);
         menu->allocators_0_[5].Reset();
-        ((StringList*)(menu->stringList_e0_))->LoadFromMemory((SafeAllocator*)(&menu->allocators_0_[5]), (const void*)(var4), var5);
+        ((StringList*)(menu->stringList_e0_))->LoadFromMemory((SafeAllocator*)(&menu->allocators_0_[5]), (const void*)(stringFile), stringFileSize);
         menu->unknown_d8_ = *(int*)(GetMessageWindow_020421a0() + 0x28);
         func_020de848(menu->itemTable_c8_);
         func_020e0484(menu->itemTable_c8_, &menu->allocators_0_[4], gItemDataPath_020f2a38, gCompanionCreationItemIds_ov009_0218ab48, 0x29, 1);
@@ -903,13 +903,13 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
         int eyeColor = menu->eyeColors_da8_[menu->gender_da3_];
         {
 #if defined(jpn)
-            Struct_ov009_02185634_4 var24 = *(Struct_ov009_02185634_4*)gInitialAppearanceChoiceOrder_ov009_0218a9bc;
+            Struct_ov009_02185634_4 choiceOrderCopy = *(Struct_ov009_02185634_4*)gInitialAppearanceChoiceOrder_ov009_0218a9bc;
 #else
-            signed char var25[10];
+            signed char choiceOrderCopy[10];
             int i;
             unsigned char* destination;
             unsigned char* source = (unsigned char*)gInitialAppearanceChoiceOrder_ov009_0218a9bc;
-            destination = (unsigned char*)var25;
+            destination = (unsigned char*)choiceOrderCopy;
             i = 10;
             do {
                 unsigned char value = *source;
@@ -921,13 +921,13 @@ extern "C" ARM void LoadCompanionCreation_ov009_02185634(Struct_ov009_02185634_6
         }
         appearance->eyeColor_14_4_ = eyeColor;
         {
-            signed char var30[10];
+            signed char choiceOrderCopy[10];
             int i;
             unsigned char* destination;
             unsigned char* source;
             int hairColor = menu->hairColors_dae_[menu->gender_da3_];
             source = (unsigned char*)gInitialAppearanceChoiceOrder_ov009_0218a9bc;
-            destination = (unsigned char*)var30;
+            destination = (unsigned char*)choiceOrderCopy;
             i = 10;
             do {
                 unsigned char value = *source;

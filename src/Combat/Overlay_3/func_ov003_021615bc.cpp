@@ -293,9 +293,9 @@ extern "C" ARM void UpdatePattyPavoMenuLoad_ov003_021615bc(Struct_ov003_021615bc
     }
     if (pattyMenu->step_4a4_ == 6) {
 #if defined(jpn)
-        MenuLayout_0207f7f0* var22 = pattyMenu->pMenuLayout_324_;
-        var22->pageArrowWidth_3b_ = 0x12;
-        var22->pageArrowHeight_3c_ = 0x10;
+        MenuLayout_0207f7f0* menuLayout = pattyMenu->pMenuLayout_324_;
+        menuLayout->pageArrowWidth_3b_ = 0x12;
+        menuLayout->pageArrowHeight_3c_ = 0x10;
 #endif
         if (pattyMenu->flags_464_ & 0x20000) {
             Struct_ov003_021615bc_2* messageWindow = (Struct_ov003_021615bc_2*)GetMessageWindow_020421a0();

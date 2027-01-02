@@ -7,16 +7,16 @@ extern float gIsFieldTouchHeld_ov017_021d8340[8];
 
 // USA: func_ov017_021d6dc0
 extern "C" __declspec(initcode) ARM void __sinit_ov017_021d6dc0(void) {
-    float var0;
-    float var1;
-    float var2;
+    float cumulativeDuration;
+    float duration;
+    float lastDuration;
     gIsFieldTouchHeld_ov017_021d8340[9] = gTimeOfDayDurations_ov017_021d73d8[3] + (gTimeOfDayDurations_ov017_021d73d8[1] + (gTimeOfDayDurations_ov017_021d73d8[0] + gTimeOfDayDurations_ov017_021d73d8[2]));
-    var0 = gIsFieldTouchHeld_ov017_021d8340[8] + gTimeOfDayDurations_ov017_021d73d8[0];
-    var1 = gTimeOfDayDurations_ov017_021d73d8[2];
-    gIsFieldTouchHeld_ov017_021d8340[7] = var0;
-    var0 = var0 + var1;
-    var2 = gTimeOfDayDurations_ov017_021d73d8[1];
-    gIsFieldTouchHeld_ov017_021d8340[6] = var0;
-    var0 = var0 + var2;
-    gIsFieldTouchHeld_ov017_021d8340[5] = var0;
+    cumulativeDuration = gIsFieldTouchHeld_ov017_021d8340[8] + gTimeOfDayDurations_ov017_021d73d8[0];
+    duration = gTimeOfDayDurations_ov017_021d73d8[2];
+    gIsFieldTouchHeld_ov017_021d8340[7] = cumulativeDuration;
+    cumulativeDuration = cumulativeDuration + duration;
+    lastDuration = gTimeOfDayDurations_ov017_021d73d8[1];
+    gIsFieldTouchHeld_ov017_021d8340[6] = cumulativeDuration;
+    cumulativeDuration = cumulativeDuration + lastDuration;
+    gIsFieldTouchHeld_ov017_021d8340[5] = cumulativeDuration;
 }

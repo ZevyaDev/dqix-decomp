@@ -34,29 +34,29 @@ enum { Enum_ov017_021cf234_2128 = 0x7b8 };
 enum { Enum_ov017_021cf234_2128 = 0x850 };
 #endif
 
-// USA: func_ov017_021cf234
-extern "C" ARM void func_ov017_021cf234(int arg0, struct Struct_ov017_021cf234_3* arg1, GameState* arg2) {
-    unsigned int var0 = (arg1->vocationMemberIndexAndRecalculateStats_10_ << 21) >> 29;
-    GameObject* var1 = GetPartyMemberBaseByIndex_0200ff1c(arg2, var0);
-    if (!var1) return;
-    unsigned char* var2 = (unsigned char*)func_02053c6c((unsigned char*)var1);
-    if (!var2) return;
+// USA: HandlePartyMemberSeedBonusesPacket_ov017_021cf234
+extern "C" ARM void HandlePartyMemberSeedBonusesPacket_ov017_021cf234(int senderIndex, struct Struct_ov017_021cf234_3* packet, GameState* gameState) {
+    unsigned int memberIndex = (packet->vocationMemberIndexAndRecalculateStats_10_ << 21) >> 29;
+    GameObject* partyMember = GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (!partyMember) return;
+    unsigned char* memberData = (unsigned char*)func_02053c6c((unsigned char*)partyMember);
+    if (!memberData) return;
 
-    unsigned int var3 = ((struct Struct_ov017_021cf234*)&arg1->vocationMemberIndexAndRecalculateStats_10_)->vocation_0_0_;
-    unsigned char var4 = (unsigned char)var3;
-    unsigned char* var5 = var2 + Enum_ov017_021cf234_2128 + var4 * 0xc;
-    ((struct Struct_ov017_021cf234_2*)(var5 + 0))->firstSeedBonus_0_0_ = arg1->strengthAgilityAndResilienceBonuses_4_.firstSeedBonus_0_0_;
-    ((struct Struct_ov017_021cf234_2*)(var5 + 0))->secondSeedBonus_1_2_ = arg1->strengthAgilityAndResilienceBonuses_4_.secondSeedBonus_1_2_;
-    ((struct Struct_ov017_021cf234_2*)(var5 + 0))->thirdSeedBonus_2_4_ = arg1->strengthAgilityAndResilienceBonuses_4_.thirdSeedBonus_2_4_;
-    ((struct Struct_ov017_021cf234_2*)(var5 + 4))->firstSeedBonus_0_0_ = arg1->deftnessCharmAndMagicalMendingBonuses_8_.firstSeedBonus_0_0_;
-    ((struct Struct_ov017_021cf234_2*)(var5 + 4))->secondSeedBonus_1_2_ = arg1->deftnessCharmAndMagicalMendingBonuses_8_.secondSeedBonus_1_2_;
-    ((struct Struct_ov017_021cf234_2*)(var5 + 4))->thirdSeedBonus_2_4_ = arg1->deftnessCharmAndMagicalMendingBonuses_8_.thirdSeedBonus_2_4_;
-    ((struct Struct_ov017_021cf234_2*)(var5 + 8))->firstSeedBonus_0_0_ = arg1->magicalMightMaxHPAndMaxMPBonuses_c_.firstSeedBonus_0_0_;
-    ((struct Struct_ov017_021cf234_2*)(var5 + 8))->secondSeedBonus_1_2_ = arg1->magicalMightMaxHPAndMaxMPBonuses_c_.secondSeedBonus_1_2_;
-    ((struct Struct_ov017_021cf234_2*)(var5 + 8))->thirdSeedBonus_2_4_ = arg1->magicalMightMaxHPAndMaxMPBonuses_c_.thirdSeedBonus_2_4_;
+    unsigned int vocationBits = ((struct Struct_ov017_021cf234*)&packet->vocationMemberIndexAndRecalculateStats_10_)->vocation_0_0_;
+    unsigned char vocation = (unsigned char)vocationBits;
+    unsigned char* vocationSeedBonuses = memberData + Enum_ov017_021cf234_2128 + vocation * 0xc;
+    ((struct Struct_ov017_021cf234_2*)(vocationSeedBonuses + 0))->firstSeedBonus_0_0_ = packet->strengthAgilityAndResilienceBonuses_4_.firstSeedBonus_0_0_;
+    ((struct Struct_ov017_021cf234_2*)(vocationSeedBonuses + 0))->secondSeedBonus_1_2_ = packet->strengthAgilityAndResilienceBonuses_4_.secondSeedBonus_1_2_;
+    ((struct Struct_ov017_021cf234_2*)(vocationSeedBonuses + 0))->thirdSeedBonus_2_4_ = packet->strengthAgilityAndResilienceBonuses_4_.thirdSeedBonus_2_4_;
+    ((struct Struct_ov017_021cf234_2*)(vocationSeedBonuses + 4))->firstSeedBonus_0_0_ = packet->deftnessCharmAndMagicalMendingBonuses_8_.firstSeedBonus_0_0_;
+    ((struct Struct_ov017_021cf234_2*)(vocationSeedBonuses + 4))->secondSeedBonus_1_2_ = packet->deftnessCharmAndMagicalMendingBonuses_8_.secondSeedBonus_1_2_;
+    ((struct Struct_ov017_021cf234_2*)(vocationSeedBonuses + 4))->thirdSeedBonus_2_4_ = packet->deftnessCharmAndMagicalMendingBonuses_8_.thirdSeedBonus_2_4_;
+    ((struct Struct_ov017_021cf234_2*)(vocationSeedBonuses + 8))->firstSeedBonus_0_0_ = packet->magicalMightMaxHPAndMaxMPBonuses_c_.firstSeedBonus_0_0_;
+    ((struct Struct_ov017_021cf234_2*)(vocationSeedBonuses + 8))->secondSeedBonus_1_2_ = packet->magicalMightMaxHPAndMaxMPBonuses_c_.secondSeedBonus_1_2_;
+    ((struct Struct_ov017_021cf234_2*)(vocationSeedBonuses + 8))->thirdSeedBonus_2_4_ = packet->magicalMightMaxHPAndMaxMPBonuses_c_.thirdSeedBonus_2_4_;
 
-    unsigned int var6 = (arg1->vocationMemberIndexAndRecalculateStats_10_ << 20) >> 31;
+    unsigned int var6 = (packet->vocationMemberIndexAndRecalculateStats_10_ << 20) >> 31;
     if (var6) {
-        CalculatePartyMemberStats_02083e28(var2, 0);
+        CalculatePartyMemberStats_02083e28(memberData, 0);
     }
 }

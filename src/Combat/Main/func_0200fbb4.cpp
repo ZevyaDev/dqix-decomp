@@ -5,7 +5,7 @@ union Struct_0200fbb4_2 { int unknown_0_[12]; };
 
 struct ZoneEntry_0200fba4 {
     unsigned short zoneId_0_;
-    unsigned char isZoneChangeRequested_2_, unknown_3_, unknown_4_, unknown_5_, unknown_6_, hasPosition_7_;
+    unsigned char isZoneChangeRequested_2_, unknown_3_, unknown_4_, isDefaultPlacementSkipped_5_, unknown_6_, hasPosition_7_;
     unsigned char unknown_8_, unknown_9_, unknown_a_;
     signed char unknown_b_;
     unsigned char hasEntrySound_c_, unknown_d_, unknown_e_;
@@ -26,7 +26,7 @@ extern "C" ARM ZoneEntry_0200fba4* func_0200fbb4(ZoneEntry_0200fba4* arg0, const
     arg0->isZoneChangeRequested_2_ = arg1->isZoneChangeRequested_2_;
     arg0->unknown_3_ = arg1->unknown_3_;
     arg0->unknown_4_ = arg1->unknown_4_;
-    arg0->unknown_5_ = arg1->unknown_5_;
+    arg0->isDefaultPlacementSkipped_5_ = arg1->isDefaultPlacementSkipped_5_;
     arg0->unknown_6_ = arg1->unknown_6_;
     arg0->hasPosition_7_ = arg1->hasPosition_7_;
     arg0->unknown_8_ = arg1->unknown_8_;

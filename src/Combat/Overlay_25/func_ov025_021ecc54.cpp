@@ -81,7 +81,7 @@ struct Struct_ov025_021ecc54_2 {
     short soundEffectIndex_1c_;
     short reviveSoundEffectIndex_1e_;
     unsigned int soundEffectTime_20_;
-    unsigned short unknown_24_;
+    unsigned short isCameraFocusedOnCombatant_24_;
     unsigned short displayFlags_26_;
     unsigned short effectTransformFlags_28_;
     short unknown_2a_;
@@ -92,7 +92,7 @@ struct Struct_ov025_021ecc54_2 {
     unsigned char unknown_34_;
     unsigned char offsetMode_35_;
     char unknown_36_[2];
-    unsigned char unknown_38_;
+    unsigned char isResultWaitSkipped_38_;
 };
 
 struct BattleAction_ov000_0215440c;
@@ -237,10 +237,10 @@ extern "C" ARM void func_ov025_021ecc54(struct Struct_ov025_021ecc54_3* arg0, st
             if (var1.effectId_20_ < 0) var1.flags_6_ |= 2;
             if (var1.soundEffectIndex_22_ < 0) var1.flags_6_ |= 4;
             if (!var8) var1.flags_6_ |= 6;
-            if (arg1->unknown_38_ != 0) var1.flags_6_ |= 0x40;
+            if (arg1->isResultWaitSkipped_38_ != 0) var1.flags_6_ |= 0x40;
             AddResultDisplay_ov025_021ed0b8(arg0, &var1);
         }
     }
-    arg0->isCameraFocusedOnCombatant_302_ = arg1->unknown_24_;
+    arg0->isCameraFocusedOnCombatant_302_ = arg1->isCameraFocusedOnCombatant_24_;
     if (arg0->displayCount_300_ != 0) arg0->unknown_310_ = 0;
 }

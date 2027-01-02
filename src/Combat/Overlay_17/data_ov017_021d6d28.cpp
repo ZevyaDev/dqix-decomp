@@ -26,14 +26,14 @@ extern Struct_ov017_021d82e0_3 data_ov017_021d82e0;
 extern "C" __declspec(initcode) ARM void __sinit_ov017_021d6d28(void) {
     float var0 = gTimeOfDayDurations_ov017_021d7340.unknown_c_ + gTimeOfDayDurations_ov017_021d7340.unknown_10_;
     float var1 = gTimeOfDayDurations_ov017_021d7340.unknown_0_ + var0;
-    float var2 = gTimeOfDayDurations_ov017_021d7340.unknown_14_ + var1;
-    data_ov017_021d82e0.unknown_18_ = var2;
-    float var3 = data_ov017_021d82e0.unknown_14_ + gTimeOfDayDurations_ov017_021d7340.unknown_c_;
-    float var4 = gTimeOfDayDurations_ov017_021d7340.unknown_10_;
-    data_ov017_021d82e0.unknown_10_ = var3;
-    float var5 = var3 + var4;
-    data_ov017_021d82e0.unknown_8_ = var5;
-    float var6 = var5 + gTimeOfDayDurations_ov017_021d7340.unknown_0_;
-    data_ov017_021d82e0.unknown_c_ = var6;
+    float dayLength = gTimeOfDayDurations_ov017_021d7340.unknown_14_ + var1;
+    data_ov017_021d82e0.unknown_18_ = dayLength;
+    float morningStartTime = data_ov017_021d82e0.unknown_14_ + gTimeOfDayDurations_ov017_021d7340.unknown_c_;
+    float morningDuration = gTimeOfDayDurations_ov017_021d7340.unknown_10_;
+    data_ov017_021d82e0.unknown_10_ = morningStartTime;
+    float dayStartTime = morningStartTime + morningDuration;
+    data_ov017_021d82e0.unknown_8_ = dayStartTime;
+    float eveningStartTime = dayStartTime + gTimeOfDayDurations_ov017_021d7340.unknown_0_;
+    data_ov017_021d82e0.unknown_c_ = eveningStartTime;
     gTimeOfDayDurations_ov017_021d7340.unknown_4_ = gTimeOfDayDurations_ov017_021d7340.unknown_8_ + 0xb;
 }

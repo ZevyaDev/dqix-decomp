@@ -42,7 +42,7 @@ struct Struct_ov017_021ca6dc_3 {
     char unknown_0_[4];
     unsigned short fieldMonsterId_4_;
     unsigned short combatantIndex_6_;
-    struct Struct_ov017_021ca6dc unknown_8_;
+    struct Struct_ov017_021ca6dc statusFields_8_;
     unsigned char tensionStage_a_;
     unsigned char nameSuffixIndex_b_;
     unsigned short maxHP_c_;
@@ -51,41 +51,41 @@ struct Struct_ov017_021ca6dc_3 {
     unsigned short defense_12_;
 };
 
-// USA: func_ov017_021ca6dc
-extern "C" ARM void func_ov017_021ca6dc(void* arg0, struct Struct_ov017_021ca6dc_3* arg1, GameState* arg2, char* arg3) {
-    void* var0 = func_ov017_021b8478(*(void**)(arg3 + Enum_ov017_021ca6dc_14104));
-    if (!var0) {
+// USA: HandleEnemyStatusFieldsAndStatsPacket_ov017_021ca6dc
+extern "C" ARM void HandleEnemyStatusFieldsAndStatsPacket_ov017_021ca6dc(void* senderIndex, struct Struct_ov017_021ca6dc_3* packet, GameState* gameState, char* gameResources) {
+    void* battleSetup = func_ov017_021b8478(*(void**)(gameResources + Enum_ov017_021ca6dc_14104));
+    if (!battleSetup) {
         return;
     }
-    int var1 = GetProtagonistObjectIndex_020100a8(arg2);
-    if (*(signed char*)((char*)var0 + 0x2a) == var1) {
+    int protagonistObjectIndex = GetProtagonistObjectIndex_020100a8(gameState);
+    if (*(signed char*)((char*)battleSetup + 0x2a) == protagonistObjectIndex) {
         return;
     }
-    if (*(unsigned short*)((char*)var0 + 0x8) != arg1->fieldMonsterId_4_) {
+    if (*(unsigned short*)((char*)battleSetup + 0x8) != packet->fieldMonsterId_4_) {
         return;
     }
-    int var2 = arg1->combatantIndex_6_ - 0xc0;
-    if (var2 < 0) {
+    int enemySlot = packet->combatantIndex_6_ - 0xc0;
+    if (enemySlot < 0) {
         return;
     }
-    if (var2 >= 8) {
+    if (enemySlot >= 8) {
         return;
     }
-    struct Struct_ov017_021ca6dc_2* var3 = (struct Struct_ov017_021ca6dc_2*)((char*)var0 + 0x158 + var2 * 0xa4);
-    unsigned char var4 = arg1->unknown_8_.poisonType_0_0_;
-    var3->statusFields_22_.poisonType_0_0_ = var4;
-    unsigned char var5 = arg1->unknown_8_.inactiveCause_0_2_;
-    var3->statusFields_22_.inactiveCause_0_2_ = var5;
-    unsigned char var6 = arg1->unknown_8_.dazzleType_0_6_;
-    var3->statusFields_22_.dazzleType_0_6_ = var6;
-    unsigned char var7 = arg1->unknown_8_.fourceType_1_1_;
-    SetFourceType_02088818((struct ModifiableCombatStats_020886dc_2*)var3, var7);
-    unsigned char var8 = arg1->unknown_8_.enthrallKind_1_4_;
-    var3->statusFields_22_.enthrallKind_1_4_ = var8;
-    var3->tensionStage_24_ = arg1->tensionStage_a_;
-    var3->nameSuffixIndex_25_ = arg1->nameSuffixIndex_b_;
-    var3->maxHP_4_ = arg1->maxHP_c_;
-    var3->maxMP_6_ = arg1->maxMP_e_;
-    var3->attack_8_ = arg1->attack_10_;
-    var3->defense_a_ = arg1->defense_12_;
+    struct Struct_ov017_021ca6dc_2* currentStats = (struct Struct_ov017_021ca6dc_2*)((char*)battleSetup + 0x158 + enemySlot * 0xa4);
+    unsigned char poisonType = packet->statusFields_8_.poisonType_0_0_;
+    currentStats->statusFields_22_.poisonType_0_0_ = poisonType;
+    unsigned char inactiveCause = packet->statusFields_8_.inactiveCause_0_2_;
+    currentStats->statusFields_22_.inactiveCause_0_2_ = inactiveCause;
+    unsigned char dazzleType = packet->statusFields_8_.dazzleType_0_6_;
+    currentStats->statusFields_22_.dazzleType_0_6_ = dazzleType;
+    unsigned char fourceType = packet->statusFields_8_.fourceType_1_1_;
+    SetFourceType_02088818((struct ModifiableCombatStats_020886dc_2*)currentStats, fourceType);
+    unsigned char enthrallKind = packet->statusFields_8_.enthrallKind_1_4_;
+    currentStats->statusFields_22_.enthrallKind_1_4_ = enthrallKind;
+    currentStats->tensionStage_24_ = packet->tensionStage_a_;
+    currentStats->nameSuffixIndex_25_ = packet->nameSuffixIndex_b_;
+    currentStats->maxHP_4_ = packet->maxHP_c_;
+    currentStats->maxMP_6_ = packet->maxMP_e_;
+    currentStats->attack_8_ = packet->attack_10_;
+    currentStats->defense_a_ = packet->defense_12_;
 }

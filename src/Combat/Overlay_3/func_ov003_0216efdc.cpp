@@ -27,7 +27,7 @@ extern "C" void SetFlag_0206df6c(void *flagManager, unsigned char *flags, int fl
 
 struct Struct_ov003_0216efdc_3 {
     unsigned char unknown_0_[0x16];
-    unsigned char unknown_16_;
+    unsigned char flags_16_;
 };
 
 struct Struct_ov003_0216efdc_4 {
@@ -92,11 +92,11 @@ extern "C" ARM void func_ov003_0216efdc(Struct_ov003_0216efdc *arg0) {
         if (arg0->pLayout_d4_ != 0) {
             Struct_ov003_0216efdc_3 *var5 = FindGuestListLayoutGroup_ov003_0216f414((Struct_ov003_0216efdc_2 *) arg0->pLayout_d4_, 0x19);
             if (var5 != 0) {
-                var5->unknown_16_ |= 2;
+                var5->flags_16_ |= 2;
             }
             var5 = FindGuestListLayoutGroup_ov003_0216f414((Struct_ov003_0216efdc_2 *) arg0->pLayout_d4_, 0x1a);
             if (var5 != 0) {
-                var5->unknown_16_ &= ~2;
+                var5->flags_16_ &= ~2;
             }
         }
         void *var6 = func_0205ec34();

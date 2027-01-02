@@ -32,7 +32,7 @@ struct Struct_ov003_0216b7bc_3 {
     short unknown_4_;
     short unknown_6_;
     char unknown_8_[2];
-    short unknown_a_;
+    short entryMode_a_;
     char unknown_c_[REGION_LAYOUT(0x11b4, 0x1324) - 0xc];
     char unknown_1324_[4];
 };
@@ -58,9 +58,9 @@ extern char gPageTag_ov003_021801c2[];
 extern "C" ARM void func_ov003_0216b7bc(struct Struct_ov003_0216b7bc_3* arg0) {
     struct Struct_ov003_0216b7bc* var0 = GetMessageWindow_020421a0();
     GameState::GetInstance();
-    if (arg0->unknown_a_ == 3) {
+    if (arg0->entryMode_a_ == 3) {
         arg0->unknown_6_ = 2;
-        arg0->unknown_a_ = 0;
+        arg0->entryMode_a_ = 0;
     }
     if (arg0->unknown_6_ == 0) {
 #if defined(jpn)
