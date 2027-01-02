@@ -21,7 +21,7 @@ extern "C" void AddKeyGrid_ov003_0215e898(struct Struct_02000c9c_84* keyList, st
 
 struct Struct_ov003_02180cb8 {
     void* pAllocator_0_;
-    struct Struct_02000c9c_84* unknown_4_;
+    struct Struct_02000c9c_84* pKeyList_4_;
 };
 extern struct Struct_ov003_02180cb8 gKeyListScriptContext_ov003_02180cb8;
 
@@ -44,6 +44,6 @@ extern "C" ARM int func_ov003_0215e628(struct Struct_0201c1c8* arg0) {
             var3++;
         }
     }
-    AddKeyGrid_ov003_0215e898(gKeyListScriptContext_ov003_02180cb8.unknown_4_, &var0);
+    AddKeyGrid_ov003_0215e898(gKeyListScriptContext_ov003_02180cb8.pKeyList_4_, &var0);
     return 1;
 }

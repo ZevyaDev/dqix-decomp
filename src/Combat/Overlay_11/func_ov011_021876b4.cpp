@@ -25,15 +25,15 @@ public:
 };
 extern "C" struct Struct_ov011_021876b4* FindMenuObjectById_ov023_021f6880(void*, int);
 
-// USA: func_ov011_021876b4
-extern "C" ARM int func_ov011_021876b4(struct ScriptValue_ov011_02184c30* arg0) {
-    int var0 = func_ov011_02184c30(arg0);
-    int var1 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 8));
-    int var2 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 0x10));
-    struct Struct_ov011_021876b4* var3 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(GetCurrentMenu_ov017_021b2164()), var0);
-    if (var3) {
-        var3->inline_ov011_021876b4_6(var1);
-        var3->inline_ov011_021876b4_8(var2);
+// USA: SetCurrentMenuGridRightLeftCallbacks_ov011_021876b4
+extern "C" ARM int SetCurrentMenuGridRightLeftCallbacks_ov011_021876b4(struct ScriptValue_ov011_02184c30* params) {
+    int id = func_ov011_02184c30(params);
+    int rightCallbackIndex = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)params + 8));
+    int leftCallbackIndex = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)params + 0x10));
+    struct Struct_ov011_021876b4* object = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(GetCurrentMenu_ov017_021b2164()), id);
+    if (object) {
+        object->inline_ov011_021876b4_6(rightCallbackIndex);
+        object->inline_ov011_021876b4_8(leftCallbackIndex);
     }
     return 1;
 }

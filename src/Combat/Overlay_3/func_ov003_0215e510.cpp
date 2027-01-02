@@ -61,43 +61,43 @@ struct Struct_ov003_0215e510_2 {
 
 struct Struct_ov003_02180cb8 {
     void* pAllocator_0_;
-    struct Struct_ov003_0215e790* unknown_4_;
+    struct Struct_ov003_0215e790* pKeyList_4_;
 };
 extern struct Struct_ov003_02180cb8 gKeyListScriptContext_ov003_02180cb8;
 
-// USA: func_ov003_0215e510
-extern "C" ARM int func_ov003_0215e510(struct Struct_ov003_0215e510_2* arg0) {
-    struct Struct_ov003_0215e510 var0;
-    InitKeyboardKey_ov003_0215e498((struct Struct_ov003_0215e498*)&var0);
+// USA: RunAddKeyCommand_ov003_0215e510
+extern "C" ARM int RunAddKeyCommand_ov003_0215e510(struct Struct_ov003_0215e510_2* params) {
+    struct Struct_ov003_0215e510 key;
+    InitKeyboardKey_ov003_0215e498((struct Struct_ov003_0215e498*)&key);
 
-    var0.keyId_10_ = (short)((Script::Parameter*)&arg0->keyId_0_)->ToInt();
-    var0.x_0_ = (short)((Script::Parameter*)&arg0->x_8_)->ToInt();
-    var0.y_2_ = (short)((Script::Parameter*)&arg0->y_10_)->ToInt();
+    key.keyId_10_ = (short)((Script::Parameter*)&params->keyId_0_)->ToInt();
+    key.x_0_ = (short)((Script::Parameter*)&params->x_8_)->ToInt();
+    key.y_2_ = (short)((Script::Parameter*)&params->y_10_)->ToInt();
 
-    char* var1 = (char*)(void*)((Script::Parameter*)&arg0->character_18_)->ToString();
-    if (var1 != NULL) {
-        int var2 = func_020d2ff0(var1);
-        if (var2 != 0) {
-            char* var3 = (char*)((SafeAllocator*)gKeyListScriptContext_ov003_02180cb8.pAllocator_0_)->Allocate(var2 + 1);
-            var0.pLabel_4_ = (int)var3;
-            sprintf(var3, var1);
+    char* label = (char*)(void*)((Script::Parameter*)&params->character_18_)->ToString();
+    if (label != NULL) {
+        int labelLength = func_020d2ff0(label);
+        if (labelLength != 0) {
+            char* labelCopy = (char*)((SafeAllocator*)gKeyListScriptContext_ov003_02180cb8.pAllocator_0_)->Allocate(labelLength + 1);
+            key.pLabel_4_ = (int)labelCopy;
+            sprintf(labelCopy, label);
         }
     }
 
-    char* var4 = (char*)(void*)((Script::Parameter*)&arg0->alternateText_20_)->ToString();
-    if (var4 != NULL) {
-        int var5 = func_020d2ff0(var4);
-        if (var5 != 0) {
-            char* var6 = (char*)((SafeAllocator*)gKeyListScriptContext_ov003_02180cb8.pAllocator_0_)->Allocate(var5 + 1);
-            var0.pShiftedLabel_8_ = (int)var6;
-            sprintf(var6, var4);
+    char* shiftedLabel = (char*)(void*)((Script::Parameter*)&params->alternateText_20_)->ToString();
+    if (shiftedLabel != NULL) {
+        int shiftedLabelLength = func_020d2ff0(shiftedLabel);
+        if (shiftedLabelLength != 0) {
+            char* shiftedLabelCopy = (char*)((SafeAllocator*)gKeyListScriptContext_ov003_02180cb8.pAllocator_0_)->Allocate(shiftedLabelLength + 1);
+            key.pShiftedLabel_8_ = (int)shiftedLabelCopy;
+            sprintf(shiftedLabelCopy, shiftedLabel);
         }
     }
 
-    var0.layoutMask_c_ = (unsigned char)((Script::Parameter*)&arg0->layoutMask_28_)->ToInt();
-    var0.keyAction_d_ = (unsigned char)((Script::Parameter*)&arg0->keyType_30_)->ToInt();
-    var0.sizeType_e_ = (unsigned char)((Script::Parameter*)&arg0->sizeType_38_)->ToInt();
+    key.layoutMask_c_ = (unsigned char)((Script::Parameter*)&params->layoutMask_28_)->ToInt();
+    key.keyAction_d_ = (unsigned char)((Script::Parameter*)&params->keyType_30_)->ToInt();
+    key.sizeType_e_ = (unsigned char)((Script::Parameter*)&params->sizeType_38_)->ToInt();
 
-    AddKey_ov003_0215e790(gKeyListScriptContext_ov003_02180cb8.unknown_4_, &var0);
+    AddKey_ov003_0215e790(gKeyListScriptContext_ov003_02180cb8.pKeyList_4_, &key);
     return 1;
 }

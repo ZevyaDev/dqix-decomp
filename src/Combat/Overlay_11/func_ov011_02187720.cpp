@@ -34,8 +34,8 @@ struct Struct_ov011_02187720 {
 
 struct Struct_ov011_02187720_2 {
     char unknown_0_[0x6b8];
-    char unknown_6b8_[10][sizeof(SafeAllocator)];
-    char unknown_780_[sizeof(SafeAllocator)];
+    char partAllocators_6b8_[10][sizeof(SafeAllocator)];
+    char animationAllocator_780_[sizeof(SafeAllocator)];
     char unknown_794_[0xc20 - 0x794];
 };
 
@@ -46,50 +46,50 @@ struct Struct_ov011_02187720_3 {
     char unknown_1860_[0x10];
 };
 
-// USA: func_ov011_02187720
-extern "C" ARM int func_ov011_02187720(struct ScriptValue_ov011_02184c30* arg0, int arg1) {
-    Struct_ov011_02187720_3 var0;
-    void* var1;
-    SafeAllocator* var2;
-    Struct_ov011_02187720_2* var3;
-    int var4;
-    Struct_ov011_02187720* var5;
-    void* var6;
-    int var7;
-    int var8;
-    int var9;
+// USA: AddCurrentMenuCharacterModel_ov011_02187720
+extern "C" ARM int AddCurrentMenuCharacterModel_ov011_02187720(struct ScriptValue_ov011_02184c30* params, int numParams) {
+    Struct_ov011_02187720_3 objectTemplate;
+    void* object;
+    SafeAllocator* partAllocator;
+    Struct_ov011_02187720_2* characterModel;
+    int memberIndex;
+    Struct_ov011_02187720* heap;
+    void* menu;
+    int heapId;
+    int itemTableObjectId;
+    int id;
 
-    var9 = func_ov011_02184c30(&arg0[0]);
-    var7 = func_ov011_02184c30(&arg0[1]);
-    var8 = func_ov011_02184c30(&arg0[2]);
-    func_ov011_02184c30(&arg0[3]);
-    var6 = GetCurrentMenu_ov017_021b2164();
-    var5 = (Struct_ov011_02187720*)func_ov011_021845f8(var6, var7);
-    if (var5 == 0)
+    id = func_ov011_02184c30(&params[0]);
+    heapId = func_ov011_02184c30(&params[1]);
+    itemTableObjectId = func_ov011_02184c30(&params[2]);
+    func_ov011_02184c30(&params[3]);
+    menu = GetCurrentMenu_ov017_021b2164();
+    heap = (Struct_ov011_02187720*)func_ov011_021845f8(menu, heapId);
+    if (heap == 0)
         return 0;
 
-    var5->allocator_4_.GetSizeWithLargestBlockRemoved();
-    var4 = (*(int**)((char*)GetGameResources() + R(0x392c, 0x3b4c)))[0x13];
-    var1 = var5->allocator_4_.Allocate(sizeof(Struct_ov011_02187720_3));
-    if (var1 == 0)
+    heap->allocator_4_.GetSizeWithLargestBlockRemoved();
+    memberIndex = (*(int**)((char*)GetGameResources() + R(0x392c, 0x3b4c)))[0x13];
+    object = heap->allocator_4_.Allocate(sizeof(Struct_ov011_02187720_3));
+    if (object == 0)
         return 0;
 
-    var0.pVtable_0_ = &gCharacterModelMenuObjectVtable_ov023_021ff5b4;
-    var3 = var0.characterModels_20_;
+    objectTemplate.pVtable_0_ = &gCharacterModelMenuObjectVtable_ov023_021ff5b4;
+    characterModel = objectTemplate.characterModels_20_;
     do {
-        var2 = (SafeAllocator*)var3->unknown_6b8_;
+        partAllocator = (SafeAllocator*)characterModel->partAllocators_6b8_;
         do {
-            var2->ResetAllocatorPointer();
-            var2++;
-        } while (var2 < (SafeAllocator*)(var3->unknown_6b8_ + 10));
-        ((SafeAllocator*)var3->unknown_780_)->ResetAllocatorPointer();
-        InitCharacterModel_ov023_021e4e8c(var3);
-        var3++;
-    } while (var3 < var0.characterModels_20_ + 2);
-    memcpy(var1, &var0, sizeof(Struct_ov011_02187720_3));
-    if (!func_ov023_021fc518(var1, var6, var9, var7, var8, var4))
+            partAllocator->ResetAllocatorPointer();
+            partAllocator++;
+        } while (partAllocator < (SafeAllocator*)(characterModel->partAllocators_6b8_ + 10));
+        ((SafeAllocator*)characterModel->animationAllocator_780_)->ResetAllocatorPointer();
+        InitCharacterModel_ov023_021e4e8c(characterModel);
+        characterModel++;
+    } while (characterModel < objectTemplate.characterModels_20_ + 2);
+    memcpy(object, &objectTemplate, sizeof(Struct_ov011_02187720_3));
+    if (!func_ov023_021fc518(object, menu, id, heapId, itemTableObjectId, memberIndex))
         return 0;
 
-    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)GetMenuObjectList_ov011_021849c8(var6), (struct MenuObject_ov004_0215c30c_2*)var1);
+    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)GetMenuObjectList_ov011_021849c8(menu), (struct MenuObject_ov004_0215c30c_2*)object);
     return 1;
 }

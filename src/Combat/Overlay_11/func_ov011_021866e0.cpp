@@ -34,26 +34,26 @@ struct Struct_ov011_021866e0_2 {
     char unknown_4_[0x24 - 4];
 };
 
-// USA: func_ov011_021866e0
-extern "C" ARM int func_ov011_021866e0(struct ScriptValue_ov011_02184c30* arg0, int arg1) {
-    int var0 = func_ov011_02184c30(&arg0[0]);
-    int var1 = func_ov011_02184c30(&arg0[1]);
-    void* var2 = GetCurrentMenu_ov017_021b2164();
-    Struct_ov011_021866e0* var3 = (Struct_ov011_021866e0*)func_ov011_021845f8(var2, var1);
-    if (var3 == 0)
+// USA: AddCurrentMenuMapDisplay_ov011_021866e0
+extern "C" ARM int AddCurrentMenuMapDisplay_ov011_021866e0(struct ScriptValue_ov011_02184c30* params, int numParams) {
+    int id = func_ov011_02184c30(&params[0]);
+    int heapId = func_ov011_02184c30(&params[1]);
+    void* menu = GetCurrentMenu_ov017_021b2164();
+    Struct_ov011_021866e0* heap = (Struct_ov011_021866e0*)func_ov011_021845f8(menu, heapId);
+    if (heap == 0)
         return 0;
 
-    var3->allocator_4_.GetSizeWithLargestBlockRemoved();
-    void* var4 = var3->allocator_4_.Allocate(sizeof(Struct_ov011_021866e0_2));
-    if (var4 == 0)
+    heap->allocator_4_.GetSizeWithLargestBlockRemoved();
+    void* object = heap->allocator_4_.Allocate(sizeof(Struct_ov011_021866e0_2));
+    if (object == 0)
         return 0;
 
-    Struct_ov011_021866e0_2 var5;
-    var5.pVtable_0_ = &gMapDisplayMenuObjectVtable_ov023_021fef74;
-    memcpy(var4, &var5, sizeof(Struct_ov011_021866e0_2));
-    if (!InitMapDisplayMenuObject_ov023_021fba80(var4, (int)var2, var0, var1))
+    Struct_ov011_021866e0_2 objectTemplate;
+    objectTemplate.pVtable_0_ = &gMapDisplayMenuObjectVtable_ov023_021fef74;
+    memcpy(object, &objectTemplate, sizeof(Struct_ov011_021866e0_2));
+    if (!InitMapDisplayMenuObject_ov023_021fba80(object, (int)menu, id, heapId))
         return 0;
 
-    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)GetMenuObjectList_ov011_021849c8(var2), (struct MenuObject_ov004_0215c30c_2*)var4);
+    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)GetMenuObjectList_ov011_021849c8(menu), (struct MenuObject_ov004_0215c30c_2*)object);
     return 1;
 }

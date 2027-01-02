@@ -28,41 +28,41 @@ extern "C" void SetMenuTextLabelStringId_ov023_021f645c(void* menu, int id, unsi
 extern "C" void SetMenuNumberLabelValue_ov023_021f64a8(void* menu, int id, unsigned short value, int colorIndex);
 extern "C" int func_ov023_021f6680(void* arg0, int arg1);
 
-// USA: func_ov004_02155d54
-extern "C" ARM int func_ov004_02155d54(void* arg0) {
-    SetMenuGridCursorWrapped_ov023_021f9da0(FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 5), 1);
+// USA: ShowItemListCollectedCount_ov004_02155d54
+extern "C" ARM int ShowItemListCollectedCount_ov004_02155d54(void* menu) {
+    SetMenuGridCursorWrapped_ov023_021f9da0(FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 5), 1);
 
-    short var0, var1, var2;
-    GetItemListCursorCategory_ov004_0215513c(arg0, &var0, &var1, &var2);
+    short categoryGroup, category, subcategory;
+    GetItemListCursorCategory_ov004_0215513c(menu, &categoryGroup, &category, &subcategory);
 
-    unsigned short var3;
-    unsigned short var4 = 0xd;
-    if (var0 == 0) {
-        var3 = (short)gItemListCompletion_ov004_021707c4->collectedCount_e_;
-    } else if (var1 == 8) {
-        var3 = CountCollectedItems_ov004_02155090();
-        var4 = 0xe;
+    unsigned short collectedCount;
+    unsigned short stringId = 0xd;
+    if (categoryGroup == 0) {
+        collectedCount = (short)gItemListCompletion_ov004_021707c4->collectedCount_e_;
+    } else if (category == 8) {
+        collectedCount = CountCollectedItems_ov004_02155090();
+        stringId = 0xe;
     } else {
-        var3 = CountCollectedImportantItems_ov004_02155104();
-        var4 = 0xf;
+        collectedCount = CountCollectedImportantItems_ov004_02155104();
+        stringId = 0xf;
     }
 
 #if !defined(jpn)
-    Struct_ov004_02155d54_3* var5 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x14);
-    if (var5) {
-        char* var6 = (char*)FindMenuObjectString_ov023_021f63ac(arg0, 4, GetMenuTextLabelStringId_ov023_021f6378(arg0, 0x19));
-        if (var6 == 0 || *var6 == 0) {
-            Struct_ov004_02155d54_3* var7 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0x19);
-            if (var7) {
-                const Struct_ov004_02155d54& var8 = var7->inline_ov004_02155d54_9();
-                var5->inline_ov004_02155d54_8(var8);
+    Struct_ov004_02155d54_3* numberLabel = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x14);
+    if (numberLabel) {
+        char* labelText = (char*)FindMenuObjectString_ov023_021f63ac(menu, 4, GetMenuTextLabelStringId_ov023_021f6378(menu, 0x19));
+        if (labelText == 0 || *labelText == 0) {
+            Struct_ov004_02155d54_3* textLabel = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0x19);
+            if (textLabel) {
+                const Struct_ov004_02155d54& labelPosition = textLabel->inline_ov004_02155d54_9();
+                numberLabel->inline_ov004_02155d54_8(labelPosition);
             }
         }
     }
 #endif
 
-    SetMenuTextLabelStringId_ov023_021f645c(arg0, 7, var4, 0xf);
-    SetMenuNumberLabelValue_ov023_021f64a8(arg0, 0x14, var3, 0xf);
-    func_ov023_021f6680(arg0, 0x10);
+    SetMenuTextLabelStringId_ov023_021f645c(menu, 7, stringId, 0xf);
+    SetMenuNumberLabelValue_ov023_021f64a8(menu, 0x14, collectedCount, 0xf);
+    func_ov023_021f6680(menu, 0x10);
     return 0;
 }

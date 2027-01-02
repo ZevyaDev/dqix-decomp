@@ -28,28 +28,28 @@ struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
 extern "C" void AppendMenuObject_ov023_021f67ac(struct MenuObjectList_ov004_0215c30c*, struct MenuObject_ov004_0215c30c_2*);
 
-// USA: func_ov011_0218577c
-extern "C" ARM int func_ov011_0218577c(struct ScriptValue_ov011_02184c30* arg0) {
-    int var0 = func_ov011_02184c30(arg0);
-    int var1 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 8));
-    int var2 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 0x10));
-    int var3 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 0x18));
+// USA: AddCurrentMenuGrid_ov011_0218577c
+extern "C" ARM int AddCurrentMenuGrid_ov011_0218577c(struct ScriptValue_ov011_02184c30* params) {
+    int id = func_ov011_02184c30(params);
+    int heapId = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)params + 8));
+    int columnCount = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)params + 0x10));
+    int rowCount = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)params + 0x18));
 
-    void* var4 = GetCurrentMenu_ov017_021b2164();
-    void* var5 = func_ov011_021845f8(var4, var1);
-    if (!var5) return 0;
+    void* menu = GetCurrentMenu_ov017_021b2164();
+    void* heap = func_ov011_021845f8(menu, heapId);
+    if (!heap) return 0;
 
-    ((SafeAllocator*)((char*)var5 + 4))->GetSizeWithLargestBlockRemoved();
-    void* var6 = ((SafeAllocator*)((char*)var5 + 4))->Allocate(0x64);
-    if (!var6) return 0;
+    ((SafeAllocator*)((char*)heap + 4))->GetSizeWithLargestBlockRemoved();
+    void* object = ((SafeAllocator*)((char*)heap + 4))->Allocate(0x64);
+    if (!object) return 0;
 
-    Struct_ov011_0218577c var7;
-    var7.pVtable_0_ = &data_ov024_021fe80c;
-    memcpy(var6, &var7, 0x64);
+    Struct_ov011_0218577c objectTemplate;
+    objectTemplate.pVtable_0_ = &data_ov024_021fe80c;
+    memcpy(object, &objectTemplate, 0x64);
 
-    if (!InitMenuGrid_ov023_021f8cf4(var6, var4, var0, var1, var3, var2)) return 0;
+    if (!InitMenuGrid_ov023_021f8cf4(object, menu, id, heapId, rowCount, columnCount)) return 0;
 
-    void* var8 = GetMenuObjectList_ov011_021849c8(var4);
-    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)var8, (struct MenuObject_ov004_0215c30c_2*)var6);
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)objectList, (struct MenuObject_ov004_0215c30c_2*)object);
     return 1;
 }

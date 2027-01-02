@@ -21,7 +21,7 @@ extern "C" void ResetMenuTask_ov017_021b2174(unsigned char* node);
 extern "C" void SetMenuTaskFileName_ov017_021b2ba0(MenuTask_0206f81c_2* menuTask, char* fileName);
 extern "C" void SetMenuTaskSetupFunction_ov017_021b2bd0(void* menuTask, int setupFunction, int overlayId);
 extern "C" void AppendToQueue_020469b4(Queue_0201bdac_2* queue, QueueNode_0201bdac* node);
-extern "C" void func_ov004_0216aa70(SafeAllocator* arg0, void* arg1);
+extern "C" void SetupPalsMenu_ov004_0216aa70(SafeAllocator* allocator, void* menu);
 extern char gPalsPastAndPresentMenuFileName_ov008_0218b594;
 
 struct Struct_ov008_0218b084 {
@@ -87,7 +87,7 @@ extern "C" ARM void CloseBattleRecordsDialogView_ov008_0218b084(Struct_ov008_021
         taskQueue = *(Queue_0201bdac_2**)((char*)gameResources + R(0x34ec,0x36fc));
         ResetMenuTask_ov017_021b2174(menuTask);
         SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, &gPalsPastAndPresentMenuFileName_ov008_0218b594);
-        SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)func_ov004_0216aa70, OVERLAY_ID(4));
+        SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)SetupPalsMenu_ov004_0216aa70, OVERLAY_ID(4));
         AppendToQueue_020469b4(taskQueue, (QueueNode_0201bdac*)menuTask);
     }
     battleRecordsDialog->isFinished_eb8_ = 1;

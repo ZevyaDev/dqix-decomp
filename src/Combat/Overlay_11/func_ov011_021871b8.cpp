@@ -25,32 +25,32 @@ struct MenuObjectList_ov004_0215c30c;
 struct MenuObject_ov004_0215c30c_2;
 extern "C" void AppendMenuObject_ov023_021f67ac(struct MenuObjectList_ov004_0215c30c*, struct MenuObject_ov004_0215c30c_2*);
 
-// USA: func_ov011_021871b8
-extern "C" ARM int func_ov011_021871b8(struct ScriptValue_ov011_02184c30* arg0) {
-    int var0 = func_ov011_02184c30(arg0);
-    int var1 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 8));
-    int var2 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 0x10));
-    int var3 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 0x18));
-    int var4 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 0x20));
-    int var5 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 0x28));
-    int var6 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 0x30));
-    int var7 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)arg0 + 0x38));
+// USA: AddCurrentMenuFilledRect_ov011_021871b8
+extern "C" ARM int AddCurrentMenuFilledRect_ov011_021871b8(struct ScriptValue_ov011_02184c30* params) {
+    int id = func_ov011_02184c30(params);
+    int heapId = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)params + 8));
+    int windowId = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)params + 0x10));
+    int x = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)params + 0x18));
+    int y = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)params + 0x20));
+    int width = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)params + 0x28));
+    int height = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)params + 0x30));
+    int colorIndex = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)((char*)params + 0x38));
 
-    void* var8 = GetCurrentMenu_ov017_021b2164();
-    void* var9 = func_ov011_021845f8(var8, var1);
-    if (!var9) return 0;
+    void* menu = GetCurrentMenu_ov017_021b2164();
+    void* heap = func_ov011_021845f8(menu, heapId);
+    if (!heap) return 0;
 
-    ((SafeAllocator*)((char*)var9 + 4))->GetSizeWithLargestBlockRemoved();
-    void* var10 = ((SafeAllocator*)((char*)var9 + 4))->Allocate(0x30);
-    if (!var10) return 0;
+    ((SafeAllocator*)((char*)heap + 4))->GetSizeWithLargestBlockRemoved();
+    void* object = ((SafeAllocator*)((char*)heap + 4))->Allocate(0x30);
+    if (!object) return 0;
 
-    Struct_ov011_021871b8 var11;
-    var11.pVtable_0_ = &gFilledRectMenuObjectVtable_ov023_021ff4b0;
-    memcpy(var10, &var11, 0x30);
+    Struct_ov011_021871b8 objectTemplate;
+    objectTemplate.pVtable_0_ = &gFilledRectMenuObjectVtable_ov023_021ff4b0;
+    memcpy(object, &objectTemplate, 0x30);
 
-    if (!func_ov023_021fc408(var10, var8, var0, var1, var2, var3, var4, var5, var6, var7)) return 0;
+    if (!func_ov023_021fc408(object, menu, id, heapId, windowId, x, y, width, height, colorIndex)) return 0;
 
-    void* var12 = GetMenuObjectList_ov011_021849c8(var8);
-    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)var12, (struct MenuObject_ov004_0215c30c_2*)var10);
+    void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+    AppendMenuObject_ov023_021f67ac((struct MenuObjectList_ov004_0215c30c*)objectList, (struct MenuObject_ov004_0215c30c_2*)object);
     return 1;
 }

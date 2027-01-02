@@ -22,13 +22,13 @@ extern unsigned char data_ov004_021707e8;
 
 #define D021707e8 ((char*)&data_ov004_021707e8)
 
-// USA: func_ov004_021613f8
-extern "C" ARM int func_ov004_021613f8(void* arg0) {
+// USA: ShowPreviousAttributesCategoryPage_ov004_021613f8
+extern "C" ARM int ShowPreviousAttributesCategoryPage_ov004_021613f8(void* menu) {
     if (*(signed char*)(D021707e8 + Enum_ov004_021613f8_6) <= 1) return 0;
 
-    void* var0 = *(void**)(D021707e8 + 0x1c);
-    if (!HasPartyMember_ov004_0215f74c((int)arg0, (int)var0)) {
-        ShowNextMemberAttributes_ov004_0215fdfc(arg0);
+    void* memberIndex = *(void**)(D021707e8 + 0x1c);
+    if (!HasPartyMember_ov004_0215f74c((int)menu, (int)memberIndex)) {
+        ShowNextMemberAttributes_ov004_0215fdfc(menu);
         return 0;
     }
 
@@ -39,23 +39,23 @@ extern "C" ARM int func_ov004_021613f8(void* arg0) {
 
     switch (*(unsigned char*)(D021707e8 + Enum_ov004_021613f8_7) - 0x64) {
     case 0:
-        *(unsigned char*)(D021707e8 + Enum_ov004_021613f8_8) = (unsigned char)GetNextUnlockedVocationSlot_ov004_0215e9dc(arg0, *(void**)(D021707e8 + 0x1c), *(unsigned char*)(D021707e8 + Enum_ov004_021613f8_8), 0);
-        ShowVocationAttributes_ov004_0216033c(arg0);
+        *(unsigned char*)(D021707e8 + Enum_ov004_021613f8_8) = (unsigned char)GetNextUnlockedVocationSlot_ov004_0215e9dc(menu, *(void**)(D021707e8 + 0x1c), *(unsigned char*)(D021707e8 + Enum_ov004_021613f8_8), 0);
+        ShowVocationAttributes_ov004_0216033c(menu);
         break;
     case 1:
-        *(unsigned char*)(D021707e8 + Enum_ov004_021613f8_8) = (unsigned char)GetNextUnlockedVocationSlot_ov004_0215e9dc(arg0, *(void**)(D021707e8 + 0x1c), *(unsigned char*)(D021707e8 + Enum_ov004_021613f8_8), 0);
-        ShowVocationSpells_ov004_02161514(arg0);
+        *(unsigned char*)(D021707e8 + Enum_ov004_021613f8_8) = (unsigned char)GetNextUnlockedVocationSlot_ov004_0215e9dc(menu, *(void**)(D021707e8 + 0x1c), *(unsigned char*)(D021707e8 + Enum_ov004_021613f8_8), 0);
+        ShowVocationSpells_ov004_02161514(menu);
         break;
     case 2:
         MoveToPreviousSkillSetPage_ov004_0215ef9c(1);
-        ShowSkillSetAbilities_ov004_02161c18(arg0);
+        ShowSkillSetAbilities_ov004_02161c18(menu);
         break;
     case 3:
         MoveToPreviousSkillSetPage_ov004_0215ef9c(0);
-        ShowSkillSetTraits_ov004_02162108(arg0);
+        ShowSkillSetTraits_ov004_02162108(menu);
         break;
     }
 
-    RedrawMenuWindow_ov023_021f809c((struct MenuWindow_ov004_0215fdfc*)FindMenuWindow_ov004_0215e4c0(arg0, 3), arg0);
+    RedrawMenuWindow_ov023_021f809c((struct MenuWindow_ov004_0215fdfc*)FindMenuWindow_ov004_0215e4c0(menu, 3), menu);
     return 0;
 }

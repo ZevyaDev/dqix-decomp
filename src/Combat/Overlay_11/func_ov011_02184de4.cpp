@@ -8,7 +8,7 @@ struct ScriptValue_ov011_02184c30 {
 };
 
 struct Struct_ov011_02184de4 {
-    ScriptValue_ov011_02184c30 unknown_0_;
+    ScriptValue_ov011_02184c30 allocatorKind_0_;
     ScriptValue_ov011_02184c30 heapId_8_;
 };
 
@@ -19,39 +19,39 @@ extern "C" ARM void* FindHeapById_ov011_021842c8(unsigned char* heap, unsigned i
 extern "C" ARM void InitHeapNode_ov011_021842a0(void* heap);
 extern "C" ARM void* AppendHeapSibling_ov011_02184324(void* heap, void* sibling);
 
-// USA: func_ov011_02184de4
-extern "C" ARM int func_ov011_02184de4(struct Struct_ov011_02184de4* arg0) {
-    void* var0 = GetGameResources();
-    void* var1 = GetCurrentMenu_ov017_021b2164();
-    var1 = func_ov011_021845f4();
+// USA: CreateCurrentMenuSiblingHeap_ov011_02184de4
+extern "C" ARM int CreateCurrentMenuSiblingHeap_ov011_02184de4(struct Struct_ov011_02184de4* params) {
+    void* resources = GetGameResources();
+    void* menu = GetCurrentMenu_ov017_021b2164();
+    menu = func_ov011_021845f4();
 
-    int var2 = func_ov011_02184c30(&arg0->unknown_0_);
-    void* var3;
-    int var4 = func_ov011_02184c30(&arg0->heapId_8_);
+    int allocatorKind = func_ov011_02184c30(&params->allocatorKind_0_);
+    void* parentAllocator;
+    int heapId = func_ov011_02184c30(&params->heapId_8_);
 
-    void* var5 = FindHeapById_ov011_021842c8((unsigned char*)var1, var4);
-    if (var5 != 0) return 0;
+    void* existingHeap = FindHeapById_ov011_021842c8((unsigned char*)menu, heapId);
+    if (existingHeap != 0) return 0;
 
-    var3 = 0;
-    switch (var2) {
-    case 0: var3 = (char*)var0 + 0x38; break;
-    case 1: var3 = (char*)var0 + 0xc4; break;
-    case 2: var3 = (char*)var0 + 0x9c; break;
+    parentAllocator = 0;
+    switch (allocatorKind) {
+    case 0: parentAllocator = (char*)resources + 0x38; break;
+    case 1: parentAllocator = (char*)resources + 0xc4; break;
+    case 2: parentAllocator = (char*)resources + 0x9c; break;
     }
-    if (var3 == 0) return 0;
+    if (parentAllocator == 0) return 0;
 
-    void* var6 = ((SafeAllocator*)var3)->Allocate(0x20);
-    if (var6 == 0) return 0;
+    void* heap = ((SafeAllocator*)parentAllocator)->Allocate(0x20);
+    if (heap == 0) return 0;
 
-    InitHeapNode_ov011_021842a0(var6);
-    *(int*)var6 = var4;
+    InitHeapNode_ov011_021842a0(heap);
+    *(int*)heap = heapId;
 
-    unsigned int var7 = ((SafeAllocator*)var3)->GetMaxPossibleAllocation();
-    void* var8 = ((SafeAllocator*)var3)->Allocate(var7);
-    if (var8 == 0) return 0;
+    unsigned int bufferSize = ((SafeAllocator*)parentAllocator)->GetMaxPossibleAllocation();
+    void* bufferStart = ((SafeAllocator*)parentAllocator)->Allocate(bufferSize);
+    if (bufferStart == 0) return 0;
 
-    ((SafeAllocator*)((char*)var6 + 4))->CreateTypeB(var8, var7, 4);
+    ((SafeAllocator*)((char*)heap + 4))->CreateTypeB(bufferStart, bufferSize, 4);
 
-    AppendHeapSibling_ov011_02184324(var1, var6);
+    AppendHeapSibling_ov011_02184324(menu, heap);
     return 1;
 }
