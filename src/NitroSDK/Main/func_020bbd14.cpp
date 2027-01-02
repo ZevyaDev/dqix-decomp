@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void func_020d21c0(void);
+extern "C" void InitSoundSystem_020d21c0(void);
 extern "C" void func_020bbdd8(void);
 extern "C" void func_020bbe10(void);
 extern "C" void func_020bbf18(void);
@@ -34,7 +34,7 @@ extern struct Struct_0210cfc0 data_0210cfc0;
 extern "C" ARM void func_020bbd14(void) {
     if (data_0210cfc0.unknown_c_ != 0) return;
     data_0210cfc0.unknown_c_ = 1;
-    func_020d21c0();
+    InitSoundSystem_020d21c0();
     data_0210cfc0.pSleepCallback_10_ = func_020bbdd8;
     data_0210cfc0.sleepCallbackUserdata_14_ = 0;
     data_0210cfc0.pWakeCallback_1c_ = func_020bbe10;

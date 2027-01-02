@@ -35,7 +35,7 @@ struct Struct_02081f70_3 {
 
 extern "C" void* FindStringInList_02072a68(StringList_02072a68_2* stringList, int stringId);
 extern "C" int func_020d2ff0(const char* string);
-extern "C" void func_02050678(Struct_02081f70_2* arg0, short arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7);
+extern "C" void DrawTextWindowTextAt_0204f41c(Struct_02081f70_2* arg0, short arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7);
 
 // JPN: func_02081f70
 extern "C" ARM void func_02081f70(Struct_02081f70* arg0, Struct_02081f70_2* arg1, Struct_02081f70_3* arg2) {
@@ -60,7 +60,7 @@ extern "C" ARM void func_02081f70(Struct_02081f70* arg0, Struct_02081f70_2* arg1
         }
     }
     void* var6 = FindStringInList_02072a68(arg0->unknown_0_, arg2->unknown_e_);
-    func_02050678(arg1, (short)(arg2->unknown_6_ + arg2->unknown_28_), arg2->unknown_8_,
+    DrawTextWindowTextAt_0204f41c(arg1, (short)(arg2->unknown_6_ + arg2->unknown_28_), arg2->unknown_8_,
         var6, arg2->unknown_13_0_, var0, &arg2->unknown_a_, &arg2->unknown_c_);
 }
 #endif

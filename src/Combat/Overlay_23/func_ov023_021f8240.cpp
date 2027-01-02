@@ -184,8 +184,8 @@ extern "C" void* GetMessageWindow_020421a0();
 extern "C" void func_02046608(void* arg0, int, const char* arg2, char* arg3, int, int, unsigned char);
 extern "C" int GetTextWidth_020420e8(const char* text, int font);
 #if !defined(jpn)
-extern "C" void func_0204f41c(Struct_ov023_021f8240_5* arg0, short arg1, short arg2, const char* arg3, unsigned char arg4,
-                              unsigned char arg5, unsigned short* arg6, unsigned short* arg7, int);
+extern "C" void DrawTextWindowTextAt_0204f41c(Struct_ov023_021f8240_5* textWindow, short x, short y, const char* text, unsigned char fontSize,
+                              unsigned char initialColor, unsigned short* textWidth, unsigned short* textHeight, int);
 #endif
 extern "C" void SetMenuTextLabelDrawnWidth_ov023_021f8c48(unsigned char*, unsigned short);
 extern "C" void SetMenuTextLabelDrawnHeight_ov023_021f8c58(unsigned char*, unsigned short);
@@ -201,7 +201,7 @@ extern "C" Struct_ov023_021f8240* GetNextMenuObject_ov023_021f6f18(void* object)
 
 #if defined(jpn)
 extern "C" int func_020d2ff0(const char*);
-extern "C" void func_02050678(Struct_ov023_021f8240_5*, short, short, const char*, int, unsigned char, unsigned short*, unsigned short*);
+extern "C" void DrawTextWindowTextAt_0204f41c(Struct_ov023_021f8240_5*, short, short, const char*, int, unsigned char, unsigned short*, unsigned short*);
 #endif
 
 // USA: DrawMenuWindowContents_ov023_021f8240
@@ -306,9 +306,9 @@ extern "C" ARM void DrawMenuWindowContents_ov023_021f8240(Struct_ov023_021f8240_
             unsigned short drawnTextWidth;
             unsigned short drawnTextHeight;
 #if defined(jpn)
-            func_02050678(&window->textWindow_20_, var17, var18, text, fontSize, textColorIndex, &drawnTextWidth, &drawnTextHeight);
+            DrawTextWindowTextAt_0204f41c(&window->textWindow_20_, var17, var18, text, fontSize, textColorIndex, &drawnTextWidth, &drawnTextHeight);
 #else
-            func_0204f41c(&window->textWindow_20_, textX, textY, text, fontSize, textColorIndex, &drawnTextWidth, &drawnTextHeight, 0);
+            DrawTextWindowTextAt_0204f41c(&window->textWindow_20_, textX, textY, text, fontSize, textColorIndex, &drawnTextWidth, &drawnTextHeight, 0);
 #endif
             SetMenuTextLabelDrawnWidth_ov023_021f8c48((unsigned char*)textLabel, drawnTextWidth);
             SetMenuTextLabelDrawnHeight_ov023_021f8c58((unsigned char*)textLabel, drawnTextHeight);

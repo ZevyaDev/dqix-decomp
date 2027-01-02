@@ -138,12 +138,12 @@ extern "C" FlagManager_0205faf4_3* func_0205ec34();
 extern "C" void ClearMessageParams_02046380(MessageWindow_020465c0*);
 extern "C" void DrawQuestDisplayNumber_0208d42c(void*, Struct_0208bf78_2*, short, short, int, unsigned char, unsigned char, unsigned char, unsigned char);
 #if defined(jpn)
-extern "C" void func_02050678(void*, short, short, const char*, int, unsigned char, short*, short*);
+extern "C" void DrawTextWindowTextAt_0204f41c(void*, short, short, const char*, int, unsigned char, short*, short*);
 extern "C" void func_020474a8(MessageWindow_020465c0*, int, const char*, char*);
 extern "C" int func_020d2ff0(const char*);
 extern char data_020f1234[], data_020f129b[];
 #else
-extern "C" void func_0204f41c(Struct_0208bf78_2*, short, short, const char*, int, unsigned char, short*, short*, int);
+extern "C" void DrawTextWindowTextAt_0204f41c(Struct_0208bf78_2*, short, short, const char*, int, unsigned char, short*, short*, int);
 extern "C" void func_02046608(MessageWindow_020465c0*, int, const char*, char*, int, int, unsigned char);
 extern "C" int GetTextWidth_020420e8(char*, int);
 extern char gQuestMessagePath_020f1120[], gQuestMessageFileName_020f113b[], gQuestDateFormat_020f1197[];
@@ -175,7 +175,7 @@ static inline void inline_0208bf78_6(void* arg0, short arg1, short arg2, int arg
         short var2;
         sprintf(var0, data_020f129b, arg3);
         func_020d2ff0(var0);
-        func_02050678(arg0, arg1, arg2, var0, 8, arg4, &var1, &var2);
+        DrawTextWindowTextAt_0204f41c(arg0, arg1, arg2, var0, 8, arg4, &var1, &var2);
     }
 }
 #endif
@@ -263,9 +263,9 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
             char numberText[8] = {0};
             sprintf(numberText, gQuestNumberFormat_020f1192, questNumber);
 #if defined(jpn)
-            func_02050678(&textWindow, 0x18, 0x16, numberText, 0xc, 0xf, &textWidth, &textHeight);
+            DrawTextWindowTextAt_0204f41c(&textWindow, 0x18, 0x16, numberText, 0xc, 0xf, &textWidth, &textHeight);
 #else
-            func_0204f41c(&textWindow, 0x18, 0x14, numberText, 0xc, 0xf, &textWidth, &textHeight, 0);
+            DrawTextWindowTextAt_0204f41c(&textWindow, 0x18, 0x14, numberText, 0xc, 0xf, &textWidth, &textHeight, 0);
 #endif
             int text = GetQuestMessageTitle_0208d9e8((QuestMessageList_0208bf78_5*)&display->questMessages_1c_, questNumber);
             bool isTitleHidden = 0;
@@ -274,11 +274,11 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
             }
             if (isTitleHidden) text = ((int)((StringList*)(&display->stringList_4_))->GetString(3));
 #if defined(jpn)
-            func_02050678(&textWindow, 0x48, 0x16, (const char*)text, 0xc, 0xf, &textWidth, &textHeight);
+            DrawTextWindowTextAt_0204f41c(&textWindow, 0x48, 0x16, (const char*)text, 0xc, 0xf, &textWidth, &textHeight);
             int idx = 0;
 #else
             int idx = 0;
-            func_0204f41c(&textWindow, 0x30, 0x14, (const char*)text, 0xc, 0xf, &textWidth, &textHeight, idx);
+            DrawTextWindowTextAt_0204f41c(&textWindow, 0x30, 0x14, (const char*)text, 0xc, 0xf, &textWidth, &textHeight, idx);
 #endif
             if (inline_0208bf78_4(inline_0208bf78_2(questManager, questNumber), 2)) {
                 text = GetQuestMessageProgressText_0208da18((QuestMessageList_0208bf78_5*)&display->questMessages_1c_, questNumber,
@@ -342,17 +342,17 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
             }
 #if defined(jpn)
             func_020474a8(messageWindow, 0xc, (const char*)text, bodyText);
-            func_02050678(&textWindow, 0x13, 0x2e, bodyText, 0xc, 0xf, &textWidth, &textHeight);
+            DrawTextWindowTextAt_0204f41c(&textWindow, 0x13, 0x2e, bodyText, 0xc, 0xf, &textWidth, &textHeight);
 #else
             func_02046608(messageWindow, 0xc, (const char*)text, bodyText, 0xe0, 0, 1);
-            func_0204f41c(&textWindow, 0x10, 0x28, bodyText, 0xc, 0xf, &textWidth, &textHeight, 0);
+            DrawTextWindowTextAt_0204f41c(&textWindow, 0x10, 0x28, bodyText, 0xc, 0xf, &textWidth, &textHeight, 0);
 #endif
             textWindow.unknown_8c_.characterAdvance_28_ = 0xa;
             textWindow.unknown_8c_.lineHeight_2a_ = 0x10;
 #if defined(jpn)
-            func_02050678(&textWindow, 0, 0, (const char*)((int)((StringList*)(&display->stringList_4_))->GetString(idx)), 0xa, 0xe, &textWidth, &textHeight);
+            DrawTextWindowTextAt_0204f41c(&textWindow, 0, 0, (const char*)((int)((StringList*)(&display->stringList_4_))->GetString(idx)), 0xa, 0xe, &textWidth, &textHeight);
 #else
-            func_0204f41c(&textWindow, 0, 0, (const char*)((int)((StringList*)(&display->stringList_4_))->GetString(idx)), 0xa, 0xe, &textWidth, &textHeight, 0);
+            DrawTextWindowTextAt_0204f41c(&textWindow, 0, 0, (const char*)((int)((StringList*)(&display->stringList_4_))->GetString(idx)), 0xa, 0xe, &textWidth, &textHeight, 0);
 #endif
             textWindow.unknown_8c_.characterAdvance_28_ = 8;
             textWindow.unknown_8c_.lineHeight_2a_ = 0x10;
@@ -373,7 +373,7 @@ extern "C" ARM void LoadQuestDisplay_0208bf78(Struct_0208bf78_4* display) {
                 Struct_0208bf78_6 timestamp = inline_0208bf78_3(questManager, inline_0208bf78_2(questManager, questNumber));
                 char dateText[0x100] = {0};
                 sprintf(dateText, gQuestDateFormat_020f1197, timestamp.day_1_3_, ((int)((StringList*)(&display->stringList_4_))->GetString((short)(timestamp.month_0_7_ + 4))), timestamp.year_0_0_ + 2000);
-                func_0204f41c(&textWindow, 0xc6 - GetTextWidth_020420e8(dateText, 0), 0xa8, dateText, 8, 0xf, &textWidth, &textHeight, 0);
+                DrawTextWindowTextAt_0204f41c(&textWindow, 0xc6 - GetTextWidth_020420e8(dateText, 0), 0xa8, dateText, 8, 0xf, &textWidth, &textHeight, 0);
                 DrawQuestDisplayNumber_0208d42c(display, &textWindow, 0xd7, 0xa8, timestamp.hour_2_0_, 0xf, 2, 1, 1);
                 DrawQuestDisplayNumber_0208d42c(display, &textWindow, 0xda, 0xa8, timestamp.minute_2_5_, 0xf, 2, 0, 1);
             }

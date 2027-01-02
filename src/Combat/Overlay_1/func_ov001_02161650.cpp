@@ -27,35 +27,35 @@ struct Struct_ov001_02161650 { int objectType_0_; int unknown_4_; int unknown_8_
 struct Struct_ov001_02165880_46 { char unknown_0_[4]; Struct_ov001_02161650* pEventObjectSlots_4_; };
 extern struct Struct_ov001_02165880_46 data_ov001_02165880;
 
-// USA: func_ov001_02161650
-extern "C" ARM int func_ov001_02161650(char* arg0) {
-    GameState* var0 = GameState::GetInstance();
-    SafeAllocator* var1 = data_ov001_021658b8[0];
-    void* var2 = GetZoneAndSavedCamera_02010768(var0);
+// USA: RunStartEventObjectBoneCameraScriptCommand_ov001_02161650
+extern "C" ARM int RunStartEventObjectBoneCameraScriptCommand_ov001_02161650(char* args) {
+    GameState* gameState = GameState::GetInstance();
+    SafeAllocator* allocator = data_ov001_021658b8[0];
+    void* zoneAndSavedCamera = GetZoneAndSavedCamera_02010768(gameState);
 
-    int var3 = GetScriptValueAsInt_ov017_021d60f4(arg0);
-    void* var4 = GetScriptValueAsString_ov017_021d612c(arg0 + 0x8);
-    void* var5 = GetScriptValueAsString_ov017_021d612c(arg0 + 0x10);
+    int actorIndex = GetScriptValueAsInt_ov017_021d60f4(args);
+    void* eyeBoneName = GetScriptValueAsString_ov017_021d612c(args + 0x8);
+    void* targetBoneName = GetScriptValueAsString_ov017_021d612c(args + 0x10);
 
-    void* var6 = data_ov001_02165880.pEventObjectSlots_4_[var3].pObject_c_;
-    if (var6 == 0 || data_ov001_02165880.pEventObjectSlots_4_[var3].objectType_0_ != 1) {
+    void* trackedObject = data_ov001_02165880.pEventObjectSlots_4_[actorIndex].pObject_c_;
+    if (trackedObject == 0 || data_ov001_02165880.pEventObjectSlots_4_[actorIndex].objectType_0_ != 1) {
         return 0;
     }
 
-    void* var7 = var1->Allocate(0x268);
-    if (var7 == 0) return 0;
+    void* camera = allocator->Allocate(0x268);
+    if (camera == 0) return 0;
 
-    *(void**)((char*)var2 + 0x4) = func_020100bc(var0);
+    *(void**)((char*)zoneAndSavedCamera + 0x4) = func_020100bc(gameState);
 
-    InitBoneCamera_0204a120((struct BoneCamera_0204a120*)var7);
-    SetBoneCameraObject_0204a3f0((struct BoneCamera_0204a3f0_2*)var7, (struct Struct_0204a3f0*)var6);
-    ((Object3D*)var6)->UntrackAllBones();
-    SetBoneCameraEyeBone_0204a440((char*)var7, (const char*)var4);
-    SetBoneCameraTargetBone_0204a464((char*)var7, (const char*)var5);
-    ((Object3D*)((unsigned char*)var6))->StopCurrentAnimation();
-    ((Object3D*)((unsigned char*)var6))->EnableFlag(1);
-    ((Object3D*)((unsigned char*)var6))->EnableFlag(0x20);
+    InitBoneCamera_0204a120((struct BoneCamera_0204a120*)camera);
+    SetBoneCameraObject_0204a3f0((struct BoneCamera_0204a3f0_2*)camera, (struct Struct_0204a3f0*)trackedObject);
+    ((Object3D*)trackedObject)->UntrackAllBones();
+    SetBoneCameraEyeBone_0204a440((char*)camera, (const char*)eyeBoneName);
+    SetBoneCameraTargetBone_0204a464((char*)camera, (const char*)targetBoneName);
+    ((Object3D*)((unsigned char*)trackedObject))->StopCurrentAnimation();
+    ((Object3D*)((unsigned char*)trackedObject))->EnableFlag(1);
+    ((Object3D*)((unsigned char*)trackedObject))->EnableFlag(0x20);
 
-    SetCamera_020100c4(var0, (int)var7);
+    SetCamera_020100c4(gameState, (int)camera);
     return 1;
 }

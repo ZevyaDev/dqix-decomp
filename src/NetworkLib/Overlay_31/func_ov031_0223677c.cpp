@@ -4,7 +4,7 @@ extern "C" void* AllocateZeroedMemory_ov031_0223cf4c(unsigned int size, int alig
 extern "C" void* LoadFile_ov031_0223b61c(char* path, unsigned int* outLength, int alignAndDir);
 extern "C" void func_020bbd14(void*);
 extern "C" void func_020bd368(void*, int);
-extern "C" void func_020be6c4(int);
+extern "C" void SetUpSoundGroupsFromArchive_020be6c4(int);
 extern "C" void ClearSoundHandle_020bc078(int* handle);
 extern "C" void SetSoundGroupVolume_020bbf34(int groupIndex, int volume);
 extern "C" void SetSoundGroupMaxSlotCount_020bbf4c(int groupIndex, int maxSlotCount);
@@ -25,7 +25,7 @@ extern "C" ARM void InitializeWifiSetupSound_ov031_0223677c(void) {
 	func_020bbd14(soundDataFile);
 
 	func_020bd368(gWifiSetupSoundWork_ov031_02290d00, *(int*)((char*)gWifiSetupSoundWork_ov031_02290d00 + 0x98));
-	func_020be6c4(0);
+	SetUpSoundGroupsFromArchive_020be6c4(0);
 
 	ClearSoundHandle_020bc078((int*)((char*)gWifiSetupSoundWork_ov031_02290d00 + 0x94));
 

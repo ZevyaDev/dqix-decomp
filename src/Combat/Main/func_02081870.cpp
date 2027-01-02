@@ -5,9 +5,6 @@
 #define func_020d2ff0 func_020d4a54
 #endif
 
-#if defined(jpn)
-#define func_0204f41c func_02050678
-#endif
 
 struct StringList_02072a68_2;
 struct Struct_02046574_2;
@@ -50,10 +47,10 @@ extern "C" void SetMessageString_02046574(Struct_02046574_2*, int, char*);
 #if defined(jpn)
 extern "C" int func_020d2ff0(const char*);
 extern "C" void func_020474a8(Struct_02046574_2*, int, void*, char*);
-extern "C" void func_0204f41c(Struct_02081870_2*, short, int, char*, int, int, short*, short*);
+extern "C" void DrawTextWindowTextAt_0204f41c(Struct_02081870_2*, short, int, char*, int, int, short*, short*);
 #else
 extern "C" void func_02046608(Struct_02046574_2*, int, void*, char*, int, int, unsigned char);
-extern "C" void func_0204f41c(Struct_02081870_2*, short, int, char*, int, int, short*, short*, int);
+extern "C" void DrawTextWindowTextAt_0204f41c(Struct_02081870_2*, short, int, char*, int, int, short*, short*, int);
 #endif
 
 // USA: DrawMenuLayoutTextWithStringParam_02081870
@@ -85,7 +82,7 @@ extern "C" ARM void DrawMenuLayoutTextWithStringParam_02081870(Struct_02081870* 
             textWindow->unknown_b6_ = 20;
         }
     }
-    func_0204f41c(textWindow, (short)(textEntry->x_6_ + textEntry->offsetX_28_), textEntry->y_8_,
+    DrawTextWindowTextAt_0204f41c(textWindow, (short)(textEntry->x_6_ + textEntry->offsetX_28_), textEntry->y_8_,
         menuLayout->unknown_18_, textEntry->fontSize_13_0_, var0, &textEntry->width_a_, &textEntry->height_c_);
 }
 #else
@@ -118,7 +115,7 @@ extern "C" ARM void DrawMenuLayoutTextWithStringParam_02081870(Struct_02081870* 
     }
     int alignmentOffset = 0;
     if (textEntry->alignment_14_0_) alignmentOffset = GetTextWidth_020420e8(menuLayout->unknown_18_, 0);
-    func_0204f41c(textWindow, (short)(textEntry->x_6_ + textEntry->offsetX_28_ - alignmentOffset), textEntry->y_8_,
+    DrawTextWindowTextAt_0204f41c(textWindow, (short)(textEntry->x_6_ + textEntry->offsetX_28_ - alignmentOffset), textEntry->y_8_,
         menuLayout->unknown_18_, textEntry->fontSize_13_0_, color, &textEntry->width_a_, &textEntry->height_c_, 0);
 }
 #endif

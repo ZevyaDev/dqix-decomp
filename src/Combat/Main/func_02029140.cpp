@@ -2,7 +2,7 @@
 
 
 extern "C" void InitTextWindow_0204c684(void*);
-extern "C" int func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
+extern "C" int DrawTextWindowTextAt_0204f41c(void* textWindow, int x, int y, void* text, int fontSize, int initialColor, void* textWidth, void* textHeight, int font);
 
 #if defined(jpn)
 
@@ -56,5 +56,5 @@ extern "C" ARM void DrawScreenText_02029140(int x, int y, void* text) {
 
     short textWidth;
     short textHeight;
-    func_0204f41c(&textWindow, (short)x, (short)y, text, 8, colorIndex, &textWidth, &textHeight, 1);
+    DrawTextWindowTextAt_0204f41c(&textWindow, (short)x, (short)y, text, 8, colorIndex, &textWidth, &textHeight, 1);
 }

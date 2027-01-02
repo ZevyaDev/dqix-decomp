@@ -37,7 +37,7 @@ extern "C" void GetLayoutElementPosition_ov023_021e2b5c(void* layout, int elemen
 extern "C" void FillTextWindowRect_0204f914(void* textWindow, int colorIndex, int left, int top, int right, int bottom);
 extern "C" int GetTextWidth_020420e8(void* text, int font);
 #if !defined(jpn)
-extern "C" void func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7, int arg8);
+extern "C" void DrawTextWindowTextAt_0204f41c(void* textWindow, int x, int y, void* text, int fontSize, int initialColor, short* textWidth, short* textHeight, int font);
 #endif
 extern "C" void func_0204f7e8(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7, int arg8, int arg9, bool arg10, bool arg11);
 
@@ -45,7 +45,7 @@ extern "C" void func_0204f7e8(void* arg0, int arg1, int arg2, void* arg3, int ar
 extern "C" void __clear(void*, int);
 extern "C" int sprintf(char*,const char*,...);
 extern char data_ov023_021fcf44[];
-extern "C" void func_02050678(void*,int,int,void*,int,int,short*,short*);
+extern "C" void DrawTextWindowTextAt_0204f41c(void*,int,int,void*,int,int,short*,short*);
 extern "C" void func_02050cc0(void*,int,int,void*,int,int,short*,short*,int,int,bool,bool);
 #endif
 
@@ -92,11 +92,11 @@ extern "C" ARM void DrawLayoutElements_ov023_021e257c(struct Layout_ov023_021e25
 			char taggedText[0x400];
 			__clear(taggedText,0x400);
 			sprintf(taggedText,data_ov023_021fcf44,*(short*)((char*)group+0x14),element->content_c_);
-			func_02050678(layout->pTextWindow_4_,x,y,taggedText,element->fontSize_3_0_,element->colorIndex_3_4_,&element->width_8_,&element->height_a_);
+			DrawTextWindowTextAt_0204f41c(layout->pTextWindow_4_,x,y,taggedText,element->fontSize_3_0_,element->colorIndex_3_4_,&element->width_8_,&element->height_a_);
 #else
 			if (*((unsigned char*)group + 0x16) & 0x8) x -= GetTextWidth_020420e8(element->content_c_, 0) >> 1;
 			if (*((unsigned char*)group + 0x16) & 0x10) x -= GetTextWidth_020420e8(element->content_c_, 0);
-			func_0204f41c(layout->pTextWindow_4_, x, y, element->content_c_, element->fontSize_3_0_, element->colorIndex_3_4_, &element->width_8_, &element->height_a_, 0);
+			DrawTextWindowTextAt_0204f41c(layout->pTextWindow_4_, x, y, element->content_c_, element->fontSize_3_0_, element->colorIndex_3_4_, &element->width_8_, &element->height_a_, 0);
 #endif
 			break;
 		}

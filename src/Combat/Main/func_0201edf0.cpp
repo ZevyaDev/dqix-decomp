@@ -27,83 +27,83 @@ struct Struct_0201c1c8_2;
 struct Struct_020fdc40_5 {
     int unknown_0_;
     struct Struct_0201c1c8_2* unknown_4_;
-    struct Struct_0201f214* unknown_8_;
+    struct Struct_0201f214* pBMDJData_8_;
     char unknown_c_[16];
 };
 extern struct Struct_020fdc40_5 gBMDJScriptContext_020fdc40;
 
-// USA: func_0201edf0
-extern "C" ARM int func_0201edf0(struct Struct_0201edf0_3* arg0, int arg1) {
-    struct Struct_0201edf0_2 var0;
-    float var1;
-    float var2;
-    float var3;
-    float var4;
-    float var5;
-    float var6;
-    float var7;
-    float var8;
-    float var9;
-    unsigned char var10;
-    int var11;
-    int var12;
-    int var13;
+// USA: RunAddBMDJEntryRecordCommand_0201edf0
+extern "C" ARM int RunAddBMDJEntryRecordCommand_0201edf0(struct Struct_0201edf0_3* params, int numParams) {
+    struct Struct_0201edf0_2 record;
+    float positionX;
+    float positionY;
+    float positionZ;
+    float scaleX;
+    float scaleY;
+    float rotationX;
+    float scaleZ;
+    float rotationY;
+    float rotationZ;
+    unsigned char visibilityFlags;
+    int id;
+    int resourceId;
+    int parentId;
 
-    var11 = ((Script::Parameter*)&arg0[0])->ToInt();
-    var12 = ((Script::Parameter*)&arg0[1])->ToInt();
-    var1 = ((Script::Parameter*)&arg0[2])->ToFloat();
-    var2 = ((Script::Parameter*)&arg0[3])->ToFloat();
-    var3 = ((Script::Parameter*)&arg0[4])->ToFloat();
-    var13 = ((Script::Parameter*)&arg0[5])->ToInt();
-    struct Struct_0201edf0_3* var14 = &arg0[6];
-    arg0 += 7;
-    (void)(void*)((Script::Parameter*)var14)->ToString();
-    var4 = 1.0f;
-    var5 = 1.0f;
-    var7 = 1.0f;
-    if (arg1 > 10) {
-        var4 = ((Script::Parameter*)&arg0[0])->ToFloat();
-        var5 = ((Script::Parameter*)&arg0[1])->ToFloat();
-        struct Struct_0201edf0_3* var15 = &arg0[2];
-        arg0 += 3;
-        var7 = ((Script::Parameter*)var15)->ToFloat();
+    id = ((Script::Parameter*)&params[0])->ToInt();
+    resourceId = ((Script::Parameter*)&params[1])->ToInt();
+    positionX = ((Script::Parameter*)&params[2])->ToFloat();
+    positionY = ((Script::Parameter*)&params[3])->ToFloat();
+    positionZ = ((Script::Parameter*)&params[4])->ToFloat();
+    parentId = ((Script::Parameter*)&params[5])->ToInt();
+    struct Struct_0201edf0_3* stringParam = &params[6];
+    params += 7;
+    (void)(void*)((Script::Parameter*)stringParam)->ToString();
+    scaleX = 1.0f;
+    scaleY = 1.0f;
+    scaleZ = 1.0f;
+    if (numParams > 10) {
+        scaleX = ((Script::Parameter*)&params[0])->ToFloat();
+        scaleY = ((Script::Parameter*)&params[1])->ToFloat();
+        struct Struct_0201edf0_3* scaleZParam = &params[2];
+        params += 3;
+        scaleZ = ((Script::Parameter*)scaleZParam)->ToFloat();
     }
-    var6 = 0.0f;
-    var8 = 0.0f;
-    var9 = 0.0f;
-    if (arg1 > 7) {
-        var6 = ((Script::Parameter*)&arg0[0])->ToFloat();
-        var8 = ((Script::Parameter*)&arg0[1])->ToFloat();
-        struct Struct_0201edf0_3* var16 = &arg0[2];
-        arg0 += 3;
-        var9 = ((Script::Parameter*)var16)->ToFloat();
+    rotationX = 0.0f;
+    rotationY = 0.0f;
+    rotationZ = 0.0f;
+    if (numParams > 7) {
+        rotationX = ((Script::Parameter*)&params[0])->ToFloat();
+        rotationY = ((Script::Parameter*)&params[1])->ToFloat();
+        struct Struct_0201edf0_3* rotationZParam = &params[2];
+        params += 3;
+        rotationZ = ((Script::Parameter*)rotationZParam)->ToFloat();
     }
-    var10 = 0xf;
-    if (arg1 > 13) {
-        var10 = ((Script::Parameter*)&arg0[0])->ToInt() & 0xff;
-        if (var10 & 0x10) {
-            var10 &= ~0x10;
+    visibilityFlags = 0xf;
+    if (numParams > 13) {
+        visibilityFlags = ((Script::Parameter*)&params[0])->ToInt() & 0xff;
+        if (visibilityFlags & 0x10) {
+            visibilityFlags &= ~0x10;
         } else {
-            var10 |= 0x10;
+            visibilityFlags |= 0x10;
         }
-        if (var10 & 0x20)
-            var10 = var10 & ~0x20;
+        if (visibilityFlags & 0x20)
+            visibilityFlags = visibilityFlags & ~0x20;
         else
-            var10 = var10 | 0x20;
+            visibilityFlags = visibilityFlags | 0x20;
     }
-    var0.id_0_ = var11;
-    var0.resourceId_2_ = var12;
-    var0.parentId_4_ = var13;
-    var0.position_8_.components_0_[0] = (int)(4096.0f * var1);
-    var0.position_8_.components_0_[1] = (int)(4096.0f * var2);
-    var0.position_8_.components_0_[2] = (int)(4096.0f * var3);
-    var0.rotationX_14_ = (int)(4096.0f * var6);
-    var0.rotationY_16_ = (int)(4096.0f * var8);
-    var0.rotationZ_18_ = (int)(4096.0f * var9);
-    var0.scaleX_1a_ = (int)(4096.0f * var4);
-    var0.scaleY_1c_ = (int)(4096.0f * var5);
-    var0.scaleZ_1e_ = (int)(4096.0f * var7);
-    var0.visibilityFlags_6_ = var10;
-    AddBMDJEntryRecord_0201f214(gBMDJScriptContext_020fdc40.unknown_8_, &var0);
+    record.id_0_ = id;
+    record.resourceId_2_ = resourceId;
+    record.parentId_4_ = parentId;
+    record.position_8_.components_0_[0] = (int)(4096.0f * positionX);
+    record.position_8_.components_0_[1] = (int)(4096.0f * positionY);
+    record.position_8_.components_0_[2] = (int)(4096.0f * positionZ);
+    record.rotationX_14_ = (int)(4096.0f * rotationX);
+    record.rotationY_16_ = (int)(4096.0f * rotationY);
+    record.rotationZ_18_ = (int)(4096.0f * rotationZ);
+    record.scaleX_1a_ = (int)(4096.0f * scaleX);
+    record.scaleY_1c_ = (int)(4096.0f * scaleY);
+    record.scaleZ_1e_ = (int)(4096.0f * scaleZ);
+    record.visibilityFlags_6_ = visibilityFlags;
+    AddBMDJEntryRecord_0201f214(gBMDJScriptContext_020fdc40.pBMDJData_8_, &record);
     return 1;
 }

@@ -8,12 +8,12 @@ extern "C" int sprintf(void* arg0, const void* arg1, ...);
 #endif
 extern "C" int GetTextWidth_020420e8(void* text, int font);
 #if !defined(jpn)
-extern "C" void func_0204f41c(void* arg0, short arg1, short arg2, void* arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
+extern "C" void DrawTextWindowTextAt_0204f41c(void* textWindow, short x, short y, void* text, int fontSize, int initialColor, void* textWidth, void* textHeight, int font);
 #endif
 extern char gOneDecimalPlaceFormat_ov023_021fdb28;
 #if defined(jpn)
 extern const char gDecimalFormat_ov023_021fdb3b[];
-extern "C" void func_02050678(void*, int, short, void*, int, int, void*, void*);
+extern "C" void DrawTextWindowTextAt_0204f41c(void*, int, short, void*, int, int, void*, void*);
 #endif
 
 // USA: DrawRightAlignedOneDecimalNumber_ov023_021db3c0
@@ -30,10 +30,10 @@ extern "C" ARM void DrawRightAlignedOneDecimalNumber_ov023_021db3c0(void* textWi
     sprintf(fractionText, (void*)gDecimalFormat_ov023_021fdb3b, tenths);
     short drawnWidth;
     short drawnHeight;
-    func_02050678(textWindow, rightX, y, fractionText, 8, color, &drawnWidth, &drawnHeight);
+    DrawTextWindowTextAt_0204f41c(textWindow, rightX, y, fractionText, 8, color, &drawnWidth, &drawnHeight);
     rightX = (short)(rightX - 2);
     fractionText[0] = '.';
-    func_02050678(textWindow, rightX, y, fractionText, 8, color, &drawnWidth, &drawnHeight);
+    DrawTextWindowTextAt_0204f41c(textWindow, rightX, y, fractionText, 8, color, &drawnWidth, &drawnHeight);
     rightX = (short)(rightX - 7);
     do {
         int digit = integerPart % 10;
@@ -41,7 +41,7 @@ extern "C" ARM void DrawRightAlignedOneDecimalNumber_ov023_021db3c0(void* textWi
         char digitText[2];
         __clear(digitText, 2);
         sprintf(digitText, (void*)gDecimalFormat_ov023_021fdb3b, digit);
-        func_02050678(textWindow, rightX, y, digitText, 8, color, &drawnWidth, &drawnHeight);
+        DrawTextWindowTextAt_0204f41c(textWindow, rightX, y, digitText, 8, color, &drawnWidth, &drawnHeight);
         rightX = (short)(rightX - 6);
     } while (integerPart != 0);
 
@@ -53,7 +53,7 @@ extern "C" ARM void DrawRightAlignedOneDecimalNumber_ov023_021db3c0(void* textWi
     short leftX = (short)(rightX - textWidth);
     short drawnWidth;
     short drawnHeight;
-    func_0204f41c(textWindow, leftX, y, numberText, 8, colorIndex, &drawnWidth, &drawnHeight, 0);
+    DrawTextWindowTextAt_0204f41c(textWindow, leftX, y, numberText, 8, colorIndex, &drawnWidth, &drawnHeight, 0);
 
 #endif
 }

@@ -3,8 +3,8 @@ extern "C" void ForgetLoadedSoundFile_020be3f4(int, void*, unsigned int);
 
 extern "C" void ClearLinksToSoundFile_020d2c98(int fileData);
 
-// USA: func_020be4d4
-extern "C" ARM void func_020be4d4(int arg0, int arg1, int arg2, int arg3) {
-    ForgetLoadedSoundFile_020be3f4((int)(arg0), (void*)(arg2), (unsigned int)(arg3));
-    ClearLinksToSoundFile_020d2c98(arg0);
+// USA: ForgetSoundFileEntryTable_020be4d4
+extern "C" ARM void ForgetSoundFileEntryTable_020be4d4(int fileData, int size, int archive, int fileId) {
+    ForgetLoadedSoundFile_020be3f4((int)(fileData), (void*)(archive), (unsigned int)(fileId));
+    ClearLinksToSoundFile_020d2c98(fileData);
 }

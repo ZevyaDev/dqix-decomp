@@ -8,9 +8,9 @@ struct Struct_0211155c {
 };
 extern Struct_0211155c gMemoryArenaState_0211155c;
 
-// USA: func_020c862c
-extern "C" ARM unsigned int func_020c862c(unsigned int arg0) {
-    switch (arg0) {
+// USA: GetInitialFreeMemoryStart_020c862c
+extern "C" ARM unsigned int GetInitialFreeMemoryStart_020c862c(unsigned int regionIndex) {
+    switch (regionIndex) {
     case 0:
 #if defined(jpn)
         return 0x022a39a0;

@@ -56,7 +56,7 @@ extern "C" void* GetZone3D_02012fe4(void);
 extern "C" void __clear(void*, unsigned int);
 extern "C" void func_02041f50(char*, char*);
 extern "C" int func_02042798(const char*, int, int);
-extern "C" void func_02050678(Struct_ov003_021737e4*, short, short, const char*, int, unsigned char, short*, short*);
+extern "C" void DrawTextWindowTextAt_0204f41c(Struct_ov003_021737e4*, short, short, const char*, int, unsigned char, short*, short*);
 
 extern char gNamePlateSubScreenBGPath_ov003_02180a76[];
 extern char data_ov003_0217ec90[];
@@ -113,30 +113,30 @@ extern "C" ARM void func_ov003_021737e4(Struct_ov003_021737e4_2* arg0) {
                 sprintf(var10, data_ov003_0217eca2);
                 func_02041f50(var10, var11);
                 var15 = func_02042798(var10, 0x100, 0xc);
-                func_02050678(&var9, var15 + 1, 0x16, var11, 0xc, 0xe, &var13, &var14);
-                func_02050678(&var9, var15, 0x16, var10, 0xc, 0xf, &var13, &var14);
+                DrawTextWindowTextAt_0204f41c(&var9, var15 + 1, 0x16, var11, 0xc, 0xe, &var13, &var14);
+                DrawTextWindowTextAt_0204f41c(&var9, var15, 0x16, var10, 0xc, 0xf, &var13, &var14);
                 var16 = 0xf;
             } else if (strstr(arg0->unknown_2_, data_ov003_0217ecbc)) {
                 sprintf(var10, data_ov003_0217ecc3);
                 func_02041f50(var10, var11);
                 var15 = func_02042798(var10, 0x100, 0xc);
-                func_02050678(&var9, var15 + 1, 0x16, var11, 0xc, 0xe, &var13, &var14);
-                func_02050678(&var9, var15, 0x16, var10, 0xc, 0xf, &var13, &var14);
+                DrawTextWindowTextAt_0204f41c(&var9, var15 + 1, 0x16, var11, 0xc, 0xe, &var13, &var14);
+                DrawTextWindowTextAt_0204f41c(&var9, var15, 0x16, var10, 0xc, 0xf, &var13, &var14);
                 var16 = 0xf;
             }
             var15 = func_02042798(var12, 0x100, 0xd);
-            func_02050678(&var9, var15 + 1, var16 + 0x16, var12, 0xc, 0xe, &var13, &var14);
-            func_02050678(&var9, var15, var16 + 0x16, var12, 0xc, 0xf, &var13, &var14);
+            DrawTextWindowTextAt_0204f41c(&var9, var15 + 1, var16 + 0x16, var12, 0xc, 0xe, &var13, &var14);
+            DrawTextWindowTextAt_0204f41c(&var9, var15, var16 + 0x16, var12, 0xc, 0xf, &var13, &var14);
         } else {
             sprintf(var10, gStringFormat_ov003_jpn_0217ebff, arg0->unknown_42_);
             func_02041f50(var10, var11);
             sprintf(var12, data_ov003_0217ec90, arg0->unknown_2_);
             var15 = func_02042798(var10, 0x100, 0xc);
-            func_02050678(&var9, var15 + 1, 0x16, var11, 0xc, 0xe, &var13, &var14);
-            func_02050678(&var9, var15, 0x16, var10, 0xc, 0xf, &var13, &var14);
+            DrawTextWindowTextAt_0204f41c(&var9, var15 + 1, 0x16, var11, 0xc, 0xe, &var13, &var14);
+            DrawTextWindowTextAt_0204f41c(&var9, var15, 0x16, var10, 0xc, 0xf, &var13, &var14);
             var15 = func_02042798(var12, 0x100, 0xc);
-            func_02050678(&var9, var15 + 1, 0x25, var12, 0xc, 0xe, &var13, &var14);
-            func_02050678(&var9, var15, 0x25, var12, 0xc, 0xf, &var13, &var14);
+            DrawTextWindowTextAt_0204f41c(&var9, var15 + 1, 0x25, var12, 0xc, 0xe, &var13, &var14);
+            DrawTextWindowTextAt_0204f41c(&var9, var15, 0x25, var12, 0xc, 0xf, &var13, &var14);
         }
         int var17 = (arg0->unknown_d0_ - 1) * 0x2000 + 0x1000;
         CleanInvalidateCacheRange((const void*)((char*)var8 + 0x10), 0x2000);

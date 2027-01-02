@@ -26,91 +26,91 @@ extern const char gYPositionTag_020f0251[];
 extern const char gXYPositionTag_020f0254[];
 extern const char gTextColorTag_020f028c[];
 
-// USA: func_0204f41c
-extern "C" ARM void func_0204f41c(Struct_0204f41c_2* arg0, short arg1, short arg2, const char* arg3, unsigned char arg4,
-                                  unsigned char arg5, short* arg6, short* arg7, int arg8) {
-    int var0;
-    short var1;
-    short var2;
-    short var3[8];
-    if (arg3 == NULL) return;
-    const char* var4 = arg3;
-    unsigned char var5 = arg5;
-    if (arg4 == 12) arg8 = 1;
-    *arg7 = 0;
-    *arg6 = 0;
-    var1 = arg1;
-    var2 = arg2;
-    var0 = arg4;
-    while (*var4 != 0) {
-        char var6 = *var4;
-        char var7 = var4[1];
-        if ((var6 == '\\' && var7 == 'n') || (var6 == '\r' && var7 == '\n')) {
-            arg2 += arg0->lineHeight_b6_;
-            arg1 = var1;
-            var4 += 2;
+// USA: DrawTextWindowTextAt_0204f41c
+extern "C" ARM void DrawTextWindowTextAt_0204f41c(Struct_0204f41c_2* textWindow, short x, short y, const char* text, unsigned char fontSize,
+                                  unsigned char initialColor, short* textWidth, short* textHeight, int font) {
+    int glyphHeight;
+    short startX;
+    short startY;
+    short tagValues[8];
+    if (text == NULL) return;
+    const char* textPosition = text;
+    unsigned char textColor = initialColor;
+    if (fontSize == 12) font = 1;
+    *textHeight = 0;
+    *textWidth = 0;
+    startX = x;
+    startY = y;
+    glyphHeight = fontSize;
+    while (*textPosition != 0) {
+        char character = *textPosition;
+        char nextCharacter = textPosition[1];
+        if ((character == '\\' && nextCharacter == 'n') || (character == '\r' && nextCharacter == '\n')) {
+            y += textWindow->lineHeight_b6_;
+            x = startX;
+            textPosition += 2;
             continue;
         }
-        if (var6 == '\n') {
-            arg2 += arg0->lineHeight_b6_;
-            arg1 = var1;
-            var4 += 1;
+        if (character == '\n') {
+            y += textWindow->lineHeight_b6_;
+            x = startX;
+            textPosition += 1;
             continue;
         }
-        if (var6 == '<') {
-            var4++;
-            if (ParseTextTag_0204fc40(arg0, &var4, gFontSizeTag_020f0248, var3, 1)) continue;
-            if (ParseTextTag_0204fc40(arg0, &var4, gXOffsetTag_020f0258, var3, 1)) {
-                arg1 += var3[0];
+        if (character == '<') {
+            textPosition++;
+            if (ParseTextTag_0204fc40(textWindow, &textPosition, gFontSizeTag_020f0248, tagValues, 1)) continue;
+            if (ParseTextTag_0204fc40(textWindow, &textPosition, gXOffsetTag_020f0258, tagValues, 1)) {
+                x += tagValues[0];
                 continue;
             }
-            if (ParseTextTag_0204fc40(arg0, &var4, gYOffsetTag_020f025b, var3, 1)) {
-                arg2 += var3[0];
+            if (ParseTextTag_0204fc40(textWindow, &textPosition, gYOffsetTag_020f025b, tagValues, 1)) {
+                y += tagValues[0];
                 continue;
             }
-            if (ParseTextTag_0204fc40(arg0, &var4, gXYOffsetTag_020f025e, var3, 2)) {
-                arg1 += var3[0];
-                arg2 += var3[1];
+            if (ParseTextTag_0204fc40(textWindow, &textPosition, gXYOffsetTag_020f025e, tagValues, 2)) {
+                x += tagValues[0];
+                y += tagValues[1];
                 continue;
             }
-            if (ParseTextTag_0204fc40(arg0, &var4, gXPositionTag_020f024e, var3, 1)) {
-                arg1 = var3[0];
+            if (ParseTextTag_0204fc40(textWindow, &textPosition, gXPositionTag_020f024e, tagValues, 1)) {
+                x = tagValues[0];
                 continue;
             }
-            if (ParseTextTag_0204fc40(arg0, &var4, gYPositionTag_020f0251, var3, 1)) {
-                arg2 = var3[0];
+            if (ParseTextTag_0204fc40(textWindow, &textPosition, gYPositionTag_020f0251, tagValues, 1)) {
+                y = tagValues[0];
                 continue;
             }
-            if (ParseTextTag_0204fc40(arg0, &var4, gXYPositionTag_020f0254, var3, 2)) {
-                arg1 = var3[0];
-                arg2 = var3[1];
+            if (ParseTextTag_0204fc40(textWindow, &textPosition, gXYPositionTag_020f0254, tagValues, 2)) {
+                x = tagValues[0];
+                y = tagValues[1];
                 continue;
             }
-            if (ParseTextTag_0204fc40(arg0, &var4, gTextColorTag_020f028c, var3, 1)) {
-                var3[0] &= 0xf;
-                var5 = var3[0];
+            if (ParseTextTag_0204fc40(textWindow, &textPosition, gTextColorTag_020f028c, tagValues, 1)) {
+                tagValues[0] &= 0xf;
+                textColor = tagValues[0];
                 continue;
             }
-            var4--;
+            textPosition--;
         }
-        unsigned char var8 = gFontDefaultWidths_020e7bd8[arg8] + 1;
-        Struct_0204f41c* var9 = FindFontGlyph_0204254c((int)var4, arg8);
-        if (var9 != NULL) {
-            DrawTextWindowGlyph_0204df9c(arg0, var9, arg1, arg2, var5, arg8);
-            var8 = var9->width_4_ + 1;
-            short var10 = arg2 + var0;
-            short var11 = arg1 + var8;
-            if (*arg6 < var11) *arg6 = var11;
-            if (*arg7 < var10) *arg7 = var10;
-            var4 += var9->codeLength_5_0_;
+        unsigned char advance = gFontDefaultWidths_020e7bd8[font] + 1;
+        Struct_0204f41c* glyph = FindFontGlyph_0204254c((int)textPosition, font);
+        if (glyph != NULL) {
+            DrawTextWindowGlyph_0204df9c(textWindow, glyph, x, y, textColor, font);
+            advance = glyph->width_4_ + 1;
+            short bottom = y + glyphHeight;
+            short right = x + advance;
+            if (*textWidth < right) *textWidth = right;
+            if (*textHeight < bottom) *textHeight = bottom;
+            textPosition += glyph->codeLength_5_0_;
         } else {
-            if (*var4 != ' ') {
-                DrawTextWindowGlyph_0204df9c(arg0, GetFontGlyph_020425b4(0, arg8), arg1, arg2, var5, arg8);
+            if (*textPosition != ' ') {
+                DrawTextWindowGlyph_0204df9c(textWindow, GetFontGlyph_020425b4(0, font), x, y, textColor, font);
             }
-            var4++;
+            textPosition++;
         }
-        arg1 += var8;
+        x += advance;
     }
-    *arg6 -= var1;
-    *arg7 -= var2;
+    *textWidth -= startX;
+    *textHeight -= startY;
 }

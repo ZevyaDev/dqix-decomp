@@ -10,7 +10,7 @@ extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" int GetFontForFontSize_02042190(int fontSize);
 extern "C" int GetTextWidth_020420e8(char* text, int font);
 #if !defined(jpn)
-extern "C" void func_0204f41c(int arg0, short arg1, short arg2, char* arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
+extern "C" void DrawTextWindowTextAt_0204f41c(int textWindow, short x, short y, char* text, int fontSize, int initialColor, void* textWidth, void* textHeight, int font);
 #endif
 extern char gZeroPaddedDecimalFormatFormat_020f02f5;
 extern char data_020f02fc;
@@ -19,7 +19,7 @@ extern char gDecimalFormat_020f0300;
 extern char gZeroPaddedDecimalFormatFormat_jpn_020f0315;
 extern char data_020f031c;
 extern char data_020f0327;
-extern "C" void func_02050678(int arg0, short arg1, short arg2, char* arg3, int arg4, int arg5, void* arg6, void* arg7);
+extern "C" void DrawTextWindowTextAt_0204f41c(int arg0, short arg1, short arg2, char* arg3, int arg4, int arg5, void* arg6, void* arg7);
 #endif
 
 // USA: func_0204f7e8
@@ -56,7 +56,7 @@ extern "C" ARM void func_0204f7e8(int arg0, short arg1, short arg2, int arg3,
     } else {
         sprintf(var3, &data_020f0327, var2, arg3);
     }
-    func_02050678(arg0, arg1, arg2, var3, arg4, arg5, arg6, arg7);
+    DrawTextWindowTextAt_0204f41c(arg0, arg1, arg2, var3, arg4, arg5, arg6, arg7);
 #else
     int var5 = arg3;
     do {
@@ -80,6 +80,6 @@ extern "C" ARM void func_0204f7e8(int arg0, short arg1, short arg2, int arg3,
     if (arg8) {
         arg1 = arg1 - GetTextWidth_020420e8(var6, var8);
     }
-    func_0204f41c(arg0, arg1, arg2, var6, arg4, arg5, arg6, arg7, var8);
+    DrawTextWindowTextAt_0204f41c(arg0, arg1, arg2, var6, arg4, arg5, arg6, arg7, var8);
 #endif
 }

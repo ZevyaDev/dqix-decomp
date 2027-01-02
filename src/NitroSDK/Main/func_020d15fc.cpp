@@ -8,7 +8,7 @@ void SetArm9IPCCommandHandler(int command, IPCCommandHandler handler);
 extern "C" void func_020d16b0(void);
 extern "C" void StartGBASlotWorker_020d1954(void* workerContext);
 extern "C" void func_020d15b4(int arg0);
-extern "C" void func_020d18a4(int arg0, int arg1);
+extern "C" void HandleGBAHeaderAcknowledgement_020d18a4(int command, int argument);
 extern "C" void func_020d18d0(int arg0, int arg1);
 extern "C" void func_020d1940(void);
 
@@ -31,7 +31,7 @@ extern "C" ARM void func_020d15fc(void) {
     InitializeInterProcessorCommunication();
     do {
     } while (!IsIPCCommandHandlerRegistered(0xd, IPCSide_Arm7));
-    SetArm9IPCCommandHandler(0xd, (IPCCommandHandler)func_020d18a4);
+    SetArm9IPCCommandHandler(0xd, (IPCCommandHandler)HandleGBAHeaderAcknowledgement_020d18a4);
     func_020d16b0();
     SetArm9IPCCommandHandler(0xd, 0);
     SetArm9IPCCommandHandler(0xd, (IPCCommandHandler)func_020d18d0);

@@ -23,13 +23,13 @@ extern "C" int GetTextWidth_020420e8(void* text, int font);
 extern "C" void ClearMessageParams_02046380(void* window);
 extern "C" int func_02046608(int arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, unsigned char arg6);
 #if !defined(jpn)
-extern "C" int func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, void* arg6, void* arg7, int arg8);
+extern "C" int DrawTextWindowTextAt_0204f41c(void* textWindow, int x, int y, void* text, int fontSize, int initialColor, void* textWidth, void* textHeight, int font);
 #endif
 
 #if defined(jpn)
 extern "C" int func_020d2ff0(const char* string);
 extern "C" void func_020474a8(void* arg0, int arg1, void* arg2, void* arg3);
-extern "C" void func_02050678(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, void* arg6, void* arg7);
+extern "C" void DrawTextWindowTextAt_0204f41c(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, void* arg6, void* arg7);
 #endif
 
 #define F13(e) ((struct Struct_02081b3c_2*)((e) + 0x13))
@@ -74,7 +74,7 @@ extern "C" ARM void func_02081b3c(void* arg0, void* arg1, void* arg2) {
     short var15 = *(short*)(var2 + 0x28);
     short var16 = *(short*)(var2 + 0x8);
     int var17 = (short)(var14 + var15);
-    func_02050678(var1, var17, var16, *(void**)(var0 + 0x18), F13(var2)->fontSize_0_0_, var3, var2 + 0xa, var2 + 0xc);
+    DrawTextWindowTextAt_0204f41c(var1, var17, var16, *(void**)(var0 + 0x18), F13(var2)->fontSize_0_0_, var3, var2 + 0xa, var2 + 0xc);
 }
 #else
 extern "C" ARM void func_02081b3c(void* arg0, void* arg1, void* arg2) {
@@ -131,6 +131,6 @@ extern "C" ARM void func_02081b3c(void* arg0, void* arg1, void* arg2) {
     short var15 = *(short*)(var2 + 0x28);
     short var16 = *(short*)(var2 + 0x8);
     int var17 = (short)(var14 + var15 - var13);
-    func_0204f41c(var1, var17, var16, *(void**)(var0 + 0x18), F13(var2)->fontSize_0_0_, var3, var2 + 0xa, var2 + 0xc, 0);
+    DrawTextWindowTextAt_0204f41c(var1, var17, var16, *(void**)(var0 + 0x18), F13(var2)->fontSize_0_0_, var3, var2 + 0xa, var2 + 0xc, 0);
 }
 #endif

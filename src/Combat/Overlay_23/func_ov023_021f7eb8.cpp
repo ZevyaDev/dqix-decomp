@@ -58,8 +58,8 @@ extern "C" FontGlyph_ov023_021f7eb8_4* FindFontGlyph_0204254c(int, int);
 extern "C" void func_0204f7e8(TextWindow_ov023_021f7eb8_2* arg0, short arg1, short arg2, int arg3, unsigned char arg4,
                               unsigned char arg5, unsigned short* arg6, unsigned short* arg7, int, int, int, int);
 #if !defined(jpn)
-extern "C" void func_0204f41c(TextWindow_ov023_021f7eb8_2* arg0, short arg1, short arg2, const char* arg3, unsigned char arg4,
-                              unsigned char arg5, unsigned short* arg6, unsigned short* arg7, int);
+extern "C" void DrawTextWindowTextAt_0204f41c(TextWindow_ov023_021f7eb8_2* textWindow, short x, short y, const char* text, unsigned char fontSize,
+                              unsigned char initialColor, unsigned short* textWidth, unsigned short* textHeight, int);
 #endif
 extern "C" void DrawMenuWindowContents_ov023_021f8240(MenuWindow_ov023_021f7eb8_3* window, void* menu);
 extern "C" void LoadTextWindowCharacterData_0204fbf8(TextWindow_0204fbf8_2*);
@@ -67,7 +67,7 @@ extern "C" void LoadTextWindowCharacterData_0204fbf8(TextWindow_0204fbf8_2*);
 extern const char gPageNumberSeparator_ov023_021fd91c[];
 #if defined(jpn)
 extern "C" void func_02050cc0(TextWindow_ov023_021f7eb8_2*, short, short, int, unsigned char, unsigned char, unsigned short*, unsigned short*, int, int, int, int);
-extern "C" void func_02050678(TextWindow_ov023_021f7eb8_2*, short, short, const char*, unsigned char, unsigned char, unsigned short*, unsigned short*);
+extern "C" void DrawTextWindowTextAt_0204f41c(TextWindow_ov023_021f7eb8_2*, short, short, const char*, unsigned char, unsigned char, unsigned short*, unsigned short*);
 #endif
 
 // USA: DrawMenuWindow_ov023_021f7eb8
@@ -89,7 +89,7 @@ extern "C" ARM void DrawMenuWindow_ov023_021f7eb8(MenuWindow_ov023_021f7eb8_3* w
         unsigned short textHeight;
         func_02050cc0(&window->textWindow_20_, (short)(width - 24), height, window->page_104_ + 1, 8, colorIndex, &textWidth, &textHeight, 1, 3, 0, 0);
         func_02050cc0(&window->textWindow_20_, (short)(width + 8), height, window->pageCount_106_, 8, colorIndex, &textWidth, &textHeight, 0, 3, 0, 0);
-        func_02050678(&window->textWindow_20_, width, height, gPageNumberSeparator_ov023_021fd91c, 8, colorIndex, &textWidth, &textHeight);
+        DrawTextWindowTextAt_0204f41c(&window->textWindow_20_, width, height, gPageNumberSeparator_ov023_021fd91c, 8, colorIndex, &textWidth, &textHeight);
 
 #else
         height = (short)(height * 8) - 13;
@@ -106,7 +106,7 @@ extern "C" ARM void DrawMenuWindow_ov023_021f7eb8(MenuWindow_ov023_021f7eb8_3* w
                       &textHeight, 1, 3, 0, 0);
         func_0204f7e8(&window->textWindow_20_, centerX + separatorWidth + 1, height, window->pageCount_106_, 8, colorIndex, &textWidth,
                       &textHeight, 0, 3, 0, 0);
-        func_0204f41c(&window->textWindow_20_, centerX - (separatorWidth >> 1), height, gPageNumberSeparator_ov023_021fd91c, 8, colorIndex,
+        DrawTextWindowTextAt_0204f41c(&window->textWindow_20_, centerX - (separatorWidth >> 1), height, gPageNumberSeparator_ov023_021fd91c, 8, colorIndex,
                       &textWidth, &textHeight, 0);
 
 #endif

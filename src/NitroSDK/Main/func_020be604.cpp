@@ -11,7 +11,7 @@ struct Struct_020be604_2 {
 extern "C" struct Struct_020be604_2 func_020d2ce0();
 
 extern "C" int func_020d2d00(void* arg0, void* arg1, void* arg2);
-extern "C" int func_020be53c(void* arg0, int arg1, int arg2, int arg3);
+extern "C" int LoadSoundFileEntry_020be53c(void* fileData, int entryIndex, int fileId, int heap);
 
 struct Struct_020be604 {
     unsigned char unknown_0_;
@@ -31,7 +31,7 @@ extern "C" ARM int func_020be604(void* arg0, void* arg1, int arg2, int arg3, int
     if (var2) {
         do {
             if (var1.unknown_0_ == 1 && arg2 == var1.fileSlot_4_) {
-                if (!func_020be53c(arg0, var1.entryIndex_2_, arg3, arg4)) return 0;
+                if (!LoadSoundFileEntry_020be53c(arg0, var1.entryIndex_2_, arg3, arg4)) return 0;
             }
             var2 = func_020d2d00(arg1, &var1, &var0);
         } while (var2);

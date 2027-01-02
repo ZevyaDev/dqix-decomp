@@ -15,7 +15,7 @@ struct Struct_0203a974
 };
 
 extern struct Struct_0203a974* gCurrentSoundArchive_02110370;
-extern "C" int func_020bd190(struct Struct_0203a974* arg0, int arg1, int arg2);
+extern "C" int LoadSoundArchiveTables_020bd190(struct Struct_0203a974* archive, int heap, int arg2);
 
 // USA: OpenSoundArchive_020bd110
 extern "C" ARM int OpenSoundArchive_020bd110(struct Struct_0203a974* archive, const char* filePath, int heap, int arg3)
@@ -37,7 +37,7 @@ extern "C" ARM int OpenSoundArchive_020bd110(struct Struct_0203a974* archive, co
 
     archive->unknown_30_ = 1;
 
-    int loadResult = func_020bd190(archive, heap, arg3);
+    int loadResult = LoadSoundArchiveTables_020bd190(archive, heap, arg3);
     if (loadResult != 0)
     {
         gCurrentSoundArchive_02110370 = archive;

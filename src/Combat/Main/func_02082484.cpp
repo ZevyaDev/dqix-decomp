@@ -42,7 +42,7 @@ extern "C" void SetMessageNumber_020465c0(struct MessageWindow_020465c0* window,
 extern "C" void SetMessageNumberAlignment_020465d8(unsigned char*, int, unsigned char);
 extern "C" void SetMessageNumberWidth_020465f0(unsigned char*, int, unsigned char);
 extern "C" void func_020474a8(int arg0, int arg1, char* arg2, void* arg3);
-extern "C" void func_02050678(void* arg0, short arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7);
+extern "C" void DrawTextWindowTextAt_0204f41c(void* arg0, short arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7);
 extern "C" void __clear(void* arg0, int arg1);
 
 extern char data_020f1108[];
@@ -69,11 +69,11 @@ extern "C" ARM void func_02082484(struct Struct_02082484* arg0, struct Struct_02
     arg1->unknown_b4_ = var3;
     arg1->unknown_b6_ = var3 + 1;
 
-    func_02050678(arg1, (short)(arg2->unknown_6_ + arg2->unknown_28_), arg2->unknown_8_, arg0->unknown_18_,
+    DrawTextWindowTextAt_0204f41c(arg1, (short)(arg2->unknown_6_ + arg2->unknown_28_), arg2->unknown_8_, arg0->unknown_18_,
                   arg2->unknown_13_0_, var0, &arg2->unknown_a_, &arg2->unknown_c_);
 
     short var4 = arg2->unknown_6_ + arg2->unknown_28_ + arg2->unknown_a_;
-    func_02050678(arg1, var4, arg2->unknown_8_, data_020f1110, arg2->unknown_13_0_, var0, &arg2->unknown_a_,
+    DrawTextWindowTextAt_0204f41c(arg1, var4, arg2->unknown_8_, data_020f1110, arg2->unknown_13_0_, var0, &arg2->unknown_a_,
                   &arg2->unknown_c_);
     var4 = var4 + 3;
 
@@ -85,7 +85,7 @@ extern "C" ARM void func_02082484(struct Struct_02082484* arg0, struct Struct_02
         char var8[2];
         __clear(var8, 2);
         sprintf(var8, data_020f1113, var7);
-        func_02050678(arg1, var4, arg2->unknown_8_, var8, arg2->unknown_13_0_, var0, &arg2->unknown_a_,
+        DrawTextWindowTextAt_0204f41c(arg1, var4, arg2->unknown_8_, var8, arg2->unknown_13_0_, var0, &arg2->unknown_a_,
                       &arg2->unknown_c_);
         var4 = var4 + arg2->unknown_c_;
         var6 = var6 - 1;

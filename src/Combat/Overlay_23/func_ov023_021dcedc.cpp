@@ -41,17 +41,17 @@ extern "C" int sprintf(char*, const char*, ...);
 extern "C" void CopyCapitalizedText_0206819c(const char*, char*, int);
 extern "C" void func_02046608(void*, int, const char*, char*, int, int, unsigned char);
 #if defined(jpn)
-extern "C" void func_02050678(void*, short, short, const char*, int, int, short*, short*);
+extern "C" void DrawTextWindowTextAt_0204f41c(void*, short, short, const char*, int, int, short*, short*);
 #else
-extern "C" void func_0204f41c(void*, short, short, const char*, int, int, short*, short*, int);
+extern "C" void DrawTextWindowTextAt_0204f41c(void*, short, short, const char*, int, int, short*, short*, int);
 #endif
 static inline void inline_ov023_021dcedc(void* arg0, short arg1, short arg2, const char* arg3, int arg4, int arg5) {
     short var0;
     short var1;
 #if defined(jpn)
-    func_02050678(arg0, arg1, arg2, arg3, arg4, arg5, &var1, &var0);
+    DrawTextWindowTextAt_0204f41c(arg0, arg1, arg2, arg3, arg4, arg5, &var1, &var0);
 #else
-    func_0204f41c(arg0, arg1, arg2, arg3, arg4, arg5, &var1, &var0, 0);
+    DrawTextWindowTextAt_0204f41c(arg0, arg1, arg2, arg3, arg4, arg5, &var1, &var0, 0);
 #endif
 }
 

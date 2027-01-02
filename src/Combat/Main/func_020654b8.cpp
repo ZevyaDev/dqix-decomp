@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" unsigned char* GetMessageWindow_020421a0();
-extern "C" void func_0204f41c(void* arg0, int arg1, int arg2, void* arg3, int arg4, int arg5, short* arg6, short* arg7, int arg8);
+extern "C" void DrawTextWindowTextAt_0204f41c(void* textWindow, int x, int y, void* text, int fontSize, int initialColor, short* textWidth, short* textHeight, int font);
 
 extern const short gTextOutlineYOffsets_020e7e44[];
 extern const short gTextOutlineXOffsets_020e7e4c[];
@@ -21,14 +21,14 @@ extern "C" ARM void DrawMessageGlyph_020654b8(unsigned char* window, void* textW
     messageFlags = ((unsigned char*)GetMessageWindow_020421a0() + 0x1000)[0x95b];
     if (messageFlags & 0x80) {
         for (unsigned char i = 0; i < 4; i++) {
-            func_0204f41c(textWindow, (short)(x + gTextOutlineXOffsets_020e7e4c[i]), (short)(drawY + gTextOutlineYOffsets_020e7e44[i]), text, 10, 1, &textWidth, &textHeight,
+            DrawTextWindowTextAt_0204f41c(textWindow, (short)(x + gTextOutlineXOffsets_020e7e4c[i]), (short)(drawY + gTextOutlineYOffsets_020e7e44[i]), text, 10, 1, &textWidth, &textHeight,
                           (window + 0x1000)[0x9dc]);
         }
-        func_0204f41c(textWindow, (short)(x + 1), (short)(drawY + 1), text, 10, textColor, &textWidth, &textHeight, (window + 0x1000)[0x9dc]);
+        DrawTextWindowTextAt_0204f41c(textWindow, (short)(x + 1), (short)(drawY + 1), text, 10, textColor, &textWidth, &textHeight, (window + 0x1000)[0x9dc]);
     } else if (messageFlags & 2) {
-        func_0204f41c(textWindow, (short)(x + 1), (short)(drawY + 1), text, 10, 1, &textWidth, &textHeight, (window + 0x1000)[0x9dc]);
-        func_0204f41c(textWindow, (short)x, (short)drawY, text, 10, textColor, &textWidth, &textHeight, (window + 0x1000)[0x9dc]);
+        DrawTextWindowTextAt_0204f41c(textWindow, (short)(x + 1), (short)(drawY + 1), text, 10, 1, &textWidth, &textHeight, (window + 0x1000)[0x9dc]);
+        DrawTextWindowTextAt_0204f41c(textWindow, (short)x, (short)drawY, text, 10, textColor, &textWidth, &textHeight, (window + 0x1000)[0x9dc]);
     } else {
-        func_0204f41c(textWindow, x, drawY, text, 10, textColor, &textWidth, &textHeight, (window + 0x1000)[0x9dc]);
+        DrawTextWindowTextAt_0204f41c(textWindow, x, drawY, text, 10, textColor, &textWidth, &textHeight, (window + 0x1000)[0x9dc]);
     }
 }

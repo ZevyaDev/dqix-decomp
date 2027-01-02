@@ -29,9 +29,9 @@ extern "C" Struct_ov003_02172a14 *GetZone3D_02012fe4(void);
 #endif
 extern "C" void __clear(void *arg0, int arg1);
 #if defined(jpn)
-extern "C" void func_02050678(void *arg0, int arg1, int arg2, char *arg3, int arg4, int arg5, short *arg6, short *arg7);
+extern "C" void DrawTextWindowTextAt_0204f41c(void *arg0, int arg1, int arg2, char *arg3, int arg4, int arg5, short *arg6, short *arg7);
 #else
-extern "C" void func_0204f41c(void *arg0, int arg1, int arg2, char *arg3, int arg4, int arg5, short *arg6, short *arg7, int arg8);
+extern "C" void DrawTextWindowTextAt_0204f41c(void *textWindow, int x, int y, char *text, int fontSize, int initialColor, short *textWidth, short *textHeight, int font);
 #endif
 #if defined(jpn)
 #else
@@ -213,9 +213,9 @@ extern "C" ARM void LoadCanvassingScreen_ov003_02172a14(Struct_ov003_02172a14_4 
         if (guestTotal > 9999) guestTotal = 9999;
         sprintf(textBuffer, gFourDigitDecimalFormat_ov003_021809f4, guestTotal);
 #if defined(jpn)
-        func_02050678(&textWindow, 0x99, 0x49, textBuffer, 8, 1, &textWidth, &textHeight);
+        DrawTextWindowTextAt_0204f41c(&textWindow, 0x99, 0x49, textBuffer, 8, 1, &textWidth, &textHeight);
 #else
-        func_0204f41c(&textWindow, 0xb0, 0x48, textBuffer, 8, 1, &textWidth, &textHeight, 0);
+        DrawTextWindowTextAt_0204f41c(&textWindow, 0xb0, 0x48, textBuffer, 8, 1, &textWidth, &textHeight, 0);
 #endif
         ((BGLayer*)((BGLayer_02020cb8 *) &bgLayer))->Reset();
         bgLayer.isSubScreen_1c_0_ = 0;
