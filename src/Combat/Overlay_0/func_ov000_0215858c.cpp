@@ -76,7 +76,7 @@ void UpdateCombatantCharm(int random, int combatantId);
 void UpdateCombatantMagicalMight(int random, int combatantId);
 void UpdateCombatantMagicalMending(int random, int combatantId);
 extern "C" int IsDazzled_ov000_02156b20(GameObject* combatant);
-extern "C" void ClearDazzle_02088874(unsigned char* arg0);
+extern "C" void ClearDazzle_02088874(unsigned char* stats);
 extern "C" int IsSpellcastingBlocked_ov000_0215985c(GameObject* combatant);
 extern "C" void ClearSpellcastingBlock_020888c4(unsigned char* stats);
 extern "C" int IsReflecting_ov000_02159874(GameObject* combatant);

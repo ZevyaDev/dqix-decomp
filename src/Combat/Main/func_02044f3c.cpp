@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" void ProcessMessageText_02067e98(unsigned char* arg0, int arg1);
+extern "C" void ProcessMessageText_02067e98(unsigned char* window, int text);
 extern "C" void InitMessageBGLayers_02044d0c(unsigned char* arg0);
 
 struct Struct_0204394c;

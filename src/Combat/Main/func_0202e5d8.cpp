@@ -4,14 +4,14 @@ int fix32ReduceAngle0To2Pi(int);
 extern "C" int fix32_Sqrt(int arg0);
 
 struct Struct_ov009_0218aa28;
-extern "C" void Vector3fix_Add(struct Struct_ov009_0218aa28* arg0, struct Struct_ov009_0218aa28* arg1, struct Struct_ov009_0218aa28* arg2);
+extern "C" void Vector3fix_Add(struct Struct_ov009_0218aa28* a, struct Struct_ov009_0218aa28* b, struct Struct_ov009_0218aa28* out);
 
 struct Struct_0202e5d8 { unsigned int unknown_0_[12]; };
 struct Struct_0202e5d8 RotationMatrixY(int angle);
 
 struct Struct_0202e5d8_2;
 struct Struct_0202e5d8_3;
-extern "C" void Mat4x3_ApplyToVector(struct Struct_0202e5d8_2* arg0, struct Struct_0202e5d8_3* arg1, struct Struct_0202e5d8_2* arg2);
+extern "C" void Mat4x3_ApplyToVector(struct Struct_0202e5d8_2* inVec, struct Struct_0202e5d8_3* inMat, struct Struct_0202e5d8_2* out);
 
 static inline int inline_0202e5d8(int arg0, int arg1) {
     return (int)(((long long)arg0 * arg1 + 0x800) >> 12);

@@ -7,7 +7,7 @@ struct Struct_ov001_02157570 { int x_0_, y_4_, z_8_; };
 extern "C" void UpdateEventCameraMotion_ov001_02157890(char* cameraMotion, struct Struct_ov001_02157570* outOrbit, struct Struct_ov001_02157570* outTarget);
 
 struct Struct_ov009_0218aa28 { int unknown_0_, unknown_4_, unknown_8_; };
-extern "C" void Vector3fix_Subtract(struct Struct_ov009_0218aa28* arg0, struct Struct_ov009_0218aa28* arg1, struct Struct_ov009_0218aa28* arg2);
+extern "C" void Vector3fix_Subtract(struct Struct_ov009_0218aa28* a, struct Struct_ov009_0218aa28* b, struct Struct_ov009_0218aa28* out);
 
 // USA: func_ov001_02158384
 extern "C" ARM int func_ov001_02158384(int arg0, char* arg1) {

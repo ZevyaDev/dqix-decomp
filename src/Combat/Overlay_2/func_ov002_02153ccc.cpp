@@ -11,7 +11,7 @@ extern "C" int *func_0202ae18(void);
 extern "C" int IsInParty_02086ef0(Party_02048150 *party, int objectIndex);
 extern "C" int IsLocalWirelessOn_0202b7d8(int *wireless);
 extern "C" int HasPartyMemberHP_ov002_02154a34(void *actionContext, int memberIndex);
-extern "C" int IsPartyMemberInBattle_ov002_02154b94(void *arg0, int memberIndex);
+extern "C" int IsPartyMemberInBattle_ov002_02154b94(void *actionContext, int memberIndex);
 extern "C" void *FindActionDamageData_02079ee0(void *actionTables, int damageId);
 
 struct Struct_ov002_02153ccc {
@@ -39,7 +39,7 @@ struct Struct_ov002_02153ccc_3 {
 };
 
 extern "C" void ClearFieldActionEffectResult_ov002_02153e90(Struct_ov002_02153ccc *effectResult);
-extern "C" int ArePartyMembersInSameZone_ov002_02154a6c(void *arg0, int targetIndex, int casterIndex);
+extern "C" int ArePartyMembersInSameZone_ov002_02154a6c(void *actionContext, int targetIndex, int casterIndex);
 extern "C" int RollFieldRestoreAmount_ov002_021538e4(void *actionContext, Struct_ov002_02153ccc_3 *actionData, void *damageData, int casterIndex);
 extern "C" unsigned short RestorePartyMemberHP_ov002_021548c4(void *actionContext, int memberIndex, int amount, Struct_ov002_02153ccc *outResult);
 extern "C" void QueuePartyMemberStatusPacket_ov017_021c9e00(int memberIndex, int updateDeathState, int recalculateStats, int redrawPanels);

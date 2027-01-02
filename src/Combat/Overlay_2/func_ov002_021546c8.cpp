@@ -7,8 +7,8 @@
 
 extern "C" void *func_0202ae18(void);
 extern "C" void ClearFieldActionEffectResult_ov002_02153e90(void *effectResult);
-extern "C" int ArePartyMembersInSameZone_ov002_02154a6c(void *arg0, int targetIndex, int casterIndex);
-extern "C" int IsPartyMemberInBattle_ov002_02154b94(void *arg0, int memberIndex);
+extern "C" int ArePartyMembersInSameZone_ov002_02154a6c(void *actionContext, int targetIndex, int casterIndex);
+extern "C" int IsPartyMemberInBattle_ov002_02154b94(void *actionContext, int memberIndex);
 extern "C" GameObject *GetPartyMemberBaseByIndex_0200ff1c(GameState *gameState, int index);
 extern "C" short ApplySeed_02084a64(void *memberData, int actionId);
 extern "C" void CalculatePartyMemberStats_02083e28(void *memberData, int outStats);

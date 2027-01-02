@@ -54,7 +54,7 @@ extern "C" int IsScriptValueTrue_ov017_021d49ac(Struct_ov017_021d4a38_2 value);
 extern "C" int GetCheckedScriptInt_ov017_021d4980(Struct_ov017_021d4a38_2 value, void* function);
 extern "C" void PushScriptFloat_ov017_021d4ad8(Struct_ov017_021d4e38_2* scriptVM, float number);
 
-extern "C" void ExitProgram_0200159c(int arg0) __attribute__((noreturn));
+extern "C" void ExitProgram_0200159c(int exitCode) __attribute__((noreturn));
 extern "C" void FlushStream_02001878(void* stream);
 extern "C" float _d2f(double v);
 extern "C" double ComputeSine_02009424(double angle);

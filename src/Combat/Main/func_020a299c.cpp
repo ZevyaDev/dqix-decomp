@@ -35,7 +35,7 @@ int fix32abs(int x);
 extern "C" int fix32_Divide(int arg0, int arg1);
 int fix32SignedAngleDistance(int a, int b);
 int fix32ReduceAngle0To2Pi(int a);
-extern "C" void Vector3fix_Add(const struct Struct_ov009_0218aa28* arg0, const struct Struct_ov009_0218aa28* arg1, struct Struct_ov009_0218aa28* arg2);
+extern "C" void Vector3fix_Add(const struct Struct_ov009_0218aa28* a, const struct Struct_ov009_0218aa28* b, struct Struct_ov009_0218aa28* out);
 struct Vector3i;
 void Vector3fixMultiplyScalar(Vector3i const*, int, Vector3i*);
 extern "C" void SetCameraOrbitTarget_0202ec5c(char*, int*);

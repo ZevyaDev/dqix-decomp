@@ -19,7 +19,7 @@ struct Struct_ov002_02160c68_2 { char unknown_0_[0xbb8]; int activeWindowId_bb8_
 
 // USA: OpenVolumeSettingsWindow_ov002_02160c68
 #if defined(jpn)
-extern "C" void BuildVolumeSettingsWindowText_ov002_02160ce8(void* arg0, void* arg1, int arg2);
+extern "C" void BuildVolumeSettingsWindowText_ov002_02160ce8(void* menu, void* buffer, int arg2);
 extern "C" ARM void OpenVolumeSettingsWindow_ov002_02160c68(char* menu) {
     SetNextTextWindow_ov002_0215be00(menu, ((struct Struct_ov002_02160c68_2*)(menu + 0x1000))->unknown_a80_ & 0xff, 1, 0xe);
 

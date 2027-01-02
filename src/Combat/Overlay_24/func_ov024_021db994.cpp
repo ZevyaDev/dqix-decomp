@@ -27,34 +27,34 @@ extern "C" int SelectAgilityBuffMessage_ov024_021e96e4(struct Struct_ov024_021db
     int isAgilityChanged, unsigned char isHit);
 
 // USA: ApplyAgilityBuffEffect_ov024_021db994
-extern "C" ARM void* ApplyAgilityBuffEffect_ov024_021db994(struct Struct_ov024_021db994_2* arg0, int arg1, int arg2, struct Struct_ov024_021db994_3* arg3, int arg4, int arg5, unsigned char arg6) {
-    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
-    if (!var0) return 0;
+extern "C" ARM void* ApplyAgilityBuffEffect_ov024_021db994(struct Struct_ov024_021db994_2* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021db994_3* actionData, int amount, int arg5, unsigned char arg6) {
+    GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
+    if (!target) return 0;
     int var1 = 0;
-    int var2 = 0;
+    int buff = 0;
     int var3 = 0;
-    int var4 = arg3->stages_30_;
-    if (var4 < -2) var4 = -2;
-    if (var4 > 2) var4 = 2;
-    if (var4 < 0) var3 = 1;
+    int stages = actionData->stages_30_;
+    if (stages < -2) stages = -2;
+    if (stages > 2) stages = 2;
+    if (stages < 0) var3 = 1;
     if (arg6 != 0) {
-        if (!CanChangeAgilityBuff_02087954((struct Struct_02087954*)var0->currentStats_, (unsigned char)var3)) {
-            arg0->unknown_75_ = 0;
+        if (!CanChangeAgilityBuff_02087954((struct Struct_02087954*)target->currentStats_, (unsigned char)var3)) {
+            actionRunner->unknown_75_ = 0;
         } else {
-            var2 = ChangeAgilityBuff_020879a8((struct Struct_02087954*)var0->currentStats_, (signed char)var4);
-            UpdateCombatantAgility((int)arg0->pBattle_10_, arg2);
+            buff = ChangeAgilityBuff_020879a8((struct Struct_02087954*)target->currentStats_, (signed char)stages);
+            UpdateCombatantAgility((int)actionRunner->pBattle_10_, targetIndex);
             var1 = 1;
-            arg0->successCount_14_++;
+            actionRunner->successCount_14_++;
         }
     } else {
-        arg0->unknown_75_ = 0;
+        actionRunner->unknown_75_ = 0;
     }
-    void* var5 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-    if (!var5) return 0;
-    unsigned short var6 = SelectAgilityBuffMessage_ov024_021e96e4(arg0, arg2, arg3, (unsigned char)var3, (signed char)var2, var1, arg6);
-    ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var6);
-    AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var5, var6);
-    struct Struct_ov024_021db994* var7 = (struct Struct_ov024_021db994*)((char*)arg0->pTarget_c_ + 0x1c);
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var5, var0, 0, 0, 0, var7->isCriticalHit_0_7_ != 0);
-    return var5;
+    void* result = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+    if (!result) return 0;
+    unsigned short messageId = SelectAgilityBuffMessage_ov024_021e96e4(actionRunner, targetIndex, actionData, (unsigned char)var3, (signed char)buff, var1, arg6);
+    ClearMessageOfAvoidedEffect_ov024_021e8bf0(actionRunner, actionRunner->pTarget_c_, &messageId);
+    AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, messageId);
+    struct Struct_ov024_021db994* targetFlags = (struct Struct_ov024_021db994*)((char*)actionRunner->pTarget_c_ + 0x1c);
+    SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_, result, target, 0, 0, 0, targetFlags->isCriticalHit_0_7_ != 0);
+    return result;
 }

@@ -6,7 +6,7 @@ struct Struct_0204166c;
 extern "C" void ClearGlyphEntry_020416c0(struct Struct_0204166c* glyphSlot);
 #endif
 
-extern "C" void UpdateMessageWindowGraphics_020439b0(void* window, int arg1);
+extern "C" void UpdateMessageWindowGraphics_020439b0(void* window, int isSkippedWhenClosed);
 
 #if defined(jpn)
 extern int gMessageGlyphPaletteAddress_021077fc;

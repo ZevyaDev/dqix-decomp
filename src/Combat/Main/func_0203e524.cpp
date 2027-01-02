@@ -13,7 +13,7 @@ extern "C" void* GetNPCPlacement_02040538(struct NPC_0203e0a0* npc);
 
 struct Position_02028460_3 { int x_0_; int y_4_; int z_8_; };
 
-extern "C" extern int Vector3fix_Distance(struct Position_02028460_3* arg0, struct Position_02028460_3* arg1);
+extern "C" extern int Vector3fix_Distance(struct Position_02028460_3* a, struct Position_02028460_3* b);
 
 struct Struct_0203de84 {
     unsigned int unknown_0_[3];

@@ -66,7 +66,7 @@ extern "C" void RefreshPartyMemberPanel_ov000_02171138(void* panel);
 extern "C" void PositionPartyMemberPanels_ov000_02174b14(struct Struct_ov000_02174738_5* battleUI);
 extern "C" int GetHaloObject_ov017_021bdbcc();
 extern "C" int GetTextWidth_020420e8(char* text, int font);
-extern "C" void DrawCanvasText_0205b234(struct Struct_ov000_02174738_6* canvas, short x, int y, void* text, unsigned char arg4, unsigned char arg5);
+extern "C" void DrawCanvasText_0205b234(struct Struct_ov000_02174738_6* canvas, short x, int y, void* text, unsigned char colorOrFontSize, unsigned char fontOrColor);
 
 extern char gDecimalFormat_ov000_0218405b;
 extern int gPartyMemberPanelCount_ov000_02183ff0;

@@ -35,47 +35,47 @@ extern "C" void SetSkillEntriesPanelSkill_ov013_0218782c(void *panel, signed cha
 extern "C" void UpdateSkillEntriesPanel_ov013_021870c0(void *panel);
 
 // JPN: UpdateSkillPointAllocationScreen_ov002_02168354
-extern "C" ARM void UpdateSkillPointAllocationScreen_ov002_02168354(char *arg0) {
-    *(unsigned int *) (arg0 + 0x22ac) |= 4;
-    if (UpdateSkillPointAllocationWindows_ov013_021847c4(arg0 + 0xc20 + 0x1000, *(int *) (arg0 + 0x1a68)) == 6) {
-        GameState *var1 = GameState::GetInstance();
+extern "C" ARM void UpdateSkillPointAllocationScreen_ov002_02168354(char *menu) {
+    *(unsigned int *) (menu + 0x22ac) |= 4;
+    if (UpdateSkillPointAllocationWindows_ov013_021847c4(menu + 0xc20 + 0x1000, *(int *) (menu + 0x1a68)) == 6) {
+        GameState *gameState = GameState::GetInstance();
         GetMessageWindow_020421a0();
-        *(unsigned int *) (arg0 + 0x22ac) &= ~4;
-        if (*(unsigned char *) (arg0 + 0x2289) == 0) {
-            char *var2 =
-                (char *) GetPartyMemberBaseByIndex_0200ff1c(var1, GetMemberListEntry_ov002_021574d4(arg0, *(short *) (arg0 + 0x1ad0)));
-            if (var2 != 0) {
-                ApplySkillPointAllocation_ov013_02184c8c(arg0 + 0xc20 + 0x1000, var2);
+        *(unsigned int *) (menu + 0x22ac) &= ~4;
+        if (*(unsigned char *) (menu + 0x2289) == 0) {
+            char *member =
+                (char *) GetPartyMemberBaseByIndex_0200ff1c(gameState, GetMemberListEntry_ov002_021574d4(menu, *(short *) (menu + 0x1ad0)));
+            if (member != 0) {
+                ApplySkillPointAllocation_ov013_02184c8c(menu + 0xc20 + 0x1000, member);
             }
-            if (var2 != 0) {
-                ((SafeAllocator *) (arg0 + 0x3c8 + 0x400))->Reset();
-                *(void **) (arg0 + 0x2284) = ((SafeAllocator *) (arg0 + 0x3c8 + 0x400))->Allocate(0x6e);
-                memset(*(void **) (arg0 + 0x2284), 0, 0x6e);
-                *(unsigned char *) (arg0 + 0x2289) =
-                    LearnNewSkillEntries_0209a678(arg0 + 0x274 + 0x2000, var2, *(unsigned short **) (arg0 + 0x2284));
+            if (member != 0) {
+                ((SafeAllocator *) (menu + 0x3c8 + 0x400))->Reset();
+                *(void **) (menu + 0x2284) = ((SafeAllocator *) (menu + 0x3c8 + 0x400))->Allocate(0x6e);
+                memset(*(void **) (menu + 0x2284), 0, 0x6e);
+                *(unsigned char *) (menu + 0x2289) =
+                    LearnNewSkillEntries_0209a678(menu + 0x274 + 0x2000, member, *(unsigned short **) (menu + 0x2284));
                 if (IsLocalWirelessOn_0202b7d8((int *) func_0202ae18())) {
-                    int var3 = GetMemberListEntry_ov002_021574d4(arg0, *(short *) (arg0 + 0x1ad0));
-                    QueuePartyMemberStatusPacket_ov017_021c9e00(var3, 0, 0, 0);
-                    QueuePartyMemberSkillPointsPackets_ov017_021ccc34(var3);
-                    QueueLearnedSkillEntriesPacket_ov017_021cd0d8(var3, *(unsigned short **) (arg0 + 0x2284), *(unsigned char *) (arg0 + 0x2289));
+                    int memberIndex = GetMemberListEntry_ov002_021574d4(menu, *(short *) (menu + 0x1ad0));
+                    QueuePartyMemberStatusPacket_ov017_021c9e00(memberIndex, 0, 0, 0);
+                    QueuePartyMemberSkillPointsPackets_ov017_021ccc34(memberIndex);
+                    QueueLearnedSkillEntriesPacket_ov017_021cd0d8(memberIndex, *(unsigned short **) (menu + 0x2284), *(unsigned char *) (menu + 0x2289));
                 }
-                if (*(unsigned char *) (arg0 + 0x2289) == 0) {
-                    *(int *) (arg0 + 0x1a88) += 1;
+                if (*(unsigned char *) (menu + 0x2289) == 0) {
+                    *(int *) (menu + 0x1a88) += 1;
                     return;
                 }
-                *(void **) (arg0 + 0x2280) = ((SafeAllocator *) (arg0 + 0x3c8 + 0x400))->Allocate(8);
-                ResetStringList_020727d8(*(StringList_020727d8 **) (arg0 + 0x2280));
-                func_02073864(*(void **) (arg0 + 0x2280), arg0 + 0x3c8 + 0x400,
-                              ((StringList*)((Struct_0201099c_3 *) (arg0 + 8)))->GetString(0x64), 0, 0, 0);
-                CalculatePartyMemberStats_02083e28(func_02053c6c((unsigned char *) var2), 0);
+                *(void **) (menu + 0x2280) = ((SafeAllocator *) (menu + 0x3c8 + 0x400))->Allocate(8);
+                ResetStringList_020727d8(*(StringList_020727d8 **) (menu + 0x2280));
+                func_02073864(*(void **) (menu + 0x2280), menu + 0x3c8 + 0x400,
+                              ((StringList*)((Struct_0201099c_3 *) (menu + 8)))->GetString(0x64), 0, 0, 0);
+                CalculatePartyMemberStats_02083e28(func_02053c6c((unsigned char *) member), 0);
             }
         }
-        *(int *) (arg0 + 0x1a88) += 1;
+        *(int *) (menu + 0x1a88) += 1;
     } else {
-        int var4 = *(int *) (arg0 + 0x2204);
-        int var5 = GetMemberListEntry_ov002_021574d4(arg0, *(short *) (arg0 + 0x1ad0));
-        SetSkillEntriesPanelSkill_ov013_0218782c(arg0 + 0x3c8 + 0x1800, (signed char) var5, (unsigned char) var4);
-        UpdateSkillEntriesPanel_ov013_021870c0(arg0 + 0x3c8 + 0x1800);
+        int skillRow = *(int *) (menu + 0x2204);
+        int panelMemberIndex = GetMemberListEntry_ov002_021574d4(menu, *(short *) (menu + 0x1ad0));
+        SetSkillEntriesPanelSkill_ov013_0218782c(menu + 0x3c8 + 0x1800, (signed char) panelMemberIndex, (unsigned char) skillRow);
+        UpdateSkillEntriesPanel_ov013_021870c0(menu + 0x3c8 + 0x1800);
     }
 }
 #endif

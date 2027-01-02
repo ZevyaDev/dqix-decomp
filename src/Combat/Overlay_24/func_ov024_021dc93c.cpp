@@ -27,104 +27,104 @@ struct Struct_ov024_021dc93c_6 {char unknown_0_[0x24];unsigned char tensionStage
 static inline void* inline_ov024_021dc93c(Struct_ov024_021dc93c_2* arg0){ SDK_NULL_ASSERT(arg0); return arg0->pBattle_10_; }
 static inline int inline_ov000_02156cc4_2(int arg0){ return arg0>=0 && arg0<=3; }
 // USA: ApplyTensionEffect_ov024_021dc93c
-extern "C" ARM void* ApplyTensionEffect_ov024_021dc93c(Struct_ov024_021dc93c_2* arg0,short arg1,int arg2,Struct_ov024_021dc93c_5* arg3,int arg4,int arg5,unsigned char arg6){
- GameObject* var0=GetCombatantByID((int)arg0->pBattle_10_,arg2);
- if(!var0)return 0;
+extern "C" ARM void* ApplyTensionEffect_ov024_021dc93c(Struct_ov024_021dc93c_2* actionRunner,short actorIndex,int targetIndex,Struct_ov024_021dc93c_5* actionData,int amount,int arg5,unsigned char arg6){
+ GameObject* target=GetCombatantByID((int)actionRunner->pBattle_10_,targetIndex);
+ if(!target)return 0;
  int var1=0;
  int var2=0;
- int var3;
- unsigned long long var4=0;
- unsigned short var5=arg3->idWord_4_.id_0_0_;
+ int messageId;
+ unsigned long long resultFlags=0;
+ unsigned short actionId=actionData->idWord_4_.id_0_0_;
  if(arg6){
-  if(var5==0x151 || var5==0x152){
-   if(var5==0x151){
-    if(CanRaiseTension_020881c4((unsigned char*)var0->currentStats_))var2=1;
-   }else if(var5==0x152){
-    if(CanReachSuperHighTension_0208810c((unsigned char*)var0->currentStats_))var2=1;
+  if(actionId==0x151 || actionId==0x152){
+   if(actionId==0x151){
+    if(CanRaiseTension_020881c4((unsigned char*)target->currentStats_))var2=1;
+   }else if(actionId==0x152){
+    if(CanReachSuperHighTension_0208810c((unsigned char*)target->currentStats_))var2=1;
    }
-   int var6;
-   int var7=arg3->stages_30_;
-   var6=((Struct_ov024_021dc93c_6*)var0->currentStats_)->tensionStage_24_;
-   if(var6>=var7)var2=0;
+   int tensionStage;
+   int requestedTensionStage=actionData->stages_30_;
+   tensionStage=((Struct_ov024_021dc93c_6*)target->currentStats_)->tensionStage_24_;
+   if(tensionStage>=requestedTensionStage)var2=0;
    if(var2){
-    void* var8=GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-    if(!var8)return 0;
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_,var8,var0,var6,var4,arg0->pTarget_c_->isCriticalHit_1c_7_!=0);
-    AppendTargetResult_ov000_0215ffc4(arg0->pTarget_c_,var8,0);
-    ++*((unsigned char*)arg0->pBattle_10_+0x8e02);
-    AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_,var8,0x152);
-    if(var6<var7){
-     var3=0;
-     while(var6<3){
-      ++var6;
-      switch(var6){case 1:var3=0x31;break;case 2:var3=0x32;break;case 3:var3=0x33;break;}
-      var4=0;
-      SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_,&var4,0x23);
-      void* var9=GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-      if(!var9)return 0;
-      SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_,var9,var0,var6,var4,arg0->pTarget_c_->isCriticalHit_1c_7_!=0);
-      AppendTargetResult_ov000_0215ffc4(arg0->pTarget_c_,var9,0);
-      ++*((unsigned char*)arg0->pBattle_10_+0x8e02);
-      arg0->unknown_74_=1;
-      AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_,var9,var3);
+    void* setTensionResult=GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+    if(!setTensionResult)return 0;
+    SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_,setTensionResult,target,tensionStage,resultFlags,actionRunner->pTarget_c_->isCriticalHit_1c_7_!=0);
+    AppendTargetResult_ov000_0215ffc4(actionRunner->pTarget_c_,setTensionResult,0);
+    ++*((unsigned char*)actionRunner->pBattle_10_+0x8e02);
+    AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_,setTensionResult,0x152);
+    if(tensionStage<requestedTensionStage){
+     messageId=0;
+     while(tensionStage<3){
+      ++tensionStage;
+      switch(tensionStage){case 1:messageId=0x31;break;case 2:messageId=0x32;break;case 3:messageId=0x33;break;}
+      resultFlags=0;
+      SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_,&resultFlags,0x23);
+      void* tensionStageResult=GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+      if(!tensionStageResult)return 0;
+      SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_,tensionStageResult,target,tensionStage,resultFlags,actionRunner->pTarget_c_->isCriticalHit_1c_7_!=0);
+      AppendTargetResult_ov000_0215ffc4(actionRunner->pTarget_c_,tensionStageResult,0);
+      ++*((unsigned char*)actionRunner->pBattle_10_+0x8e02);
+      actionRunner->unknown_74_=1;
+      AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_,tensionStageResult,messageId);
      }
-     if(var7>=4){
-      var8=GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-      if(!var8)return 0;
-      SetSuperHighTension_02088150(var0->currentStats_);
-      AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_,var8,0x34);
-      SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_,&var4,7);
-      SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_,var8,var0,var6,var4,arg0->pTarget_c_->isCriticalHit_1c_7_!=0);
-      AppendTargetResult_ov000_0215ffc4(arg0->pTarget_c_,var8,0);
-      ++*((unsigned char*)arg0->pBattle_10_+0x8e02);
-      arg0->unknown_74_=1;
-      AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_,var8,var3);
-      QueueSuperHighTensionOrCoupDeGraceAction_ov000_0215af54(arg0->pBattle_10_,arg2,0);
+     if(requestedTensionStage>=4){
+      setTensionResult=GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+      if(!setTensionResult)return 0;
+      SetSuperHighTension_02088150(target->currentStats_);
+      AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_,setTensionResult,0x34);
+      SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_,&resultFlags,7);
+      SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_,setTensionResult,target,tensionStage,resultFlags,actionRunner->pTarget_c_->isCriticalHit_1c_7_!=0);
+      AppendTargetResult_ov000_0215ffc4(actionRunner->pTarget_c_,setTensionResult,0);
+      ++*((unsigned char*)actionRunner->pBattle_10_+0x8e02);
+      actionRunner->unknown_74_=1;
+      AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_,setTensionResult,messageId);
+      QueueSuperHighTensionOrCoupDeGraceAction_ov000_0215af54(actionRunner->pBattle_10_,targetIndex,0);
      }else{
-      SetTension_02088220(var0->currentStats_, var7);
+      SetTension_02088220(target->currentStats_, requestedTensionStage);
      }
     }
    }
-  }else if(CanRaiseTension_020881c4((unsigned char*)var0->currentStats_)){
-   int var10=arg3->stages_30_;
-   int var11=((Struct_ov024_021dc93c_6*)var0->currentStats_)->tensionStage_24_+var10;
-   if(var11>4)var10-=var11-4;
-   for(;var10>0;var10--){
-    int var12=RaiseTension_02088208(var0->currentStats_, (int)inline_ov024_021dc93c(arg0));
-    var4=0;
-    var3=SelectTensionMessage_ov024_021e8c48(arg0, var12);
-    void* var13=GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-    if(!var13)return 0;
-    if(var12>0){
-     SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_,&var4,0x23);
-     if(var12==4){
-      SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_,&var4,7);
-      QueueSuperHighTensionOrCoupDeGraceAction_ov000_0215af54(arg0->pBattle_10_,arg2,0);
-      void* var14=GetParty_02010828(GameState::GetInstance());
-      if(IsInParty_02086ef0((Party_02048150*)var14, arg1) && var5==0xa8)
-       IncrementQuestBattleCounter_ov000_0215a8d4((unsigned char*)arg0->pBattle_10_, 3);
+  }else if(CanRaiseTension_020881c4((unsigned char*)target->currentStats_)){
+   int remainingStages=actionData->stages_30_;
+   int uncappedTensionStage=((Struct_ov024_021dc93c_6*)target->currentStats_)->tensionStage_24_+remainingStages;
+   if(uncappedTensionStage>4)remainingStages-=uncappedTensionStage-4;
+   for(;remainingStages>0;remainingStages--){
+    int raisedTensionStage=RaiseTension_02088208(target->currentStats_, (int)inline_ov024_021dc93c(actionRunner));
+    resultFlags=0;
+    messageId=SelectTensionMessage_ov024_021e8c48(actionRunner, raisedTensionStage);
+    void* raiseTensionResult=GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+    if(!raiseTensionResult)return 0;
+    if(raisedTensionStage>0){
+     SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_,&resultFlags,0x23);
+     if(raisedTensionStage==4){
+      SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_,&resultFlags,7);
+      QueueSuperHighTensionOrCoupDeGraceAction_ov000_0215af54(actionRunner->pBattle_10_,targetIndex,0);
+      void* party=GetParty_02010828(GameState::GetInstance());
+      if(IsInParty_02086ef0((Party_02048150*)party, actorIndex) && actionId==0xa8)
+       IncrementQuestBattleCounter_ov000_0215a8d4((unsigned char*)actionRunner->pBattle_10_, 3);
      }
     }else{
-     var4=0;
-     var12=0;
+     resultFlags=0;
+     raisedTensionStage=0;
     }
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_,var13,var0,var12,var4,arg0->pTarget_c_->isCriticalHit_1c_7_!=0);
-    AppendTargetResult_ov000_0215ffc4(arg0->pTarget_c_,var13,0);
-    ++*((unsigned char*)arg0->pBattle_10_+0x8e02);
-    arg0->unknown_74_=1;
-    AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_,var13,var3);
+    SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_,raiseTensionResult,target,raisedTensionStage,resultFlags,actionRunner->pTarget_c_->isCriticalHit_1c_7_!=0);
+    AppendTargetResult_ov000_0215ffc4(actionRunner->pTarget_c_,raiseTensionResult,0);
+    ++*((unsigned char*)actionRunner->pBattle_10_+0x8e02);
+    actionRunner->unknown_74_=1;
+    AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_,raiseTensionResult,messageId);
    }
    var1=1;
   }else{
-   void* var15=GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-   if(!var15)return 0;
-   SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_,var15,var0,0,0,arg0->pTarget_c_->isCriticalHit_1c_7_!=0);
-   AppendTargetResult_ov000_0215ffc4(arg0->pTarget_c_,var15,0);
-   ++*((unsigned char*)arg0->pBattle_10_+0x8e02);
-   arg0->unknown_74_=1;
-   AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_,var15,SelectPartyOrEnemyMessage_ov024_021da644(arg2,arg3->resultMessageIds_24_.secondMessageId_1_2_,arg3->resultMessageIds_24_.thirdMessageId_2_4_));
+   void* cannotRaiseResult=GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+   if(!cannotRaiseResult)return 0;
+   SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_,cannotRaiseResult,target,0,0,actionRunner->pTarget_c_->isCriticalHit_1c_7_!=0);
+   AppendTargetResult_ov000_0215ffc4(actionRunner->pTarget_c_,cannotRaiseResult,0);
+   ++*((unsigned char*)actionRunner->pBattle_10_+0x8e02);
+   actionRunner->unknown_74_=1;
+   AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_,cannotRaiseResult,SelectPartyOrEnemyMessage_ov024_021da644(targetIndex,actionData->resultMessageIds_24_.secondMessageId_1_2_,actionData->resultMessageIds_24_.thirdMessageId_2_4_));
   }
  }
- if(inline_ov000_02156cc4_2(arg2) && var1)arg0->unknown_71_=1;
+ if(inline_ov000_02156cc4_2(targetIndex) && var1)actionRunner->unknown_71_=1;
  return 0;
 }

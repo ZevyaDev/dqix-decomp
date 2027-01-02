@@ -2,7 +2,7 @@
 
 struct Position_02028460_3 { int x_0_; int y_4_; int z_8_; };
 
-extern "C" int Vector3fix_Distance(struct Position_02028460_3* arg0, struct Position_02028460_3* arg1);
+extern "C" int Vector3fix_Distance(struct Position_02028460_3* a, struct Position_02028460_3* b);
 
 struct Struct_ov001_02157570_2 {
     unsigned char unknown_0_[0x38c];

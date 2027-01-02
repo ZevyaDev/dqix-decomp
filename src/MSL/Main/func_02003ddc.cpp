@@ -4,7 +4,7 @@ struct Mutex;
 int TryLockMutex(Mutex*);
 void LockMutex(Mutex*);
 void UnlockMutex(Mutex*);
-extern "C" void ExitProgram_0200159c(int arg0);
+extern "C" void ExitProgram_0200159c(int exitCode);
 
 struct Struct_02003ddc {
     unsigned char unknown_0_[0x6c];

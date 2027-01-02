@@ -134,7 +134,7 @@ struct Struct_020aaf84_6 {
     char unknown_7880_[0x3b4];
 };
 
-extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, int isCheckOnly) {
+extern "C" ARM int LoadSaveData_020aaf84(int* saveProgress, int arg1, int isQuickSave, int isCheckOnly) {
     GameState* gameState;
     Struct_020a94f8_2 header;
     int isLoadSucceeded;
@@ -216,7 +216,7 @@ extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, i
     return 1;
 }
 #else
-extern "C" ARM int LoadSaveData_020aaf84(int* arg0, int arg1, int isQuickSave, int isCheckOnly) {
+extern "C" ARM int LoadSaveData_020aaf84(int* saveProgress, int arg1, int isQuickSave, int isCheckOnly) {
     GameState* gameState;
     Struct_020a94f8_2 header;
     int isLoadSucceeded;

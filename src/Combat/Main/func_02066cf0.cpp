@@ -393,7 +393,7 @@ extern "C" void DrawSpeakerName_02066a6c(void* window, int isTextWindowPass);
 extern "C" void DrawCanvasFrame_020e2110(void* canvasWindow);
 extern "C" void DrawTalkingNPCMark_020675fc(void* window);
 extern "C" void DrawMessageGlyph_020654b8(void* window, int textWindow, void* glyphSlot, short x, short y, int textColor);
-extern "C" void DrawGlyphToBuffer_02045864(int arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, int arg6, unsigned char arg7);
+extern "C" void DrawGlyphToBuffer_02045864(int x, int y, void* glyph, void* buffer, int bufferWidth, int bufferHeight, int color, unsigned char font);
 extern "C" void DrawGlyphQuad_020417b0(void* glyphSlot, unsigned short textColor, void* textBounds, int textAlpha);
 extern "C" void DrawNextPageMarker_0204459c(void* window, int isTextWindowPass);
 extern "C" void WriteTexCoords_020653e4(int x, int y);

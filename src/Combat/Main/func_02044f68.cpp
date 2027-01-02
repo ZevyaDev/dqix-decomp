@@ -30,7 +30,7 @@ extern const char data_020f00bd[];
 
 extern "C" char* func_02045504(Struct_02044f68* arg0, const char* arg1);
 extern "C" void func_020454dc(char** arg0, unsigned short arg1);
-extern "C" int StringStartsWithIgnoreCase_020d85dc(const char* arg0, const char* arg1);
+extern "C" int StringStartsWithIgnoreCase_020d85dc(const char* string, const char* prefix);
 extern "C" int StringStartsWith_020d857c(const char* string, const char* prefix);
 extern "C" int ParseDecimal_02005a94(const char* string);
 extern "C" void func_020436dc(Struct_02044f68* arg0, int arg1, int arg2);

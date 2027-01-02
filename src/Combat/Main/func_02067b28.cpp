@@ -89,14 +89,14 @@ extern "C" ARM void ConvertMessageTextUntilNewGlyph_02067b28(Struct_02067b28* wi
                 window->usedGlyphSlotCount_9b4_ = (window->usedGlyphSlotCount_9b4_ + 1) & 0x7f;
                 break;
             }
-            unsigned short var10 = foundSlot;
+            unsigned short slotIndex = foundSlot;
             if (!window->isSpeakerNameConverted_19c2_) {
-                window->speakerNameGlyphCodes_1882_[window->speakerNameGlyphCodeCount_1942_] = var10;
+                window->speakerNameGlyphCodes_1882_[window->speakerNameGlyphCodeCount_1942_] = slotIndex;
                 ++window->speakerNameGlyphCodeCount_1942_;
                 window->speakerNameGlyphCodeCount_1942_ &= 0xf;
             }
-            *var3 = var10;
-            if (window->glyphSlotUseCounts_17b8_[var10] < 255) ++window->glyphSlotUseCounts_17b8_[var10];
+            *var3 = slotIndex;
+            if (window->glyphSlotUseCounts_17b8_[slotIndex] < 255) ++window->glyphSlotUseCounts_17b8_[slotIndex];
         } else {
             if (!window->isSpeakerNameConverted_19c2_) {
                 window->speakerNameGlyphCodes_1882_[window->speakerNameGlyphCodeCount_1942_] = 0xff19;

@@ -3,7 +3,7 @@
 extern "C" int rand(void);
 
 struct Position_02028460_3 { int x_0_; int y_4_; int z_8_; };
-extern "C" extern int Vector3fix_Distance(struct Position_02028460_3* arg0, struct Position_02028460_3* arg1);
+extern "C" extern int Vector3fix_Distance(struct Position_02028460_3* a, struct Position_02028460_3* b);
 
 struct Struct_020409b0 {
     char unknown_0_[0x14];

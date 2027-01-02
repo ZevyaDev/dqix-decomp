@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 struct Position_02028460_3 { int x_0_; int y_4_; int z_8_; };
-extern "C" int Vector3fix_Distance(struct Position_02028460_3* arg0, struct Position_02028460_3* arg1);
+extern "C" int Vector3fix_Distance(struct Position_02028460_3* a, struct Position_02028460_3* b);
 
 extern "C" void __clear(void* arg0, int arg1);
 

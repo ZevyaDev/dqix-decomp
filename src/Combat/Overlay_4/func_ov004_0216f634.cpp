@@ -18,7 +18,7 @@ extern "C" int IsAccountRecordUserIdUnsetOrMatching_ov031_02211608(void* account
 extern "C" void InitMusicManager_0209c174(MusicManager_02000c9c_16* manager);
 extern "C" void OpenMusicArchive_0209c290(void* manager);
 extern "C" void InitSoundEffectManager_0205e88c(SoundEffectManager_02000c9c_17* manager);
-extern "C" void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet);
+extern "C" void LoadSoundEffectSet_0205ea20(void* soundEffectManager, int soundSet);
 extern char gSoundEffectManager_02108760;
 extern char gMusicManager_02109bf4;
 

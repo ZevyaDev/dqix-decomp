@@ -200,7 +200,7 @@ extern "C" int IsNPCCompanion_02061bd8(struct PartyMember_0205faf4_11* partyMemb
 struct ObjectArchiveLoadInfo_0203d028_11;
 extern "C" void ClearObjectArchiveLoadInfo_0203dafc(struct ObjectArchiveLoadInfo_0203d028_11* loadInfo);
 
-extern "C" void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet);
+extern "C" void LoadSoundEffectSet_0205ea20(void* soundEffectManager, int soundSet);
 
 struct Queue_0201bdac_2;
 struct QueueNode_0201bdac;

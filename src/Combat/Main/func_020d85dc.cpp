@@ -1,22 +1,22 @@
 #include <globaldefs.h>
 
-extern "C" signed char LowercaseChar_020d8550(int arg0);
+extern "C" signed char LowercaseChar_020d8550(int character);
 
 // USA: StringStartsWithIgnoreCase_020d85dc
-extern "C" ARM int StringStartsWithIgnoreCase_020d85dc(const char* arg0, const char* arg1) {
-    if (arg0 == 0) {
+extern "C" ARM int StringStartsWithIgnoreCase_020d85dc(const char* string, const char* prefix) {
+    if (string == 0) {
         return 0;
     }
-    if (arg1 == 0) {
+    if (prefix == 0) {
         return 0;
     }
-    if (arg0 == arg1) {
+    if (string == prefix) {
         return 1;
     }
-    signed char var0, var1;
-    while ((var0 = *arg0) != 0 && (var1 = *arg1) != 0 && LowercaseChar_020d8550(var0) == LowercaseChar_020d8550(var1)) {
-        arg0++;
-        arg1++;
+    signed char stringCharacter, prefixCharacter;
+    while ((stringCharacter = *string) != 0 && (prefixCharacter = *prefix) != 0 && LowercaseChar_020d8550(stringCharacter) == LowercaseChar_020d8550(prefixCharacter)) {
+        string++;
+        prefix++;
     }
-    return (*arg1 == 0) ? 1 : 0;
+    return (*prefix == 0) ? 1 : 0;
 }

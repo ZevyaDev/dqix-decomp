@@ -26,7 +26,7 @@ extern "C" void SetCanvasCharacterData_0205b220(void* canvas, int characterData)
 extern "C" void SetCanvasRects_0205b228(void* canvas, int rects, unsigned char rectCount);
 extern "C" ARM void* __clear(void* arg0, int arg1);
 extern char gSubScreenMapTitleFormat_020ef6b6;
-extern "C" int DrawCanvasText_0205b234(void* canvas, int x, int y, char* text, int arg4, int arg5);
+extern "C" int DrawCanvasText_0205b234(void* canvas, int x, int y, char* text, int colorOrFontSize, int fontOrColor);
 
 #if defined(jpn)
 extern short data_020e790a[6], data_020e7916[6], data_020e78f2[6], data_020e78fe[6];

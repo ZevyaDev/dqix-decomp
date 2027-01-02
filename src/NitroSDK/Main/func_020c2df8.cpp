@@ -7,7 +7,7 @@ struct Struct_020c20d4 {
 };
 
 // USA: func_020c2df8
-extern "C" ARM int Vector3fix_InnerProduct(struct Struct_020c20d4* arg0, struct Struct_020c20d4* arg1) {
-    long long var0 = (long long)arg0->x_0_ * arg1->x_0_ + (long long)arg0->y_4_ * arg1->y_4_ + (long long)arg0->z_8_ * arg1->z_8_;
+extern "C" ARM int Vector3fix_InnerProduct(struct Struct_020c20d4* a, struct Struct_020c20d4* b) {
+    long long var0 = (long long)a->x_0_ * b->x_0_ + (long long)a->y_4_ * b->y_4_ + (long long)a->z_8_ * b->z_8_;
     return (int)((var0 + 0x800) >> 12);
 }

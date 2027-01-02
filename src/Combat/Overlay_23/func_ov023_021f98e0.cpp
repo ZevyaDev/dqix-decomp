@@ -5,7 +5,7 @@ struct Struct_ov009_0218aa28 {
     int unknown_4_;
     int unknown_8_;
 };
-extern "C" void Vector3fix_Add(struct Struct_ov009_0218aa28* arg0, struct Struct_ov009_0218aa28* arg1, struct Struct_ov009_0218aa28* arg2);
+extern "C" void Vector3fix_Add(struct Struct_ov009_0218aa28* a, struct Struct_ov009_0218aa28* b, struct Struct_ov009_0218aa28* out);
 
 struct Menu_ov011_02184a18;
 extern "C" unsigned short GetMenuCursorObjectId_ov011_02184a18(struct Menu_ov011_02184a18* menu);

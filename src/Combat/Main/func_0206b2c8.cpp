@@ -37,7 +37,7 @@ extern "C" void ResetMessageWindow_02043204(char* window);
 extern "C" void CloseMessageWindow_02043124(void* window);
 extern "C" void ReleaseMessageTextGlyphs_0206b104(void* window);
 extern "C" void CopyMessagePage_0206aa28(void* window);
-extern "C" void WrapMessageText_0206b974(void* arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, int arg6, unsigned char arg7);
+extern "C" void WrapMessageText_0206b974(void* window, int isTextCodeCounted, void* text, void* outText, int wrapWidth, int margin, int isLineBreakCodeInserted, unsigned char font);
 extern "C" int func_020d2ff0(const char* string);
 
 struct Struct_020678bc {

@@ -42,41 +42,41 @@ static inline int inline_ov000_02169850(int arg0) {
 }
 
 // USA: ApplyDefenseBuffEffect_ov024_021db7c0
-extern "C" ARM void* ApplyDefenseBuffEffect_ov024_021db7c0(struct Struct_ov024_021db7c0_2* arg0, short arg1, int arg2, struct Struct_ov024_021db7c0_3* arg3, int arg4, int arg5, unsigned char arg6) {
-    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
-    if (!var0) return 0;
+extern "C" ARM void* ApplyDefenseBuffEffect_ov024_021db7c0(struct Struct_ov024_021db7c0_2* actionRunner, short actorIndex, int targetIndex, struct Struct_ov024_021db7c0_3* actionData, int amount, int arg5, unsigned char arg6) {
+    GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
+    if (!target) return 0;
     unsigned long long var1 = 0;
     int var2 = 0;
     int var3 = 0;
-    int var4 = arg3->stages_30_;
-    int var5 = 0;
-    if (var4 < -2) var4 = -2;
-    if (var4 > 2) var4 = 2;
-    if (var4 < 0) var3 = 1;
+    int stages = actionData->stages_30_;
+    int buff = 0;
+    if (stages < -2) stages = -2;
+    if (stages > 2) stages = 2;
+    if (stages < 0) var3 = 1;
     if (arg6) {
-        var1 = ApplyActionAddedEffect_ov024_021e4b14(arg0, arg1, arg2, arg3, 1);
-        if (CanChangeDefenseBuff_02087860((struct Struct_02087860*)var0->currentStats_, var3)) {
-            var5 = ChangeDefenseBuff_020878b4((struct Struct_020878b4*)var0->currentStats_, (signed char)var4);
-            UpdateCombatantDefense((int)arg0->pBattle_10_, arg2);
+        var1 = ApplyActionAddedEffect_ov024_021e4b14(actionRunner, actorIndex, targetIndex, actionData, 1);
+        if (CanChangeDefenseBuff_02087860((struct Struct_02087860*)target->currentStats_, var3)) {
+            buff = ChangeDefenseBuff_020878b4((struct Struct_020878b4*)target->currentStats_, (signed char)stages);
+            UpdateCombatantDefense((int)actionRunner->pBattle_10_, targetIndex);
             var2 = 1;
         } else {
-            arg0->isEffectApplied_75_ = 0;
+            actionRunner->isEffectApplied_75_ = 0;
         }
     } else {
-        arg0->isEffectApplied_75_ = 0;
+        actionRunner->isEffectApplied_75_ = 0;
     }
-    void* var6 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-    if (!var6) return 0;
-    unsigned short var7 = SelectDefenseBuffMessage_ov024_021e95d4(arg0, arg2, arg3, var3, var5, var2, arg6);
+    void* result = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+    if (!result) return 0;
+    unsigned short messageId = SelectDefenseBuffMessage_ov024_021e95d4(actionRunner, targetIndex, actionData, var3, buff, var2, arg6);
     if (var1 != 0 && !var2) {
-        var7 = 0;
+        messageId = 0;
     }
-    if (inline_ov000_02169850(arg2) && var2) {
-        if (!var3) arg0->unknown_73_ = 1;
+    if (inline_ov000_02169850(targetIndex) && var2) {
+        if (!var3) actionRunner->unknown_73_ = 1;
     }
-    ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var7);
-    AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var6, var7);
-    struct Struct_ov024_021db7c0* var8 = (struct Struct_ov024_021db7c0*)((char*)arg0->pTarget_c_ + 0x1c);
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var6, var0, 0, var1, var8->isCriticalHit_0_7_ != 0);
-    return var6;
+    ClearMessageOfAvoidedEffect_ov024_021e8bf0(actionRunner, actionRunner->pTarget_c_, &messageId);
+    AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, messageId);
+    struct Struct_ov024_021db7c0* targetFlags = (struct Struct_ov024_021db7c0*)((char*)actionRunner->pTarget_c_ + 0x1c);
+    SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_, result, target, 0, var1, targetFlags->isCriticalHit_0_7_ != 0);
+    return result;
 }

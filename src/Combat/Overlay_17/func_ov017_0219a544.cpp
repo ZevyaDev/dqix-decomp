@@ -12,7 +12,7 @@ extern "C" int AppendSquareMarksTag_02041f70(char* buffer, int markCount, int ma
 extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
 struct Struct_0201099c_3;
 extern "C" int GetPartyTrickSlot_02039730(void* protagonist, int slotIndex);
-extern "C" int AppendTextCenteredInWidth_02042084(char* buffer, char* text, int availableWidth, int arg3);
+extern "C" int AppendTextCenteredInWidth_02042084(char* buffer, char* text, int availableWidth, int fontOrCharacterWidth);
 
 struct Struct_ov017_021d6470 { int slotIndices_0_[5]; };
 extern struct Struct_ov017_021d6470 gPartyTrickSlotSearchOrder_ov017_021d6470;

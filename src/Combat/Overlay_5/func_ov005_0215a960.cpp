@@ -18,7 +18,7 @@ extern "C" int GetMessageWindow_020421a0();
 extern "C" unsigned short ConvertTextToMessageGlyphs_02045d14(MessageWindow_02021b84* arg0, const char* arg1, unsigned short* arg2, int);
 #endif
 extern "C" unsigned short ConvertTextToMessageGlyphs_02045d14(MessageWindow_02021b84* window, const char* text, unsigned short* glyphCodes, int font);
-extern "C" void UpdateMessageWindowGraphics_020439b0(MessageWindow_02021b84* window, int arg1);
+extern "C" void UpdateMessageWindowGraphics_020439b0(MessageWindow_02021b84* window, int isSkippedWhenClosed);
 
 // USA: BuildEquipMenuDigitGlyphs_ov005_0215a960
 extern "C" ARM void BuildEquipMenuDigitGlyphs_ov005_0215a960(Struct_ov005_02153954* equipMenuUI) {

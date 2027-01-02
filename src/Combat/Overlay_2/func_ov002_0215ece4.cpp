@@ -5,34 +5,34 @@ extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" void SetMenuWindowPageNumber_ov002_0215b918(unsigned char* menu, int windowId, int page, int pageCount);
 
 // USA: AppendActionListEntries_ov002_0215ece4
-extern "C" ARM void AppendActionListEntries_ov002_0215ece4(void* arg0, char* arg1, int arg2, int arg3, int arg4) {
-    char* var0 = (char*)arg0;
+extern "C" ARM void AppendActionListEntries_ov002_0215ece4(void* menu, char* buffer, int memberIndex, int pageStartIndex, int pageEndIndex) {
+    char* menuBytes = (char*)menu;
     char* var1;
-    int var2;
-    int var3 = 0;
-    int var4 = (arg2 >= 0) && (arg2 <= 3);
+    int lastIndex;
+    int entryIndex = 0;
+    int isPartyMember = (memberIndex >= 0) && (memberIndex <= 3);
 
-    if (var4) {
-        int var5;
-        var2 = arg4 - 1;
-        var1 = var0 + 0x1000;
-        for (var5 = arg3; var5 < arg4; var5++) {
-            void* var6 = *(void**)(var0 + (var5 << 2) + 0x2000 + 0x4a0);
-            if (var6 != 0) {
-                const char* var7 = *(const char**)var6;
-                AppendMenuEntry_02041b70(arg1, var3, var7);
-                if (var5 != var2) {
-                    AppendText_02042058(arg1, *(char**)(var1 + 0xbdc));
+    if (isPartyMember) {
+        int i;
+        lastIndex = pageEndIndex - 1;
+        var1 = menuBytes + 0x1000;
+        for (i = pageStartIndex; i < pageEndIndex; i++) {
+            void* actionData = *(void**)(menuBytes + (i << 2) + 0x2000 + 0x4a0);
+            if (actionData != 0) {
+                const char* actionName = *(const char**)actionData;
+                AppendMenuEntry_02041b70(buffer, entryIndex, actionName);
+                if (i != lastIndex) {
+                    AppendText_02042058(buffer, *(char**)(var1 + 0xbdc));
                 }
-                var3++;
+                entryIndex++;
             }
         }
     }
 
-    unsigned char var8 = *(unsigned char*)(var0 + 0x2000 + 0x520);
-    if (var8 == 0) {
-        SetMenuWindowPageNumber_ov002_0215b918((unsigned char*)var0, 0x11, 0, 0);
+    unsigned char actionCount = *(unsigned char*)(menuBytes + 0x2000 + 0x520);
+    if (actionCount == 0) {
+        SetMenuWindowPageNumber_ov002_0215b918((unsigned char*)menuBytes, 0x11, 0, 0);
         return;
     }
-    SetMenuWindowPageNumber_ov002_0215b918((unsigned char*)var0, 0x11, arg3 / 8, (var8 + 7) / 8);
+    SetMenuWindowPageNumber_ov002_0215b918((unsigned char*)menuBytes, 0x11, pageStartIndex / 8, (actionCount + 7) / 8);
 }

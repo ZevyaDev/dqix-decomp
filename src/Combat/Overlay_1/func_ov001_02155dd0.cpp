@@ -51,7 +51,7 @@ struct Struct_020708c8;
 extern "C" void StartColorFadeToClear_020708c8(Struct_020708c8*, unsigned int);
 extern "C" void ResetAndCloseMusicArchive_0209c278(void* manager);
 extern "C" void OpenMusicArchive_0209c290(void* manager);
-extern "C" void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet);
+extern "C" void LoadSoundEffectSet_0205ea20(void* soundEffectManager, int soundSet);
 extern "C" void StopStaffRoll_ov028_021d9714();
 extern "C" void PopSubOverlay_020a1f4c(int isPreviousReloaded);
 extern "C" void* func_0205ec34();

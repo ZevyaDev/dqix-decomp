@@ -13,7 +13,7 @@ extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 struct MenuCursor_0205c508;
 extern "C" void GetMenuCursorPageRange_0205c508(struct MenuCursor_0205c508* cursor, int* outPageStartIndex, int* outPageEndIndex);
 
-extern "C" void AppendActionListEntries_ov002_0215ece4(void* arg0, char* arg1, int arg2, int arg3, int arg4);
+extern "C" void AppendActionListEntries_ov002_0215ece4(void* menu, char* buffer, int memberIndex, int pageStartIndex, int pageEndIndex);
 
 // USA: BuildActionListWindowText_ov002_0215ec4c
 extern "C" ARM void BuildActionListWindowText_ov002_0215ec4c(void* menu, char* buffer, int hasFrame) {

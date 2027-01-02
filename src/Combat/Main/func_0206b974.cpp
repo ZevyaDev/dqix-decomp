@@ -40,7 +40,7 @@ extern "C" int GetFontDefaultWidth_02042648(int font);
 extern "C" int GetControlCodeParamCount_02044420(void*, void*);
 extern "C" bool IsControlCode_02044494(void*, void*);
 extern "C" int func_020d2ff0(const char*);
-extern "C" bool StringStartsWithIgnoreCase_020d85dc(const char* arg0, const char* arg1);
+extern "C" bool StringStartsWithIgnoreCase_020d85dc(const char* string, const char* prefix);
 
 struct Struct_020e7e04
 {
@@ -68,134 +68,134 @@ struct Struct_020e7ec4
 extern const Struct_020e7ec4 gPositionTagHandlers_020e7ec4[];
 
 // USA: WrapMessageText_0206b974
-extern "C" ARM void WrapMessageText_0206b974(Struct_0206b974* arg0, bool arg1, char *arg2, char *arg3,
-    int arg4, int arg5, bool arg6, unsigned char arg7)
+extern "C" ARM void WrapMessageText_0206b974(Struct_0206b974* window, bool isTextCodeCounted, char *text, char *outText,
+    int wrapWidth, int margin, bool isLineBreakCodeInserted, unsigned char font)
 {
-    int var0;
-    char* var1 = NULL;
-    char* var2 = NULL;
-    int var3 = 0;
-    int var4 = 0;
+    int lineX;
+    char* breakPosition = NULL;
+    char* outBreakPosition = NULL;
+    int breakX = 0;
+    int extraWrapWidth = 0;
 
-    char* var5 = strstr(arg2, gAsteriskSpeakerMark_020f0979);
-    char* var6 = strstr(arg2, gFrenchAsteriskSpeakerMark_020f097c);
+    char* asteriskMark = strstr(text, gAsteriskSpeakerMark_020f0979);
+    char* frenchAsteriskMark = strstr(text, gFrenchAsteriskSpeakerMark_020f097c);
 
-    if (var5 != NULL || var6 != NULL)
-        var4 = 2;
+    if (asteriskMark != NULL || frenchAsteriskMark != NULL)
+        extraWrapWidth = 2;
 
-    var0 = arg5;
-    unsigned char var7 = 0xff;
+    lineX = margin;
+    unsigned char previousGlyphIndex = 0xff;
     bool var8 = true;
     bool var9 = 0;
 
-    unsigned char var10 = GetFontDefaultWidth_02042648(arg7);
+    unsigned char defaultWidth = GetFontDefaultWidth_02042648(font);
 
     while (true)
     {
-        char var11 = *arg2;
-        if (var11 == 0)
+        char character = *text;
+        if (character == 0)
             break;
-        unsigned short var12;
-        memcpy(&var12, arg2, 2);
-        if (IsControlCode_02044494(arg0, &var12) && var12 != Enum_0206b974_65305)
+        unsigned short textCode;
+        memcpy(&textCode, text, 2);
+        if (IsControlCode_02044494(window, &textCode) && textCode != Enum_0206b974_65305)
         {
-            int var13 = (GetControlCodeParamCount_02044420(arg0, &var12) + 1) * 2;
-            memcpy(arg3, arg2, var13);
-            arg2 += var13;
-            arg3 += var13;
-            if (var12 == Enum_0206b974_65304)
+            int controlCodeLength = (GetControlCodeParamCount_02044420(window, &textCode) + 1) * 2;
+            memcpy(outText, text, controlCodeLength);
+            text += controlCodeLength;
+            outText += controlCodeLength;
+            if (textCode == Enum_0206b974_65304)
             {
-                var4 = 0;
-                var0 = arg5;
-                var1 = arg2;
-                var2 = arg3;
-                var3 = arg5;
-                var7 = 0xff;
+                extraWrapWidth = 0;
+                lineX = margin;
+                breakPosition = text;
+                outBreakPosition = outText;
+                breakX = margin;
+                previousGlyphIndex = 0xff;
                 var9 = 0;
             }
             continue;
         }
 
-        if (var11 == '\\' && arg2[1] == 'n')
+        if (character == '\\' && text[1] == 'n')
         {
 
-            var4 = 0;
-            var0 = arg5;
-            var7 = 0xff;
+            extraWrapWidth = 0;
+            lineX = margin;
+            previousGlyphIndex = 0xff;
 
-            memcpy(arg3, arg2, 2);
-            arg2 += 2;
-            arg3 += 2;
-            var1 = arg2;
-            var2 = arg3;
-            var3 = var0;
+            memcpy(outText, text, 2);
+            text += 2;
+            outText += 2;
+            breakPosition = text;
+            outBreakPosition = outText;
+            breakX = lineX;
             var9 = 0;
             continue;
         }
 
-        if (var11 == '\n')
+        if (character == '\n')
         {
-            var4 = 0;
-            var0 = arg5;
-            var7 = 0xff;
-            memcpy(arg3, arg2, 1);
-            arg2 += 1;
-            arg3 += 1;
-            var1 = arg2;
-            var2 = arg3;
-            var3 = var0;
+            extraWrapWidth = 0;
+            lineX = margin;
+            previousGlyphIndex = 0xff;
+            memcpy(outText, text, 1);
+            text += 1;
+            outText += 1;
+            breakPosition = text;
+            outBreakPosition = outText;
+            breakX = lineX;
             var9 = 0;
             continue;
         }
 
-        if (memcmp(arg2, gPageTag_020f0981, 6) == 0)
+        if (memcmp(text, gPageTag_020f0981, 6) == 0)
         {
-            var4 = 0;
-            var0 = arg5;
-            var7 = 0xff;
-            memcpy(arg3, arg2, 6);
-            arg2 += 6;
-            arg3 += 6;
-            var1 = arg2;
-            var2 = arg3;
-            var3 = var0;
+            extraWrapWidth = 0;
+            lineX = margin;
+            previousGlyphIndex = 0xff;
+            memcpy(outText, text, 6);
+            text += 6;
+            outText += 6;
+            breakPosition = text;
+            outBreakPosition = outText;
+            breakX = lineX;
             var9 = 0;
             continue;
         }
 
-        if (memcmp(arg2, gSlashSpeakerMark_020f08dc, 2) == 0)
+        if (memcmp(text, gSlashSpeakerMark_020f08dc, 2) == 0)
         {
-            char* var14 = strstr(arg2, gSlashBlockEndTag_020f0988);
-            if (var14 != NULL)
+            char* blockEnd = strstr(text, gSlashBlockEndTag_020f0988);
+            if (blockEnd != NULL)
             {
-                var0 = NULL;
-                int var15 = var14 - arg2;
-                memcpy(arg3, arg2, var15 + 3);
-                arg2 += var15 + 3;
-                arg3 += var15 + 3;
+                lineX = NULL;
+                int blockLength = blockEnd - text;
+                memcpy(outText, text, blockLength + 3);
+                text += blockLength + 3;
+                outText += blockLength + 3;
                 continue;
             }
         }
 
-        int var16 = FindFontGlyphIndex_020424e4((int)arg2, arg7);
-        if (var12 == Enum_0206b974_65305)
-            var16 = -1;
-        if (var11 == '<' && var16 < 0)
+        int glyphIndex = FindFontGlyphIndex_020424e4((int)text, font);
+        if (textCode == Enum_0206b974_65305)
+            glyphIndex = -1;
+        if (character == '<' && glyphIndex < 0)
         {
-            char* var17 = func_020424ac(arg2);
-            if (var17 != NULL)
+            char* tagEnd = func_020424ac(text);
+            if (tagEnd != NULL)
             {
-                char* var18 = arg2 + 1;
-                for (const Struct_020e7ec4* var19 = gPositionTagHandlers_020e7ec4;
-                    var19->pTagName_0_ != NULL && var19->pHandler_4_ != NULL; var19++)
+                char* tagText = text + 1;
+                for (const Struct_020e7ec4* tagHandler = gPositionTagHandlers_020e7ec4;
+                    tagHandler->pTagName_0_ != NULL && tagHandler->pHandler_4_ != NULL; tagHandler++)
                 {
-                    if (!StringStartsWithIgnoreCase_020d85dc(var18, var19->pTagName_0_))
+                    if (!StringStartsWithIgnoreCase_020d85dc(tagText, tagHandler->pTagName_0_))
                         continue;
 
-                    int var20 = var19->pHandler_4_(var18 + func_020d2ff0(var19->pTagName_0_), &var0, arg7, arg5);
-                    if (var20 != 1)
+                    int handlerResult = tagHandler->pHandler_4_(tagText + func_020d2ff0(tagHandler->pTagName_0_), &lineX, font, margin);
+                    if (handlerResult != 1)
                     {
-                        if (var20 == 2)
+                        if (handlerResult == 2)
                         {
                             var8 = true;
                         }
@@ -207,95 +207,95 @@ extern "C" ARM void WrapMessageText_0206b974(Struct_0206b974* arg0, bool arg1, c
                         break;
                     }
                 }
-                int var21 = (var17 - arg2);
-                memcpy(arg3, arg2, var21 + 1);
-                arg2 += var21 + 1;
-                arg3 += var21 + 1;
+                int tagLength = (tagEnd - text);
+                memcpy(outText, text, tagLength + 1);
+                text += tagLength + 1;
+                outText += tagLength + 1;
                 continue;
             }
         }
 
-        bool var22 = false;
-        int var23 = var10 + 1;
-        int var24 = 1;
-        if (var12 == Enum_0206b974_65305)
+        bool isHyphenGlyph = false;
+        int advance = defaultWidth + 1;
+        int codeLength = 1;
+        if (textCode == Enum_0206b974_65305)
         {
             var9 = 1;
-            var24 = 2;
+            codeLength = 2;
         }
-        if (var11 == ' ')
+        if (character == ' ')
         {
             var9 = 0;
         }
-        if (memcmp(arg2, gSoftHyphenTag_020f098c, 3) == 0)
+        if (memcmp(text, gSoftHyphenTag_020f098c, 3) == 0)
         {
-            var16 = -1;
-            arg2 += 3;
-            var23 = 0;
-            var24 = 0;
+            glyphIndex = -1;
+            text += 3;
+            advance = 0;
+            codeLength = 0;
             var9 = 1;
         }
-        if (var16 >= 0)
+        if (glyphIndex >= 0)
         {
-            Struct_0206b974_2::Struct_0206b974_3* var25 = GetFontGlyph_020425b4(var16, arg7);
-            var24 = var25->codeLength_5_0_;
-            unsigned char var26 = var16;
-            int var27 = GetFontKerning_020425e4(var7, var26, arg7);
-            var7 = var26;
-            var23 = var27 + var25->width_4_;
+            Struct_0206b974_2::Struct_0206b974_3* glyph = GetFontGlyph_020425b4(glyphIndex, font);
+            codeLength = glyph->codeLength_5_0_;
+            unsigned char kerningGlyphIndex = glyphIndex;
+            int kerning = GetFontKerning_020425e4(previousGlyphIndex, kerningGlyphIndex, font);
+            previousGlyphIndex = kerningGlyphIndex;
+            advance = kerning + glyph->width_4_;
 
-            var22 = (var25->pCode_0_[0] == '-');
-            if (var22)
+            isHyphenGlyph = (glyph->pCode_0_[0] == '-');
+            if (isHyphenGlyph)
                 var9 = 0;
 
-            if (var1 != NULL && var2 != NULL && var8 &&
-                (arg4 + var4 < var0 + var23))
+            if (breakPosition != NULL && outBreakPosition != NULL && var8 &&
+                (wrapWidth + extraWrapWidth < lineX + advance))
             {
-                var0 -= var3;
-                var0 += arg5;
-                var4 = 0;
-                int var28 = arg2 - var1;
-                int var29 = arg3 - var2;
-                arg3 = var2;
-                memset(var2, 0, var29);
+                lineX -= breakX;
+                lineX += margin;
+                extraWrapWidth = 0;
+                int carriedLength = text - breakPosition;
+                int outCarriedLength = outText - outBreakPosition;
+                outText = outBreakPosition;
+                memset(outBreakPosition, 0, outCarriedLength);
                 if (var9 != 0)
                 {
-                    memcpy(arg3, data_020f0990, 1);
-                    arg3 += 1;
+                    memcpy(outText, data_020f0990, 1);
+                    outText += 1;
                 }
-                if (arg6)
+                if (isLineBreakCodeInserted)
                 {
-                    memcpy(arg3, &data_020e7e04.lineBreakCode_2_, 2);
-                    arg3 += 2;
+                    memcpy(outText, &data_020e7e04.lineBreakCode_2_, 2);
+                    outText += 2;
                 }
                 else
                 {
-                    memcpy(arg3, gNewlineText_020f0992, 1);
-                    arg3 += 1;
+                    memcpy(outText, gNewlineText_020f0992, 1);
+                    outText += 1;
                 }
-                memcpy(arg3, var1, var28);
-                arg3 += var28;
+                memcpy(outText, breakPosition, carriedLength);
+                outText += carriedLength;
                 var9 = 0;
-                if (arg1)
+                if (isTextCodeCounted)
                 {
-                    arg0->textCodeCount_70_++;
+                    window->textCodeCount_70_++;
                 }
             }
-            var23++;
+            advance++;
         }
         if (var8)
-            var0 += var23;
+            lineX += advance;
 
-        memcpy(arg3, arg2, var24);
-        arg2 += var24;
-        arg3 += var24;
-        if (var16 < 0 || var22)
+        memcpy(outText, text, codeLength);
+        text += codeLength;
+        outText += codeLength;
+        if (glyphIndex < 0 || isHyphenGlyph)
         {
-            var1 = arg2;
-            var2 = arg3;
-            var3 = var0;
+            breakPosition = text;
+            outBreakPosition = outText;
+            breakX = lineX;
         }
     }
 
-    *arg3 = *arg2;
+    *outText = *text;
 }

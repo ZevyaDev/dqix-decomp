@@ -8,12 +8,12 @@
 #define REG_SQRTPARAM_HI_020c3030 (*(volatile unsigned int*)0x040002bc)
 
 // USA: func_020c3030
-extern "C" ARM fix32_t Vector3fix_Distance(const Vector3fix* arg0, const Vector3fix* arg1) {
-    int var0 = arg0->x - arg1->x;
+extern "C" ARM fix32_t Vector3fix_Distance(const Vector3fix* a, const Vector3fix* b) {
+    int var0 = a->x - b->x;
     long long var1 = (long long)var0 * var0;
-    int var2 = arg0->y - arg1->y;
+    int var2 = a->y - b->y;
     var1 += (long long)var2 * var2;
-    int var3 = arg0->z - arg1->z;
+    int var3 = a->z - b->z;
     var1 += (long long)var3 * var3;
     REG_SQRTCNT_020c3030 = 1;
     unsigned long long var4 = (unsigned long long)var1 << 2;

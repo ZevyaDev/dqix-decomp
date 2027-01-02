@@ -4,7 +4,7 @@
 struct Struct_0201099c_3;
 
 extern "C" int AppendXPositionTag_02041a28(char* buffer, int x);
-extern "C" int AppendTextCenteredInWidth_02042084(char* buffer, char* text, int availableWidth, int arg3);
+extern "C" int AppendTextCenteredInWidth_02042084(char* buffer, char* text, int availableWidth, int fontOrCharacterWidth);
 #if defined(jpn)
 extern "C" int AppendHorizontalLineTag_02041cc0(char* arg0, int arg1);
 extern "C" int AppendText_02042058(char* buffer, const char* text);

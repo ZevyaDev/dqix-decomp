@@ -4,7 +4,7 @@
 
 extern "C" void __clear(void*, int);
 extern "C" char* func_020424ac(char* arg0);
-extern "C" int StringStartsWithIgnoreCase_020d85dc(const char* arg0, const char* arg1);
+extern "C" int StringStartsWithIgnoreCase_020d85dc(const char* string, const char* prefix);
 extern "C" char* KeepConditionBranch_02068e1c(char* text, char* startTag, char* endTag, char* closingTag);
 extern "C" ARM void BuildTextTag_02068ea0(signed char* wordIndices, char* outTag);
 
