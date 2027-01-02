@@ -14,22 +14,22 @@ struct Struct_ov003_0215eeb8 {
     unsigned char unknown_1f_;
 };
 
-// USA: func_ov003_0215eeb8
-extern "C" ARM int func_ov003_0215eeb8(struct Struct_ov003_0215eeb8* arg0) {
-    void* var0 = arg0->pText_8_;
-    unsigned char var1 = arg0->unknown_1f_;
-    char var2[0x100];
-    int var3;
+// USA: DeleteLastKeyboardCharacter_ov003_0215eeb8
+extern "C" ARM int DeleteLastKeyboardCharacter_ov003_0215eeb8(struct Struct_ov003_0215eeb8* keyboard) {
+    void* text = keyboard->pText_8_;
+    unsigned char font = keyboard->unknown_1f_;
+    char glyphIndices[0x100];
+    int keyboardEvent;
 
-    __clear(var2, 0x100);
-    int var4 = func_020426bc(var0, var2, var1);
-    if (var4 == 0) {
-        var3 = 9;
+    __clear(glyphIndices, 0x100);
+    int glyphCount = func_020426bc(text, glyphIndices, font);
+    if (glyphCount == 0) {
+        keyboardEvent = 9;
     } else {
-        var2[var4 - 1] = 0;
-        memset(var0, 0, arg0->textBufferSize_10_);
-        func_02042764(var2, var0, var1);
-        var3 = 8;
+        glyphIndices[glyphCount - 1] = 0;
+        memset(text, 0, keyboard->textBufferSize_10_);
+        func_02042764(glyphIndices, text, font);
+        keyboardEvent = 8;
     }
-    return var3;
+    return keyboardEvent;
 }

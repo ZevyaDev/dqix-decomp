@@ -46,28 +46,28 @@ extern "C" int IsNotLocalWirelessGuest_0202c508(char*);
 extern "C" void ResetPartyFollowTrails_ov003_02161480();
 extern "C" void SetUpLuidaEventTask_ov017_021bbae4(char*, unsigned int, int);
 
-// USA: func_ov003_02163d7c
-extern "C" ARM void func_ov003_02163d7c(char* arg0) {
+// USA: QueuePattyMenuLuidaEvent_ov003_02163d7c
+extern "C" ARM void QueuePattyMenuLuidaEvent_ov003_02163d7c(char* pattyMenu) {
     ResetPartyFollowTrails_ov003_02161480();
-    GameState* var0 = GameState::GetInstance();
-    char* var1 = GetZone3D_02012fe4();
-    GameResources* var2 = GetGameResources();
-    char* var3 = *(char**)((char*)var2 + 0x3000 + Enum_ov003_02163d7c_1788);
-    char* var4 = *(char**)((char*)var2 + 0x3000 + Enum_ov003_02163d7c_1844);
-    Struct_0209a678_2* var5 = GetAppearance_02052e2c((Struct_02052e2c*)(var0->GetGameObjectByIndex(*(signed char*)(arg0 + Enum_ov003_02163d7c_1024 + Enum_ov003_02163d7c_162))));
-    char* var6 = func_0202ae18();
-    SetUpLuidaEventTask_ov017_021bbae4(var4, *(unsigned int*)(var1 + 0x8), 1);
-    var4[Enum_ov003_02163d7c_205] = *(signed char*)(arg0 + Enum_ov003_02163d7c_1024 + Enum_ov003_02163d7c_162);
-    var4[Enum_ov003_02163d7c_206] = var5->unknown_14_0_;
-    var4[Enum_ov003_02163d7c_207] = 0;
-    AppendToQueue_020469b4((Queue_0201bdac_2*)var3, (QueueNode_0201bdac*)var4);
-    arg0[Enum_ov003_02163d7c_1187] = 0x10;
-    *(unsigned int*)(arg0 + Enum_ov003_02163d7c_1124) &= ~0x8000;
-    if (!IsLocalWirelessOn_0202b7d8((int*)var6)) {
+    GameState* gameState = GameState::GetInstance();
+    char* zone = GetZone3D_02012fe4();
+    GameResources* gameResources = GetGameResources();
+    char* taskQueue = *(char**)((char*)gameResources + 0x3000 + Enum_ov003_02163d7c_1788);
+    char* eventTask = *(char**)((char*)gameResources + 0x3000 + Enum_ov003_02163d7c_1844);
+    Struct_0209a678_2* appearance = GetAppearance_02052e2c((Struct_02052e2c*)(gameState->GetGameObjectByIndex(*(signed char*)(pattyMenu + Enum_ov003_02163d7c_1024 + Enum_ov003_02163d7c_162))));
+    char* wireless = func_0202ae18();
+    SetUpLuidaEventTask_ov017_021bbae4(eventTask, *(unsigned int*)(zone + 0x8), 1);
+    eventTask[Enum_ov003_02163d7c_205] = *(signed char*)(pattyMenu + Enum_ov003_02163d7c_1024 + Enum_ov003_02163d7c_162);
+    eventTask[Enum_ov003_02163d7c_206] = appearance->unknown_14_0_;
+    eventTask[Enum_ov003_02163d7c_207] = 0;
+    AppendToQueue_020469b4((Queue_0201bdac_2*)taskQueue, (QueueNode_0201bdac*)eventTask);
+    pattyMenu[Enum_ov003_02163d7c_1187] = 0x10;
+    *(unsigned int*)(pattyMenu + Enum_ov003_02163d7c_1124) &= ~0x8000;
+    if (!IsLocalWirelessOn_0202b7d8((int*)wireless)) {
         return;
     }
-    if (!IsNotLocalWirelessGuest_0202c508(var6)) {
+    if (!IsNotLocalWirelessGuest_0202c508(wireless)) {
         return;
     }
-    func_ov017_02195530((unsigned char*)var2);
+    func_ov017_02195530((unsigned char*)gameResources);
 }

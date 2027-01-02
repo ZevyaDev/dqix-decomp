@@ -77,7 +77,7 @@ extern "C" void BusyWait_020c976c(unsigned long cycles);
 extern "C" void func_020c9bf0();
 extern "C" int func_020d135c();
 extern "C" int func_020ceba8(int arg0, int arg1, int arg2, int arg3);
-extern "C" void func_020cef0c(Struct_020cef0c* arg0);
+extern "C" void RunPowerCallbacks_020cef0c(Struct_020cef0c* callbackEntry);
 int DisableIRQInterrupts();
 int SetIRQInterruptState(int);
 unsigned int DisableSpecificInterrupts(unsigned int mask);
@@ -103,7 +103,7 @@ extern "C" ARM void SleepUntilWoken_020ce89c(int wakeCauses, int arg1, unsigned 
     unsigned long subDisplayControl;
     int isScreenPowerOn;
 
-    func_020cef0c(gPowerControl_021117ec.pSleepCallbacks_18_);
+    RunPowerCallbacks_020cef0c(gPowerControl_021117ec.pSleepCallbacks_18_);
 
     savedInterruptMaster = inline_020ce89c();
     savedInterruptState = DisableIRQInterrupts();
@@ -193,5 +193,5 @@ extern "C" ARM void SleepUntilWoken_020ce89c(int wakeCauses, int arg1, unsigned 
     if (isHaltNeeded)
         func_020ce7a4();
 
-    func_020cef0c(gPowerControl_021117ec.pWakeCallbacks_14_);
+    RunPowerCallbacks_020cef0c(gPowerControl_021117ec.pWakeCallbacks_14_);
 }

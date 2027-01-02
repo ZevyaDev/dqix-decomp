@@ -74,9 +74,9 @@ extern "C" int RunAppendBMDJPlacementCommand_0201c7c4(Script::Parameter* params,
     return 1;
 }
 
-extern "C" int func_0201c8a8(Script::Parameter* arg0, int arg1)
+extern "C" int RunAllocateTileFeaturePlacementsCommand_0201c8a8(Script::Parameter* params, int numParams)
 {
-    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e288(arg0[0].ToInt(), gZoneFeatureScriptContext_020fdc20.pAllocator_4_);
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e288(params[0].ToInt(), gZoneFeatureScriptContext_020fdc20.pAllocator_4_);
     return 1;
 }
 
@@ -93,9 +93,9 @@ extern "C" int func_0201c8d0(Script::Parameter* arg0, int arg1)
     return 1;
 }
 
-extern "C" int func_0201c944(Script::Parameter* arg0, int arg1)
+extern "C" int RunAllocateZoneBoxesCommand_0201c944(Script::Parameter* params, int numParams)
 {
-    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e480(arg0[0].ToInt(), gZoneFeatureScriptContext_020fdc20.pAllocator_4_);
+    gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_->func_0201e480(params[0].ToInt(), gZoneFeatureScriptContext_020fdc20.pAllocator_4_);
     return 1;
 }
 

@@ -25,8 +25,8 @@ struct Struct_ov014_021844c4_3 {
 	int pBGFileBuffers_0_;
 	int pSpriteSet_4_;
 	int pButtonIcons_8_;
-	char unknown_c_[0x10];
-	char unknown_1c_[0x1e];
+	char monsterInfoTable_c_[0x10];
+	char monsterHaunts_1c_[0x1e];
 	char unknown_3a_[2];
 	int pAllocators_3c_;
 	int pModelObject_40_;
@@ -58,47 +58,47 @@ struct Struct_ov014_021844c4_3 {
 	struct Struct_ov014_021845d4 monsterRewards_9c_;
 };
 
-// USA: func_ov014_021844c4
-extern "C" ARM void func_ov014_021844c4(struct Struct_ov014_021844c4_3* arg0) {
+// USA: ResetMonsterPage_ov014_021844c4
+extern "C" ARM void ResetMonsterPage_ov014_021844c4(struct Struct_ov014_021844c4_3* monsterPage) {
 	*(int*)((char*)&data_ov014_02189800 + 0xc) = 0;
-	arg0->pBGFileBuffers_0_ = 0;
-	arg0->pSpriteSet_4_ = 0;
-	arg0->pButtonIcons_8_ = 0;
-	ClearMonsterInfoTable_02096fb0(arg0->unknown_c_);
-	ClearMonsterHaunts_ov014_02188bd0((struct Struct_ov014_021844c4*)arg0->unknown_1c_);
-	arg0->pAllocators_3c_ = 0;
-	arg0->pModelObject_40_ = 0;
-	arg0->pCamera_44_ = 0;
-	arg0->pMonsterListItem_48_ = 0;
-	arg0->pPreviousMonsterListItem_4c_ = 0;
-	arg0->pMonsterListEntry_50_ = 0;
-	arg0->pPreviousMonsterListEntry_54_ = 0;
-	arg0->pLayout_58_ = 0;
-	arg0->pStringList_5c_ = 0;
-	arg0->pFirstDropItemName_60_ = 0;
-	arg0->pSecondDropItemName_64_ = 0;
-	arg0->pText_68_ = 0;
-	arg0->loadTaskId_6c_ = -1;
-	arg0->emblemBGLoadTaskId_70_ = -1;
-	arg0->unknown_78_ = -1;
-	arg0->animationIndex_74_ = 0;
-	arg0->state_7c_ = 0;
-	arg0->loadStep_7d_ = 0;
-	arg0->emblemBGLoadStep_7e_ = 0;
-	arg0->step_7f_ = 0;
-	arg0->textPage_80_ = 0;
-	arg0->flags_81_ = 0;
-	arg0->stateFlags_82_.isTurningBack_0_0_ = 0;
-	arg0->stateFlags_82_.unknown_0_1_ = 0;
-	arg0->stateFlags_82_.unknown_0_2_ = 0;
-	arg0->stateFlags_82_.unknown_0_4_ = 0;
-	arg0->stateFlags_82_.isFirstMonsterLoading_0_3_ = 0;
-	for (int var0 = 0; var0 < 5; var0++) {
-		arg0->loadTaskIds_86_[var0] = -1;
+	monsterPage->pBGFileBuffers_0_ = 0;
+	monsterPage->pSpriteSet_4_ = 0;
+	monsterPage->pButtonIcons_8_ = 0;
+	ClearMonsterInfoTable_02096fb0(monsterPage->monsterInfoTable_c_);
+	ClearMonsterHaunts_ov014_02188bd0((struct Struct_ov014_021844c4*)monsterPage->monsterHaunts_1c_);
+	monsterPage->pAllocators_3c_ = 0;
+	monsterPage->pModelObject_40_ = 0;
+	monsterPage->pCamera_44_ = 0;
+	monsterPage->pMonsterListItem_48_ = 0;
+	monsterPage->pPreviousMonsterListItem_4c_ = 0;
+	monsterPage->pMonsterListEntry_50_ = 0;
+	monsterPage->pPreviousMonsterListEntry_54_ = 0;
+	monsterPage->pLayout_58_ = 0;
+	monsterPage->pStringList_5c_ = 0;
+	monsterPage->pFirstDropItemName_60_ = 0;
+	monsterPage->pSecondDropItemName_64_ = 0;
+	monsterPage->pText_68_ = 0;
+	monsterPage->loadTaskId_6c_ = -1;
+	monsterPage->emblemBGLoadTaskId_70_ = -1;
+	monsterPage->unknown_78_ = -1;
+	monsterPage->animationIndex_74_ = 0;
+	monsterPage->state_7c_ = 0;
+	monsterPage->loadStep_7d_ = 0;
+	monsterPage->emblemBGLoadStep_7e_ = 0;
+	monsterPage->step_7f_ = 0;
+	monsterPage->textPage_80_ = 0;
+	monsterPage->flags_81_ = 0;
+	monsterPage->stateFlags_82_.isTurningBack_0_0_ = 0;
+	monsterPage->stateFlags_82_.unknown_0_1_ = 0;
+	monsterPage->stateFlags_82_.unknown_0_2_ = 0;
+	monsterPage->stateFlags_82_.unknown_0_4_ = 0;
+	monsterPage->stateFlags_82_.isFirstMonsterLoading_0_3_ = 0;
+	for (int i = 0; i < 5; i++) {
+		monsterPage->loadTaskIds_86_[i] = -1;
 	}
-	arg0->pMonsterIds_98_ = 0;
-	ResetMonsterRewards_ov014_021845d4(&arg0->monsterRewards_9c_);
-	memset((char*)arg0 + 0x90, 0, 3);
-	((unsigned char*)arg0)[0x93] = 0;
-	((unsigned char*)arg0)[0x94] = 0;
+	monsterPage->pMonsterIds_98_ = 0;
+	ResetMonsterRewards_ov014_021845d4(&monsterPage->monsterRewards_9c_);
+	memset((char*)monsterPage + 0x90, 0, 3);
+	((unsigned char*)monsterPage)[0x93] = 0;
+	((unsigned char*)monsterPage)[0x94] = 0;
 }

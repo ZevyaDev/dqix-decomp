@@ -8,9 +8,9 @@ extern int gMemoryArenaState_0211155c;
 extern "C" void SDK_SYS_STACKSIZE(void);
 extern "C" void SDK_IRQ_STACKSIZE(void);
 
-// USA: func_020c8548
-extern "C" ARM unsigned int func_020c8548(unsigned int arg0) {
-    switch (arg0) {
+// USA: GetInitialFreeMemoryEnd_020c8548
+extern "C" ARM unsigned int GetInitialFreeMemoryEnd_020c8548(unsigned int regionIndex) {
+    switch (regionIndex) {
     case 0:
         return 0x023e0000;
     case 2: {
@@ -26,19 +26,19 @@ extern "C" ARM unsigned int func_020c8548(unsigned int arg0) {
     case 3:
         return 0x02000000;
     case 4: {
-        unsigned long var1 = (unsigned long)&gDTCMData_027e0000 + 0x3f80 - (long)SDK_IRQ_STACKSIZE;
-        unsigned long var2;
+        unsigned long stackBottom = (unsigned long)&gDTCMData_027e0000 + 0x3f80 - (long)SDK_IRQ_STACKSIZE;
+        unsigned long freeEnd;
         if ((long)SDK_SYS_STACKSIZE == 0) {
-            var2 = (unsigned long)&gDTCMData_027e0000;
-            if (var2 < 0x027e0080) {
-                var2 = 0x027e0080;
+            freeEnd = (unsigned long)&gDTCMData_027e0000;
+            if (freeEnd < 0x027e0080) {
+                freeEnd = 0x027e0080;
             }
         } else if ((long)SDK_SYS_STACKSIZE < 0) {
-            var2 = 0x027e0080 - (long)SDK_SYS_STACKSIZE;
+            freeEnd = 0x027e0080 - (long)SDK_SYS_STACKSIZE;
         } else {
-            var2 = var1 - (long)SDK_SYS_STACKSIZE;
+            freeEnd = stackBottom - (long)SDK_SYS_STACKSIZE;
         }
-        return var2;
+        return freeEnd;
     }
     case 5:
         return 0x027ff680;

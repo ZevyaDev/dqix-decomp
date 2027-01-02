@@ -13,10 +13,10 @@ struct Struct_020fdc20_3 {
 };
 extern struct Struct_020fdc20_3 gZoneFeatureScriptContext_020fdc20;
 
-// USA: func_0201c8a8
-extern "C" ARM int func_0201c8a8(Script::Parameter* arg0, int) {
-    struct Struct_0201c1c8* var0 = (struct Struct_0201c1c8*)arg0;
-    int var1 = ((Script::Parameter*)var0)->ToInt();
-    ((Struct_020134e0*)gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_)->func_0201e288(var1, gZoneFeatureScriptContext_020fdc20.pAllocator_4_);
+// USA: RunAllocateTileFeaturePlacementsCommand_0201c8a8
+extern "C" ARM int RunAllocateTileFeaturePlacementsCommand_0201c8a8(Script::Parameter* params, int) {
+    struct Struct_0201c1c8* capacityParam = (struct Struct_0201c1c8*)params;
+    int capacity = ((Script::Parameter*)capacityParam)->ToInt();
+    ((Struct_020134e0*)gZoneFeatureScriptContext_020fdc20.pZoneFeatures_8_)->func_0201e288(capacity, gZoneFeatureScriptContext_020fdc20.pAllocator_4_);
     return 1;
 }

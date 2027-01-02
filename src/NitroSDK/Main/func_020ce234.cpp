@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-// USA: func_020ce234
-extern "C" ARM void func_020ce234(int arg0, int* arg1) {
-    if (arg1) {
-        *arg1 = arg0;
+// USA: StorePowerCommandResult_020ce234
+extern "C" ARM void StorePowerCommandResult_020ce234(int result, int* outResult) {
+    if (outResult) {
+        *outResult = result;
     }
 }

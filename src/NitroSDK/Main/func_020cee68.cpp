@@ -3,31 +3,31 @@
 
 struct Struct_0210cfdc {
     char unknown_0_[8];
-    struct Struct_0210cfdc* unknown_8_;
+    struct Struct_0210cfdc* pNext_8_;
 };
 
 struct Struct_020cee68 {
     struct Struct_0210cfdc* pHead_0_;
 };
 
-// USA: func_020cee68
-extern "C" ARM void func_020cee68(struct Struct_020cee68* arg0, struct Struct_0210cfdc* arg1) {
-    struct Struct_0210cfdc* var0;
-    struct Struct_0210cfdc* var1;
-    if (arg0 == 0) return;
-    var0 = arg0->pHead_0_;
-    if (var0 == 0) {
-        arg1->unknown_8_ = 0;
-        arg0->pHead_0_ = arg1;
+// USA: AddPowerCallback_020cee68
+extern "C" ARM void AddPowerCallback_020cee68(struct Struct_020cee68* callbackList, struct Struct_0210cfdc* callbackEntry) {
+    struct Struct_0210cfdc* lastEntry;
+    struct Struct_0210cfdc* nextEntry;
+    if (callbackList == 0) return;
+    lastEntry = callbackList->pHead_0_;
+    if (lastEntry == 0) {
+        callbackEntry->pNext_8_ = 0;
+        callbackList->pHead_0_ = callbackEntry;
         return;
     }
-    var1 = var0->unknown_8_;
-    if (var1 != 0) {
+    nextEntry = lastEntry->pNext_8_;
+    if (nextEntry != 0) {
         do {
-            var0 = var1;
-            var1 = var1->unknown_8_;
-        } while (var1 != 0);
+            lastEntry = nextEntry;
+            nextEntry = nextEntry->pNext_8_;
+        } while (nextEntry != 0);
     }
-    arg1->unknown_8_ = var1;
-    var0->unknown_8_ = arg1;
+    callbackEntry->pNext_8_ = nextEntry;
+    lastEntry->pNext_8_ = callbackEntry;
 }

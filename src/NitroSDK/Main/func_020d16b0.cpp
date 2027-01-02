@@ -53,8 +53,8 @@ extern Struct_02112180 gGBAHeader_02112180 __attribute__((aligned(32)));
 extern unsigned char data_02112184[0x9c];
 
 unsigned int SetSpecificInterruptsEnabled(unsigned int mask);
-extern "C" void func_020d1468(int* arg0);
-extern "C" void func_020d14b0(int* arg0);
+extern "C" void SaveAndSetGBABusBits_020d1468(int* savedBits);
+extern "C" void RestoreGBABusBits_020d14b0(int* savedBits);
 extern "C" void InvalidateDataCacheRange(const void* addr, unsigned int size);
 void DMAMemcpySynchronous16Bit(int channel, unsigned int src, unsigned int dst, unsigned int size);
 void CleanInvalidateDataCache();
@@ -92,14 +92,14 @@ extern "C" ARM void func_020d16b0() {
         int var3 = (*(volatile unsigned short*)0x04000204 & 0x8000) >> 15;
         int var4[2];
 
-        func_020d1468(var4);
+        SaveAndSetGBABusBits_020d1468(var4);
         *(volatile unsigned short*)0x04000204 &= ~0x8000;
         InvalidateDataCacheRange(&((unsigned char*)&gGBAHeader_02112180)[0x80], sizeof(gGBAHeader_02112180) - 0x80);
         DMAMemcpySynchronous16Bit(1, 0x08000000 + 0x80, (unsigned int)&((unsigned char*)&gGBAHeader_02112180)[0x80],
             sizeof(gGBAHeader_02112180) - 0x80);
         *(volatile unsigned short*)0x04000204 =
             (unsigned short)((*(volatile unsigned short*)0x04000204 & ~0x8000) | (var3 << 15));
-        func_020d14b0(var4);
+        RestoreGBABusBits_020d14b0(var4);
     }
     ReleaseGBABusAndRestoreInterrupts_020d1540(gIsGBAHeaderAcknowledged_0211214c.lockOwnerId_2_, &var0);
 

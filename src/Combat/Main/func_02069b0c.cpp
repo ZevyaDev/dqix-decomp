@@ -1,10 +1,10 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-// USA: func_02069b0c
-extern "C" ARM int func_02069b0c(void** arg0) {
-    void* var0 = *arg0;
-    unsigned short var1 = 0xff05;
-    memcpy(var0, &var1, 2);
+// USA: ApplyNoYesTag_02069b0c
+extern "C" ARM int ApplyNoYesTag_02069b0c(void** outputPosition) {
+    void* output = *outputPosition;
+    unsigned short noYesCode = 0xff05;
+    memcpy(output, &noYesCode, 2);
     return 2;
 }

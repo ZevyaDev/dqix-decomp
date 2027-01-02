@@ -99,7 +99,7 @@ extern "C" void ResetKeyRepeat_0208203c(KeyRepeat_02081f20_2*);
 extern "C" void CloseMenuLayoutWindow_0207fdcc(MenuLayout_0207fdcc_2*, int);
 extern "C" int IsDefeatedMonsterListCancelPressed_ov014_02186ff0(char*);
 extern "C" Struct_020a95a4_5* GetMonsterListEntry_ov014_02187450(Struct_ov014_02187450*, Struct_ov014_02187450_2*);
-extern "C" void func_ov014_02184f10(Struct_ov014_02184f10*, int, int);
+extern "C" void ChangeMonsterPageItem_ov014_02184f10(Struct_ov014_02184f10*, int, int);
 extern "C" void PlayNextMonsterAnimation_ov014_02184e3c(unsigned char*);
 
 extern "C" {
@@ -123,7 +123,7 @@ static inline Struct_020a95a4_5* inline_ov014_02188010(Struct_ov014_02186bc8* ar
 
 static inline void inline_ov014_02188010_2(Struct_ov014_02186bc8* arg0, Struct_ov014_02184f78* arg1, Struct_020a95a4_5* arg2)
 {
-    func_ov014_02184f10((Struct_ov014_02184f10*)arg0, (int)arg1, (int)arg2);
+    ChangeMonsterPageItem_ov014_02184f10((Struct_ov014_02184f10*)arg0, (int)arg1, (int)arg2);
 }
 
 // USA: UpdateDefeatedMonsterNameList_ov014_02188010

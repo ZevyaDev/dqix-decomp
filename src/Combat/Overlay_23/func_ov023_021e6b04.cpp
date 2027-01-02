@@ -40,53 +40,53 @@ struct Struct_ov023_021e6b04_3 {
     unsigned char activeWindowId_1371_;
 #if defined(jpn)
     unsigned char unknown_1342_[0x13b8 - Enum_ov023_021e6b04_4928 - 2];
-    int unknown_13b8_;
+    int keyIndex_13b8_;
 #endif
 };
 }
 
-// USA: func_ov023_021e6b04
+// USA: DrawKeyboardSelectedKey_ov023_021e6b04
 // JPN: func_ov023_021e7074
-extern "C" ARM void func_ov023_021e6b04(char* arg0) {
-    Struct_ov023_021e6b04_3* var0 = ((Struct_ov023_021e6b04_3*)(arg0));
-    if (var0->activeWindowId_1371_ != 0xe) return;
-    if (var0->step_1370_ >= 0xa) return;
+extern "C" ARM void DrawKeyboardSelectedKey_ov023_021e6b04(char* profileMenu) {
+    Struct_ov023_021e6b04_3* profileMenuView = ((Struct_ov023_021e6b04_3*)(profileMenu));
+    if (profileMenuView->activeWindowId_1371_ != 0xe) return;
+    if (profileMenuView->step_1370_ >= 0xa) return;
 
-    TextWindow_0205d0e0* var1 = FindTextWindow_0205d81c(((TextWindowManager_0205d81c*)(&var0->windowManager_ac_)), 0xe);
-    if (var1 == NULL) return;
+    TextWindow_0205d0e0* textWindow = FindTextWindow_0205d81c(((TextWindowManager_0205d81c*)(&profileMenuView->windowManager_ac_)), 0xe);
+    if (textWindow == NULL) return;
 
 #if defined(jpn)
-    short var2 = var1->tileX_ac_;
-    short var3 = var1->tileY_ae_;
-    int var4 = var0->unknown_13b8_;
-    int var5 = var4 / 7;
-    int var6 = var5 * 16 + 14;
-    int var7 = var4 % 7 * 16 + 28;
-    if (var5 >= 5) var6 += 8;
-    if (var5 >= 10) var6 += 16;
-    Metatile_0205ac40_2* var16;
-    if (var5 >= 10) var16 = var0->pMetatiles_1364_ + 16;
-    else var16 = var0->pMetatiles_1364_ + 15;
-    short var8 = var2 << 3;
-    int var9 = var6 + var8;
-    short var10 = var3 << 3;
-    int var11 = var7 + var10;
-    var16->position_14_[0] = var9 << 12;
-    var16->position_14_[1] = var11 << 12;
-    var16->priorityOverride_26_ = 2;
+    short tileX = textWindow->tileX_ac_;
+    short tileY = textWindow->tileY_ae_;
+    int keyIndex = profileMenuView->keyIndex_13b8_;
+    int column = keyIndex / 7;
+    int offsetX = column * 16 + 14;
+    int offsetY = keyIndex % 7 * 16 + 28;
+    if (column >= 5) offsetX += 8;
+    if (column >= 10) offsetX += 16;
+    Metatile_0205ac40_2* metatile;
+    if (column >= 10) metatile = profileMenuView->pMetatiles_1364_ + 16;
+    else metatile = profileMenuView->pMetatiles_1364_ + 15;
+    short windowX = tileX << 3;
+    int x = offsetX + windowX;
+    short windowY = tileY << 3;
+    int y = offsetY + windowY;
+    metatile->position_14_[0] = x << 12;
+    metatile->position_14_[1] = y << 12;
+    metatile->priorityOverride_26_ = 2;
 #else
-    Struct_ov023_021e6b04_2* var12 = var0->pKeyboard_0_;
-    Struct_ov023_021e6b04* var13 = var12->pSelectedKey_0_;
-    if (var13 == NULL) return;
+    Struct_ov023_021e6b04_2* keyboard = profileMenuView->pKeyboard_0_;
+    Struct_ov023_021e6b04* key = keyboard->pSelectedKey_0_;
+    if (key == NULL) return;
 
-    unsigned char var14 = var13->sizeType_e_;
-    Metatile_0205ac40_2* var15 = var0->pMetatiles_1364_;
-    Metatile_0205ac40_2* var16 = var15 + (var14 + 15);
-    short var17 = var13->x_0_;
-    short var18 = var13->y_2_;
-    var16->position_14_[0] = var17 << 12;
-    var16->position_14_[1] = var18 << 12;
-    var16->priorityOverride_26_ = 0;
+    unsigned char sizeType = key->sizeType_e_;
+    Metatile_0205ac40_2* metatiles = profileMenuView->pMetatiles_1364_;
+    Metatile_0205ac40_2* metatile = metatiles + (sizeType + 15);
+    short x = key->x_0_;
+    short y = key->y_2_;
+    metatile->position_14_[0] = x << 12;
+    metatile->position_14_[1] = y << 12;
+    metatile->priorityOverride_26_ = 0;
 #endif
-    ((OBJSpriteSet*)(var0->pSpriteSet_135c_))->DrawMetatile((OBJSpriteSet::Metatile*)(var16));
+    ((OBJSpriteSet*)(profileMenuView->pSpriteSet_135c_))->DrawMetatile((OBJSpriteSet::Metatile*)(metatile));
 }

@@ -2,7 +2,7 @@
 
 extern "C" int func_020cf8bc(int);
 
-// USA: func_020cf88c
-extern "C" ARM int func_020cf88c(void) {
+// USA: SendDateRequestToArm7_020cf88c
+extern "C" ARM int SendDateRequestToArm7_020cf88c(void) {
     return func_020cf8bc(0x11);
 }

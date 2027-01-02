@@ -1,8 +1,8 @@
 #include <globaldefs.h>
 
-extern "C" int func_020c8548(int);
+extern "C" int GetInitialFreeMemoryEnd_020c8548(int);
 extern "C" int func_020c862c(int);
-extern "C" void func_020c86d4(int arg0, int arg1);
+extern "C" void SetFreeMemoryEnd_020c86d4(int regionIndex, int freeEnd);
 extern "C" void SetFreeMemoryStart_020c86e8(int regionIndex, int freeStart);
 extern "C" unsigned int func_020c7dcc();
 extern "C" void func_020c8a2c(unsigned int arg0);
@@ -12,8 +12,8 @@ extern int gMemoryArenaState_0211155c;
 
 // USA: func_020c84b4
 extern "C" ARM void func_020c84b4(void) {
-    int var0 = func_020c8548(2);
-    func_020c86d4(2, var0);
+    int var0 = GetInitialFreeMemoryEnd_020c8548(2);
+    SetFreeMemoryEnd_020c86d4(2, var0);
     int var1 = func_020c862c(2);
     SetFreeMemoryStart_020c86e8(2, var1);
 

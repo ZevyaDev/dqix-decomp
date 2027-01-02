@@ -1,12 +1,12 @@
 #include <globaldefs.h>
 #include "std_library_functions.h"
 
-// USA: func_02069bac
-extern "C" ARM int func_02069bac(void** arg0, signed char* arg1) {
-    void* var0 = *arg0;
-    unsigned short var1 = 0xffd0;
-    var1 += (unsigned short)(*arg1 - 0x40);
-    unsigned short var2 = var1;
-    memcpy(var0, &var2, 2);
+// USA: ApplyJumpTargetTag_02069bac
+extern "C" ARM int ApplyJumpTargetTag_02069bac(void** outputPosition, signed char* tagArgument) {
+    void* output = *outputPosition;
+    unsigned short jumpTargetCode = 0xffd0;
+    jumpTargetCode += (unsigned short)(*tagArgument - 0x40);
+    unsigned short writtenJumpTargetCode = jumpTargetCode;
+    memcpy(output, &writtenJumpTargetCode, 2);
     return 2;
 }

@@ -38,39 +38,39 @@ struct Struct_ov017_021a4cf0 {
     char unknown_18_[0x34 - 0x18];
 };
 
-// USA: func_ov017_021a4cf0
-extern "C" ARM void func_ov017_021a4cf0(char* arg0) {
-    void* var0 = GetNPCManager_0203cf4c();
-    short var1 = *(short*)((char*)&gInteractionMemberIndex_ov017_021d76d8 + 0x2);
-    struct NPC_0203dce4* var2 = GetNPCByIndex_0203dce4((struct NPCManager_0203dce4_2*)var0, var1);
-    if (var2 == NULL) {
+// USA: StartNPCTalk_ov017_021a4cf0
+extern "C" ARM void StartNPCTalk_ov017_021a4cf0(char* gameResources) {
+    void* npcManager = GetNPCManager_0203cf4c();
+    short npcIndex = *(short*)((char*)&gInteractionMemberIndex_ov017_021d76d8 + 0x2);
+    struct NPC_0203dce4* npc = GetNPCByIndex_0203dce4((struct NPCManager_0203dce4_2*)npcManager, npcIndex);
+    if (npc == NULL) {
         return;
     }
-    int* var3 = (int*)GetNPCData_02040528(&var2->flags_0_);
-    if (var3 == NULL) {
+    int* npcData = (int*)GetNPCData_02040528(&npc->flags_0_);
+    if (npcData == NULL) {
         return;
     }
-    void* var4 = *(void**)(arg0 + 0x3000 + Enum_ov017_021a4cf0_1808);
-    if (*((unsigned char*)var4 + 0x130) != 0) {
+    void* talkTask = *(void**)(gameResources + 0x3000 + Enum_ov017_021a4cf0_1808);
+    if (*((unsigned char*)talkTask + 0x130) != 0) {
         return;
     }
-    int* var5 = GetQuestManager_02094d6c();
-    unsigned short var6 = *(unsigned short*)var3;
-    UpdateNPCQuestAvailability_02095924(var5, var6 & 0xff);
-    GameState* var7 = GameState::GetInstance();
-    unsigned short var8 = *(unsigned short*)var3;
-    *(int*)((char*)var7 + 0x5000 + Enum_ov017_021a4cf0_1828) = var8;
-    void* var9 = func_0205ec34((char*)var7 + 0x5000);
-    struct Struct_ov017_021a4cf0 var10;
-    var10.npcId_0_ = *(unsigned short*)var3;
-    var10.scriptKey_14_ = *(unsigned short*)&gTalkTargetScriptKey_ov017_021d83a8;
-    if (RunTrigger_020649b0(var9, 0, &var10)) {
-        RunDeferredTriggerActions_0206f81c(&var10);
+    int* questManager = GetQuestManager_02094d6c();
+    unsigned short npcId = *(unsigned short*)npcData;
+    UpdateNPCQuestAvailability_02095924(questManager, npcId & 0xff);
+    GameState* gameState = GameState::GetInstance();
+    unsigned short talkTargetNPCId = *(unsigned short*)npcData;
+    *(int*)((char*)gameState + 0x5000 + Enum_ov017_021a4cf0_1828) = talkTargetNPCId;
+    void* flagManager = func_0205ec34((char*)gameState + 0x5000);
+    struct Struct_ov017_021a4cf0 triggerResult;
+    triggerResult.npcId_0_ = *(unsigned short*)npcData;
+    triggerResult.scriptKey_14_ = *(unsigned short*)&gTalkTargetScriptKey_ov017_021d83a8;
+    if (RunTrigger_020649b0(flagManager, 0, &triggerResult)) {
+        RunDeferredTriggerActions_0206f81c(&triggerResult);
         return;
     }
-    ResetTalkTask_ov017_021b8d1c(*(void**)(arg0 + 0x3000 + Enum_ov017_021a4cf0_1808));
-    *(int*)((char*)(*(void**)(arg0 + 0x3000 + Enum_ov017_021a4cf0_1808)) + 0x114) = (int)var3;
-    *(int*)((char*)(*(void**)(arg0 + 0x3000 + Enum_ov017_021a4cf0_1808)) + 0x124) = *(unsigned short*)&gTalkTargetScriptKey_ov017_021d83a8;
-    AppendToQueue_020469b4((struct Queue_0201bdac_2*)(*(void**)(arg0 + 0x3000 + Enum_ov017_021a4cf0_1788)),
-                      (struct QueueNode_0201bdac*)(*(void**)(arg0 + 0x3000 + Enum_ov017_021a4cf0_1808)));
+    ResetTalkTask_ov017_021b8d1c(*(void**)(gameResources + 0x3000 + Enum_ov017_021a4cf0_1808));
+    *(int*)((char*)(*(void**)(gameResources + 0x3000 + Enum_ov017_021a4cf0_1808)) + 0x114) = (int)npcData;
+    *(int*)((char*)(*(void**)(gameResources + 0x3000 + Enum_ov017_021a4cf0_1808)) + 0x124) = *(unsigned short*)&gTalkTargetScriptKey_ov017_021d83a8;
+    AppendToQueue_020469b4((struct Queue_0201bdac_2*)(*(void**)(gameResources + 0x3000 + Enum_ov017_021a4cf0_1788)),
+                      (struct QueueNode_0201bdac*)(*(void**)(gameResources + 0x3000 + Enum_ov017_021a4cf0_1808)));
 }

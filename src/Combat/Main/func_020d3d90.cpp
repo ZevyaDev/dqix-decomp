@@ -20,13 +20,13 @@ struct Struct_020d3d90 {
     int companionCount_b4_;
 };
 
-// USA: func_020d3d90
-extern "C" ARM struct Struct_020d3d90_2* func_020d3d90(struct Struct_020d3d90* arg0, int arg1) {
-    struct Struct_020d3d90_2* var0 = arg0->companionRecords_0_;
-    int var1;
-    for (var1 = 0; var1 < arg0->companionCount_b4_; var1++) {
-        if (var0->npcCompanionKind_10_0_ == arg1) return var0;
-        var0++;
+// USA: FindCompanionRecord_020d3d90
+extern "C" ARM struct Struct_020d3d90_2* FindCompanionRecord_020d3d90(struct Struct_020d3d90* companionTable, int npcCompanionKind) {
+    struct Struct_020d3d90_2* companionRecord = companionTable->companionRecords_0_;
+    int i;
+    for (i = 0; i < companionTable->companionCount_b4_; i++) {
+        if (companionRecord->npcCompanionKind_10_0_ == npcCompanionKind) return companionRecord;
+        companionRecord++;
     }
     return NULL;
 }

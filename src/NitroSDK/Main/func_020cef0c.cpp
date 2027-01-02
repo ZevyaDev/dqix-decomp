@@ -6,11 +6,11 @@ struct Struct_020cef0c {
     struct Struct_020cef0c* pNext_8_;
 };
 
-// USA: func_020cef0c
-extern "C" ARM void func_020cef0c(struct Struct_020cef0c* arg0) {
-    if (arg0 == 0) return;
+// USA: RunPowerCallbacks_020cef0c
+extern "C" ARM void RunPowerCallbacks_020cef0c(struct Struct_020cef0c* callbackEntry) {
+    if (callbackEntry == 0) return;
     do {
-        arg0->pCallback_0_(arg0->pUserdata_4_);
-        arg0 = arg0->pNext_8_;
-    } while (arg0 != 0);
+        callbackEntry->pCallback_0_(callbackEntry->pUserdata_4_);
+        callbackEntry = callbackEntry->pNext_8_;
+    } while (callbackEntry != 0);
 }

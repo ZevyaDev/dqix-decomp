@@ -30,41 +30,41 @@ extern "C" void AddPartyMemberHeldItemsToBag_ov017_021b6bb8(int partyMemberIndex
 extern "C" int ConvertPartyMemberToPattyMember_ov017_021b6d60(int memberIndex, void* pattyMember);
 extern "C" void AddPattyMember_02086778(void* party, void* pattyMember, int arg2, int arg3);
 
-// USA: func_ov003_02163e4c
-extern "C" ARM void func_ov003_02163e4c(char* arg0) {
-    unsigned char var0 = arg0[Enum_ov003_02163e4c_1188];
+// USA: UpdatePartyMemberDropOff_ov003_02163e4c
+extern "C" ARM void UpdatePartyMemberDropOff_ov003_02163e4c(char* pattyMenu) {
+    unsigned char var0 = pattyMenu[Enum_ov003_02163e4c_1188];
     if (var0 == 0) {
-        char var1[0x23c];
-        GameState* var2 = GameState::GetInstance();
-        void* var3 = GetParty_02010828(var2);
-        short var4 = *(short*)(arg0 + Enum_ov003_02163e4c_1024 + Enum_ov003_02163e4c_130);
-        GameObject* var5 = var2->GetPartyMemberByIndex(var4);
-        if (var5 == NULL) {
-            arg0[Enum_ov003_02163e4c_1187] = 0x10;
+        char pattyMember[0x23c];
+        GameState* gameState = GameState::GetInstance();
+        void* party = GetParty_02010828(gameState);
+        short memberIndex = *(short*)(pattyMenu + Enum_ov003_02163e4c_1024 + Enum_ov003_02163e4c_130);
+        GameObject* partyMember = gameState->GetPartyMemberByIndex(memberIndex);
+        if (partyMember == NULL) {
+            pattyMenu[Enum_ov003_02163e4c_1187] = 0x10;
             return;
         }
-        unsigned char* var6 = (unsigned char*)func_02053c6c((unsigned char*)var5);
-        if (var6 == NULL) {
-            arg0[Enum_ov003_02163e4c_1187] = 0x10;
+        unsigned char* memberData = (unsigned char*)func_02053c6c((unsigned char*)partyMember);
+        if (memberData == NULL) {
+            pattyMenu[Enum_ov003_02163e4c_1187] = 0x10;
             return;
         }
-        *(short*)(arg0 + Enum_ov003_02163e4c_1024 + Enum_ov003_02163e4c_132) = 0xd;
-        short var7 = *(short*)(var6 + 0x400 + 0x54);
-        if (var7 > 0) {
-            *(short*)(arg0 + Enum_ov003_02163e4c_1024 + Enum_ov003_02163e4c_134) = 0xe;
+        *(short*)(pattyMenu + Enum_ov003_02163e4c_1024 + Enum_ov003_02163e4c_132) = 0xd;
+        short itemId = *(short*)(memberData + 0x400 + 0x54);
+        if (itemId > 0) {
+            *(short*)(pattyMenu + Enum_ov003_02163e4c_1024 + Enum_ov003_02163e4c_134) = 0xe;
         }
-        AddPartyMemberHeldItemsToBag_ov017_021b6bb8(*(short*)(arg0 + Enum_ov003_02163e4c_1024 + Enum_ov003_02163e4c_130));
-        ConvertPartyMemberToPattyMember_ov017_021b6d60(*(short*)(arg0 + Enum_ov003_02163e4c_1024 + Enum_ov003_02163e4c_130), var1);
-        AddPattyMember_02086778(var3, var1, 0, 0);
-        short var8 = (var1[0] << 26) >> 26;
-        *(short*)(arg0 + Enum_ov003_02163e4c_1024 + Enum_ov003_02163e4c_128) = var8;
-        arg0[Enum_ov003_02163e4c_1188] = (unsigned char)arg0[Enum_ov003_02163e4c_1188] + 1;
-        *(int*)(arg0 + Enum_ov003_02163e4c_1124) |= 8;
+        AddPartyMemberHeldItemsToBag_ov017_021b6bb8(*(short*)(pattyMenu + Enum_ov003_02163e4c_1024 + Enum_ov003_02163e4c_130));
+        ConvertPartyMemberToPattyMember_ov017_021b6d60(*(short*)(pattyMenu + Enum_ov003_02163e4c_1024 + Enum_ov003_02163e4c_130), pattyMember);
+        AddPattyMember_02086778(party, pattyMember, 0, 0);
+        short memberId = (pattyMember[0] << 26) >> 26;
+        *(short*)(pattyMenu + Enum_ov003_02163e4c_1024 + Enum_ov003_02163e4c_128) = memberId;
+        pattyMenu[Enum_ov003_02163e4c_1188] = (unsigned char)pattyMenu[Enum_ov003_02163e4c_1188] + 1;
+        *(int*)(pattyMenu + Enum_ov003_02163e4c_1124) |= 8;
         return;
     }
     if (var0 != 1) return;
-    *(short*)(arg0 + Enum_ov003_02163e4c_1024 + Enum_ov003_02163e4c_132) = 2;
-    *(int*)(arg0 + Enum_ov003_02163e4c_1124) |= 8;
-    arg0[Enum_ov003_02163e4c_1187] = 1;
-    arg0[Enum_ov003_02163e4c_1188] = 0;
+    *(short*)(pattyMenu + Enum_ov003_02163e4c_1024 + Enum_ov003_02163e4c_132) = 2;
+    *(int*)(pattyMenu + Enum_ov003_02163e4c_1124) |= 8;
+    pattyMenu[Enum_ov003_02163e4c_1187] = 1;
+    pattyMenu[Enum_ov003_02163e4c_1188] = 0;
 }

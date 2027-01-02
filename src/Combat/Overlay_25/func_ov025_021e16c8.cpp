@@ -21,7 +21,7 @@ extern "C" void SetCombatantReservedCell_020493dc(unsigned char*, unsigned char)
 extern "C" void SetCombatantTarget_02049458(unsigned char*, unsigned char);
 extern "C" int FindNearestCell_ov025_021e1540(int);
 extern "C" void GetAdjacentCells_ov000_0216f82c(Struct_ov025_021e16c8_7*, const int*);
-extern "C" void func_ov025_021e1ff4(Struct_ov025_021e16c8_7*, int, unsigned char*, Struct_ov025_021e16c8_2*, Struct_ov025_021e16c8_2*, void*, void*);
+extern "C" void BlockCellsAndDisplaceOthers_ov025_021e1ff4(Struct_ov025_021e16c8_7*, int, unsigned char*, Struct_ov025_021e16c8_2*, Struct_ov025_021e16c8_2*, void*, void*);
 extern "C" void MarkCellDistances_ov025_021e120c(unsigned char*, int, unsigned char, unsigned char, int);
 extern "C" void MarkSurroundingCells_ov025_021e12f8(unsigned char*, int, int, unsigned char, int, int);
 extern "C" void MarkCombatantCells_ov025_021e13e0(unsigned char*, Struct_ov025_021e16c8_3*);
@@ -61,7 +61,7 @@ extern "C" ARM void PlanCombatantDestination_ov025_021e16c8(Struct_ov025_021e16c
         int targetNearestCell = FindNearestCell_ov025_021e1540(targetEntry->combatantIndex_0_);
         GetAdjacentCells_ov000_0216f82c(&adjacentCells, &targetNearestCell);
         blockedCells = adjacentCells;
-        func_ov025_021e1ff4(&blockedCells, 6, cellMap, combatantEntry->pCombatant_8_, targetEntry->pCombatant_8_, combatants, combatantCount);
+        BlockCellsAndDisplaceOthers_ov025_021e1ff4(&blockedCells, 6, cellMap, combatantEntry->pCombatant_8_, targetEntry->pCombatant_8_, combatants, combatantCount);
     }
     Struct_ov025_021e16c8* targetMonsterBattleData = 0;
     int wantedDistance = 2;

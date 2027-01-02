@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-// USA: func_020bd8fc
-extern "C" ARM void func_020bd8fc(void*, void*, void* arg2) {
-    *(int*)((char*)arg2 + 0x84) = 0;
+// USA: ForgetSoundArchiveFileTable_020bd8fc
+extern "C" ARM void ForgetSoundArchiveFileTable_020bd8fc(void*, void*, void* archive) {
+    *(int*)((char*)archive + 0x84) = 0;
 }

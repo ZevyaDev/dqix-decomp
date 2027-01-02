@@ -123,7 +123,7 @@ extern "C" void ClearNPCCompanionTable_020d3c08(char*);
 struct Struct_02061c04_12;
 extern "C" void func_020d3c28(Struct_02061c04_12*);
 struct Struct_020d3d90;
-extern "C" Struct_ov000_02166e5c_3* func_020d3d90(Struct_020d3d90*, int);
+extern "C" Struct_ov000_02166e5c_3* FindCompanionRecord_020d3d90(Struct_020d3d90*, int);
 extern "C" int sprintf(char*, const char*, ...);
 extern "C" void SetLevelStats_02083cbc(Struct_ov000_02166e5c_6*, Struct_ov000_02166e5c_5*, void*);
 extern "C" void CalculatePartyMemberStats_02083e28(Struct_ov000_02166e5c_6*, int);
@@ -214,7 +214,7 @@ extern "C" ARM void AddAquilaToBattle_ov000_02166e5c(Struct_ov000_02166e5c* batt
     Struct_ov000_02166e5c_4 companionTable;
     ClearNPCCompanionTable_020d3c08((char*)&companionTable);
     func_020d3c28((Struct_02061c04_12*)&companionTable);
-    Struct_ov000_02166e5c_3* companionRecord = func_020d3d90((Struct_020d3d90*)&companionTable, 1);
+    Struct_ov000_02166e5c_3* companionRecord = FindCompanionRecord_020d3d90((Struct_020d3d90*)&companionTable, 1);
     sprintf(memberData->name_3c_, gStringFormat_020ef078, companionRecord);
     Struct_ov000_02166e5c_5 levelEntry;
     levelEntry.requiredExperience_0_0_ = 0;

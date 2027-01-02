@@ -8,7 +8,7 @@ struct Struct_020be604_2 {
     int entryIndex_0_;
     int subEntryIndex_4_;
 };
-extern "C" struct Struct_020be604_2 func_020d2ce0();
+extern "C" struct Struct_020be604_2 GetFirstEntryPosition_020d2ce0();
 
 extern "C" int func_020d2d00(void* arg0, void* arg1, void* arg2);
 extern "C" int func_020be53c(void* arg0, int arg1, int arg2, int arg3);
@@ -23,7 +23,7 @@ struct Struct_020be604 {
 
 // USA: func_020be604
 extern "C" ARM int func_020be604(void* arg0, void* arg1, int arg2, int arg3, int arg4) {
-    struct Struct_020be604_2 var0 = func_020d2ce0();
+    struct Struct_020be604_2 var0 = GetFirstEntryPosition_020d2ce0();
     struct Struct_020be604 var1;
     int var2;
     if (arg1 == NULL) return 0;

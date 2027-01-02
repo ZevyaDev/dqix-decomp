@@ -23,7 +23,7 @@ struct Struct_ov017_021ca3c4_3 {
     unsigned short currHP_0_;
     unsigned short currMP_2_;
     unsigned char unknown_4_[0x10];
-    unsigned int unknown_14_;
+    unsigned int statusFlags_14_;
     unsigned int unknown_18_;
     unsigned char unknown_1c_[0xa4 - 0x1c];
 };
@@ -37,7 +37,7 @@ struct Struct_ov017_021ca3c4_4 {
 
 struct Struct_ov017_021ca3c4_5 {
     unsigned char unknown_0_[2];
-    unsigned char unknown_2_[8];
+    unsigned char enemySlots_2_[8];
     unsigned char enemyCount_a_0_ : 4;
     unsigned char unknown_a_4_ : 4;
     unsigned char unknown_b_[0x18 - 0xb];
@@ -67,30 +67,30 @@ struct Struct_ov017_021ca3c4_2 {
     Struct_ov017_021ca3c4 body_4_;
 };
 
-// USA: func_ov017_021ca3c4
-extern "C" ARM void func_ov017_021ca3c4(Struct_ov017_021ca3c4_6* arg0) {
-    unsigned char* var0 = (unsigned char*)GetGameResources();
-    void* var1 = *(void**)(var0 + 0x3000 + Enum_ov017_021ca3c4_1816);
-    Struct_ov017_021ca3c4_4* var2 = (Struct_ov017_021ca3c4_4*)func_ov017_021b8478(var1);
-    void* var3 = func_0202ae24();
+// USA: QueueEnemyStatusPackets_ov017_021ca3c4
+extern "C" ARM void QueueEnemyStatusPackets_ov017_021ca3c4(Struct_ov017_021ca3c4_6* encounter) {
+    unsigned char* gameResources = (unsigned char*)GetGameResources();
+    void* battleManager = *(void**)(gameResources + 0x3000 + Enum_ov017_021ca3c4_1816);
+    Struct_ov017_021ca3c4_4* battleSetup = (Struct_ov017_021ca3c4_4*)func_ov017_021b8478(battleManager);
+    void* packetQueue = func_0202ae24();
 
-    for (int var4 = 0; var4 < arg0->enemyGroupCount_1_4_; var4++) {
-        Struct_ov017_021ca3c4_5* var5 = &arg0->enemyGroups_4_[var4];
-        Struct_ov017_021ca3c4_2 var6;
-        for (int var7 = 0; var7 < var5->enemyCount_a_0_; var7++) {
-            unsigned char var8 = var5->unknown_2_[var7];
-            if (var8 >= 8) continue;
-            Struct_ov017_021ca3c4_3* var9 = &var2->enemyCurrentStats_158_[var8];
-            Struct_ov017_021ca3c4* var10 = &var6.body_4_;
+    for (int i = 0; i < encounter->enemyGroupCount_1_4_; i++) {
+        Struct_ov017_021ca3c4_5* enemyGroup = &encounter->enemyGroups_4_[i];
+        Struct_ov017_021ca3c4_2 packet;
+        for (int j = 0; j < enemyGroup->enemyCount_a_0_; j++) {
+            unsigned char enemySlot = enemyGroup->enemySlots_2_[j];
+            if (enemySlot >= 8) continue;
+            Struct_ov017_021ca3c4_3* currentStats = &battleSetup->enemyCurrentStats_158_[enemySlot];
+            Struct_ov017_021ca3c4* body = &packet.body_4_;
 
-            var6.kind_0_ = 0x5c;
-            var10->fieldMonsterId_0_ = var2->fieldMonsterId_8_;
-            var10->combatantIndex_2_ = var5->unknown_2_[var7] + 0xc0;
-            var10->currHP_4_ = var9->currHP_0_;
-            var10->currMP_6_ = var9->currMP_2_;
-            var10->statusFlags_8_ = var9->unknown_14_;
-            var10->timedEffectFlags_c_ = var9->unknown_18_;
-            QueueOutgoingPacket_0205e330(var3, &var6, 0);
+            packet.kind_0_ = 0x5c;
+            body->fieldMonsterId_0_ = battleSetup->fieldMonsterId_8_;
+            body->combatantIndex_2_ = enemyGroup->enemySlots_2_[j] + 0xc0;
+            body->currHP_4_ = currentStats->currHP_0_;
+            body->currMP_6_ = currentStats->currMP_2_;
+            body->statusFlags_8_ = currentStats->statusFlags_14_;
+            body->timedEffectFlags_c_ = currentStats->unknown_18_;
+            QueueOutgoingPacket_0205e330(packetQueue, &packet, 0);
         }
     }
 }

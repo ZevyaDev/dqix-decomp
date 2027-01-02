@@ -52,7 +52,7 @@ struct Zone3D_0201bb78;
 extern "C" unsigned int GetMonsterHauntsDataSize_ov014_0218934c(Struct_ov014_02188d48_3* monsterHaunts);
 extern "C" bool FixMonsterHauntsStringPointers_ov014_02188b20(Struct_ov014_02188d48_3* monsterHaunts, bool isSkipped);
 extern "C" void OpenMonsterHauntsFile_ov014_02189244(Struct_ov014_02188d48_4* monsterHaunts, Struct_ov014_02188d48_4* fileData, char* outIsAlreadyOpen, int groupCallback);
-extern "C" int func_ov014_02188b18(Struct_ov014_02188d48* arg0);
+extern "C" int GetMonsterHauntsEntryKey_ov014_02188b18(Struct_ov014_02188d48* entry);
 extern "C" Struct_ov014_02188d48* BinarySearchMonsterHaunts_ov014_021892d4(Struct_ov014_02188d48_3* monsterHaunts, int key, int (*getKey)(Struct_ov014_02188d48* entry));
 extern "C" char* FixMonsterHauntsStringPointer_ov014_02188ba0(Struct_ov014_02188d48_3* monsterHaunts, char* initial, char* fallback);
 extern "C" char* func_0205ec34();
@@ -97,7 +97,7 @@ extern "C" ARM bool BuildMonsterHaunts_ov014_02188d48(Struct_ov014_02188bfc* mon
 
         memset(&fileHaunts, 0, sizeof(fileHaunts));
         OpenMonsterHauntsFile_ov014_02189244((Struct_ov014_02188d48_4*)&fileHaunts, (Struct_ov014_02188d48_4*)fileData, (char*)&isAlreadyOpen, NULL);
-        monsterHauntsEntry = BinarySearchMonsterHaunts_ov014_021892d4(&fileHaunts, monsterListId, func_ov014_02188b18);
+        monsterHauntsEntry = BinarySearchMonsterHaunts_ov014_021892d4(&fileHaunts, monsterListId, GetMonsterHauntsEntryKey_ov014_02188b18);
         if (monsterHauntsEntry != NULL) {
             char* flagManager;
             bool hasVisitedGrotto;

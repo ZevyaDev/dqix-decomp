@@ -103,7 +103,7 @@ struct Struct_02111818_4 {
 };
 extern Struct_02111818_4 gClockState_02111818;
 
-extern "C" int func_020cf7e4(unsigned int arg0);
+extern "C" int DecodeDecimalNibbles_020cf7e4(unsigned int packedDigits);
 extern "C" int ComputeWeekday_020cfc00(Struct_020cf294* date);
 extern "C" int func_020cf8ac(void);
 
@@ -148,35 +148,35 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             Struct_020cf294* var4 = gClockState_02111818.unknown_c_.pDestinations_8_[0].pDate_0_;
             Struct_020cf294_9* var5 = &RTC_BUF->unknown_0_.unknown_0_;
 
-            var4->year_0_ = func_020cf7e4(var5->year_0_0_);
-            var4->month_4_ = func_020cf7e4(var5->month_1_0_);
-            var4->day_8_ = func_020cf7e4(var5->day_2_0_);
+            var4->year_0_ = DecodeDecimalNibbles_020cf7e4(var5->year_0_0_);
+            var4->month_4_ = DecodeDecimalNibbles_020cf7e4(var5->month_1_0_);
+            var4->day_8_ = DecodeDecimalNibbles_020cf7e4(var5->day_2_0_);
             var4->unknown_c_ = ComputeWeekday_020cfc00(var4);
         } break;
         case 1: {
             Struct_020cf294_2* var6 = gClockState_02111818.unknown_c_.pDestinations_8_[0].pTime_0_;
             Struct_020cf294_10* var7 = &RTC_BUF->unknown_0_.unknown_4_;
 
-            var6->hour_0_ = func_020cf7e4(var7->hour_0_0_);
-            var6->minute_4_ = func_020cf7e4(var7->minute_1_0_);
-            var6->second_8_ = func_020cf7e4(var7->second_2_0_);
+            var6->hour_0_ = DecodeDecimalNibbles_020cf7e4(var7->hour_0_0_);
+            var6->minute_4_ = DecodeDecimalNibbles_020cf7e4(var7->minute_1_0_);
+            var6->second_8_ = DecodeDecimalNibbles_020cf7e4(var7->second_2_0_);
         } break;
         case 2: {
             Struct_020cf294* var8 = gClockState_02111818.unknown_c_.pDestinations_8_[0].pDate_0_;
             Struct_020cf294_9* var9 = &RTC_BUF->unknown_0_.unknown_0_;
 
-            var8->year_0_ = func_020cf7e4(*(unsigned int*)var9 & 0xff);
-            var8->month_4_ = func_020cf7e4(var9->month_1_0_);
-            var8->day_8_ = func_020cf7e4(var9->day_2_0_);
+            var8->year_0_ = DecodeDecimalNibbles_020cf7e4(*(unsigned int*)var9 & 0xff);
+            var8->month_4_ = DecodeDecimalNibbles_020cf7e4(var9->month_1_0_);
+            var8->day_8_ = DecodeDecimalNibbles_020cf7e4(var9->day_2_0_);
             var8->unknown_c_ = ComputeWeekday_020cfc00(var8);
         }
             {
                 Struct_020cf294_2* var10 = gClockState_02111818.unknown_c_.pDestinations_8_[1].pTime_0_;
                 Struct_020cf294_10* var11 = &RTC_BUF->unknown_0_.unknown_4_;
 
-                var10->hour_0_ = func_020cf7e4(var11->hour_0_0_);
-                var10->minute_4_ = func_020cf7e4(var11->minute_1_0_);
-                var10->second_8_ = func_020cf7e4(var11->second_2_0_);
+                var10->hour_0_ = DecodeDecimalNibbles_020cf7e4(var11->hour_0_0_);
+                var10->minute_4_ = DecodeDecimalNibbles_020cf7e4(var11->minute_1_0_);
+                var10->second_8_ = DecodeDecimalNibbles_020cf7e4(var11->second_2_0_);
             }
             break;
         case 3:
@@ -210,8 +210,8 @@ extern "C" ARM void func_020cf294(int arg0, unsigned int arg1, int arg2) {
             Struct_020cf294_4* var17 = &RTC_BUF->unknown1_0_.unknown_4_;
 
             var16->unknown_0_ = (int)var17->unknown_0_0_;
-            var16->unknown_4_ = func_020cf7e4(var17->unknown_1_0_);
-            var16->unknown_8_ = func_020cf7e4(var17->unknown_2_0_);
+            var16->unknown_4_ = DecodeDecimalNibbles_020cf7e4(var17->unknown_1_0_);
+            var16->unknown_8_ = DecodeDecimalNibbles_020cf7e4(var17->unknown_2_0_);
             var16->unknown_c_ = 0;
             if (var17->unknown_0_7_)
                 var16->unknown_c_ += 1;
