@@ -17,30 +17,30 @@ struct Struct_020c2f18_2 {
 };
 
 // USA: func_020c2f18
-extern "C" ARM void Vector3fix_Normalize(struct Struct_020c2f18* arg0, struct Struct_020c2f18* arg1) {
-    long long var0 = (long long)arg0->x_0_ * arg0->x_0_;
-    int var1 = arg0->y_4_;
-    var0 += (long long)var1 * var1;
-    var0 += (long long)arg0->z_8_ * arg0->z_8_;
+extern "C" ARM void Vector3fix_Normalize(struct Struct_020c2f18* in, struct Struct_020c2f18* out) {
+    long long lengthSquared = (long long)in->x_0_ * in->x_0_;
+    int inputY = in->y_4_;
+    lengthSquared += (long long)inputY * inputY;
+    lengthSquared += (long long)in->z_8_ * in->z_8_;
 
-    struct Struct_020c2f18_2* var2 = (struct Struct_020c2f18_2*)0x4000280;
-    var2->divisionControl_0_ = 2;
-    var2->numeratorLow_10_ = 0;
-    var2->numeratorHigh_14_ = 0x1000000;
-    var2->denominatorLow_18_ = (unsigned int)var0;
-    var2->denominatorHigh_1c_ = (unsigned int)(var0 >> 32);
-    var2->squareRootControl_30_ = 1;
-    var2->squareRootInputLow_38_ = (unsigned int)var0 << 2;
-    var2->squareRootInputHigh_3c_ = (unsigned int)(((unsigned long long)var0 << 2) >> 32);
+    struct Struct_020c2f18_2* mathRegisters = (struct Struct_020c2f18_2*)0x4000280;
+    mathRegisters->divisionControl_0_ = 2;
+    mathRegisters->numeratorLow_10_ = 0;
+    mathRegisters->numeratorHigh_14_ = 0x1000000;
+    mathRegisters->denominatorLow_18_ = (unsigned int)lengthSquared;
+    mathRegisters->denominatorHigh_1c_ = (unsigned int)(lengthSquared >> 32);
+    mathRegisters->squareRootControl_30_ = 1;
+    mathRegisters->squareRootInputLow_38_ = (unsigned int)lengthSquared << 2;
+    mathRegisters->squareRootInputHigh_3c_ = (unsigned int)(((unsigned long long)lengthSquared << 2) >> 32);
 
-    while (var2->squareRootControl_30_ & 0x8000) {}
-    int var3 = *(volatile int*)0x40002b4;
+    while (mathRegisters->squareRootControl_30_ & 0x8000) {}
+    int squareRootResult = *(volatile int*)0x40002b4;
 
     while (*(volatile unsigned short*)0x4000280 & 0x8000) {}
-    long long var4 = *(volatile long long*)0x40002a0;
+    long long quotient = *(volatile long long*)0x40002a0;
 
-    long long var5 = var4 * (long long)var3;
-    arg1->x_0_ = (int)((var5 * (long long)arg0->x_0_ + (1LL << 44)) >> 45);
-    arg1->y_4_ = (int)((var5 * (long long)arg0->y_4_ + (1LL << 44)) >> 45);
-    arg1->z_8_ = (int)((var5 * (long long)arg0->z_8_ + (1LL << 44)) >> 45);
+    long long reciprocalLength = quotient * (long long)squareRootResult;
+    out->x_0_ = (int)((reciprocalLength * (long long)in->x_0_ + (1LL << 44)) >> 45);
+    out->y_4_ = (int)((reciprocalLength * (long long)in->y_4_ + (1LL << 44)) >> 45);
+    out->z_8_ = (int)((reciprocalLength * (long long)in->z_8_ + (1LL << 44)) >> 45);
 }

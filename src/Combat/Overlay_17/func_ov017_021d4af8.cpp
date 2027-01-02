@@ -16,7 +16,7 @@ struct Struct_ov017_021d4af8_2 {
 	int pCode_48_;
 };
 
-extern "C" void ExitProgram_0200159c(int arg0);
+extern "C" void ExitProgram_0200159c(int exitCode);
 
 // USA: EnterScriptFunction_ov017_021d4af8
 extern "C" ARM int EnterScriptFunction_ov017_021d4af8(struct Struct_ov017_021d4af8_2* scriptVM, struct Struct_ov017_021d4af8* function, int callInstruction) {

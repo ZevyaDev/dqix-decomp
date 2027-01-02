@@ -31,7 +31,7 @@ extern "C" TimedMessageQueue_020d7aa0_2 *GetTimedMessageQueue_020d7a50();
 extern "C" void ClearTimedMessageQueue_020d7aa0(TimedMessageQueue_020d7aa0_2 *queue);
 extern "C" void OpenTreasureMapMenu_020d7978(char *arg0);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
-extern "C" void OpenItemCategoryWindow_ov002_0215c474(char *arg0);
+extern "C" void OpenItemCategoryWindow_ov002_0215c474(char *menu);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(char *menu);
 
 extern SoundEffectManager_02108760 gSoundEffectManager_02108760;

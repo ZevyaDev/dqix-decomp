@@ -7,8 +7,8 @@ struct Vector3fix
     int unknown_8_;
 };
 
-extern "C" void Vector3fix_Subtract(const Vector3fix* arg0, const Vector3fix* arg1, Vector3fix* arg2);
-extern "C" void Vector3fix_Normalize(const Vector3fix* arg0, Vector3fix* arg1);
+extern "C" void Vector3fix_Subtract(const Vector3fix* a, const Vector3fix* b, Vector3fix* out);
+extern "C" void Vector3fix_Normalize(const Vector3fix* in, Vector3fix* out);
 extern "C" int fix32_Atan2(int arg0, int arg1);
 int fix32ReduceAngle0To2Pi(int);
 

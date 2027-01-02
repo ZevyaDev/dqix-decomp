@@ -25,7 +25,7 @@ struct DisplayWindow_020439b0;
 extern "C" void SetDisplayWindowEnabled_020e2cc4(struct DisplayWindow_020439b0* displayWindow, int isEnabled);
 
 struct Struct_0200f3a4_13;
-extern "C" void UploadGlyphTexture_02041754(Struct_0204166c* arg0);
+extern "C" void UploadGlyphTexture_02041754(Struct_0204166c* glyphEntry);
 extern "C" void func_02042af4(int arg0, unsigned char* arg1, int arg2);
 
 struct DisplayWindow_020439b0_3;
@@ -76,10 +76,10 @@ extern void* gMessageWindowBuffers_02107800;
 static inline short inline_020439b0(TextWindow_020439b0_6* arg0) { return arg0->width_a8_; }
 
 // USA: UpdateMessageWindowGraphics_020439b0
-extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1) {
+extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int isSkippedWhenClosed) {
     MessageWindow_02021b84* messageWindow = (MessageWindow_02021b84*)window;
     int offsetX, offsetY;
-    Struct_020439b0_8 frameRect, var4, var5;
+    Struct_020439b0_8 frameRect, speakerNameFrameRect, choiceListRect;
 
     if (messageWindow->isDrawnOnBG_19cc_ != 0) {
         GetMessageWindowShakeOffset_0206b804(window, &offsetX, &offsetY);
@@ -98,8 +98,8 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
             }
 
             ClearRect_02044074(&frameRect.unknown_0_);
-            ClearRect_02044074(&var4.unknown_0_);
-            ClearRect_02044074(&var5.unknown_0_);
+            ClearRect_02044074(&speakerNameFrameRect.unknown_0_);
+            ClearRect_02044074(&choiceListRect.unknown_0_);
 
             if (messageWindow->isOpen_998_ != 0 && messageWindow->isFrameVisible_19b1_ != 0) {
                 goto prepareBounds;
@@ -115,48 +115,48 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
                 }
 
                 if (messageWindow->hasSpeakerName_19c4_ != 0 && messageWindow->unknown_19c3_ != 0) {
-                    struct Struct_02042b98_3* var8 = (Struct_02042b98_3*)(window + Enum_020439b0_6624);
-                    var8->pFrameRect_440_ = &(*(Struct_020439b0_5*)(window + Enum_020439b0_2352));
-                    int var9 = (var8->pFrameRect_440_ != 0) ? (var8->pFrameRect_440_->state_8_ == 2) : 0;
+                    struct Struct_02042b98_3* windowFrame = (Struct_02042b98_3*)(window + Enum_020439b0_6624);
+                    windowFrame->pFrameRect_440_ = &(*(Struct_020439b0_5*)(window + Enum_020439b0_2352));
+                    int var9 = (windowFrame->pFrameRect_440_ != 0) ? (windowFrame->pFrameRect_440_->state_8_ == 2) : 0;
                     if (var9) {
-                        short var10, var11, var12, var13;
-                        if (var8->pFrameRect_440_ != 0) {
-                            var10 = var8->pFrameRect_440_->x_0_;
-                            var11 = var8->pFrameRect_440_->y_2_;
+                        short speakerNameFrameX, speakerNameFrameY, speakerNameFrameWidth, speakerNameFrameHeight;
+                        if (windowFrame->pFrameRect_440_ != 0) {
+                            speakerNameFrameX = windowFrame->pFrameRect_440_->x_0_;
+                            speakerNameFrameY = windowFrame->pFrameRect_440_->y_2_;
                         }
-                        if (var8->pFrameRect_440_ != 0) {
-                            var12 = var8->pFrameRect_440_->width_4_;
-                            var13 = var8->pFrameRect_440_->height_6_;
+                        if (windowFrame->pFrameRect_440_ != 0) {
+                            speakerNameFrameWidth = windowFrame->pFrameRect_440_->width_4_;
+                            speakerNameFrameHeight = windowFrame->pFrameRect_440_->height_6_;
                         }
-                        SetRect_0204408c(&var4.unknown1_0_, var10 + offsetX, var11 + offsetY, var12, var13);
-                        DrawMessageWindowFrame_02043600((*(TextWindow_020439b0_6**)(window + Enum_020439b0_52)), &var4);
-                        SetRect_0204408c(&var4.unknown1_0_, var10, var11, var12, var13);
+                        SetRect_0204408c(&speakerNameFrameRect.unknown1_0_, speakerNameFrameX + offsetX, speakerNameFrameY + offsetY, speakerNameFrameWidth, speakerNameFrameHeight);
+                        DrawMessageWindowFrame_02043600((*(TextWindow_020439b0_6**)(window + Enum_020439b0_52)), &speakerNameFrameRect);
+                        SetRect_0204408c(&speakerNameFrameRect.unknown1_0_, speakerNameFrameX, speakerNameFrameY, speakerNameFrameWidth, speakerNameFrameHeight);
                     }
-                    var8->pFrameRect_440_ = &(*(Struct_020439b0_5*)(window + Enum_020439b0_2324));
+                    windowFrame->pFrameRect_440_ = &(*(Struct_020439b0_5*)(window + Enum_020439b0_2324));
                 }
 
                 if (messageWindow->messageState_9a0_ == 6) {
                     if ((*(unsigned char*)(window + Enum_020439b0_6586)) != 0 && (*(unsigned char*)(window + Enum_020439b0_707)) != 0) {
-                        SetRect_0204408c(&var5.unknown1_0_, (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).x_0_, (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).y_2_,
+                        SetRect_0204408c(&choiceListRect.unknown1_0_, (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).x_0_, (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).y_2_,
                             (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).width_4_, (*(Rect_020439b0_7*)(window + Enum_020439b0_324)).height_6_);
-                        DrawMessageWindowFrame_02043600((*(TextWindow_020439b0_6**)(window + Enum_020439b0_52)), &var5);
+                        DrawMessageWindowFrame_02043600((*(TextWindow_020439b0_6**)(window + Enum_020439b0_52)), &choiceListRect);
                     }
                 }
             }
 
-            TextWindow_020439b0_6* var14 = (*(TextWindow_020439b0_6**)(window + Enum_020439b0_52));
-            if (var14 != 0) {
+            TextWindow_020439b0_6* stagedTextWindow = (*(TextWindow_020439b0_6**)(window + Enum_020439b0_52));
+            if (stagedTextWindow != 0) {
                 short row;
                 int vramOffset;
                 int source;
                 short height;
                 int rowSize;
-                short tileX = var14->tileX_ac_;
-                short tileY = var14->tileY_ae_;
-                short width = inline_020439b0(var14);
-                height = var14->height_aa_;
+                short tileX = stagedTextWindow->tileX_ac_;
+                short tileY = stagedTextWindow->tileY_ae_;
+                short width = inline_020439b0(stagedTextWindow);
+                height = stagedTextWindow->height_aa_;
                 vramOffset = (tileX + (tileY << 5)) << 5;
-                source = var14->pCharacterData_8_;
+                source = stagedTextWindow->pCharacterData_8_;
                 row = 0;
                 for (; row < height; row++) {
                     rowSize = width << 5;
@@ -183,8 +183,8 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
                     if (messageWindow->isFrameVisible_19b1_ != 0) {
                         void* screenBuffer = TILE_MAP_BUFFER;
                         WriteMessageWindowFrameTiles_020437bc(screenBuffer, &frameRect, 0);
-                        WriteMessageWindowFrameTiles_020437bc(screenBuffer, &var4, 1);
-                        WriteMessageWindowFrameTiles_020437bc(screenBuffer, &var5, 2);
+                        WriteMessageWindowFrameTiles_020437bc(screenBuffer, &speakerNameFrameRect, 1);
+                        WriteMessageWindowFrameTiles_020437bc(screenBuffer, &choiceListRect, 2);
                         StageMemoryToVRAM(VRAMSubregion_MainBG2Screen, screenBuffer, 0, 0x800, 1, 0);
                     }
                 }
@@ -194,15 +194,15 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
                 }
 
                 if (!((*(unsigned int*)(window + Enum_020439b0_116)) != messageWindow->typingPosition_78_ && messageWindow->isOpen_998_ != 0)) {
-                    Struct_020439b0_9* var26 = (Struct_020439b0_9*)TILE_MAP_BUFFER;
+                    Struct_020439b0_9* tileMaps = (Struct_020439b0_9*)TILE_MAP_BUFFER;
                     unsigned short i;
                     for (i = 0; i < 0x100; i++) {
-                        var26->bg3Screen_800_[i] = 0;
+                        tileMaps->bg3Screen_800_[i] = 0;
                     }
                     for (unsigned short tile = 0x100; tile < 0x300; tile++) {
-                        var26->bg3Screen_800_[tile] = (short)tile;
+                        tileMaps->bg3Screen_800_[tile] = (short)tile;
                     }
-                    StageMemoryToVRAM(VRAMSubregion_MainBG3Screen, var26->bg3Screen_800_, 0, 0x800, 1, 0);
+                    StageMemoryToVRAM(VRAMSubregion_MainBG3Screen, tileMaps->bg3Screen_800_, 0, 0x800, 1, 0);
                 }
             }
 
@@ -234,7 +234,7 @@ extern "C" ARM void UpdateMessageWindowGraphics_020439b0(char* window, int arg1)
         }
     }
 
-    if (arg1 != 0 && messageWindow->isOpen_998_ == 0) return;
+    if (isSkippedWhenClosed != 0 && messageWindow->isOpen_998_ == 0) return;
     {
         void* textureArena = messageWindow->pTextureArena_1e28_;
         if (textureArena != 0) {

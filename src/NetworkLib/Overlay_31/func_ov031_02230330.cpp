@@ -10,7 +10,7 @@ struct Struct_ov031_02290ca0_15 {
 	unsigned short scrollY_4_;
 };
 
-extern "C" int FastIntDivide(int arg0, unsigned int arg1);
+extern "C" int FastIntDivide(int numerator, unsigned int denominator);
 extern "C" int IsTouchPressInRect_ov031_0223d49c(Struct_ov031_02248f60* rect);
 extern "C" int func_ov031_0223d634(Struct_ov031_02248f60* arg0);
 

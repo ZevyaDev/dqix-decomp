@@ -3,7 +3,7 @@
 
 struct Struct_ov017_021a4368_2;
 extern "C" void func_ov017_021a4368(void *arg0, Struct_ov017_021a4368_2* arg1);
-extern "C" void UpdateMessageWindowGraphics_020439b0(int window, int arg1);
+extern "C" void UpdateMessageWindowGraphics_020439b0(int window, int isSkippedWhenClosed);
 extern "C" int GetMessageWindow_020421a0();
 
 struct Struct_ov017_021a4368_4 { char unknown_0_[4]; Struct_ov017_021a4368_2* pNext_4_; };

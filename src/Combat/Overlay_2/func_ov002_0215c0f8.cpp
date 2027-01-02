@@ -2,7 +2,7 @@
 #include "std_library_functions.h"
 
 extern "C" void SetNextTextWindow_ov002_0215be00(void* menu, int windowId, int x, int y);
-extern "C" void BuildMainMenuWindowText_ov002_0215c178(void* arg0, char* arg1, int arg2);
+extern "C" void BuildMainMenuWindowText_ov002_0215c178(void* menu, char* buffer, int hasFrame);
 #if defined(jpn)
 enum { Enum_ov002_0215c0f8_3000 = 0xa80, Enum_ov002_0215c0f8_3024 = 0xa98, Enum_ov002_0215c0f8_2400 = 0x800, Enum_ov002_0215c0f8_3784 = 0xe20 };
 #define FINAL_ARG_0215c0f8

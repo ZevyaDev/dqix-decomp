@@ -69,7 +69,7 @@ extern "C" void InitKeyRepeat_02081ee4(struct KeyRepeat_02081ee4* keyRepeat, str
 extern "C" void InitTextWindow_0204c684(void* textWindow);
 extern "C" void SetTextWindowBuffers_0204c7a8(struct TextWindow_0204c7a8* window, SafeAllocator* allocator, int characterData, unsigned int screenDataSize);
 #if defined(jpn)
-extern "C" void QueueMenuLayoutLoad_0207f914(struct Struct_0207f914* arg0, int arg1, int arg2);
+extern "C" void QueueMenuLayoutLoad_0207f914(struct Struct_0207f914* menuLayout, int allocator, int path);
 #else
 extern "C" void QueueMenuLayoutLoad_0207f914(struct Struct_0207f914* menuLayout, int allocator, int archivePath, int fileNamePrefix);
 #endif

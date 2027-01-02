@@ -13,8 +13,8 @@ extern "C" int SaveSoundHeapState_0203aa64(void* manager);
 extern "C" int LoadSoundSet_0203aa98(void* manager, int soundSet);
 
 // USA: LoadSoundEffectSet_0205ea20
-extern "C" ARM void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet) {
-    char* manager = (char*)arg0;
+extern "C" ARM void LoadSoundEffectSet_0205ea20(void* soundEffectManager, int soundSet) {
+    char* manager = (char*)soundEffectManager;
     int path = 0;
     if (soundSet == 0x64) {
         path = (int)&gNonBattleSoundEffectPath_020f057c;

@@ -12,7 +12,7 @@ struct Struct_ov031_0222c660 {
 struct Struct_ov031_02290c8c_13 { unsigned char unknown_0_[2]; unsigned short scrollY_2_; Struct_ov031_0222c660* pWork_4_; };
 extern Struct_ov031_02290c8c_13 gAccessPointListPage_ov031_02290c8c;
 
-extern "C" int FastIntModulus(int arg0, int arg1);
+extern "C" int FastIntModulus(int numerator, int denominator);
 
 // USA: PlaceAccessPointListIcons_ov031_0222c660
 extern "C" ARM void PlaceAccessPointListIcons_ov031_0222c660(void) {

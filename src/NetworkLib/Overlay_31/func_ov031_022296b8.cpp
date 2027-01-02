@@ -6,7 +6,7 @@ extern unsigned short data_ov031_02248e16[];
 extern unsigned short data_ov031_02248e14[];
 extern unsigned short data_ov031_02248e18[];
 
-extern "C" int FastIntModulus(int arg0, int arg1);
+extern "C" int FastIntModulus(int numerator, int denominator);
 extern "C" int PlayWifiSetupSoundEffect_ov031_02236878(int soundEffectIndex);
 extern "C" void ShowCornerCursor_ov031_022237dc(unsigned short, unsigned short, unsigned short, unsigned short);
 

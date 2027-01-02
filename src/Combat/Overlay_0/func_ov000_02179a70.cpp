@@ -9,7 +9,7 @@ extern "C" int AppendCursorTag_02041ea4(char* buffer, int entryIndex);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
 extern "C" int AppendHPColorTag_02041dd0(char* buffer, int hpLevel);
 #if defined(jpn)
-extern "C" void GetSpriteTextString_0203c248(char* arg0, int arg1);
+extern "C" void GetSpriteTextString_0203c248(char* spriteText, int outText);
 #else
 extern "C" void GetSpriteTextString_0203c248(char* spriteText, int outText);
 #endif

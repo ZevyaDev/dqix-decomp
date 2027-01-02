@@ -9,7 +9,7 @@ struct Struct_0204483c {
 
 extern "C" ARM const char* ApplyTextStartTags_020449a4(struct Struct_0204483c_2* window, const char* text);
 extern "C" ARM void WriteTextControlCode_02044974(struct Struct_0204483c* output, int controlCode);
-extern "C" ARM int StringStartsWithIgnoreCase_020d85dc(const char* arg0, const char* arg1);
+extern "C" ARM int StringStartsWithIgnoreCase_020d85dc(const char* string, const char* prefix);
 extern "C" ARM int ParseDecimal_02005a94(const char* string);
 extern "C" ARM void QueueMessageWaitTime_020457e8(struct Struct_0204483c_2* messageWindow, int waitTime);
 

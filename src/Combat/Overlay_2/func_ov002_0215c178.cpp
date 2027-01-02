@@ -29,63 +29,63 @@ extern int gMainMenuEntryOrder_ov002_jpn_0216d09c[];
 extern const char* data_ov002_0216d600[];
 extern char data_ov002_0216d92a;
 
-extern "C" ARM void BuildMainMenuWindowText_ov002_0215c178(void* arg0, char* arg1, int arg2) {
-    if (arg1 == NULL) return;
-    char* var0 = (char*)arg0 + 0x1a00;
-    short var1 = *(short*)(var0 + 0xa8);
-    void* var2 = func_0205ec34(var0);
-    int var3 = func_0206dfb0((int)(long)var2, (unsigned char*)var2 + 0x8c, 4506) != 0;
-    if (arg2 != 0) {
-        AppendFrameTag_02041c08(arg1, var1, 8, 5, 5, 5);
+extern "C" ARM void BuildMainMenuWindowText_ov002_0215c178(void* menu, char* buffer, int hasFrame) {
+    if (buffer == NULL) return;
+    char* cursorBase = (char*)menu + 0x1a00;
+    short cursorIndex = *(short*)(cursorBase + 0xa8);
+    void* flagManager = func_0205ec34(cursorBase);
+    int var3 = func_0206dfb0((int)(long)flagManager, (unsigned char*)flagManager + 0x8c, 4506) != 0;
+    if (hasFrame != 0) {
+        AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg1, var1);
-    for (int var4 = 0; var4 < 6; var4++) {
-        if (var4 == 3 && var3 == 0) {
-            AppendTextColorTag_02041e70(arg1, 3);
+    AppendCursorTag_02041ea4(buffer, cursorIndex);
+    for (int i = 0; i < 6; i++) {
+        if (i == 3 && var3 == 0) {
+            AppendTextColorTag_02041e70(buffer, 3);
         }
-        int var5 = gMainMenuEntryOrder_ov002_jpn_0216d09c[var4];
-        AppendMenuEntry_02041b70(arg1, var5, data_ov002_0216d600[var5]);
-        if (var4 == 1 || var4 == 3) {
-            AppendText_02042058(arg1, &data_ov002_0216d92a);
+        int entryIndex = gMainMenuEntryOrder_ov002_jpn_0216d09c[i];
+        AppendMenuEntry_02041b70(buffer, entryIndex, data_ov002_0216d600[entryIndex]);
+        if (i == 1 || i == 3) {
+            AppendText_02042058(buffer, &data_ov002_0216d92a);
         } else {
-            AppendXPositionTag_02041a28(arg1, 0x3e);
+            AppendXPositionTag_02041a28(buffer, 0x3e);
         }
-        if (var4 == 3 && var3 == 0) {
-            AppendTextColorTag_02041e70(arg1, 15);
+        if (i == 3 && var3 == 0) {
+            AppendTextColorTag_02041e70(buffer, 15);
         }
     }
 }
 #else
 // USA: BuildMainMenuWindowText_ov002_0215c178
-extern "C" ARM void BuildMainMenuWindowText_ov002_0215c178(void* arg0, char* arg1, int arg2) {
-    if (arg1 == NULL) return;
-    char* var6 = (char*)arg0 + 0x1b00;
-    short var7 = *(short*)(var6 + 0xe0);
-    void* var8 = func_0205ec34(var6);
-    int var9 = func_0206dfb0((int)(long)var8, (unsigned char*)var8 + 0x8c, 4506) != 0;
-    int var10 = 0;
-    for (int var11 = 0; var11 < 3; var11++) {
-        int var12 = GetTextWidth_020420e8(((int)GetGameString((eGameString)(gMainMenuEntryStringIds_ov002_0216ca04[var11]))), 0);
-        if (var10 < var12) var10 = var12;
+extern "C" ARM void BuildMainMenuWindowText_ov002_0215c178(void* menu, char* buffer, int hasFrame) {
+    if (buffer == NULL) return;
+    char* cursorBase = (char*)menu + 0x1b00;
+    short cursorIndex = *(short*)(cursorBase + 0xe0);
+    void* flagManager = func_0205ec34(cursorBase);
+    int var9 = func_0206dfb0((int)(long)flagManager, (unsigned char*)flagManager + 0x8c, 4506) != 0;
+    int maxTextWidth = 0;
+    for (int i = 0; i < 3; i++) {
+        int textWidth = GetTextWidth_020420e8(((int)GetGameString((eGameString)(gMainMenuEntryStringIds_ov002_0216ca04[i]))), 0);
+        if (maxTextWidth < textWidth) maxTextWidth = textWidth;
     }
-    if (arg2 != 0) {
-        AppendFrameTag_02041c08(arg1, var7, 8, 5, 5, 5);
+    if (hasFrame != 0) {
+        AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg1, var7);
-    for (int var13 = 0; var13 < 6; var13++) {
-        if (var13 == 3 && var9 == 0) {
-            AppendTextColorTag_02041e70(arg1, 3);
+    AppendCursorTag_02041ea4(buffer, cursorIndex);
+    for (int i = 0; i < 6; i++) {
+        if (i == 3 && var9 == 0) {
+            AppendTextColorTag_02041e70(buffer, 3);
         }
-        int var14 = gMainMenuEntryOrder_ov002_0216ca58[var13];
-        int var15 = ((int)GetGameString((eGameString)(gMainMenuEntryStringIds_ov002_0216ca04[var14])));
-        AppendMenuEntry_02041b70(arg1, var14, (const char*)(long)var15);
-        if (var13 == 1 || var13 == 3) {
-            AppendText_02042058(arg1, &gNewlineText_ov002_0216d26e);
+        int entryIndex = gMainMenuEntryOrder_ov002_0216ca58[i];
+        int text = ((int)GetGameString((eGameString)(gMainMenuEntryStringIds_ov002_0216ca04[entryIndex])));
+        AppendMenuEntry_02041b70(buffer, entryIndex, (const char*)(long)text);
+        if (i == 1 || i == 3) {
+            AppendText_02042058(buffer, &gNewlineText_ov002_0216d26e);
         } else {
-            AppendXPositionTag_02041a28(arg1, var10 + 0x20);
+            AppendXPositionTag_02041a28(buffer, maxTextWidth + 0x20);
         }
-        if (var13 == 3 && var9 == 0) {
-            AppendTextColorTag_02041e70(arg1, 15);
+        if (i == 3 && var9 == 0) {
+            AppendTextColorTag_02041e70(buffer, 15);
         }
     }
 }

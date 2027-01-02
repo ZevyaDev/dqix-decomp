@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int GetMessageWindow_020421a0();
-extern "C" void UpdateMessageWindowGraphics_020439b0(int window, int arg1);
+extern "C" void UpdateMessageWindowGraphics_020439b0(int window, int isSkippedWhenClosed);
 
 // USA: CopyTeleportTaskToVRAM_ov017_021adc44
 extern "C" ARM void CopyTeleportTaskToVRAM_ov017_021adc44(void*) {

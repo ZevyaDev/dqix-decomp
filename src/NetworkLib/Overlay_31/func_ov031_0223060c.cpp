@@ -3,7 +3,7 @@
 extern "C" void DisableScrollBarInput_ov031_0223521c(void);
 extern "C" void EnableScrollBarInput_ov031_02235204(void);
 extern "C" void FreeCursorSprites_ov031_022238cc(void);
-extern "C" int FastIntModulus(int arg0, int arg1);
+extern "C" int FastIntModulus(int numerator, int denominator);
 extern "C" void DrawConnectionSettingsRows_ov031_0222f9ec(void);
 extern "C" void PlaceConnectionSettingsRowSprites_ov031_02230120(void);
 extern "C" void SetScrollBarThumbOffset_ov031_022351f8(int thumbOffset);

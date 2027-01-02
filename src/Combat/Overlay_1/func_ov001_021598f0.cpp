@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" ARM int fix32_Divide(unsigned int arg0, unsigned int arg1);
+extern "C" ARM int fix32_Divide(unsigned int numerator, unsigned int denominator);
 
 struct Struct_ov001_021598f0 { char unknown_0_[0x10]; int radius_10_; int duration_14_; };
 struct Struct_ov001_021598f0_2 { char unknown_0_[0x68]; int unknown_68_; char unknown_6c_[0x90 - 0x6c]; int radius_90_; char unknown_94_[0x118 - 0x94]; int radiusStep_118_; };

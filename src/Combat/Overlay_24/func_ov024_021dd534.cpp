@@ -48,34 +48,34 @@ extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, GameObject* combatant, int amount, unsigned long long flags, int isCriticalHit);
 
 // USA: ApplyDazzleEffect_ov024_021dd534
-extern "C" ARM void* ApplyDazzleEffect_ov024_021dd534(struct Struct_ov024_021dd534_6* arg0, int arg1, int arg2, struct Struct_ov024_021dd534_2* arg3, int arg4, int arg5, unsigned char arg6) {
-    GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
-    if (!var0) return 0;
-    unsigned short var1 = 0;
+extern "C" ARM void* ApplyDazzleEffect_ov024_021dd534(struct Struct_ov024_021dd534_6* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021dd534_2* actionData, int amount, int arg5, unsigned char arg6) {
+    GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
+    if (!target) return 0;
+    unsigned short messageId = 0;
     unsigned long long var2 = 0;
-    int var3 = arg3->unknown_30_;
-    if (CanBeDazzled_02088840((unsigned char*)var0->currentStats_) && arg6) {
-        var1 = SelectDazzleMessage_ov024_021e9198(arg0, arg2, var3, 1);
-        if (var1 == 0) {
-            var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->unknown_20_.thirdMessageId_2_4_, arg3->resultMessageIds_24_.firstMessageId_0_0_);
+    int dazzleType = actionData->unknown_30_;
+    if (CanBeDazzled_02088840((unsigned char*)target->currentStats_) && arg6) {
+        messageId = SelectDazzleMessage_ov024_021e9198(actionRunner, targetIndex, dazzleType, 1);
+        if (messageId == 0) {
+            messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, actionData->unknown_20_.thirdMessageId_2_4_, actionData->resultMessageIds_24_.firstMessageId_0_0_);
         }
-        if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)arg0, ((struct Struct_ov024_021dd534_4*)var0->currentStats_)->unknown_14_, 0x40)) {
-            SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var2, 0x2b);
+        if (CanPlayStatusDamageAnimation_ov024_021eb4b0((int)actionRunner, ((struct Struct_ov024_021dd534_4*)target->currentStats_)->unknown_14_, 0x40)) {
+            SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &var2, 0x2b);
         }
-        SetDazzle_02088854((unsigned char*)var0->currentStats_);
-        ((struct Struct_ov024_021dd534_4*)var0->currentStats_)->statusFields_22_.dazzleType_0_6_ = (unsigned char)var3;
+        SetDazzle_02088854((unsigned char*)target->currentStats_);
+        ((struct Struct_ov024_021dd534_4*)target->currentStats_)->statusFields_22_.dazzleType_0_6_ = (unsigned char)dazzleType;
     } else {
-        var1 = SelectDazzleMessage_ov024_021e9198(arg0, arg2, var3, 0);
-        if (var1 == 0) {
-            var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
+        messageId = SelectDazzleMessage_ov024_021e9198(actionRunner, targetIndex, dazzleType, 0);
+        if (messageId == 0) {
+            messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, actionData->resultMessageIds_24_.secondMessageId_1_2_, actionData->resultMessageIds_24_.thirdMessageId_2_4_);
         }
-        arg0->isEffectApplied_75_ = 0;
+        actionRunner->isEffectApplied_75_ = 0;
     }
-    void* var4 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-    if (!var4) return 0;
-    ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var1);
-    AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var4, var1);
-    struct Struct_ov024_021dd534_5* var5 = (struct Struct_ov024_021dd534_5*)((char*)arg0->pTarget_c_ + 0x1c);
-    SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var4, var0, 0, var2, var5->isCriticalHit_0_7_ != 0);
-    return var4;
+    void* result = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+    if (!result) return 0;
+    ClearMessageOfAvoidedEffect_ov024_021e8bf0(actionRunner, actionRunner->pTarget_c_, &messageId);
+    AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, messageId);
+    struct Struct_ov024_021dd534_5* targetFlags = (struct Struct_ov024_021dd534_5*)((char*)actionRunner->pTarget_c_ + 0x1c);
+    SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_, result, target, 0, var2, targetFlags->isCriticalHit_0_7_ != 0);
+    return result;
 }

@@ -3,7 +3,7 @@
 
 struct GameResources;
 void SetSubBrightness(GameResources*, int, int);
-extern "C" int abs(int arg0);
+extern "C" int abs(int value);
 extern "C" int _s32_div_f(int a, int b);
 
 // USA: FadeOutSubScreen_02021428

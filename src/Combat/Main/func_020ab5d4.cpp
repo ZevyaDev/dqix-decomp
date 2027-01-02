@@ -18,7 +18,7 @@
 
 
 
-extern "C" int LoadSaveData_020aaf84(void* arg0, int arg1, int isQuickSave, int isCheckOnly);
+extern "C" int LoadSaveData_020aaf84(void* saveProgress, int arg1, int isQuickSave, int isCheckOnly);
 extern "C" void LoadPresetPattyMemberNames_020a93e0(char* partyData);
 extern "C" void* func_0205ec34(void);
 extern "C" int LoadStoryData_020a9a50(void* storyData, char* flagManager, int isPartialRestore);

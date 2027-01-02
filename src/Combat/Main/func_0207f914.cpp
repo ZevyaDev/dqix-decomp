@@ -25,11 +25,11 @@ struct Struct_0207f914 {
 };
 
 #if defined(jpn)
-extern "C" ARM void QueueMenuLayoutLoad_0207f914(struct Struct_0207f914* arg0, int arg1, int arg2) {
-    if (arg1 != 0 && arg2 != 0) {
-        arg0->pAllocator_14_ = arg1;
-        BackgroundLoader* var0 = BackgroundLoader::GetInstance();
-        arg0->loadTaskId_20_ = var0->QueueLoadFile((const char*)arg2, (SafeAllocator*)0);
+extern "C" ARM void QueueMenuLayoutLoad_0207f914(struct Struct_0207f914* menuLayout, int allocator, int path) {
+    if (allocator != 0 && path != 0) {
+        menuLayout->pAllocator_14_ = allocator;
+        BackgroundLoader* backgroundLoader = BackgroundLoader::GetInstance();
+        menuLayout->loadTaskId_20_ = backgroundLoader->QueueLoadFile((const char*)path, (SafeAllocator*)0);
     }
 }
 #else

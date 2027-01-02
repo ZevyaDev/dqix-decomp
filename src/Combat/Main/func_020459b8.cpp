@@ -18,60 +18,60 @@ extern const short gOutlinedGlyphXOffsets_020e7aa6[];
 extern const short gOutlinedGlyphYOffsets_020e7ab0[];
 
 extern "C" void SetGlyphEntry_020416e0(Struct_0204166c*, unsigned char, int, int, int, int, unsigned char);
-extern "C" void DrawGlyphToBuffer_02045864(int arg0, int arg1, FontGlyph_020420e8* arg2, unsigned char* arg3, int arg4, int arg5,
-                              unsigned char arg6, unsigned char arg7);
+extern "C" void DrawGlyphToBuffer_02045864(int x, int y, FontGlyph_020420e8* glyph, unsigned char* buffer, int bufferWidth, int bufferHeight,
+                              unsigned char color, unsigned char font);
 
 static inline unsigned int inline_020459b8(TextureVRAMArea_0203d028* arg0) {
     return (arg0->imageAllocation_50_ << 16) >> 13;
 }
 
 // USA: AddMessageGlyph_020459b8
-extern "C" ARM int AddMessageGlyph_020459b8(MessageWindow_02021b84* arg0, unsigned char arg1, FontGlyph_020420e8* arg2,
-                                 unsigned char arg3) {
-    if (arg2 == NULL) {
+extern "C" ARM int AddMessageGlyph_020459b8(MessageWindow_02021b84* window, unsigned char glyphIndex, FontGlyph_020420e8* glyph,
+                                 unsigned char font) {
+    if (glyph == NULL) {
         return 0;
     }
-    unsigned char* var0 = gMessageWindowBuffers_02107800.unknown_0_;
-    unsigned char* var1 = arg0->glyphSlotUseCounts_17b8_;
-    Struct_0204166c* var2 = arg0->glyphSlots_9b8_;
-    int var3 = arg0->func_02042a90(arg0->unknown_2cc_, 4);
-    if (var3 < 0) {
+    unsigned char* bitmapBuffers = gMessageWindowBuffers_02107800.unknown_0_;
+    unsigned char* glyphSlotUseCounts = window->glyphSlotUseCounts_17b8_;
+    Struct_0204166c* glyphSlots = window->glyphSlots_9b8_;
+    int bitmapIndex = window->func_02042a90(window->unknown_2cc_, 4);
+    if (bitmapIndex < 0) {
         return 0;
     }
-    for (int var4 = 0; var4 < 0x80; var4++) {
-        if (var1[var4] == 0) {
-            if (arg0->pTextureArena_1e28_ != NULL) {
-                unsigned char* var5 = var0 + (var3 << 7);
-                Struct_0204166c* var6 = &var2[var4];
-                bool var7 = false;
+    for (int i = 0; i < 0x80; i++) {
+        if (glyphSlotUseCounts[i] == 0) {
+            if (window->pTextureArena_1e28_ != NULL) {
+                unsigned char* textureData = bitmapBuffers + (bitmapIndex << 7);
+                Struct_0204166c* glyphEntry = &glyphSlots[i];
+                bool hasShadow = false;
                 bool var8 = false;
-                if (arg0->isDrawnOnBG_19cc_ == 0) {
-                    memset(var5, 0, 0x80);
-                    if (arg0->messageFlags_195b_ & 0x80) {
+                if (window->isDrawnOnBG_19cc_ == 0) {
+                    memset(textureData, 0, 0x80);
+                    if (window->messageFlags_195b_ & 0x80) {
                         var8 = true;
-                        for (unsigned char var9 = 0; var9 < 5; var9++) {
-                            DrawGlyphToBuffer_02045864(gOutlinedGlyphXOffsets_020e7aa6[var9], gOutlinedGlyphYOffsets_020e7ab0[var9], arg2, var5, 16, 16,
-                                          gOutlinedGlyphColors_020e7a8c[var9], arg3);
+                        for (unsigned char j = 0; j < 5; j++) {
+                            DrawGlyphToBuffer_02045864(gOutlinedGlyphXOffsets_020e7aa6[j], gOutlinedGlyphYOffsets_020e7ab0[j], glyph, textureData, 16, 16,
+                                          gOutlinedGlyphColors_020e7a8c[j], font);
                         }
-                    } else if (arg0->messageFlags_195b_ & 2) {
-                        var7 = true;
-                        DrawGlyphToBuffer_02045864(2, 2, arg2, var5, 16, 16, 1, arg3);
-                        DrawGlyphToBuffer_02045864(1, 1, arg2, var5, 16, 16, 0xf, arg3);
+                    } else if (window->messageFlags_195b_ & 2) {
+                        hasShadow = true;
+                        DrawGlyphToBuffer_02045864(2, 2, glyph, textureData, 16, 16, 1, font);
+                        DrawGlyphToBuffer_02045864(1, 1, glyph, textureData, 16, 16, 0xf, font);
                     } else {
-                        DrawGlyphToBuffer_02045864(1, 1, arg2, var5, 16, 16, 0xf, arg3);
+                        DrawGlyphToBuffer_02045864(1, 1, glyph, textureData, 16, 16, 0xf, font);
                     }
                 }
-                SetGlyphEntry_020416e0(var6, arg1, (int)arg2, (int)var5, var3,
-                                          (var4 << 7) + inline_020459b8(arg0->pTextureArena_1e28_), arg3);
+                SetGlyphEntry_020416e0(glyphEntry, glyphIndex, (int)glyph, (int)textureData, bitmapIndex,
+                                          (i << 7) + inline_020459b8(window->pTextureArena_1e28_), font);
                 if (var8) {
-                    var6->unknown_16_2_ = 1;
+                    glyphEntry->unknown_16_2_ = 1;
                 }
-                if (var7) {
-                    var6->unknown_16_1_ = 1;
+                if (hasShadow) {
+                    glyphEntry->unknown_16_1_ = 1;
                 }
             }
-            var1[var4] = 1;
-            return var4;
+            glyphSlotUseCounts[i] = 1;
+            return i;
         }
     }
     return 0;

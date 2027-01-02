@@ -42,7 +42,7 @@ extern "C" void* GetBattleUI_ov000_02160f08(void* battleScene);
 extern "C" void RestoreSubScreenFromBattleUI_ov000_02172850(void* battleUI);
 extern "C" float GetColorFadeLevel_020709ac(unsigned char* colorFade);
 extern "C" void StartColorFadeToClear_020708c8(Struct_020708c8* colorFade, unsigned int frames);
-extern "C" int abs(int arg0);
+extern "C" int abs(int value);
 void SetMainBrightness(GameResources* res, int level, int b);
 extern "C" int func_02046708(GlobalFlags_02012de8* globalFlags, unsigned int mask);
 struct GlobalFlags_02038598_4;

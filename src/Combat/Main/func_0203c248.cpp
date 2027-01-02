@@ -34,21 +34,21 @@ extern "C" void func_02042764(const unsigned char* arg0, char* arg1, int arg2);
 
 #if defined(jpn)
 // USA: GetSpriteTextString_0203c248
-extern "C" ARM void GetSpriteTextString_0203c248(const short* arg0, char* arg1) {
-    Struct_0203bdf4* var0 = gSpriteTextManager_02105244;
-    if (var0 == NULL) return;
-    Struct_0203bdf4_2* var1;
-    int var2 = 0;
-    var1 = var0->slots_4_;
+extern "C" ARM void GetSpriteTextString_0203c248(const short* spriteText, char* outText) {
+    Struct_0203bdf4* spriteTextManager = gSpriteTextManager_02105244;
+    if (spriteTextManager == NULL) return;
+    Struct_0203bdf4_2* slots;
+    int outLength = 0;
+    slots = spriteTextManager->slots_4_;
 
-    for (int var3 = 0; var3 < 10; ++var3) {
-        short var4 = arg0[var3];
-        if (var4 >= 0) {
-            Struct_0203bdf4_2* var5 = &var1[var4];
-            int var6 = func_020d2ff0(var5->unknown_4_);
-            memcpy(arg1 + var2, var5->unknown_4_, var6);
-            var2 += var6;
-            ++var3;
+    for (int i = 0; i < 10; ++i) {
+        short slotIndex = spriteText[i];
+        if (slotIndex >= 0) {
+            Struct_0203bdf4_2* slot = &slots[slotIndex];
+            int slotTextLength = func_020d2ff0(slot->unknown_4_);
+            memcpy(outText + outLength, slot->unknown_4_, slotTextLength);
+            outLength += slotTextLength;
+            ++i;
         }
     }
 }

@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 #include "GameState/GameState.h"
 
-extern "C" int LoadSaveData_020aaf84(void* arg0, int arg1, int isQuickSave, int isCheckOnly);
+extern "C" int LoadSaveData_020aaf84(void* saveProgress, int arg1, int isQuickSave, int isCheckOnly);
 struct Struct_02000c9c_11;
 extern "C" void ClearErrorScreenRequest_0201155c(struct Struct_02000c9c_11* gameState);
 extern "C" unsigned char GetMusicVolumeLevel_0209ca98(char* manager);

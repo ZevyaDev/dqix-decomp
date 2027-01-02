@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" int RunOneShotHandler_02003ddc(int handlerNumber);
-extern "C" void ExitProgram_0200159c(int arg0);
+extern "C" void ExitProgram_0200159c(int exitCode);
 
 extern char gExitState_020f2e60[];
 

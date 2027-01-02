@@ -42,7 +42,7 @@ extern "C" void StartLoadingIndicatorAlarm_020db228(void* indicator);
 extern "C" void InitMusicManager_0209c174(MusicManager_02000c9c_16* manager);
 extern "C" void OpenMusicArchive_0209c290(void* manager);
 extern "C" void InitSoundEffectManager_0205e88c(SoundEffectManager_02000c9c_17* manager);
-extern "C" void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet);
+extern "C" void LoadSoundEffectSet_0205ea20(void* soundEffectManager, int soundSet);
 extern "C" void CreateMessageWindow_020421c4(SafeAllocator* allocator);
 extern "C" void InitEventDoneFlagBases_02071688();
 extern "C" char* GetCharacterPalettes_02099cac();

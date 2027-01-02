@@ -22,35 +22,35 @@ extern "C" void AppendCenteredText_ov002_0215b8c8(struct TextBuffer_ov002_0215b8
                                                                         int font);
 
 // USA: BuildItemCommandWindowText_ov002_0215cd98
-extern "C" ARM void BuildItemCommandWindowText_ov002_0215cd98(unsigned char *arg0, char *arg1, int arg2) {
-    if (arg1 == NULL) return;
+extern "C" ARM void BuildItemCommandWindowText_ov002_0215cd98(unsigned char *menu, char *buffer, int arg2) {
+    if (buffer == NULL) return;
 
-    short var0   = 0x4b0;
-    int var1 = *(short *) (arg0 + RG(0x1bea, 0x1ab2));
+    short stringId   = 0x4b0;
+    int cursorIndex = *(short *) (menu + RG(0x1bea, 0x1ab2));
 
     if (arg2) {
-        AppendFrameTag_02041c08(arg1, var1, 8, 5, 5, 5);
+        AppendFrameTag_02041c08(buffer, cursorIndex, 8, 5, 5, 5);
     }
-    AppendCursorTag_02041ea4(arg1, var1);
+    AppendCursorTag_02041ea4(buffer, cursorIndex);
 
-    const char *var2 =
-        (const char *) ((int)((StringList*)((Struct_0201099c_3 *) (arg0 + RG(0x20, 0x8))))->GetString(var0++));
+    const char *title =
+        (const char *) ((int)((StringList*)((Struct_0201099c_3 *) (menu + RG(0x20, 0x8))))->GetString(stringId++));
 #if defined(jpn)
-    AppendTitleTag_02041fac(arg1, (int) var2, 0x10);
+    AppendTitleTag_02041fac(buffer, (int) title, 0x10);
 #else
-    char var3[0x80];
-    __clear(var3, 0x80);
-    struct TextBuffer_ov002_0215b8c8 var4;
-    var4.pBuffer_0_ = var3;
-    AppendCenteredText_ov002_0215b8c8(&var4, var2, 0);
-    AppendTitleTag_02041fac(arg1, (int) var3, 0x10);
+    char centeredTitle[0x80];
+    __clear(centeredTitle, 0x80);
+    struct TextBuffer_ov002_0215b8c8 textBuffer;
+    textBuffer.pBuffer_0_ = centeredTitle;
+    AppendCenteredText_ov002_0215b8c8(&textBuffer, title, 0);
+    AppendTitleTag_02041fac(buffer, (int) centeredTitle, 0x10);
 #endif
 
-    for (int var5 = 0; var5 < 4; var5++) {
-        int var6 = ((int)((StringList*)((Struct_0201099c_3 *) (arg0 + RG(0x20, 0x8))))->GetString(var0++));
-        AppendMenuEntry_02041b70(arg1, var5, (const char *) var6);
-        if (var5 != 3) {
-            AppendText_02042058(arg1, *(char **) (arg0 + RG(0x1bdc, 0x1aa4)));
+    for (int i = 0; i < 4; i++) {
+        int text = ((int)((StringList*)((Struct_0201099c_3 *) (menu + RG(0x20, 0x8))))->GetString(stringId++));
+        AppendMenuEntry_02041b70(buffer, i, (const char *) text);
+        if (i != 3) {
+            AppendText_02042058(buffer, *(char **) (menu + RG(0x1bdc, 0x1aa4)));
         }
     }
 }

@@ -15,8 +15,8 @@ struct Struct_ov001_02157570 {
 
 extern "C" void GetEventMotionPathPoint_ov001_02157570(struct Struct_ov001_02157570_2* motionPath, struct Struct_ov001_02157570* outPoint);
 
-extern "C" int Vector3fix_Distance(struct Struct_ov001_02157570* arg0, struct Struct_ov001_02157570* arg1);
-extern "C" int fix32_Divide(int arg0, int arg1);
+extern "C" int Vector3fix_Distance(struct Struct_ov001_02157570* a, struct Struct_ov001_02157570* b);
+extern "C" int fix32_Divide(int numerator, int denominator);
 extern "C" int AdvanceEventMotionPathOneFrame_ov001_021573c0(void* pathToAdvance);
 extern "C" void BuildEventMotionPath_ov001_02156c14(void* motionPath, void* points, int* segmentDurations, int pointCount, int distancePerFrame);
 

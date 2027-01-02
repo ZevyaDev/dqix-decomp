@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int FastIntDivide(int arg0, unsigned int arg1);
+extern "C" int FastIntDivide(int numerator, unsigned int denominator);
 extern "C" void FillTextLayer_ov031_0223ca40(void* textLayer, int color);
 extern "C" void MarkTextLayerForUpload_ov031_0223caec(void* textLayer);
 extern "C" void func_ov031_0222c45c(int, int);

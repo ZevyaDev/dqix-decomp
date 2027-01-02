@@ -246,9 +246,9 @@ extern "C" ARM void RankCandidateAction_ov024_021f9874(struct TacticAI_ov024_021
     if (tacticAI->pCandidate_648_->unknown_3_ != 0) scores[13] += 30.0f;
 
     if (scoredCategories.isDamageScored_2_ != 0) {
-        float* var36 = enemyDamage;
+        float* scoredEnemyDamage = enemyDamage;
         for (int i = 0; i < tacticAI->enemyCount_9c_; i++) {
-            float damage = var36[i];
+            float damage = scoredEnemyDamage[i];
             int enemyHP;
             if (damage <= 0.0f) continue;
             enemyHP = tacticAI->estimatedEnemyHP_c4_[i];

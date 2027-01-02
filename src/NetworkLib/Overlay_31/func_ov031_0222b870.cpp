@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int FastIntDivide(int arg0, unsigned int arg1);
+extern "C" int FastIntDivide(int numerator, unsigned int denominator);
 extern "C" void CreateScrollBar_ov031_022350bc(int thumbSizeIndex, int trackHeight, int x, int y, int thumbOffset);
 
 struct Struct_ov031_0222b870 {

@@ -2,7 +2,7 @@
 #include "GameState/GameState.h"
 
 // USA: IsPartyMemberInBattle_ov002_02154b94
-extern "C" ARM int IsPartyMemberInBattle_ov002_02154b94(void* arg0, int memberIndex) {
+extern "C" ARM int IsPartyMemberInBattle_ov002_02154b94(void* actionContext, int memberIndex) {
     GameObject* member = GetPartyMemberBaseByIndex_0200ff1c(GameState::GetInstance(), memberIndex);
     if (!member) {
         return 0;

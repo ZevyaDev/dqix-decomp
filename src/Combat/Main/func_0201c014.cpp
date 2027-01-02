@@ -17,8 +17,8 @@ enum { Enum_0201c014_84 = 0x54, Enum_0201c014_108 = 0x6c, Enum_0201c014_244 = 0x
 #endif
 
 extern "C" void __cxa_vec_ctor(void* arg0, int arg1, int arg2, void* arg3, void* arg4);
-extern "C" void* _ZN7Model3DC1Ev(void* arg0);
-extern "C" void* _ZN7Model3DD1Ev(void* arg0);
+extern "C" void* _ZN7Model3DC1Ev(void* model);
+extern "C" void* _ZN7Model3DD1Ev(void* model);
 extern "C" void* DestroySPRSprite_0201c108(void* element);
 extern "C" void* ConstructSPRSprite_0201c0e8(void* element);
 

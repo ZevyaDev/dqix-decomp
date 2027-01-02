@@ -43,7 +43,7 @@ extern "C" void SetTextWindowBuffers_0204c7a8(struct TextWindow_0204c7a8* window
 struct TextWindow_0207f7f0_2;
 struct Struct_0207f914;
 #if defined(jpn)
-extern "C" void QueueMenuLayoutLoad_0207f914(struct Struct_0207f914* arg0, int arg1, int arg2);
+extern "C" void QueueMenuLayoutLoad_0207f914(struct Struct_0207f914* menuLayout, int allocator, int path);
 #else
 extern "C" void QueueMenuLayoutLoad_0207f914(struct Struct_0207f914* menuLayout, int allocator, int archivePath, int fileNamePrefix);
 #endif

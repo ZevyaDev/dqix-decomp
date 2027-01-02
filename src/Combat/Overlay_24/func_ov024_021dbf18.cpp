@@ -26,38 +26,38 @@ extern "C" void AddActionResultMessage_ov000_0215a88c(void* battle, void* result
 extern "C" void SetActionResultFromCombatant_ov000_0215cd44(void* battle, void* result, void* combatant, int amount, unsigned long long flags, int isCriticalHit);
 
 // USA: ApplyWakeUpEffect_ov024_021dbf18
-extern "C" ARM void* ApplyWakeUpEffect_ov024_021dbf18(struct Struct_ov024_021dbf18_4* arg0, int arg1, int arg2, struct Struct_ov024_021dbf18_5* arg3, int arg4, int arg5, unsigned char arg6) {
-	GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
-	if (!var0) return 0;
-	int var1 = 0;
+extern "C" ARM void* ApplyWakeUpEffect_ov024_021dbf18(struct Struct_ov024_021dbf18_4* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021dbf18_5* actionData, int amount, int arg5, unsigned char arg6) {
+	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
+	if (!target) return 0;
+	int messageId = 0;
 	int var2 = 0;
 	unsigned long long var3 = 0;
 	if (arg6) {
-		var3 = ApplyActionAddedEffect_ov024_021e4b14(arg0, arg1, arg2, arg3, 1);
-		if (IsAsleep_020882f8((unsigned char*)var0->currentStats_)) {
-			var1 = 0x40;
-			ClearSleep_02088390(var0->currentStats_);
+		var3 = ApplyActionAddedEffect_ov024_021e4b14(actionRunner, actorIndex, targetIndex, actionData, 1);
+		if (IsAsleep_020882f8((unsigned char*)target->currentStats_)) {
+			messageId = 0x40;
+			ClearSleep_02088390(target->currentStats_);
 			if (var3 == 0) {
-				SetActionResultFlag_ov000_02159eac(arg0->pBattle_10_, &var3, 0x10);
+				SetActionResultFlag_ov000_02159eac(actionRunner->pBattle_10_, &var3, 0x10);
 			}
-			((struct Struct_ov024_021dbf18_6*)var0->currentStats_)->unknown_3b_0_ = 1;
+			((struct Struct_ov024_021dbf18_6*)target->currentStats_)->unknown_3b_0_ = 1;
 			var2 = 1;
-			arg0->successCount_14_++;
+			actionRunner->successCount_14_++;
 		}
 	}
-	if (IsActionResultFlagSet_ov000_02159f18(arg0->pBattle_10_, var3, 0x19)) {
+	if (IsActionResultFlagSet_ov000_02159f18(actionRunner->pBattle_10_, var3, 0x19)) {
 		if (!var2) {
-			arg0->successCount_14_++;
+			actionRunner->successCount_14_++;
 			var2 = 1;
 		}
-		var1 = 0x173;
+		messageId = 0x173;
 	}
 	if (!var2) {
-		var1 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
+		messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, actionData->resultMessageIds_24_.secondMessageId_1_2_, actionData->resultMessageIds_24_.thirdMessageId_2_4_);
 	}
-	void* var4 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-	if (!var4) return 0;
-	AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var4, var1);
-	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var4, var0, 0, var3, arg0->pTarget_c_->unknown_1c_.unknown_0_7_ != 0);
-	return var4;
+	void* result = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+	if (!result) return 0;
+	AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, messageId);
+	SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_, result, target, 0, var3, actionRunner->pTarget_c_->unknown_1c_.unknown_0_7_ != 0);
+	return result;
 }

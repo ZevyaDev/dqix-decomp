@@ -46,79 +46,79 @@ struct Struct_ov002_0215b458_3 {
 };
 
 // JPN: SortBagItems_ov002_0215b458
-extern "C" ARM void SortBagItems_ov002_0215b458(char *arg0, int arg1) {
-    GameState *var0;
-    int var2;
-    char *var1;
-    struct Struct_ov002_0215b458_3 *var4;
-    int var5;
-    void *var10;
-    void *var11;
-    short *var3;
-    void *var9;
-    signed char *var6;
-    struct Struct_ov002_0215b458_2 *var7;
-    var0 = GameState::GetInstance();
-    var4 = (struct Struct_ov002_0215b458_3 *) GetParty_02010828(var0);
-    var2 = GetInventoryItemByID(arg0, *(short *) (arg0 + 0x1a00 + 0xb0), *(signed char *) (arg0 + 0x1a00 + 0xe8));
-    var3 = var4->pItemIds_0_;
-    var6 = var4->pCounts_4_;
-    var5 = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c *) var4);
-    if (var5 == 0) return;
+extern "C" ARM void SortBagItems_ov002_0215b458(char *menu, int arg1) {
+    GameState *gameState;
+    int selectedItemId;
+    char *sortListBase;
+    struct Struct_ov002_0215b458_3 *bag;
+    int usedSlotCount;
+    void *savedItemIds;
+    void *savedItemCounts;
+    short *itemIds;
+    void *allocationBuffer;
+    signed char *itemCounts;
+    struct Struct_ov002_0215b458_2 *entry;
+    gameState = GameState::GetInstance();
+    bag = (struct Struct_ov002_0215b458_3 *) GetParty_02010828(gameState);
+    selectedItemId = GetInventoryItemByID(menu, *(short *) (menu + 0x1a00 + 0xb0), *(signed char *) (menu + 0x1a00 + 0xe8));
+    itemIds = bag->pItemIds_0_;
+    itemCounts = bag->pCounts_4_;
+    usedSlotCount = CountUsedBagSlots_020a0b8c((struct ItemBag_020a0b8c *) bag);
+    if (usedSlotCount == 0) return;
 
-    ((SafeAllocator *) (arg0 + 0x3b4 + 0x400))->Reset();
-    var9 = ((SafeAllocator *) (arg0 + 0x3b4 + 0x400))->Allocate(0x4bc0);
-    SafeAllocator var8;
-    var8.ResetAllocatorPointer();
-    var8.CreateTypeA(var9, 0x4bc0);
-    var1 = arg0 + 0x368;
-    ClearItemSortList_ov023_021e1318(var1 + 0x400);
-    func_ov023_021e1850(var1 + 0x400, &var8, data_ov002_0216d5b6, var3, var5);
-    ResetItemSortOrder_ov023_021e1518(var1 + 0x400);
-    FillItemSortListEntryData_ov023_021e1474((struct Struct_ov002_0215b2c8 *) (var1 + 0x400), (struct ItemTable_0201099c_10 *) (arg0 + 0x750));
-    if (*(unsigned char *) (arg0 + 0x2000 + 0x2bd) == 2) {
-        SortItemListByName_ov023_021e1870(var1 + 0x400, (void *) 1, -1, -1, 0);
-        *(unsigned char *) (arg0 + 0x2000 + 0x2bd) = 1;
+    ((SafeAllocator *) (menu + 0x3b4 + 0x400))->Reset();
+    allocationBuffer = ((SafeAllocator *) (menu + 0x3b4 + 0x400))->Allocate(0x4bc0);
+    SafeAllocator sortAllocator;
+    sortAllocator.ResetAllocatorPointer();
+    sortAllocator.CreateTypeA(allocationBuffer, 0x4bc0);
+    sortListBase = menu + 0x368;
+    ClearItemSortList_ov023_021e1318(sortListBase + 0x400);
+    func_ov023_021e1850(sortListBase + 0x400, &sortAllocator, data_ov002_0216d5b6, itemIds, usedSlotCount);
+    ResetItemSortOrder_ov023_021e1518(sortListBase + 0x400);
+    FillItemSortListEntryData_ov023_021e1474((struct Struct_ov002_0215b2c8 *) (sortListBase + 0x400), (struct ItemTable_0201099c_10 *) (menu + 0x750));
+    if (*(unsigned char *) (menu + 0x2000 + 0x2bd) == 2) {
+        SortItemListByName_ov023_021e1870(sortListBase + 0x400, (void *) 1, -1, -1, 0);
+        *(unsigned char *) (menu + 0x2000 + 0x2bd) = 1;
     } else {
-        SortItemListByType_ov023_021e1814(var1 + 0x400, (void *) 1, -1, -1, 0);
-        *(unsigned char *) (arg0 + 0x2000 + 0x2bd) = 2;
+        SortItemListByType_ov023_021e1814(sortListBase + 0x400, (void *) 1, -1, -1, 0);
+        *(unsigned char *) (menu + 0x2000 + 0x2bd) = 2;
     }
-    var10 = var8.Allocate(0x140);
-    var11 = var8.Allocate(0xa0);
-    memset(var10, 0, 0x140);
-    memset(var11, 0, 0xa0);
-    memcpy(var10, var3, var5 * 2);
-    memcpy(var11, var6, var5);
-    ClearItemBagSlots_020a0bcc((struct Struct_020a0bcc *) var4);
+    savedItemIds = sortAllocator.Allocate(0x140);
+    savedItemCounts = sortAllocator.Allocate(0xa0);
+    memset(savedItemIds, 0, 0x140);
+    memset(savedItemCounts, 0, 0xa0);
+    memcpy(savedItemIds, itemIds, usedSlotCount * 2);
+    memcpy(savedItemCounts, itemCounts, usedSlotCount);
+    ClearItemBagSlots_020a0bcc((struct Struct_020a0bcc *) bag);
 
-    for (var7 = *(struct Struct_ov002_0215b458_2 **) (var1 + 0x400); var7 != NULL; var7 = var7->pNext_0_) {
-        struct Struct_ov002_0215b458 *var12 = var7->pItemData_4_;
-        if (var12 == NULL) continue;
-        short var13 = var12->itemId_18_;
-        for (short var14 = 0; var14 < var5; var14++) {
-            if (var13 == ((short *) var10)[var14]) {
-                AddItemToBag_020a095c((struct ItemBag_0207cf30_4 *) var4, var13, ((signed char *) var11)[var14]);
+    for (entry = *(struct Struct_ov002_0215b458_2 **) (sortListBase + 0x400); entry != NULL; entry = entry->pNext_0_) {
+        struct Struct_ov002_0215b458 *item = entry->pItemData_4_;
+        if (item == NULL) continue;
+        short itemId = item->itemId_18_;
+        for (short i = 0; i < usedSlotCount; i++) {
+            if (itemId == ((short *) savedItemIds)[i]) {
+                AddItemToBag_020a095c((struct ItemBag_0207cf30_4 *) bag, itemId, ((signed char *) savedItemCounts)[i]);
                 break;
             }
         }
     }
-    ClearItemSortList_ov023_021e1330(var1 + 0x400);
-    if (var8.GetSignedAllocator() != NULL) {
-        var8.Destroy();
+    ClearItemSortList_ov023_021e1330(sortListBase + 0x400);
+    if (sortAllocator.GetSignedAllocator() != NULL) {
+        sortAllocator.Destroy();
     }
-    ((SafeAllocator *) (arg0 + 0x3b4 + 0x400))->Free(var9);
+    ((SafeAllocator *) (menu + 0x3b4 + 0x400))->Free(allocationBuffer);
 
-    if (var2 >= 0 && arg1) {
-        int var15 = FindBagItemSlot_020a0af4((struct Struct_020a095c *) var4, var2);
-        if (var15 >= 0) {
-            *(short *) (arg0 + 0x1a00 + 0xb0) = var15;
-            SetCursorIndex_0205d7a0(arg0 + 0xe20, var15);
-            struct Struct_ov002_0215b458_4 *var16 = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c *) (arg0 + 0xe20), 5);
-            if (var16 != NULL) {
-                var16->flags_c5_ &= ~2;
+    if (selectedItemId >= 0 && arg1) {
+        int slot = FindBagItemSlot_020a0af4((struct Struct_020a095c *) bag, selectedItemId);
+        if (slot >= 0) {
+            *(short *) (menu + 0x1a00 + 0xb0) = slot;
+            SetCursorIndex_0205d7a0(menu + 0xe20, slot);
+            struct Struct_ov002_0215b458_4 *textWindow = FindTextWindow_0205d81c((struct TextWindowManager_0205d81c *) (menu + 0xe20), 5);
+            if (textWindow != NULL) {
+                textWindow->flags_c5_ &= ~2;
             }
         }
     }
-    RebuildMenuWindowText_ov002_0215b9a4(arg0, 5, 0);
+    RebuildMenuWindowText_ov002_0215b9a4(menu, 5, 0);
 }
 #endif

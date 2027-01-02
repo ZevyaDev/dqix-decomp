@@ -27,7 +27,7 @@ extern "C" ARM int AddElapsedPlayTime_020ac4f8(int isMultiplayerTimeIncluded) {
     unsigned char minutes;
     unsigned char seconds;
     unsigned long long timestamp;
-    PlayTimes_02061c04_2* var6;
+    PlayTimes_02061c04_2* playTimes;
 
     gameState = GameState::GetInstance();
     GetBattleRecords_020ac4c0(&records);
@@ -35,16 +35,16 @@ extern "C" ARM int AddElapsedPlayTime_020ac4f8(int isMultiplayerTimeIncluded) {
     hours = 0;
     minutes = 0;
     seconds = 0;
-    var6 = &records.playTimes_68_;
+    playTimes = &records.playTimes_68_;
     GetElapsedPlayTime_020103f0((struct GameState_020103f0*)gameState, &hours, &minutes, &seconds);
 
     AddPlayTimeHours_020ac614(&records.playTimes_0_.playTime_0_, hours);
     AddPlayTimeMinutes_020ac644(&records.playTimes_0_.playTime_0_, minutes);
     AddPlayTimeSeconds_020ac6b8(&records.playTimes_0_.playTime_0_, seconds);
 
-    AddPlayTimeHours_020ac614(&var6->playTime_0_, hours);
-    AddPlayTimeMinutes_020ac644(&var6->playTime_0_, minutes);
-    AddPlayTimeSeconds_020ac6b8(&var6->playTime_0_, seconds);
+    AddPlayTimeHours_020ac614(&playTimes->playTime_0_, hours);
+    AddPlayTimeMinutes_020ac644(&playTimes->playTime_0_, minutes);
+    AddPlayTimeSeconds_020ac6b8(&playTimes->playTime_0_, seconds);
 
     timestamp = GetCurrentTimestamp();
     gameState->mainTimestamp_ = timestamp;
@@ -58,9 +58,9 @@ extern "C" ARM int AddElapsedPlayTime_020ac4f8(int isMultiplayerTimeIncluded) {
         AddPlayTimeMinutes_020ac644(multiplayerTime, minutes);
         AddPlayTimeSeconds_020ac6b8(multiplayerTime, seconds);
 
-        AddPlayTimeHours_020ac614(&var6->multiplayerTime_4_, hours);
-        AddPlayTimeMinutes_020ac644(&var6->multiplayerTime_4_, minutes);
-        AddPlayTimeSeconds_020ac6b8(&var6->multiplayerTime_4_, seconds);
+        AddPlayTimeHours_020ac614(&playTimes->multiplayerTime_4_, hours);
+        AddPlayTimeMinutes_020ac644(&playTimes->multiplayerTime_4_, minutes);
+        AddPlayTimeSeconds_020ac6b8(&playTimes->multiplayerTime_4_, seconds);
 
         timestamp = GetCurrentTimestamp();
         gameState->altTimestamp_ = timestamp;

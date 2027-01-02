@@ -11,7 +11,7 @@ struct Struct_020449a4 {
     char unknown_19b9_[2];
     unsigned char unknown_19bb_;
 };
-extern "C" int StringStartsWithIgnoreCase_020d85dc(const char* arg0, const char* arg1);
+extern "C" int StringStartsWithIgnoreCase_020d85dc(const char* string, const char* prefix);
 extern "C" int ParseDecimal_02005a94(const char* string);
 extern "C" void SetMessageWindowRect_02042b98(Struct_020449a4*, int, int, int, int);
 extern char gMessageWindowRectTag_020f00a9[];

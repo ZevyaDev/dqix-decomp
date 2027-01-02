@@ -18,7 +18,7 @@ extern "C" void PickLoadingSlimeColor_020de0ec(struct Struct_020de0ec* slime);
 struct Struct_020ddea0_2;
 extern "C" void AnimateLoadingSlime_020ddfb4(struct Struct_020ddea0_2* slime);
 
-extern "C" int fix32_Divide(unsigned int arg0, unsigned int arg1);
+extern "C" int fix32_Divide(unsigned int numerator, unsigned int denominator);
 
 extern "C" void* func_0203bd08(void);
 extern "C" void* func_0203be4c(void* arg0);

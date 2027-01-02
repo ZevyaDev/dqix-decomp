@@ -2,10 +2,10 @@
 
 extern "C" void DisableScrollBarInput_ov031_0223521c(void);
 extern "C" void FreeCursorSprites_ov031_022238cc(void);
-extern "C" int FastIntModulus(int arg0, int arg1);
+extern "C" int FastIntModulus(int numerator, int denominator);
 extern "C" void PlaceAccessPointListIcons_ov031_0222c660(void);
 extern "C" void DrawAccessPointList_ov031_0222c3b4(void);
-extern "C" int FastIntDivide(int arg0, unsigned int arg1);
+extern "C" int FastIntDivide(int numerator, unsigned int denominator);
 extern "C" void SetScrollBarThumbOffset_ov031_022351f8(int thumbOffset);
 extern "C" void EnableScrollBarInput_ov031_02235204(void);
 extern "C" void ShowAccessPointListCursor_ov031_0222c8cc(void);

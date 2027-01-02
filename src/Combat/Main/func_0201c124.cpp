@@ -26,7 +26,7 @@ extern "C" void func_02094d00(Struct_020134e0_2* arg0);
 extern "C" void ResetGrottoEntrance_0208f7ec(Struct_0201c014* grottoEntrance);
 extern "C" void func_020984ac(void* arg0);
 extern "C" void DestroySPRSprite_0201c108(void* element);
-extern "C" void* _ZN7Model3DD1Ev(void* arg0);
+extern "C" void* _ZN7Model3DD1Ev(void* model);
 
 extern "C" void DestroyArrayElements_0200ef44(void* elements, int elementCount, int elementSize, void* destructor);
 

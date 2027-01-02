@@ -57,134 +57,134 @@ extern "C" char gXYPositionTagPrefix_ov002_0216d280[];
 extern "C" char gDecimalFormat_ov002_0216d285[];
 
 // USA: BuildTargetStatWindowText_ov002_0215d214
-extern "C" ARM void BuildTargetStatWindowText_ov002_0215d214(char *arg0, char *arg1, int arg2) {
-    char var0[4];
-    Struct_ov002_0215d214_3 var1;
-    char var2[0x200];
-    if (arg1 == NULL) return;
-    GameState *var3              = GameState::GetInstance();
-    *(short *) (arg0 + 0x1c26) = -1;
-    unsigned char *var4         = (unsigned char *) (arg0 + 0x68 + 0x1c00);
-    short var5                    = *(short *) (arg0 + 0x1bfa);
-    if (var5 >= 0 && var5 < 0x20) {
-        *(short *) (arg0 + 0x1c26) = (*(Struct_ov002_0215d214 **) (arg0 + var5 * 4 + 0x24a0))->actionId_4_0_;
+extern "C" ARM void BuildTargetStatWindowText_ov002_0215d214(char *menu, char *buffer, int arg2) {
+    char positionDigits[4];
+    Struct_ov002_0215d214_3 noun;
+    char statText[0x200];
+    if (buffer == NULL) return;
+    GameState *gameState              = GameState::GetInstance();
+    *(short *) (menu + 0x1c26) = -1;
+    unsigned char *memberList         = (unsigned char *) (menu + 0x68 + 0x1c00);
+    short actionCursorIndex                    = *(short *) (menu + 0x1bfa);
+    if (actionCursorIndex >= 0 && actionCursorIndex < 0x20) {
+        *(short *) (menu + 0x1c26) = (*(Struct_ov002_0215d214 **) (menu + actionCursorIndex * 4 + 0x24a0))->actionId_4_0_;
     }
-    if (*(short *) (arg0 + 0x1c26) < 0) {
-        if (*(unsigned char *) (arg0 + 0x1c84) == 7) {
-            var4 = (unsigned char *) (arg0 + 0x6e + 0x1c00);
+    if (*(short *) (menu + 0x1c26) < 0) {
+        if (*(unsigned char *) (menu + 0x1c84) == 7) {
+            memberList = (unsigned char *) (menu + 0x6e + 0x1c00);
         }
     }
-    int var6 = var4[*(short *) (arg0 + 0x1bec)];
-    char *var7 = (char *) GetPartyMemberBaseByIndex_0200ff1c(var3, var6);
-    if (var7 == 0) return;
-    Struct_ov002_0215d214_2 *var8 = (Struct_ov002_0215d214_2 *) func_02053c6c((unsigned char *) var7);
-    if (var8 == 0) return;
-    char *var9 = 0;
-    if (*(short *) (arg0 + 0x1c26) < 0) {
-        var9 = FindItemData_020dedd0((struct ItemTable_0201099c_10 *) (arg0 + 0x3ec + 0x400),
-                                                              *(short *) (arg0 + 0x1c22));
-        if (var9 == 0) return;
+    int memberIndex = memberList[*(short *) (menu + 0x1bec)];
+    char *member = (char *) GetPartyMemberBaseByIndex_0200ff1c(gameState, memberIndex);
+    if (member == 0) return;
+    Struct_ov002_0215d214_2 *memberData = (Struct_ov002_0215d214_2 *) func_02053c6c((unsigned char *) member);
+    if (memberData == 0) return;
+    char *itemData = 0;
+    if (*(short *) (menu + 0x1c26) < 0) {
+        itemData = FindItemData_020dedd0((struct ItemTable_0201099c_10 *) (menu + 0x3ec + 0x400),
+                                                              *(short *) (menu + 0x1c22));
+        if (itemData == 0) return;
     }
-    char *var10 = GetMessageWindow_020421a0();
-    ClearMessageParams_02046380(var10);
-    InitPartyMemberNoun_020e4bf4(&var1, var6);
-    *(void **) var10 = &var1;
-    int var11;
-    char *var12 = *(char **) (var7 + 0x130);
-    char *var13 = *(char **) (var7 + 0x134);
-    int var14    = *(unsigned short *) (var12 + 4);
-    int var15    = *(unsigned short *) (var13 + 0x30);
-    var11        = 0x4ba;
-    int var16   = 1;
-    if (var9 != 0) {
-        switch (*(short *) (var9 + 0x18)) {
+    char *messageWindow = GetMessageWindow_020421a0();
+    ClearMessageParams_02046380(messageWindow);
+    InitPartyMemberNoun_020e4bf4(&noun, memberIndex);
+    *(void **) messageWindow = &noun;
+    int stringId;
+    char *status = *(char **) (member + 0x130);
+    char *baseStats = *(char **) (member + 0x134);
+    int shownValue    = *(unsigned short *) (status + 4);
+    int shownMaxValue    = *(unsigned short *) (baseStats + 0x30);
+    stringId        = 0x4ba;
+    int isStatusTextSkipped   = 1;
+    if (itemData != 0) {
+        switch (*(short *) (itemData + 0x18)) {
             case 0x55ff:
             case 0x5600:
-            case 0x5601: var16 = 0;
+            case 0x5601: isStatusTextSkipped = 0;
             case 0x561e:
-                var15 = *(unsigned short *) (var13 + 0x32);
-                var14 = *(unsigned short *) (var12 + 6);
-                var11 = 0x4bb;
+                shownMaxValue = *(unsigned short *) (baseStats + 0x32);
+                shownValue = *(unsigned short *) (status + 6);
+                stringId = 0x4bb;
                 break;
             case 0x561f:
-                var14 = var8->strength_0_0_;
-                var11 = 0x1103;
+                shownValue = memberData->strength_0_0_;
+                stringId = 0x1103;
                 break;
             case 0x5622:
-                var14 = var8->resilience_2_4_;
-                var11 = 0x1104;
+                shownValue = memberData->resilience_2_4_;
+                stringId = 0x1104;
                 break;
             case 0x5621:
-                var14 = var8->agility_1_2_;
-                var11 = 0x1105;
+                shownValue = memberData->agility_1_2_;
+                stringId = 0x1105;
                 break;
             case 0x5619:
-                var14 = var8->charm_5_2_;
-                var11 = 0x1106;
+                shownValue = memberData->charm_5_2_;
+                stringId = 0x1106;
                 break;
             case 0x5620:
-                var14 = var8->deftness_4_0_;
-                var11 = 0x1107;
+                shownValue = memberData->deftness_4_0_;
+                stringId = 0x1107;
                 break;
             case 0x5623:
-                var14 = var8->magicalMight_8_0_;
-                var11 = 0x1108;
+                shownValue = memberData->magicalMight_8_0_;
+                stringId = 0x1108;
                 break;
             case 0x5624:
-                var14 = var8->magicalMending_6_4_;
-                var11 = 0x1109;
+                shownValue = memberData->magicalMending_6_4_;
+                stringId = 0x1109;
                 break;
             case 0x5625:
-                var14 = *(unsigned short *) ((char *) var8 + 0x564);
-                var11 = 0x110a;
+                shownValue = *(unsigned short *) ((char *) memberData + 0x564);
+                stringId = 0x110a;
                 break;
             case 0x561d: break;
-            default: var16 = 0; break;
+            default: isStatusTextSkipped = 0; break;
         }
-    } else if (*(short *) (arg0 + 0x1c26) >= 0) {
-        var16 = 0;
+    } else if (*(short *) (menu + 0x1c26) >= 0) {
+        isStatusTextSkipped = 0;
     }
-    int var17    = GetPartyMemberTextColor_ov002_02159774(arg0, var6, 1, 1, 1);
-    int var18  = 0xf;
-    int var19 = 0;
-    if (!var16) {
-        int var20 = -1;
-        int var21    = **(int **) (var7 + 0x130);
+    int color    = GetPartyMemberTextColor_ov002_02159774(menu, memberIndex, 1, 1, 1);
+    int statusColor  = 0xf;
+    int textX = 0;
+    if (!isStatusTextSkipped) {
+        int conditionIndex = -1;
+        int var21    = **(int **) (member + 0x130);
         if (var21 & 1) {
-            var20 = 2;
-            var11   = 0x110d;
-            var18   = 9;
+            conditionIndex = 2;
+            stringId   = 0x110d;
+            statusColor   = 9;
         } else if (var21 & 2) {
-            var20 = 0;
-            var11   = 0x110b;
-            var18   = 0xc;
+            conditionIndex = 0;
+            stringId   = 0x110b;
+            statusColor   = 0xc;
         } else if (var21 & 4) {
-            var11   = 0x110c;
-            var18   = var17;
-            var20 = 1;
+            stringId   = 0x110c;
+            statusColor   = color;
+            conditionIndex = 1;
         }
-        if (var20 >= 0) {
-            int var22 = func_0200fb08((Struct_02000c9c_8 *) GameState::GetInstance());
-            for (int var23 = 0; var23 < 5; var23++) {
-                if (var22 == gTargetStatusTextXPositions_ov002_0216cac4[var23 * 7]) {
-                    var19 = (data_ov002_0216cac5 + var23 * 7 + var1.gender_b_0_)[var20 * 2];
+        if (conditionIndex >= 0) {
+            int language = func_0200fb08((Struct_02000c9c_8 *) GameState::GetInstance());
+            for (int i = 0; i < 5; i++) {
+                if (language == gTargetStatusTextXPositions_ov002_0216cac4[i * 7]) {
+                    textX = (data_ov002_0216cac5 + i * 7 + noun.gender_b_0_)[conditionIndex * 2];
                     break;
                 }
             }
         }
     }
-    if (var17 == 3) {
-        var18 = 3;
+    if (color == 3) {
+        statusColor = 3;
     }
-    sprintf(var2, ((char*)((StringList*)((struct Struct_0201099c_3 *) (arg0 + 0x20)))->GetString(var11)), var18, var17);
-    if (var19 != 0) {
-        char *var24 = strstr(var2, gXYPositionTagPrefix_ov002_0216d280);
-        if (var24 != 0) {
-            sprintf(var0, gDecimalFormat_ov002_0216d285, var19);
-            memcpy(var24 + 4, var0, 2);
+    sprintf(statText, ((char*)((StringList*)((struct Struct_0201099c_3 *) (menu + 0x20)))->GetString(stringId)), statusColor, color);
+    if (textX != 0) {
+        char *positionTag = strstr(statText, gXYPositionTagPrefix_ov002_0216d280);
+        if (positionTag != 0) {
+            sprintf(positionDigits, gDecimalFormat_ov002_0216d285, textX);
+            memcpy(positionTag + 4, positionDigits, 2);
         }
     }
-    SetMessageNumber_020465c0((MessageWindow_020465c0 *) var10, 0, var14);
-    SetMessageNumber_020465c0((MessageWindow_020465c0 *) var10, 1, var15);
-    func_02046608(var10, 10, var2, arg1, 0x100, 0, 0);
+    SetMessageNumber_020465c0((MessageWindow_020465c0 *) messageWindow, 0, shownValue);
+    SetMessageNumber_020465c0((MessageWindow_020465c0 *) messageWindow, 1, shownMaxValue);
+    func_02046608(messageWindow, 10, statText, buffer, 0x100, 0, 0);
 }

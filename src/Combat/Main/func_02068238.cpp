@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int ParseFirstNumber_02068200(signed char* arg0);
+extern "C" int ParseFirstNumber_02068200(signed char* text);
 extern "C" int GetNumberTextWidthForFont_02042658(void* font, int number);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 

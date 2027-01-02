@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int FastIntDivide(int arg0, unsigned int arg1);
+extern "C" int FastIntDivide(int numerator, unsigned int denominator);
 extern "C" void SetWifiSetupSoundEffectVolume_ov031_0223689c(int volume);
 extern "C" void func_ov031_022368bc(int arg0, int arg1);
 

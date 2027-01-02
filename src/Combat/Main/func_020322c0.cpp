@@ -15,8 +15,8 @@ struct Struct_020322c0_2 {
 
 short fix32cos(int x);
 short fix32sin(int x);
-extern "C" void Vector3fix_Normalize(struct Struct_ov009_0218aa28* arg0, struct Struct_ov009_0218aa28* arg1);
-extern "C" int Vector3fix_InnerProduct(struct Struct_ov009_0218aa28* arg0, struct Struct_ov009_0218aa28* arg1);
+extern "C" void Vector3fix_Normalize(struct Struct_ov009_0218aa28* in, struct Struct_ov009_0218aa28* out);
+extern "C" int Vector3fix_InnerProduct(struct Struct_ov009_0218aa28* a, struct Struct_ov009_0218aa28* b);
 
 struct Struct_020322c0 {
     char unknown_0_[0x24];

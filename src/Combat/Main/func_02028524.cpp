@@ -28,7 +28,7 @@ struct Struct_02028524_3 {
 
 struct Struct_02028524_5;
 extern "C" void CopyNodeGraphNodePosition_0202861c(Struct_02028524_5*, Struct_02028524_5*);
-extern "C" int abs(int arg0);
+extern "C" int abs(int value);
 
 // USA: FindNearestNodeGraphNodeIndexByAxisSum_02028524
 extern "C" ARM int FindNearestNodeGraphNodeIndexByAxisSum_02028524(struct Struct_02028524_3* graph, struct Struct_02028524* position) {

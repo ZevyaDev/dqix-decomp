@@ -33,7 +33,7 @@ struct Struct_ov031_02290d40_2 {
 extern Struct_ov031_02290d40_2 gInput_ov031_02290d40;
 
 extern "C" void StorePosition_ov031_0223cb10(unsigned short x, unsigned short y, Struct_ov031_0223d1b8* position);
-extern "C" int FastIntModulus(int arg0, int arg1);
+extern "C" int FastIntModulus(int numerator, int denominator);
 
 // USA: func_ov031_0223d1b8
 extern "C" ARM void func_ov031_0223d1b8(void) {

@@ -6,12 +6,12 @@ static inline BaseCombatStats* inline_02069120(GameObject* arg0) {
 }
 
 // USA: ApplyLeaderTag_02069158
-extern "C" ARM void ApplyLeaderTag_02069158(void* arg0, int* arg1) {
-    GameState* var0 = GameState::GetInstance();
-    GameObject* var1 = var0->GetUnknownGameObject();
-    if (var1 == NULL) {
+extern "C" ARM void ApplyLeaderTag_02069158(void* tag, int* dst) {
+    GameState* gameState = GameState::GetInstance();
+    GameObject* currentLeader = gameState->GetUnknownGameObject();
+    if (currentLeader == NULL) {
         return;
     }
-    BaseCombatStats* var2 = inline_02069120(var1);
-    *arg1 += sprintf((char*)(*arg1), (const char*)var2);
+    BaseCombatStats* baseStats = inline_02069120(currentLeader);
+    *dst += sprintf((char*)(*dst), (const char*)baseStats);
 }

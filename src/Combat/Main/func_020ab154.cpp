@@ -6,7 +6,7 @@ struct Struct_020ab154 {
 };
 
 // JPN: GetMonsterBattleDataOverrideCount_020a93d0
-extern "C" ARM unsigned int GetMonsterBattleDataOverrideCount_020a93d0(struct Struct_020ab154* arg0) {
-    return arg0->unknown_0_0_;
+extern "C" ARM unsigned int GetMonsterBattleDataOverrideCount_020a93d0(struct Struct_020ab154* overrides) {
+    return overrides->unknown_0_0_;
 }
 #endif

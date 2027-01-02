@@ -15,14 +15,14 @@ extern "C" void QueueMessageWaitTime_020457e8(struct Struct_0204483c_2* messageW
 struct Struct_02069834 { void* pOutput_0_; };
 
 // USA: ApplyTimeTag_02069834
-extern "C" ARM int ApplyTimeTag_02069834(Struct_02069834* arg0, int arg1) {
-    int var0;
-    unsigned short var1;
-    void* var2;
-    ParseTagNumbers_020696bc(arg1, &var0, 1);
-    QueueMessageWaitTime_020457e8((struct Struct_0204483c_2*)GetMessageWindow_020421a0(), var0);
-    var2 = arg0->pOutput_0_;
-    var1 = 0xff1a;
-    memcpy(var2, &var1, 2);
+extern "C" ARM int ApplyTimeTag_02069834(Struct_02069834* outputPosition, int text) {
+    int waitTime;
+    unsigned short timeCode;
+    void* output;
+    ParseTagNumbers_020696bc(text, &waitTime, 1);
+    QueueMessageWaitTime_020457e8((struct Struct_0204483c_2*)GetMessageWindow_020421a0(), waitTime);
+    output = outputPosition->pOutput_0_;
+    timeCode = 0xff1a;
+    memcpy(output, &timeCode, 2);
     return 2;
 }

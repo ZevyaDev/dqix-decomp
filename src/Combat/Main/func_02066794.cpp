@@ -611,7 +611,7 @@ extern "C" int GetProtagonistObjectIndex_020100a8(GameState* gameState);
 extern "C" int func_020474b4(Struct_020698d8* arg0, int arg1);
 extern "C" void func_020de968(int arg0, char* arg1);
 extern "C" const char* ApplyMessageStartTags_0206a3c0(Struct_0206a3c0_2* arg0, const char* arg1);
-extern "C" int StringStartsWithIgnoreCase_020d85dc(const char* arg0, const char* arg1);
+extern "C" int StringStartsWithIgnoreCase_020d85dc(const char* string, const char* prefix);
 extern "C" double func_020055d4(const char* arg0);
 extern "C" void func_020436dc(Struct_02069ecc* arg0, int arg1, int arg2);
 extern "C" void GetOwnPartyMemberObjectIndices_02010834(GameState* gameState, int protagonistObjectIndex, int* outMemberObjectIndices, int* outMemberCount);
@@ -629,7 +629,7 @@ extern "C" void ReleaseMessageTextGlyph_0206b198(struct Struct_0204500c_4* windo
 
 extern "C" int GetControlCodeParamCount_02044420(void* arg0, void* arg1);
 extern "C" void ClearGlyphEntry_020416c0(Struct_0204166c*);
-extern "C" void WrapMessageText_0206b974(void* arg0, int arg1, void* arg2, void* arg3, int arg4, int arg5, int arg6, unsigned char arg7);
+extern "C" void WrapMessageText_0206b974(void* window, int isTextCodeCounted, void* text, void* outText, int wrapWidth, int margin, int isLineBreakCodeInserted, unsigned char font);
 extern "C" int func_0206cc50(Struct_0206cc50* arg0, unsigned short* arg1);
 extern "C" int IsLineEndCode_02067ad8(int window, void* text);
 
@@ -1989,14 +1989,14 @@ extern "C" ARM void ConvertMessageTextUntilNewGlyph_02067b28(Struct_02067b28* wi
                 window->usedGlyphSlotCount_9b4_ = (window->usedGlyphSlotCount_9b4_ + 1) & 0x7f;
                 break;
             }
-            unsigned short var10 = foundSlot;
+            unsigned short slotIndex = foundSlot;
             if (!window->isSpeakerNameConverted_19c2_) {
-                window->speakerNameGlyphCodes_1882_[window->speakerNameGlyphCodeCount_1942_] = var10;
+                window->speakerNameGlyphCodes_1882_[window->speakerNameGlyphCodeCount_1942_] = slotIndex;
                 ++window->speakerNameGlyphCodeCount_1942_;
                 window->speakerNameGlyphCodeCount_1942_ &= 0xf;
             }
-            *var3 = var10;
-            if (window->glyphSlotUseCounts_17b8_[var10] < 255) ++window->glyphSlotUseCounts_17b8_[var10];
+            *var3 = slotIndex;
+            if (window->glyphSlotUseCounts_17b8_[slotIndex] < 255) ++window->glyphSlotUseCounts_17b8_[slotIndex];
         } else {
             if (!window->isSpeakerNameConverted_19c2_) {
                 window->speakerNameGlyphCodes_1882_[window->speakerNameGlyphCodeCount_1942_] = 0xff19;

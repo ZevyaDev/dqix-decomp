@@ -10,10 +10,10 @@ extern "C" ARM void EvaluateFourceAction_ov024_021fc6dc(void* tacticAI) {
     short fourceType = *(short*)((char*)(*(int**)((char*)tacticAI + 0x64c)) + 0x30);
     if (fourceType <= 0) return;
     if (fourceType > 5) return;
-    int* var1 = (int*)((char*)tacticAI + fourceType * 4);
-    int lowestSusceptibility = *(int*)((char*)var1 + 0x154);
+    int* susceptibilityBase = (int*)((char*)tacticAI + fourceType * 4);
+    int lowestSusceptibility = *(int*)((char*)susceptibilityBase + 0x154);
     if (lowestSusceptibility < 0x5a) return;
-    int highestSusceptibility = *(int*)((char*)var1 + 0x13c);
+    int highestSusceptibility = *(int*)((char*)susceptibilityBase + 0x13c);
     if (highestSusceptibility < 0x7d) return;
     *(int*)((char*)tacticAI + 0x16c) = highestSusceptibility;
     EvaluatePartyStatusAction_ov024_021fd954(tacticAI, 13);

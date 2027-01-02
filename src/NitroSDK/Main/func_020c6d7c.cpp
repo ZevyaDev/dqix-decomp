@@ -30,18 +30,18 @@ ARM void InitializeGamecardBusOwnership()
         return;
     }
 
-    GamecardBusLock* var0 = (GamecardBusLock*)0x027ffff0;
+    GamecardBusLock* ndsLock = (GamecardBusLock*)0x027ffff0;
     isInitialized = true;
-    var0->atomic = 0;
+    ndsLock->atomic = 0;
 
-    WeakLockGamecardBusLock(126, var0, NULL);
+    WeakLockGamecardBusLock(126, ndsLock, NULL);
 
-    if (var0->unknown_6)
+    if (ndsLock->unknown_6)
     {
         do
         {
             WaitByLoop(0x400);
-        } while (var0->unknown_6);
+        } while (ndsLock->unknown_6);
     }
 
     ((unsigned int*)0x027fffb0)[0] = 0xffffffff;
@@ -51,6 +51,6 @@ ARM void InitializeGamecardBusOwnership()
     *(volatile unsigned short*)0x04000204 |= (1 << 11);
     *(volatile unsigned short*)0x04000204 |= (1 << 7);
 
-    WeakUnlockGamecardBusLock(126, var0, NULL);
-    WeakLockGamecardBusLock(127, var0, NULL);
+    WeakUnlockGamecardBusLock(126, ndsLock, NULL);
+    WeakLockGamecardBusLock(127, ndsLock, NULL);
 }

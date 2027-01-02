@@ -17,43 +17,43 @@ struct Struct_02045864 {
 extern Struct_02045864* gLoadedFontBitmaps_02107834[];
 
 // USA: DrawGlyphToBuffer_02045864
-extern "C" ARM void DrawGlyphToBuffer_02045864(int arg0, int arg1, Struct_02045864_2* arg2, unsigned char* arg3, int arg4, int arg5,
-                                  unsigned char arg6, unsigned char arg7) {
-    if (arg2 == NULL || arg3 == NULL) {
+extern "C" ARM void DrawGlyphToBuffer_02045864(int x, int y, Struct_02045864_2* glyph, unsigned char* buffer, int bufferWidth, int bufferHeight,
+                                  unsigned char color, unsigned char font) {
+    if (glyph == NULL || buffer == NULL) {
         return;
     }
-    int var0 = arg2->bitmapX_6_;
-    Struct_02045864* var1 = gLoadedFontBitmaps_02107834[arg7];
-    unsigned char var2 = arg6 << 4;
-    unsigned char var3 = arg6 & 0x0f;
-    int var4 = var1->bitmapWidth_4_ >> 3;
-    signed char var5 = 7 - (var0 & 7);
-    int var6 = arg4 >> 1;
-    for (int var7 = 0; var7 < 12; var7++) {
-        signed char var8 = var5;
-        unsigned char* var9 = var1->pBitmap_c_ + var4 * var7 + (var0 >> 3);
-        int var10 = arg1 + var7;
-        int var11 = var6 * var10;
-        if (var10 < 0 || arg5 <= var10) {
+    int bitmapX = glyph->bitmapX_6_;
+    Struct_02045864* fontBitmap = gLoadedFontBitmaps_02107834[font];
+    unsigned char highNibbleColor = color << 4;
+    unsigned char lowNibbleColor = color & 0x0f;
+    int bitmapBytesPerRow = fontBitmap->bitmapWidth_4_ >> 3;
+    signed char firstBit = 7 - (bitmapX & 7);
+    int bufferBytesPerRow = bufferWidth >> 1;
+    for (int i = 0; i < 12; i++) {
+        signed char bit = firstBit;
+        unsigned char* bitmapByte = fontBitmap->pBitmap_c_ + bitmapBytesPerRow * i + (bitmapX >> 3);
+        int bufferY = y + i;
+        int rowOffset = bufferBytesPerRow * bufferY;
+        if (bufferY < 0 || bufferHeight <= bufferY) {
             continue;
         }
-        for (int var12 = 0; var12 < arg2->width_4_; var12++) {
-            int var13 = arg0 + var12;
-            if (var13 < 0 || arg4 <= var13) {
+        for (int j = 0; j < glyph->width_4_; j++) {
+            int bufferX = x + j;
+            if (bufferX < 0 || bufferWidth <= bufferX) {
                 continue;
             }
-            if (*var9 & (1 << var8)) {
-                if (var13 & 1) {
-                    (arg3 + var11)[var13 >> 1] &= 0x0f;
-                    (arg3 + var11)[var13 >> 1] |= var2;
+            if (*bitmapByte & (1 << bit)) {
+                if (bufferX & 1) {
+                    (buffer + rowOffset)[bufferX >> 1] &= 0x0f;
+                    (buffer + rowOffset)[bufferX >> 1] |= highNibbleColor;
                 } else {
-                    (arg3 + var11)[var13 >> 1] &= 0xf0;
-                    (arg3 + var11)[var13 >> 1] |= var3;
+                    (buffer + rowOffset)[bufferX >> 1] &= 0xf0;
+                    (buffer + rowOffset)[bufferX >> 1] |= lowNibbleColor;
                 }
             }
-            if (--var8 < 0) {
-                var8 = 7;
-                var9++;
+            if (--bit < 0) {
+                bit = 7;
+                bitmapByte++;
             }
         }
     }

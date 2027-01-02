@@ -64,7 +64,7 @@ extern "C" void SetTextWindowArray_0205cf78(TextWindowManager_0205cf78* windowMa
 extern "C" char* GetMessageWindow_020421a0();
 extern "C" int AppendPositionTag_02041a90(char* buffer, int x, int y);
 extern "C" int AppendText_02042058(char* buffer, const char* text);
-extern "C" int AppendTextCenteredInWidth_02042084(char* buffer, char* text, int availableWidth, int arg3);
+extern "C" int AppendTextCenteredInWidth_02042084(char* buffer, char* text, int availableWidth, int fontOrCharacterWidth);
 extern "C" void DrawTextWindows_0205d228(TextWindowManager_0205d228* windowManager);
 extern "C" void FlushTextWindowManagerBGScreenData_0205d274(TextWindowManager_0205d274* windowManager);
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(TextWindowManager_0205d2bc* windowManager);
@@ -117,7 +117,7 @@ extern "C" void LayoutChoiceList_0205cc50(void* choiceList);
 #endif
 extern "C" void SetMenuCursorIndex_0205bb04(void* cursor, int index);
 extern "C" void UpdateMessageWindowSpriteLoad_02043368(char* window);
-extern "C" void UpdateMessageWindowGraphics_020439b0(char* window, int arg1);
+extern "C" void UpdateMessageWindowGraphics_020439b0(char* window, int isSkippedWhenClosed);
 extern "C" char* func_0203bd08(void);
 extern "C" void ResetMatrixStacks_020c5414(void);
 extern "C" void UpdateSound_020bbd9c(void);

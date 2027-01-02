@@ -5,7 +5,7 @@
 
 extern "C" void __clear(void* arg0, int arg1);
 extern "C" void ResetBattleCamera_ov000_0216d370(void* camera, int resetRoll, int resetFieldOfView, int resetTurns);
-extern "C" void Vector3fix_Add(const Vector3fix* arg0, const Vector3fix* arg1, Vector3fix* arg2);
+extern "C" void Vector3fix_Add(const Vector3fix* a, const Vector3fix* b, Vector3fix* out);
 
 struct Struct_ov000_0216e250 {
     int unknown_0_, unknown_4_, unknown_8_;

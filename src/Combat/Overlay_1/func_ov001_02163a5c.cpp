@@ -7,7 +7,7 @@ extern "C" void ResetAndCloseSoundEffectArchive_0205e92c(void* manager);
 extern "C" void ResetAndCloseMusicArchive_0209c278(void* manager);
 extern "C" int func_0209c2b8(void* arg0);
 extern "C" int OpenMusicArchive_0209c290(void* manager);
-extern "C" void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet);
+extern "C" void LoadSoundEffectSet_0205ea20(void* soundEffectManager, int soundSet);
 
 // USA: func_ov001_02163a5c
 extern "C" ARM int func_ov001_02163a5c(void* arg0) {

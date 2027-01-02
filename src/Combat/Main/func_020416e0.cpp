@@ -34,21 +34,21 @@ struct Struct_0204166c {
     int unknown_18_;
 };
 
-extern "C" void ClearGlyphEntry_0204166c(struct Struct_0204166c* arg0);
+extern "C" void ClearGlyphEntry_0204166c(struct Struct_0204166c* glyphEntry);
 
 // USA: SetGlyphEntry_020416e0
-extern "C" ARM void SetGlyphEntry_020416e0(struct Struct_0204166c* arg0, unsigned char arg1, int arg2, int arg3, int arg4, int arg5, unsigned char arg6) {
-    if (arg3 == 0) return;
-    ClearGlyphEntry_0204166c(arg0);
-    arg0->glyphIndex_17_ = arg1;
-    arg0->unknown_18_ = arg2;
-    arg0->bitmapIndex_8_ = arg4;
-    arg0->pTextureData_0_ = arg3;
-    arg0->textureVRAMOffset_4_ = arg5;
-    arg0->isUploadPending_16_0_ = 1;
-    arg0->unknown_16_1_ = 0;
-    arg0->unknown_16_2_ = 0;
-    arg0->unknown_16_3_ = arg6;
+extern "C" ARM void SetGlyphEntry_020416e0(struct Struct_0204166c* glyphEntry, unsigned char glyphIndex, int glyph, int textureData, int bitmapIndex, int textureVRAMOffset, unsigned char font) {
+    if (textureData == 0) return;
+    ClearGlyphEntry_0204166c(glyphEntry);
+    glyphEntry->glyphIndex_17_ = glyphIndex;
+    glyphEntry->unknown_18_ = glyph;
+    glyphEntry->bitmapIndex_8_ = bitmapIndex;
+    glyphEntry->pTextureData_0_ = textureData;
+    glyphEntry->textureVRAMOffset_4_ = textureVRAMOffset;
+    glyphEntry->isUploadPending_16_0_ = 1;
+    glyphEntry->unknown_16_1_ = 0;
+    glyphEntry->unknown_16_2_ = 0;
+    glyphEntry->unknown_16_3_ = font;
 }
 
 #endif

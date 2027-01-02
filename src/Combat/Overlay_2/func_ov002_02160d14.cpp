@@ -45,63 +45,63 @@ extern "C" char data_ov002_0216da1c[];
 extern "C" Struct_ov002_0216d088 data_ov002_0216d088;
 
 // JPN: BuildTacticsMemberStatsWindowText_ov002_0215fcc0
-extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(Struct_ov002_02160d14 *arg0, char *arg1) {
-    if (arg1 == NULL) return;
-    GameObject *var2;
-    GameState *var13 = GameState::GetInstance();
-    short var0 = 0x10fe;
-    short var1 = 0x1112;
-    var2 = var13->GetPartyMemberByIndex(arg0->unknown_1ae8_);
-    if (var2 == NULL) return;
-    const char *var3;
+extern "C" ARM void BuildTacticsMemberStatsWindowText_ov002_0215fcc0(Struct_ov002_02160d14 *menu, char *buffer) {
+    if (buffer == NULL) return;
+    GameObject *member;
+    GameState *gameState = GameState::GetInstance();
+    short labelStringId = 0x10fe;
+    short valueStringId = 0x1112;
+    member = gameState->GetPartyMemberByIndex(menu->unknown_1ae8_);
+    if (member == NULL) return;
+    const char *vocationName;
     switch (GetHaloObject_ov017_021bdbcc(GetGameResources())) {
     default:
-        var3 = ((StringList*)(arg0->unknown_8_))->GetString(0x898);
+        vocationName = ((StringList*)(menu->unknown_8_))->GetString(0x898);
         break;
     case 0: {
-        Struct_ov002_02160d14_2 *var4 = ((Struct_ov002_02160d14_3 *) var2)->unknown_144_;
-        var3 = ((StringList*)(arg0->unknown_8_))->GetString((short) (var4->unknown_8b8_ + 0x898));
+        Struct_ov002_02160d14_2 *memberData = ((Struct_ov002_02160d14_3 *) member)->unknown_144_;
+        vocationName = ((StringList*)(menu->unknown_8_))->GetString((short) (memberData->unknown_8b8_ + 0x898));
         break;
     }
     }
-    int var5 = strlen(var2->baseStats_->unk) + 6;
-    if (func_ov002_02160fd8(var2)) var5++;
-    if (GetLevel_0202053c(var2) >= 10) var5++;
-    int var15 = 50 - (int) (10.0f * ((float) var5 / 4.0f));
-    if (func_ov002_02160fd8(var2)) {
-        short var16 = func_ov002_02160fd8(var2) + 0x8fc;
-        const char *var6 = ((StringList*)(arg0->unknown_8_))->GetString(var16);
-        char *var14 = var2->baseStats_->unk;
-        sprintf(arg1, data_ov002_0216d94c, var15, var14, var3, var6, GetLevel_0202053c(var2));
+    int headerLength = strlen(member->baseStats_->unk) + 6;
+    if (func_ov002_02160fd8(member)) headerLength++;
+    if (GetLevel_0202053c(member) >= 10) headerLength++;
+    int headerX = 50 - (int) (10.0f * ((float) headerLength / 4.0f));
+    if (func_ov002_02160fd8(member)) {
+        short revocationStringId = func_ov002_02160fd8(member) + 0x8fc;
+        const char *revocationText = ((StringList*)(menu->unknown_8_))->GetString(revocationStringId);
+        char *name = member->baseStats_->unk;
+        sprintf(buffer, data_ov002_0216d94c, headerX, name, vocationName, revocationText, GetLevel_0202053c(member));
     } else {
-        char *var14 = var2->baseStats_->unk;
-        sprintf(arg1, data_ov002_0216d9be, var15, var14, var3, GetLevel_0202053c(var2));
+        char *name = member->baseStats_->unk;
+        sprintf(buffer, data_ov002_0216d9be, headerX, name, vocationName, GetLevel_0202053c(member));
     }
-    AppendTitleTag_02041fac(arg1, data_ov002_0216da1c, 0x10);
-    void *var7 = GetMessageWindow_020421a0();
-    ClearMessageParams_02046380(var7);
-    Struct_ov002_0216d088 var8 = data_ov002_0216d088;
-    Struct_020200c0 *var9 = var2->unknown_ac_.unknown_84_;
-    int var10[7] = {
-        var9->unknown_4_,
-        var2->baseStats_->primaryStats.maxHP,
-        var9->unknown_6_,
-        var2->baseStats_->primaryStats.maxMP,
-        var2->baseStats_->primaryStats.attack,
-        var2->baseStats_->primaryStats.defense,
-        var2->baseStats_->primaryStats.agility,
+    AppendTitleTag_02041fac(buffer, data_ov002_0216da1c, 0x10);
+    void *messageWindow = GetMessageWindow_020421a0();
+    ClearMessageParams_02046380(messageWindow);
+    Struct_ov002_0216d088 valueXPositions = data_ov002_0216d088;
+    Struct_020200c0 *status = member->unknown_ac_.unknown_84_;
+    int statValues[7] = {
+        status->unknown_4_,
+        member->baseStats_->primaryStats.maxHP,
+        status->unknown_6_,
+        member->baseStats_->primaryStats.maxMP,
+        member->baseStats_->primaryStats.attack,
+        member->baseStats_->primaryStats.defense,
+        member->baseStats_->primaryStats.agility,
     };
-    for (int var11 = 0; var11 < 7; var11++) {
-        SetMessageNumberAlignment_020465d8(var7, var11, 1);
-        SetMessageNumberWidth_020465f0(var7, var11, 3);
-        SetMessageNumber_020465c0(var7, var11, var10[var11]);
+    for (int i = 0; i < 7; i++) {
+        SetMessageNumberAlignment_020465d8(messageWindow, i, 1);
+        SetMessageNumberWidth_020465f0(messageWindow, i, 3);
+        SetMessageNumber_020465c0(messageWindow, i, statValues[i]);
     }
-    for (int var12 = 0; var12 < 5; var12++) {
-        AppendText_02042058(arg1, ((StringList*)(arg0->unknown_8_))->GetString(var0++));
-        AppendXPositionTag_02041a28(arg1, var8.unknown_0_[var12]);
-        AppendText_02042058(arg1, ((StringList*)(arg0->unknown_8_))->GetString(var1++));
-        if (var12 != 4) {
-            AppendText_02042058(arg1, arg0->unknown_1aa4_);
+    for (int i = 0; i < 5; i++) {
+        AppendText_02042058(buffer, ((StringList*)(menu->unknown_8_))->GetString(labelStringId++));
+        AppendXPositionTag_02041a28(buffer, valueXPositions.unknown_0_[i]);
+        AppendText_02042058(buffer, ((StringList*)(menu->unknown_8_))->GetString(valueStringId++));
+        if (i != 4) {
+            AppendText_02042058(buffer, menu->unknown_1aa4_);
         }
     }
 }

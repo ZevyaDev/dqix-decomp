@@ -210,7 +210,7 @@ extern "C" GameObject* GetPlayerByIndex_0200fee0(GameState* gameState, int index
 extern "C" void CopyJoinRequestOfPlayer_ov017_02195494(void* gameResources, int joiningPlayerIndex, int destination);
 extern "C" int IsMemberObjectAbsentOnAllConsoles_0202bd68(struct LocalWireless_0202b2f0* wireless, int memberObjectIndex);
 extern "C" void SetPattyPavoMenuJoinAccepted_ov003_02167240(void* pattyMenu);
-extern "C" int abs(int arg0);
+extern "C" int abs(int value);
 extern "C" void ResetPlayerJoinTask_ov017_021af59c(void* task);
 extern "C" void PrependToQueue_020469f8(struct Queue_020469f8* queue, struct QueueNode_020469f8_2* node);
 extern "C" int IsLocalWirelessPlayerJoined_0202c1c0(struct LocalWireless_0202b2f0* wireless, int protagonistObjectIndex);
@@ -219,7 +219,7 @@ extern "C" int IsTypeInQueue_02046b60(struct Queue_02038598_5* queue, int type);
 extern "C" void* GetOwnLocalWirelessPlayerRecord_0202c19c(void* wireless);
 extern "C" int GetPartyMemberFieldAbsence_02053ed0(void* member);
 extern "C" int IsInPitfall_0203402c(struct Struct_0203402c* gameObject);
-extern "C" int fix32_Divide(int arg0, int arg1);
+extern "C" int fix32_Divide(int numerator, int denominator);
 extern "C" int GetQueueHeadType_02046b24(struct QueueNode_02015438** queue);
 extern "C" unsigned short GetConnectedConsoleMask_0202bc8c(struct LocalWireless_0202b2f0* wireless);
 extern "C" int IsEventTaskActive_ov017_021bd3a4(struct Struct_ov017_0218e674* eventTask);

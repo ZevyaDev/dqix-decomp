@@ -31,7 +31,7 @@ extern "C" int PollWirelessLock_ov002_0215b7d0(char* menu);
 extern "C" int IsPartyMemberReachable_020dc920(int memberIndex, int isWirelessStatusChecked, int isPairedZoneAllowed, int isBenediction);
 extern "C" void func_ov002_0215b814(char *arg0);
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char *menu);
-extern "C" void OpenTargetListWindow_ov002_0215ce94(char *arg0);
+extern "C" void OpenTargetListWindow_ov002_0215ce94(char *menu);
 extern "C" void ReturnToPreviousMenuWindow_ov002_02156e90(char *menu);
 extern "C" void RebuildMenuWindowText_ov002_0215b9a4(char *menu, unsigned char windowId, int hasCursorMark);
 extern "C" int RequestActionWirelessLock_ov002_0215b720(char *menu, int actionId);

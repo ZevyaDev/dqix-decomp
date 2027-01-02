@@ -7,12 +7,12 @@ struct Struct_020c2eb8 {
 };
 
 // USA: func_020c2eb8
-extern "C" ARM int Vector3fix_Length(int* arg0) {
-    struct Struct_020c2eb8* var0 = (struct Struct_020c2eb8*)0x40002b0;
-    long long var1 = (long long)arg0[0] * arg0[0];
-    var1 = (long long)arg0[1] * arg0[1] + var1 + (long long)arg0[2] * arg0[2];
-    var0->squareRootControl_0_ = 1;
-    var0->squareRootInput_8_ = var1 << 2;
-    while (var0->squareRootControl_0_ & 0x8000) {}
+extern "C" ARM int Vector3fix_Length(int* vec) {
+    struct Struct_020c2eb8* squareRootRegisters = (struct Struct_020c2eb8*)0x40002b0;
+    long long lengthSquared = (long long)vec[0] * vec[0];
+    lengthSquared = (long long)vec[1] * vec[1] + lengthSquared + (long long)vec[2] * vec[2];
+    squareRootRegisters->squareRootControl_0_ = 1;
+    squareRootRegisters->squareRootInput_8_ = lengthSquared << 2;
+    while (squareRootRegisters->squareRootControl_0_ & 0x8000) {}
     return (*(volatile int*)0x40002b4 + 1) >> 1;
 }

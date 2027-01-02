@@ -5,7 +5,7 @@
 
 extern "C" int GetMessageWindow_020421a0(void);
 extern "C" void DrawMessageGlyphs_0204359c(void* window, int glyphCount);
-extern "C" void UpdateMessageWindowGraphics_020439b0(void* window, int arg1);
+extern "C" void UpdateMessageWindowGraphics_020439b0(void* window, int isSkippedWhenClosed);
 struct TextWindowManager_0205d2bc;
 extern "C" void CopyTextWindowManagerBGScreenDataToVRAM_0205d2bc(struct TextWindowManager_0205d2bc*);
 

@@ -5,7 +5,7 @@ extern "C" void RunExitHandlersAndFinishProgramExit_020015e8(int arg0);
 extern int gExitState_020f2e60;
 
 // USA: ExitProgram_0200159c
-extern "C" ARM void ExitProgram_0200159c(int arg0) {
+extern "C" ARM void ExitProgram_0200159c(int exitCode) {
     if (*(int*)((char*)&gExitState_020f2e60 + 0xc) == 0) {
         RunGlobalDestructors_0200edf4();
         void (*exitHook)(void) = *(void (**)(void))((char*)&gExitState_020f2e60 + 0x4);
@@ -14,5 +14,5 @@ extern "C" ARM void ExitProgram_0200159c(int arg0) {
             *(void (**)(void))((char*)&gExitState_020f2e60 + 0x4) = 0;
         }
     }
-    RunExitHandlersAndFinishProgramExit_020015e8(arg0);
+    RunExitHandlersAndFinishProgramExit_020015e8(exitCode);
 }

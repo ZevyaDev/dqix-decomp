@@ -69,7 +69,7 @@ extern "C" void BuildCanvasRectsFromMetatile_0205b890(struct Struct_020200c0_3* 
 extern "C" void InitCanvas_0205b20c(struct Canvas_020200c0_4* canvas);
 extern "C" void SetCanvasCharacterData_0205b220(void* canvas, int characterData);
 extern "C" void SetCanvasRects_0205b228(void* canvas, int rects, unsigned char rectCount);
-extern "C" void DrawCanvasText_0205b234(struct Canvas_020200c0_4* canvas, short x, short y, const char* text, int arg4, int arg5);
+extern "C" void DrawCanvasText_0205b234(struct Canvas_020200c0_4* canvas, short x, short y, const char* text, int colorOrFontSize, int fontOrColor);
 extern "C" int GetHaloObject_ov017_021bdbcc(GameResources* gameResources);
 extern "C" unsigned short GetLevel_0202053c(void* gameObject);
 extern "C" void WaitForVBlank_020c9820(void);

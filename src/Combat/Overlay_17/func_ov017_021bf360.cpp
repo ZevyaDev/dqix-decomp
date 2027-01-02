@@ -3,7 +3,7 @@
 
 extern "C" int GetMessageWindow_020421a0();
 extern "C" void DrawMessageGlyphs_0204359c(void* window, int glyphCount);
-extern "C" void UpdateMessageWindowGraphics_020439b0(void* window, int arg1);
+extern "C" void UpdateMessageWindowGraphics_020439b0(void* window, int isSkippedWhenClosed);
 
 // USA: CopyStopFollowingTreasureMapTaskToVRAM_ov017_021bf360
 extern "C" ARM void CopyStopFollowingTreasureMapTaskToVRAM_ov017_021bf360(void*) {

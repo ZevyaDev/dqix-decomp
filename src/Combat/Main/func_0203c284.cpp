@@ -51,19 +51,19 @@ extern Struct_0203bdf4* gSpriteTextManager_02105244;
 extern "C" int func_020d2ff0(const char* string);
 
 extern "C" ARM int GetSpriteTextWidth_0203c284(const Struct_0203c1c8* spriteText) {
-    Struct_0203bdf4* var0 = gSpriteTextManager_02105244;
-    if (var0 == NULL) return 0;
-    Struct_0203bdf4_2* var1;
+    Struct_0203bdf4* spriteTextManager = gSpriteTextManager_02105244;
+    if (spriteTextManager == NULL) return 0;
+    Struct_0203bdf4_2* slots;
     int var2 = 0;
-    var1 = var0->slots_4_;
-    for (int var3 = 0; var3 < 10; ++var3) {
-        short var4 = spriteText->unknown_0_[var3];
-        if (var4 >= 0) ++var2;
-        int var5 = func_020d2ff0(var1[var4].unknown_4_);
-        switch (var5) {
-            case 2: ++var3; break;
-            case 4: ++var3; ++var2; break;
-            case 6: ++var3; var2 += 2; break;
+    slots = spriteTextManager->slots_4_;
+    for (int i = 0; i < 10; ++i) {
+        short slotIndex = spriteText->unknown_0_[i];
+        if (slotIndex >= 0) ++var2;
+        int slotTextLength = func_020d2ff0(slots[slotIndex].unknown_4_);
+        switch (slotTextLength) {
+            case 2: ++i; break;
+            case 4: ++i; ++var2; break;
+            case 6: ++i; var2 += 2; break;
         }
     }
     return var2 * spriteText->unknown_20_;

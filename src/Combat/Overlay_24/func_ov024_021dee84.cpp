@@ -26,35 +26,35 @@ struct Struct_ov024_021dee84_2 { char unknown_0_[0xc]; void* pTarget_c_; void* p
 struct Struct_ov024_021dee84_3 { char unknown_0_[0x24]; struct Struct_ov024_021dee84_5 resultMessageIds_24_; char unknown_28_[0x8]; short stages_30_; };
 
 // USA: ApplyMagicalMendingBuffEffect_ov024_021dee84
-extern "C" ARM void* ApplyMagicalMendingBuffEffect_ov024_021dee84(struct Struct_ov024_021dee84_2* arg0, int arg1, int arg2, struct Struct_ov024_021dee84_3* arg3, int arg4, int arg5, unsigned char arg6) {
-	GameObject* var0 = GetCombatantByID((int)arg0->pBattle_10_, arg2);
-	if (!var0) return 0;
+extern "C" ARM void* ApplyMagicalMendingBuffEffect_ov024_021dee84(struct Struct_ov024_021dee84_2* actionRunner, int actorIndex, int targetIndex, struct Struct_ov024_021dee84_3* actionData, int amount, int arg5, unsigned char arg6) {
+	GameObject* target = GetCombatantByID((int)actionRunner->pBattle_10_, targetIndex);
+	if (!target) return 0;
 	int var1 = 0;
-	int var2 = var1;
+	int buff = var1;
 	int var3 = var1;
 	if (arg6) {
-		int var4 = arg3->stages_30_;
-		if (var4 < -2) var4 = -2;
-		if (var4 > 2) var4 = 2;
-		if (var4 < 0) var3 = 1;
-		if (CanChangeMagicalMendingBuff_02087c30((struct Struct_02087c30*)var0->currentStats_, var3)) {
-			var2 = ChangeMagicalMendingBuff_02087c84((struct Struct_02087c84*)var0->currentStats_, (signed char)var4);
-			UpdateCombatantMagicalMending((int)arg0->pBattle_10_, arg2);
-			arg0->successCount_14_++;
+		int stages = actionData->stages_30_;
+		if (stages < -2) stages = -2;
+		if (stages > 2) stages = 2;
+		if (stages < 0) var3 = 1;
+		if (CanChangeMagicalMendingBuff_02087c30((struct Struct_02087c30*)target->currentStats_, var3)) {
+			buff = ChangeMagicalMendingBuff_02087c84((struct Struct_02087c84*)target->currentStats_, (signed char)stages);
+			UpdateCombatantMagicalMending((int)actionRunner->pBattle_10_, targetIndex);
+			actionRunner->successCount_14_++;
 			var1 = 1;
 		}
 	}
-	unsigned short var5 = 0;
+	unsigned short messageId = 0;
 	if (var1) {
-		var5 = SelectMagicalMendingBuffMessage_ov024_021e9990((struct Struct_ov024_021dee84_4*)arg0, arg2, (int)arg3, (unsigned char)var3, var2);
+		messageId = SelectMagicalMendingBuffMessage_ov024_021e9990((struct Struct_ov024_021dee84_4*)actionRunner, targetIndex, (int)actionData, (unsigned char)var3, buff);
 	} else {
-		var5 = SelectPartyOrEnemyMessage_ov024_021da644(arg2, arg3->resultMessageIds_24_.secondMessageId_1_2_, arg3->resultMessageIds_24_.thirdMessageId_2_4_);
+		messageId = SelectPartyOrEnemyMessage_ov024_021da644(targetIndex, actionData->resultMessageIds_24_.secondMessageId_1_2_, actionData->resultMessageIds_24_.thirdMessageId_2_4_);
 	}
-	void* var6 = GetNextActionResult_ov000_0215e958(arg0->pBattle_10_);
-	if (!var6) return 0;
-	ClearMessageOfAvoidedEffect_ov024_021e8bf0(arg0, arg0->pTarget_c_, &var5);
-	AddActionResultMessage_ov000_0215a88c(arg0->pBattle_10_, var6, var5);
-	struct Struct_ov024_021dee84* var7 = (struct Struct_ov024_021dee84*)((char*)arg0->pTarget_c_ + 0x1c);
-	SetActionResultFromCombatant_ov000_0215cd44(arg0->pBattle_10_, var6, var0, 0, 0, 0, var7->isCriticalHit_0_7_ != 0);
-	return var6;
+	void* result = GetNextActionResult_ov000_0215e958(actionRunner->pBattle_10_);
+	if (!result) return 0;
+	ClearMessageOfAvoidedEffect_ov024_021e8bf0(actionRunner, actionRunner->pTarget_c_, &messageId);
+	AddActionResultMessage_ov000_0215a88c(actionRunner->pBattle_10_, result, messageId);
+	struct Struct_ov024_021dee84* targetFlags = (struct Struct_ov024_021dee84*)((char*)actionRunner->pTarget_c_ + 0x1c);
+	SetActionResultFromCombatant_ov000_0215cd44(actionRunner->pBattle_10_, result, target, 0, 0, 0, targetFlags->isCriticalHit_0_7_ != 0);
+	return result;
 }

@@ -5,7 +5,7 @@
 extern "C" GameObject *GetPartyMemberBaseByIndex_0200ff1c(GameState *gameState, int index);
 
 // USA: ArePartyMembersInSameZone_ov002_02154a6c
-extern "C" ARM int ArePartyMembersInSameZone_ov002_02154a6c(void *arg0, int targetIndex, int casterIndex) {
+extern "C" ARM int ArePartyMembersInSameZone_ov002_02154a6c(void *actionContext, int targetIndex, int casterIndex) {
     GameState *gameState = GameState::GetInstance();
     GameObject *target = GetPartyMemberBaseByIndex_0200ff1c(gameState, targetIndex);
     if (target == NULL) return 0;

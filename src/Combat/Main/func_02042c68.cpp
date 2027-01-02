@@ -4,7 +4,7 @@
 extern "C" void InitChoiceList_0205c790(char* choiceList);
 
 struct Struct_0204166c;
-extern "C" void ClearGlyphEntry_0204166c(struct Struct_0204166c* arg0);
+extern "C" void ClearGlyphEntry_0204166c(struct Struct_0204166c* glyphEntry);
 
 struct DisplayWindow_020e2bd8;
 extern "C" void InitDisplayWindow_020e2bd8(struct DisplayWindow_020e2bd8* displayWindow, int isSubScreen, int windowIndex);

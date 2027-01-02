@@ -1,6 +1,6 @@
 #include <globaldefs.h>
 
-extern "C" int fix32_Divide(unsigned int arg0, unsigned int arg1);
+extern "C" int fix32_Divide(unsigned int numerator, unsigned int denominator);
 extern short gArctanAngleTable_020ed554[];
 
 // USA: func_020c3544

@@ -60,7 +60,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" int GetHPLevel_ov000_02170c7c(Struct_ov000_021777e4* panel);
 extern "C" int AppendHPColorTag_02041dd0(char* buffer, int hpLevel);
 #if defined(jpn)
-extern "C" void GetSpriteTextString_0203c248(char* arg0, char* arg1);
+extern "C" void GetSpriteTextString_0203c248(char* spriteText, char* outText);
 #else
 extern "C" void GetSpriteTextString_0203c248(char* spriteText, char* outText);
 #endif

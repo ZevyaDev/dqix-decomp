@@ -10,11 +10,11 @@ struct Struct_020c2cf0 {
 };
 
 // USA: func_020c2cf0
-extern "C" ARM void fix32_QueueComputeQuotient(unsigned int arg0, unsigned int arg1) {
-    struct Struct_020c2cf0* var0 = (struct Struct_020c2cf0*)0x4000280;
-    var0->divisionControl_0_ = 1;
-    var0->numeratorLow_10_ = 0;
-    var0->numeratorHigh_14_ = arg0;
-    var0->denominatorLow_18_ = arg1;
-    var0->denominatorHigh_1c_ = 0;
+extern "C" ARM void fix32_QueueComputeQuotient(unsigned int numerator, unsigned int denominator) {
+    struct Struct_020c2cf0* dividerRegisters = (struct Struct_020c2cf0*)0x4000280;
+    dividerRegisters->divisionControl_0_ = 1;
+    dividerRegisters->numeratorLow_10_ = 0;
+    dividerRegisters->numeratorHigh_14_ = numerator;
+    dividerRegisters->denominatorLow_18_ = denominator;
+    dividerRegisters->denominatorHigh_1c_ = 0;
 }

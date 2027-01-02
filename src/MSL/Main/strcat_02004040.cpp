@@ -2,18 +2,18 @@
 
 // KEEP-NAME: the ROM symbol is the C library name, not a func_ tag.
 // USA: func_02004040
-extern "C" ARM char* strcat(char* arg0, const char* arg1) {
-    char* var0 = arg0;
-    while (*var0++ != 0) {
+extern "C" ARM char* strcat(char* dst, const char* src) {
+    char* dstEnd = dst;
+    while (*dstEnd++ != 0) {
     }
-    var0--;
+    dstEnd--;
     do {
-        char var1 = *arg1++;
-        char* var2 = var0++;
-        *var2 = var1;
-        if (*var2 == 0) {
+        char character = *src++;
+        char* writePosition = dstEnd++;
+        *writePosition = character;
+        if (*writePosition == 0) {
             break;
         }
     } while (1);
-    return arg0;
+    return dst;
 }

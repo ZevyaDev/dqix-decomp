@@ -223,7 +223,7 @@ extern "C" void __clear(void* arg0, int arg1);
 extern "C" void InitMemberNoun_020e4c74(void* noun, GameObject* member);
 extern "C" int sprintf(char* arg0, const char* arg1, ...);
 extern "C" void func_02046608(void* arg0, int arg1, char* arg2, char* arg3, int arg4, int arg5, unsigned char arg6);
-extern "C" int abs(int arg0);
+extern "C" int abs(int value);
 extern "C" void* GetColorFade_020704fc(void);
 extern "C" void StartColorFadeToColor_02070900(Struct_02070900_2* colorFade, Struct_02070900* color, unsigned int frames);
 extern "C" void UpdateColorFade_020707c8(Struct_020707c8* colorFade);

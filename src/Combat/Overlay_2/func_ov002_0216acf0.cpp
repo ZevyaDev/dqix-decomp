@@ -36,7 +36,7 @@ extern "C" void PlaySoundEffect_0205eaa0(Struct_ov002_02157d40_7*, int, int);
 extern "C" void InitFieldActionRequest_ov002_02157ce0(char* request);
 struct Struct_ov002_0215624c_11;
 extern "C" void SetNextTextWindowBGLayer_0205de24(Struct_ov002_0215624c_11*, unsigned char, unsigned char);
-extern "C" void StartMenuMessage_ov002_02161174(char* arg0);
+extern "C" void StartMenuMessage_ov002_02161174(char* menu);
 extern "C" void SetItemTransferRequestState_ov002_0216bfd4(char* menu, int requestState);
 extern "C" int IsCancelPressed_ov002_02161b48(char* menu, int isTouchCancelAllowed);
 extern "C" void SendItemTransferMessage_ov017_021d0198(int messageKind, int giverMemberIndex, int receiverMemberIndex, int itemId);
@@ -58,7 +58,7 @@ extern "C" void SetTextWindowPalette_0205deb4(Struct_ov002_02155960_2*, int, int
 extern "C" void ConfigureMenuCursors_ov002_02161cf0(char* menu);
 extern "C" void CloseItemInfoPanel_ov023_021dca88(char* panel);
 extern "C" void SetCursorIndex_0205d7a0(char* windowManager, int index);
-extern "C" void BuildItemListWindowText_ov002_0215c988(char* arg0, void* arg1, int arg2);
+extern "C" void BuildItemListWindowText_ov002_0215c988(char* menu, void* buffer, int arg2);
 struct Struct_ov002_0215bba8_3;
 #if defined(jpn)
 extern "C" void SetTextWindowText_0205d5d0(Struct_ov002_0215bba8_3*, int, int, int);

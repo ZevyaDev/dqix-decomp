@@ -13,7 +13,7 @@ extern "C" void func_ov031_02243690(Struct_ov017_021b1e24* arg0);
 extern "C" void ResetAndCloseSoundEffectArchive_0205e92c(void* manager);
 extern "C" void ResetAndCloseMusicArchive_0209c278(void* manager);
 extern "C" void OpenMusicArchive_0209c290(void* manager);
-extern "C" void LoadSoundEffectSet_0205ea20(void* arg0, int soundSet);
+extern "C" void LoadSoundEffectSet_0205ea20(void* soundEffectManager, int soundSet);
 extern char gSoundEffectManager_02108760;
 extern char gMusicManager_02109bf4;
 

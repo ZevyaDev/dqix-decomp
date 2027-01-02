@@ -1,7 +1,7 @@
 #include <globaldefs.h>
 
 extern "C" unsigned char* GetEditedConnectionSettings_ov031_02235c70(void);
-extern "C" int FastIntDivide(int arg0, unsigned int arg1);
+extern "C" int FastIntDivide(int numerator, unsigned int denominator);
 extern "C" void ShowConnectionSettingsCursor_ov031_022307fc(void);
 extern unsigned char gConnectionSettingsPage_ov031_02290ca0;
 extern unsigned char gConnectionSettingsRowItems_ov031_0224903c;
