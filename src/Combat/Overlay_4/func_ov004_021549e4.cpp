@@ -2,7 +2,7 @@
 
 
 extern "C" int GetSelectedWardrobeItem_ov004_02153c74(void* menu);
-extern "C" int func_ov004_02154984(void* arg0);
+extern "C" int SortWardrobeAndRedrawWindows_ov004_02154984(void* menu);
 extern "C" void* GetMenuObjectList_ov011_021849c8(void*);
 extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" int func_ov023_021f6f10(void*);
@@ -60,7 +60,7 @@ extern "C" ARM int ToggleWardrobeSortOrder_ov004_021549e4(void* menu) {
     gWardrobeCompletion_ov004_021707c0->sortOrder_7c_++;
     gWardrobeCompletion_ov004_021707c0->sortOrder_7c_ &= 1;
 
-    func_ov004_02154984(menu);
+    SortWardrobeAndRedrawWindows_ov004_02154984(menu);
 
     void* objectList = GetMenuObjectList_ov011_021849c8(menu);
     void* sortListObject = FindMenuObjectById_ov023_021f6880(objectList, 0x39);

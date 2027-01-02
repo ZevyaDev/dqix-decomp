@@ -2,7 +2,7 @@
 #include <globaldefs.h>
 
 struct Struct_ov002_0216c9fb {
-    signed char unknown_0_[4];
+    signed char partyOrder_0_[4];
 };
 
 extern "C" void *memset(void *arg0, int arg1, unsigned int arg2);
@@ -34,11 +34,11 @@ extern "C" ARM void OpenPartyMemberCardWindows_ov002_0215e44c(unsigned char *men
     GetParty_02010828(GameState::GetInstance());
     signed char memberCount    = 0;
     Struct_ov002_0216c9fb partyOrder = gInitialPartyOrder_ov002_0216c9fb;
-    GetExistingPartyOrder_020dc4d0(partyOrder.unknown_0_, &memberCount);
+    GetExistingPartyOrder_020dc4d0(partyOrder.partyOrder_0_, &memberCount);
     int x = 0x10;
     x -= memberCount * 4;
     for (signed char i = 0; i < memberCount; i++) {
-        *(signed char *) (menu + RG(0x1c20, 0x1ae8)) = partyOrder.unknown_0_[i];
+        *(signed char *) (menu + RG(0x1c20, 0x1ae8)) = partyOrder.partyOrder_0_[i];
         SetNextTextWindow_ov002_0215be00(menu, (unsigned char) (*(signed char *) (menu + RG(0x1c20, 0x1ae8)) + RG(0x2c, 0x2f)), (short) x, 3);
         memset(*(void **) (menu + RG(0x1bd0, 0x1a98)), 0, RG(0x960, 0x800));
         BuildPartyMemberCardWindowText_ov002_0215e644(menu, *(void **) (menu + RG(0x1bd0, 0x1a98)), 0);
@@ -66,7 +66,7 @@ extern "C" ARM void OpenPartyMemberCardWindows_ov002_0215e44c(unsigned char *men
         x += 8;
     }
     for (int i = 0; i < memberCount; i++) {
-        *(signed char *) (menu + RG(0x1c20, 0x1ae8)) = partyOrder.unknown_0_[i];
+        *(signed char *) (menu + RG(0x1c20, 0x1ae8)) = partyOrder.partyOrder_0_[i];
         SetTextWindowPalette_0205deb4((TextWindowManager_0205d81c*)(menu + RG(0x2c8 + 0xc00, 0xe20)), (unsigned char) (*(signed char *) (menu + RG(0x1c20, 0x1ae8)) + RG(0x2c, 0x2f)), (unsigned short) (*(signed char *) (menu + RG(0x1c20, 0x1ae8)) + 6));
     }
     *(signed char *) (menu + RG(0x1c20, 0x1ae8)) = -1;

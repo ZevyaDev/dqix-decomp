@@ -10,7 +10,7 @@ struct WirelessSearchSettings_02101680 {
     unsigned short resultBufferSize_4_;
     unsigned short channelMask_6_;
     unsigned short unknown_8_;
-    unsigned char unknown_a_[6];
+    unsigned char accessPointAddress_a_[6];
     unsigned short unknown_10_;
     unsigned short unknown_12_;
 };

@@ -10,10 +10,10 @@ struct WirelessSearchSettings_02101680 {
     unsigned short resultBufferSize_4_;
     unsigned short channelMask_6_;
     unsigned short unknown_8_;
-    unsigned char unknown_a_[6];
+    unsigned char accessPointAddress_a_[6];
     unsigned short unknown_10_;
     unsigned short unknown_12_;
-    unsigned char unknown_14_[0x20];
+    unsigned char ssid_14_[0x20];
     unsigned short unknown_34_;
 };
 
@@ -23,10 +23,10 @@ struct WirelessSearchRequest_020d5340 {
     int pResultBuffer_4_;
     unsigned short resultBufferSize_8_;
     unsigned short unknown_a_;
-    unsigned char unknown_c_[6];
+    unsigned char accessPointAddress_c_[6];
     unsigned short unknown_12_;
     unsigned short unknown_14_;
-    unsigned char unknown_16_[0x20];
+    unsigned char ssid_16_[0x20];
     unsigned short unknown_36_;
     unsigned char unknown_38_[4];
 };
@@ -65,11 +65,11 @@ extern "C" ARM int StartWirelessSearch_020d5340(int callback, struct WirelessSea
     request.pResultBuffer_4_ = searchSettings->unknown_0_;
     request.resultBufferSize_8_ = searchSettings->resultBufferSize_4_;
     request.unknown_a_ = searchSettings->unknown_8_;
-    VectorizedInvertedMemcpy(searchSettings->unknown_a_, request.unknown_c_, 6);
+    VectorizedInvertedMemcpy(searchSettings->accessPointAddress_a_, request.accessPointAddress_c_, 6);
     request.unknown_12_ = searchSettings->unknown_10_;
     request.unknown_36_ = searchSettings->unknown_34_;
     request.unknown_14_ = searchSettings->unknown_12_;
-    VectorizedInvertedMemcpy(searchSettings->unknown_14_, request.unknown_16_, 0x20);
+    VectorizedInvertedMemcpy(searchSettings->ssid_14_, request.ssid_16_, 0x20);
     result = SendWirelessRequest_020d4168(&request, 0x3c);
     return (result == 0) ? 2 : result;
 }

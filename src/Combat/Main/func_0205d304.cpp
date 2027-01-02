@@ -41,7 +41,7 @@ struct TextWindow_0205d304_4 {
 
 struct TextWindowManager_0205d304 {
     char unknown_0_[0x54];
-    char unknown_54_[0x44];
+    char keyCursor_54_[0x44];
     void* pBGLayers_98_;
     struct TextWindow_0205d304_4* pTextWindows_9c_;
     struct Struct_0205d304_3 nextLayout_a0_[4];
@@ -140,7 +140,7 @@ extern "C" ARM void OpenTextWindow_0205d304(struct TextWindowManager_0205d304* w
     }
 
     windowManager->textWindowCount_b4_++;
-    ResetKeyMenuCursorInput_0205bf3c((struct KeyMenuCursor_0205bf3c*)windowManager->unknown_54_);
+    ResetKeyMenuCursorInput_0205bf3c((struct KeyMenuCursor_0205bf3c*)windowManager->keyCursor_54_);
     windowManager->cursorWindowId_b0_ = windowManager->nextWindowId_b1_;
     SetTouchMenuCursorEntryRects_0205d904((unsigned char*)windowManager);
 }

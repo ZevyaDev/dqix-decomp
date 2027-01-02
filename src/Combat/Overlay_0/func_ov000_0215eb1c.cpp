@@ -3,7 +3,7 @@
 
 struct Struct_ov000_0215eb1c_2 {
     char unknown_0_[6];
-    unsigned char unknown_6_[8];
+    unsigned char enemySlots_6_[8];
     unsigned char enemyCount_e_0_ : 4;
     unsigned char unknown_e_4_ : 4;
     char unknown_f_[9];
@@ -29,7 +29,7 @@ extern "C" ARM int CollectEnemyCombatantIndices_ov000_0215eb1c(Struct_ov000_0215
     int count = 0;
     for (int i = 0; i < battle->enemyGroupCount_81b1_4_; i++) {
         for (int j = 0; j < battle->enemyGroups_81b0_[i].enemyCount_e_0_; j++) {
-            short combatantIndex = battle->enemyGroups_81b0_[i].unknown_6_[j] + 0xc0;
+            short combatantIndex = battle->enemyGroups_81b0_[i].enemySlots_6_[j] + 0xc0;
             GameObject* combatant = GameState::GetInstance()->GetCombatantByIndex(combatantIndex);
             if (!combatant) continue;
             if (!(filterFlags & 0x10) && HasLeftBattle_ov000_02153c0c(combatant)) continue;

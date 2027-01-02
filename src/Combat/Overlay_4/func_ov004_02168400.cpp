@@ -17,21 +17,21 @@ extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 extern char gMiniMedalChoiceRewards_ov004_0216fff8;
 extern char data_ov004_0216fffa;
 
-// USA: func_ov004_02168400
+// USA: TradeMiniMedalsForReward_ov004_02168400
 #pragma opt_common_subs off
-extern "C" ARM int func_ov004_02168400(void* arg0) {
-    void* var0 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0xe);
-    if (!var0) {
+extern "C" ARM int TradeMiniMedalsForReward_ov004_02168400(void* menu) {
+    void* grid = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0xe);
+    if (!grid) {
         return 0;
     }
-    if (func_ov023_021f6f10(var0) != 7) {
+    if (func_ov023_021f6f10(grid) != 7) {
         return 0;
     }
-    int var1 = GetMenuGridCursorIndex_ov023_021f9bc8((char*)var0);
-    if (var1 >= 0 && var1 < 6) {
-        HandOverMiniMedals_ov004_02167a0c(arg0, *(short*)(&gMiniMedalChoiceRewards_ov004_0216fff8 + var1 * 4));
-        GiveMiniMedalReward_ov004_02167a6c(arg0, (void*)(int)*(short*)(&data_ov004_0216fffa + var1 * 4));
+    int cursorIndex = GetMenuGridCursorIndex_ov023_021f9bc8((char*)grid);
+    if (cursorIndex >= 0 && cursorIndex < 6) {
+        HandOverMiniMedals_ov004_02167a0c(menu, *(short*)(&gMiniMedalChoiceRewards_ov004_0216fff8 + cursorIndex * 4));
+        GiveMiniMedalReward_ov004_02167a6c(menu, (void*)(int)*(short*)(&data_ov004_0216fffa + cursorIndex * 4));
     }
-    QueueMenuScriptEntry_ov011_021848a0(arg0, 0x8c);
+    QueueMenuScriptEntry_ov011_021848a0(menu, 0x8c);
     return 0;
 }

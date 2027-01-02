@@ -10,7 +10,7 @@ struct Struct_ov031_022489c0 {
     unsigned short unknown_2_;
 };
 struct Struct_ov031_022489cc {
-    unsigned char unknown_0_[5];
+    unsigned char countsByRow_0_[5];
 };
 struct Keyboard_ov031_02224ca4 {
     void* rowTextLayers_0_[3][4];
@@ -56,7 +56,7 @@ extern "C" ARM void SetKeyboardRowY_ov031_02224ca4(int characterSet, int row, in
     int button;
 
     {
-        const unsigned char* rowKeyCount = &keyCounts.unknown_0_[row];
+        const unsigned char* rowKeyCount = &keyCounts.countsByRow_0_[row];
         key = firstKey;
         i = 0;
         if (i < *rowKeyCount) {
@@ -75,7 +75,7 @@ extern "C" ARM void SetKeyboardRowY_ov031_02224ca4(int characterSet, int row, in
     }
     specialKey = FastIntModulus(row + 3, 4);
     {
-        const unsigned char* rowSpecialKeyCount = &specialKeyCounts.unknown_0_[row];
+        const unsigned char* rowSpecialKeyCount = &specialKeyCounts.countsByRow_0_[row];
         i = 0;
         if (i < *rowSpecialKeyCount) {
             unsigned char specialKeyY = y;
@@ -87,7 +87,7 @@ extern "C" ARM void SetKeyboardRowY_ov031_02224ca4(int characterSet, int row, in
         }
     }
     {
-        const unsigned char* rowButtonCount = &buttonCounts.unknown_0_[row];
+        const unsigned char* rowButtonCount = &buttonCounts.countsByRow_0_[row];
         button = 0;
         if (button < *rowButtonCount) {
             do {

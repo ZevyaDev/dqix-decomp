@@ -33,26 +33,26 @@ extern "C" Struct_ov025_021e509c_2* GetEffectSlotByObjectIndex_02058658(void* ef
 extern "C" int* GetEffectObjectSlot_ov025_021e8cf0(char* bactResources, int slotIndex);
 extern Struct_ov025_021ef988_14 data_ov025_021ef988;
 
-// USA: func_ov025_021e509c
-extern "C" ARM int func_ov025_021e509c(Struct_ov025_021e509c* arg0) {
-    void* var0 = GetEffectManager_02057924();
-    int* var1 = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.pBACTState_c_, arg0->slotIndex_8_);
-    int* var2 = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.pBACTState_c_, arg0->parentSlotIndex_9_);
-    if (var1 == 0 || var2 == 0) {
+// USA: RunBACTAttachEffectToEffectCommand_ov025_021e509c
+extern "C" ARM int RunBACTAttachEffectToEffectCommand_ov025_021e509c(Struct_ov025_021e509c* command) {
+    void* effectManager = GetEffectManager_02057924();
+    int* objectSlot = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.pBACTState_c_, command->slotIndex_8_);
+    int* parentSlot = GetEffectObjectSlot_ov025_021e8cf0(data_ov025_021ef988.pBACTState_c_, command->parentSlotIndex_9_);
+    if (objectSlot == 0 || parentSlot == 0) {
         return 1;
     }
-    int var3 = *var2;
-    Struct_ov025_021e509c_2* var4 = GetEffectSlotByObjectIndex_02058658(var0, *var1);
-    Struct_ov025_021e509c_2* var5 = GetEffectSlotByObjectIndex_02058658(var0, var3);
-    if (var4 == 0 || var5 == 0) {
+    int parentObjectIndex = *parentSlot;
+    Struct_ov025_021e509c_2* effectSlot = GetEffectSlotByObjectIndex_02058658(effectManager, *objectSlot);
+    Struct_ov025_021e509c_2* parentEffectSlot = GetEffectSlotByObjectIndex_02058658(effectManager, parentObjectIndex);
+    if (effectSlot == 0 || parentEffectSlot == 0) {
         return 1;
     }
-    if (var5->hasBeffFile_ac_ != 0) {
+    if (parentEffectSlot->hasBeffFile_ac_ != 0) {
         return 1;
     }
-    var4->parentObjectIndex_b2_ = var3;
-    if (arg0->pParentBoneName_c_ != 0 && var5->pModel_8_ != 0) {
-        var4->parentBoneIndex_b4_ = var5->pModel_8_->GetBoneIndex(arg0->pParentBoneName_c_);
+    effectSlot->parentObjectIndex_b2_ = parentObjectIndex;
+    if (command->pParentBoneName_c_ != 0 && parentEffectSlot->pModel_8_ != 0) {
+        effectSlot->parentBoneIndex_b4_ = parentEffectSlot->pModel_8_->GetBoneIndex(command->pParentBoneName_c_);
     }
     return 1;
 }

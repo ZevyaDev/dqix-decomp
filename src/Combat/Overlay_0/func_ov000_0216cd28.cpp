@@ -18,16 +18,16 @@ struct Struct_ov000_0216cd28 {
 
 extern "C" void AppendBACTCommand_ov000_02169b78(struct Struct_ov000_0216cd28*);
 
-// USA: func_ov000_0216cd28
-extern "C" ARM int func_ov000_0216cd28(struct Struct_0201d530* arg0, int arg1) {
-    struct Struct_ov000_0216cd28* var0 = (struct Struct_ov000_0216cd28*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(0xc);
-    var0->opcode_0_ = 0x7b;
-    int var1 = 0xf000;
-    if (arg1 > 0) {
-        float var2 = ((Script::Parameter*)arg0)->ToFloat();
-        var1 = (int)(var2 * 4096.0f);
+// USA: AppendBACTSetCameraFieldOfViewCommand_ov000_0216cd28
+extern "C" ARM int AppendBACTSetCameraFieldOfViewCommand_ov000_0216cd28(struct Struct_0201d530* params, int numParams) {
+    struct Struct_ov000_0216cd28* command = (struct Struct_ov000_0216cd28*)gBACTParseState_ov000_02184264.pAllocator_8_->Allocate(0xc);
+    command->opcode_0_ = 0x7b;
+    int halfAngle = 0xf000;
+    if (numParams > 0) {
+        float value = ((Script::Parameter*)params)->ToFloat();
+        halfAngle = (int)(value * 4096.0f);
     }
-    var0->halfAngle_8_ = var1;
-    AppendBACTCommand_ov000_02169b78(var0);
+    command->halfAngle_8_ = halfAngle;
+    AppendBACTCommand_ov000_02169b78(command);
     return 1;
 }

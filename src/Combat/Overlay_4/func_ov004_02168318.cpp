@@ -19,24 +19,24 @@ extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 
 extern char gMiniMedalChoiceRewards_ov004_0216fff8;
 
-// USA: func_ov004_02168318
-extern "C" ARM int func_ov004_02168318(void* arg0) {
-    short var0 = CountOwnedItem_02086aec((struct Party_02053f7c*)GetParty_02010828(GameState::GetInstance()), 0x5617);
-    void* var1 = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(arg0), 0xe);
-    if (!var1) return 0;
-    if (func_ov023_021f6f10(var1) != 7) return 0;
+// USA: QueueMiniMedalRewardReply_ov004_02168318
+extern "C" ARM int QueueMiniMedalRewardReply_ov004_02168318(void* menu) {
+    short ownedCount = CountOwnedItem_02086aec((struct Party_02053f7c*)GetParty_02010828(GameState::GetInstance()), 0x5617);
+    void* grid = FindMenuObjectById_ov023_021f6880(GetMenuObjectList_ov011_021849c8(menu), 0xe);
+    if (!grid) return 0;
+    if (func_ov023_021f6f10(grid) != 7) return 0;
 
-    int var2 = GetMenuGridCursorIndex_ov023_021f9bc8((char*)var1);
-    struct Struct_ov004_02170010_2* var3 = 0;
-    if (var2 >= 0 && var2 < 6) {
-        var3 = (struct Struct_ov004_02170010_2*)(&gMiniMedalChoiceRewards_ov004_0216fff8 + var2 * 4);
+    int cursorIndex = GetMenuGridCursorIndex_ov023_021f9bc8((char*)grid);
+    struct Struct_ov004_02170010_2* reward = 0;
+    if (cursorIndex >= 0 && cursorIndex < 6) {
+        reward = (struct Struct_ov004_02170010_2*)(&gMiniMedalChoiceRewards_ov004_0216fff8 + cursorIndex * 4);
     }
-    func_ov004_02167b78(arg0, var3);
+    func_ov004_02167b78(menu, reward);
 
-    if (var3 != 0 && var0 >= var3->medalsNeeded_0_) {
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x82);
+    if (reward != 0 && ownedCount >= reward->medalsNeeded_0_) {
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x82);
     } else {
-        QueueMenuScriptEntry_ov011_021848a0(arg0, 0x84);
+        QueueMenuScriptEntry_ov011_021848a0(menu, 0x84);
     }
     return 0;
 }

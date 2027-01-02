@@ -28,7 +28,7 @@ struct Struct_ov017_021999fc;
 extern "C" void OpenPartyTrickWindows_ov017_0219a388(Struct_ov017_021999fc* gameResources);
 
 struct Struct_ov017_021d643c {
-    unsigned char unknown_0_[2];
+    unsigned char layerValues_0_[2];
 };
 
 #if defined(jpn)
@@ -120,8 +120,8 @@ extern "C" ARM void UpdateGestureMenuLoad_ov017_021999fc(Struct_ov017_021999fc* 
             bgLayer = &gameResources->gestureMenuBGLayers_3cb4_[i];
             ((BGLayer*)((unsigned char*)bgLayer))->ConfigureTextMode(0);
             bgLayer->isSubScreen_1c_0_ = 0;
-            bgLayer->bgIndex_1c_4_ = bgIndices.unknown_0_[i];
-            ((BGLayer*)(bgLayer))->SetPriority(priorities.unknown_0_[i]);
+            bgLayer->bgIndex_1c_4_ = bgIndices.layerValues_0_[i];
+            ((BGLayer*)(bgLayer))->SetPriority(priorities.layerValues_0_[i]);
             ((BGLayer*)((BGLayer_02020cb8_5*)bgLayer))->SetOffset(0, 0);
         }
         DISPCNT = (DISPCNT & ~0x1f00) | 0x100;

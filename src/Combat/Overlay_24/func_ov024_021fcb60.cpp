@@ -15,16 +15,16 @@ struct Struct_021fcb60 {
     float hpRatioThreshold_124_;
 };
 
-// USA: func_ov024_021fcb60
-extern "C" ARM void func_ov024_021fcb60(struct Struct_021fcb60* arg0) {
-    float var0 = arg0->hpRatioThreshold_124_;
-    arg0->hpRatioThreshold_124_ = 0.6f;
-    if (arg0->tactic_6_ == 3) {
-        arg0->hpRatioThreshold_124_ = 0.65f;
+// USA: EvaluateChoirOfAngelsAction_ov024_021fcb60
+extern "C" ARM void EvaluateChoirOfAngelsAction_ov024_021fcb60(struct Struct_021fcb60* tacticAI) {
+    float savedHPRatioThreshold = tacticAI->hpRatioThreshold_124_;
+    tacticAI->hpRatioThreshold_124_ = 0.6f;
+    if (tacticAI->tactic_6_ == 3) {
+        tacticAI->hpRatioThreshold_124_ = 0.65f;
     }
-    if (!(GetCoupDeGraceTurnsLeft_ov024_021fc498(arg0->pMember_8_) > 2 && arg0->estimatedAttackCount_c_ > 2)) {
-        arg0->hpRatioThreshold_124_ += 0.2f;
+    if (!(GetCoupDeGraceTurnsLeft_ov024_021fc498(tacticAI->pMember_8_) > 2 && tacticAI->estimatedAttackCount_c_ > 2)) {
+        tacticAI->hpRatioThreshold_124_ += 0.2f;
     }
-    EvaluateHealAction_ov024_021fb91c(arg0);
-    arg0->hpRatioThreshold_124_ = var0;
+    EvaluateHealAction_ov024_021fb91c(tacticAI);
+    tacticAI->hpRatioThreshold_124_ = savedHPRatioThreshold;
 }

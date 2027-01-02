@@ -35,7 +35,7 @@ struct Struct_020531f0_2 {
 #else
     char unknown1_c2_[0x178 - 0xc2];
 #endif
-    signed char unknown_178_[4];
+    signed char gestureQueue_178_[4];
     signed char unknown_17c_;
     signed char unknown_17d_;
     signed char unknown_17e_;
@@ -72,7 +72,7 @@ extern "C" ARM void StopGesture_020531f0(struct Struct_020531f0_2* gameObject) {
         StopSoundEffect_0205eabc((void*)&gSoundEffectManager_02108760, (char*)gameObject + Enum_020531f0_408, 0);
     }
 
-    memset(gameObject->unknown_178_, 0, 4);
+    memset(gameObject->gestureQueue_178_, 0, 4);
     gameObject->unknown_17c_ = 0;
     gameObject->unknown_17d_ = 0;
     gameObject->animationLoadTaskId_180_ = -1;

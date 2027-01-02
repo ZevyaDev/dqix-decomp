@@ -37,16 +37,16 @@ struct PattyMember_0201099c_20 {
     unsigned char unknown_1_4_ : 1;
     unsigned char npcCompanionKind_1_5_ : 3;
     unsigned char levels_2_[13];
-    unsigned char unknown_f_[13];
+    unsigned char revocationCounts_f_[13];
     int experience_1c_[13];
     int vocation_50_;
     unsigned short takenVocations_54_;
     char unknown_56_[2];
     Struct_02086f24_3 seedBonuses_58_[13][3];
     unsigned short remainingSkillPoints_f4_;
-    unsigned char unknown_f6_[27];
+    unsigned char skillPoints_f6_[27];
     unsigned char learnedSpells_111_[9];
-    unsigned char unknown_11a_[36];
+    unsigned char learnedSkillEntries_11a_[36];
     unsigned char unknown_13e_;
     unsigned char presetIndex_13f_0_ : 3;
     unsigned char unknown_13f_3_ : 5;
@@ -56,7 +56,7 @@ struct PattyMember_0201099c_20 {
     unsigned int style_15d_2_ : 10;
     unsigned int unknown_15e_4_ : 12;
     Struct_02086f24_8 appearance_160_;
-    unsigned char unknown_17c_[0xc0];
+    unsigned char vocationEquipment_17c_[0xc0];
 };
 
 struct Struct_02086f24 {

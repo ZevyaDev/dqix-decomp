@@ -17,16 +17,16 @@ struct PattyMember_0201099c_20 {
     unsigned char unknown_1_4_ : 1;
     unsigned char npcCompanionKind_1_5_ : 3;
     unsigned char levels_2_[13];
-    unsigned char unknown_f_[13];
+    unsigned char revocationCounts_f_[13];
     int experience_1c_[13];
     int vocation_50_;
     unsigned short takenVocations_54_;
     char unknown_56_[2];
     Struct_02082cdc seedBonuses_58_[13];
     unsigned short remainingSkillPoints_f4_;
-    unsigned char unknown_f6_[27];
+    unsigned char skillPoints_f6_[27];
     unsigned char learnedSpells_111_[9];
-    unsigned char unknown_11a_[36];
+    unsigned char learnedSkillEntries_11a_[36];
     unsigned char unknown_13e_;
     unsigned char presetIndex_13f_0_ : 3;
     unsigned char unknown_13f_3_ : 5;
@@ -36,7 +36,7 @@ struct PattyMember_0201099c_20 {
     unsigned int style_15d_2_ : 10;
     unsigned int unknown_15e_4_ : 12;
     Appearance_020827c4 appearance_160_;
-    unsigned char unknown_17c_[0xc0];
+    unsigned char vocationEquipment_17c_[0xc0];
 };
 extern "C" void ClearSeedBonus_02082cdc(Struct_02082cdc*);
 extern "C" void InitAppearance_020827c4(Appearance_020827c4*);
@@ -50,15 +50,15 @@ extern "C" ARM void InitPattyMember_02086404(PattyMember_0201099c_20* pattyMembe
     for (int i = 0; i < 13; ++i) {
         pattyMember->experience_1c_[i] = 0;
         pattyMember->levels_2_[i] = 1;
-        pattyMember->unknown_f_[i] = 0;
+        pattyMember->revocationCounts_f_[i] = 0;
         ClearSeedBonus_02082cdc(&pattyMember->seedBonuses_58_[i]);
     }
     pattyMember->vocation_50_ = 0;
     pattyMember->takenVocations_54_ = 0;
     pattyMember->remainingSkillPoints_f4_ = 0;
-    memset(pattyMember->unknown_f6_, 0, sizeof(pattyMember->unknown_f6_));
+    memset(pattyMember->skillPoints_f6_, 0, sizeof(pattyMember->skillPoints_f6_));
     memset(pattyMember->learnedSpells_111_, 0, sizeof(pattyMember->learnedSpells_111_));
-    memset(pattyMember->unknown_11a_, 0, sizeof(pattyMember->unknown_11a_));
+    memset(pattyMember->learnedSkillEntries_11a_, 0, sizeof(pattyMember->learnedSkillEntries_11a_));
     pattyMember->unknown_13e_ = 0;
     memset(pattyMember->name_140_, 0, sizeof(pattyMember->name_140_));
     pattyMember->stats_14c_[0].unknown_0_0_ = 0;
@@ -76,7 +76,7 @@ extern "C" ARM void InitPattyMember_02086404(PattyMember_0201099c_20* pattyMembe
     pattyMember->defense_15c_0_ = 0;
     pattyMember->style_15d_2_ = 0;
     InitAppearance_020827c4(&pattyMember->appearance_160_);
-    memset(pattyMember->unknown_17c_, -1, sizeof(pattyMember->unknown_17c_));
+    memset(pattyMember->vocationEquipment_17c_, -1, sizeof(pattyMember->vocationEquipment_17c_));
     pattyMember->npcCompanionKind_1_5_ = 0;
     pattyMember->presetIndex_13f_0_ = 0;
     pattyMember->unknown_13f_3_ = 5;

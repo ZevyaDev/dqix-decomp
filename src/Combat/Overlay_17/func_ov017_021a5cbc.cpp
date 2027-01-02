@@ -6,7 +6,7 @@
 #include "Graphics/OBJSpriteSet.h"
 #include "Resource/PAC.h"
 
-struct Struct_ov017_021a5cbc { unsigned char unknown_0_[2]; };
+struct Struct_ov017_021a5cbc { unsigned char layerValues_0_[2]; };
 struct Struct_ov017_021a5ad0 {
     char unknown_0_[0x18];
     int unknown_18_;
@@ -87,8 +87,8 @@ extern "C" ARM void LoadPutMapAwayButton_ov017_021a5cbc(GameResources* gameResou
             Struct_ov017_021a5ad0* bgLayer = &reinterpret_cast<Struct_ov017_021a5ad0*>(gameResources->unknown_4094)[i];
             ((BGLayer*)((unsigned char*)bgLayer))->ConfigureTextMode(0);
             bgLayer->isSubScreen_1c_0_ = 0;
-            bgLayer->bgIndex_1c_4_ = bgIndices.unknown_0_[i];
-            ((BGLayer*)(bgLayer))->SetPriority(priorities.unknown_0_[i]);
+            bgLayer->bgIndex_1c_4_ = bgIndices.layerValues_0_[i];
+            ((BGLayer*)(bgLayer))->SetPriority(priorities.layerValues_0_[i]);
             ((BGLayer*)((BGLayer_02020cb8_5*)bgLayer))->SetOffset(0, 0);
         }
         REG_DISPLAY_CONTROL = (REG_DISPLAY_CONTROL & ~0x1f00) | 0x100;

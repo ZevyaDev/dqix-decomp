@@ -23,14 +23,14 @@ struct Struct_ov025_021e72a8 {
     int acceleration_1c_;
 };
 
-// USA: func_ov025_021e72a8
-extern "C" ARM int func_ov025_021e72a8(struct Struct_ov025_021e72a8* arg0) {
-    void* var0 = GetBattleScene_ov000_02160130();
-    if (var0 != 0) {
-        *(unsigned char*)((char*)var0 + Enum_ov025_021e72a8_24576 + Enum_ov025_021e72a8_4053) = 1;
+// USA: RunBACTMoveCameraEyeCommand_ov025_021e72a8
+extern "C" ARM int RunBACTMoveCameraEyeCommand_ov025_021e72a8(struct Struct_ov025_021e72a8* command) {
+    void* battleScene = GetBattleScene_ov000_02160130();
+    if (battleScene != 0) {
+        *(unsigned char*)((char*)battleScene + Enum_ov025_021e72a8_24576 + Enum_ov025_021e72a8_4053) = 1;
     }
-    GameState* var1 = GameState::GetInstance();
-    char* var2 = (char*)func_020100bc(var1);
-    StartCameraEyeMotion_0202ed7c(var2, (int)((char*)arg0 + 8), arg0->initialSpeed_14_, arg0->maxSpeed_18_, arg0->acceleration_1c_);
+    GameState* gameState = GameState::GetInstance();
+    char* camera = (char*)func_020100bc(gameState);
+    StartCameraEyeMotion_0202ed7c(camera, (int)((char*)command + 8), command->initialSpeed_14_, command->maxSpeed_18_, command->acceleration_1c_);
     return 1;
 }

@@ -19,8 +19,8 @@ struct Struct_ov025_021e74d0 {
     int unknown_8_;
 };
 
-// USA: func_ov025_021e74d0
-extern "C" ARM int func_ov025_021e74d0(struct Struct_ov025_021e74d0* arg0) {
-    SetResultDisplayDeathAnimationAwaited_ov025_021ed11c(data_ov025_021ef988.pBACTState_c_ + 0x22c, arg0->unknown_8_);
+// USA: RunBACTSetResultDisplayDeathAnimationAwaitedCommand_ov025_021e74d0
+extern "C" ARM int RunBACTSetResultDisplayDeathAnimationAwaitedCommand_ov025_021e74d0(struct Struct_ov025_021e74d0* command) {
+    SetResultDisplayDeathAnimationAwaited_ov025_021ed11c(data_ov025_021ef988.pBACTState_c_ + 0x22c, command->unknown_8_);
     return 1;
 }

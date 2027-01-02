@@ -18,13 +18,13 @@ extern "C" int SetNPCModelAnimation_020415b0(NPCModel_0203d028_21*, int, int);
 
 extern char data_ov004_021706f4[];
 
-// USA: func_ov004_02168528
-extern "C" ARM int func_ov004_02168528(void) {
-    struct NPC_0203e2c4_2* var0 = (struct NPC_0203e2c4_2*)FindNPCById_0203df78(GetNPCManager_0203cf4c(), 0x67);
-    if (var0) {
-        SetNPCFacingInstantly_02040b2c(var0, 0);
-        var0->pModelObject_18_->animationFlags_d0_ = 5;
-        SetNPCModelAnimation_020415b0(var0->pModelObject_18_, (int)data_ov004_021706f4, 5);
+// USA: PlayMiniMedalNPCExitAnimation_ov004_02168528
+extern "C" ARM int PlayMiniMedalNPCExitAnimation_ov004_02168528(void) {
+    struct NPC_0203e2c4_2* npc = (struct NPC_0203e2c4_2*)FindNPCById_0203df78(GetNPCManager_0203cf4c(), 0x67);
+    if (npc) {
+        SetNPCFacingInstantly_02040b2c(npc, 0);
+        npc->pModelObject_18_->animationFlags_d0_ = 5;
+        SetNPCModelAnimation_020415b0(npc->pModelObject_18_, (int)data_ov004_021706f4, 5);
     }
     return 0;
 }

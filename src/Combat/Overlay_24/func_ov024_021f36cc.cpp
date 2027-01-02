@@ -18,28 +18,28 @@ extern "C" int PickRandomTarget_ov024_021ed890(struct Random** targetSelector, i
 struct Struct_ov024_021fedec { short combatantIndices_0_[8]; };
 extern struct Struct_ov024_021fedec gInitialEnemyCombatantIndices_ov024_021fedec;
 
-// USA: func_ov024_021f36cc
-extern "C" ARM int func_ov024_021f36cc(int* arg0, int arg1, int arg2, int* arg3, short* arg4) {
-	struct Struct_ov024_021fedec var0 = gInitialEnemyCombatantIndices_ov024_021fedec;
+// USA: PickRandomOtherEnemyTarget_ov024_021f36cc
+extern "C" ARM int PickRandomOtherEnemyTarget_ov024_021f36cc(int* targetSelector, int actorIndex, int actionData, int* count, short* targetIndices) {
+	struct Struct_ov024_021fedec enemyIndices = gInitialEnemyCombatantIndices_ov024_021fedec;
 
-	int var1 = CollectEnemyCombatantIndices_ov000_0215eb1c(*arg0, var0.combatantIndices_0_, 8, 1);
-	if (var1 <= 0) return 0;
+	int enemyCount = CollectEnemyCombatantIndices_ov000_0215eb1c(*targetSelector, enemyIndices.combatantIndices_0_, 8, 1);
+	if (enemyCount <= 0) return 0;
 
-	*arg3 = 0;
-	for (int var2 = 0; var2 < var1; var2++) {
-		if (arg1 == var0.combatantIndices_0_[var2]) continue;
-		GameObject* var3 = GetCombatantByID(*arg0, var0.combatantIndices_0_[var2]);
-		if (!var3) continue;
-		if (IsAsleep_020882f8((unsigned char*)var3->currentStats_)) continue;
-		if (IsParalysed_ov024_021da9b0((struct Struct_ov024_021da670_7*)var3)) continue;
-		if (IsConfused_ov024_021de25c((struct Struct_ov024_021de124*)var3)) continue;
-		if (IsInactive_ov024_021da9c8((struct Struct_ov024_021da670_8*)var3)) continue;
-		if (HasSuperHighTension_ov024_021dd260((struct Struct_ov024_021dd028_5*)var3)) continue;
-		int var4 = *arg3;
-		*arg3 = var4 + 1;
-		arg4[var4] = var0.combatantIndices_0_[var2];
+	*count = 0;
+	for (int i = 0; i < enemyCount; i++) {
+		if (actorIndex == enemyIndices.combatantIndices_0_[i]) continue;
+		GameObject* enemy = GetCombatantByID(*targetSelector, enemyIndices.combatantIndices_0_[i]);
+		if (!enemy) continue;
+		if (IsAsleep_020882f8((unsigned char*)enemy->currentStats_)) continue;
+		if (IsParalysed_ov024_021da9b0((struct Struct_ov024_021da670_7*)enemy)) continue;
+		if (IsConfused_ov024_021de25c((struct Struct_ov024_021de124*)enemy)) continue;
+		if (IsInactive_ov024_021da9c8((struct Struct_ov024_021da670_8*)enemy)) continue;
+		if (HasSuperHighTension_ov024_021dd260((struct Struct_ov024_021dd028_5*)enemy)) continue;
+		int position = *count;
+		*count = position + 1;
+		targetIndices[position] = enemyIndices.combatantIndices_0_[i];
 	}
-	if (*arg3 <= 0) return 0;
-	PickRandomTarget_ov024_021ed890((struct Random**)arg0, arg3, arg4);
+	if (*count <= 0) return 0;
+	PickRandomTarget_ov024_021ed890((struct Random**)targetSelector, count, targetIndices);
 	return 1;
 }

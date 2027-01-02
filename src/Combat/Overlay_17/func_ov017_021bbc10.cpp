@@ -45,7 +45,7 @@ struct Struct_ov017_021bbc10 {
     unsigned char luidaEventMode_cc_;
     unsigned char objectIndex_cd_;
     unsigned char unknown_ce_[0xd0 - 0xce];
-    unsigned char unknown_d0_[0x10];
+    unsigned char eventSetup_d0_[0x10];
     unsigned char unknown_e0_[0xfd - 0xe0];
     unsigned char isChainedEvent_fd_;
     unsigned char unknown_fe_[1];
@@ -155,7 +155,7 @@ extern "C" ARM int UpdateEventStartState_ov017_021bbc10(Struct_ov017_021bbc10* e
     if (npcCompanion != NULL) {
         ResetFollowTrail_02039d24((unsigned char*)npcCompanion);
     }
-    ResetEventSetup_ov017_021bb088((Struct_ov017_021baedc*)eventTask->unknown_d0_);
+    ResetEventSetup_ov017_021bb088((Struct_ov017_021baedc*)eventTask->eventSetup_d0_);
     int* var15 = GetZoneAndSavedCamera_02010768(gameState);
     var15[0] = 0;
     var15[1] = 0;

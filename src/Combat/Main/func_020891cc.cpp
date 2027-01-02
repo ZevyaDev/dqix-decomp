@@ -60,7 +60,7 @@ struct ModifiableCombatStats_020891cc_3 {
     struct Struct_020891cc unknown_3b_;
     struct Struct_020891cc_2 unknown_3c_;
     unsigned char unknown_3d_;
-    unsigned char unknown_3e_[0x16];
+    unsigned char attributeSusceptibilities_3e_[0x16];
     unsigned char unknown_54_[4];
     unsigned int packedBuffStages_58_;
     unsigned char unknown_5c_[0x23];
@@ -79,7 +79,7 @@ extern "C" ARM void InitModifiableCombatStats_020891cc(struct ModifiableCombatSt
     stats->charmMagicalMightAndMagicalMending_10_.charm_0_0_ = 0;
     *(unsigned int*)&stats->charmMagicalMightAndMagicalMending_10_ &= 0xfff003ff;
     *(unsigned int*)&stats->charmMagicalMightAndMagicalMending_10_ &= 0xc00fffff;
-    memset(&stats->unknown_3e_, 0x64, sizeof(stats->unknown_3e_));
+    memset(&stats->attributeSusceptibilities_3e_, 0x64, sizeof(stats->attributeSusceptibilities_3e_));
     stats->statusFlags_14_ = 0;
     stats->timedEffectFlags_18_ = 0;
     stats->unknown_1c_ = 0;

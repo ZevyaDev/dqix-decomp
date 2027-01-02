@@ -46,7 +46,7 @@ struct Struct_ov002_021594e8 {
     short actionId_0_;
     signed char casterIndex_2_;
     unsigned char targetCount_3_;
-    signed char unknown_4_[4];
+    signed char targetIndices_4_[4];
     struct Struct_01ff91ac_26 unknown_8_[4];
     struct Struct_01ff91ac_26 unknown_20_[4];
     int unknown_38_;
@@ -99,7 +99,7 @@ extern "C" ARM void CastHealAllSpell_ov002_021594e8(struct Struct_ov002_021594e8
                     partyRequest.casterIndex_2_ = casterIndex;
                     partyRequest.targetCount_3_ = memberCount;
                     for (int i = 0; i < memberCount; i++) {
-                        partyRequest.unknown_4_[i] = partyOrder[i];
+                        partyRequest.targetIndices_4_[i] = partyOrder[i];
                     }
                     ResetActionContext_ov002_021536e0(&partyActionContext);
                     partyActionContext = actionTables;
@@ -115,7 +115,7 @@ extern "C" ARM void CastHealAllSpell_ov002_021594e8(struct Struct_ov002_021594e8
                 targetRequest.actionId_0_     = menu->actionId_1c26_;
                 targetRequest.casterIndex_2_  = casterIndex;
                 targetRequest.targetCount_3_  = 1;
-                targetRequest.unknown_4_[0] = targetIndex;
+                targetRequest.targetIndices_4_[0] = targetIndex;
                 ResetActionContext_ov002_021536e0(&targetActionContext);
                 targetActionContext = actionTables;
                 castResult  = ApplyFieldActionEffects_ov002_021536ec(&targetActionContext, &targetRequest, castResult);

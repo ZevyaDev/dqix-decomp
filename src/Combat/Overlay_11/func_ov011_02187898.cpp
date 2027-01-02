@@ -10,12 +10,12 @@ extern "C" int _s32_div_f(int a, int b);
 
 struct Struct_ov011_02187898 { char brightness_0_[8]; char duration_8_[8]; };
 
-// USA: func_ov011_02187898
-extern "C" ARM int func_ov011_02187898(struct Struct_ov011_02187898* arg0) {
-    GameResources* var0 = GetGameResources();
-    int var1 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)&arg0->brightness_0_);
-    int var2 = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)&arg0->duration_8_);
-    int var3 = _s32_div_f(var2, 0x22);
-    SetSubBrightness(var0, var1, var3);
+// USA: SetSubBrightnessWithDuration_ov011_02187898
+extern "C" ARM int SetSubBrightnessWithDuration_ov011_02187898(struct Struct_ov011_02187898* params) {
+    GameResources* gameResources = GetGameResources();
+    int brightness = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)&params->brightness_0_);
+    int scriptDuration = func_ov011_02184c30((struct ScriptValue_ov011_02184c30*)&params->duration_8_);
+    int duration = _s32_div_f(scriptDuration, 0x22);
+    SetSubBrightness(gameResources, brightness, duration);
     return 1;
 }

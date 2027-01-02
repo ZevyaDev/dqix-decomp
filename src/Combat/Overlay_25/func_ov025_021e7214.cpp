@@ -18,14 +18,14 @@ extern "C" void SetCameraRoll_0202e874(unsigned char* camera, short roll);
 
 struct Struct_ov025_021e7214 { char unknown_0_[8]; short roll_8_; };
 
-// USA: func_ov025_021e7214
-extern "C" ARM int func_ov025_021e7214(struct Struct_ov025_021e7214* arg0) {
-    void* var0 = GetBattleScene_ov000_02160130();
-    if (var0 != 0) {
-        *(unsigned char*)((char*)var0 + Enum_ov025_021e7214_24576 + Enum_ov025_021e7214_4053) = 1;
+// USA: RunBACTSetCameraRollCommand_ov025_021e7214
+extern "C" ARM int RunBACTSetCameraRollCommand_ov025_021e7214(struct Struct_ov025_021e7214* command) {
+    void* battleScene = GetBattleScene_ov000_02160130();
+    if (battleScene != 0) {
+        *(unsigned char*)((char*)battleScene + Enum_ov025_021e7214_24576 + Enum_ov025_021e7214_4053) = 1;
     }
-    GameState* var1 = GameState::GetInstance();
-    unsigned char* var2 = (unsigned char*)func_020100bc(var1);
-    SetCameraRoll_0202e874(var2, arg0->roll_8_);
+    GameState* gameState = GameState::GetInstance();
+    unsigned char* camera = (unsigned char*)func_020100bc(gameState);
+    SetCameraRoll_0202e874(camera, command->roll_8_);
     return 1;
 }

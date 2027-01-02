@@ -12,17 +12,17 @@ struct Struct_02068238 {
     char unknown_0_[0x8b0];
     int numbers_8b0_[0x10];
     unsigned char unknown_8f0_;
-    unsigned char unknown_8f1_[0x10];
+    unsigned char numberAlignments_8f1_[0x10];
     unsigned char unknown_901_;
-    unsigned char unknown_902_[0x10];
+    unsigned char numberWidths_902_[0x10];
 };
 
 // USA: ApplyValueTag_02068238
 extern "C" ARM void ApplyValueTag_02068238(signed char* arg0, char** arg1, struct Struct_02068238* arg2) {
     int var0 = ParseFirstNumber_02068200(arg0) - 1;
     int var1 = arg2->numbers_8b0_[var0];
-    unsigned char var2 = arg2->unknown_902_[var0];
-    unsigned char var3 = arg2->unknown_8f1_[var0];
+    unsigned char var2 = arg2->numberWidths_902_[var0];
+    unsigned char var3 = arg2->numberAlignments_8f1_[var0];
     if (var2 != 0) {
         int var4 = (var2 << 3) - GetNumberTextWidthForFont_02042658(0, var1);
         switch (var3) {

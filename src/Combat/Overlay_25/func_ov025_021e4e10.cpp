@@ -24,19 +24,19 @@ struct Struct_ov025_021e4e10_2 {
     struct Struct_ov025_021e4e10 orbit_70_;
 };
 
-// USA: func_ov025_021e4e10
-extern "C" ARM int func_ov025_021e4e10(void) {
-    GameState* var0 = GameState::GetInstance();
-    void* var1 = GetBattleScene_ov000_02160130();
-    struct Struct_ov025_021e4e10_2* var2 = (struct Struct_ov025_021e4e10_2*)func_020100bc(var0);
-    struct Struct_ov025_021e4e10 var3 = var2->target_10_;
-    struct Struct_ov025_021e4e10 var4 = var2->orbit_70_;
-    int var5 = GetBattleCamera_ov000_02160f14(var1);
-    SetCamera_020100c4(var0, var5);
-    ResetBattleCamera_ov000_0216d370(var5, 1, 1, 1);
-    struct Struct_ov025_021e4e10_2* var6 = (struct Struct_ov025_021e4e10_2*)func_020100bc(var0);
-    *(Vector3i*)((int*)&var6->target_10_) = *(Vector3i const*)((int*)&var3);
-    SetCameraOrbitFromArray_0202e694(var6, (int*)&var4);
+// USA: RunBACTSwitchToBattleCameraCommand_ov025_021e4e10
+extern "C" ARM int RunBACTSwitchToBattleCameraCommand_ov025_021e4e10(void) {
+    GameState* gameState = GameState::GetInstance();
+    void* battleScene = GetBattleScene_ov000_02160130();
+    struct Struct_ov025_021e4e10_2* previousCamera = (struct Struct_ov025_021e4e10_2*)func_020100bc(gameState);
+    struct Struct_ov025_021e4e10 savedTarget = previousCamera->target_10_;
+    struct Struct_ov025_021e4e10 savedOrbit = previousCamera->orbit_70_;
+    int battleCamera = GetBattleCamera_ov000_02160f14(battleScene);
+    SetCamera_020100c4(gameState, battleCamera);
+    ResetBattleCamera_ov000_0216d370(battleCamera, 1, 1, 1);
+    struct Struct_ov025_021e4e10_2* camera = (struct Struct_ov025_021e4e10_2*)func_020100bc(gameState);
+    *(Vector3i*)((int*)&camera->target_10_) = *(Vector3i const*)((int*)&savedTarget);
+    SetCameraOrbitFromArray_0202e694(camera, (int*)&savedOrbit);
     return 1;
 }
 

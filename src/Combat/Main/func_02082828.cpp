@@ -48,10 +48,10 @@ struct PartyMemberData_02082828_4 {
     unsigned char unknown_193_[0x161];
     Struct_02082828_3 battleParams_2f4_[8];
     unsigned char heldItems_454_[16];
-    unsigned char unknown_464_[27];
+    unsigned char skillPoints_464_[27];
     unsigned char unknown_47f_[9];
     Appearance_020827c4 appearance_488_;
-    unsigned char unknown_4a4_[0xc0];
+    unsigned char vocationEquipment_4a4_[0xc0];
     unsigned short remainingSkillPoints_564_;
     unsigned short unknown_566_;
     short objectIndex_568_;
@@ -70,7 +70,7 @@ struct PartyMemberData_02082828_4 {
     unsigned char learnedSpells_910_[9];
     unsigned char unknown_919_[3];
     Struct_02082828_5 levelStats_91c_[6];
-    unsigned char unknown_934_[22];
+    unsigned char levelAttributeSusceptibilities_934_[22];
     unsigned short unknown_94a_;
     unsigned int tactic_94c_;
     unsigned int vocation_950_;
@@ -121,11 +121,11 @@ extern "C" ARM void InitPartyMemberData_02082828(PartyMemberData_02082828_4* mem
     memberData->stats_0_[2].unknown_1_2_ = 1;
     memset(memberData->levelStats_91c_, 0, 24);
     memberData->levelStats_91c_[2].unknown_1_2_ = 1;
-    memset(memberData->unknown_934_, 100, 22);
+    memset(memberData->levelAttributeSusceptibilities_934_, 100, 22);
     InitModifiableCombatStats_020891cc(memberData->unknown_94_);
     for (int i = 0; i < 13; i++) ClearSeedBonus_02082cdc(&memberData->seedBonuses_850_[i]);
     InitAppearance_020827c4(&memberData->appearance_488_);
-    memset(memberData->unknown_4a4_, -1, 192);
+    memset(memberData->vocationEquipment_4a4_, -1, 192);
     memberData->levelStats_91c_[0].unknown_0_0_ = 0;
     memberData->stats_0_[0].unknown_0_0_ = memberData->levelStats_91c_[0].unknown_0_0_;
     memberData->levelStats_91c_[0].unknown_2_4_ = 0;
@@ -156,7 +156,7 @@ extern "C" ARM void InitPartyMemberData_02082828(PartyMemberData_02082828_4* mem
     memberData->flags_18_ = 0;
     memberData->keptTension_20_ = 0;
     memset(memberData->heldItems_454_, -1, 16);
-    memset(memberData->unknown_464_, 0, 27);
+    memset(memberData->skillPoints_464_, 0, 27);
     InitPartyMemberEquipmentItems_02083508((Struct_02082828_2*)memberData);
     memset(memberData->learnedSkillEntries_8ec_, 0, 36);
     memset(memberData->learnedSpells_910_, 0, 9);

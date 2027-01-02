@@ -32,7 +32,7 @@ struct Struct_ov003_021594c4_3 {
 };
 
 struct Struct_ov003_021594c4_4 {
-    unsigned char unknown_0_[2];
+    unsigned char layerValues_0_[2];
 };
 
 struct Struct_ov003_0217f380 {
@@ -170,8 +170,8 @@ extern "C" ARM void UpdateChurchMenuLoad_ov003_021594c4(Struct_ov003_021594c4_2*
             var9 = &church->bgLayers_1b0_[var10];
             ((BGLayer*)((unsigned char*)var9))->ConfigureTextMode(0);
             var9->isSubScreen_1c_0_ = 0;
-            var9->bgIndex_1c_4_ = var7.unknown_0_[var10];
-            ((BGLayer*)(var9))->SetPriority(var8.unknown_0_[var10]);
+            var9->bgIndex_1c_4_ = var7.layerValues_0_[var10];
+            ((BGLayer*)(var9))->SetPriority(var8.layerValues_0_[var10]);
             ((BGLayer*)((BGLayer_0204b12c*)var9))->AllocateIndexBuffer((SafeAllocator*)(&church->unknown_0_[1]));
             ((BGLayer*)((BGLayer_02020cb8_5*)var9))->SetOffset(0, 0);
         }
@@ -332,8 +332,8 @@ extern "C" ARM void UpdateChurchMenuLoad_ov003_021594c4(Struct_ov003_021594c4_2*
             bgLayer = &church->bgLayers_1b0_[i];
             ((BGLayer*)((unsigned char*)bgLayer))->ConfigureTextMode(0);
             bgLayer->isSubScreen_1c_0_ = 0;
-            bgLayer->bgIndex_1c_4_ = bgIndices.unknown_0_[i];
-            ((BGLayer*)(bgLayer))->SetPriority(priorities.unknown_0_[i]);
+            bgLayer->bgIndex_1c_4_ = bgIndices.layerValues_0_[i];
+            ((BGLayer*)(bgLayer))->SetPriority(priorities.layerValues_0_[i]);
             ((BGLayer*)((BGLayer_0204b12c*)bgLayer))->AllocateIndexBuffer((SafeAllocator*)(&church->unknown_0_[1]));
             ((BGLayer*)((BGLayer_02020cb8_5*)bgLayer))->SetOffset(0, 0);
         }

@@ -11,12 +11,12 @@ struct Struct_ov025_021e8510 {
     int halfAngle_8_;
 };
 
-// USA: func_ov025_021e8510
-extern "C" ARM int func_ov025_021e8510(struct Struct_ov025_021e8510* arg0) {
-    void* var0 = GetBattleScene_ov000_02160130();
-    if (!var0) return 1;
-    void* var1 = GetBattleCamera_ov000_02160f14(var0);
-    if (!var1) return 1;
-    SetCameraFieldOfView_0202e9a4((struct Struct_0202df68*)var1, arg0->halfAngle_8_);
+// USA: RunBACTSetCameraFieldOfViewCommand_ov025_021e8510
+extern "C" ARM int RunBACTSetCameraFieldOfViewCommand_ov025_021e8510(struct Struct_ov025_021e8510* command) {
+    void* battleScene = GetBattleScene_ov000_02160130();
+    if (!battleScene) return 1;
+    void* battleCamera = GetBattleCamera_ov000_02160f14(battleScene);
+    if (!battleCamera) return 1;
+    SetCameraFieldOfView_0202e9a4((struct Struct_0202df68*)battleCamera, command->halfAngle_8_);
     return 1;
 }

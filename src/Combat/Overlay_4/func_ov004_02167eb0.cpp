@@ -11,18 +11,18 @@ extern "C" void func_ov004_02167b78(void* arg0, int arg1);
 extern "C" void HandInMiniMedals_ov004_02167adc(void* menu);
 extern "C" void QueueMenuScriptEntry_ov011_021848a0(void* menu, int entryId);
 
-// USA: func_ov004_02167eb0
-extern "C" ARM int func_ov004_02167eb0(void* arg0) {
-	short var0, var1, var2;
+// USA: HandInMiniMedalsAndQueueMessage_ov004_02167eb0
+extern "C" ARM int HandInMiniMedalsAndQueueMessage_ov004_02167eb0(void* menu) {
+	short handedInCount, ownedCount, neededCount;
 	unsigned char var3;
-	int var4;
-	GetMiniMedalProgress_ov004_0216794c(&var0, &var1, &var2, &var3, &var4);
-	func_ov004_02167b78(arg0, 0);
-	HandInMiniMedals_ov004_02167adc(arg0);
+	int nextRewardIndex;
+	GetMiniMedalProgress_ov004_0216794c(&handedInCount, &ownedCount, &neededCount, &var3, &nextRewardIndex);
+	func_ov004_02167b78(menu, 0);
+	HandInMiniMedals_ov004_02167adc(menu);
 	if (var3 != 0) {
-		QueueMenuScriptEntry_ov011_021848a0(arg0, 0x28);
+		QueueMenuScriptEntry_ov011_021848a0(menu, 0x28);
 	} else {
-		QueueMenuScriptEntry_ov011_021848a0(arg0, 0x33);
+		QueueMenuScriptEntry_ov011_021848a0(menu, 0x33);
 	}
 	return 0;
 }
