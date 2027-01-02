@@ -21,7 +21,7 @@ struct Struct_ov031_0221e6e8 {
     unsigned char macAddress_30_[6];
     char unknown_36_[2];
     int listedValueCount_38_;
-    unsigned char unknown_3c_[16];
+    unsigned char listedValues_3c_[16];
     unsigned int unknown_4c_;
     int unknown_50_;
 };
@@ -41,9 +41,9 @@ extern "C" THUMB void ConvertAccessPointDescription_ov031_0221e6e8(Struct_ov031_
     tableIndex = 0;
     do {
         if (description->unknown_30_ & tableEntry->bitMask_0_) {
-            accessPoint->unknown_3c_[listedValueCount] = tableEntry->unknown_2_;
+            accessPoint->listedValues_3c_[listedValueCount] = tableEntry->unknown_2_;
             if (description->unknown_2e_ & tableEntry->bitMask_0_)
-                accessPoint->unknown_3c_[listedValueCount] = accessPoint->unknown_3c_[listedValueCount] | 0x80;
+                accessPoint->listedValues_3c_[listedValueCount] = accessPoint->listedValues_3c_[listedValueCount] | 0x80;
             listedValueCount++;
         }
         tableIndex++;

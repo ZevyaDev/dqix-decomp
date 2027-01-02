@@ -27,14 +27,14 @@ struct NPCPlacement_0206bf2c {
     unsigned char movementType_1f_;
     unsigned short tintColor_20_;
     unsigned char unknown_22_[2];
-    unsigned char unknown_24_[0x10];
+    unsigned char wanderBounds_24_[0x10];
     unsigned int pFirstNode_34_;
     unsigned int moveSpeed_38_;
     unsigned int angleOffset_3c_;
     unsigned int pTalkAreas_40_;
     unsigned short scriptOrder_44_;
     short questId_46_;
-    unsigned char unknown_48_[0xc];
+    unsigned char haloOffset_48_[0xc];
     unsigned int animationFilePath_54_;
     unsigned int animationName_58_;
     unsigned int pCollisionCircle_5c_;

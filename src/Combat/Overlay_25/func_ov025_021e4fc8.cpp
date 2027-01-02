@@ -17,16 +17,16 @@ extern int data_ov025_021ef988;
 
 struct Struct_ov025_021e4fc8 { char unknown_0_[8]; unsigned char slotIndex_8_; };
 
-// USA: func_ov025_021e4fc8
-extern "C" ARM int func_ov025_021e4fc8(struct Struct_ov025_021e4fc8* arg0) {
-    void* var0 = GetEffectObjectSlot_ov025_021e8cf0(*(char**)((char*)&data_ov025_021ef988 + Enum_ov025_021e4fc8_12), arg0->slotIndex_8_);
-    if (var0) {
-        GameState* var1 = GameState::GetInstance();
-        ClearGameObjectByIndex_0200fd48(var1, *(int*)var0);
-        void* var2 = GetEffectManager_02057924();
-        void* var3 = GetEffectSlotByObjectIndex_02058658(var2, *(int*)var0);
-        if (var3) {
-            ResetEffectSlot_02059cc8((unsigned char*)var3);
+// USA: RunBACTRemoveEffectObjectCommand_ov025_021e4fc8
+extern "C" ARM int RunBACTRemoveEffectObjectCommand_ov025_021e4fc8(struct Struct_ov025_021e4fc8* command) {
+    void* objectSlot = GetEffectObjectSlot_ov025_021e8cf0(*(char**)((char*)&data_ov025_021ef988 + Enum_ov025_021e4fc8_12), command->slotIndex_8_);
+    if (objectSlot) {
+        GameState* gameState = GameState::GetInstance();
+        ClearGameObjectByIndex_0200fd48(gameState, *(int*)objectSlot);
+        void* effectManager = GetEffectManager_02057924();
+        void* effectSlot = GetEffectSlotByObjectIndex_02058658(effectManager, *(int*)objectSlot);
+        if (effectSlot) {
+            ResetEffectSlot_02059cc8((unsigned char*)effectSlot);
         }
     }
     return 1;

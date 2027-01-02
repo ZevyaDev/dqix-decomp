@@ -7,9 +7,9 @@ struct Struct_ov024_021fbefc {
 
 extern "C" void EvaluatePartyStatusAction_ov024_021fd954(struct Struct_ov024_021fbefc* tacticAI, int statusEffect);
 
-// USA: func_ov024_021fbefc
-extern "C" ARM void func_ov024_021fbefc(struct Struct_ov024_021fbefc* arg0) {
-    if (arg0->estimatedAttackCount_c_ >= 3) {
-        EvaluatePartyStatusAction_ov024_021fd954(arg0, 4);
+// USA: EvaluateWakeUpAction_ov024_021fbefc
+extern "C" ARM void EvaluateWakeUpAction_ov024_021fbefc(struct Struct_ov024_021fbefc* tacticAI) {
+    if (tacticAI->estimatedAttackCount_c_ >= 3) {
+        EvaluatePartyStatusAction_ov024_021fd954(tacticAI, 4);
     }
 }

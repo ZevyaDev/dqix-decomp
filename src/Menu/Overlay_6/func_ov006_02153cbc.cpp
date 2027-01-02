@@ -14,7 +14,7 @@ struct Struct_ov006_02153cbc_2 {
 };
 struct Struct_ov006_02153cbc_3 {
     char unknown_0_[0x68];
-    char unknown_68_[0x48];
+    char secondRecords_68_[0x48];
 };
 extern "C" {
 void ResetAlchemyRecipeState_ov006_02153e54(Struct_ov006_02153cbc*);
@@ -66,7 +66,7 @@ extern "C" ARM void RecordAlchemyRecipeMade_ov006_02153cbc(void* recipeBook, sho
         SetAlchemyCount_020ac08c(&alchemyCount);
         Struct_ov006_02153cbc_3 battleRecords;
         GetBattleRecords_020ac4c0(&battleRecords);
-        AddAlchemyCountToSecondRecords_020a0228(battleRecords.unknown_68_, 1);
+        AddAlchemyCountToSecondRecords_020a0228(battleRecords.secondRecords_68_, 1);
         SetBattleRecords_020ac494(&battleRecords);
     }
     BackgroundLoader::RemoveLockGlobal();

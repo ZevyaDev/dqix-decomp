@@ -5,7 +5,7 @@ extern "C" void ResetNotice_02093980(char* noticeBytes);
 
 struct Notice_02093980 {
 #if defined(jpn)
-    char unknown_0_[11];
+    char name_0_[11];
     unsigned char unknown_b_;
 #else
     char unknown1_0_[48];

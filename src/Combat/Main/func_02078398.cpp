@@ -51,28 +51,28 @@ struct Struct_02078398 : Object3D {
     short fadeOutEffectId_178_;
 };
 
-// USA: func_02078398
-extern "C" ARM void func_02078398(struct Struct_02078398* arg0) {
-    if (arg0->GetInheritedAlpha() == 0) {
-        InitFieldMonster_02076a8c((unsigned char*)arg0);
-        arg0->MakeHidden();
+// USA: UpdateFieldMonsterFadeOutState_02078398
+extern "C" ARM void UpdateFieldMonsterFadeOutState_02078398(struct Struct_02078398* monster) {
+    if (monster->GetInheritedAlpha() == 0) {
+        InitFieldMonster_02076a8c((unsigned char*)monster);
+        monster->MakeHidden();
         return;
     }
 
-    if (arg0->GetInheritedAlpha() == 0x1f) {
-        int* var0 = GetCollidedWallTriangle_02033f44((struct Struct_02033f44*)arg0);
-        Vector3fix var1 = arg0->position_;
-        var1.y = 0;
-        if (Vector3fix_Distance(&var1, &arg0->targetPosition_158_) < 0x2000 || var0 != 0) {
-            arg0->moveSpeed_b2_ = 0;
-            arg0->TransitionInheritedAlpha(0, 0x7d);
-            if (arg0->fadeOutEffectId_178_ > 0) {
-                void* var2 = GetEffectManager_02057924();
-                struct EffectParams_02078398_2 var3;
-                InitEffectParams_02078484(&var3);
-                var3.unknown_2c_ = arg0->position_;
-                var3.unknown_44_ = arg0->GetScale();
-                PlayEffect_02057fb4(var2, (int)arg0->fadeOutEffectId_178_, &var3);
+    if (monster->GetInheritedAlpha() == 0x1f) {
+        int* wallTriangle = GetCollidedWallTriangle_02033f44((struct Struct_02033f44*)monster);
+        Vector3fix horizontalPosition = monster->position_;
+        horizontalPosition.y = 0;
+        if (Vector3fix_Distance(&horizontalPosition, &monster->targetPosition_158_) < 0x2000 || wallTriangle != 0) {
+            monster->moveSpeed_b2_ = 0;
+            monster->TransitionInheritedAlpha(0, 0x7d);
+            if (monster->fadeOutEffectId_178_ > 0) {
+                void* effectManager = GetEffectManager_02057924();
+                struct EffectParams_02078398_2 effectParams;
+                InitEffectParams_02078484(&effectParams);
+                effectParams.unknown_2c_ = monster->position_;
+                effectParams.unknown_44_ = monster->GetScale();
+                PlayEffect_02057fb4(effectManager, (int)monster->fadeOutEffectId_178_, &effectParams);
             }
         }
     }

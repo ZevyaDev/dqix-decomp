@@ -16,7 +16,7 @@ struct Struct_0209fd64 {
     char unknown_0_[0x8];
     int pScriptData_8_;
     int scriptSize_c_;
-    char unknown_10_[0x1000];
+    char scriptVM_10_[0x1000];
 };
 
 // USA: LoadQuestBattleScript_0209fd64
@@ -31,6 +31,6 @@ extern "C" ARM void LoadQuestBattleScript_0209fd64(struct Struct_0209fd64* scrip
         func_020c9be0();
     }
 
-    InitScriptVM_ov017_021d4c04(&script->unknown_10_, script->pScriptData_8_, var0, 0x80, var1, 0x200);
-    SetQuestBattleScriptNatives_0209dc4c(&script->unknown_10_);
+    InitScriptVM_ov017_021d4c04(&script->scriptVM_10_, script->pScriptData_8_, var0, 0x80, var1, 0x200);
+    SetQuestBattleScriptNatives_0209dc4c(&script->scriptVM_10_);
 }

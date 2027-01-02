@@ -27,52 +27,52 @@ struct Struct_ov002_021546c8_2 {
     short actionId_0_;
     signed char casterIndex_2_;
     unsigned char targetCount_3_;
-    signed char unknown_4_[4];
+    signed char targetIndices_4_[4];
     struct Struct_ov002_021546c8 effectResults_8_[4];
     struct Struct_ov002_021546c8 addedEffectResults_20_[4];
 };
 
-// USA: func_ov002_021546c8
-extern "C" ARM int func_ov002_021546c8(void *arg0, struct Struct_ov002_021546c8_2 *arg1, void *arg2, int arg3) {
+// USA: ApplySeedToFieldActionTargets_ov002_021546c8
+extern "C" ARM int ApplySeedToFieldActionTargets_ov002_021546c8(void *actionContext, struct Struct_ov002_021546c8_2 *request, void *actionData, int arg3) {
 #if defined(jpn)
     enum { Enum_ov002_021546c8_336 = 0x144, Enum_ov002_021546c8_2384 = 0x8b8 };
 #else
     enum { Enum_ov002_021546c8_336 = 0x150, Enum_ov002_021546c8_2384 = 0x950 };
 #endif
-    if (arg1 == NULL) return 0;
-    if (arg2 == NULL) return 0;
+    if (request == NULL) return 0;
+    if (actionData == NULL) return 0;
 
-    GameState *var0              = GameState::GetInstance();
-    void *var1                    = func_0202ae18();
+    GameState *gameState              = GameState::GetInstance();
+    void *wireless                    = func_0202ae18();
     int var2                    = 0;
-    struct Struct_ov002_021546c8 *var3 = arg1->effectResults_8_;
-    if (arg3) var3 = arg1->addedEffectResults_20_;
+    struct Struct_ov002_021546c8 *results = request->effectResults_8_;
+    if (arg3) results = request->addedEffectResults_20_;
 
-    int var4;
-    for (var4 = 0; var4 < 4; var4++) {
-        ClearFieldActionEffectResult_ov002_02153e90(&var3[var4]);
+    int i;
+    for (i = 0; i < 4; i++) {
+        ClearFieldActionEffectResult_ov002_02153e90(&results[i]);
     }
 
-    for (var4 = 0; var4 < arg1->targetCount_3_; var4++) {
-        struct Struct_ov002_021546c8 *var5 = &var3[var4];
-        int var6                  = arg1->unknown_4_[var4];
-        if (!ArePartyMembersInSameZone_ov002_02154a6c(arg0, var6, arg1->casterIndex_2_)) {
-            var5->result_0_ = 1;
+    for (i = 0; i < request->targetCount_3_; i++) {
+        struct Struct_ov002_021546c8 *effectResult = &results[i];
+        int targetIndex                  = request->targetIndices_4_[i];
+        if (!ArePartyMembersInSameZone_ov002_02154a6c(actionContext, targetIndex, request->casterIndex_2_)) {
+            effectResult->result_0_ = 1;
             continue;
         }
-        if (IsPartyMemberInBattle_ov002_02154b94(arg0, var6)) {
-            var5->result_0_ = 2;
+        if (IsPartyMemberInBattle_ov002_02154b94(actionContext, targetIndex)) {
+            effectResult->result_0_ = 2;
             continue;
         }
-        GameObject *var7 = GetPartyMemberBaseByIndex_0200ff1c(var0, var6);
-        if (var7 == NULL) continue;
-        var5->amount_2_ = ApplySeed_02084a64(*(void **) ((char *) var7 + Enum_ov002_021546c8_336), arg1->actionId_0_);
-        if (var5->amount_2_ <= 0) continue;
-        var5->result_0_ = 3;
-        CalculatePartyMemberStats_02083e28(*(void **) ((char *) var7 + Enum_ov002_021546c8_336), 0);
-        if (IsLocalWirelessOn_0202b7d8((int *) var1)) {
-            QueuePartyMemberSeedBonusesPacket_ov017_021cf078(var6, *(int *) (*(char **) ((char *) var7 + Enum_ov002_021546c8_336) + Enum_ov002_021546c8_2384) & 0xff, 1);
-            QueuePartyMemberStatusPacket_ov017_021c9e00(var6, 0, 0, 1);
+        GameObject *member = GetPartyMemberBaseByIndex_0200ff1c(gameState, targetIndex);
+        if (member == NULL) continue;
+        effectResult->amount_2_ = ApplySeed_02084a64(*(void **) ((char *) member + Enum_ov002_021546c8_336), request->actionId_0_);
+        if (effectResult->amount_2_ <= 0) continue;
+        effectResult->result_0_ = 3;
+        CalculatePartyMemberStats_02083e28(*(void **) ((char *) member + Enum_ov002_021546c8_336), 0);
+        if (IsLocalWirelessOn_0202b7d8((int *) wireless)) {
+            QueuePartyMemberSeedBonusesPacket_ov017_021cf078(targetIndex, *(int *) (*(char **) ((char *) member + Enum_ov002_021546c8_336) + Enum_ov002_021546c8_2384) & 0xff, 1);
+            QueuePartyMemberStatusPacket_ov017_021c9e00(targetIndex, 0, 0, 1);
         }
         var2 = 1;
     }

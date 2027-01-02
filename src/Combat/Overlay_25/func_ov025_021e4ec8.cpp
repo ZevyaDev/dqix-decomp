@@ -15,8 +15,8 @@ extern Struct_ov025_021ef988_7 data_ov025_021ef988;
 
 extern "C" void PopBACTResourceLevel_ov025_021e8af8(void* bactResources);
 
-// USA: func_ov025_021e4ec8
-extern "C" ARM int func_ov025_021e4ec8(void) {
+// USA: RunBACTPopResourceLevelCommand_ov025_021e4ec8
+extern "C" ARM int RunBACTPopResourceLevelCommand_ov025_021e4ec8(void) {
     PopBACTResourceLevel_ov025_021e8af8(data_ov025_021ef988.pBACTState_c_);
     return 1;
 }

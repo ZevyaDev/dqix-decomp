@@ -59,7 +59,7 @@ struct Struct_02083e28_11 {
 };
 
 struct Struct_02083e28 {
-    unsigned char unknown_0_[0x18];
+    unsigned char attributeSusceptibilities_0_[0x18];
 };
 
 struct Struct_02083e28_2 {
@@ -73,7 +73,7 @@ struct PartyMemberData_02083e28_3 {
     unsigned short unknown_1c_;
     unsigned short unknown_1e_;
     char unknown_20_;
-    unsigned char unknown_21_[0x18];
+    unsigned char currentAttributeSusceptibilities_21_[0x18];
     char unknown_39_[0x33];
     unsigned short maxHP_6c_;
     unsigned short maxMP_6e_;
@@ -82,7 +82,7 @@ struct PartyMemberData_02083e28_3 {
     unsigned short agility_74_;
     char unknown_76_[2];
     struct Struct_02083e28_10 charmMagicalMightAndMagicalMending_78_;
-    unsigned char unknown_7c_[0x18];
+    unsigned char attributeSusceptibilities_7c_[0x18];
     char unknown_94_[0x100];
     struct ItemData_0208358c_2 equipment_194_[11];
     struct Struct_02083e28_11 unknown_2f4_[8];
@@ -94,7 +94,7 @@ struct PartyMemberData_02083e28_3 {
     struct Struct_02083e28_2 seedBonuses_850_[17];
     struct Struct_02083e28_10 levelStats_91c_[3];
     char unknown_928_[0xc];
-    unsigned char unknown_934_[0x16];
+    unsigned char levelAttributeSusceptibilities_934_[0x16];
     char unknown_94a_[6];
     int vocation_950_;
 };
@@ -299,7 +299,7 @@ extern "C" ARM void CalculatePartyMemberStats_02083e28(struct PartyMemberData_02
 
         short var35[0x16] = {0};
         for (int i = 0; i < 0x16; i++) {
-            var35[i] = memberData->unknown_934_[i];
+            var35[i] = memberData->levelAttributeSusceptibilities_934_[i];
         }
         for (int i = 0; i < 8; i++) {
             struct Struct_02083e28_11* var38 = &memberData->unknown_2f4_[i];
@@ -330,10 +330,10 @@ extern "C" ARM void CalculatePartyMemberStats_02083e28(struct PartyMemberData_02
         memset(&var39, 100, 0x16);
         for (int i = 0; i < 0x16; i++) {
             if (var35[i] < 0) var35[i] = 0;
-            var39.unknown_0_[i] = var35[i];
+            var39.attributeSusceptibilities_0_[i] = var35[i];
         }
-        inline_02083e28(memberData->unknown_7c_, var39);
-        inline_02083e28(memberData->unknown_21_, var39);
+        inline_02083e28(memberData->attributeSusceptibilities_7c_, var39);
+        inline_02083e28(memberData->currentAttributeSusceptibilities_21_, var39);
     } else {
         *outStats->pMPAbsorption_c_ = var9;
         *outStats->pEvasionChance_14_ = var11;

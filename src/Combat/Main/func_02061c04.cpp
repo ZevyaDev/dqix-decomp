@@ -141,7 +141,7 @@ extern "C" void SetPartyTrickUnlocked_0206e348(unsigned char*, int, int);
 #define REGION_VALUE(jpnValue, usaValue) usaValue
 #endif
 
-struct Struct_02061c04_17 { unsigned short unknown_0_, unknown_2_, unknown_4_, unknown_6_, unknown_8_, unknown_a_; unsigned short unknown_c_[8]; };
+struct Struct_02061c04_17 { unsigned short actionType_0_, unknown_2_, unknown_4_, unknown_6_, unknown_8_, unknown_a_; unsigned short unknown_c_[8]; };
 
 struct Struct_02061c04_18 { unsigned short unknown_0_0_ : 4; unsigned short flags_0_4_ : 12; };
 
@@ -272,7 +272,7 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
     struct Struct_02061c04_10 var9;
     unsigned short var10[14];
     struct { int unknown_0_, unknown_4_, unknown_8_; } var11;
-    switch (action->unknown_0_) {
+    switch (action->actionType_0_) {
     SafeAllocator var12;
     struct Struct_ov009_0218aa28 var13;
     struct Struct_ov009_0218aa28 var14;
@@ -759,14 +759,14 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         return 1;
     }
     case 0x9b: {
-        var4.unknown_0_ = 0x68;
+        var4.actionType_0_ = 0x68;
         var4.unknown_2_ = action->unknown_4_;
         RunTriggerAction_02061c04(flagManager, &var4, triggerResult);
         DeferTriggerAction_0206445c((int)flagManager, (Struct_02061c04_25 *)action, (Struct_02061c04_26 *)triggerResult);
         return 1;
     }
     case 0x9c: {
-        var5.unknown_0_ = 0x7f;
+        var5.actionType_0_ = 0x7f;
         var5.unknown_2_ = action->unknown_2_;
         RunTriggerAction_02061c04(flagManager, &var5, triggerResult);
         DeferTriggerAction_0206445c((int)flagManager, (Struct_02061c04_25 *)action, (Struct_02061c04_26 *)triggerResult);
@@ -774,9 +774,9 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
     }
     case 0x9d: {
         switch ((short)action->unknown_4_) {
-        case 0: var6.unknown_0_ = 0x7d; break;
-        case 2: var6.unknown_0_ = 0x7f; break;
-        case 3: var6.unknown_0_ = 0x81; break;
+        case 0: var6.actionType_0_ = 0x7d; break;
+        case 2: var6.actionType_0_ = 0x7f; break;
+        case 3: var6.actionType_0_ = 0x81; break;
         default: return 0;
         }
         var6.unknown_2_ = action->unknown_2_;
@@ -785,13 +785,13 @@ extern "C" ARM int RunTriggerAction_02061c04(void *flagManager, Struct_02061c04_
         return 1;
     }
     case 0x9e: {
-        var7.unknown_0_ = 0x75;
+        var7.actionType_0_ = 0x75;
         var7.unknown_2_ = action->unknown_2_;
         var7.unknown_4_ = action->unknown_4_;
         return RunTriggerAction_02061c04(flagManager, &var7, triggerResult);
     }
     case 0x9f: {
-        var8.unknown_0_ = 0x74;
+        var8.actionType_0_ = 0x74;
         var8.unknown_2_ = action->unknown_2_;
         var8.unknown_4_ = action->unknown_4_;
         return RunTriggerAction_02061c04(flagManager, &var8, triggerResult);

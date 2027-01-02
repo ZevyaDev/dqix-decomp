@@ -120,7 +120,7 @@ struct QueueNode_020469f8_2;
 extern "C" void PrependToQueue_020469f8(struct Queue_020469f8* queue, struct QueueNode_020469f8_2* node);
 
 extern "C" void func_ov004_0215e25c(void*, void*);
-extern "C" void func_ov004_02168684();
+extern "C" void SetupMiniMedalMenu_ov004_02168684();
 extern "C" void func_ov004_021689d8(SafeAllocator*, void*);
 extern char gDQVCMenuFileName_020f0b40[];
 extern char gMedalMenuFileName_020f0b4c[];
@@ -531,7 +531,7 @@ extern "C" ARM void RunDeferredTriggerActions_0206f81c(void* triggerResult) {
                     SetMenuTaskFadeOutSkipped_ov017_021b2bf4((Struct_0206f81c_3*)menuTask, 1);
                     SetMenuTaskFieldHideSkipped_ov017_021b2c0c((Struct_0206f81c_4*)menuTask, 1);
                     SetMenuTaskFileName_ov017_021b2ba0((MenuTask_0206f81c_2*)menuTask, gMedalMenuFileName_020f0b4c);
-                    SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)func_ov004_02168684, OVERLAY_ID(4));
+                    SetMenuTaskSetupFunction_ov017_021b2bd0(menuTask, (int)SetupMiniMedalMenu_ov004_02168684, OVERLAY_ID(4));
                     PrependToQueue_020469f8(var76, (struct QueueNode_020469f8_2*)menuTask);
                     break;
                 }

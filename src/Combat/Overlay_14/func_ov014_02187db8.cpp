@@ -86,64 +86,64 @@ bool IsDefeatedMonsterListConfirmPressed_ov014_02186f10(Struct_ov014_02186bc8* d
 
 extern char gSoundEffectManager_02108760[];
 
-// USA: func_ov014_02187db8
-extern "C" ARM void func_ov014_02187db8(Struct_ov014_02186bc8* arg0)
+// USA: UpdateDefeatedMonsterFamilyList_ov014_02187db8
+extern "C" ARM void UpdateDefeatedMonsterFamilyList_ov014_02187db8(Struct_ov014_02186bc8* defeatedMonsterList)
 {
-    if (arg0->stateStep_17b_ == 0)
+    if (defeatedMonsterList->stateStep_17b_ == 0)
     {
-        if (!(arg0->flags_17e_ & 0x10))
+        if (!(defeatedMonsterList->flags_17e_ & 0x10))
         {
-            arg0->activeWindowId_170_ = 2;
-            if (arg0->familyCursorTextId_174_ < 0)
-                arg0->familyCursorTextId_174_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(arg0->pMenuLayout_c0_, arg0->activeWindowId_170_);
-            OpenMenuLayoutWindow_020813ec(arg0->pMenuLayout_c0_, arg0->activeWindowId_170_);
-            arg0->family_17d_ = arg0->familyCursorTextId_174_ - 0xb;
-            short var0 = 0;
-            arg0->pFirstListItem_b8_ = FilterAndSortMonsterList_020974b0(&arg0->monsterList_a4_, arg0->family_17d_, -1, (arg0->flags_17e_ & 8) != 0, 0x10, &var0);
-            arg0->pPageFirstItem_bc_ = arg0->pFirstListItem_b8_;
-            OpenDefeatedMonsterListHeaderWindow_ov014_02188330(arg0);
-            arg0->stateStep_17b_++;
+            defeatedMonsterList->activeWindowId_170_ = 2;
+            if (defeatedMonsterList->familyCursorTextId_174_ < 0)
+                defeatedMonsterList->familyCursorTextId_174_ = GetMenuLayoutWindowFirstSelectableTextId_02080468(defeatedMonsterList->pMenuLayout_c0_, defeatedMonsterList->activeWindowId_170_);
+            OpenMenuLayoutWindow_020813ec(defeatedMonsterList->pMenuLayout_c0_, defeatedMonsterList->activeWindowId_170_);
+            defeatedMonsterList->family_17d_ = defeatedMonsterList->familyCursorTextId_174_ - 0xb;
+            short itemCount = 0;
+            defeatedMonsterList->pFirstListItem_b8_ = FilterAndSortMonsterList_020974b0(&defeatedMonsterList->monsterList_a4_, defeatedMonsterList->family_17d_, -1, (defeatedMonsterList->flags_17e_ & 8) != 0, 0x10, &itemCount);
+            defeatedMonsterList->pPageFirstItem_bc_ = defeatedMonsterList->pFirstListItem_b8_;
+            OpenDefeatedMonsterListHeaderWindow_ov014_02188330(defeatedMonsterList);
+            defeatedMonsterList->stateStep_17b_++;
         }
     }
-    else if (arg0->stateStep_17b_ == 1)
+    else if (defeatedMonsterList->stateStep_17b_ == 1)
     {
-        arg0->pCursorTextId_d0_ = &arg0->familyCursorTextId_174_;
-        arg0->family_17d_ = arg0->familyCursorTextId_174_ - 0xb;
-        if (arg0->cursorResult_160_ != 0 || arg0->previousCursorTextId_178_ != *arg0->pCursorTextId_d0_)
+        defeatedMonsterList->pCursorTextId_d0_ = &defeatedMonsterList->familyCursorTextId_174_;
+        defeatedMonsterList->family_17d_ = defeatedMonsterList->familyCursorTextId_174_ - 0xb;
+        if (defeatedMonsterList->cursorResult_160_ != 0 || defeatedMonsterList->previousCursorTextId_178_ != *defeatedMonsterList->pCursorTextId_d0_)
         {
-            short var1 = 0;
-            arg0->pFirstListItem_b8_ = FilterAndSortMonsterList_020974b0(&arg0->monsterList_a4_, arg0->family_17d_, -1, (arg0->flags_17e_ & 8) != 0, 0x10, &var1);
-            arg0->pPageFirstItem_bc_ = arg0->pFirstListItem_b8_;
-            OpenDefeatedMonsterListHeaderWindow_ov014_02188330(arg0);
+            short itemCount = 0;
+            defeatedMonsterList->pFirstListItem_b8_ = FilterAndSortMonsterList_020974b0(&defeatedMonsterList->monsterList_a4_, defeatedMonsterList->family_17d_, -1, (defeatedMonsterList->flags_17e_ & 8) != 0, 0x10, &itemCount);
+            defeatedMonsterList->pPageFirstItem_bc_ = defeatedMonsterList->pFirstListItem_b8_;
+            OpenDefeatedMonsterListHeaderWindow_ov014_02188330(defeatedMonsterList);
         }
-        if (IsDefeatedMonsterListConfirmPressed_ov014_02186f10(arg0))
+        if (IsDefeatedMonsterListConfirmPressed_ov014_02186f10(defeatedMonsterList))
         {
             PlaySoundEffect_0205eaa0((SoundEffectManager_02108760*)gSoundEffectManager_02108760, 1, 0);
-            ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)arg0->keyRepeat_14c_);
-            if (CountDefeatedMonsterListItems_ov014_021874f8((Struct_ov014_02186bc8_3*)arg0) != 0)
+            ResetKeyRepeat_0208203c((KeyRepeat_02081f20_2*)defeatedMonsterList->keyRepeat_14c_);
+            if (CountDefeatedMonsterListItems_ov014_021874f8((Struct_ov014_02186bc8_3*)defeatedMonsterList) != 0)
             {
-                CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->pMenuLayout_c0_, arg0->activeWindowId_170_);
-                arg0->pCursorTextId_d0_ = NULL;
-                arg0->state_17a_ = 4;
-                arg0->stateStep_17b_ = 0;
-                arg0->flags_17e_ |= 0x10;
+                CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)defeatedMonsterList->pMenuLayout_c0_, defeatedMonsterList->activeWindowId_170_);
+                defeatedMonsterList->pCursorTextId_d0_ = NULL;
+                defeatedMonsterList->state_17a_ = 4;
+                defeatedMonsterList->stateStep_17b_ = 0;
+                defeatedMonsterList->flags_17e_ |= 0x10;
             }
         }
-        else if (IsDefeatedMonsterListCancelPressed_ov014_02186ff0((char*)arg0))
+        else if (IsDefeatedMonsterListCancelPressed_ov014_02186ff0((char*)defeatedMonsterList))
         {
-            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->pMenuLayout_c0_, arg0->activeWindowId_170_);
-            arg0->familyCursorTextId_174_ = -1;
-            arg0->family_17d_ = -1;
-            arg0->state_17a_ = 2;
-            arg0->stateStep_17b_ = 0;
+            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)defeatedMonsterList->pMenuLayout_c0_, defeatedMonsterList->activeWindowId_170_);
+            defeatedMonsterList->familyCursorTextId_174_ = -1;
+            defeatedMonsterList->family_17d_ = -1;
+            defeatedMonsterList->state_17a_ = 2;
+            defeatedMonsterList->stateStep_17b_ = 0;
         }
         else if (g_keyManager.TestKeysPressed(0x800))
         {
-            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)arg0->pMenuLayout_c0_, arg0->activeWindowId_170_);
-            arg0->familyCursorTextId_174_ = -1;
-            arg0->family_17d_ = -1;
-            arg0->state_17a_ = 5;
-            arg0->stateStep_17b_ = 0;
+            CloseMenuLayoutWindow_0207fdcc((MenuLayout_0207fdcc_2*)defeatedMonsterList->pMenuLayout_c0_, defeatedMonsterList->activeWindowId_170_);
+            defeatedMonsterList->familyCursorTextId_174_ = -1;
+            defeatedMonsterList->family_17d_ = -1;
+            defeatedMonsterList->state_17a_ = 5;
+            defeatedMonsterList->stateStep_17b_ = 0;
         }
     }
 }

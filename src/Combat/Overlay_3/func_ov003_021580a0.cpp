@@ -13,14 +13,14 @@ struct Struct_ov003_021575dc {
 	char unknown_0_[4];
 	void* unknown_4_;      // 0x4
 	char unknown_8_[4];
-	char unknown_c_[0x38]; // 0xc
-	char unknown_44_[Enum_ov003_021580a0_512];
+	char name_c_[0x38]; // 0xc
+	char textBuffer_44_[Enum_ov003_021580a0_512];
 };
 
 // USA: InitAccoladeEntry_ov003_021580a0
 extern "C" ARM void InitAccoladeEntry_ov003_021580a0(struct Struct_ov003_021575dc* entry) {
 	ClearAccoladeEntry_020a1380((struct Struct_020a1180*)entry);
-	memset(entry->unknown_c_, 0, sizeof(entry->unknown_c_));
-	memset(entry->unknown_44_, 0, sizeof(entry->unknown_44_));
-	entry->unknown_4_ = entry->unknown_44_;
+	memset(entry->name_c_, 0, sizeof(entry->name_c_));
+	memset(entry->textBuffer_44_, 0, sizeof(entry->textBuffer_44_));
+	entry->unknown_4_ = entry->textBuffer_44_;
 }

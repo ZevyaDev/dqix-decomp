@@ -43,7 +43,7 @@ struct Struct_ov017_021bb27c_4 {
 struct Struct_ov017_021bb27c_5 { unsigned short unknown_0_; unsigned char isZoneChangeRequested_2_; char unknown_3_[0xb]; unsigned char unknown_e_; };
 struct Struct_ov017_021bb27c_6 { unsigned short unknown_0_; unsigned char isQueued_2_; };
 struct Struct_ov017_021bb27c_7 {
-    char unknown_0_[8]; unsigned short unknown_8_, state_a_; char unknown_c_[5]; unsigned char unknown_11_, isSentToGuests_12_;
+    char unknown_0_[8]; unsigned short eventId_8_, state_a_; char unknown_c_[5]; unsigned char unknown_11_, isSentToGuests_12_;
     char unknown_13_[3]; unsigned short unknown_16_, syncEventId_18_;
 #if defined(jpn)
     char unknown_1a_[0x78 - 0x1a];
@@ -116,7 +116,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
     if (!TestFlags00(gameResources, 0x1000)) {
         DestroyScriptAllocators_ov001_0215aa5c();
     }
-    if (eventTask->unknown_8_ == 0x7343 || eventTask->unknown_8_ == 0x7346 || eventTask->unknown_8_ == 0x7349) zone->endedEventId_27d6_ = eventTask->unknown_8_;
+    if (eventTask->eventId_8_ == 0x7343 || eventTask->eventId_8_ == 0x7346 || eventTask->eventId_8_ == 0x7349) zone->endedEventId_27d6_ = eventTask->eventId_8_;
     for (int i = 0; i < 4; i++) {
         GameObject* partyMember = gameState->GetPartyMemberByIndex(i);
         if (!partyMember) continue;
@@ -189,7 +189,7 @@ extern "C" ARM void EndEventTask_ov017_021bb27c(Struct_ov017_021bb27c_7* eventTa
     if (followCamera) EnableCameraTurning_020a27ac(followCamera);
     const Struct_ov017_021d6c20* partyPlacement = gEventPartyPlacements_ov017_021d6c20;
     for (int i = 0; i < 3; i++, partyPlacement++) {
-        if (partyPlacement->eventId_0_ != eventTask->unknown_8_) continue;
+        if (partyPlacement->eventId_0_ != eventTask->eventId_8_) continue;
         GameObject* currentLeader = gameState->GetUnknownGameObject();
         Vector3fix leaderPosition = currentLeader->obj3D_.position_;
         if (fix32abs(leaderPosition.x - partyPlacement->boxCenter_4_.x) > partyPlacement->boxHalfExtent_10_.x) break;

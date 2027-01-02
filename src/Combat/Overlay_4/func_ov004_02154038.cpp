@@ -5,15 +5,15 @@ extern "C" void* FindMenuObjectById_ov023_021f6880(void*, int);
 extern "C" unsigned short func_ov023_021f6f10(void*);
 extern "C" void ShowWardrobePage_ov004_02153e20(void*);
 
-// USA: func_ov004_02154038
-extern "C" ARM int func_ov004_02154038(void* arg0) {
-	void* var0 = GetMenuObjectList_ov011_021849c8(arg0);
-	void* var1 = FindMenuObjectById_ov023_021f6880(var0, 0x2c);
-	if (!var1) return 0;
-	if (func_ov023_021f6f10(var1) != 7) return 0;
-	void* var2 = FindMenuObjectById_ov023_021f6880(var0, 3);
-	if (!var2) return 0;
-	if (func_ov023_021f6f10(var2) != 6) return 0;
-	ShowWardrobePage_ov004_02153e20(arg0);
+// USA: RefreshWardrobePage_ov004_02154038
+extern "C" ARM int RefreshWardrobePage_ov004_02154038(void* menu) {
+	void* objectList = GetMenuObjectList_ov011_021849c8(menu);
+	void* grid = FindMenuObjectById_ov023_021f6880(objectList, 0x2c);
+	if (!grid) return 0;
+	if (func_ov023_021f6f10(grid) != 7) return 0;
+	void* window = FindMenuObjectById_ov023_021f6880(objectList, 3);
+	if (!window) return 0;
+	if (func_ov023_021f6f10(window) != 6) return 0;
+	ShowWardrobePage_ov004_02153e20(menu);
 	return 0;
 }

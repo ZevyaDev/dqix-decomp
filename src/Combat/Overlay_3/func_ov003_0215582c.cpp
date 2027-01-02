@@ -96,9 +96,9 @@ struct Struct_ov003_0215582c_5 {
     char unknown_0_[0x90];
     char levelEntries_90_[0xcc - 0x90];
 #if defined(jpn)
-    char unknown_cc_[0x174 - 0xcc];
+    char attributeSusceptibilities_cc_[0x174 - 0xcc];
 #else
-    char unknown_cc_[0x178 - 0xcc];
+    char attributeSusceptibilities_cc_[0x178 - 0xcc];
 #endif
     char itemTable_178_[0x1f7 - 0x178];
     signed char memberIndex_1f7_;
@@ -303,7 +303,7 @@ extern "C" ARM void ApplyVocationChange_ov003_0215582c(struct Struct_ov003_02155
         }
     }
 
-    SetLevelStats_02083cbc(memberData, abbey->levelEntries_90_, abbey->unknown_cc_);
+    SetLevelStats_02083cbc(memberData, abbey->levelEntries_90_, abbey->attributeSusceptibilities_cc_);
     switch (GetSelectedVocation_ov003_02156034(abbey)) {
     case 2:
         LearnSpell_02083b60((unsigned char*)memberData, 0x1a);

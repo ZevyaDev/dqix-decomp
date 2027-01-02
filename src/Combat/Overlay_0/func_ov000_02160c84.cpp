@@ -20,7 +20,7 @@ struct Struct_ov000_02160c84 {
     char unknown_0_[0xe24];
     int state_ea8_;
     char unknown_e28_[0x371c - 0xe28];
-    char unknown_3760_[0x5768 - 0x371c];
+    char battleUI_3760_[0x5768 - 0x371c];
     void* pAllocationWindows_5574_;
     void* unknown_576c_;
     char unknown_5770_[0x5778 - 0x5770];
@@ -34,7 +34,7 @@ struct Struct_ov000_02160c84 {
     char unknown1_0_[0xea8];
     int state_ea8_;
     char unknown_eac_[0x3760 - 0xeac];
-    char unknown_3760_[0x5574 - 0x3760];
+    char battleUI_3760_[0x5574 - 0x3760];
     void* pAllocationWindows_5574_;
     void* pSkillEntriesPanel_5578_;
     char unknown_557c_[0x5588 - 0x557c];
@@ -45,7 +45,7 @@ struct Struct_ov000_02160c84 {
     unsigned int flags_55f4_;
     char unknown_55f8_[0x6ffc - 0x55f8];
 #endif
-    char unknown_6ffc_[1];
+    char chainDisplay_6ffc_[1];
 };
 
 extern "C" void DrawAccoladeDisplay_ov023_021eb4b8(void* display);
@@ -69,7 +69,7 @@ extern "C" ARM void DrawBattleScene2D_ov000_02160c84(struct Struct_ov000_02160c8
             DrawAccoladeDisplay_ov023_021eb4b8(battleScene->pAccoladeDisplay_55cc_);
         }
         if (battleScene->pAllocationWindows_5574_) {
-            DrawBattleUIBackground_ov000_02175480(battleScene->unknown_3760_);
+            DrawBattleUIBackground_ov000_02175480(battleScene->battleUI_3760_);
             DrawSkillPointAllocationWindows_ov013_02184a58(battleScene->pAllocationWindows_5574_);
 #if !defined(jpn)
             if (battleScene->pSkillEntriesPanel_5578_) {
@@ -77,13 +77,13 @@ extern "C" ARM void DrawBattleScene2D_ov000_02160c84(struct Struct_ov000_02160c8
             }
 #endif
         } else if (battleScene->pResultPanel_5588_) {
-            DrawBattleUIBackground_ov000_02175480(battleScene->unknown_3760_);
+            DrawBattleUIBackground_ov000_02175480(battleScene->battleUI_3760_);
             RedrawTextWindows_ov023_021d8c60(battleScene->pResultPanel_5588_);
         } else if (!(battleScene->flags_55f4_ & 0x40000)) {
-            DrawBattleUI_ov000_02173954(battleScene->unknown_3760_);
+            DrawBattleUI_ov000_02173954(battleScene->battleUI_3760_);
         }
         DrawBattleNumberPopups_0203a0b4(GetBattleNumberPopups_02039e70());
-        DrawChainDisplay_ov000_0218251c(battleScene->unknown_6ffc_);
+        DrawChainDisplay_ov000_0218251c(battleScene->chainDisplay_6ffc_);
         if (battleScene->state_ea8_ == 7 && GetCurrentSubOverlay_020a1fa8() == 3) {
             DrawEnemyTargetCursors_ov026_021dddcc(battleScene);
         }

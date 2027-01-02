@@ -20,7 +20,7 @@ extern "C" ARM void InitNPCPlacement_0206bf2c(struct NPCPlacement_0206bf2c* plac
     placement->flags_c_ = 0;
     placement->linkedNPCId_b_ = 0;
     placement->animationIndex_1e_ = 0;
-    memset(placement->unknown_24_, 0, sizeof(placement->unknown_24_));
+    memset(placement->wanderBounds_24_, 0, sizeof(placement->wanderBounds_24_));
     placement->movementType_1f_ = 0;
     placement->pFirstNode_34_ = 0;
     placement->moveSpeed_38_ = 0x7a;
@@ -31,7 +31,7 @@ extern "C" ARM void InitNPCPlacement_0206bf2c(struct NPCPlacement_0206bf2c* plac
     placement->questId_46_ = (unsigned short)noQuestId;
     memset(placement->unknown_10_, 0, sizeof(placement->unknown_10_));
     placement->angle_1c_ = 0;
-    memset(placement->unknown_48_, 0, sizeof(placement->unknown_48_));
+    memset(placement->haloOffset_48_, 0, sizeof(placement->haloOffset_48_));
     placement->animationFilePath_54_ = 0;
     placement->animationName_58_ = 0;
     placement->pCollisionCircle_5c_ = 0;
